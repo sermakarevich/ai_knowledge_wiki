@@ -15,3 +15,7 @@ Research on **AI's impact on work, learning, organizational design, and economic
 - [[AgenticAIvsHumanEconomists/summary]] — Agentic AI (Codex GPT-5.4) matches human economists on causal inference with less dispersion; AI reviewers rank AI submissions above human ones.
 - [[distill-cnbc-demand/summary]] — CNBC piece arguing AI demand is inflated and only Anthropic is realistic (distilled from footer text only — claims unverified).
 - [[FromAGIToASI/summary]] — Google DeepMind maps four pathways and six bottlenecks on the AGI-to-ASI roadmap, replacing speculation with a structured, falsifiable research agenda.
+- [[HowToAddNewLanguageToStack/summary]] — Picking up another language for work reuses problem-solving and design skills; what takes real effort is the ecosystem and idioms, not the syntax.
+- [[RewiringYourBrainFromPythonToJava/summary]] — Python to Java means more upfront structure and fixed types; the stricter rules catch mistakes early and make code clearer.
+- [[SyntaxIsBoring/summary]] — Learn a new language by how it works — what it tracks, when it catches mistakes, what ready-made tools it offers — not by memorizing how it looks.
+

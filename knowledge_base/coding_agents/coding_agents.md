@@ -4,8 +4,16 @@ Research on **LLM-powered coding agents, code generation, program analysis, soft
 
 ## Papers
 
+- [[AcceleratingJavaSpringBootAiCodingAgents/summary]] — Organize Spring Boot repos so AI agents follow shared rules, pass automatic checks, test against safe database copies, and never touch real secrets.
 - [[AgenticCodeReasoning/summary]] — Structured prompting technique (premises + execution traces + formal conclusions) enables execution-free patch verification, fault localization, and code Q&A; +5–12 pp over unstructured chain-of-thought.
+- [[AProfessionalWorkflowForBuildingSoftwareWithAiAgents/summary]] — AI helpers with clear written goals, strict change limits and checked step-by-step plans; tracking decisions prevents repeats and saves rework.
+- [[ArchUnitAsAGuardrailForAiGeneratedCode/summary]] — ArchUnit tests enforce architectural boundaries on AI-written code, failing builds on violations; a hidden CI suite prevents evasion and catches drift early.
+- [[AskHnHowToDealWithShippingAiWrittenCodeYouDontUnderstand/summary]] — Engineer uneasy shipping AI code he only partly understands; HN advises owning design, keeping tasks small, verifying carefully, full review for critical paths.
+- [[AskHnShippingUnreviewedCode/summary]] — HN consensus rejects shipping code no human reviewed; trust comes from small hands-on trials, tests and monitoring, plus manual hardening before merge.
 - [[BridgingCodePropertyGraphsAndLanguageModelsForProgramAnalysis]] — codebadger MCP server bridges Joern's CPG engine with LLMs; discovered a new buffer overflow in libtiff.
+- [[BuildingSharedCodingGuidelinesForAiAndPeopleToo/summary]] — Explicit shared coding rules with right-and-wrong examples, because fast AI helpers lack team context; living guidelines keep human and AI code consistent.
+- [[ClaudeCodeForJavaDevelopers/summary]] — Claude Code suits Java because the compiler catches AI mistakes instantly; clear examples and iterative review yield better services and tests.
+- [[ClaudeMdJavaProjectMasteryTeachingClaudeCodeYourCodebase/summary]] — A short CLAUDE.md at the project root tells AI helpers tools, build commands, layout and rules so Java code fits the project from the start.
 - [[CodingAgentsAreEffectiveLongContextProcessors]] — Off-the-shelf coding agents beat dedicated long-context systems by 17.3% by treating corpora as filesystems.
 - [[Composer2TechnicalReport]] — Cursor's Composer 2 (Kimi K2.5 + RL in realistic harness) matches frontier on coding benchmarks at lower cost.
 - [[EvaluatingAgentsMdAreRepositoryLevelContextFilesHelpfulForCodingAgents]] — LLM-generated AGENTS.md/CLAUDE.md reduce coding agent success and raise cost 20%+; human-written help only ~4%.
@@ -13,8 +21,11 @@ Research on **LLM-powered coding agents, code generation, program analysis, soft
 - [[ForgeCode/summary]] — Rust 24-crate terminal coding agent: 30+ LLM providers via 6 wire formats, SQLite-persisted conversations, MCP client, ZSH-prompt integration via `:` widget.
 - [[FrontierCodingAgentsAlphaZeroConnect4/summary]] — Benchmarks frontier coding agents on autonomously implementing AlphaZero for Connect Four; Claude Opus 4.7 wins 7/8 trials vs. a perfect solver; GPT-5.4 shows anomalous underperformance suggesting sandbagging.
 - [[FromCodeFoundationModelsToAgentsAndApplications]] — 200+ page survey of code LLMs: data, training, SFT, RLVR, agentic systems, safety.
+- [[GuardrailsInPractice/summary]] — AI-written Java varies by tool and is hard to review; write shared rules once in AGENTS.md and enforce them automatically from laptop to CI to runtime.
 - [[HowAIAgentsSpendYourMoney/summary]] — First systematic study of agentic coding token costs: 3500x vs single-round reasoning, 30x same-task variance, accuracy-cost decoupled, models systematically underestimate own usage.
+- [[IShippedAnAndroidAppUsingClaudeCodeHeresWhatNobodyTellsYou/summary]] — Solo dev shipped a document-scanner app with AI help; features came fast in plain English, while login, backup and store publishing stayed hard.
 - [[LlmBasedAutomatedDiagnosisOfIntegrationTestFailures/summary]] — Google's Auto-Diagnose with Gemini diagnoses integration test failures; 90% accuracy on 52K tests.
+- [[MyClaudeCodeSetupHeresWhatILearned/summary]] — Unconfigured coding helper made serious mistakes; written rules, expert helpers and safety checks made it reliable from planning through final checks.
 - [[ParallelAgenticDevelopment/summary]] — Five-or-more parallel Claude Code agents via git worktrees, per-agent DB isolation, CLAUDE.md scoping, and three coordination patterns; practical cap is 5-8 agents.
 - [[PiCodingAgent/summary]] — Minimal terminal coding agent (TypeScript) with 4 built-in tools and a full-replacement extension API; deliberately omits MCP, plan mode, and sub-agents — those belong in user extensions.
 - [[ProfessionalDevsAgentControl/summary]] — Experienced developers deliberately retain control over coding agents: scope tasks carefully, validate outputs rigorously, and reject passive 'vibe coding' (n=13 observations, n=99 surveys).
@@ -23,6 +34,7 @@ Research on **LLM-powered coding agents, code generation, program analysis, soft
 - [[SpecDrivenDevelopment]] — Framework making specs the source of truth; structured specs reduce LLM-generated code errors up to 50%.
 - [[SlopCodeBench]] — Benchmark showing coding agents degrade monotonically over iterations; agent code 2.2x more verbose than human.- [[ThinkAnywhereInCodeGeneration]] / [[ThinkAnywhereInCodeGeneration/summary]] — Teaches LLMs to insert reasoning blocks mid-code; +9.3% pass@1 with fewer total tokens.
 - [[spec-driven-development-summary]] — JetBrains/DeepLearning.AI course summary on SDD: markdown specs drive agentic coding.
+- [[SphinxQuizHook/summary]] — Free hook quizzes developers on AI-written code before shipping to catch understanding loss; HN agrees the problem is real, split on forced vs optional.
 - [[SWEChat/summary]] — First large-scale empirical study of real-world coding agent sessions; vibe coding introduces ~9.5× more security vulnerabilities and only 44% of agent code survives into commits.
 - [[SWEFundamentalsForAICoding/summary]] — Practitioner workshop: smart-zone/dumb-zone context management, grill-me alignment sessions, vertical-slice Kanban issues, TDD loops, and deep modules maximize AI coding agent output.
 - [[BenchmarkingPromptEngineeringTechniquesForSecureCodeGeneration/summary]] — Security-aware prompt prefix halves vulnerable Python output on newer GPT models; self-critique-and-fix removes another quarter to two-thirds of flaws.
@@ -62,6 +74,8 @@ Research on **LLM-powered coding agents, code generation, program analysis, soft
 - [[FourWeeksOfVibecoding/summary]] — Non-coder shipped four live sites in four weeks via spoken specs to Claude Code; clarity beats technical skill.
 - [[TrulyAnalytics/summary]] — Solo dev built analytics product in six weeks with Codex writing 42% of code, but only 46% of AI lines survived versus 72% human.
 - [[JevAsAJudge/summary]] — Cheap JEV judge matches expensive GPT-6 on easy preference pairs; confidence-gated escalation keeps ~99% accuracy while routing only half the cases upstairs.
+- [[ValidatePhase/summary]] — Static checks catch AI code issues before tests, auto-fixing style, structure and bug patterns up to three times; only clean code reaches testing.
+
 
 ## Research
 
