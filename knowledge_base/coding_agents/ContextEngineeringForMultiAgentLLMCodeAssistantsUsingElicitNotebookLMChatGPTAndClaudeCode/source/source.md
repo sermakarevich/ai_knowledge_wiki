@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2508.08322v1
 Kind: pdf
 Fetched: 2026-09-23T19:51:32.599073+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          Context Engineering for Multi-Agent LLM Code Assistants Using

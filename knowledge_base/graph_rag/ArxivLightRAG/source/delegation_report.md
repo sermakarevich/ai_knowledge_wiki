@@ -13,14 +13,14 @@ All 5 wiki pages passed verification on the first finalize pass: format contract
 
 ## Files created this run
 
-- `/Users/sergii/.ai/knowledge/research/ArxivLightRAG/summary.md`
-- `/Users/sergii/.ai/knowledge/research/ArxivLightRAG/digest.md`
-- `/Users/sergii/.ai/knowledge/research/ArxivLightRAG/index.md`
-- `/Users/sergii/.ai/knowledge/research/ArxivLightRAG/explainer.md`
-- `/Users/sergii/.ai/knowledge/research/ArxivLightRAG/questions.md` (8 questions, one per wiki page plus 3 extra, mixing recall/elaboration/transfer/evaluation)
-- `/Users/sergii/.ai/knowledge/research/ArxivLightRAG/critical_thinking.md` (verdict: trial)
-- `/Users/sergii/.ai/knowledge/research/ArxivLightRAG/connections.md` (3 related entries: ArxivGraphRAGLocalToGlobal, ArxivGraphRAGSurvey, ArxivHippoRAG, all under research_topics/graph_rag/)
-- `/Users/sergii/.ai/knowledge/research/ArxivLightRAG/source/delegation_report.md` (this file)
+- `~/ai/knowledge/research/ArxivLightRAG/summary.md`
+- `~/ai/knowledge/research/ArxivLightRAG/digest.md`
+- `~/ai/knowledge/research/ArxivLightRAG/index.md`
+- `~/ai/knowledge/research/ArxivLightRAG/explainer.md`
+- `~/ai/knowledge/research/ArxivLightRAG/questions.md` (8 questions, one per wiki page plus 3 extra, mixing recall/elaboration/transfer/evaluation)
+- `~/ai/knowledge/research/ArxivLightRAG/critical_thinking.md` (verdict: trial)
+- `~/ai/knowledge/research/ArxivLightRAG/connections.md` (3 related entries: ArxivGraphRAGLocalToGlobal, ArxivGraphRAGSurvey, ArxivHippoRAG, all under research_topics/graph_rag/)
+- `~/ai/knowledge/research/ArxivLightRAG/source/delegation_report.md` (this file)
 
 ## Pre-existing files (from extract beads, verified not modified)
 

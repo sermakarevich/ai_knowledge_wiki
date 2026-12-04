@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2309.05687v1
 Kind: pdf
 Fetched: 2026-09-23T19:53:48.542919+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          September 13, 2023     1:2   WSPC/INSTRUCTION FILE                     ws-ijseke

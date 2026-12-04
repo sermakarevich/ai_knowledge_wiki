@@ -1,7 +1,7 @@
 # Plan — We improved 15 LLMs at coding in one afternoon. Only the harness changed. — Stencil
 
 Source: https://stencil.so/blog/the-harness-problem (kind: article)
-Paper dir: /Users/sergii/.ai/knowledge/research/TheHarnessProblem
+Paper dir: ~/ai/knowledge/research/TheHarnessProblem
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

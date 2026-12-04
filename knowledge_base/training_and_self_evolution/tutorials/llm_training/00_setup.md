@@ -35,7 +35,7 @@ This table is copied from `index.md` (the parent contract — never edit it here
 
 | setting | value |
 |---|---|
-| Mac (where you edit, run tests, keep git) | this repository, `~/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training/project` |
+| Mac (where you edit, run tests, keep git) | this repository, `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training/project` |
 | GPU box | ssh alias `rtx` (`~/.ssh/config`), Ubuntu 24.04, **RTX 4090 24 GB** (GPU 0; a GTX 1080 Ti 11 GB is GPU 1 and is not used), 62 GB RAM, 32 cores, CUDA driver 580 |
 | project directory on `rtx` | `~/projects/llm_training` (mirror of `project/`, kept in sync with `just push`) |
 | checkpoints / datasets / HF cache on `rtx` | `~/projects/llm_training/runs/` and `~/.cache/huggingface` (never synced back) |

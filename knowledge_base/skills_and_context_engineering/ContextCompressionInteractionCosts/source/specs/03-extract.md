@@ -3,12 +3,12 @@
 ## Input
 
 Read ONLY these files:
-- `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/source/chunks/03.txt`
-- `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig2-reacquisition-cost-description.md`
-- `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig3-two-axes-description.md`
-- `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig4-retention-interventions-description.md`
-- `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig5-external-environment-description.md`
-- `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig6-oracle-conditions-description.md`
+- `~/ai/knowledge/research/ContextCompressionInteractionCosts/source/chunks/03.txt`
+- `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig2-reacquisition-cost-description.md`
+- `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig3-two-axes-description.md`
+- `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig4-retention-interventions-description.md`
+- `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig5-external-environment-description.md`
+- `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/03-fig6-oracle-conditions-description.md`
 
 (These are vision-model descriptions of Figures 2-6, referenced in the chunk.)
 
@@ -21,7 +21,7 @@ just re-read the six input files and write directly.
 
 ## Output
 
-Write the wiki page to: `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/03-experiments-and-results.md`
+Write the wiki page to: `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/03-experiments-and-results.md`
 
 If this file already exists (a retry), overwrite it completely.
 

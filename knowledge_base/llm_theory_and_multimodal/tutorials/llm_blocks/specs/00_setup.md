@@ -1,6 +1,6 @@
 # Task: chapter 00 — setup of the `llm_blocks` tutorial project
 
-Read `specs/COMMON.md` and `index.md` first (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md` and `index.md` first (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 Reference for layout and style: `../llm_training/project/` (pyproject, justfile, tests) and `../llm_training/00_setup.md`.
 
 ## Deliverables

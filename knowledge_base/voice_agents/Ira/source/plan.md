@@ -1,7 +1,7 @@
 # Plan — vedantnimbarte/IRA
 
 Source: https://github.com/vedantnimbarte/IRA (repo → Codebase)
-Paper dir: /Users/sergii/.ai/knowledge/research/Ira
+Paper dir: ~/ai/knowledge/research/Ira
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

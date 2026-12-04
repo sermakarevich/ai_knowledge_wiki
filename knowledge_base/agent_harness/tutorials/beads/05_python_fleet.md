@@ -7,7 +7,7 @@
 - Tests against a temporary database (`tmp_path` — a throwaway folder pytest creates per test — plus `bd init`)
 - Fleet filing: `fleet bd create --cwd <abs> --coder opencode --model opencode-go/muse-spark-1.3-contributor --deps` chains, the spec file format (Problem/Fix/Tests/DoD/Scope), commit-only-own-files + verify + `bd close`
 - The worker contract (beads worker: ready → claim → work → commit named paths → verify → close own bead)
-- Serialisation (turning a shared tree of beads into a linear `--deps` chain; `isolation_exclude /Users/sergii/.ai` means in-place)
+- Serialisation (turning a shared tree of beads into a linear `--deps` chain; `isolation_exclude ~/ai` means in-place)
 - When to use fleet vs plain `bd`
 - Troubleshooting (JSON parse on empty output, claiming an already-claimed bead, fleet races) plus takeaways
 
@@ -271,10 +271,10 @@ patterns repo=".":
 **Filing one bead.** This is the exact shape — title first, then flags:
 
 ```bash
-fleet bd create "beads tut 05_python_fleet" --cwd /Users/sergii/.ai -p 2 -t task --body-file /abs/spec.md --coder opencode --model opencode-go/muse-spark-1.3-contributor
+fleet bd create "beads tut 05_python_fleet" --cwd ~/ai -p 2 -t task --body-file /abs/spec.md --coder opencode --model opencode-go/muse-spark-1.3-contributor
 ```
 
-Piece by piece: the title in quotes; `--cwd /Users/sergii/.ai` pins the task's working folder to an absolute path (fleet needs the full path because workers may start anywhere); `-p 2` is priority P2 (everyday default); `-t task` is the bead type; `--body-file /abs/spec.md` reads the work description from a file (long specs do not belong on the command line); `--coder opencode` picks the agent program; `--model opencode-go/muse-spark-1.3-contributor` picks the language model behind it. `fleet bd create` is `bd create` plus interception: `--coder`, `--model`, `--cwd` (and `--deps`, `--isolation`, `--worker`) are stored as per-task instructions instead of being forwarded to `bd`.
+Piece by piece: the title in quotes; `--cwd ~/ai` pins the task's working folder to an absolute path (fleet needs the full path because workers may start anywhere); `-p 2` is priority P2 (everyday default); `-t task` is the bead type; `--body-file /abs/spec.md` reads the work description from a file (long specs do not belong on the command line); `--coder opencode` picks the agent program; `--model opencode-go/muse-spark-1.3-contributor` picks the language model behind it. `fleet bd create` is `bd create` plus interception: `--coder`, `--model`, `--cwd` (and `--deps`, `--isolation`, `--worker`) are stored as per-task instructions instead of being forwarded to `bd`.
 
 **The spec file format.** `--body-file` points at a short markdown spec with five sections — Problem (what hurts), Fix (exactly which files to create or change), Tests (the command that must go green), DoD (**Definition of Done** — the numbered checklist that decides "finished"), Scope & constraints (working folder, which paths may be touched, what is forbidden). This chapter's own task spec is the example: it names exactly two files to create, the `patterns.py` function signatures, the pytest command, the four allowed paths, and "no edits to other chapters". A worker that gets a spec like that needs no further guidance.
 
@@ -323,7 +323,7 @@ Steps 2, 5, and 6 are where chains break: skip the claim and two workers do the 
 
 ## 8. Serialisation: one folder, many beads, zero clobbers
 
-The fleet default gives each bead an isolated copy of the project (a **worktree** — a separate folder with the same files, so two workers cannot overwrite each other). This tutorial's beads all set `--cwd /Users/sergii/.ai` with `isolation_exclude /Users/sergii/.ai` — plain words: every worker edits the *same* folder, in place, no copies. That is faster and simpler, but it removes the safety net: two workers writing the same tree at the same time will clobber (overwrite) each other's files.
+The fleet default gives each bead an isolated copy of the project (a **worktree** — a separate folder with the same files, so two workers cannot overwrite each other). This tutorial's beads all set `--cwd ~/ai` with `isolation_exclude ~/ai` — plain words: every worker edits the *same* folder, in place, no copies. That is faster and simpler, but it removes the safety net: two workers writing the same tree at the same time will clobber (overwrite) each other's files.
 
 The fix is **serialisation** — forcing an order on work that shares a folder. Two mechanisms:
 
@@ -348,7 +348,7 @@ One sentence: `bd` tracks work, `patterns.py` works a queue, fleet works many qu
 
 **Fleet race: `--deps` must be on the create call.** Dependencies are read when the bead is filed. Filing three beads and *then* wiring dependencies leaves a window where all three look ready and start together on the shared tree — the clobber from §8. Correct order: create A, then create B with `--deps <A>`, then C with `--deps <B>`, checking `fleet bd ready` between calls. No retroactive ordering.
 
-**Shared-tree clobber → chain linearly.** Symptom: your commit has another worker's files, or tests fail on code you never wrote. Cause: two workers in one folder at once. Fix now: `git status`, unstage everything outside your spec's paths, re-run Tests. Fix forever: linear `--deps` chain (§8) plus disjoint file sets per spec. `isolation_exclude /Users/sergii/.ai` means in-place by design — ordering is the isolation.
+**Shared-tree clobber → chain linearly.** Symptom: your commit has another worker's files, or tests fail on code you never wrote. Cause: two workers in one folder at once. Fix now: `git status`, unstage everything outside your spec's paths, re-run Tests. Fix forever: linear `--deps` chain (§8) plus disjoint file sets per spec. `isolation_exclude ~/ai` means in-place by design — ordering is the isolation.
 
 **`BEADS_DIR` hijack.** Scripts that work in tests but talk to the wrong database in your terminal are reading the fleet pin. `db.py` scrubs it, tests scrub it with `monkeypatch.delenv`, and your terminal scrubs it with `env -u BEADS_DIR`. Three places, same one-line habit.
 

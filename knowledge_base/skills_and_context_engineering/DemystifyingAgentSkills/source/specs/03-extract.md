@@ -14,10 +14,10 @@ logs; just re-read the inputs and write directly.
 
 Read these files in full:
 
-1. `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/source/chunks/03.txt` — the paper's
+1. `~/ai/knowledge/research/DemystifyingAgentSkills/source/chunks/03.txt` — the paper's
    Section 4 "Skill-Use Mechanisms: A Contrastive [Trajectory Analysis]" — extracted from the
    PDF as markdown-ish text with some OCR-style ligature artifacts — read past minor glyph noise.
-2. `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/images/02-fig2-taxonomy-page3-description.md`
+2. `~/ai/knowledge/research/DemystifyingAgentSkills/wiki/images/02-fig2-taxonomy-page3-description.md`
    — a vision-model description of Figure 2 (the taxonomy figure), which belongs to this
    section. Use it to write about the figure without seeing the image.
 
@@ -25,7 +25,7 @@ Read these files in full:
 
 Write the page to this exact absolute path:
 
-`/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/03-skill-use-mechanisms.md`
+`~/ai/knowledge/research/DemystifyingAgentSkills/wiki/03-skill-use-mechanisms.md`
 
 **If this file already exists (a retry), overwrite it completely.**
 

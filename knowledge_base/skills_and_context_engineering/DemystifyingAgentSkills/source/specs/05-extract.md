@@ -16,7 +16,7 @@ Read this file in full (it is the paper's Appendix A "Implementation Details" an
 "Prompts" — the largest chunk, ~35k characters — extracted from the PDF as markdown-ish text
 with some OCR-style ligature artifacts — read past minor glyph noise):
 
-`/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/source/chunks/05.txt`
+`~/ai/knowledge/research/DemystifyingAgentSkills/source/chunks/05.txt`
 
 No figures belong to this chunk. It DOES contain several data tables (numbered roughly
 Table 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 depending on how the PDF extraction numbered them)
@@ -27,7 +27,7 @@ not prose paraphrase.
 
 Write the page to this exact absolute path:
 
-`/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/05-implementation-details-and-prompts.md`
+`~/ai/knowledge/research/DemystifyingAgentSkills/wiki/05-implementation-details-and-prompts.md`
 
 **If this file already exists (a retry), overwrite it completely.**
 

@@ -5,7 +5,7 @@ arXiv 2609.08248 ("Agentic ML Exploration (A-MLE) for Ads Ranking", Meta, Sept 2
 
 ## Fix
 This is an `ai:summary:get` order for https://arxiv.org/pdf/2609.08248 (fallback HTML: https://arxiv.org/html/2609.08248; companion reading: https://engineering.fb.com/2026/03/17/developer-tools/ranking-engineer-agent-rea-autonomous-ai-system-accelerating-meta-ads-ranking-innovation/ on the REA system). BEFORE ANYTHING ELSE run `ai show summary/get` and read the whole recipe, then follow it exactly (full wiki pipeline — NOT --fast).
-- Folder (cwd `/Users/sergii/.ai`, PascalCase, NO date prefix): `knowledge/research/AgenticMLExploration/` — if it already exists when you start, STOP and close with reason "already exists".
+- Folder (cwd `~/ai`, PascalCase, NO date prefix): `knowledge/research/AgenticMLExploration/` — if it already exists when you start, STOP and close with reason "already exists".
 - Key claims to capture (verify against the paper, never invent): bottleneck is human ML-iteration throughput, not capacity/compute; five stages (hypothesis generation, exploration strategy, experiment execution, result analysis, shared knowledge substrate) orchestrated by one agent with domain skills over a sandboxed execution layer, human-in-the-loop at stage boundaries; tiered eval (tool availability, autonomous workflow execution, open-ended exploration); cross-LLM study (Claude Sonnet vs Gemini vs GPT on execution reliability and exploration aggressiveness); force multiplier especially for long-tail models.
 - `wiki/targeted.md` answering: (1) the five stages as a concrete loop; (2) what the sandboxed execution layer + HITL checkpoints buy in reliability; (3) how A-MLE relates to Meta's REA (hibernate-and-wake, hypothesis engine); (4) failure modes and limits (what still needs senior engineers).
 - Style: simple language, abbreviations first use. Claims vs evidence separated in critical_thinking.md.
@@ -21,4 +21,4 @@ This is an `ai:summary:get` order for https://arxiv.org/pdf/2609.08248 (fallback
 4. `bd close <your-id> --reason "A-MLE landed"` — only your own task.
 
 ## Scope & constraints
-- cwd `/Users/sergii/.ai`. Do NOT run `fleet serve restart` / `fleet run`. Do NOT touch other research/, tutorials/, or specs/. Web reads only. No secrets.
+- cwd `~/ai`. Do NOT run `fleet serve restart` / `fleet run`. Do NOT touch other research/, tutorials/, or specs/. Web reads only. No secrets.

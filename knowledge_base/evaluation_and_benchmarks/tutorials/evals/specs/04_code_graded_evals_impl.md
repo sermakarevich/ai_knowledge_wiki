@@ -4,7 +4,7 @@ Read ONLY `specs/COMMON.md`, `index.md` ("Data contracts", "Results table column
 `project/src/evals_tutorial/helpdesk.py` (`load_traces` and the trace/ticket loaders only),
 `project/src/evals_tutorial/llm.py` (`embed*`, `count_tokens` signatures) and
 `research/SOURCES_practitioner.md` (section on "three levels of evaluation" / unit tests only). Do not
-read chapter markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+read chapter markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Nothing yet turns traces into numbers. The tutorial needs (a) the shared results plumbing every later

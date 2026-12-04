@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2608.11513v1
 Kind: pdf
 Fetched: 2026-09-23T19:55:05.547410+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          Do Influence Tactics Matter? Investigating Prompt

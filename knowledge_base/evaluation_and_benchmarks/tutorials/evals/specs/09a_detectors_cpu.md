@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/09_hallucination_detectors_impl.md` (full design — this task is its
 FIRST HALF: the three CPU detectors), `project/data/public/README.md` (RAGTruth part),
 `research/SOURCES_tools.md` (HHEM, LettuceDetect, NLI entries), signatures of `results.write_metrics`,
-`stats.bootstrap_ci`. (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+`stats.bootstrap_ci`. (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `project/src/evals_tutorial/halluc.py`: the common scorer interface (score in [0,1], threshold chosen on

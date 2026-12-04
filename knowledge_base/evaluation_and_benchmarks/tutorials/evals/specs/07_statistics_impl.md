@@ -4,7 +4,7 @@ Read ONLY `specs/COMMON.md`, `index.md`, `project/src/evals_tutorial/{results,ju
 (signatures: `write_metrics`, `judge.run`, `helpdesk.run`, `load_traces`), `project/runs/results.md`,
 `project/src/evals_tutorial/prompts/answer_v1.txt`, and `research/SOURCES_papers.md` (section on
 Miller 2024 "Adding Error Bars to Evals", arXiv 2411.00640, and on statistical testing for evals).
-Do not read chapter markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+Do not read chapter markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Every number in `results.md` is a point estimate on 60 tickets. A pass rate of 0.72 vs 0.78 means nothing

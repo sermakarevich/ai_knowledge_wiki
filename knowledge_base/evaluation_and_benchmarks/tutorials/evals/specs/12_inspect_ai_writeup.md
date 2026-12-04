@@ -3,7 +3,7 @@
 Read: `index.md`, `specs/COMMON.md`, `project/runs/12_findings.md`, `project/runs/12_reconcile.md`,
 `project/runs/results.md`, `project/src/evals_tutorial/inspect_tasks.py` (excerpts),
 `project/runs/12_inspect/log_excerpt.json`, `research/SOURCES_tools.md` (Inspect entry only), and — for
-style only — `11_model_benchmarks.md`. Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+style only — `11_model_benchmarks.md`. Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The Inspect tasks ran and were reconciled (previous task); the chapter does not exist.

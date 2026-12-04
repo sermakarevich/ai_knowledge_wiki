@@ -1,7 +1,7 @@
 # SteerDuplex — chunk → wiki plan
 
 Source: SteerDuplex: Steerable Duplex Speech Dialogue Models (https://arxiv.org/abs/2609.12623, pdf via pdftotext).
-Paper dir: /Users/sergii/.ai/knowledge/research/SteerDuplex
+Paper dir: ~/ai/knowledge/research/SteerDuplex
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

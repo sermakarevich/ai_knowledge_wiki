@@ -4,7 +4,7 @@ Source: https://github.com/kdsz001/OpenWiki
 Kind: repo
 Fetched: 2026-09-26T13:47:13.290256+00:00
 Tool: git-clone
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/agent_memory/research/AgentBrain
+Research-Target: ~/ai/knowledge/research_topics/agent_memory/research/AgentBrain
 Topic: agent_memory
 
 # kdsz001/OpenWiki

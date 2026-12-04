@@ -1,7 +1,7 @@
 # Source plan — ModularRSI: Modular and Generalizable Recursive Harness Self-Improvement
 
 Source: https://arxiv.org/pdf/2609.14857 (pdf, via pdftotext)
-Paper dir: /Users/sergii/.ai/knowledge/research/ModularRSI
+Paper dir: ~/ai/knowledge/research/ModularRSI
 
 Note: page slugs below are planned from the chunk index titles/slugs only; chunk bodies were not read.
 

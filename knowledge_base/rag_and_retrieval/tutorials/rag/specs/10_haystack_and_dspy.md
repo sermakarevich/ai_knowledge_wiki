@@ -1,6 +1,6 @@
 # Task: chapter 10 — Haystack 2 pipelines and DSPy prompt optimisation
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–09 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–09 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 Research: `specs/research/frameworks.md` (Haystack and DSPy sections; installed versions win).
 
 ## Problem

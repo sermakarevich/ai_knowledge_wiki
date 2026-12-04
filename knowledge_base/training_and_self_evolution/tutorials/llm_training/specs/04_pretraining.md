@@ -1,6 +1,6 @@
 # Task: chapter 04 — Pre-training: the training loop, schedules, mixed precision, the real ~hours run, loss curves and samples
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–03 first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–03 first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 We have data shards (02) and a model that can overfit one batch (03). Now we pre-train

@@ -10,12 +10,15 @@ Research on **persistent memory systems for agents** — short-term context mana
 - [[GaamaGraphAugmentedAssociativeMemoryForAgents]] — Hierarchical KG with concept-mediated nodes + hybrid PageRank+semantic retrieval; 78.9% LoCoMo-10.
 - [[MemCollab]] — Contrastive trajectory distillation between heterogeneous agents; Qwen-7B 57.1%→71.6%.
 - [[MemFactory/summary]] — Unified training + inference framework for memory-augmented agents with modular Extractors/Updaters/Retrievers; GRPO-based RL training yields 7–15% gains on long-context tasks, single-GPU.
+- [[MemoryMattersButRetrievalIsNotEnough/summary]] — Three memory tools raise step completion on multi-step shopping tasks, yet almost no run gets all six steps; more stored notes alone do not help.
+- [[MemRSI/summary]] — Memory keeper improves its own write policy via recursive policy-harness evolution; answers on weeks-old user details rise without new instructions.
 - [[MemSearchO1/summary]] — Replaces cumulative context with seed-anchored memory fragments + path retracing; +21.9% F1.
 - [[MementoTeachingLlmsToManageTheirOwnContext/summary]] — Trains LLMs to compress reasoning blocks into dense summaries; 2-3x KV cache reduction.
 - [[MemoryIntelligenceAgent]] — Manager-Planner-Executor architecture with bidirectional memory (parametric + non-parametric); +5.5-7.5 points on 11 benchmarks.
 - [[MemoryInTheAgeOfAIAgentsSurvey/summary]] — Comprehensive survey proposing the Forms–Functions–Dynamics (FFD) taxonomy to unify fragmented agent memory research; classifies memory by storage form, functional role, and lifecycle process across 200+ systems.
 - [[MemoryTransferLearning/summary]] — Cross-domain memory transfer works at high abstraction (Insights) not raw traces; abstract meta-knowledge travels.
 - [[RethinkingAgentMemory/summary]] — Comprehensive survey proposing a three-dimensional taxonomy (substrate × cognitive mechanism × subject) for foundation agent memory; synthesizes 218 papers and outlines six open directions for real-world deployment.
+- [[SelfImprovingMemory/summary]] — Agent A/B-tests its own memory instructions and keeps the winners, then practices with them; recall of earlier-job lessons improves without human-written rules.
 - [[StatelessDecisionMemory/summary]] — DPM replaces incremental summarization with an append-only event log + single temperature-0 projection at decision time; 7–15× faster, deterministically replayable, outperforms stateful memory at tight budgets (+0.515 FRP).
 - [[StructMem/summary]] — Hierarchical memory organizes events with dual-perspective (factual + relational) extraction and periodic cross-event consolidation; 76.82% on LoCoMo, ~18x fewer tokens than graph-based baselines.
 - [[MemoryMechanismLLMAgents/summary]] — First comprehensive survey of LLM agent memory; unified taxonomy of sources, forms, and operations; highlights parametric memory underexploration and multi-agent coordination as key open challenges.
@@ -28,6 +31,7 @@ Research on **persistent memory systems for agents** — short-term context mana
 - [[AgentMemoryElasticsearch/summary]] — Persistent agent memory on Elasticsearch split into episodic/semantic/procedural indices; hybrid retrieval (BM25+dense, RRF) + rerank with time-decay scoring, server-side DLS tenant isolation; R@10 0.89, 0 leaks.
 - [[DoesAIRememberMemoryAgenticWorkflows/summary]] — Survey tracing agent memory from 1987 SOAR through Generative Agents to ChatGPT's vector-embedding memory mode; maps semantic/episodic/procedural taxonomy and raises AI's erosion of human memory agency.
 - [[TheMemoryCurse/summary]] — Expanding LLM agent context/history length degrades cooperation in 18/28 model-game settings; caused by collapse of forward-looking reasoning, not paranoia, and fixable via memory sanitization or LoRA fine-tuning.
+- [[WhereSelfEvolvingMemorySystemsLoseTheirGains/summary]] — Self-evolving memory plateaus because scores wobble with no changes and fixes for one question break others; per-question traces over rounds show the decay.
 - [[ZeroMem/summary]] — Eliminates all LLM calls from memory operations via non-generative entity-context graph + four-level temporal hierarchy over raw traces; beats GAM by ~5 F1 with zero memory-operation tokens.
 - [[Swarmvault/summary]] — Local-first LLM wiki compiling docs, code, and transcripts into a markdown wiki plus queryable typed graph, offline by default.
 - [[OpenViking/summary]] — Open-source context database exposing knowledge, memory, and skills as browsable viking:// filesystem with layered summaries for token-efficient scoped retrieval.
@@ -49,7 +53,16 @@ Research on **persistent memory systems for agents** — short-term context mana
 - [[Hindsight/summary]] — Client-server agent memory with retain/recall/reflect over Postgres+pgvector, storing learned facts and mental models; claims LongMemEval SOTA.
 - [[OpenWiki/summary]] — Local-first Tauri desktop app turning kept clipboard copies into AI-organized wiki, knowledge graph, and weekly reports.
 - [[Makerskills/summary]] — Plugin of 21 documentation-first agent skills for founder workflows (decisions, research, knowledge bases, content, CFO, domains) running on Claude Code, Codex, and Cursor.
+- [[Mem0ScalableLongTermMemory/summary]] — Mem0 extracts and updates facts from conversations, matching full-context answers closely while cutting latency 92% and using about 7k memory tokens.
 
 ## Research
 
 - [[research/AgentBrain/index|AgentBrain]] — Which of 20 agent second-brain projects are worth using for capture, linking, recall, and agentic action, and how they compare.
+
+## Articles
+
+- [[../../media/2026-10-07-agent-memory/index|Agent memory article (sketch, 2026-10-07)]] — ten levers from this topic plus the wiki and progressive-disclosure entries, with a six-arm experiment.
+- [[../../media/2026-10-07-agent-memory/article|Does your agent need a memory system, or a wiki it can read one layer at a time?]] — ten memory levers ranked by evidence, each number a delta over full context with total cost, a six-arm corpus protocol, and the case for a rules file as pointer with a wiki as store.
+- [[../../media/2026-10-22-agent-knowledge-base/article|How to organise notes, papers and project files so an AI agent acts on true facts and a person learns from them faster]] — survey of agent knowledge-store designs (layers, facts vs artifacts, dependency chains, freshness, retrieval, harness independence, human onboarding, spec factory, failures) and a proposed six-layer, six-system design.
+- [[../../media/2026-10-27-memory-services/article|Your agent forgets everything between sessions: which of thirty memory products fixes that, and what each one really charges you for it]] — survey of thirty memory products (open-core layers, graph layers, platform memory, framework built-ins, database vendors, coding-assistant memory, research and local-first) traced on one three-session support assistant: write behaviours, read designs, benchmark reading rules, pricing meters, control, fit by harness; thirty product notes under media/2026-10-27-memory-services/research/products/.
+- [[../../media/2026-12-04-dec-priority-papers/index|December 2026 priority papers (2026-12-04)]] — 21 papers on self-improving memory, agentic RAG, lighter harnesses and cheaper training, each with its distilled wiki summary.

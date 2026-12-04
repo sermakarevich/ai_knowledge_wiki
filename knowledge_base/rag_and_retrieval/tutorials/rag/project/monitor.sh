@@ -5,7 +5,7 @@
 # Logs to /tmp/aseu6_status.log. Polls every 5 min.
 set -u
 PID="$1"
-cd /Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag/project
+cd "${AI_KB_ROOT:-$HOME/ai}/knowledge/research_topics/rag_and_retrieval/tutorials/rag/project"
 LOG=/tmp/aseu6_status.log
 TOTAL=12
 INTERVAL=300

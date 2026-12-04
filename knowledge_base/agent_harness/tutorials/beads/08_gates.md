@@ -5,7 +5,7 @@
 - The gate lifecycle: `bd gate create` (make a gate blocking one issue), `bd gate list` (open gates, `--all` adds closed ones), `bd gate check` (evaluate conditions, auto-close what resolved), `bd gate resolve` (close by hand), `bd gate show` (inspect one gate)
 - The **merge-slot**: an exclusive lock so parallel agents do not clash when they merge. Commands `bd merge-slot create/check/acquire/release`, plus the `holder` / `waiters` metadata that shows who holds the lock and who queues behind
 - **Worktree** isolation: an isolated git working copy per agent (`bd worktree create/list/info/remove`), all worktrees sharing one beads database via the git common directory — and why `bd` refuses worktrees under `/tmp`
-- The fleet mapping: the job worker's human-approval gate (research → design → gate → spawn → observe, `--job-gate off` skips it), `--isolation worktree` vs `--isolation none`, and `isolation_exclude` (repos such as `/Users/sergii/.ai` that must never get worktrees)
+- The fleet mapping: the job worker's human-approval gate (research → design → gate → spawn → observe, `--job-gate off` skips it), `--isolation worktree` vs `--isolation none`, and `isolation_exclude` (repos such as `~/ai` that must never get worktrees)
 - The coordination recipe: epic children plus gates plus a merge-slot acquisition order for parallel agents, what happens on conflict (waiters queue, `bd blocked`), troubleshooting, and finale takeaways
 
 > How to read this tutorial: each chapter is retrieved with `ai show research_topics/agent_harness/tutorials/beads/<chapter>`, for example `ai show research_topics/agent_harness/tutorials/beads/08_gates`. Gate and merge-slot outputs below are real outputs, run in a scratch database created with `bd init --prefix tut` in `/tmp/beads-gates-demo` (bd 1.0.4), pasted as-is. The worktree outputs are also real, but from a throwaway repo at `~/beads-wt-demo` instead of `/tmp` — `bd worktree` refuses `/tmp` checkouts as an unsafe location (see §4a), so the honest demo moved one directory up. A **CLI** (Command-Line Interface) is a program you drive by typing commands; `bd` is the CLI for beads. One environment note: this machine pins a shared fleet database, so every demo command below was run with that pin unset (`unset BEADS_DIR`) — otherwise `bd` talks to the wrong database. Your ids will differ (ids contain a random hash) but titles and shapes match.
@@ -306,7 +306,7 @@ The worktree demo below runs in `~/beads-wt-demo`, **not** `/tmp`. That is delib
 Error: no active beads workspace found; run 'bd where' to inspect the resolved workspace, or 'bd init' to create a new database: BEADS_DIR points to unsafe location: /private/tmp/beads-gates-demo/.beads
 ```
 
-`/tmp` is world-writable scratch space, so beads treats it as unsafe for workspace discovery. The throwaway repo is still outside the real knowledge repo (`~/beads-wt-demo` vs `/Users/sergii/.ai`) — never create demo worktrees inside `/Users/sergii/.ai`, where they would disturb real work. Everything below is pasted as-is from that repo.
+`/tmp` is world-writable scratch space, so beads treats it as unsafe for workspace discovery. The throwaway repo is still outside the real knowledge repo (`~/beads-wt-demo` vs `~/ai`) — never create demo worktrees inside `~/ai`, where they would disturb real work. Everything below is pasted as-is from that repo.
 
 ### 4b. Create, list, info
 
@@ -316,14 +316,14 @@ bd worktree list
 ```
 
 ```
-✓ Created worktree: /Users/sergii/beads-wt-demo/agent-ace
+✓ Created worktree: ~/beads-wt-demo/agent-ace
   Branch: agent-ace
 ```
 
 ```
 NAME                 PATH                                     BRANCH               BEADS
-(main)               /Users/sergii/beads-wt-demo              main                 shared
-agent-ace            /Users/sergii/beads-wt-demo/agent-ace    agent-ace            local
+(main)               ~/beads-wt-demo              main                 shared
+agent-ace            ~/beads-wt-demo/agent-ace    agent-ace            local
 ```
 
 (With `--branch <name>` the branch can differ from the worktree name.) From inside the worktree, `info` confirms where you are:
@@ -333,25 +333,25 @@ cd ~/beads-wt-demo/agent-ace && bd worktree info
 ```
 
 ```
-Worktree: /Users/sergii/beads-wt-demo/agent-ace
+Worktree: ~/beads-wt-demo/agent-ace
   Name: agent-ace
   Branch: agent-ace
-  Main repo: /Users/sergii/beads-wt-demo
+  Main repo: ~/beads-wt-demo
   Beads: local (no redirect)
 ```
 
 "Beads: local (no redirect)" means no manual redirect was configured — sharing works out of the box. Proof: `bd where` prints the *same* database path from the main repo and from the worktree:
 
 ```
-# from /Users/sergii/beads-wt-demo:
-/Users/sergii/beads-wt-demo/.beads
+# from ~/beads-wt-demo:
+~/beads-wt-demo/.beads
   prefix: tut
-  database: /Users/sergii/beads-wt-demo/.beads/embeddeddolt
+  database: ~/beads-wt-demo/.beads/embeddeddolt
 
-# from /Users/sergii/beads-wt-demo/agent-ace:
-/Users/sergii/beads-wt-demo/.beads
+# from ~/beads-wt-demo/agent-ace:
+~/beads-wt-demo/.beads
   prefix: tut
-  database: /Users/sergii/beads-wt-demo/.beads/embeddeddolt
+  database: ~/beads-wt-demo/.beads/embeddeddolt
 ```
 
 Two directories, one database. Agents in different worktrees claim different beads but see each other's closes instantly.
@@ -384,12 +384,12 @@ bd worktree list
 ```
 
 ```
-✓ Removed worktree: /Users/sergii/beads-wt-demo/agent-ace
+✓ Removed worktree: ~/beads-wt-demo/agent-ace
 ```
 
 ```
 NAME                 PATH                                     BRANCH               BEADS
-(main)               /Users/sergii/beads-wt-demo              main                 shared
+(main)               ~/beads-wt-demo              main                 shared
 ```
 
 Never `--force` a worktree you did not create: the safety checks exist because a forced remove discards that agent's uncommitted work with no recovery.
@@ -400,7 +400,7 @@ Fleet (the proprietary supervisor that pulls beads tasks and runs coder agents) 
 
 - **Job-gate approval.** A `job` epic decomposes itself through fixed phases — `research` (write `RESEARCH.md`), `design` (write `tasks.json`), `gate` (wait for human approval), `spawn` (create child beads), `observe` (watch them). The `gate` phase is a human gate at fleet scale: with the default `job_gate: true` config the job worker stops after `design` and asks the operator to approve the plan; it proceeds to `spawn` only once `APPROVED` exists. Pass `--job-gate off` at `fleet bd create` time (stored as `fleet_job_gate: "off"` bead metadata) to skip approval for routine jobs.
 - **`--isolation worktree` vs `--isolation none`.** The fleet config default is `isolation: "worktree"` — every git task runs in its own worktree (§4). Pass `--isolation none` at creation (stored as `fleet_isolation: "none"` metadata) to run in the shared checkout instead. Reach for `none` when the task is read-only (a report, a search) or when worktree setup costs more than the task itself; keep `worktree` for anything that edits files.
-- **`isolation_exclude`.** A comma-separated list of repo paths that never get worktrees — for repos where isolation is pointless or harmful because they auto-commit or must stay single-checkout. `/Users/sergii/.ai` (this knowledge repo) is the canonical entry: tutorial tasks edit files in place and commit directly, so a worktree would only hide their changes from the reader. Fleet checks, in order: no git repo → no isolation; global `isolation` is `"none"` → no isolation; repo listed in `isolation_exclude` → no isolation; bead opted out via metadata → no isolation; otherwise isolate.
+- **`isolation_exclude`.** A comma-separated list of repo paths that never get worktrees — for repos where isolation is pointless or harmful because they auto-commit or must stay single-checkout. `~/ai` (this knowledge repo) is the canonical entry: tutorial tasks edit files in place and commit directly, so a worktree would only hide their changes from the reader. Fleet checks, in order: no git repo → no isolation; global `isolation` is `"none"` → no isolation; repo listed in `isolation_exclude` → no isolation; bead opted out via metadata → no isolation; otherwise isolate.
 
 ## 6. Coordination recipe: parallel agents on one epic
 
@@ -429,8 +429,8 @@ What happens on conflict, concretely: two agents finishing at once both run `acq
 - Gates order work against the *outside world* (human, timer, CI run, PR merge, foreign bead); `blocks` edges order beads against *each other*. Workers poll `bd ready`; supervisors manage `bd gate create/list/check/resolve/show`.
 - `human` gates resolve by hand, `timer` gates expire via `bd gate check`, `gh:run`/`gh:pr` gates poll GitHub through the `gh` CLI (not run here — no GitHub in the sandbox), `bead` gates watch `<rig>:<bead-id>`.
 - The merge-slot serializes merging: `create` once, `acquire --wait` before merging, `release` the moment it lands. `holder`/`waiters` metadata makes conflicts visible instead of destructive.
-- Worktrees isolate files while sharing one beads DB via the git common directory — no redirect config. Never demo them in `/tmp` (unsafe-location guard) or inside `/Users/sergii/.ai` (real work lives there).
-- Fleet maps 1:1: job phases pause at a human-approval gate (`--job-gate off` skips), tasks isolate per worktree (`--isolation none` opts out), and `isolation_exclude` keeps repos like `/Users/sergii/.ai` single-checkout.
+- Worktrees isolate files while sharing one beads DB via the git common directory — no redirect config. Never demo them in `/tmp` (unsafe-location guard) or inside `~/ai` (real work lives there).
+- Fleet maps 1:1: job phases pause at a human-approval gate (`--job-gate off` skips), tasks isolate per worktree (`--isolation none` opts out), and `isolation_exclude` keeps repos like `~/ai` single-checkout.
 - Finale: chapters 00–05 taught single-agent fluency, 06 taught hierarchy, 07 taught templates and swarms, and this chapter taught async coordination. The full arc — epic → children → swarm → gates → merge-slot → worktrees — is how many agentic workers share one beads DB safely.
 
 Back to the overview: [index.md](index.md)

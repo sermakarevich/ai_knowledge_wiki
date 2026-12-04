@@ -1,7 +1,7 @@
 # Task: chapter 02 impl — the system under test: handbook, ticket generator, `triage`, `answer`, traces (code + data only, NO chapter writing)
 
 Read ONLY `specs/COMMON.md`, `index.md` (especially "Data contracts") and `project/src/evals_tutorial/llm.py`
-(the API you must use). Do not read chapter markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(the API you must use). Do not read chapter markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Every later chapter evaluates one application on one ticket set. Neither exists. Build the fictional

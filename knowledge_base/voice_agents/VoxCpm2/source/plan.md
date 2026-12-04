@@ -1,7 +1,7 @@
 # Plan — OpenBMB/VoxCPM
 
 Source: https://github.com/OpenBMB/VoxCPM (repo via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/VoxCpm2
+Paper dir: ~/ai/knowledge/research/VoxCpm2
 
 | chunk slug | planned wiki page | covers |
 |---|---|---|

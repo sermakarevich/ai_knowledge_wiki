@@ -1,6 +1,6 @@
 # Task: chapter 00 — Setup: project skeleton, cached Ollama client, Qdrant, corpus download, `just check`
 
-Read `specs/COMMON.md` and `index.md` first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`). Also skim
+Read `specs/COMMON.md` and `index.md` first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`). Also skim
 `../neo4j/00_setup.md` and `../graph_rag2/00_setup.md` for the expected style, and
 `../graph_rag/project/` for a working `uv` + Ollama project you can borrow from (config, httpx client).
 

@@ -1,7 +1,7 @@
 # Plan — dreamtheater123/TurnGuide
 
 Source: https://github.com/dreamtheater123/TurnGuide (kind: repo via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/TurnGuide
+Paper dir: ~/ai/knowledge/research/TurnGuide
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

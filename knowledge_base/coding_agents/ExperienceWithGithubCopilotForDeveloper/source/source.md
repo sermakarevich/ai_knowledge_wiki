@@ -1,10 +1,10 @@
 # Experience with GitHub Copilot for Developer
-> PDF (5.1 MB, not vendored — exceeds 2 MB limit): https://arxiv.org/abs/2501.13282v1 — build copy at /Users/sergii/.fleet/workflows/summarise/wfr-g8ex1gbl/source.pdf
+> PDF (5.1 MB, not vendored — exceeds 2 MB limit): https://arxiv.org/abs/2501.13282v1 — build copy at ~/.fleet/workflows/summarise/wfr-g8ex1gbl/source.pdf
 Source: https://arxiv.org/abs/2501.13282v1
 Kind: pdf
 Fetched: 2026-09-23T21:16:40.823178+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                              Experience with GitHub Copilot for Developer

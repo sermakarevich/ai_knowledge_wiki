@@ -1,7 +1,7 @@
 # Source plan — NemotronVoicechat11B
 
 Source: https://github.com/Nikki1404/nemotron_voicechat_11B (kind: repo via git-clone)
-Run dir: /Users/sergii/.fleet/workflows/summary_get/wfr-y0er865f
+Run dir: ~/.fleet/workflows/summary_get/wfr-y0er865f
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

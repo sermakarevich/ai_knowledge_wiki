@@ -1,7 +1,7 @@
 # Plan — FormBharo: Designing and Evaluating a Voice Agent for Conversational Form Filling in Rural India
 
 Source: https://arxiv.org/abs/2608.06027 (kind: pdf, via pdftotext)
-Paper dir: /Users/sergii/.ai/knowledge/research/FormBharo
+Paper dir: ~/ai/knowledge/research/FormBharo
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

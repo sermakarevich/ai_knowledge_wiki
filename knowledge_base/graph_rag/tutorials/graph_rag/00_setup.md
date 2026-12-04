@@ -187,7 +187,7 @@ EMBED_DIM=768
 Copy it once: `cp .env.template .env`. `.env` itself is **not** committed (it is in `.gitignore`) — even though this particular password is not sensitive, keeping the pattern strict means the same code works unchanged if you point it at a real password or a different host later, and nobody accidentally commits a production credential. Confirm it is ignored:
 
 ```bash
-$ git -C /Users/sergii/.ai check-ignore project/.env
+$ git -C ~/ai check-ignore project/.env
 knowledge/research_topics/graph_rag/tutorials/graph_rag/project/.env
 ```
 

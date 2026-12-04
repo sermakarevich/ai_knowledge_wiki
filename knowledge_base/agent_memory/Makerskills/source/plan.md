@@ -1,7 +1,7 @@
 # Plan — coreyhaines31/makerskills (Codebase track)
 
 Source: https://github.com/coreyhaines31/makerskills
-Run dir: /Users/sergii/.fleet/workflows/summarise/wfr-5ysbzcfk
+Run dir: ~/.fleet/workflows/summarise/wfr-5ysbzcfk
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

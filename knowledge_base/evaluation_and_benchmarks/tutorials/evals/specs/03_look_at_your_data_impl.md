@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `index.md` ("Data contracts"), `research/hamel_field-guide-rapidly-improving-ai-products.md`
 (only the sections on error analysis / open and axial coding — search for "open coding"), and
 `project/src/evals_tutorial/helpdesk.py` (`load_traces`). Do not read chapter markdown
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 80 `answer_v1` traces exist but nobody has looked at them. The methodology says: read traces, write a

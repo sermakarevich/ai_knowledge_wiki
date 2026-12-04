@@ -16,7 +16,7 @@ Read this file in full (it is the paper's Abstract, Section 1 Introduction, and 
 Related Works, extracted from the PDF as markdown-ish text with some OCR-style ligature
 artifacts — read past minor glyph noise):
 
-`/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/source/chunks/01.txt`
+`~/ai/knowledge/research/DemystifyingAgentSkills/source/chunks/01.txt`
 
 No figures belong to this chunk.
 
@@ -24,7 +24,7 @@ No figures belong to this chunk.
 
 Write the page to this exact absolute path:
 
-`/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/01-introduction-and-related-work.md`
+`~/ai/knowledge/research/DemystifyingAgentSkills/wiki/01-introduction-and-related-work.md`
 
 **If this file already exists (a retry), overwrite it completely.**
 

@@ -11,9 +11,9 @@
 > DLQ (dead-letter queue — where permanently failed tasks wait for a human);
 > SLA (service-level agreement — a promised turnaround/quality a customer pays for).
 > Every framework claim below is traceable to its KB entry under
-> `/Users/sergii/.ai/knowledge/research/<Name>/` (`summary.md` + `wiki/targeted.md`);
+> `~/ai/knowledge/research/<Name>/` (`summary.md` + `wiki/targeted.md`);
 > fleet claims to `docs/OVERVIEW.md`, `docs/ARCHITECTURE.md`, `docs/PRODUCT_PLAN.md`,
-> `docs/WORKER_CONTRACT.md` (all read-only; nothing in `/Users/sergii/git/fleet` was changed).
+> `docs/WORKER_CONTRACT.md` (all read-only; nothing in `~/git/fleet` was changed).
 
 ## 1. Framework map
 

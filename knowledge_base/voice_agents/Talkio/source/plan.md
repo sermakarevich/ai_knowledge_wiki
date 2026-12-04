@@ -1,7 +1,7 @@
 # Plan — Talkio
 
 Source: https://github.com/abdufelsayed/talkio (kind: article, fetched 2026-09-22T13:55:21.992198+00:00 via raw-github)
-Paper dir: /Users/sergii/.ai/knowledge/research/Talkio
+Paper dir: ~/ai/knowledge/research/Talkio
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

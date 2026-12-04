@@ -1,0 +1,107 @@
+> [[index|Wiki]] | [[summary|Summary]] | [[beginner|Beginner]] | [[intermediate|Intermediate]]
+# Expert Analysis: Model Carving: Training Transformers That Optimize Their Own Topology
+## Claims vs. evidence
+- Headline claim (same training FLOPs, lower loss, cheaper inference) holds, but strength is family-dependent.
+- Looped models show a genuine training win: −0.015 to −0.021 bpb vs full-depth at matched FLOPs.
+- Looped compute multipliers k run 1.33 at 140M, 1.55 at 370M, 1.62 at 770M, 1.71 at 1.3B.
+- Looped inference cost falls to 0.92×, 0.78×, 0.74×, 0.77× across those sizes.
+- Standard models show an efficiency win but only a marginal quality win: −0.001 to −0.004 bpb.
+- Standard multipliers k are 1.07, 1.07, 1.05, 1.05, 1.03 from 140M to 2.7B.
+- Standard inference cost falls to 0.87× at 140M down to 0.66× at 2.7B, with params to 0.66×.
+- Efficiency evidence is the strongest part because it is structural and hardware-measured.
+- By construction carved models run 8–34% fewer inference FLOPs per token.
+- Removed attention shrinks KV-cache 5–31% per token, largest saving at standard 2.7B (0.69×).
+- Decode is up to 1.45× faster at equal batch and up to 1.61× at each model's largest batch on one H100.
+- On an RTX PRO 6000 edge setup, carved 1.3B/2.7B decode 1.3–1.4× faster.
+- Larger max batches before OOM compound the throughput win.
+- "Beats pruning and distillation" is well-supported within its stated protocol.
+- At 1.3B, Sheared-LLaMA/Minitron/ShortGPT-plus-retraining end 1.9–3.7 CORE-22 points behind carving.
+- Fresh-student distillation loses on both bpb and CORE-22 at every finished size.
+- That distillation loss holds even though teacher training and forward-pass costs are excluded, which favors distillation.
+- Downstream transfer is real but uneven across families and metrics.
+- Carved models match or beat full-depth and shallower baselines on CORE-22, largest gains in looped models.
+- Standard 1.3B carved outscores OPT-1.3B and Pythia-1.4B trained with 2.8× and 4.6× its compute.
+- Carved 2.7B solves up to 37% more generative problems at equal inference FLOPs via ~1.5× samples (24 vs 16).
+- At equal samples the 2.7B pair sits within ~2 points, so much of the generative win is sampling budget.
+- Robustness checks strengthen the result beyond a single lucky run.
+- Second seeds repeat the bpb lead; standard seeds remove nearly the same sublayers.
+- Cross-size removal prediction reaches AUC ≥0.97 for standard and 0.76–0.88 for looped models.
+- Lead survives one epoch of instruction tuning under default and gentler recipes.
+- Lead survives quantization to 4 bits (3 bits looped), except standard 2.7B.
+- DenseFormer-style no-removal controls match carving quality while costing ~22–23% more inference FLOPs.
+- The authors' own caveat is quantitative: carved models gain 10–16% less from final cooldown.
+- Cause is stated: pressure assumes fixed LR and is set to zero during decay.
+- Cooldown-shape sweeps and weight-averaging tests confirm the shortfall is systematic, not schedule luck.
+## Genuinely new vs. repackaged
+- Genuinely new is the accounting identity, not the gate itself.
+- Pressure π(u,t) = v(T)·ln(1+ρ·φ/(1−φ)) prices each sublayer in end-of-run loss units.
+- For small shares it reduces to v(T)·ρ·φ: value of one FLOP times compute the sublayer burns.
+- This turns "keep if worth its compute" into a per-update, per-sublayer rule with no sweep or target size.
+- The online learning-curve estimator behind v(T) is new as a package.
+- Snapshot-rescore reads current rate from same-batch past-vs-present loss, cancelling batch difficulty.
+- Cost is one extra forward pass at only 101–204 updates per run.
+- Log-linear power-law fit uses a published-law prior replaced by the run's own exponent after ~4000 updates.
+- Projected end T moves later as sublayers leave, and every pressure is rescaled accordingly.
+- Enforcement is a careful synthesis rather than a single trick.
+- Logarithmic penalty P(g) = π/ln20·ln(g) pushes with constant π/ln20 per relative gate change.
+- Quality cost C = −g·dL/dg is defined in the same units, so comparison is direct.
+- Removal threshold at ~π/3 (fall to 1/20th charges full pressure) keeps pruning conservative.
+- Modified Adam step plus clip-to-zero plus 300/400-update background recompilation yields a static graph.
+- Final graph runs on standard kernels with no routing, masking, or per-token controller.
+- Repackaged but well-combined: scalar gates (ReZero/Highway), DenseFormer-style learned connections.
+- Also repackaged: log-penalty L0 smoothing (Candès), Muon/AdamW nanochat recipe, NAS/pruning framing.
+- Learned connections carry no pressure of their own, isolating the topology decision to gated sublayers.
+- Conceptual reframe matters most: compute-optimal and inference-aware size choices move inside one run.
+- One fixed setting (gate init 0.1, pressure start 340, ln20, 20% cooldown) works across 140M–2.7B in both families.
+## Weaknesses and blind spots
+- Standard-family training win is thin enough to be recipe-fragile: 0.001–0.004 bpb, k ≈ 1.03–1.07.
+- Several standard CORE-22 deltas have paired intervals crossing zero, e.g. 370M −0.04 [−1.07,+0.95].
+- Even looped 1.3B CORE-22 is +0.84 [−0.26,+1.98], so headline means exceed headline certainty.
+- Scale and regime coverage is narrow: max 2.7B standard, 1.3B looped, all from scratch.
+- Single data mix (FineWeb-Edu), 2,048-token contexts, nanochat recipe; no pretrained-carving results.
+- No long-context, multilingual, MoE, or post-training-carving tests; authors list these as future work.
+- Method leans on load-bearing priors applied at all scales.
+- Gate init 0.1 is critical: 0.2+ removes almost nothing while keeping nearly full inference cost.
+- ln20 margin is a fixed conservatism knob with no theoretical derivation.
+- Most removals happen in the first 20% of training, under transient early learning-rate estimates.
+- Zero-gate removal is irreversible: 193 removed before cooldown freeze, none returned.
+- Pressure model has a known hole: fixed-LR forecast, zero pressure in cooldown.
+- That hole directly produces the 10–16% cooldown shortfall; shallower controls gain as much as full-depth.
+- Batch size and LR are not re-optimized as the model shrinks; one dynamic-batch pilot is promising but a pilot.
+- Granularity is coarse: whole attention/MLP applications only, no heads, widths, or layer types.
+- No device latency or memory in pressure, so FLOP-optimum may miss the latency-optimum.
+- Early-segment removal (ending ~1/3 depth in every standard model) contradicts pruning literature.
+- No mechanistic explanation is given for why deeper layers are not the removable ones here.
+- Looped topology stability is weaker: transfer AUC 0.76–0.88 and several seed-1 runs are partial.
+## Applicability
+- Directly applicable when inference cost dominates and a static graph is required.
+- Edge serving, high-QPS endpoints, and long-lived batch pipelines benefit most.
+- 13–34% fewer FLOPs plus 5–31% less KV-cache plus larger max batches compound into real throughput.
+- No router or custom kernel to maintain is an operational advantage over adaptive-compute alternatives.
+- Most attractive for looped/weight-tied or overprovisioned small models (k to 1.71, k* to 1.32).
+- For standard dense models frame it as "same quality, much cheaper inference", not a training breakthrough.
+- Does not replace post-training compression for already-trained fleets.
+- Explicitly complementary to per-token adaptive compute: carve first, then route/halt/exit over survivors.
+- Not a latency-driven NAS substitute until device costs enter the pressure.
+- **Relevance to my work**
+  - AI/ML engineering: default recipe for small from-scratch models where serving cost matters; keep full-depth and DenseFormer-style no-removal controls to separate overparameterization gains from removal gains; track cooldown gain separately since carved models recover less there.
+  - Agentic systems: map the equal-inference sampling win to best-of-N, self-consistency, and retry fleets; prefer carved backbones where pass@k-per-dollar beats single-sample accuracy; looped-carved models deserve first trial given larger quality deltas.
+  - Elisity data platform: copy the pressure pattern to data pipelines — price each ETL/enrichment/embedding stage in end-metric units, forecast data-value curves like learning curves, cut stages below pressure; pilot dynamic batch sizing for retraining jobs since the paper's pilot held loss with 38% fewer updates.
+## What this changes
+- Changes the default question from "what size should I train?" to "what sublayers earn their compute?".
+- Moves compute-optimal and inference-aware trade-offs inside training, per component rather than per model.
+- Weakens the "compress afterwards" default for edge models at these scales.
+- In-run removal beats prune-plus-retrain and fresh-student distillation at matched compute here.
+- Gap widens with scale in looped family, narrowing the case for post-hoc compression of small models.
+- Reframes overparameterization: value is finding a sparser critical set early, not preserving weights.
+- Knockout ratios grow 2.4× at 140M to 5.5× at 2.7B; architecture matters more than weights.
+- Symbolic tasks reinforce this: 2/24 sublayers keep 99–100% on modular addition; 4–7 on ListOps; 11 on S5.
+- Does not change scaling-law practice yet: ≤2.7B, from-scratch, fixed-LR pressure, whole-sublayer scope.
+- It is a better training operator awaiting cooldown-aware, device-aware, pretrained-capable extensions.
+## Verdict
+- Use for serving-constrained small models; do not rewrite training strategy around it yet.
+- Evidence for efficiency is hardware-measured and deployable today via static graphs.
+- Evidence for training-compute superiority is strong only for looped models; thin for standard dense.
+- Blind spots (cooldown, priors, granularity, scale cap) are acknowledged and measurable, not hidden.
+- Next step is one carved vs. full-depth vs. shallower trial at your smallest serving-critical scale.
+- **trial**

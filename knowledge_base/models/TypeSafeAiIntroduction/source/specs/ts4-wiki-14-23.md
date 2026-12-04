@@ -2,13 +2,13 @@
 
 ## Problem
 
-`/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction/` covers only the
+`~/ai/knowledge/research/TypeSafeAiIntroduction/` covers only the
 introduction page. This bead writes the final batch, pages 14–23 (depends on
 TS3 only for ordering on the shared tree, not for content).
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+Work dir: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 Read ONLY these ten topic files (your sole source of facts):
 
 - `source/topics/patterns.md` → write `wiki/14-patterns.md`
@@ -43,7 +43,7 @@ and point to the richer neighbour page. Do not read the web or other wiki pages
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction
+cd ~/ai/knowledge/research/TypeSafeAiIntroduction
 for f in wiki/14-patterns.md wiki/15-speculative-fan-out.md wiki/16-confidence-gated-routing.md wiki/17-composite-scoring.md wiki/18-intent-routing.md wiki/19-demos.md wiki/20-smart-home-demo.md wiki/21-client-sdks.md wiki/22-api-reference.md wiki/23-agent-skill.md; do test -s "$f" || echo "MISSING $f"; grep -c "In one sentence" "$f"; done
 ls wiki/*.md | wc -l
 ```
@@ -61,5 +61,5 @@ All ten files exist and non-empty; `wiki/` holds 24 `.md` files total
 
 - Touch ONLY the ten `wiki/` files listed. Do not touch `summary.md`, `digest.md`,
   `index.md`, `questions.md`, `explainer.md`, `critical_thinking.md`, `source/`.
-- cwd: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+- cwd: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

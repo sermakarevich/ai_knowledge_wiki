@@ -1,5 +1,5 @@
 # The AI economy: Interconnected
-Source: /Users/sergii/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf
+Source: ~/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf
 Kind: pdf
 Fetched: 2026-09-23T04:08:46.936571+00:00
 Tool: pdftotext

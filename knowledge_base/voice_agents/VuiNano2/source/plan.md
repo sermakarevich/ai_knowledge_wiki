@@ -1,7 +1,7 @@
 # Plan — fluxions-ai/vui (Codebase, repo via git-clone)
 
 Source: fluxions-ai/vui (https://github.com/fluxions-ai/vui, kind repo).
-Paper dir (reused via provenance-first rule): /Users/sergii/.ai/knowledge/research/VuiNano2
+Paper dir (reused via provenance-first rule): ~/ai/knowledge/research/VuiNano2
 No source.pdf in run dir — PDF location pinned at top of source/source.md.
 
 | Chunk slug | Planned wiki page | Covers |

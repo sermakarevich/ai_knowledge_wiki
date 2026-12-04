@@ -1,0 +1,22 @@
+{
+  "request": {
+    "model": "opencode/muse-spark-1.3-contributor-free",
+    "options": {
+      "temperature": 0.0,
+      "seed": 42,
+      "max_tokens": 1024
+    },
+    "input": [
+      {
+        "role": "system",
+        "content": "You are the triage module of the Northwind Outdoor customer support system. Northwind Outdoor sells bikes and camping gear.\n\nThe customer's ticket is in your next message. Classify it and reply with a single JSON object with exactly these fields:\n\n- \"category\": exactly one of these 12 categories:\n  - returns: returning items and getting money back\n  - shipping: delivery, tracking, and shipping costs\n  - warranty: defects and manufacturer warranty claims\n  - payments: charging, refunds, and payment failures\n  - accounts: login, registration, and account changes\n  - discounts: discount codes and promotional pricing\n  - gift_cards: buying, checking, and using gift cards\n  - order_changes: changing or cancelling an order after placing it\n  - damaged_items: items that arrived broken or damaged\n  - international: orders, duties, and returns from outside the main market\n  - loyalty: loyalty points and rewards program\n  - privacy: personal data, account deletion, and data requests\n- \"priority\": exactly one of \"low\", \"normal\", \"high\", \"urgent\".\n- \"needs_escalation\": true if the customer asks for something the policy does not allow, or if it is an urgent blocker about payments, privacy, or damaged items; otherwise false.\n- \"reason\": one short sentence explaining the classification.\n"
+      },
+      {
+        "role": "user",
+        "content": "I’m running late for work and need this sorted immediately. I returned my bike last week, but I still haven’t seen the refund. Your policy clearly states refunds are processed within 5 business days of receiving the package, yet it’s been well over that timeframe. I’m frustrated because I’m relying on this money to cover my daily commute expenses. Furthermore, I noticed a deduction on my statement. I kept the item in perfect, unused condition, exactly as it was when I unboxed it. However, it seems you applied a 15% restocking fee anyway. This is unacceptable. I did not damage anything, nor did I use it. Please explain why this fee was charged despite the item being in pristine condition. I need a full refund, including the withheld 15%, sent to my original payment method today. I don’t have time for back-and-forth emails. I need a concrete resolution before I leave the office. If this isn’t fixed by end of day, I will be escalating this to my bank. Please treat this with the urgency it deserves. I am a busy commuter and cannot afford to wait any longer for my money back. Fix this now."
+      }
+    ]
+  },
+  "response": "Your refund delay triage is in — I'll classify the category, urgency, and escalation status.I've identified this as a return-related urgent blocker — now I'll verify the policy details to finalize the classification.{\"category\": \"returns\", \"priority\": \"urgent\", \"needs_escalation\": false, \"reason\": \"Overdue return refund with disputed 15% restocking fee is urgently blocking the customer.\"}",
+  "elapsed_s": 23.404
+}

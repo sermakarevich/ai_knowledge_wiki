@@ -7,7 +7,7 @@ one section: **Section 3 Methods (3.1 Task space, 3.2 Reward function, 3.3 Human
 
 ## Input
 Read ONLY this file (plain text, extracted from the paper's PDF via pymupdf4llm):
-`/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/source/chunks/03.txt`
+`~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/source/chunks/03.txt`
 
 Context is tight on this worker model -- read ONLY the chunk file listed above (+ the figure
 description files listed below, if any). Do NOT read this task's own fleet artifacts/log/event
@@ -16,11 +16,11 @@ The format contract below is the only convention you need. On a retry, do not tr
 a prior failure by reading logs -- just re-read the chunk and write directly.
 
 ## Figures available for this chunk
-- Figure file: `images/fig1.png` (embed as `![...](images/fig1.png)`) -- description at absolute path `/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/images/fig1-description.md` (read it for caption/context, then write your own 1-2 sentence caption).
+- Figure file: `images/fig1.png` (embed as `![...](images/fig1.png)`) -- description at absolute path `~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/images/fig1-description.md` (read it for caption/context, then write your own 1-2 sentence caption).
 
 ## Output
 Write the finished wiki page to (absolute path):
-`/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/03-methods-replica-and-faraday.md`
+`~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/03-methods-replica-and-faraday.md`
 
 If this file already exists (a retry), overwrite it completely with a fresh, complete page --
 do not append or partially edit.
@@ -48,13 +48,13 @@ do not append or partially edit.
 
 
 ## Scope & constraints
-- Touch ONLY the one output file: `/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/03-methods-replica-and-faraday.md`.
+- Touch ONLY the one output file: `~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/03-methods-replica-and-faraday.md`.
 - No git commands at all -- this is a `.ai` knowledge-base folder that auto-syncs itself.
 - Do not run any fleet commands other than the final `bd close`.
 - Do not run `fleet serve restart` / `fleet run`.
 
 ## Definition of Done
-1. The output file `/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/03-methods-replica-and-faraday.md` exists and is non-trivial (well over 40 lines),
+1. The output file `~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/03-methods-replica-and-faraday.md` exists and is non-trivial (well over 40 lines),
    follows the format contract above, and covers the WHOLE chunk (including its ending, not
    just the opening).
 2. `bd close <own-id> --reason "chunk 03 extracted: methods-replica-and-faraday"`

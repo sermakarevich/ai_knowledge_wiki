@@ -1,7 +1,7 @@
 # Plan — Just-in-Time Memory: Learning to Curate Task-Adaptive Memory for LLM Agents
 
 Source: https://arxiv.org/pdf/2609.27334 (pdf, via pdftotext)
-Run dir: /Users/sergii/.fleet/workflows/summarise/wfr-0c6xtl7b
+Run dir: ~/.fleet/workflows/summarise/wfr-0c6xtl7b
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

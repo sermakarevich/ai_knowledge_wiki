@@ -1,6 +1,6 @@
 # Task: chapter 00 — Setup (two machines, uv project, justfile, GPU sharing, `just check`)
 
-Read `specs/COMMON.md` and `index.md` first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md` and `index.md` first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 The tutorial folder has only `index.md` and `specs/`. We need the runnable project skeleton

@@ -4,7 +4,7 @@ Kind: pdf
 Fetched: 2026-09-23T21:17:13.474366+00:00
 Tool: pdftotext
 PDF: https://arxiv.org/abs/2604.19305v1 (source.pdf not copied: 3.8 MB exceeds 2 MB limit)
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          DebugRepair: Enhancing LLM-Based Automated Program

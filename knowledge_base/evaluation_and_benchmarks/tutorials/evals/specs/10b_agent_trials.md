@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/10_agent_evals_impl.md` (full design — this task is its SECOND HALF:
 `run --trials 3`, `grade` aggregates and experiments, the transcript grader, `simulate`),
 `project/runs/10a_findings.md`, `--help` and `grep -n "^def \|^@app"` of `evals_tutorial.agent`,
-`head -2 project/data/agent_tasks.jsonl`. (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+`head -2 project/data/agent_tasks.jsonl`. (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `run --version v1 --trials 3 --temperature 0.7` (60 episodes, ≤ ~500 calls; gpu-check first, background

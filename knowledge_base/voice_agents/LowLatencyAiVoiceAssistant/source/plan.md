@@ -1,7 +1,7 @@
 # Plan — Ankur2606/Low-latency-AI-Voice-Assistant
 
 Source: https://github.com/Ankur2606/Low-latency-AI-Voice-Assistant (kind: repo, fetched 2026-09-22T14:16:58.798962+00:00 via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/LowLatencyAiVoiceAssistant
+Paper dir: ~/ai/knowledge/research/LowLatencyAiVoiceAssistant
 
 | chunk slug | planned wiki page | covers |
 |---|---|---|

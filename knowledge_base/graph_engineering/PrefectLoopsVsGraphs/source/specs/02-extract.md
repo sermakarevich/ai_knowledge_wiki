@@ -2,13 +2,13 @@
 
 ## Input
 Read ONLY this file (absolute path):
-`/Users/sergii/.ai/knowledge/research/PrefectLoopsVsGraphs/source/chunks/02.txt`
+`~/ai/knowledge/research/PrefectLoopsVsGraphs/source/chunks/02.txt`
 
 **Context is tight on this model — read ONLY the chunk file listed above, nothing else.** Do NOT read this task's own fleet artifacts/log/event files (`~/.fleet/tasks/<id>/...`, `events.jsonl`, `task.json`, `PLAN_AND_STATUS.md`, `KNOWLEDGE.md`), and do NOT read sibling wiki pages "for style/convention reference" — the format contract below is the only convention you need. If this is a retry, do not diagnose the prior failure by reading logs; just re-read the chunk and write directly.
 
 ## Output
 Write this file (absolute path), overwriting completely if it already exists (a retry):
-`/Users/sergii/.ai/knowledge/research/PrefectLoopsVsGraphs/wiki/02-security-humans-and-strategy.md`
+`~/ai/knowledge/research/PrefectLoopsVsGraphs/wiki/02-security-humans-and-strategy.md`
 
 ## Wiki page format contract (follow exactly)
 

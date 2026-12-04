@@ -1,7 +1,7 @@
 # Plan — nari-labs/nari-qwen3-tts
 
 Source: https://github.com/nari-labs/nari-qwen3-tts (kind repo, fetched via git-clone 2026-09-22)
-Paper dir: /Users/sergii/.ai/knowledge/research/NariQwen3Tts
+Paper dir: ~/ai/knowledge/research/NariQwen3Tts
 
 Chunk slug → planned wiki page. Covers notes are inferred from chunk index/slug/title only (bodies not read). Codebase track: overview first, ordered by structural importance.
 

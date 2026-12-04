@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2609.26029v1
 Kind: pdf
 Fetched: 2026-09-23T12:58:01.799840+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/ontology_ai/research/ontology-ai
+Research-Target: ~/ai/knowledge/research_topics/ontology_ai/research/ontology-ai
 Topic: ontology_ai
 
                                          CQ4OE: A benchmark for assessing LLM-assisted

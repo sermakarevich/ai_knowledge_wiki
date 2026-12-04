@@ -1,7 +1,7 @@
 # Plan — A 3-step AI coding workflow for solo founders | Ryan Carson (5x founder)
 
 Source: https://www.youtube.com/watch?v=fD4ktSkNCw4 (youtube → Video)
-Research dir: /Users/sergii/.ai/knowledge/research/ThreeStepAICodingWorkflowSoloFounders
+Research dir: ~/ai/knowledge/research/ThreeStepAICodingWorkflowSoloFounders
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

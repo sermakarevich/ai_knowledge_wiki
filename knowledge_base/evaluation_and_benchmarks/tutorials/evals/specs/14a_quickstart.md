@@ -1,7 +1,7 @@
 # Task: 14a — end-to-end quickstart check of the runnable project (verification + fixes, NO chapter writing)
 
 Read ONLY `specs/COMMON.md`, `index.md`, `project/justfile`, `project/README.md` (if it exists) and
-`00_setup.md` ("Verified on" table). (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+`00_setup.md` ("Verified on" table). (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Problem
 Thirteen chapters were built by different workers over days. Before the wrap-up we need proof that a

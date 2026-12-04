@@ -1,7 +1,7 @@
 # Plan — DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging
 
 Source: https://arxiv.org/abs/2604.19305v1 (pdf via pdftotext; source.pdf not copied, 3.8 MB > 2 MB limit)
-Chunks: 15 (bodies in `/Users/sergii/.fleet/workflows/summarise/wfr-b6791toc/chunks/*.md`, for later workers)
+Chunks: 15 (bodies in `~/.fleet/workflows/summarise/wfr-b6791toc/chunks/*.md`, for later workers)
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

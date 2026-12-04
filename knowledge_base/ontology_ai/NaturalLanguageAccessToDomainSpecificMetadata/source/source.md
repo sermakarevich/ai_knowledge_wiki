@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2607.18029v2
 Kind: pdf
 Fetched: 2026-09-23T12:59:48.596313+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/ontology_ai/research/ontology-ai
+Research-Target: ~/ai/knowledge/research_topics/ontology_ai/research/ontology-ai
 Topic: ontology_ai
 
                                                    Natural Language Access to Domain-Specific Metadata:

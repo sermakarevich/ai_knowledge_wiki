@@ -1,7 +1,7 @@
 # Plan — How Voice Agents Handle Latency, Turn-Taking, and Safety | Interview With Kræn Hansen
 
 Source: https://www.youtube.com/watch?v=gVCU2RoZheQ (youtube → Video)
-Paper dir: /Users/sergii/.ai/knowledge/research/HowVoiceAgentsHandleLatencyTurnTakingAndSafety
+Paper dir: ~/ai/knowledge/research/HowVoiceAgentsHandleLatencyTurnTakingAndSafety
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

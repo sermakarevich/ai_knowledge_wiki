@@ -1,7 +1,7 @@
 # Plan — Federated Multilingual Speech-LLMs: Architecture and Aggregation Strategy Benchmarking
 
 Source: http://arxiv.org/abs/2609.23825v1 (pdf via pdftotext)
-Paper dir: /Users/sergii/.ai/knowledge/research/FederatedMultilingualSpeechLlms
+Paper dir: ~/ai/knowledge/research/FederatedMultilingualSpeechLlms
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

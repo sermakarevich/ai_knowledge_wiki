@@ -4,7 +4,7 @@ Read: `index.md`, `specs/COMMON.md`, `project/runs/04_findings.md`, `project/run
 `project/src/evals_tutorial/{results,code_evals}.py` (excerpts), `research/SOURCES_practitioner.md`
 (sections on the three levels of evaluation and on "metrics that don't correlate with quality" only),
 and — for style only — `03_look_at_your_data.md`. Nothing else
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The code-graded evals and the results plumbing exist and ran (previous task); the chapter does not.

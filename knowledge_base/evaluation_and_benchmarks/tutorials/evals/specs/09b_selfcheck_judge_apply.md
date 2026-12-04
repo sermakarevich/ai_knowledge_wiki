@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/09_hallucination_detectors_impl.md` (full design — this task is its
 SECOND HALF: `selfcheck`, `judge`, `compare`, `apply`), `project/runs/09a_findings.md`, `--help` and
 `grep -n "^def \|^@app"` of `evals_tutorial.halluc`, `project/data/labels/taxonomy.yaml` (mode ids).
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `selfcheck` on 60 rows (3 sampled responses each at temperature 0.7 = 180 calls; NLI consistency

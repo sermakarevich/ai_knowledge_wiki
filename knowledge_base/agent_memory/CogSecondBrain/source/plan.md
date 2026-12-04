@@ -1,7 +1,7 @@
 # Plan — huytieu/COG-second-brain (Codebase track)
 
 Source: https://github.com/huytieu/COG-second-brain (kind repo via git-clone).
-Target: `/Users/sergii/.ai/knowledge/research/CogSecondBrain/wiki/`.
+Target: `~/ai/knowledge/research/CogSecondBrain/wiki/`.
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

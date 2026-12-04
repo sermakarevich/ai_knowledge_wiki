@@ -1,7 +1,7 @@
 # Source plan — OpenMOSS/MOSS-TTSD (Codebase track)
 
 Source: https://github.com/OpenMOSS/MOSS-TTSD (kind repo, fetched 2026-09-22T14:22:59Z)
-Paper dir: /Users/sergii/.ai/knowledge/research/MossTtsd
+Paper dir: ~/ai/knowledge/research/MossTtsd
 
 Wiki pages are named per macro component, overview first, ordered by structural importance.
 

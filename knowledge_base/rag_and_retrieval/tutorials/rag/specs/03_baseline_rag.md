@@ -1,6 +1,6 @@
 # Task: chapter 03 — Baseline: naive RAG from scratch (no framework), first real scoreboard rows
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–02 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–02 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 
 ## Problem
 Before comparing frameworks, the reader should build the simplest RAG system by hand and see exactly

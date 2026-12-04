@@ -1,7 +1,7 @@
 # COMMON rules for every task of the `evals` tutorial (read fully before starting)
 
 You are writing one piece of a tutorial in a knowledge base. The cwd is
-`/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals` (a folder inside the git repo `~/.ai`).
+`~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals` (a folder inside the git repo `~/ai`).
 **Read `index.md` first** — it is the contract (settings, models, data contracts, results-table columns)
 and must not be changed except where a spec explicitly says so. Your spec tells you exactly which other
 files to read; do not read more than that (the worker context is small).
@@ -103,7 +103,7 @@ half's work.
    also commits here every minute; leave their files alone. If auto-sync already committed some of your
    files, that is fine — commit whatever remains.
 4. Verify: `git show HEAD:knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals/<file> | grep -c "<token>"` ≥ 1 (paths in `git show`
-   are relative to the repo root `~/.ai`; the spec names the file and token).
+   are relative to the repo root `~/ai`; the spec names the file and token).
 5. `bd close <your-id> --reason "<one-line summary with the key numbers>"`. Close only your task. Do not
    run `fleet serve restart` / `fleet run`. Do not create new fleet tasks. If your prerequisites (files a
    previous task should have produced) do not exist, exit WITHOUT changing files or closing the bead.

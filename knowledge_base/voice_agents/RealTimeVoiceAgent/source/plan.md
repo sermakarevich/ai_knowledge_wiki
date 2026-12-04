@@ -2,7 +2,7 @@
 
 Source: https://github.com/vishnu97770/Real-Time-Voice-Agent
 Kind: repo | Type: Codebase
-Paper dir: /Users/sergii/.ai/knowledge/research/RealTimeVoiceAgent
+Paper dir: ~/ai/knowledge/research/RealTimeVoiceAgent
 
 Codebase track: one wiki page per macro component, overview first, ordered by structural importance.
 

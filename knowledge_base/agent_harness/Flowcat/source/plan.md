@@ -1,7 +1,7 @@
 # Plan — AreevAI/flowcat
 
 Source: https://github.com/AreevAI/flowcat (kind: repo, fetched 2026-09-22T14:08:43.350068+00:00 via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/Flowcat
+Paper dir: ~/ai/knowledge/research/Flowcat
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

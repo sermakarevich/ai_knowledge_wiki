@@ -1,6 +1,6 @@
 # Technology Trends
-> Original PDF (9.3 MB, not copied — exceeds 2 MB limit): /Users/sergii/Downloads/mckinsey technology trends outlook 2026.pdf
-Source: /Users/sergii/Downloads/mckinsey technology trends outlook 2026.pdf
+> Original PDF (9.3 MB, not copied — exceeds 2 MB limit): ~/Downloads/mckinsey technology trends outlook 2026.pdf
+Source: ~/Downloads/mckinsey technology trends outlook 2026.pdf
 Kind: pdf
 Fetched: 2026-09-19T15:02:36.701276+00:00
 Tool: pdftotext

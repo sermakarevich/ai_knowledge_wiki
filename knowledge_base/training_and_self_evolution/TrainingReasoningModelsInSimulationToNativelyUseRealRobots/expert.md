@@ -1,0 +1,82 @@
+> [[index|Wiki]] | [[summary|Summary]] | [[beginner|Beginner]] | [[intermediate|Intermediate]]
+# Expert Analysis: Training Reasoning Models in Simulation to Natively Use Real Robots
+## Claims vs. evidence
+- Headline RL result is strong: LIBERO 1.6% to 74.4% over ~225 steps, ~2% to ~70% within 148 steps on Goal/Spatial/Object.
+- That is a genuine near-zero to capable transition, not a marginal gain, tracked across training steps.
+- Frontier parity is real but bounded: 74.4% approaches Astra 80.6% and Sol 76.2% at max effort, exceeds both at medium (48.1–49.3%).
+- Per-suite weakness remains on Goal (61.4%) and Long (53.2%), with 19% and 33% of those episodes hitting the 256k budget.
+- Robustness-over-SFT is the most convincing comparison.
+- Same-scene new-task shift: π0.5 falls 96.9% to 0.75%, this model falls 74.4% to 57.4%.
+- Position-swap shift: π0.5 drops 76.1 points to 20.8%, this model drops ~17 points to 57.5%.
+- Behavior matters: π0.5 repeats the trained motion, this model follows the new instruction.
+- Sim-to-real works but N is small: 18/30 on unseen dual-arm YAM vs 0/30 base and 7/30 LIBERO-only.
+- Split is 12/20 pickup and 6/10 align-blocks, with toppled, rounds, unaligned, and 32k-token failures in the per-trial table.
+- Cross-simulator transfer is directionally solid: LIBERO-only gives 39.9%/17.0% on RoboDojo vs 10.7%/13.0% base.
+- After RoboDojo RL it reaches 71.2%/78.8%; on RoboLab-120 it reaches 37.3% vs 5.4% base, on par with Cosmos3-Nano-Policy 36.8%.
+- No-forgetting claim is unusually careful: paired same-question tests over nine benchmarks, mean change −0.15 points.
+- Every 95% interval includes zero; final holds 98.5 AIME 2026, 89.7 GPQA Diamond, 88.4 LiveCodeBench.
+- Within two points of base on every vision benchmark, consistent with RL-erodes-less-than-SFT prior.
+- Training curve is stable throughout, which matters because near-zero-start RL often collapses under sparse rewards.
+## Genuinely new vs. repackaged
+- Genuinely new is the robot-use protocol: observe frames plus arm state, reason in chain of thought, emit only next end-effector pose.
+- IK plus controller executes the pose, and the identical loop runs in simulation and on the real robot.
+- No perception tools, planners, or skill libraries are used, so localization and recovery must come from reasoning.
+- Genuinely new at systems level is PEAR for long-horizon RL: episodes average ~94k tokens, 19.7 rounds, 39–59 images.
+- PEAR combines LMCache prefix offload to CPU at ~95% hit rate with FSDP plus sequence parallelism plus checkpointing.
+- Rollouts run fully async, lagging one to two versions, corrected by score-centering alone without PPO clipping or truncated importance sampling.
+- Repackaged but well combined is the RL objective: GRPO group advantages over episodes sharing task and initial state.
+- DAPO filtering of all-success/all-fail groups plus token-mean REINFORCE over reasoning and action tokens is standard machinery.
+- Repackaged framing is the computer-use lineage: DigiRL, WebRL, UI-TARS-2, verifiable rewards for long chains of thought.
+- The RL-erodes-less-than-SFT and RL-generalizes-better claims are borrowed explicitly, not discovered here.
+- The curriculum bootstrap is old but effective: Goal/Spatial/Object first yields 39.0% zero-shot on unseen Long from 0.4%.
+- That transfer supplies reward signal once Long enters at step 149, reaching 53.2% and solving cold-start sparsity.
+- Stopping SFT entirely for fear of harming general skills is a deliberate bet, not an oversight, and retention data supports it.
+- Open code at mit-han-lab/pear makes the systems claims auditable rather than purely descriptive.
+## Weaknesses and blind spots
+- Speed is the main blocker: no length penalty during RL, no chain-of-thought constraint, 3.23k thinking tokens per round at xhigh.
+- That means ~4.3 s per move at 747 tokens/s on GB300, up to 32k tokens or >30 s in extremes.
+- Low effort cuts thinking to 0.86k but success collapses 74.4% to 21.9%, keeping <33% of success with <33% of thinking.
+- Prompt dependence undercuts autonomy: the 27B base often lacks embodiment knowledge, so prompts must supply it.
+- Harder tasks (Starry Night drawing, phenolphthalein selection) succeed only after detailed embodiment plus task description.
+- Action interface is deliberately thin: single next-pose outputs, no reliable action chunks, move-to-pose-and-stop execution.
+- Accuracy then depends on controller quality and step budget; successful YAM trials take 7–24 rounds and 23k–132k context.
+- Scale is minimal for the generality claimed: two simulators, LIBERO plus only two RoboDojo tasks, stopped for GPU limits.
+- Total cost is ~50,000 H100-equivalent hours from a 27B base, which the authors flag as limiting.
+- Evaluation has asymmetries: π0.5 LIBERO numbers are taken from reported checkpoints, not re-run under one harness.
+- RoboLab-120 uses a different DROID-trained π0.5 checkpoint, and real-robot N=30 cannot tightly separate methods.
+- Sensitivity remains: LIBERO-Plus initial-state change alone costs 36.5 points; observation-only shifts cost ~12 points for both.
+- On reword/restyle where trained motion stays correct, π0.5 still leads (95.8–96.0% vs 60.2–73.3%).
+- Quantization removes the local story: NVFP4 reduces accuracy and lengthens reasoning, so all evaluations use BF16.
+- Reported 221 tokens/s on RTX 5090 and 52 tokens/s on M5 Max are therefore not the evaluated accuracy point.
+- Context overflow is a silent failure mode: the 25-round and 32k-tokens-per-round cutoffs decide many LIBERO Goal/Long episodes.
+- Failure taxonomy (wrong object, not lifted, rolled, toppled) suggests grasp physics, not just reasoning, still limits pickup.
+- Heavy prompt dependence also means results may not transfer to terse production instructions without prompt re-tuning.
+## Applicability
+- Reusable pattern: binary completion reward plus group baseline plus DAPO filtering plus async rollouts for sparse agent tasks.
+- Fits any domain where verification is cheap in simulation but expensive in production.
+- PEAR lesson transfers: when each round extends one context, prefix-hit rate dominates cost; cap concurrency to hold ~95%.
+- Treat episode shortening (here 119k to 82k tokens) as a training-health metric and budget 256k/160k sequences explicitly.
+- Effort knob is a product lever: xhigh-only training still preserves template-controlled length without retraining.
+- That gives 74.4% at ~4.3 s vs 21.9% at ~1.1 s; do not copy single-pose rounds for latency-sensitive control.
+- Design chunked actions and co-tune the low-level controller early, since step budgets punish round-inefficiency.
+- **Relevance to my work**
+  - AI/ML engineering: use GRPO plus DAPO filter plus score-centering for sparse agent RL; log tokens, rounds, and hit rate with success.
+  - Agentic systems: copy observe-reason-act with growing episode context and binary reward; bootstrap ~2%-success tasks with easy-to-hard curricula.
+  - Elisity data platform: build a cheap replay/sim harness for pipeline agents before live runs; prefer RL over SFT to preserve coding and QA skills.
+- For Elisity specifically, the LIBERO-Pro result is the warning: SFT on historical incident motions will fail when layouts change, while instruction-grounded RL degrades gracefully.
+- For agentic evaluation, copy the perturbation suite idea: same-scene new-task and position-swap tests expose memorization that headline success hides.
+## What this changes
+- It weakens the harness consensus: open-weight models need not add SAM plus skills plus planners to approach frontier manipulation.
+- Given simulation scale and reasoning room, the native observe-reason-act loop is sufficient.
+- It reframes SFT brittleness as architectural: π0.5 at 0.75% under new instructions suggests scene-to-motion memorization.
+- RL on instruction plus scene instead preserves instruction following (57.4% under the same shift).
+- It makes sim-to-real more of an interface problem: shared pose-plus-IK absorbs embodiment change for 7/30 zero-shot dual-arm transfer.
+- It prices generality in reasoning cost: frontier proximity costs long chains, 256k contexts, and 50k GPU-hours for two simulators.
+- Reasoning replaces the harness but is not free.
+- The next bottleneck is efficiency: shorter correct chains, xhigh-to-low distillation, and BF16-to-NVFP4 recovery.
+- Expect follow-ups to compete on tokens-per-success and seconds-per-task, not just success rate, since reasoning length now decides cost.
+- Until latency falls by an order of magnitude, real-robot use stays in supervised or lab settings rather than open deployment.
+## Verdict
+- Strong methods paper with honest limits and careful retention statistics, but narrow simulators, small real-world N, and slow moves block production use.
+- Read it as a training and infrastructure blueprint, not a deployable policy: copy RURL plus PEAR, not the 4-second operating point.
+- **watch**

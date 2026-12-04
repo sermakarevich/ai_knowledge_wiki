@@ -5,7 +5,7 @@ arXiv 2609.06702 ("PARSER: Read in Parallel, Reason in Depth for Long-Context LL
 
 ## Fix
 This is an `ai:summary:get` order for https://arxiv.org/html/2609.06702. BEFORE ANYTHING ELSE run `ai show summary/get` and read the whole recipe, then follow it exactly (full wiki pipeline — NOT --fast).
-- Folder (cwd `/Users/sergii/.ai`, PascalCase, NO date prefix): `knowledge/research/Parser/` — if it already exists when you start, STOP and close with reason "already exists".
+- Folder (cwd `~/ai`, PascalCase, NO date prefix): `knowledge/research/Parser/` — if it already exists when you start, STOP and close with reason "already exists".
 - Key claims to capture (verify against the paper, never invent): decoupling reading (frozen subagent bank, one chunk each) from reasoning (lead agent, iterative scatter-gather rounds); learnable behavior concentrated in lead agent optimized with RL (Reinforcement Learning); +5.7 pts avg over strongest sequential-memory baseline (7K-896K ctx), +12.0 at 896K; 9B backbone beats DeepSeek-V4-Pro by 6.3.
 - `wiki/targeted.md` answering: (1) scatter-gather round in concrete steps; (2) why freezing subagents helps training; (3) where the 896K-token wins come from vs sequential memory; (4) cost/latency trade-offs of the subagent bank.
 - Style: simple language, abbreviations first use. Marketing-free: this is a paper, report claims + evidence + limits in critical_thinking.md.
@@ -21,4 +21,4 @@ This is an `ai:summary:get` order for https://arxiv.org/html/2609.06702. BEFORE 
 4. `bd close <your-id> --reason "PARSER landed"` — only your own task.
 
 ## Scope & constraints
-- cwd `/Users/sergii/.ai`. Do NOT run `fleet serve restart` / `fleet run`. Do NOT touch other research/, tutorials/, or specs/. Web reads only. No secrets.
+- cwd `~/ai`. Do NOT run `fleet serve restart` / `fleet run`. Do NOT touch other research/, tutorials/, or specs/. Web reads only. No secrets.

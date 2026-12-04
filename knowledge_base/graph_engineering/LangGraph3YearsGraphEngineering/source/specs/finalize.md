@@ -3,7 +3,7 @@
 ## Problem
 Four extract beads have written (or are writing) the wiki pages for the source article "3 Years of Graph Engineering with LangGraph" (Sydney Runkle, Harrison Chase, LangChain blog, July 22, 2026, https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph). This bead is the ONLY validation step in the pipeline and must also produce the rest of the KB folder.
 
-Folder: `/Users/sergii/.ai/knowledge/research/LangGraph3YearsGraphEngineering/`
+Folder: `~/ai/knowledge/research/LangGraph3YearsGraphEngineering/`
 Manifest: `source/chunks.json` (chunk file → wiki page → topic mapping)
 Extract specs (kept on disk, reusable verbatim for retries): `source/specs/01-extract.md` … `source/specs/04-extract.md`
 Expected wiki pages: `wiki/01-modeling-agents-as-graphs.md`, `wiki/02-when-not-to-use-graphs.md`, `wiki/03-lessons-from-three-years.md`, `wiki/04-whats-new-and-the-bigger-idea.md`
@@ -35,7 +35,7 @@ If BAD is empty, go straight to Step 4.
 
 If BAD is non-empty, for each bad chunk NN:
 - Count existing beads titled `"LangGraph3YearsGraphEngineering chunk NN extract"` (including any retry suffix) to get its attempt count.
-- If attempt count < 3: delete the bad `wiki/NN-*.md` file, create ONE retry extract bead reusing `source/specs/NN-extract.md` verbatim (`--coder opencode --model ollama-rtx/qwen3.8:27b -p 2 -t task --cwd /Users/sergii/.ai`), record its id.
+- If attempt count < 3: delete the bad `wiki/NN-*.md` file, create ONE retry extract bead reusing `source/specs/NN-extract.md` verbatim (`--coder opencode --model ollama-rtx/qwen3.8:27b -p 2 -t task --cwd ~/ai`), record its id.
 - If attempt count >= 3: this chunk has exhausted its retry budget. Write that one page by hand, reading only `source/chunks/NN.txt`, following the same format contract as its spec file. Do not requeue it.
 
 If any retries were created this round: create ONE successor finalize bead (same spec file) depending on all the new retry bead ids, `bd close <own-id> --reason "rearmed as <new-id>: N chunk(s) requeued"`, and stop.
@@ -52,7 +52,7 @@ Read the 4 wiki pages (not the raw source, except to spot-check). Produce, per `
 - `explainer.md` — plain-language layer per the shared spec: What is this about?, Why does it matter?, How does it work?, Where can this be used?, Conclusions & takeaways, Jargon decoder (5-12 terms, e.g. "graph", "node", "edge", "DAG", "state machine", "Send", "map-reduce", "harness"). 80-150 lines.
 - `questions.md` — 6-8 retrieval-practice questions (this is a short article: 3-5 wiki pages, 6-8 questions per the Scaling by source size table), at least one per wiki page, answers ONLY inside collapsed `> [!tip]- Answer` callouts, each answer linking its covering wiki page. Mix: about half core recall, a third elaboration ("why does X work?"), rest transfer + one evaluation question.
 - `critical_thinking.md` — skeptical-reviewer appraisal: Claims vs. evidence (this is a practitioner opinion piece with no benchmarks — say so plainly; assess claims like "graphs are usually not DAGs" and "Send handles dynamic fan-out" against what is actually demonstrated vs. asserted), Genuinely new vs. repackaged (the article itself claims graph engineering is not new — take that claim seriously and evaluate it), Weaknesses and blind spots (no comparison to non-LangGraph frameworks, no cost/latency data, LangChain has a commercial interest in this framing), Applicability, "Relevance to my work" (Sergii's AI/ML engineering and agentic-systems contexts), What this changes, Verdict ending in adopt/trial/watch/skip. 60-120 lines.
-- `connections.md` — read `/Users/sergii/.ai/knowledge/research_topics/index.md` and skim 2-3 plausible category files, plus `ls /Users/sergii/.ai/knowledge/research/`, for genuinely related entries (agentic systems, multi-agent orchestration, LangGraph/LangChain, loop engineering). Select 2-6 genuinely related entries, or state none found.
+- `connections.md` — read `~/ai/knowledge/research_topics/index.md` and skim 2-3 plausible category files, plus `ls ~/ai/knowledge/research/`, for genuinely related entries (agentic systems, multi-agent orchestration, LangGraph/LangChain, loop engineering). Select 2-6 genuinely related entries, or state none found.
 
 Use Obsidian `[[wikilink]]` syntax throughout; every sub-file gets the backlink line `> [[index|Wiki]] | [[summary|Summary]]` (wiki pages already have their own backlink line, already written).
 
@@ -65,5 +65,5 @@ Write `source/delegation_report.md`: chunks total (4) / passed first try / reque
 ## Scope & constraints
 - No git commands — `.ai` auto-syncs.
 - Do not run `fleet serve restart` or `fleet run`.
-- Working directory: `/Users/sergii/.ai`
-- Do not touch any other source's folder under `/Users/sergii/.ai/knowledge/research/` or `/Users/sergii/.ai/knowledge/investment/`.
+- Working directory: `~/ai`
+- Do not touch any other source's folder under `~/ai/knowledge/research/` or `~/ai/knowledge/investment/`.

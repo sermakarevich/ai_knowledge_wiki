@@ -1,7 +1,7 @@
 # Plan — hyzhang24/DuplexSLA (Codebase track)
 
 Source: https://github.com/hyzhang24/DuplexSLA (kind repo, git-clone).
-Existing folder reused via provenance-first rule: `/Users/sergii/.ai/knowledge/research/DuplexSLA`.
+Existing folder reused via provenance-first rule: `~/ai/knowledge/research/DuplexSLA`.
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

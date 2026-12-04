@@ -1,7 +1,7 @@
 # Plan — I Tested Every AI Phone Caller Platform (2026)
 
 Source: https://www.youtube.com/watch?v=lvS-im-KgRU (kind youtube, fetched via yt 2026-09-22)
-Paper dir: /Users/sergii/.ai/knowledge/research/ITestedEveryAIPhoneCallerPlatform2026
+Paper dir: ~/ai/knowledge/research/ITestedEveryAIPhoneCallerPlatform2026
 
 Chunk slug → planned wiki page. Covers notes are inferred from chunk index/slug/title only (bodies not read).
 

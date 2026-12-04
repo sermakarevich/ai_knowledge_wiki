@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/06_judges_under_the_microscope_impl.md` (full design — this task is its
 SECOND HALF), `project/runs/06a_findings.md`, `project/src/evals_tutorial/mtbench.py` (`--help` and
 `grep -n "^def \|^@app"`; open bodies only when needed), and `research/SOURCES_tools.md` (the `evalica`
-entry only). (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+entry only). (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. Pull the one allowed model: `ssh -o ClearAllForwardings=yes rtx 'ollama pull atla/selene-mini'` (if it

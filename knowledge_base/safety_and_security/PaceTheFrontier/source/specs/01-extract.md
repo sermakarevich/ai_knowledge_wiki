@@ -4,8 +4,8 @@
 Write wiki page `wiki/01-why-pace.md` for the `PaceTheFrontier` entry from exactly one source chunk. The worker sees only this spec + the chunk — never the full essay.
 
 ## Fix
-1. Read ONLY `/Users/sergii/.ai/knowledge/research/PaceTheFrontier/source/chunks/01.txt` (plain text, ~11413 chars). Do NOT read fleet artifacts/logs, sibling wiki pages, or anything else.
-2. Write `/Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md` COMPLETELY (overwrite if it exists — retries reuse this spec) following this format contract exactly:
+1. Read ONLY `~/ai/knowledge/research/PaceTheFrontier/source/chunks/01.txt` (plain text, ~11413 chars). Do NOT read fleet artifacts/logs, sibling wiki pages, or anything else.
+2. Write `~/ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md` COMPLETELY (overwrite if it exists — retries reuse this spec) following this format contract exactly:
    - Backlink line: `> [[../index|Wiki]] | [[../summary|Summary]] | [[../digest|Digest]]`
    - `# Why pace the frontier`
    - `**In one sentence:** <the section's whole argument in one sentence>`
@@ -15,7 +15,7 @@ Write wiki page `wiki/01-why-pace.md` for the `PaceTheFrontier` entry from exact
 3. No git commands (repo auto-syncs). Touch ONLY the one output file.
 
 ## Tests
-- `test -f /Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md && wc -l /Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md` >= 40 lines; `grep -c "^**In one sentence:**" /Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md` == 1; `grep -c "^- " /Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md` >= 5.
+- `test -f ~/ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md && wc -l ~/ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md` >= 40 lines; `grep -c "^**In one sentence:**" ~/ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md` == 1; `grep -c "^- " ~/ai/knowledge/research/PaceTheFrontier/wiki/01-why-pace.md` >= 5.
 
 ## DoD
 1. Tests green.

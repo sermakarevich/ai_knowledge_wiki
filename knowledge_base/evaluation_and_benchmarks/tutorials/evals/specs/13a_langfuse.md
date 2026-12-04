@@ -4,7 +4,7 @@ Read ONLY `specs/COMMON.md`, `specs/13_production_impl.md` (full design — this
 the compose profile and `prod.py` commands `trace`, `dataset`, `experiment`, `scores`), `index.md`
 ("Local settings" Langfuse row), `research/SOURCES_tools.md` (Langfuse entry only), `--help` of
 `evals_tutorial.helpdesk`, `head -3` of `runs/05_judge_overall/predictions.jsonl` and of one trace file.
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `project/docker-compose.yml` profile `langfuse` exactly as specified (names `evals-*`, UI 3030, init

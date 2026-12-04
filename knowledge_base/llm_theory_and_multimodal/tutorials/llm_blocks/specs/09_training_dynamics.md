@@ -1,6 +1,6 @@
 # Task: chapter 09 — training dynamics: loss curves, LR schedules, momentum/Adam/AdamW, clipping, batch size, precision, scaling laws
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_*.md`, `05_*.md`, and skim `../llm_training/04_pretraining.md` if it exists (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_*.md`, `05_*.md`, and skim `../llm_training/04_pretraining.md` if it exists (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch09_training_dynamics.py`
 - Optimisers from scratch as small classes operating on a list of tensors: `SGD`, `SGDMomentum`, `Adam`, `AdamW` (decoupled weight decay) — tests vs `torch.optim.*` over 20 steps on a quadratic (`assert_close`).

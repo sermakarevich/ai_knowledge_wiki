@@ -1,7 +1,7 @@
 # Source plan — NvidiaNemoSpeech
 
 Source: https://github.com/NVIDIA-NeMo/Speech (kind: repo via git-clone)
-Run dir: /Users/sergii/.fleet/workflows/summary_get/wfr-aq7qm4rg
+Run dir: ~/.fleet/workflows/summary_get/wfr-aq7qm4rg
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

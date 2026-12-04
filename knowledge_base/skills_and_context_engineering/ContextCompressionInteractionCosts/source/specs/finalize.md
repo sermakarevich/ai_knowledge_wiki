@@ -1,7 +1,7 @@
 # Task: finalize wiki — verify + synthesize
 
 `<Name>` = `ContextCompressionInteractionCosts`
-Folder: `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/`
+Folder: `~/ai/knowledge/research/ContextCompressionInteractionCosts/`
 
 This is the ONLY validation step in the whole pipeline. Do everything below yourself; there
 is no separate validate task.
@@ -12,9 +12,9 @@ List all beads matching `"ContextCompressionInteractionCosts chunk" extract` (`b
 `bd list` + grep) — this also catches any retry beads created by an earlier finalize round.
 If ANY are still open/in-progress, this run is premature:
 - Create a successor finalize bead (same spec file, `--body-file
-  /Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/source/specs/finalize.md`,
+  ~/ai/knowledge/research/ContextCompressionInteractionCosts/source/specs/finalize.md`,
   `--deps <the still-open bead ids>`, `--coder claude --model sonnet -p 1 -t task --cwd
-  /Users/sergii/.ai --silent`).
+  ~/ai --silent`).
 - Close own bead with reason `"rearmed as <new-id>: chunks still in flight"`.
 - Stop.
 
@@ -50,14 +50,14 @@ count. `RETRY_BUDGET` = 3.
 
 - Attempt count < 3: delete the bad page (`wiki/NN-*.md`), create ONE retry extract bead
   reusing `source/specs/NN-extract.md` verbatim (`--coder opencode --model
-  ollama-rtx/qwen3.8:27b -p 2 -t task --cwd /Users/sergii/.ai --silent`), record its id.
+  ollama-rtx/qwen3.8:27b -p 2 -t task --cwd ~/ai --silent`), record its id.
 - Attempt count >= 3: this chunk has exhausted reprocessing — write that one page by hand
   from `source/chunks/NN.txt`, following the same format contract in `source/specs/NN-extract.md`.
   Do not requeue it.
 
 If any retries were created this round: create ONE successor finalize bead (same spec file,
 `--deps` = all the new retry bead ids, `--coder claude --model sonnet -p 1 -t task --cwd
-/Users/sergii/.ai --silent`), close own bead with reason `"rearmed as <new-id>: N chunk(s)
+~/ai --silent`), close own bead with reason `"rearmed as <new-id>: N chunk(s)
 requeued"`, and stop.
 
 If every bad chunk was handled by hand-writing (nothing requeued), continue to Step 4 in this
@@ -87,9 +87,9 @@ except to spot-check quality:
   (claims vs. evidence, genuinely new vs. repackaged, weaknesses/blind spots, applicability,
   relevance to Sergii's work — AI/ML engineering, agentic systems, Elisity data platform —
   what this changes, verdict ending in adopt/trial/watch/skip).
-- `connections.md` — read `/Users/sergii/.ai/knowledge/research_topics/index.md`, skim 2-3 plausible
+- `connections.md` — read `~/ai/knowledge/research_topics/index.md`, skim 2-3 plausible
   category files (likely `agent_harness`, `memory`, or similar — this paper is about agent
-  context management and evaluation methodology), and `ls /Users/sergii/.ai/knowledge/research/` for
+  context management and evaluation methodology), and `ls ~/ai/knowledge/research/` for
   unfiled recent entries. Select 2-6 genuinely related entries (e.g. anything about context
   compression, memory, agent evaluation, or interaction cost). If nothing is related, say so
   plainly.
@@ -99,7 +99,7 @@ Note: this paper has a single author (Shuyu Liu) — do not invent additional au
 ## Step 5: Report + close
 
 Write a completion report to
-`/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/source/delegation_report.md`:
+`~/ai/knowledge/research/ContextCompressionInteractionCosts/source/delegation_report.md`:
 chunks total (4) / passed first try / requeued (how many rounds) / hand-written after
 exhausting retries.
 

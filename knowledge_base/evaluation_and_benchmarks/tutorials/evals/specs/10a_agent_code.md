@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/10_agent_evals_impl.md` (full design — this task is its FIRST HALF:
 everything under "Mock shop DB", "Tools", "Agent loop", "Tasks", plus the `grade` functions),
 `project/data/handbook/order_changes.md`, `project/data/handbook/returns.md`, and `llm.chat`'s signature
-(does it accept `tools=`? extend minimally, keep the cache). (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(does it accept `tools=`? extend minimally, keep the cache). (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `project/src/evals_tutorial/agent.py`: mock DB with `reset()`, the 8 tools with JSON schemas and the

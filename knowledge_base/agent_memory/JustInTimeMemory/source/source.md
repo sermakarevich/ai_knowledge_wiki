@@ -3,7 +3,7 @@ Source: https://arxiv.org/pdf/2609.27334
 Kind: pdf
 Fetched: 2026-09-27T03:57:11.022969+00:00
 Tool: pdftotext
-PDF: https://arxiv.org/pdf/2609.27334 (source.pdf not copied: 3592716 bytes > 2 MB; see run dir /Users/sergii/.fleet/workflows/summarise/wfr-0c6xtl7b/source.pdf)
+PDF: https://arxiv.org/pdf/2609.27334 (source.pdf not copied: 3592716 bytes > 2 MB; see run dir ~/.fleet/workflows/summarise/wfr-0c6xtl7b/source.pdf)
 
                                          Preprint | Salesforce AI Research
 

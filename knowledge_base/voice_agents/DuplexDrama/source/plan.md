@@ -1,7 +1,7 @@
 # DuplexDrama — Wiki Plan
 
 Source: https://arxiv.org/abs/2609.12872 (kind: pdf, via pdftotext)
-Paper dir: /Users/sergii/.ai/knowledge/research/DuplexDrama
+Paper dir: ~/ai/knowledge/research/DuplexDrama
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

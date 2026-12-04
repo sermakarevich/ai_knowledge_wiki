@@ -1,6 +1,6 @@
 # Task: chapter 07 — Export to Ollama: safetensors → GGUF (llama.cpp), quantisation, Modelfile, `ollama create`, chat, template check
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–06 first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–06 first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 Our models live as Hugging Face safetensors folders on `rtx`. Ollama runs **GGUF** files (the

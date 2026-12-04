@@ -4,7 +4,7 @@ Read ONLY `specs/COMMON.md`, `index.md` ("Local settings" — Langfuse row), `pr
 {helpdesk,judge,halluc,results,stats}.py` (signatures only), `project/runs/results.md`, and
 `research/SOURCES_tools.md` (Langfuse entry: version, self-host compose, SDK v3 API, datasets/experiments;
 plus the landscape rows for promptfoo, Opik, Phoenix, LangSmith, Braintrust, MLflow, Weave). Do not read
-chapter markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+chapter markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Scripts and a results table are not a system. Production needs: every request traced; the eval set

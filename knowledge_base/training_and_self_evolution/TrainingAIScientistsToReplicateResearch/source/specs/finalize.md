@@ -6,7 +6,7 @@ This is the last bead in a `ai show summary/get_local` pipeline for the paper
 Faraday paper). Seven extract beads (chunk 01-07, titles `TrainingAIScientistsToReplicateResearch
 chunk NN extract`) ran on a local model and each should have written one wiki page under:
 
-`/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/`
+`~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/`
 
 Expected pages (topic order = reading order):
 1. `01-introduction-motivation.md`
@@ -32,8 +32,8 @@ find all beads titled `TrainingAIScientistsToReplicateResearch chunk NN extract`
 retry beads created by an earlier finalize round). If ANY are still open/in-progress:
 - Create a successor finalize bead reusing this same spec file
   (`fleet bd create "TrainingAIScientistsToReplicateResearch finalize: verify + synthesize"
-  --cwd /Users/sergii/.ai --coder claude --model sonnet -p 1 -t task
-  --body-file /Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/source/specs/finalize.md
+  --cwd ~/ai --coder claude --model sonnet -p 1 -t task
+  --body-file ~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/source/specs/finalize.md
   --deps "<the still-open bead ids>" --silent`)
 - Close your own bead: `bd close <own-id> --reason "rearmed as <new-id>: chunks still in flight"`
 - Stop here.
@@ -63,7 +63,7 @@ If BAD is non-empty, for each bad chunk NN:
   retry suffix) to get its attempt count.
 - Attempt count < 3: delete the bad page, create ONE retry extract bead reusing
   `source/specs/NN-extract.md` verbatim: `fleet bd create "TrainingAIScientistsToReplicateResearch
-  chunk NN extract (retry)" --cwd /Users/sergii/.ai --coder opencode --model ollama-rtx/qwen3.8:27b
+  chunk NN extract (retry)" --cwd ~/ai --coder opencode --model ollama-rtx/qwen3.8:27b
   -p 2 -t task --body-file source/specs/NN-extract.md --silent`. Record its id.
 - Attempt count >= 3: exhausted retries -- write that one page by hand from
   `source/chunks/NN.txt` (last resort only). Do not requeue it.
@@ -80,7 +80,7 @@ digest.md structure, source-type labels table, wikilink rules, etc) and follow i
 Read the wiki pages (small, ~7 files), NOT the raw source, except to spot-check quality.
 
 Route: this is an AI/ML research paper -> base path
-`/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/` (already correct, no date
+`~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/` (already correct, no date
 prefix -- this is not an investment source).
 
 Produce, at the folder root:
@@ -109,7 +109,7 @@ Produce, at the folder root:
 ## Step 5: Report + close
 
 Write a completion report to
-`/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/source/delegation_report.md`:
+`~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/source/delegation_report.md`:
 chunks total (7) / passed first try / requeued (how many rounds) / hand-written after
 exhausting retries.
 

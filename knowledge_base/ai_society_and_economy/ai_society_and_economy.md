@@ -2,6 +2,12 @@
 
 Research on **AI's impact on work, learning, organizational design, and economic productivity** — covering skill formation, workforce restructuring, and AI-vs-human comparisons in professional domains.
 
+## Articles
+
+- [[../../media/2026-10-31-ai-first-companies/article|Which companies actually run on AI agents, what did they keep humans for, and what happened to the ones that declared it first]] — the 2023 to 2026 AI-first declarations sorted into three rungs (hiring rules, a named function replaced, agents running operations), one founder self-report as the running example, the four gates every account keeps for people, independent benchmarks and labour data, and what each company said a year later.
+
+- [[../../media/2026-11-01-ai-assistant-types/article|Which kind of AI assistant are you looking at, who leads it, and what will it cost and change]] — nineteen types of AI assistant sorted by who talks to it, what it holds and what it may do, the leader of each by disclosed scale with its measure labelled claim, estimate or independent, one 200-person company's monthly bill per type from the public rate cards, independent evidence against vendor claims type by type, and a nineteen-block review (use case, implementation, segment, domain, impact, pricing).
+
 ## Papers
 
 - [[81kEconomicsOfAI/summary]] — Anthropic survey of 81k Claude users finds job-threat anxiety scales with AI task exposure; scope expansion (48%) outpaces speed gains (40%), with a U-shaped anxiety-speedup curve.

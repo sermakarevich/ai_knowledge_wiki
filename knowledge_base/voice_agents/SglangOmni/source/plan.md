@@ -1,7 +1,7 @@
 # Plan — sgl-project/sglang-omni
 
 Source: https://github.com/sgl-project/sglang-omni (kind: repo, fetched 2026-09-22T14:41:23.610024+00:00 via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/SglangOmni
+Paper dir: ~/ai/knowledge/research/SglangOmni
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

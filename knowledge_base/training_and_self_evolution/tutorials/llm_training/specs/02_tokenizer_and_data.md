@@ -1,6 +1,6 @@
 # Task: chapter 02 — Tokenizer and pre-training data (BPE training, streaming FineWeb-Edu, packing into blocks)
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_concepts.md` first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_concepts.md` first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 A model from scratch needs (1) a tokenizer — we train our own 32k BPE (Byte-Pair Encoding) on a

@@ -1,7 +1,7 @@
 # Task: chapter 13 — Evaluation deep dive, the final scoreboard analysis, and a production checklist
 
 Read `specs/COMMON.md`, `index.md`, ALL chapters 00–12 and `project/runs/scoreboard.md` first
-(cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`). Research: `specs/research/models_eval_papers.md` Part 3.
+(cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`). Research: `specs/research/models_eval_papers.md` Part 3.
 
 ## Problem
 Every earlier chapter trusted one LLM judge and one 40-question set. This chapter checks how much to

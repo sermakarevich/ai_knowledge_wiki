@@ -2,7 +2,7 @@
 
 Read: `index.md`, `specs/COMMON.md`, `project/runs/00_findings.md`, `project/justfile`,
 `project/src/evals_tutorial/llm.py` (skim for the cache design), and — for style only — the first 120
-lines of `../rag/00_setup.md`. Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+lines of `../rag/00_setup.md`. Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Chapter 00's code exists (previous task); the chapter that explains it does not.

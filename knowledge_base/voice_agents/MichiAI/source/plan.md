@@ -1,7 +1,7 @@
 # Plan — KetsuiLabs/MichiAI
 
 Source: https://github.com/KetsuiLabs/MichiAI (repo → Codebase)
-Paper dir: /Users/sergii/.ai/knowledge/research/MichiAI
+Paper dir: ~/ai/knowledge/research/MichiAI
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

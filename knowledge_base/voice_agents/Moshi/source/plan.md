@@ -1,7 +1,7 @@
 # Plan — kyutai-labs/moshi
 
 Source: https://github.com/kyutai-labs/moshi (repo → Codebase)
-Paper dir: /Users/sergii/.ai/knowledge/research/Moshi
+Paper dir: ~/ai/knowledge/research/Moshi
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

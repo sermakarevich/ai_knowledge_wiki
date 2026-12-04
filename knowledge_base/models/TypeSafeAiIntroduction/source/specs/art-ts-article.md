@@ -2,18 +2,18 @@
 
 ## Problem
 
-`/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction/` holds 23 wiki
+`~/ai/knowledge/research/TypeSafeAiIntroduction/` holds 23 wiki
 pages of dense technical material. Nobody outside ML will read it. We need a
 single article that explains in simple words what TypeSafe is, how it works,
 and what is inside.
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+Work dir: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 Read `summary.md`, `digest.md`, and skim `wiki/` pages as needed (never
 `source/topics/`, never the web).
 
-Write `/Users/sergii/.ai/knowledge/articles/typesafe-system-one-explained.md`:
+Write `~/ai/knowledge/articles/typesafe-system-one-explained.md`:
 
 - Audience: a smart non-engineer. Every piece of jargon (state, primitive,
   confidence, probability distribution, context-rot) gets a one-line plain
@@ -34,7 +34,7 @@ Write `/Users/sergii/.ai/knowledge/articles/typesafe-system-one-explained.md`:
 ## Tests
 
 ```bash
-f=/Users/sergii/.ai/knowledge/articles/typesafe-system-one-explained.md
+f=~/ai/knowledge/articles/typesafe-system-one-explained.md
 test -s "$f"; wc -l "$f"; grep -ciE "delve|tapestry|crucial|game-changer|deep dive|evolving landscape|not just" "$f"
 ```
 
@@ -50,5 +50,5 @@ File exists, 80–150 lines, banned-phrase count is 0.
 
 - WRITE ONLY the article file. Read-only everywhere else. Do not touch the
   TypeSafeAiIntroduction folder at all.
-- cwd: `/Users/sergii/.ai`.
+- cwd: `~/ai`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

@@ -1,7 +1,7 @@
 # Plan — Human-AI Experience in Integrated Development Environments: A Systematic Literature Review
 
 Source: https://arxiv.org/abs/2503.06195v3
-Run chunks: /Users/sergii/.fleet/workflows/summarise/wfr-cr1pzijv/chunks.json (13 chunks, titles/slugs only — bodies belong to later workers)
+Run chunks: ~/.fleet/workflows/summarise/wfr-cr1pzijv/chunks.json (13 chunks, titles/slugs only — bodies belong to later workers)
 
 | Chunk slug | Planned wiki page | Covers (one line, inferred from chunk title only) |
 |---|---|---|

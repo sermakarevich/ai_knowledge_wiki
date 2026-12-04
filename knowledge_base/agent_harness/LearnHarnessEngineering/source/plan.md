@@ -1,7 +1,7 @@
 # Source plan — Welcome to Learn Harness Engineering | Learn Harness Engineering
 
 Source: https://walkinglabs.github.io/learn-harness-engineering/en/ (article, fetched 2026-09-18)
-Paper dir: /Users/sergii/.ai/knowledge/research/LearnHarnessEngineering
+Paper dir: ~/ai/knowledge/research/LearnHarnessEngineering
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

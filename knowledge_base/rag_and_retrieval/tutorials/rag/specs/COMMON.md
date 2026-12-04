@@ -1,7 +1,7 @@
 # COMMON rules for every task of the `rag` tutorial (read fully before starting)
 
 You are writing one chapter of a tutorial in a knowledge base. The cwd is
-`/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag` (a folder inside the git repo `~/.ai`).
+`~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag` (a folder inside the git repo `~/ai`).
 **Read `index.md` first** — it is the contract (settings, ports, models, corpus, scoreboard columns)
 and must not be changed except where a spec explicitly says so. Read the previous chapters
 (`0N_*.md`) and the code they added before writing yours: every chapter builds on the previous ones
@@ -94,6 +94,6 @@ the package wins — say so in the chapter.
    auto-sync job also commits here every minute; leave their files alone. If auto-sync already
    committed some of your files, that is fine — commit whatever remains.
 4. Verify: `git show HEAD:knowledge/research_topics/rag_and_retrieval/tutorials/rag/<chapter file> | grep -c "What you will learn"` ≥ 1
-   (paths in `git show` are relative to the repo root `~/.ai`).
+   (paths in `git show` are relative to the repo root `~/ai`).
 5. `bd close <your-id> --reason "<one-line summary with the key scoreboard numbers>"`. Close only
    your task. Do not run `fleet serve restart` / `fleet run`. Do not create new fleet tasks.

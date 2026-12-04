@@ -1,0 +1,43 @@
+# Understanding Transformers and Attention Mechanisms: An Introduction for Applied Mathematicians
+
+**Paper:** [Understanding Transformers and Attention Mechanisms: An Introduction for Applied Mathematicians](https://arxiv.org/pdf/2604.00965) — arXiv, 1 Apr 2026
+
+## Human Readable TL;DR
+
+This paper explains how modern computer programs that read and write text work on the inside. It shows how written language is turned into numbers that a computer can process, and how the program decides which earlier words matter most when choosing the next word. It then walks through the full building blocks of these programs, including how they handle word order, how they build answers one step at a time, and how different versions are suited to different jobs. Finally, it describes clever ways to reuse past work so these programs run faster and need less memory.
+
+## TL;DR
+
+This paper gives a mathematically grounded introduction to the Transformer, aimed at applied mathematicians, covering tokenization and learned embeddings, the general query-key-value attention mechanism with the scaled-exponential kernel and softmax normalization, multi-head attention, and the full encoder-decoder architecture with feed-forward sublayers, skip connections, layer normalization, causal masking, and cross-attention, including encoder-only (BERT) and decoder-only (GPT) variants with pretraining and fine-tuning. It then analyzes inference efficiency, showing how KV caching turns repeated generation from cubic into quadratic total cost at a large memory price, and how Grouped Query Attention, Multi-Query Attention, and Multi-Head Latent Attention reduce that cost through shared key-value heads or a shared low-rank latent cache with merged projections. It gives explicit storage formulas and model examples (Llama 3 70B, Gemma 3 27B, DeepSeek V2) and explains why rotary positional embeddings break the exact equivalence between latent attention and standard attention, motivating the decoupled non-latent RoPE workaround and approximate conversion methods such as TransMLA.
+
+---
+
+## Problem & Motivation
+
+The paper addresses the gap between the central role Transformers play in modern language models and the lack of an accessible mathematical description for readers outside machine learning, in particular applied mathematicians. It was written as an introductory presentation for the IPAM Research Collaboration Workshop on Randomized Numerical Linear Algebra, in a project on randomization in Transformer models, and therefore emphasizes precise definitions, dimensions, and formulas over implementation detail. The motivation is both pedagogical and practical: attention layers dominate both modeling power and inference cost, so understanding how text becomes vectors, how query-key-value interactions encode relations between positions, and how caching and compression change the compute-memory trade-off is essential before any work on faster or randomized variants can begin.
+
+## Main Original Ideas
+
+1. **Tokenization and embedding as vectorization of text.** The paper presents text processing as splitting text into successive substrings called tokens from a fixed vocabulary, mapping them to indices, and then to rows of a learned embedding matrix, with vocabulary size and embedding dimension governing the trade-off between semantic detail and memory cost, enriched where needed by positional or feature information.
+
+2. **Attention as a differentiable database lookup.** The paper formalizes an attention layer as a set of key-value pairs queried by an input vector, where learned linear projections produce queries, keys, and values, a pairwise kernel gives an attention-score matrix, row-sum normalization gives attention weights as a distribution over key-value positions, and the output is the corresponding weighted sum of values, with the scaled-exponential kernel yielding the familiar softmax form.
+
+3. **Multi-head attention with learned output mixing.** The paper shows how running several attention heads in parallel on the same inputs, each with its own projections and a common per-head output dimension, and then concatenating the head outputs through a learned output matrix lets the model capture several types of relations at once.
+
+4. **Encoder-decoder architecture with normalization, residuals, masking, and variants.** The paper assembles full Transformer layers from multi-head self-attention, position-wise feed-forward sublayers with ReLU-family or gated nonlinearities, skip connections, and layer normalization in post-layer, pre-layer, and RMS forms, then adds masked causal self-attention that hides future tokens and encoder-fed cross-attention in the decoder, unifying encoder-only models for classification and extraction and decoder-only models for generation under a pretrain-then-fine-tune paradigm and noting the extension to shared text-image embedding spaces in multimodal models.
+
+5. **KV caching and Grouped Query Attention for efficient generation.** The paper analyzes generation as a stream where recomputing all projections at each step is cubic in the number of tokens while storing and reusing key and value vectors gives linear per-token cost at a memory cost proportional to layers, heads, context length, and dimension, and presents Grouped Query Attention, with Multi-Query Attention as its single-key-value-head limit, as the standard way to shrink that cache by sharing key-value heads across query heads.
+
+6. **Multi-Head Latent Attention with merged projections.** The paper develops the DeepSeek latent-attention construction in which queries come from a low-rank latent space and keys and values for all heads come from a single shared low-rank latent embedding, so only one latent vector per token is cached and small latent-to-head and latent-to-output projections can be merged, giving explicit parameter and cache counts that show large savings over standard multi-head attention.
+
+## Key Findings
+
+The paper shows that the whole standard pipeline, from vocabulary and embedding matrix through kernel-based attention weights to stacked encoder and decoder layers, can be written compactly with consistent matrix dimensions, making the sources of cost transparent: attention itself scales with the product of query and key-value lengths times the projection dimensions, uncached generation scales cubically with context length, and caching restores linear per-token time while creating a memory bottleneck proportional to twice the number of layers times heads times context length times dimension. It demonstrates with formulas and tables that sharing key-value heads and moving to a shared latent cache substantially reduce both stored weights and cached vectors, illustrated by Llama 3 70B and Gemma 3 27B as grouped-query models and DeepSeek V2 as a latent-attention mixture-of-experts model. A central technical finding is that without positional embeddings latent attention is exactly equivalent to a grouped-query or multi-head model through its low-rank factorizations, but that applying rotary positional codes after key construction inserts a position-dependent rotation between the query and key projections that prevents merging and forces repeated position handling, so the practical latent variant appends a separate non-latent positional path that preserves the efficiency gain at the price of exact equivalence.
+
+## Suggestions & Future Directions
+
+The paper itself is introductory and does not propose a new method, but it points toward cost-reduction methods as the active direction, including KV caching, grouped and multi-query sharing, and latent attention, along with approximate conversion of pretrained grouped-query and multi-head models into latent form such as TransMLA so existing models can reuse DeepSeek-style savings. Its framing for the randomized numerical linear algebra workshop implies that the explicit low-rank factorizations, kernel structure, and large matrix products in attention are natural targets for randomization and further compression. The discussion of pre-layer versus post-layer normalization, RMS normalization, gated feed-forward variants, and shared text-image spaces further suggests continued architectural tuning around the same attention core rather than a departure from it.
+
+## Authors & Institutions
+
+The paper is authored by Michel Fabrice Serret, affiliated with the Paul Scherrer Institute, and was issued as arXiv:2604.00965v1 in the mathematics numerical analysis category. It was prepared as supporting material for the IPAM Research Collaboration Workshop on Randomized Numerical Linear Algebra, within the project on randomization in Transformer models.

@@ -2,7 +2,7 @@
 
 Read: `index.md`, `specs/COMMON.md`, `project/runs/02_findings.md`, `project/src/evals_tutorial/helpdesk.py`
 and `tickets.py` (for code excerpts), the two prompt files, and — for style only — `00_setup.md`.
-Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The SUT and the ticket set exist (previous task); the chapter explaining them does not.

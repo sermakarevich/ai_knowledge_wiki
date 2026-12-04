@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2407.08958v1
 Kind: pdf
 Fetched: 2026-09-23T21:18:13.561503+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                                     Towards Practical and Useful Automated Program Repair

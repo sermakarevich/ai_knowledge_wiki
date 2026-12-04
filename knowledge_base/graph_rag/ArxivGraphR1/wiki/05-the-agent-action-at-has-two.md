@@ -1,0 +1,102 @@
+> [[../index|Wiki]] | [[../summary|Summary]] | [[../digest|Digest]]
+# The Agent Action Has Two Compositional Forms
+**In one sentence:** At each step the Graph-R1 agent first thinks and then either continues (query generation + graph retrieval) or terminates (answering), with the joint action log-likelihood, hierarchical step-wise policy, state definition, and dual-path hypergraph retrieval with reciprocal-rank fusion formalized in Eq. (5)–(9).
+## Key points
+- The agent action has two compositional forms: a continue branch (query generation and graph retrieval) versus a terminate branch (answering), selected after a thinking step.
+- The joint action log-likelihood `log π(at | st)` is defined piecewise in Eq. (5): continue adds `log GH + log π(αt|...) + log π(athink|st)`, while terminate adds `log π(aans|...) + log π(athink|st)`.
+- The agent state at step `t` is the full history `st = (s1, a1, ..., at−1)` with `s1` initialized from input query `q`, and the final answer `yq ∼ aans_T` is produced when termination action `aT` is issued at total steps `T`.
+- The step-wise policy is factorized hierarchically in Eq. (6) as `πθ(athink_t, αt, aout_t | st) = πθ(aout_t | αt, athink_t, st) · πθ(αt | athink_t, st) · πθ(athink_t | st)`, with composition indicator `αt ∈ {(query, retrieve), (answer)}`.
+- Each reasoning step generates a structured output of (i) thinking reflection `athink_t` summarizing state and knowledge gaps, (ii) composition indicator `αt`, and (iii) content output `aout_t` that is either a retrieval query or a final answer.
+- Entity-based hyperedge retrieval (Eq. 7) ranks entities by `sim(ϕ(Vaquery_t), ϕ(v))` to get top-`kV` set `RV`, then collects all hyperedges `FV* = {(eH, VeH) | vi ∈ VeH}` touching any retrieved entity.
+- Direct hyperedge retrieval (Eq. 8) ranks hyperedges by `sim(ϕ(aquery_t), ϕ(eH))` to get top-`kH` set `RH`, collecting facts `FH* = {(ei, Vei)}`; the two paths are merged by reciprocal-rank fusion in Eq. (9) as `Score(f) = 1/rV + 1/rH` with top-`k` facts `aret_t` returned.
+- Proposition 1 claims graph-structured knowledge boosts agent accuracy via richer representation, with quantitative evidence deferred to Section 5.2 and qualitative proofs to Appendix B.1.
+---
+## Two action branches and joint log-likelihood
+**Covers:** Eq. (5); Thinking → continue vs. terminate
+
+> "The agent action at has two compositional forms, and the joint action log-likelihood log π(at | st) is defined as:"
+
+| Branch | Condition | Log-likelihood |
+|---|---|---|
+| Continue | `athink_t → continue` | `log GH(at\|st, ...) + log π(αt\|st, athink_t) + log π(athink_t\|st)` |
+| Terminate | `athink_t → terminate` | `log π(aans_t\|st, athink_t) + log π(athink_t\|st)` |
+
+> "where, at each step, the agent first performs Thinking, and then chooses between continuing reasoning (Query Generation and Graph Retrieval) or terminating via Answering."
+
+## Agent state space and target
+**Covers:** State `st ∈ S`; termination `aT`; answer `yq`
+
+> "At each step t, the state st ∈ S is defined as st = (s1, a1, . . . , at−1 ), with s1 initialized from the input query q."
+
+> "Once a termination action aT is issued, the agent reaches final state sT , where T is the total number of reasoning steps, and an answer yq ∼ aans_T is produced to address q."
+
+## Proposition 1
+**Covers:** Proposition 1 + proof pointer
+
+> "Proposition 1. Graph-structured knowledge boosts agent accuracy by richer representation."
+
+> "Proof. We provide quantitative experimental results in Section 5.2 and qualitative proofs in Appendix B.1."
+
+## Step-wise reasoning policy (Section 4.2)
+**Covers:** Sec. 4.2 Reasoning via Multi-turn Graph Interaction; Eq. (6); Table 1 prompt
+
+> "We model reasoning as a multi-turn interaction between an agent πθ and a hypergraph GH. We first define the step-wise policy πθ(· | st) prompted by Table 1, then describe how to retrieve knowledge GH(aret_t | ·, aquery_t), and finally present the objective to optimize P(yq | ·)."
+
+Structured output per step `t`:
+
+| Component | Symbol | Role in chunk |
+|---|---|---|
+| Thinking reflection | `athink_t` | Summarizes current state, highlights knowledge gaps; assesses sufficiency; balances exploration vs. termination |
+| Composition indicator | `αt ∈ {(query, retrieve), (answer)}` | Determines sub-action structure |
+| Content output | `aout_t` | Either a retrieval query `aquery_t` advancing retrieval or a direct answer `aans_t` |
+
+Factorization (Eq. 6):
+
+```text
+πθ(athink_t, αt, aout_t | st) = πθ(aout_t | αt, athink_t, st) · πθ(αt | athink_t, st) · πθ(athink_t | st)
+```
+
+> "which encourages three aligned behaviors: generating reflections athink_t that assess knowledge sufficiency, selecting αt to balance exploration and termination, and producing aout_t that advances retrieval aquery_t or yields a direct answer aans_t."
+
+## Hypergraph retrieval: dual-path interaction and fusion
+**Covers:** Eq. (7)–(9); entity-based, direct, and reciprocal-rank fusion
+
+> "Given a query aquery_t generated by the reasoning LLM, we retrieve relevant knowledge aret_t from the hypergraph GH = (V, EH) through a dual-path interaction process: entity-based retrieval and direct hyperedge retrieval. The resulting n-ary relational facts are then aggregated via rank-based fusion to support downstream reasoning."
+
+### (i) Entity-based hyperedge retrieval — Eq. (7)
+
+```text
+RV(aquery_t) = argmax^kV sim(ϕ(Vaquery_t), ϕ(v)), v ∈ V
+FV* = {(eH, VeH) | vi ∈ VeH, eH ∈ EH}, vi ∈ RV
+```
+
+| Symbol | Meaning in chunk |
+|---|---|
+| `ϕ(Vaquery_t)` | Aggregated embedding of entities extracted from `aquery_t` |
+| `ϕ(v)` | Entity embedding |
+| `kV` | Number of retrieved entities |
+| `VeH` | Entity set of hyperedge `eH` |
+
+### (ii) Direct hyperedge retrieval — Eq. (8)
+
+```text
+RH(aquery_t) = argmax^kH sim(ϕ(aquery_t), ϕ(eH)), eH ∈ EH
+FH* = {(ei, Vei) | Vei ⊆ V}, ei ∈ RH
+```
+
+| Symbol | Meaning in chunk |
+|---|---|
+| `ϕ(aquery_t)` | Query embedding |
+| `ϕ(eH)` | Hyperedge embedding |
+| `kH` | Number of retrieved hyperedges |
+| `Vei` | Entity set of hyperedge `ei` |
+
+### (iii) Fusion via reciprocal rank aggregation — Eq. (9)
+
+```text
+aret_t = F*(aquery_t) = Top-k(FV* ∪ FH*), Score(f) = 1/rV + 1/rH
+```
+
+> "where rV and rH are the ranks of n-ary relational fact f in FV* and FH* respectively (set to ∞ if absent), and k is the number of retrieved facts aret_t returned to the agent."
+
+**Covers:** chunk 05-the-agent-action-at-has-two (Eq. 5–9, Sec. 4.2 start, Proposition 1; trailing lines 102–108 are a garbled figure legend fragment comparing R1 / R1-Searcher / Search-R1 / Graph-R1 at 1.5B, 3B, 7B against NaiveGeneration / StandardRAG / HyperGraphRAG with GPT-4o-mini, not a claim used above)

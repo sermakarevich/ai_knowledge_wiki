@@ -1,6 +1,6 @@
 # Task: chapter 09 — LlamaIndex: the RAG-first framework (node parsers, auto-merging, fusion, sub-questions, RAPTOR, evaluators)
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–08 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–08 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 Research: `specs/research/frameworks.md` (LlamaIndex section; installed version wins).
 
 ## Problem

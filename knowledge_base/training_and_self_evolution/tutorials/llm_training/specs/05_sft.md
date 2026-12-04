@@ -1,6 +1,6 @@
 # Task: chapter 05 — SFT (Supervised Fine-Tuning): chat template, SmolTalk, TRL SFTTrainer, before/after
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–04 first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–04 first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 `tiny-qwen35-110m-base` (04) completes text; it does not follow instructions. SFT teaches the

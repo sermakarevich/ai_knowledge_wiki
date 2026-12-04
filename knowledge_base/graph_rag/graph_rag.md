@@ -26,6 +26,13 @@ Curated source list: [[GraphRAGTop10Materials/index|GraphRAG Top 10 Materials]].
 - [[ArxivSAGEGraphMemory/summary]] — SAGE trains a policy-based graph writer and a structure-aware GFM reader in alternating RL rounds, reaching strong zero-shot multi-hop retrieval transfer though it still trails purpose-built long-term-memory systems on specialized benchmarks.
 - [[ArxivMemGraphRAG/summary]] — MemGraphRAG fixes GraphRAG's isolated chunk-level extraction with a persistent Three-Layer Global Memory and a three-agent society (Extraction, Conflict Detection, Resolution), achieving the best average accuracy and lowest retrieval latency across five benchmarks.
 - [[ArxivGraphPlanner/summary]] — GraphPlanner routes multi-agent LLM workflows via a graph-memory-augmented RL policy that jointly picks role and backbone LLM at each step, beating single- and multi-round routers while generalizing to unseen tasks and models.
+- [[LazyGraphRAG/summary]] — Defers expensive LLM work until query time over a cheap concept graph, matching or beating GraphRAG quality at far lower cost.
+- [[ArxivTopoGraphRAGBench/summary]] — Benchmark of 2,024 questions over 201 long multimodal documents tests whether GraphRAG systems recover scattered evidence links.
+- [[ArxivWildGraphBench/summary]] — Benchmarks GraphRAG on messy web sources cited by Wikipedia, with single-fact, multi-fact, and overview questions testing cross-page linking.
+- [[ArxivHippoRAG2/summary]] — HippoRAG 2 organizes text into facts and passages, filters relevant facts per query, then searches the graph, beating strong lookup on simple, narrative, and multi-hop QA.
+- [[ArxivDoWeStillNeedGraphRAG/summary]] — Agentic multi-round search narrows dense RAG's gap to GraphRAG on simple factual QA, but explicit graphs still win for complex multi-hop reasoning.
+- [[ArxivWhenToUseGraphsInRAG/summary]] — Plain search suffices for simple fact lookups, while graph-organized retrieval pays off for complex reasoning, summarization, and faithful creative generation despite higher cost.
+- [[ArxivGraphR1/summary]] — Graph-R1 organizes facts as a hypergraph and trains a small agent via RL to iteratively query, retrieve, and answer multi-hop questions.
 
 ## Collections
 - [[GraphRAGTop10Materials/index]] — curated top-10 foundational materials (papers, benchmarks, frameworks, production write-ups), 2026-08-20.
@@ -35,3 +42,7 @@ Curated source list: [[GraphRAGTop10Materials/index|GraphRAG Top 10 Materials]].
 
 - [[tutorials/graph_rag/index|graph_rag]] — Graph RAG from zero: ingest unknown documents, let an LLM discover the schema and extract entities/relationships, insert them into Neo4j with proper labels/relationship types/properties, embed, retrieve (local and global search), keep the graph updated.
 - [[tutorials/neo4j/index|neo4j]] — Neo4j graph database from zero: Docker setup, core concepts (nodes, relationships, Cypher), inserting data, basic and advanced queries, Python driver patterns.
+
+## Articles
+
+- [[../../media/2026-10-17-graph-rag/article|2026-10-17 — Should we put a knowledge graph under our RAG, and what will it cost to keep it true?]] — hierarchical article on one measured reference build (the graph_rag tutorial) plus the RAG tutorial's LightRAG/RAPTOR experiment and the 2025–2026 benchmarks; index at [[../../media/2026-10-17-graph-rag/index|media/2026-10-17-graph-rag/index]].

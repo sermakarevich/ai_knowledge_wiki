@@ -5,7 +5,7 @@ description: Iain McGilchrist argues the brain's two hemispheres embody rival mo
 generated: { by: claude/claude-sonnet-5, at: 2026-08-02T09:59:14Z }
 sources:
   - id: original
-    resource: /Users/sergii/Downloads/the-master-and-his-emissary-the-divided-brain-and-the-making-of-the-western-world-original-retailnbsped-030014878x-9780300148787.pdf
+    resource: ~/Downloads/the-master-and-his-emissary-the-divided-brain-and-the-making-of-the-western-world-original-retailnbsped-030014878x-9780300148787.pdf
   - id: local-copy
     resource: source/the-master-and-his-emissary.pdf
 tags: [neuroscience, philosophy-of-mind, cultural-history, hemispheric-specialization, western-civilization]

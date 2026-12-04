@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2503.06195v3
 Kind: pdf
 Fetched: 2026-09-23T19:53:00.497123+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          Noname manuscript No.

@@ -1,6 +1,6 @@
 # Task: chapter 05 — normalization and the residual stream
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_*.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_*.md` (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch05_norm_residual.py`
 - `LayerNorm` and `RMSNorm` from scratch (RMSNorm: `x / sqrt(mean(x²) + eps) * weight`; Qwen variant uses `(1 + weight)`? — check `Qwen3_5RMSNorm` in transformers 5.16 and implement both `weight` and `1 + weight` conventions; document which Qwen3 vs Qwen3.5 uses). Tests vs `torch.nn.LayerNorm`, `torch.nn.RMSNorm`, and `Qwen3RMSNorm` / `Qwen3_5RMSNorm` with copied weights.

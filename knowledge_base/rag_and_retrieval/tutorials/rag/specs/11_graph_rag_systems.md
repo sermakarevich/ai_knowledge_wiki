@@ -1,6 +1,6 @@
 # Task: chapter 11 — Graph and hierarchical RAG: LightRAG and RAPTOR on our corpus
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–10 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–10 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 Research: `specs/research/systems_and_infra.md` (LightRAG), `models_eval_papers.md` Part 5 (RAPTOR,
 GraphRAG, LightRAG, HippoRAG notes). Also skim `../graph_rag/index.md` — that tutorial builds a
 Neo4j-based Graph RAG by hand; here we use the ready-made open-source systems and *measure* them.

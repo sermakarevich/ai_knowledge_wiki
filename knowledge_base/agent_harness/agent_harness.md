@@ -13,8 +13,10 @@ Research on the **harness** — the deterministic scaffolding around an LLM that
 - [[BuildingEffectiveAICodingAgents]] — OPENDEV: open-source terminal coding agent with 5-layer safety, adaptive context compaction, multi-model routing.
 - [[ClaudeManagedAgents]] — Anthropic's production platform abstracts agent infrastructure; 10x faster deployment with self-evaluation loops.
 - [[ExternalizationInLLMAgents]] / [[ExternalizationInLLMAgents/summary]] — Survey: agent progress comes from externalizing memory, skills, and protocols into persistent runtime.
+- [[FreehandTheBitterLessonComesToAgentHarnesses/summary]] — Minimal harness (work tool, own history, time/cost counter) beats heavy scaffolding for frontier models; scaffolding helps weak models and holds strong ones back.
 - [[HermesAgent/summary]] — Nous Research's self-hosted, provider-agnostic personal agent: ~54 tools, SQLite+FTS5 session store, plugin/skill extensibility, 200+ models via OpenRouter, MIT-licensed.
 - [[HowMuchLlmDoesASelfRevisingAgentActuallyNeed]] — Decomposing agent competence shows explicit world-model planning matters most; LLM's marginal contribution is small.
+- [[LettingModelsManageTheirOwnContextWhereWeStand/summary]] — Lets the model itself decide when and what to compact instead of fixed harness rules; survey of where context self-management stands.
 - [[MetaHarness/summary]] — Outer-loop harness optimization: a coding-agent proposer gets full filesystem access to prior harnesses' source, scores, and raw execution traces (up to 10M tokens) and rewrites harness code; +7.7pp over ACE on text classification, +4.7pp on IMO-level math, #1 Haiku 4.5 harness on TerminalBench-2.
 - [[MtaAgentOpenRecipeForMultimodalDeepSearchAgents/summary]] — Open 32B agent trained on 21K multimodal multi-hop trajectories; beats GPT-5 and Gemini-2.5-Pro.
 - [[NativeEvolution/summary]] — Agents spontaneously explore and distill "World Knowledge" docs with no reward; ~20% accuracy gains with cross-model transfer.
@@ -75,7 +77,14 @@ Research on the **harness** — the deterministic scaffolding around an LLM that
 - [[PipecatLivekitTurn/summary]] — Drop-in Pipecat analyzer wrapping LiveKit's cloud end-of-turn detector for multilingual voice agents, outperforming SmartTurn outside English.
 - [[Pipeline/summary]] — AI phone-office for solo US plumbers — call answering, booking intake, owner follow-up. Phase 1 scaffold with voice benchmark harness; live-credential decisions open.
 
+## Research
+
+- [[../../media/2026-10-31-agent-harnesses/article|Agent harnesses: what forty products do between the prompt and the model]] — 44 coding-agent harnesses in six families compared on the loop and first request, edit tool, context and memory, subagents, structured output and headless use, permissions and hooks, cost and observability; one failing test measured under Claude Code, OpenCode, Hermes and pi (first request 1,641 to 23,539 tokens, delegation 1.9x and 5.5x), Terminal-Bench with the model held fixed (18.4 points between harnesses), 44 product bullets and a decision guide.
+
 ## Tutorials
 
 - [[tutorials/beads/index|beads]] — Beads from zero: a lightweight, dependency-aware issue tracker (embedded Dolt SQL database) for AI coding agents, CLI-first with `--json` for scripting, plus fleet integration.
 - [[tutorials/mcp/index|mcp]] — Model Context Protocol (MCP): a weather server and a client.
+
+## Articles
+- [[../../media/2026-12-04-dec-priority-papers/index|December 2026 priority papers (2026-12-04)]] — 21 papers on self-improving memory, agentic RAG, lighter harnesses and cheaper training, each with its distilled wiki summary.

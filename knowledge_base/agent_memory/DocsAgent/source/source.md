@@ -4,7 +4,7 @@ Source: https://github.com/docsagent/docsagent
 Kind: repo
 Fetched: 2026-09-26T13:44:47.542354+00:00
 Tool: git-clone
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/agent_memory/research/AgentBrain
+Research-Target: ~/ai/knowledge/research_topics/agent_memory/research/AgentBrain
 Topic: agent_memory
 
 # docsagent/docsagent

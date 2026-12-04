@@ -1,7 +1,7 @@
 # Plan — Endpoint Anticipation for Low-Latency Spoken Dialogue
 
 Source: https://arxiv.org/abs/2606.13450 (pdf → Paper)
-Paper dir: /Users/sergii/.ai/knowledge/research/EndpointAnticipationForLowLatencySpokenDialogue
+Paper dir: ~/ai/knowledge/research/EndpointAnticipationForLowLatencySpokenDialogue
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

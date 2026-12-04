@@ -3,7 +3,7 @@
 This is the ONLY validation step in the whole pipeline. You are a Claude worker running
 headless. Follow this spec fully; it is self-contained.
 
-Folder: `/Users/sergii/.ai/knowledge/research/MarkTechPostPromptLoopGraph/`
+Folder: `~/ai/knowledge/research/MarkTechPostPromptLoopGraph/`
 
 Source: MarkTechPost article "Prompt Engineering vs Loop Engineering vs Graph Engineering:
 What Changes at Each Layer" by Asif Razzaq, 2026-07-29.
@@ -61,7 +61,7 @@ suffix) to get its attempt count.
   chunk's own `NN-extract.md` spec file. Do not requeue it.
 
 If any retries were created this round: create ONE successor finalize bead depending on all
-of them (same spec file, `--cwd /Users/sergii/.ai --coder claude --model sonnet -p 1 -t
+of them (same spec file, `--cwd ~/ai --coder claude --model sonnet -p 1 -t
 task`), close your own bead with reason `"rearmed as <new-id>: N chunk(s) requeued"`, and
 stop. If every bad chunk was handled by hand-writing (nothing requeued), continue to Step 4 in
 this same run.
@@ -100,13 +100,13 @@ spot-check quality:
   subsection for Sergii's AI/ML engineering and agentic-systems context, What this changes,
   Verdict ending in adopt/trial/watch/skip). Target 60-90 lines given the short source — do
   not pad.
-- `connections.md` — read `/Users/sergii/.ai/knowledge/research_topics/index.md` and check
-  `/Users/sergii/.ai/knowledge/research/` for related entries. Several directly relevant candidates are
-  already known to exist: `/Users/sergii/.ai/knowledge/research/TuringPostIsGraphEngineeringReal/`,
-  `/Users/sergii/.ai/knowledge/research/GraphEngineeringVsLoopEngineering/`,
-  `/Users/sergii/.ai/knowledge/research/LangGraph3YearsGraphEngineering/`,
-  `/Users/sergii/.ai/knowledge/research/LoopEngineeringAnthropicPlaybook/`, and
-  `/Users/sergii/.ai/knowledge/research/LoopEngineeringClearlyExplained/` — read their `summary.md` files
+- `connections.md` — read `~/ai/knowledge/research_topics/index.md` and check
+  `~/ai/knowledge/research/` for related entries. Several directly relevant candidates are
+  already known to exist: `~/ai/knowledge/research/TuringPostIsGraphEngineeringReal/`,
+  `~/ai/knowledge/research/GraphEngineeringVsLoopEngineering/`,
+  `~/ai/knowledge/research/LangGraph3YearsGraphEngineering/`,
+  `~/ai/knowledge/research/LoopEngineeringAnthropicPlaybook/`, and
+  `~/ai/knowledge/research/LoopEngineeringClearlyExplained/` — read their `summary.md` files
   and link the ones genuinely related to this article's specific claims (same
   prompt/loop/graph layering discourse), plus any other 0-4 genuinely related entries found.
   Do not force links beyond what is genuinely related.
@@ -114,7 +114,7 @@ spot-check quality:
 ## Step 5: Report + close
 
 Write a completion report to
-`/Users/sergii/.ai/knowledge/research/MarkTechPostPromptLoopGraph/source/delegation_report.md`: chunks
+`~/ai/knowledge/research/MarkTechPostPromptLoopGraph/source/delegation_report.md`: chunks
 total (3) / passed first try / requeued (how many rounds, if any) / hand-written after
 exhausting retries (if any). Then:
 

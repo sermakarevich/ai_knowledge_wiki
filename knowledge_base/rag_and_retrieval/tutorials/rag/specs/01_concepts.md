@@ -1,7 +1,7 @@
 # Task: chapter 01 — Concepts: what RAG is, the anatomy of a RAG system, the open-source landscape, how we measure
 
 Read `specs/COMMON.md`, `index.md`, `00_setup.md` and all three files in `specs/research/` first
-(cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+(cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 
 ## Problem
 The reader needs the mental model before the experiments: why RAG exists, what its stages are, what

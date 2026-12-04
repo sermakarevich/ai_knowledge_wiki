@@ -1,7 +1,7 @@
 # Plan — Andrew Southall | What Codex Actually Delivered in Truly Analytics
 
 Source: https://southall.solutions/articles/truly-analytics-ai-development/ (article, fetched 2026-09-25 via urllib)
-Run dir: /Users/sergii/.fleet/workflows/summarise/wfr-t71rqvzl
+Run dir: ~/.fleet/workflows/summarise/wfr-t71rqvzl
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

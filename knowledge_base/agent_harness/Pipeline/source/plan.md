@@ -1,7 +1,7 @@
 # Plan — Nishal77/Pipeline
 
 Source: https://github.com/Nishal77/Pipeline (kind: repo via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/Pipeline
+Paper dir: ~/ai/knowledge/research/Pipeline
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

@@ -11,13 +11,13 @@ this model.
 
 Read this file in full (plain text, small):
 
-`/Users/sergii/.ai/knowledge/research/MarkTechPostPromptLoopGraph/source/chunks/02.txt`
+`~/ai/knowledge/research/MarkTechPostPromptLoopGraph/source/chunks/02.txt`
 
 ## Output
 
 Write the file:
 
-`/Users/sergii/.ai/knowledge/research/MarkTechPostPromptLoopGraph/wiki/02-graph-layer.md`
+`~/ai/knowledge/research/MarkTechPostPromptLoopGraph/wiki/02-graph-layer.md`
 
 If this file already exists (a retry), overwrite it completely with fresh content — do not
 append or merge with old content.

@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `index.md` ("Results table columns"), `project/runs/05a_findings.md`,
 `project/runs/05_align_dev.md`, `project/src/evals_tutorial/judge.py` (only `--help` output and
 `grep -n "^def \|^@app" …`; open a function body only when it fails), and `project/justfile` (judge
-recipes). Do NOT read research notes or chapter markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+recipes). Do NOT read research notes or chapter markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Task 05a made the judge module work and chose v1 or v2 per failure mode on `dev`. Now the frozen judges

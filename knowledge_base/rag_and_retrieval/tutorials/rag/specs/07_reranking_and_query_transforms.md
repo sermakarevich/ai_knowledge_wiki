@@ -1,6 +1,6 @@
 # Task: chapter 07 — Rerankers (cross-encoder, LLM, ColBERT) and query transforms (multi-query, HyDE, step-back, decomposition)
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–06 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–06 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 Research: `specs/research/models_eval_papers.md` Parts 2 and 5.
 
 ## Problem

@@ -1,7 +1,7 @@
 # Plan — soniqo/speech-core
 
 Source: https://github.com/soniqo/speech-core (repo → Codebase)
-Paper dir: /Users/sergii/.ai/knowledge/research/SoniqoSpeechCore
+Paper dir: ~/ai/knowledge/research/SoniqoSpeechCore
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

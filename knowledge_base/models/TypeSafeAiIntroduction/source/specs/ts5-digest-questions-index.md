@@ -3,14 +3,14 @@
 ## Problem
 
 `digest.md`, `questions.md`, and `index.md` in
-`/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction/` cover only the
+`~/ai/knowledge/research/TypeSafeAiIntroduction/` cover only the
 introduction page (`wiki/01`). After TS1–TS4 the folder holds `wiki/01`–`wiki/23`
 and the derived files are stale. This bead refreshes the three mechanical files
 (TS6 rewrites `summary.md`, TS7 `explainer.md` + `critical_thinking.md`).
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+Work dir: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 Read ONLY `wiki/01-documentation-index.md` … `wiki/23-agent-skill.md`
 (never `source/`, the topic files, or the web).
 
@@ -40,7 +40,7 @@ Read ONLY `wiki/01-documentation-index.md` … `wiki/23-agent-skill.md`
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction
+cd ~/ai/knowledge/research/TypeSafeAiIntroduction
 grep -c "^## [0-9]*\. " digest.md
 grep -c "^### Q" questions.md
 grep -c "wiki/2" index.md
@@ -59,5 +59,5 @@ index table must reference pages 20–23 (spot check the tail).
 
 - Touch ONLY `digest.md`, `questions.md`, `index.md`, `source/plan.md`. Do not
   touch `summary.md`, `explainer.md`, `critical_thinking.md`, `wiki/`, or topics.
-- cwd: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+- cwd: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

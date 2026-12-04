@@ -3,13 +3,13 @@
 ## Problem
 
 `explainer.md` and `critical_thinking.md` in
-`/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction/` cover only the
+`~/ai/knowledge/research/TypeSafeAiIntroduction/` cover only the
 introduction page. After TS1–TS6 the folder covers the whole TypeSafe docs.
 This bead refreshes both.
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+Work dir: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 Read `digest.md` plus `wiki/01-documentation-index.md` …
 `wiki/23-agent-skill.md` (never `source/`, the topic files, or the web).
 
@@ -33,7 +33,7 @@ Read `digest.md` plus `wiki/01-documentation-index.md` …
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction
+cd ~/ai/knowledge/research/TypeSafeAiIntroduction
 test -s explainer.md; test -s critical_thinking.md; grep -c "^## " explainer.md critical_thinking.md; grep -c "adopt\|trial\|watch\|skip" critical_thinking.md
 ```
 
@@ -50,5 +50,5 @@ contains one of the four calls.
 
 - Touch ONLY `explainer.md` and `critical_thinking.md`. Do not touch `wiki/`,
   `summary.md`, `digest.md`, `index.md`, `questions.md`, `source/`.
-- cwd: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+- cwd: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

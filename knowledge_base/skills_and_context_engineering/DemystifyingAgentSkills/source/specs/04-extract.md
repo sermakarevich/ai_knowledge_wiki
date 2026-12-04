@@ -14,13 +14,13 @@ logs; just re-read the inputs and write directly.
 
 Read these files in full:
 
-1. `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/source/chunks/04.txt` — the paper's
+1. `~/ai/knowledge/research/DemystifyingAgentSkills/source/chunks/04.txt` — the paper's
    Section 5 "Findings", Section 6 "Conclusion", and Section 7 "Limitations" — extracted from
    the PDF as markdown-ish text with some OCR-style ligature artifacts — read past minor glyph
    noise.
-2. `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/images/03-fig3fig4-results-page8-description.md`
-3. `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/images/04-fig3b-page9-description.md`
-4. `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/images/05-fig5-page10-description.md`
+2. `~/ai/knowledge/research/DemystifyingAgentSkills/wiki/images/03-fig3fig4-results-page8-description.md`
+3. `~/ai/knowledge/research/DemystifyingAgentSkills/wiki/images/04-fig3b-page9-description.md`
+4. `~/ai/knowledge/research/DemystifyingAgentSkills/wiki/images/05-fig5-page10-description.md`
 
    These three description files cover Figures 3, 4, and 5 (results/ablation plots), which
    belong to this section. Use them to write about the figures without seeing the images.
@@ -29,7 +29,7 @@ Read these files in full:
 
 Write the page to this exact absolute path:
 
-`/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/04-findings.md`
+`~/ai/knowledge/research/DemystifyingAgentSkills/wiki/04-findings.md`
 
 **If this file already exists (a retry), overwrite it completely.**
 

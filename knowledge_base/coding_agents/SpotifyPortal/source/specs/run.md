@@ -5,7 +5,7 @@ Spotify Engineering (Sept 2026) reports "Portal" cut their Claude Code token usa
 
 ## Fix
 This is an `ai:summary:get` order for https://engineering.atspotify.com/2026/9/portal-by-spotify-cut-my-claude-code-token-usage-by-90 . BEFORE ANYTHING ELSE run `ai show summary/get` and read the whole recipe, then follow it exactly (full wiki pipeline — NOT --fast).
-- Folder (cwd `/Users/sergii/.ai`, PascalCase, NO date prefix): `knowledge/research/SpotifyPortal/` (scaffold already exists with `source/specs/` — build the rest). If `knowledge/research/SpotifyPortal/summary.md` already exists when you start, STOP and close with reason "already exists".
+- Folder (cwd `~/ai`, PascalCase, NO date prefix): `knowledge/research/SpotifyPortal/` (scaffold already exists with `source/specs/` — build the rest). If `knowledge/research/SpotifyPortal/summary.md` already exists when you start, STOP and close with reason "already exists".
 - Capture: what Portal is, which mechanisms cut tokens (caching? compaction? routing? smaller models? — verify against the article, never invent), measured numbers, limits/caveats, transferability to other harnesses.
 - `wiki/targeted.md` answering: (1) the 90% broken down by mechanism; (2) what generalizes beyond Spotify's setup; (3) failure modes and what got worse.
 - Style: simple language, abbreviations first use. Claims vs evidence separated in critical_thinking.md.
@@ -20,4 +20,4 @@ This is an `ai:summary:get` order for https://engineering.atspotify.com/2026/9/p
 4. `bd close <your-id> --reason "Portal landed"` — only your own task.
 
 ## Scope & constraints
-- cwd `/Users/sergii/.ai`. Do NOT run `fleet serve restart` / `fleet run`. Do NOT touch other research/, tutorials/, or specs/. Web reads only. No secrets.
+- cwd `~/ai`. Do NOT run `fleet serve restart` / `fleet run`. Do NOT touch other research/, tutorials/, or specs/. Web reads only. No secrets.

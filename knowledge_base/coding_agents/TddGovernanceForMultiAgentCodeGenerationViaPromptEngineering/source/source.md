@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2604.26615v1
 Kind: pdf
 Fetched: 2026-09-23T19:54:17.641370+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                            TDD Governance for Multi-Agent Code Generation via Prompt

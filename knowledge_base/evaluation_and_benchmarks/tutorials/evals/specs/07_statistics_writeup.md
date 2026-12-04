@@ -3,7 +3,7 @@
 Read: `index.md`, `specs/COMMON.md`, `project/runs/07_findings.md`, `project/runs/07_power_table.md`,
 `project/runs/results.md`, `project/src/evals_tutorial/stats.py` (excerpts), `research/SOURCES_papers.md`
 (Miller 2024 section only), and — for style only — `06_judges_under_the_microscope.md`. Nothing else
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The stats module, the CI retrofit and the v1-vs-v2 A/B exist (previous task); the chapter does not.

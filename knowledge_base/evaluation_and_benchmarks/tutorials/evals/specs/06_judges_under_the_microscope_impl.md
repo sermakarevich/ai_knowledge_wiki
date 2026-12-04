@@ -4,7 +4,7 @@ Read ONLY `specs/COMMON.md`, `index.md`, `project/data/public/README.md`,
 `project/src/evals_tutorial/{results,llm}.py` (signatures only), `research/SOURCES_papers.md` (sections
 on LLM-as-judge: Zheng et al. 2023 MT-Bench, position/verbosity/self-preference bias, PoLL panels,
 Selene-Mini, Bradley–Terry / Chatbot Arena) and `research/SOURCES_tools.md` (entry for `evalica`).
-Do not read chapter markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+Do not read chapter markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Chapter 05 aligned judges against *our* labels. Here we test the local model as a judge against **real

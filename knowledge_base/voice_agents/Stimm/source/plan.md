@@ -2,7 +2,7 @@
 
 Source: https://github.com/stimm-ai/stimm
 Kind: repo | Type: Codebase
-Paper dir: /Users/sergii/.ai/knowledge/research/Stimm
+Paper dir: ~/ai/knowledge/research/Stimm
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

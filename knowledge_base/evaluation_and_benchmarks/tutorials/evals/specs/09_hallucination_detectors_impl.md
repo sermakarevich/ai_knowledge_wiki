@@ -4,7 +4,7 @@ Read ONLY `specs/COMMON.md`, `index.md`, `project/data/public/README.md` (RAGTru
 `project/src/evals_tutorial/{results,stats,llm}.py` (signatures), `research/SOURCES_tools.md` (entries for
 HHEM-2.1-Open, LettuceDetect, SelfCheckGPT, NLI cross-encoders) and `research/SOURCES_papers.md`
 (hallucination detection / RAGTruth section). Do not read chapter markdown
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 An LLM judge costs 20–60 s per call. Small purpose-built detectors run on CPU in milliseconds and claim

@@ -3,7 +3,7 @@
 Read: `index.md`, `specs/COMMON.md`, `project/runs/03_findings.md`, `project/data/labels/taxonomy.yaml`,
 `project/data/labels/review_answer_v1.md`, `research/SOURCES_practitioner.md` (section "Key ideas a
 tutorial must teach" only), `project/src/evals_tutorial/labels.py` (excerpts), and — for style only —
-`02_system_under_test.md`. Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+`02_system_under_test.md`. Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The traces were read, coded and labelled (previous task); the chapter teaching the method does not exist.

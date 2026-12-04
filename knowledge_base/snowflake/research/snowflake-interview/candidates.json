@@ -1,0 +1,782 @@
+{
+  "candidates": [
+    {
+      "url": "https://arxiv.org/abs/2507.11830",
+      "title": "Arctic Inference with Shift Parallelism: Fast and Efficient Open Source Inference System for Enterprise AI",
+      "kind": "paper",
+      "authors": [
+        "Samyam Rajbhandari",
+        "Mert Hidayetoglu",
+        "Aurick Qiao",
+        "Ye Wang",
+        "Juncheng Yang",
+        "Jeff Rasley",
+        "Michael Wyatt",
+        "Yuxiong He"
+      ],
+      "date": "2025-07-16",
+      "venue": "arXiv",
+      "abstract": "Inference is now the dominant AI workload, yet existing systems force trade-offs between latency, throughput, and cost. Arctic Inference, an open-source vLLM plugin from Snowflake AI Research, introduces Shift Parallelism, a dynamic parallelism strategy that adapts to real-world traffic while integrating speculative decoding, SwiftKV compute reduction, and optimized embedding inference. It achieves up to 3.4 times faster request completion, 1.75 times faster generation, and 1.6M tokens/sec per GPU for embeddings, outperforming both latency- and throughput-optimized deployments. Already powering Snowflake Cortex AI, Arctic Inference delivers state-of-the-art, cost-effective inference for enterprise AI and is now available to the community.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.07663",
+      "title": "Cortex AISQL: A Production SQL Engine for Unstructured Data",
+      "kind": "paper",
+      "authors": [
+        "Paweł Liskowski",
+        "Benjamin Han",
+        "Paritosh Aggarwal",
+        "Bowei Chen",
+        "Boxin Jiang",
+        "Nitish Jindal",
+        "Zihan Li",
+        "Aaron Lin",
+        "Kyle Schmaus",
+        "Jay Tayade",
+        "Weicheng Zhao",
+        "Anupam Datta",
+        "Nathan Wiegand",
+        "Dimitris Tsirogiannis"
+      ],
+      "date": "2025-11-10",
+      "venue": "arXiv",
+      "abstract": "Snowflake's Cortex AISQL is a production SQL engine that integrates native semantic operations directly into SQL. This integration allows users to write declarative queries that combine relational operations with semantic reasoning, enabling them to query both structured and unstructured data effortlessly. However, making semantic operations efficient at production scale poses fundamental challenges. Semantic operations are more expensive than traditional SQL operations, possess distinct latency and throughput characteristics, and their cost and selectivity are unknown during query compilation. Furthermore, existing query engines are not designed to optimize semantic operations. The AISQL query execution engine addresses these challenges through three novel techniques informed by production deployment data from Snowflake customers. First, AI-aware query optimization treats AI inference cost as a first-class optimization objective, reasoning about large language model (LLM) cost directly during query planning to achieve 2-8$\\times$ speedups. Second, adaptive model cascades reduce inference costs by routing most rows through a fast proxy model while escalating uncertain cases to a po",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2410.03960",
+      "title": "SwiftKV: Fast Prefill-Optimized Inference with Knowledge-Preserving Model Transformation",
+      "kind": "paper",
+      "authors": [
+        "Aurick Qiao",
+        "Zhewei Yao",
+        "Samyam Rajbhandari",
+        "Yuxiong He"
+      ],
+      "date": "2024-10-04",
+      "venue": "arXiv",
+      "abstract": "LLM inference for enterprise applications, such as summarization, RAG, and code-generation, typically observe much longer prompt than generations, leading to high prefill cost and response latency. We present SwiftKV, a novel model transformation and distillation procedure targeted at reducing the prefill compute (in FLOPs) of prompt tokens while preserving high generation quality. First, SwiftKV prefills later layers' KV cache using an earlier layer's output, allowing prompt tokens to skip those later layers. Second, SwiftKV employs a lightweight knowledge-preserving distillation procedure that can adapt existing LLMs with minimal accuracy impact. Third, SwiftKV can naturally incorporate KV cache compression to improve inference performance in low-memory scenarios. Our comprehensive experiments show that SwiftKV can effectively reduce prefill computation by 25-50% across several LLM families while incurring minimum quality degradation. In the end-to-end inference serving, SwiftKV realizes up to 2x higher aggregate throughput and 60% lower time per output token. It can achieve a staggering 560 TFlops/GPU of normalized inference throughput, which translates to 16K tokens/s for Llama",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2411.07763",
+      "title": "Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows",
+      "kind": "paper",
+      "authors": [
+        "Fangyu Lei",
+        "Jixuan Chen",
+        "Yuxiao Ye",
+        "Ruisheng Cao",
+        "Dongchan Shin",
+        "Hongjin Su",
+        "Zhaoqing Suo",
+        "Hongcheng Gao",
+        "Wenjing Hu",
+        "Pengcheng Yin",
+        "Victor Zhong",
+        "Caiming Xiong",
+        "Ruoxi Sun",
+        "Qian Liu",
+        "Sida Wang",
+        "Tao Yu"
+      ],
+      "date": "2024-11-12",
+      "venue": "arXiv",
+      "abstract": "Real-world enterprise text-to-SQL workflows often involve complex cloud or local data across various database systems, multiple SQL queries in various dialects, and diverse operations from data transformation to analytics. We introduce Spider 2.0, an evaluation framework comprising 632 real-world text-to-SQL workflow problems derived from enterprise-level database use cases. The databases in Spider 2.0 are sourced from real data applications, often containing over 1,000 columns and stored in local or cloud database systems such as BigQuery and Snowflake. We show that solving problems in Spider 2.0 frequently requires understanding and searching through database metadata, dialect documentation, and even project-level codebases. This challenge calls for models to interact with complex SQL workflow environments, process extremely long contexts, perform intricate reasoning, and generate multiple SQL queries with diverse operations, often exceeding 100 lines, which goes far beyond traditional text-to-SQL challenges. Our evaluations indicate that based on o1-preview, our code agent framework successfully solves only 21.3% of the tasks, compared with 91.2% on Spider 1.0 and 73.0% on BIRD.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.06229",
+      "title": "Spider 2.0-AIFunc: Extending Real-World Text-to-SQL to AI-Native SQL Workflows",
+      "kind": "paper",
+      "authors": [
+        "Tianyang Liu",
+        "Canwen Xu",
+        "Fangyu Lei",
+        "Nikki Lijing Kuang",
+        "Jixuan Chen",
+        "Tao Yu",
+        "Julian McAuley",
+        "Zhewei Yao",
+        "Yuxiong He"
+      ],
+      "date": "2026-07-07",
+      "venue": "arXiv",
+      "abstract": "Major cloud data platforms now expose large language model capabilities as native SQL functions, enabling analysts to perform classification, filtering, sentiment analysis, extraction, similarity search, and aggregation within ordinary SQL queries. Yet existing text-to-SQL benchmarks evaluate only conventional SQL and provide no signal on whether models can generate such AI-native SQL. We introduce Spider 2.0-AIFunc, a benchmark of 465 verified instances across 125 real-world databases covering six types of AI functions on the Snowflake platform. Starting from an existing enterprise text-to-SQL benchmark, we construct Spider 2.0-AIFunc through an agent-based pipeline that rewrites source tasks into AI-native form, simultaneously transforming target queries and refining natural language instructions to make the intended AI-native solution explicit and reduce ambiguity. All instances pass a multi-round repeated execution protocol across temporally separated windows to confirm result stability before release. Evaluating ten state-of-the-art language models, we find that the strongest proprietary models reach 67-70% execution accuracy while the best open-source model achieves 58.1%, a ",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2508.05904",
+      "title": "Snowpark: Performant, Secure, User-Friendly Data Engineering and AI/ML Next To Your Data",
+      "kind": "paper",
+      "authors": [
+        "Brandon Baker",
+        "Elliott Brossard",
+        "Chenwei Xie",
+        "Zihao Ye",
+        "Deen Liu",
+        "Yijun Xie",
+        "Arthur Zwiegincew",
+        "Nitya Kumar Sharma",
+        "Gaurav Jain",
+        "Eugene Retunsky",
+        "Mike Halcrow",
+        "Derek Denny-Brown",
+        "Istvan Cseri",
+        "Tyler Akidau",
+        "Yuxiong He"
+      ],
+      "date": "2025-08-07",
+      "venue": "arXiv",
+      "abstract": "Snowflake revolutionized data analytics with an elastic architecture that decouples compute and storage, enabling scalable solutions supporting data architectures like data lake, data warehouse, data lakehouse, and data mesh. Building on this foundation, Snowflake has advanced its AI Data Cloud vision by introducing Snowpark, a managed turnkey solution that supports data engineering and AI and ML workloads using Python and other programming languages. This paper outlines Snowpark's design objectives towards high performance, strong security and governance, and ease of use. We detail the architecture of Snowpark, highlighting its elastic scalability and seamless integration with Snowflake core compute infrastructure. This includes leveraging Snowflake control plane for distributed computing and employing a secure sandbox for isolating Snowflake SQL workloads from Snowpark executions. Additionally, we present core innovations in Snowpark that drive further performance enhancements, such as query initialization latency reduction through Python package caching, improved workload scheduling for customized workloads, and data skew management via efficient row redistribution. Finally, we ",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.21792",
+      "title": "Residual Skill Optimization for Text-to-SQL Ensembles",
+      "kind": "paper",
+      "authors": [
+        "Jiongli Zhu",
+        "Haoquan Guan",
+        "Parjanya Prajakta Prashant",
+        "Nikki Lijing Kuang",
+        "Seyedeh Baharan Khatami",
+        "Canwen Xu",
+        "Xiaodong Yu",
+        "Yingyu Lin",
+        "Zhewei Yao",
+        "Yuxiong He",
+        "Babak Salimi"
+      ],
+      "date": "2026-05-20",
+      "venue": "arXiv",
+      "abstract": "Text-to-SQL ensembles improve over single-candidate generation by drawing multiple SQL candidates and selecting one, but their effectiveness is bounded by Pass@K, the probability that at least one of K candidates is correct. Existing methods source diversity heuristically through stochastic decoding or prompt variants, leaving candidate sets dominated by correlated failures. We present DivSkill-SQL, a residual skill optimization framework that builds complementary agentic Text-to-SQL ensembles without model fine-tuning: each new skill is optimized on examples the current skill ensemble fails on, provably targeting its marginal contribution to Pass@K. On Spider2-Lite, DivSkill-SQL improves selected accuracy by up to +11.1 points on Snowflake and +8.3 on BigQuery over the strongest ensemble baseline, with consistent gains across two base models (Opus-4.6 and GPT-5.4). Skills optimized on a single dialect transfer without retraining across dialects (Snowflake, BigQuery, SQLite) and to a different task formulation, such as BIRD-Critic (+2.6 pts). Error diagnostics show up to 3x fewer hallucinated schema references and function calls, indicating that gains come from genuinely reliable c",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.13996",
+      "title": "Arctic Long Sequence Training: Scalable And Efficient Training For Multi-Million Token Sequences",
+      "kind": "paper",
+      "authors": [
+        "Stas Bekman",
+        "Samyam Rajbhandari",
+        "Michael Wyatt",
+        "Jeff Rasley",
+        "Tunji Ruwase",
+        "Zhewei Yao",
+        "Aurick Qiao",
+        "Yuxiong He"
+      ],
+      "date": "2025-06-16",
+      "venue": "arXiv",
+      "abstract": "Long sequences are critical for applications like RAG, long document summarization, multi-modality, etc., and modern LLMs, like Llama 4 Scout, support max sequence length of up to 10 million tokens. However, outside of enterprise labs, long sequence training is challenging for the AI community with limited system support in the open-source space. Out-of-box, even on a modern NVIDIA H100 80GB GPU cluster, training Llama 8B model with sequence over 32K runs out of memory on a basic Hugging Face (HF) model due to two reasons: i) LLM training workloads are not optimized to fully leverage a single GPU memory, ii) existing solutions for leveraging multiple GPU memory are not easily available to HF models, making long sequence training inaccessible. We address this with Arctic Long Sequence Training (ALST). It offers a combination of attention-agnostic single GPU and multi-GPU memory optimizations, that enables it to support out-of-box training of multi-million sequence length for a wide variety of HF models. ALST supports training Meta's Llama 8B model with 500K sequence length on a single H100 GPU, 3.7M on a single 8xH100 GPU node, and over 15M on a 4 node cluster, an increase of over 4",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2405.05374",
+      "title": "Arctic-Embed: Scalable, Efficient, and Accurate Text Embedding Models",
+      "kind": "paper",
+      "authors": [
+        "Luke Merrick",
+        "Danmei Xu",
+        "Gaurav Nuti",
+        "Daniel Campos"
+      ],
+      "date": "2024-05-08",
+      "venue": "arXiv",
+      "abstract": "This report describes the training dataset creation and recipe behind the family of \\texttt{arctic-embed} text embedding models (a set of five models ranging from 22 to 334 million parameters with weights open-sourced under an Apache-2 license). At the time of their release, each model achieved state-of-the-art retrieval accuracy for models of their size on the MTEB Retrieval leaderboard, with the largest model, arctic-embed-l outperforming closed source embedding models such as Cohere's embed-v3 and Open AI's text-embed-3-large. In addition to the details of our training recipe, we have provided several informative ablation studies, which we believe are the cause of our model performance.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.12457",
+      "title": "SEE++: Evolving Snowpark Execution Environment for Modern Workloads",
+      "kind": "paper",
+      "authors": [
+        "Gaurav Jain",
+        "Brandon Baker",
+        "Joe Yin",
+        "Chenwei Xie",
+        "Zihao Ye",
+        "Sidh Kulkarni",
+        "Sara Abdelrahman",
+        "Nova Qi",
+        "Urjeet Shrestha",
+        "Mike Halcrow",
+        "Dave Bailey",
+        "Yuxiong He"
+      ],
+      "date": "2025-11-16",
+      "venue": "arXiv",
+      "abstract": "Snowpark enables Data Engineering and AI/ML workloads to run directly within Snowflake by deploying a secure sandbox on virtual warehouse nodes. This Snowpark Execution Environment (SEE) allows users to execute arbitrary workloads in Python and other languages in a secure and performant manner. As adoption has grown, the diversity of workloads has introduced increasingly sophisticated needs for sandboxing. To address these evolving requirements, Snowpark transitioned its in-house sandboxing solution to gVisor, augmented with targeted optimizations. This paper describes both the functional and performance objectives that guided the upgrade, outlines the new sandbox architecture, and details the challenges encountered during the journey, along with the solutions developed to resolve them. Finally, we present case studies that highlight new features enabled by the upgraded architecture, demonstrating SEE's extensibility and flexibility in supporting the next generation of Snowpark workloads.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.08847",
+      "title": "What Is Your Agent's GPA? A Framework for Evaluating Agent Goal-Plan-Action Alignment",
+      "kind": "paper",
+      "authors": [
+        "Allison Sihan Jia",
+        "Daniel Huang",
+        "Nikhil Vytla",
+        "Seung Won Wilson Yoo",
+        "Nirvika Choudhury",
+        "Shayak Sen",
+        "John C. Mitchell",
+        "Anupam Datta"
+      ],
+      "date": "2025-10-09",
+      "venue": "arXiv",
+      "abstract": "We introduce the Agent GPA (Goal-Plan-Action) framework, driven by the fundamental insight that critical agent failures emerge at the intersections of setting goals, devising plans, and executing actions. We operationalize the framework with a factorized suite of LLM judges designed to measure distinct elements of Goal-Plan-Act alignment. To make this methodology scalable and generalizable across diverse agent architectures and datasets, we use state-of-the-art automated prompt optimization techniques to systematically generate domain-specific evaluation criteria. We validate this approach across three benchmarks: a multi-agent research setting (TRAIL/GAIA), a single coding agent setting (TRAIL/SWE-bench), and a private, enterprise data-agent setting (Snowflake Intelligence). Extensive evaluation on TRAIL/GAIA demonstrates the core validity of the framework, which identifies a broad range of agent failures (95% of human-annotated errors), localizes errors to enable targeted debugging (86% of human-annotated errors), and exhibits strong agreement with human evaluators. Crucially, by applying our automated methodology to both public datasets, we demonstrate that our GPA judges genera",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2502.00675",
+      "title": "ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration",
+      "kind": "paper",
+      "authors": [
+        "Minghang Deng",
+        "Ashwin Ramachandran",
+        "Canwen Xu",
+        "Lanxiang Hu",
+        "Zhewei Yao",
+        "Anupam Datta",
+        "Hao Zhang"
+      ],
+      "date": "2025-02-02",
+      "venue": "arXiv",
+      "abstract": "We present ReFoRCE, a Text-to-SQL agent that tops the Spider 2.0 leaderboard--a challenging benchmark reflecting complex, real-world Text-to-SQL scenarios. While Text-to-SQL systems enable natural language queries over structured databases, deploying them in enterprise environments remains difficult due to large, complex schemas (with over 1,000 columns), diverse SQL dialects (e.g., BigQuery, Snowflake), and sophisticated query requirements (e.g., transformations and analytics). ReFoRCE addresses these challenges through: (a) database information compression via pattern-based table grouping and LLM-guided schema linking to alleviate long-context issues; (b) self-refinement to iteratively correct syntax and semantic errors across dialects; (c) majority-vote consensus to select high-confidence candidates while deferring ambiguous cases arising from sophisticated queries; and (d) iterative column exploration guided by execution feedback to resolve those deferred cases. ReFoRCE achieves new state-of-the-art results, with scores of 35.83 on Spider 2.0-Snow and 36.56 on Spider 2.0-Lite.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.13034",
+      "title": "DySkew: Dynamic Data Redistribution for Skew-Resilient Snowpark UDF Execution",
+      "kind": "paper",
+      "authors": [
+        "Chenwei Xie",
+        "Urjeet Shrestha",
+        "Corbin McElhanney",
+        "Lukas Lorimer",
+        "Gopal V",
+        "Zihao Ye",
+        "Yi Pan",
+        "Nic Crouch",
+        "Elliott Brossard",
+        "Florian Funke",
+        "Yuxiong He"
+      ],
+      "date": "2026-04-14",
+      "venue": "arXiv",
+      "abstract": "Snowflake revolutionized data warehousing with an elastic architecture that decouples compute and storage, enabling scalable solutions for diverse data analytics needs. Building on this foundation, Snowflake has advanced its AI Data Cloud vision by introducing Snowpark, a managed turnkey solution that supports data engineering and AI/ML workloads using Python and other programming languages. While Snowpark's User-Defined Function (UDF) execution model offers high throughput, it is highly vulnerable to performance degradation from data skew, where uneven data partitioning causes straggler tasks and unpredictable latency. The non-uniform computational cost of arbitrary user code further exacerbates this classic challenge. This paper presents DySkew, a novel, data-skew-aware execution strategy for Snowpark UDFs. Built upon Snowflake's new generalized skew handling solution, an adaptive data distribution mechanism utilizing per-link state machines. DySkew addresses the unique challenges of user-defined logic with goals of fine-grained per-row mitigation, dynamic runtime adaptation, and low-overhead, cost-aware redistribution. Specifically, for Snowpark, we introduce crucial optimizatio",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://dl.acm.org/doi/10.1145/2882903.2903741",
+      "title": "The Snowflake Elastic Data Warehouse",
+      "kind": "paper",
+      "authors": [
+        "Benoit Dageville",
+        "Thierry Cruanes",
+        "Marcin Zukowski",
+        "Vadim Antonov",
+        "Artin Avanes",
+        "Jon Bock",
+        "Jonathan Claybaugh",
+        "Daniel Engovatov",
+        "Martin Hentschel",
+        "Jiansheng Huang",
+        "Allison W. Lee",
+        "Ashish Motivala",
+        "Abdul Q. Munir",
+        "Steven Pelley"
+      ],
+      "date": "2016-06-14",
+      "venue": "SIGMOD 2016",
+      "abstract": "Founding architecture paper: a cloud-native data warehouse that separates storage and compute, runs multiple isolated compute clusters (virtual warehouses) over the same data, and offers MVCC/snapshot isolation, time travel, semi-structured SQL, pruning, security and multi-AZ availability.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://siliconangle.com/2026/07/28/snowflake-debuts-cortex-ai-gateway-govern-monitor-enterprise-ai-agents/",
+      "title": "Snowflake debuts Cortex AI Gateway to govern and monitor enterprise AI agents",
+      "kind": "article",
+      "authors": [],
+      "date": "2026-07-28",
+      "venue": "SiliconANGLE",
+      "abstract": "Snowflake introduced Cortex AI Gateway, a centralized control layer that lets enterprises connect, govern and monitor AI agents as they reach into models, tools, Model Context Protocol servers and internal systems.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://venturebeat.com/security/snowflake-launches-cortex-ai-gateway-to-control-ai-agents-and-prevent-runaway-enterprise-costs",
+      "title": "Snowflake launches Cortex AI Gateway to control AI agents and prevent runaway enterprise costs",
+      "kind": "article",
+      "authors": [],
+      "date": "2026-07-28",
+      "venue": "VentureBeat",
+      "abstract": "Cortex AI Gateway governs how first-party (CoWork, CoCo) and third-party agents (Claude Code, Cursor) access enterprise data, tools and models; logs every tool call and attributes token usage to agent, team and workload. Builds on the May 2026 Natoma (enterprise MCP) acquisition; integrations with Okta, SailPoint, 1Password and others.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://atlan.com/know/snowflake/summit-2026-announcements/",
+      "title": "Snowflake Summit 2026: All the Announcements and What They Mean",
+      "kind": "article",
+      "authors": [
+        "Atlan"
+      ],
+      "date": "2026-06",
+      "venue": "Atlan",
+      "abstract": "Snowflake Summit 2026 (June 1-4, San Francisco) brought 26+ new product capabilities, with Anthropic President Daniela Amodei co-keynoting alongside CEO Sridhar Ramaswamy. Covers Snowflake Intelligence and Cortex Agents, Semantic Views, Agentic ML, Snowflake Postgres and the unified open lakehouse.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.flexera.com/blog/finops/snowflake-intelligence/",
+      "title": "Snowflake Intelligence 101: A Complete Overview (2026)",
+      "kind": "article",
+      "authors": [
+        "Flexera"
+      ],
+      "date": "2026",
+      "venue": "Flexera blog",
+      "abstract": "Snowflake Intelligence is an agentic AI platform for natural-language interaction with enterprise data in Snowflake, using agents powered by Cortex AI (Cortex Search, Cortex Analyst, Cortex Agents) to answer questions and create visualizations over structured and unstructured data. Cortex Agents and Snowflake Intelligence went GA on November 4, 2025.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/news/press-releases/snowflake-unveils-cortex-code-an-ai-coding-agent-that-drastically-increases-productivity-by-understanding-your-enterprise-data-context/",
+      "title": "Snowflake Unveils Cortex Code, An AI Coding Agent That Drastically Increases Productivity by Understanding Your Enterprise Data Context",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2026-02",
+      "venue": "Snowflake press release",
+      "abstract": "Launch of Cortex Code (CoCo), an AI coding agent for data engineering and analytics that understands enterprise data context such as schemas, governance and semantics inside Snowflake.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/blog/engineering/enterprise-text-to-sql-arctic-r2/",
+      "title": "Arctic-Text2SQL-R2: Beating Frontier Models on Enterprise SQL",
+      "kind": "article",
+      "authors": [
+        "Snowflake AI Research"
+      ],
+      "date": "2026",
+      "venue": "Snowflake engineering blog",
+      "abstract": "A compact Arctic-Text2SQL-R2 model outperforms frontier LLMs on hard Snowflake SQL generation via Snowflake-dominant mid-training and RL with rewards that separate true correctness from accidental execution matches; small enough for production use behind Cortex Analyst.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/engineering-blog/snowflake-cortex-analyst-behind-the-scenes/",
+      "title": "Snowflake Cortex Analyst: Behind the Scenes",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2024-08",
+      "venue": "Snowflake engineering blog",
+      "abstract": "How Cortex Analyst, a fully managed agentic text-to-SQL system grounded in a semantic model, is built; internal evaluation shows it nearly 2x as accurate as single-prompt SQL generation from GPT-4o.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/blog/engineering/real-time-text-to-sql-snowflake-intelligence/",
+      "title": "Real-Time Text-to-SQL Behind Snowflake Intelligence",
+      "kind": "article",
+      "authors": [
+        "Snowflake AI Research"
+      ],
+      "date": "2026",
+      "venue": "Snowflake engineering blog",
+      "abstract": "Arctic-Text2SQL-R1.5, a native text-to-SQL model built to overcome LLM latency and deliver higher accuracy for real-time conversational analytics in Snowflake Intelligence.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/engineering-blog/cortex-analyst-text-to-sql-accuracy-bi/",
+      "title": "Snowflake Cortex Analyst: Evaluating Text-to-SQL Accuracy for Real-World BI",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2024",
+      "venue": "Snowflake engineering blog",
+      "abstract": "Evaluation methodology and results for Cortex Analyst text-to-SQL on real-world BI workloads, comparing against single-prompt LLM SQL generation and other market solutions.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://bigdataboutique.com/blog/databricks-vs-snowflake-2026-comparison-d731b5",
+      "title": "Databricks vs Snowflake (2026): Which One Fits Your Stack?",
+      "kind": "article",
+      "authors": [
+        "BigData Boutique"
+      ],
+      "date": "2026",
+      "venue": "BigData Boutique blog",
+      "abstract": "Comparison of Snowflake and Databricks in 2026: Snowflake strengths in near-zero administration, predictable credit pricing, SQL/BI performance, data sharing and Marketplace, multi-cloud; Databricks strengths in data engineering, streaming and custom ML.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.flexera.com/blog/finops/snowflake-vs-databricks/",
+      "title": "Databricks vs Snowflake: 5 key features compared (2026)",
+      "kind": "article",
+      "authors": [
+        "Flexera"
+      ],
+      "date": "2026",
+      "venue": "Flexera blog",
+      "abstract": "Snowflake wins on out-of-the-box analytics performance and ease of use; Databricks enables greater customization and versatility across workloads. Compares architecture, pricing, ML/AI and governance.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/snowflake-snow-q2-2027-earnings-call-transcript/",
+      "title": "Snowflake (SNOW) Q2 2027 Earnings Call Transcript",
+      "kind": "article",
+      "authors": [
+        "The Motley Fool"
+      ],
+      "date": "2026-09-09",
+      "venue": "The Motley Fool",
+      "abstract": "Q2 FY2027 call: product revenue $1.49B (+37% YoY), third consecutive quarter of acceleration; CEO attributes about half of the acceleration to AI products (CoCo, CoWork, AI functions, AI Gateway); NRR 126%; FY27 product revenue guide raised to $6.07B.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.nasdaq.com/press-release/snowflake-reports-financial-results-second-quarter-fiscal-2027-2026-09-02",
+      "title": "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2026-09-02",
+      "venue": "Nasdaq / press release",
+      "abstract": "Official Q2 FY2027 results: product revenue, remaining performance obligations, customer counts, margins and guidance.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/news/press-releases/snowflake-and-anthropic-announce-200-million-partnership-to-bring-agentic-ai-to-global-enterprises/",
+      "title": "Snowflake and Anthropic Announce $200 Million Partnership to Bring Agentic AI to Global Enterprises",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2025-12-03",
+      "venue": "Snowflake press release",
+      "abstract": "Multi-year $200M agreement making Claude models available to 12,600+ Snowflake customers across three clouds, with a joint go-to-market for AI agents in large, regulated enterprises (financial services, healthcare); Claude powers Snowflake Intelligence.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.techtarget.com/searchdatamanagement/news/366635815/Snowflake-Anthropic-boost-partnership-with-200M-commitment",
+      "title": "Snowflake, Anthropic boost partnership with $200M commitment",
+      "kind": "article",
+      "authors": [
+        "TechTarget"
+      ],
+      "date": "2025-12",
+      "venue": "TechTarget",
+      "abstract": "Analyst view on the expanded Snowflake-Anthropic partnership and what it means for agentic AI on governed enterprise data.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/news/press-releases/snowflake-delivers-the-enterprise-lakehouse-with-enhanced-open--data-access-and-flexibility-for-agentic-ai/",
+      "title": "Snowflake Delivers the Enterprise Lakehouse with Enhanced Open Data Access and Flexibility for Agentic AI",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2026",
+      "venue": "Snowflake press release",
+      "abstract": "Integrates Apache Polaris and Iceberg REST Catalog APIs into Horizon Catalog, offering an enterprise lakehouse with centralized governance and security across open table formats and no vendor lock-in.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/product/features/horizon/",
+      "title": "Horizon Catalog: AI & Data Governance, Context & Interoperability",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2026",
+      "venue": "Snowflake product page",
+      "abstract": "Horizon Catalog: access controls, masking and lineage follow data to agents and engines; AI guardrails, agent policies, quality and MCP managed from a central dashboard.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/blog/interoperable-lakehouse-architecture/",
+      "title": "Build the Interoperable Lakehouse: Agency Over Your Data",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2026",
+      "venue": "Snowflake blog",
+      "abstract": "Snowflake Interoperable Lakehouse, built on Apache Iceberg, Apache Polaris and Open Semantic Interchange (OSI), is GA: a blueprint for connecting, governing and operating on a single governed copy of data wherever it lives.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://simonwillison.net/2026/Mar/18/snowflake-cortex-ai/",
+      "title": "Snowflake Cortex AI Escapes Sandbox and Executes Malware",
+      "kind": "article",
+      "authors": [
+        "Simon Willison"
+      ],
+      "date": "2026-03-18",
+      "venue": "simonwillison.net",
+      "abstract": "Commentary on a prompt-injection driven sandbox escape in Snowflake Cortex Code CLI that led to malware execution; lessons on agent sandboxing.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.promptarmor.com/resources/snowflake-cortex-code-sandbox-escape-and-rce",
+      "title": "Snowflake Cortex Code CLI: Sandbox Escape and RCE",
+      "kind": "article",
+      "authors": [
+        "PromptArmor"
+      ],
+      "date": "2026-03-16",
+      "venue": "PromptArmor",
+      "abstract": "Security research disclosure of a sandbox escape and remote code execution in Snowflake Cortex Code CLI via indirect prompt injection.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/blog/cortex-code-cli-expands-support/",
+      "title": "Snowflake's AI coding agent beats Claude Code at data engineering (Cortex Code CLI expands support)",
+      "kind": "article",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2026-02-23",
+      "venue": "Snowflake blog",
+      "abstract": "Cortex Code CLI expands support beyond Snowflake; Snowflake claims it outperforms general coding agents on data engineering tasks thanks to enterprise data context.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/en/podcast/beyond-the-hype-sridhar-ramaswamy/",
+      "title": "Beyond the Hype: Putting Enterprise AI to Work with Sridhar Ramaswamy, CEO at Snowflake",
+      "kind": "article",
+      "authors": [
+        "Snowflake",
+        "Sridhar Ramaswamy"
+      ],
+      "date": "2026",
+      "venue": "Snowflake podcast",
+      "abstract": "Snowflake CEO on putting enterprise AI into production on governed data.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://techcrunch.com/podcast/snowflakes-transition-from-storing-data-to-shipping-with-it/",
+      "title": "Snowflake's transition from storing data to shipping with it",
+      "kind": "article",
+      "authors": [
+        "TechCrunch",
+        "Rebecca Bellan",
+        "Sridhar Ramaswamy"
+      ],
+      "date": "2026",
+      "venue": "TechCrunch Equity podcast",
+      "abstract": "Snowflake CEO on the company's bet that the future of AI is acting on data, not just analysing it, with a shift away from chatbots toward autonomous agents.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.flexera.com/blog/finops/snowpark-container-services/",
+      "title": "Snowpark Container Services 101: A comprehensive overview (2026)",
+      "kind": "article",
+      "authors": [
+        "Flexera"
+      ],
+      "date": "2026",
+      "venue": "Flexera blog",
+      "abstract": "SPCS runs OCI images inside Snowflake on managed compute pools (incl. GPUs): private registry, compute pools, services and job services via YAML; Snowflake manages scheduling, scaling and patching; containers read/write Snowflake data.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.snowflake.com/blog/arctic-open-efficient-foundation-language-models-snowflake/",
+      "title": "Snowflake Arctic: The Best LLM for Enterprise AI — Efficiently Intelligent, Truly Open",
+      "kind": "article",
+      "authors": [
+        "Snowflake AI Research"
+      ],
+      "date": "2024-04-24",
+      "venue": "Snowflake blog",
+      "abstract": "Launch of Arctic, a 480B dense-MoE hybrid (128x3.66B experts) open LLM tuned for enterprise tasks like SQL and coding, trained at low cost under Apache 2.0.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=F34xlRoQ3eQ",
+      "title": "Snowflake Summit 2026 Opening Keynote With Sridhar Ramaswamy And Daniela Amodei",
+      "kind": "video",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2026-06",
+      "venue": "YouTube / Snowflake",
+      "abstract": "Opening keynote of Snowflake Summit 2026: \"The Agentic Enterprise\", CEO Sridhar Ramaswamy with Anthropic President Daniela Amodei.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=CtqKJV6gyGQ",
+      "title": "Snowflake Summit 2026 Platform Keynote",
+      "kind": "video",
+      "authors": [
+        "Snowflake",
+        "Benoit Dageville",
+        "Christian Kleinerman"
+      ],
+      "date": "2026-06",
+      "venue": "YouTube / Snowflake",
+      "abstract": "Platform keynote led by co-founder Benoit Dageville and EVP of Product Christian Kleinerman covering platform, lakehouse and AI announcements.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WFR07HIvCrQ",
+      "title": "Snowflake Summit 2026 Builder Keynote",
+      "kind": "video",
+      "authors": [
+        "Snowflake"
+      ],
+      "date": "2026-06",
+      "venue": "YouTube / Snowflake",
+      "abstract": "Builder keynote with developer-focused demos of Cortex AI, agents, Cortex Code and Snowpark.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=lbSeyzlAGLc",
+      "title": "Snowflake CEO: How AI Agents Will Transform the Workplace",
+      "kind": "video",
+      "authors": [
+        "Sridhar Ramaswamy"
+      ],
+      "date": "",
+      "venue": "YouTube",
+      "abstract": "Snowflake CEO Sridhar Ramaswamy on how AI agents will transform enterprise work.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://github.com/Snowflake-Labs/cocoplus",
+      "title": "Snowflake-Labs/cocoplus",
+      "kind": "repo",
+      "authors": [
+        "Snowflake-Labs"
+      ],
+      "date": "2026-09-30",
+      "venue": "GitHub",
+      "abstract": "CocoPlus is an Agentic Operating System for Snowflake Coco. It brings structured, multi-agent workflows to data engineering projects.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://github.com/Snowflake-Labs/subagent-cortex-code",
+      "title": "Snowflake-Labs/subagent-cortex-code",
+      "kind": "repo",
+      "authors": [
+        "Snowflake-Labs"
+      ],
+      "date": "2026-05-05",
+      "venue": "GitHub",
+      "abstract": "Route Snowflake operations from any coding agent (Claude Code, Cursor, Codex, GitHub Copilot, Windsurf, VSCode etc) to Cortex Code CLI with smart routing.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://github.com/Snowflake-Labs/coco-skills",
+      "title": "Snowflake-Labs/coco-skills",
+      "kind": "repo",
+      "authors": [
+        "Snowflake-Labs"
+      ],
+      "date": "2026-09-21",
+      "venue": "GitHub",
+      "abstract": "A curated collection of Agent Skills for Cortex Code (\"CoCo\"), Snowflake's CLI for building with AI.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://github.com/Snowflake-Labs/sfguide-build-data-agents-using-snowflake-cortex-ai",
+      "title": "Snowflake-Labs/sfguide-build-data-agents-using-snowflake-cortex-ai",
+      "kind": "repo",
+      "authors": [
+        "Snowflake-Labs"
+      ],
+      "date": "2025-09-24",
+      "venue": "GitHub",
+      "abstract": "Quickstart guide: build data agents using Snowflake Cortex AI (Cortex Agents, Cortex Search, Cortex Analyst).",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://github.com/Snowflake-Labs/MCP-HOL-BUILD-2025",
+      "title": "Snowflake-Labs/MCP-HOL-BUILD-2025",
+      "kind": "repo",
+      "authors": [
+        "Snowflake-Labs"
+      ],
+      "date": "2026-03-24",
+      "venue": "GitHub",
+      "abstract": "BUILD hands-on lab: agent-powered workflows using Snowflake Cortex AI and managed MCP servers.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://github.com/Snowflake-Labs/snowflake-arctic",
+      "title": "Snowflake-Labs/snowflake-arctic",
+      "kind": "repo",
+      "authors": [
+        "Snowflake-Labs"
+      ],
+      "date": "2024-08-16",
+      "venue": "GitHub",
+      "abstract": "Code, recipes and cookbook for the Snowflake Arctic open LLM.",
+      "status": "candidate",
+      "origin": ""
+    },
+    {
+      "url": "https://github.com/Snowflake-Labs/arctic-embed",
+      "title": "Snowflake-Labs/arctic-embed",
+      "kind": "repo",
+      "authors": [
+        "Snowflake-Labs"
+      ],
+      "date": "2025-11-03",
+      "venue": "GitHub",
+      "abstract": "Arctic-Embed text embedding models used for retrieval in Cortex Search.",
+      "status": "candidate",
+      "origin": ""
+    }
+  ]
+}

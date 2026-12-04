@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/07_statistics_impl.md` (full design — this task is its SECOND HALF: "The
 A/B: answer_v2"), `project/runs/07a_findings.md`, `project/src/evals_tutorial/prompts/answer_v1.txt`,
 `project/data/labels/taxonomy.yaml` (mode counts), `--help` of `evals_tutorial.helpdesk`,
-`evals_tutorial.judge`, `evals_tutorial.code_evals`, `evals_tutorial.stats`. (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+`evals_tutorial.judge`, `evals_tutorial.code_evals`, `evals_tutorial.stats`. (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `prompts/answer_v2.txt` targeting the top-2 failure modes; `helpdesk run --task answer --version v2` on

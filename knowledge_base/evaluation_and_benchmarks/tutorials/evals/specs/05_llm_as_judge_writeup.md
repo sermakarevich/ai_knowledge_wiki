@@ -5,7 +5,7 @@ Read: `index.md`, `specs/COMMON.md`, `project/runs/05_findings.md`, `project/run
 `project/src/evals_tutorial/judge.py` (excerpts) and ONE `prompts/judge_*_v2.txt`,
 `research/SOURCES_practitioner.md` (sections on LLM-as-judge and the Husain/Yan/Anthropic disagreements
 only), and — for style only — `04_code_graded_evals.md`. Nothing else
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The judges are built, aligned and measured (previous task); the chapter is missing.

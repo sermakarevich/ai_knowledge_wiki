@@ -1,7 +1,7 @@
 # Plan — CQ4OE: A benchmark for assessing LLM-assisted ontology generation from competency questions
 
 Source: https://arxiv.org/abs/2609.26029v1 (pdf, via pdftotext)
-Research dir: /Users/sergii/.ai/knowledge/research/CQ4OE
+Research dir: ~/ai/knowledge/research/CQ4OE
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

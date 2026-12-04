@@ -3,7 +3,7 @@
 Read: `index.md`, `specs/COMMON.md`, `project/runs/11_findings.md`, `project/runs/11_notes.md`,
 `project/runs/results.md`, `project/src/evals_tutorial/bench.py` (excerpts), `research/SOURCES_papers.md`
 (benchmark methodology section only), `research/SOURCES_tools.md` (lm-eval entry only), and — for style
-only — `10_agent_evals.md`. Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+only — `10_agent_evals.md`. Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The harness runs and the sensitivity study exist (previous task); the chapter does not.

@@ -4,7 +4,7 @@ Kind: article
 Fetched: 2026-09-23T13:00:14.292716+00:00
 Tool: urllib
 PDF: https://www.semantic-web-journal.net/content/large-language-models-ontology-engineering-systematic-literature-review (no local source.pdf archived; see Source)
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/ontology_ai/research/ontology-ai
+Research-Target: ~/ai/knowledge/research_topics/ontology_ai/research/ontology-ai
 Topic: ontology_ai
 
 Large Language Models for Ontology Engineering: A Systematic Literature Review | www.semantic-web-journal.net

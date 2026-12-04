@@ -1,6 +1,6 @@
 # Task: chapter 06 — the MLP block (SwiGLU) and Mixture of Experts
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_*.md`, `05_*.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_*.md`, `05_*.md` (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch06_mlp_moe.py`
 - `SwiGLUMLP(d_model, d_ff)` from scratch: `down(silu(gate(x)) * up(x))` — test vs `transformers` `Qwen3MLP` (tiny `Qwen3Config`) with copied weights.

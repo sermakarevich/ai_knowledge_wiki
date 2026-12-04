@@ -1,7 +1,7 @@
 # Plan — Natural Language Knowledge Graph Query Execution: Leveraging Controlled Semantics in the LLM Context Window
 
 Source: https://arxiv.org/abs/2609.14652v1 (pdf, via pdftotext).
-Research dir: /Users/sergii/.ai/knowledge/research/NaturalLanguageKnowledgeGraphQueryExecution
+Research dir: ~/ai/knowledge/research/NaturalLanguageKnowledgeGraphQueryExecution
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

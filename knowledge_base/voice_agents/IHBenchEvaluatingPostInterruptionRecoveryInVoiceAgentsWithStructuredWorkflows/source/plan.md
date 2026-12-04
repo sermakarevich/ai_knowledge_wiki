@@ -1,7 +1,7 @@
 # Plan — IHBench: Evaluating Post-Interruption Recovery in Voice Agents with Structured Workflows
 
 Source: https://arxiv.org/abs/2606.19595 (kind pdf, fetched via pdftotext 2026-09-22)
-Paper dir: /Users/sergii/.ai/knowledge/research/IHBenchEvaluatingPostInterruptionRecoveryInVoiceAgentsWithStructuredWorkflows
+Paper dir: ~/ai/knowledge/research/IHBenchEvaluatingPostInterruptionRecoveryInVoiceAgentsWithStructuredWorkflows
 
 Chunk slug → planned wiki page. Covers notes are inferred from chunk index/slug/title only (bodies not read).
 

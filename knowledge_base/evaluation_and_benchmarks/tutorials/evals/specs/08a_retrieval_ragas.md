@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/08_rag_evals_impl.md` (full design — this task is its FIRST HALF:
 `retrieval` and `ragas`), `research/SOURCES_tools.md` (RAGAS entry only), `--help` of
 `evals_tutorial.helpdesk` and the signatures of `results.write_metrics`, `stats.bootstrap_ci`.
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `project/src/evals_tutorial/rag_evals.py` with `retrieval` fully implemented (hit@k, recall@k,

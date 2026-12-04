@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2411.07586v1
 Kind: pdf
 Fetched: 2026-09-23T19:54:39.835687+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          A Comprehensive Survey of AI-Driven Advancements and

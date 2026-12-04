@@ -3,7 +3,7 @@
 Read: `index.md`, `specs/COMMON.md`, `research/SOURCES_practitioner.md` (all), `research/SOURCES_papers.md`
 (section "Key findings a tutorial must teach" and the benchmark table), `research/SOURCES_tools.md`
 (section 1 comparison table and section 7). For style only: `../rag/01_concepts.md` first 100 lines.
-Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The reader needs the vocabulary and the map before any code: what an eval is, what kinds exist, how

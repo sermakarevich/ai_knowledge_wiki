@@ -3,14 +3,14 @@
 Write ONE wiki page from your chunk only.
 
 ## Input
-- Your chunk: `/Users/sergii/.ai/knowledge/research/SwarmAgentic/source/chunks/03.txt` (read it fully)
+- Your chunk: `~/ai/knowledge/research/SwarmAgentic/source/chunks/03.txt` (read it fully)
 - Whole-source orientation (do NOT read other chunks):
 - 01.txt: arXiv:2506.15672v1  [cs.AI]  18 Jun 2025 SwarmAgentic: Towards Fully Automated Agentic System Generation via Swarm Intel...
 - 02.txt: 10  Siyu Yuan, Kaitao Song, Jiangjie Chen, Xu Tan, Dong- sheng Li, and Deqing Yang. 2024. Evoagent: To- wards automatic ...
 - 03.txt: # Instruction Follow the instructions to generate your response: - Use the following OPERATIONS to refine roles within t...
 
 ## Task
-Write `/Users/sergii/.ai/knowledge/research/SwarmAgentic/wiki/03-<kebab-topic-from-your-chunk>.md` where <kebab-topic> names what YOUR chunk covers.
+Write `~/ai/knowledge/research/SwarmAgentic/wiki/03-<kebab-topic-from-your-chunk>.md` where <kebab-topic> names what YOUR chunk covers.
 
 Wiki-page contract (follow exactly):
 - First line: backlink `> [[../index|Wiki]] | [[../summary|Summary]] | [[../digest|Digest]]`
@@ -23,9 +23,9 @@ Wiki-page contract (follow exactly):
 - Flowing paragraphs. NEVER one sentence per line. Abbreviations expanded on first use only, no dictionary parentheticals.
 
 ## Tests
-- `test -s /Users/sergii/.ai/knowledge/research/SwarmAgentic/wiki/03-*.md`
-- `grep -c '^\*\*In one sentence:\*\*' /Users/sergii/.ai/knowledge/research/SwarmAgentic/wiki/03-*.md` >= 1
-- `grep -c '^- ' /Users/sergii/.ai/knowledge/research/SwarmAgentic/wiki/03-*.md` >= 3
+- `test -s ~/ai/knowledge/research/SwarmAgentic/wiki/03-*.md`
+- `grep -c '^\*\*In one sentence:\*\*' ~/ai/knowledge/research/SwarmAgentic/wiki/03-*.md` >= 1
+- `grep -c '^- ' ~/ai/knowledge/research/SwarmAgentic/wiki/03-*.md` >= 3
 
 ## DoD (close-out shape c — shared tree)
 1. Tests green (exact commands above).
@@ -35,5 +35,5 @@ Wiki-page contract (follow exactly):
 5. `bd close <your-own-id> --reason "<done>"`. Close ONLY your own bead. Never exit rc=0 without closing.
 
 ## Scope & constraints
-- cwd: /Users/sergii/.ai. Touch ONLY the paths named above.
+- cwd: ~/ai. Touch ONLY the paths named above.
 - Do not run `fleet serve restart` / `fleet run`. No live-LLM tests.

@@ -1,7 +1,7 @@
 # Realtime-Venus — chunk → wiki plan
 
 Source: Realtime-Venus: A full-duplex interaction system with asynchronous delegation (pdf, https://arxiv.org/abs/2609.13814)
-Paper dir: /Users/sergii/.ai/knowledge/research/RealtimeVenus
+Paper dir: ~/ai/knowledge/research/RealtimeVenus
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

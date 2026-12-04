@@ -1,6 +1,6 @@
 # Task: chapter 09 — Domain fine-tuning of real models: Qwen3.5-4B LoRA and Qwen3.8-27B QLoRA on CyberMetric, domain vs general accuracy, ablations
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–08 first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–08 first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 Part B starts here: take a pretrained instruct model and specialise it to a topic (cybersecurity,

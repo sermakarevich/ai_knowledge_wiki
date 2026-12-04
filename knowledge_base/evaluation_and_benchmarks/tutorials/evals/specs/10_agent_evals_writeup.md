@@ -4,7 +4,7 @@ Read: `index.md`, `specs/COMMON.md`, `project/runs/10_findings.md`, `project/run
 `project/src/evals_tutorial/agent.py` (excerpts), `project/data/agent_tasks.jsonl` (3 rows),
 `research/SOURCES_practitioner.md` (Anthropic agent-evals section only), `research/SOURCES_papers.md`
 (agent evaluation section only), and — for style only — `09_hallucination_detectors.md`. Nothing else
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The agent, tasks and trials exist (previous task); the chapter does not.

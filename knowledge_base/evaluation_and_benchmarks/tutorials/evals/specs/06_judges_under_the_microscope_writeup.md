@@ -3,7 +3,7 @@
 Read: `index.md`, `specs/COMMON.md`, `project/runs/06_findings.md`, `project/runs/results.md`,
 `project/data/public/README.md`, `project/src/evals_tutorial/mtbench.py` (excerpts),
 `research/SOURCES_papers.md` (LLM-as-judge and Chatbot Arena sections only), and — for style only —
-`05_llm_as_judge.md`. Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+`05_llm_as_judge.md`. Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The MT-Bench experiments ran (previous task); the chapter does not exist.

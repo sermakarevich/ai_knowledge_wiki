@@ -1,7 +1,7 @@
 # Plan — RaonSpeech
 
 Source: https://github.com/krafton-ai/Raon-Speech (kind repo, tool git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/RaonSpeech
+Paper dir: ~/ai/knowledge/research/RaonSpeech
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

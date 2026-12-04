@@ -1,7 +1,7 @@
 # Plan: Stellar Colosseum (source → wiki pages)
 
 Source: Stellar Colosseum paper (PDF at https://arxiv.org/pdf/2609.15983, local copy in `source/source.pdf`).
-Route: `/Users/sergii/.ai/knowledge/research/StellarColosseum` (non-finance → papers route).
+Route: `~/ai/knowledge/research/StellarColosseum` (non-finance → papers route).
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

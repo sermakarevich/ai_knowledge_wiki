@@ -1,6 +1,6 @@
 # Task: chapter 02 — Corpus and golden set: parsers compared, chunk schema, golden questions, metrics, scoreboard
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–01 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–01 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 
 ## Problem
 Every later chapter is an experiment that must be scored the same way. This chapter fixes the

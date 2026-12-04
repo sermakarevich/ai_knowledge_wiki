@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `index.md`, `project/src/evals_tutorial/{results,stats}.py` (signatures),
 `research/SOURCES_tools.md` (lm-evaluation-harness entry: version, `local-chat-completions`, flags) and
 `research/SOURCES_papers.md` (benchmark methodology: GSM8K, IFEval, GSM1k contamination, saturation,
-Miller 2024). Do not read chapter markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+Miller 2024). Do not read chapter markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Public benchmarks are how models are compared, and how they are misread. Run two standard ones locally

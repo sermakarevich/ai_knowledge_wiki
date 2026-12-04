@@ -2,12 +2,12 @@
 
 ## Problem
 
-`/Users/sergii/.ai/knowledge/research/WorkersDelos/` covers only the homepage
+`~/ai/knowledge/research/WorkersDelos/` covers only the homepage
 (`wiki/01`). This bead writes site pages 02–10 from local topic files.
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+Work dir: `~/ai/knowledge/research/WorkersDelos`.
 Read ONLY these nine topic files (your sole source of facts):
 
 - `source/topics/about.md` → write `wiki/02-about.md`
@@ -40,7 +40,7 @@ neighbour (e.g. pricing → workers). Do not read the web or other wiki pages.
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/WorkersDelos
+cd ~/ai/knowledge/research/WorkersDelos
 for f in wiki/02-about.md wiki/03-blog.md wiki/04-build-a-team.md wiki/05-clone-yourself.md wiki/06-compagnon.md wiki/07-integrations.md wiki/08-personality.md wiki/09-pricing.md wiki/10-security.md; do test -s "$f" || echo "MISSING $f"; grep -c "In one sentence" "$f"; done
 ```
 
@@ -54,5 +54,5 @@ for f in wiki/02-about.md wiki/03-blog.md wiki/04-build-a-team.md wiki/05-clone-
 
 - Touch ONLY the nine `wiki/` files listed. Do not touch `summary.md`, `digest.md`,
   `index.md`, `questions.md`, `explainer.md`, `critical_thinking.md`, `source/`.
-- cwd: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+- cwd: `~/ai/knowledge/research/WorkersDelos`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

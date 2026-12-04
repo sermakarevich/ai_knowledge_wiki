@@ -32,3 +32,4 @@ A curated master list of external resources (articles, videos, repos) lives in [
 - [[RalphLoopAgent/summary]] — Vercel's ~400-LOC AI SDK wrapper: a while-true outer loop around `generateText` until a `verifyCompletion` predicate passes; composable iteration/token/cost stop conditions. (repo)
 - [[LoopEngineeringRepo/summary]] — Vendor-agnostic loop-engineering scaffold: seven loop patterns plus CLI tools (`loop-init`/`loop-audit`/`loop-cost`); `patterns/registry.yaml` defines cadence, risk, gates, cost. (Cobus Greyling, repo)
 </content>
+- [2026-10-31 loop engineering article](../../media/2026-10-31-loop-engineering/index.md) — kinds, origins, benefits with evidence, promoters and bias, how to build a loop that stops; own experiment with five loop designs on ten tasks.

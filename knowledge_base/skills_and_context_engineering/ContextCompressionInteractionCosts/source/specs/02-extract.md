@@ -3,8 +3,8 @@
 ## Input
 
 Read ONLY these files:
-- `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/source/chunks/02.txt`
-- `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/02-fig1-measurement-protocol-description.md` (a vision-model description of Figure 1, referenced in the chunk)
+- `~/ai/knowledge/research/ContextCompressionInteractionCosts/source/chunks/02.txt`
+- `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/images/02-fig1-measurement-protocol-description.md` (a vision-model description of Figure 1, referenced in the chunk)
 
 Context is tight on this model — read ONLY the two files listed above, nothing else. Do NOT
 read this task's own fleet artifacts/log/event files (`~/.fleet/tasks/<id>/...`,
@@ -15,7 +15,7 @@ just re-read the two input files and write directly.
 
 ## Output
 
-Write the wiki page to: `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/02-method.md`
+Write the wiki page to: `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/02-method.md`
 
 If this file already exists (a retry), overwrite it completely.
 

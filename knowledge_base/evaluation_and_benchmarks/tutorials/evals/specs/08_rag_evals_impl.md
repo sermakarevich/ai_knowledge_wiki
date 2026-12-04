@@ -5,7 +5,7 @@ Read ONLY `specs/COMMON.md`, `index.md`, `project/src/evals_tutorial/{helpdesk,r
 overall predictions `project/runs/05_judge_overall/predictions.jsonl` (head), and
 `research/SOURCES_tools.md` (entries for RAGAS and DeepEval — versions, Ollama wiring, verdicts) plus
 `research/SOURCES_papers.md` (RAG evaluation section: RAGAS, ARES). Do not read chapter markdown
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The helpdesk `answer` task is RAG (retrieval-augmented generation): it retrieves handbook sections, then

@@ -1,7 +1,7 @@
 # Plan — rohitg00/agentmemory (Codebase track)
 
 Source: https://github.com/rohitg00/agentmemory
-Run dir: /Users/sergii/.fleet/workflows/summarise/wfr-xo9tatkj
+Run dir: ~/.fleet/workflows/summarise/wfr-xo9tatkj
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

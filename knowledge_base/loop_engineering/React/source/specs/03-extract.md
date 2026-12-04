@@ -4,8 +4,8 @@
 Write wiki page `wiki/03-appendices-trajectories.md` for the `React` entry from exactly one source chunk. The worker sees only this spec + the chunk — never the full paper.
 
 ## Fix
-1. Read ONLY `/Users/sergii/.ai/knowledge/research/React/source/chunks/03.txt` (plain text, ~20933 chars). If figures are listed below, read those image files too. Do NOT read fleet artifacts/logs, sibling wiki pages, or anything else.
-2. Write `/Users/sergii/.ai/knowledge/research/React/wiki/03-appendices-trajectories.md` COMPLETELY (overwrite if it exists — retries reuse this spec) following this format contract exactly:
+1. Read ONLY `~/ai/knowledge/research/React/source/chunks/03.txt` (plain text, ~20933 chars). If figures are listed below, read those image files too. Do NOT read fleet artifacts/logs, sibling wiki pages, or anything else.
+2. Write `~/ai/knowledge/research/React/wiki/03-appendices-trajectories.md` COMPLETELY (overwrite if it exists — retries reuse this spec) following this format contract exactly:
    - Backlink line: `> [[../index|Wiki]] | [[../summary|Summary]] | [[../digest|Digest]]`
    - `# Appendices: prompts, trajectories, analysis`
    - `**In one sentence:** <the section's whole argument in one sentence>`
@@ -15,7 +15,7 @@ Write wiki page `wiki/03-appendices-trajectories.md` for the `React` entry from 
 3. No git commands (repo auto-syncs). Touch ONLY the one output file.
 
 ## Tests
-- `test -f /Users/sergii/.ai/knowledge/research/React/wiki/03-appendices-trajectories.md && wc -l /Users/sergii/.ai/knowledge/research/React/wiki/03-appendices-trajectories.md` >= 40 lines; `grep -c "^**In one sentence:**" /Users/sergii/.ai/knowledge/research/React/wiki/03-appendices-trajectories.md` == 1; `grep -c "^- " /Users/sergii/.ai/knowledge/research/React/wiki/03-appendices-trajectories.md` >= 5.
+- `test -f ~/ai/knowledge/research/React/wiki/03-appendices-trajectories.md && wc -l ~/ai/knowledge/research/React/wiki/03-appendices-trajectories.md` >= 40 lines; `grep -c "^**In one sentence:**" ~/ai/knowledge/research/React/wiki/03-appendices-trajectories.md` == 1; `grep -c "^- " ~/ai/knowledge/research/React/wiki/03-appendices-trajectories.md` >= 5.
 
 ## DoD
 1. Tests green.

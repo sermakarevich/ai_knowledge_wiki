@@ -1,7 +1,7 @@
 # Plan — alphaparkinc/genpark-voice-turn-taking-endpointing-detector-skill
 
 Source: https://github.com/alphaparkinc/genpark-voice-turn-taking-endpointing-detector-skill (repo → Codebase)
-Paper dir: /Users/sergii/.ai/knowledge/research/GenParkVoiceTurnTakingEndpointingDetectorSkill
+Paper dir: ~/ai/knowledge/research/GenParkVoiceTurnTakingEndpointingDetectorSkill
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

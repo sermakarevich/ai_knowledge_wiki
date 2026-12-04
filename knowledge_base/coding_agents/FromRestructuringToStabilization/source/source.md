@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2602.21833v1
 Kind: pdf
 Fetched: 2026-09-23T19:51:50.687347+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          From Restructuring to Stabilization: A Large-Scale Experiment on

@@ -1,7 +1,7 @@
 # Plan — A Generalized Software Architecture for Swarm
 
 Source: http://127.0.0.1:8765/Agentic_AI1.pdf (kind pdf, tool pdftotext)
-Paper dir: /Users/sergii/.ai/knowledge/research/AGeneralizedSoftwareArchitectureForSwarm
+Paper dir: ~/ai/knowledge/research/AGeneralizedSoftwareArchitectureForSwarm
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

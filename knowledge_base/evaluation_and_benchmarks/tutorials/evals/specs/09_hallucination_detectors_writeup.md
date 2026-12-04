@@ -3,7 +3,7 @@
 Read: `index.md`, `specs/COMMON.md`, `project/runs/09_findings.md`, `project/runs/09_compare.md`,
 `project/runs/results.md`, `project/data/public/README.md` (RAGTruth part), `project/src/evals_tutorial/halluc.py`
 (excerpts), `research/SOURCES_papers.md` (hallucination section only), and — for style only —
-`08_rag_evals.md`. Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+`08_rag_evals.md`. Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The detector benchmark and the helpdesk application ran (previous task); the chapter does not exist.

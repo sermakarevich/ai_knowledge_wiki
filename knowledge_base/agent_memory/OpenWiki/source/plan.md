@@ -1,7 +1,7 @@
 # Plan — kdsz001/OpenWiki (Codebase track)
 
 Source: https://github.com/kdsz001/OpenWiki
-Run dir: /Users/sergii/.fleet/workflows/summarise/wfr-v85s6vtz
+Run dir: ~/.fleet/workflows/summarise/wfr-v85s6vtz
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

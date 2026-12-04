@@ -68,7 +68,7 @@ No formulas found.
 
 Search paths:
   /private/tmp/beads-mol-demo/.beads/formulas
-  /Users/sergii/.beads/formulas
+  ~/.beads/formulas
 ```
 
 Do not invent formula names from memory — always start from this list. An empty store is normal on a new project; §3 shows the way out (`bd mol distill` turns an epic you already built into a formula).

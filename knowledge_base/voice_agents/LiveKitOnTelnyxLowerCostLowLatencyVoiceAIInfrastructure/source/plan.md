@@ -1,7 +1,7 @@
 # Plan — LiveKit on Telnyx: Lower Cost, Low Latency Voice AI Infrastructure
 
 Source: https://telnyx.com/release-notes/livekit-on-telnyx-voice-ai-infrastructure (article → Article)
-Paper dir: /Users/sergii/.ai/knowledge/research/LiveKitOnTelnyxLowerCostLowLatencyVoiceAIInfrastructure
+Paper dir: ~/ai/knowledge/research/LiveKitOnTelnyxLowerCostLowLatencyVoiceAIInfrastructure
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

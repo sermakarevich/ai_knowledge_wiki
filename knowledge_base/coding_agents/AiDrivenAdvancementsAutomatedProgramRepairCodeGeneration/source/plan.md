@@ -1,7 +1,7 @@
 # Wiki plan — A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation
 
 Source: https://arxiv.org/abs/2411.07586v1 (pdf, via pdftotext). Chunk bodies live under
-`/Users/sergii/.fleet/workflows/summarise/wfr-h7gboohz/chunks/` and are summarized by later workers.
+`~/.fleet/workflows/summarise/wfr-h7gboohz/chunks/` and are summarized by later workers.
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

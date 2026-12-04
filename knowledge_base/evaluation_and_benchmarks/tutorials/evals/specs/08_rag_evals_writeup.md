@@ -3,7 +3,7 @@
 Read: `index.md`, `specs/COMMON.md`, `project/runs/08_findings.md`, `project/runs/08_agreement.md`,
 `project/runs/results.md`, `project/src/evals_tutorial/rag_evals.py` (excerpts), `research/SOURCES_tools.md`
 (RAGAS and DeepEval entries only), and — for style only — `07_statistics.md`. Nothing else
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Retrieval metrics, RAGAS and DeepEval ran (previous task); the chapter does not exist.

@@ -1,6 +1,6 @@
 # Task: chapter 00 impl — project skeleton, cached Ollama client, GPU check, `just check` (code only, NO chapter writing)
 
-Read ONLY `specs/COMMON.md` and `index.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+Read ONLY `specs/COMMON.md` and `index.md` (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 You may COPY files from the finished RAG tutorial at `../rag/project/` — they solve the same problems
 (cached Ollama client, settings, fake LLM, GPU check). Do not read RAG chapter markdown.
 

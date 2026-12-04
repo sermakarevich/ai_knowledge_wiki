@@ -1,7 +1,7 @@
 # Plan — PatterAI/Patter
 
 Source: https://github.com/PatterAI/Patter (kind: repo, fetched 2026-09-22T14:32:02.225767+00:00 via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/Patter
+Paper dir: ~/ai/knowledge/research/Patter
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

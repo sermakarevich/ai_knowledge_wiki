@@ -4,7 +4,7 @@ Read ONLY `specs/COMMON.md`, `specs/13_production_impl.md` (full design — this
 `ci`, `monitor`, the workflow file, the landscape table), `project/runs/13a_findings.md`, `--help` and
 `grep -n "^def \|^@app"` of `evals_tutorial.prod`, `evals_tutorial.stats`, `evals_tutorial.halluc`,
 `research/SOURCES_tools.md` (landscape rows: promptfoo, Opik, Phoenix, LangSmith, Braintrust, MLflow, Weave, Langfuse).
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `ci` / `just eval-ci version=v2 baseline=v1`: the gate rule from the original spec (fail if the CI upper

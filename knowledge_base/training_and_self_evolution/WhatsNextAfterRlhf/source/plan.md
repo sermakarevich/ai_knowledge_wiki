@@ -1,7 +1,7 @@
 # Plan — What's Next After RLHF? — Diogo Almeida, TypeSafe AI
 
 Source: https://youtu.be/cJ0EOzey--o (youtube via yt)
-Paper dir: /Users/sergii/.ai/knowledge/research/WhatsNextAfterRlhf
+Paper dir: ~/ai/knowledge/research/WhatsNextAfterRlhf
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Common rules for every `llm_blocks` task
 
-Tutorial folder: `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks/` (git repo root `/Users/sergii/.ai`).
+Tutorial folder: `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks/` (git repo root `~/ai`).
 Read `index.md` first — it is the contract (chapter list, libraries, models, figure rules). Do not change
 `index.md` except where a task explicitly allows it.
 
@@ -41,7 +41,7 @@ command under ~3 minutes on CPU (tiny tensors: hidden ≤ 256, seq ≤ 512 unles
 
 ## Definition of done (every task)
 1. `cd project && uv run pytest tests/ -q -m "not slow"` passes; `uv run python -m llm_blocks.chNN_<name> plots` runs and the PNGs exist in `../assets/`.
-2. `cd /Users/sergii/.ai && git add knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks/<chapter>.md knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks/assets/NN_*.png knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks/project/<changed files>` (named paths only — never `git add -A`; the repo has an auto-sync job committing other folders) and `git commit -m "llm_blocks: NN_<name> — <one line>"`.
+2. `cd ~/ai && git add knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks/<chapter>.md knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks/assets/NN_*.png knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks/project/<changed files>` (named paths only — never `git add -A`; the repo has an auto-sync job committing other folders) and `git commit -m "llm_blocks: NN_<name> — <one line>"`.
 3. Verify: `git show HEAD --stat | grep llm_blocks` lists the chapter, the PNGs and the code; `grep -c "What you will learn" <chapter>.md` = 1.
 4. `fleet bd close <this task id>`.
 If something in the spec is impossible (API changed, model not loadable), implement the closest thing that works, say so in the chapter's Troubleshooting, and add a line to `Q&A.md` (create it if missing).

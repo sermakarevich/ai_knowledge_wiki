@@ -1,7 +1,7 @@
 # Plan — Fix AI Voice Interruptions with Semantic Turn Detection
 
 Source: https://www.youtube.com/watch?v=XbrlOY4Z-Ow (kind youtube, fetched via yt 2026-09-22)
-Paper dir: /Users/sergii/.ai/knowledge/research/FixAIVoiceInterruptionsWithSemanticTurnDetection
+Paper dir: ~/ai/knowledge/research/FixAIVoiceInterruptionsWithSemanticTurnDetection
 
 Chunk slug → planned wiki page. Covers notes are inferred from chunk index/slug/title only (bodies not read).
 

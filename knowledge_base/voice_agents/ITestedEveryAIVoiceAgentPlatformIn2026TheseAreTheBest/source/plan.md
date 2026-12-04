@@ -1,7 +1,7 @@
 # Plan — I Tested Every AI Voice Agent Platform in 2026. These are the Best.
 
 Source: https://www.youtube.com/watch?v=fbtjU736iOE (youtube → Video)
-Paper dir: /Users/sergii/.ai/knowledge/research/ITestedEveryAIVoiceAgentPlatformIn2026TheseAreTheBest
+Paper dir: ~/ai/knowledge/research/ITestedEveryAIVoiceAgentPlatformIn2026TheseAreTheBest
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

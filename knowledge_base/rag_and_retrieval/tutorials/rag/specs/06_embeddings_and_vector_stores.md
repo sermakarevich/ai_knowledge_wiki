@@ -1,6 +1,6 @@
 # Task: chapter 06 — Embedding models, dimensions/quantization, HNSW, and vector stores compared
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–05 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–05 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 Research: `specs/research/models_eval_papers.md` Part 1, `systems_and_infra.md` Part 2.
 
 ## Problem

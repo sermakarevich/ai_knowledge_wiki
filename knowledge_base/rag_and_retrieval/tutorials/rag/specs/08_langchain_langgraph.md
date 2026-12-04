@@ -1,6 +1,6 @@
 # Task: chapter 08 — LangChain and LangGraph: the same pipeline in the most popular framework, plus agentic RAG
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–07 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–07 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 Research: `specs/research/frameworks.md` (LangChain section — package names and the *current* API; the
 installed version wins over the note).
 

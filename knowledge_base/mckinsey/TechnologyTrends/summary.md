@@ -1,6 +1,6 @@
 # Technology Trends
 
-**Paper:** [Technology Trends Outlook 2026 (Michael Chui, Roger Roberts, Tanguy Catlin, 2026)](/Users/sergii/Downloads/mckinsey technology trends outlook 2026.pdf) — McKinsey & Company, September 2026
+**Paper:** [Technology Trends Outlook 2026 (Michael Chui, Roger Roberts, Tanguy Catlin, 2026)](~/Downloads/mckinsey technology trends outlook 2026.pdf) — McKinsey & Company, September 2026
 
 ## Human Readable TL;DR
 

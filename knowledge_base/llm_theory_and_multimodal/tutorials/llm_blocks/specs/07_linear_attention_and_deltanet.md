@@ -1,6 +1,6 @@
 # Task: chapter 07 — linear attention, the delta rule, Gated DeltaNet, the 3:1 hybrid
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `03_attention.md`, `04_*.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`). Research first (10 min): the Gated DeltaNet paper (Yang et al., ICLR 2025, arXiv 2412.06464), the Qwen3-Next / Qwen3.5 model cards, and `transformers/models/qwen3_5/modeling_qwen3_5.py` (`Qwen3_5GatedDeltaNet`, its `torch_chunk_gated_delta_rule` / recurrent fallback used when `fla` is absent — which is the case on this Mac). Put a 30-line summary with the formulas into `specs/research/deltanet.md` (create dir).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `03_attention.md`, `04_*.md` (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`). Research first (10 min): the Gated DeltaNet paper (Yang et al., ICLR 2025, arXiv 2412.06464), the Qwen3-Next / Qwen3.5 model cards, and `transformers/models/qwen3_5/modeling_qwen3_5.py` (`Qwen3_5GatedDeltaNet`, its `torch_chunk_gated_delta_rule` / recurrent fallback used when `fla` is absent — which is the case on this Mac). Put a 30-line summary with the formulas into `specs/research/deltanet.md` (create dir).
 
 ## Code — `src/llm_blocks/ch07_linear_attention.py`
 - `softmax_attention_cost(seq)` and `linear_attention_cost(seq)` FLOP counters.

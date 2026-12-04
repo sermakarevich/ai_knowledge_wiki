@@ -1,6 +1,7 @@
+import os
 import json
 
-BASE = "/Users/sergii/.ai/knowledge/research/ArxivSAGEGraphMemory"
+BASE = os.path.expanduser(os.environ.get("AI_KB_ROOT", "~/ai")) + "/knowledge/research/ArxivSAGEGraphMemory"
 manifest = json.load(open(f"{BASE}/source/chunks.json"))
 
 FORMAT_CONTRACT = """## Wiki page format contract (follow exactly)

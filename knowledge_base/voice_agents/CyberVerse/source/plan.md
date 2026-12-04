@@ -1,7 +1,7 @@
 # Plan — Sponsor
 
 Source: https://github.com/Lynpoint/CyberVerse (kind: article → Article)
-Paper dir: /Users/sergii/.ai/knowledge/research/CyberVerse
+Paper dir: ~/ai/knowledge/research/CyberVerse
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

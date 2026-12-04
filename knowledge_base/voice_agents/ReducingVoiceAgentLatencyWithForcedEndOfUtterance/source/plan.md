@@ -1,7 +1,7 @@
 # Plan — Reducing Voice Agent Latency with Forced End-of-Utterance
 
 Source: https://www.youtube.com/watch?v=pbQ1NwdQVLc (youtube → Video)
-Paper dir: /Users/sergii/.ai/knowledge/research/ReducingVoiceAgentLatencyWithForcedEndOfUtterance
+Paper dir: ~/ai/knowledge/research/ReducingVoiceAgentLatencyWithForcedEndOfUtterance
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

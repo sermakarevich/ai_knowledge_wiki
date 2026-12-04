@@ -4,7 +4,7 @@ Read: `index.md`, `specs/COMMON.md`, `project/runs/13_findings.md`, `project/run
 `project/runs/13_monitor/rolling.md`, `project/runs/results.md`, `project/src/evals_tutorial/prod.py` (excerpts),
 `project/docker-compose.yml`, `project/.github/workflows/evals-ci.yml`, `research/SOURCES_practitioner.md`
 (sections on production monitoring / A-B tests / the three levels only), and — for style only —
-`12_inspect_ai.md`. Nothing else (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+`12_inspect_ai.md`. Nothing else (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 The Langfuse stack, the CI gate and the monitor exist (previous task); the chapter does not.

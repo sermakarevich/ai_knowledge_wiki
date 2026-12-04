@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2502.06039v1
 Kind: pdf
 Fetched: 2026-09-23T19:51:07.212062+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                           Benchmarking Prompt Engineering Techniques for

@@ -2,7 +2,7 @@
 
 ## Input
 
-Read ONLY this file: `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/source/chunks/01.txt`
+Read ONLY this file: `~/ai/knowledge/research/ContextCompressionInteractionCosts/source/chunks/01.txt`
 
 Context is tight on this model — read ONLY the chunk file listed above, nothing else. Do NOT
 read this task's own fleet artifacts/log/event files (`~/.fleet/tasks/<id>/...`,
@@ -15,7 +15,7 @@ There are no figures in this chunk.
 
 ## Output
 
-Write the wiki page to: `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/01-introduction-and-related-work.md`
+Write the wiki page to: `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/01-introduction-and-related-work.md`
 
 If this file already exists (a retry), overwrite it completely.
 

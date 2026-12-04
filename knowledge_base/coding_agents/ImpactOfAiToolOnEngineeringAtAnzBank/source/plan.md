@@ -1,7 +1,7 @@
 # Wiki plan — THE IMPACT OF AI TOOL ON ENGINEERING AT
 
 Source: https://arxiv.org/abs/2402.05636v2 (pdf, fetched 2026-09-23 via pdftotext)
-Research dir: /Users/sergii/.ai/knowledge/research/ImpactOfAiToolOnEngineeringAtAnzBank
+Research dir: ~/ai/knowledge/research/ImpactOfAiToolOnEngineeringAtAnzBank
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

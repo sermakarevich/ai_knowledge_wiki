@@ -1,7 +1,7 @@
 # Plan — Agora: Git as Shared Memory for Collective AutoResearch
 
 Source: https://arxiv.org/pdf/2609.18094 (kind pdf, via pdftotext)
-Paper dir: /Users/sergii/.ai/knowledge/research/AgoraGitAsSharedMemoryForCollectiveAutoResearch
+Paper dir: ~/ai/knowledge/research/AgoraGitAsSharedMemoryForCollectiveAutoResearch
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

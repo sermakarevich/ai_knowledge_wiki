@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2303.08733v3
 Kind: pdf
 Fetched: 2026-09-23T21:15:47.535103+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                           Practices and Challenges of Using GitHub Copilot:

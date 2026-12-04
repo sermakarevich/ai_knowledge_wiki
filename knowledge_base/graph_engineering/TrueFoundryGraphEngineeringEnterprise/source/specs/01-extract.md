@@ -11,13 +11,13 @@ this model.
 
 Read this file in full (plain text, small):
 
-`/Users/sergii/.ai/knowledge/research/TrueFoundryGraphEngineeringEnterprise/source/chunks/01.txt`
+`~/ai/knowledge/research/TrueFoundryGraphEngineeringEnterprise/source/chunks/01.txt`
 
 ## Output
 
 Write the file:
 
-`/Users/sergii/.ai/knowledge/research/TrueFoundryGraphEngineeringEnterprise/wiki/01-graph-engineering-enterprise-guide.md`
+`~/ai/knowledge/research/TrueFoundryGraphEngineeringEnterprise/wiki/01-graph-engineering-enterprise-guide.md`
 
 If this file already exists (a retry), overwrite it completely with fresh content — do not
 append or merge with old content.

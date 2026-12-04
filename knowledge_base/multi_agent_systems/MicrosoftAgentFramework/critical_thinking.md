@@ -1,0 +1,88 @@
+> [[index|Wiki]] | [[summary|Summary]] | [[digest|Digest]]
+# Critical Analysis: microsoft/agent-framework
+## Claims vs. evidence
+- Claim: open, multi-language framework for production-grade agents.
+- Python and .NET evidence is strong: full SDK trees, samples, CI gates.
+- Go evidence is only a 4-line pointer to `microsoft/agent-framework-go`.
+- So the "Python, .NET and Go" claim overstates what this repo contains.
+- Claim: consistent path from prototype to production.
+- Supported by parallel 01–05 sample ladders in both SDKs.
+- Supported by checkpointing, streaming, HITL, time-travel, OTel, A2A/MCP.
+- This is substantive, not mere marketing language.
+- Claim: provider flexibility across Foundry, Azure OpenAI, OpenAI, Copilot.
+- Provider packages exist in both stacks, plus a declarative backend matrix.
+- But Foundry is first-class (quickstarts, hosting, alignment spec).
+- Other providers look thinner; many connectors sit at beta or alpha.
+- Claim: Foundry hosting in "2 additional lines" plus easy quickstarts.
+- Minimal `Agent(...)` / `AsAIAgent(...)` snippets do exist.
+- Real setup needs `az login`, endpoints, deployment names, per-sample env.
+- "Simple" therefore assumes existing Azure fluency.
+- Claim: durability, governance, observability.
+- Evidence: checkpoint markers, session/checkpoint stores, Purview package.
+- Counterpoint: durable agents live in a separate extension repo.
+- Purview and governance detail is sparse in the digest material.
+## Genuinely new vs. repackaged
+- New: merging Semantic Kernel and AutoGen lineage into one governed repo.
+- New: dual-SDK parity effort with ADRs, shared sample ladders, DevUI.
+- New: builder orchestrations (Sequential, Concurrent, Handoff, GroupChat).
+- New: Magentic-style manager pattern plus declarative YAML agent path.
+- New: verifier-driven sample CI (string match plus LLM verifier agent).
+- Repackaged: graph workflows, middleware, tool-calling, RAG, vector stores.
+- Repackaged: A2A/MCP/OTel wiring follows standard ecosystem practice.
+- Vector-store notes explicitly port prior Semantic Kernel abstractions.
+- Process is the differentiator: CODEOWNERS, labeler, API-compat checks.
+- Coverage gates, devflow `/fix-ci`/`/review`/`/plan`, migration prompts.
+- Declarative YAML resembles Copilot Studio or logic-app authoring in files.
+- It is convenient versioning, not a new workflow execution model.
+## Weaknesses and blind spots
+- Two-SDK parity tax: Python has ~40 packages; .NET has a wide `src/` matrix.
+- Lifecycle table shows many connectors stuck at alpha or beta.
+- Breadth therefore exceeds demonstrated depth.
+- ADR-0036 admits structured-output limits: no primitive/array wrapping.
+- Typed `RunAsync<T>` exists only on `ChatClientAgent`, not `AIAgent`.
+- It is lost under decorators such as `OpenTelemetryAgent`.
+- Skills design (ADR-0037) was still `proposed` in the digest snapshot.
+- Function-calling loop spec was also still `proposed`.
+- Several ADRs, specs, and features appear as headers without content.
+- Eval story is thin: string matching plus a verifier agent is circular.
+- No cost, latency, quality, or robustness benchmarks are evidenced.
+- Azure-centrism: credential model, Foundry hosting, nightly feeds, support.
+- Non-Azure use is explicitly "purely open-source" without Unified support.
+- Transparency FAQ assigns safety and data-access responsibility to developers.
+- Framework offers hooks (approvals, middleware, sandboxing advice), few defaults.
+## Applicability
+- Good fit: .NET or Python shop already on Azure or Foundry.
+- Good fit: multi-agent graphs needing persistence and hosting protocols.
+- Good fit: teams migrating from Semantic Kernel or AutoGen.
+- Good fit: projects valuing auditability, samples, and design records.
+- Poor fit: Go required, since Go lives outside this repository.
+- Poor fit: provider-neutral, on-prem, or local-first deployments.
+- Poor fit: teams wanting hardened eval and safety defaults out of the box.
+- Poor fit: minimal-footprint projects; dependency and concept sprawl is real.
+- **Relevance to my work**
+  - AI/ML engineering: reuse orchestration builders and session-state discipline.
+  - AI/ML engineering: copy OTel middleware and API-compat/coverage gates.
+  - AI/ML engineering: adopt verifier-harness ideas for agent regression tests.
+  - Agentic systems: use Sequential/Handoff/GroupChat/Magentic for coordination.
+  - Agentic systems: use checkpointing, HITL approvals, and skills-as-tools.
+  - Agentic systems: expose agents over A2A/MCP/AG-UI; version prompts as YAML.
+  - Elisity data platform: Foundry/Purview/Cosmos/Redis connectors are relevant.
+  - Elisity data platform: isolate credentials, lineage, and policy checks first.
+  - Elisity data platform: quarantine alpha stores behind platform-owned adapters.
+## What this changes
+- Treat agent apps as engineered software, not prompt scripts.
+- Use typed abstractions, explicit session ownership, and checkpoint stores.
+- Prefer builders and YAML definitions for standard multi-agent patterns.
+- Reserve custom executors, harnesses, and lab packages for novel loops.
+- Plan for Azure as the paved road: identity, endpoints, approvals, DevUI.
+- Pin only `released` packages; quarantine alpha and beta connectors.
+- Add independent evals, cost guards, and red-team checks the repo lacks.
+- Budget for dual-SDK tracking if both Python and .NET consumers matter.
+## Verdict
+- Strong scaffolding, honest ADRs, and unusually serious repo automation.
+- Offset by Azure weighting, wide but uneven connector maturity, and typing gaps.
+- Best used selectively: core agents, one orchestration, one hosting protocol.
+- Start with file-backed sessions; expand after evals and governance exist.
+- For a governed data platform, prove value on one real use case first.
+- That scoping avoids importing the full package sprawl prematurely.
+- **trial**

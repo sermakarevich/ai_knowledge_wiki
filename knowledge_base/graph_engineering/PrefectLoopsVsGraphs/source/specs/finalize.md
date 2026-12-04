@@ -2,7 +2,7 @@
 
 You are the last bead in a fleet chain that ingested this source into the KB. This is the ONLY validation step in the whole pipeline. Follow this spec exactly and self-contained — you were not part of the earlier planning session.
 
-Folder: `/Users/sergii/.ai/knowledge/research/PrefectLoopsVsGraphs/`
+Folder: `~/ai/knowledge/research/PrefectLoopsVsGraphs/`
 Source: https://www.prefect.io/blog/loops-vs-graphs (article, ~1,500 words, 2 wiki chunks)
 `WORKER_MODEL` = `ollama-rtx/qwen3.8:27b`, coder `opencode`. `RETRY_BUDGET` = 3 attempts per chunk.
 
@@ -38,7 +38,7 @@ Read the wiki pages (small, 2 files) — not the raw source, except to spot-chec
 - `explainer.md` — plain-language layer, 80-150 lines, 5-12 term jargon decoder (terms like "graph", "node", "edge", "DAG", "loop engineering", "Ralph loop", "directed agentic graph", "MCP").
 - `questions.md` — retrieval-practice questions, 6-8 questions (article-length source per the Scaling table), at least one per wiki page, collapsed-answer callouts, mixing recall/elaboration/transfer plus one evaluation question drawing on `critical_thinking.md`.
 - `critical_thinking.md` — skeptical review: claims vs. evidence (this is a company blog post advocating its own product — flag that explicitly), genuinely new vs. repackaged (compare to LangGraph/Pydantic AI/traditional DAG orchestration, which the source itself discusses), weaknesses/blind spots (no benchmarks, no named customers, no code/API shown), applicability, "Relevance to my work" (Sergii's contexts: AI/ML engineering, agentic systems, Elisity data platform), Verdict (adopt/trial/watch/skip + reason).
-- `connections.md` — read `/Users/sergii/.ai/knowledge/research_topics/index.md` and skim 2-3 plausible category files, plus `ls /Users/sergii/.ai/knowledge/research/` for related recent entries (this source is one of several "graph engineering" research sources being ingested — look for sibling entries with similar titles/topics, e.g. anything about LangGraph, loop engineering, prompt engineering, or multi-agent orchestration). Select 2-6 genuinely related entries; if none, say so plainly.
+- `connections.md` — read `~/ai/knowledge/research_topics/index.md` and skim 2-3 plausible category files, plus `ls ~/ai/knowledge/research/` for related recent entries (this source is one of several "graph engineering" research sources being ingested — look for sibling entries with similar titles/topics, e.g. anything about LangGraph, loop engineering, prompt engineering, or multi-agent orchestration). Select 2-6 genuinely related entries; if none, say so plainly.
 
 ## Step 5: Report and close
 

@@ -30,7 +30,7 @@ Abbreviations: **API** = Application Programming Interface (the HTTP service); *
 ## Run it
 
 ```bash
-cd ~/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/jev
+cd ~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/jev
 just install     # uv sync
 just check-key   # fails if TYPESAFE_API_KEY is missing
 just models      # lists models: jev-latest, jev-preview

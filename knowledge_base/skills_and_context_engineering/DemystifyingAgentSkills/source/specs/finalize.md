@@ -7,8 +7,8 @@ the ONLY validation step in the whole pipeline. Read `ai show summary/get_local`
 digest/explainer/questions/critical_thinking/connections specs) — this spec summarizes the
 essentials but those are the source of truth for exact formatting.
 
-Base folder: `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/`
-Manifest: `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/source/chunks.json` (5 chunks, one
+Base folder: `~/ai/knowledge/research/DemystifyingAgentSkills/`
+Manifest: `~/ai/knowledge/research/DemystifyingAgentSkills/source/chunks.json` (5 chunks, one
 wiki page each, listed with their intended filenames)
 
 ## Step 1: Completeness gate (self-rearm)
@@ -90,10 +90,10 @@ already done in Step 2) and produce, per `ai show summary/get` conventions:
   AI/ML engineering, agentic systems, Elisity data platform — this paper is directly relevant
   to any skill/procedural-memory system for coding agents), What this changes, Verdict ending
   in adopt/trial/watch/skip. Target 60-120 lines.
-- `connections.md` — read `/Users/sergii/.ai/knowledge/research_topics/index.md`, then check
-  `/Users/sergii/.ai/knowledge/research/AgentSkillsCanBeHarmful/`, `/Users/sergii/.ai/knowledge/research/BeyondDomainsWebSkills/`,
-  and `/Users/sergii/.ai/knowledge/research/MSCEMemorySkillCoEvolution/` (existing KB entries on closely
-  related "agent skills" topics — `ls /Users/sergii/.ai/knowledge/research/` for other candidates too).
+- `connections.md` — read `~/ai/knowledge/research_topics/index.md`, then check
+  `~/ai/knowledge/research/AgentSkillsCanBeHarmful/`, `~/ai/knowledge/research/BeyondDomainsWebSkills/`,
+  and `~/ai/knowledge/research/MSCEMemorySkillCoEvolution/` (existing KB entries on closely
+  related "agent skills" topics — `ls ~/ai/knowledge/research/` for other candidates too).
   Select 2-6 genuinely related entries; do not force links.
 
 Follow `ai show summary/get`'s exact templates/section order for each file — do not invent a
@@ -102,7 +102,7 @@ different structure.
 ## Step 5: Report and close
 
 Write a completion report to
-`/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/source/delegation_report.md`: chunks total
+`~/ai/knowledge/research/DemystifyingAgentSkills/source/delegation_report.md`: chunks total
 (5) / passed first try / requeued (how many rounds) / hand-written after exhausting retries.
 
 Then `bd close <own-id> --reason "wiki complete"`.

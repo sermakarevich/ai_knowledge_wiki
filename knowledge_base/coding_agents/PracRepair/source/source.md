@@ -1,10 +1,10 @@
 # PracRepair: LLM-Empowered Automated Program Repair Inspired by Human-Like Debugging Practices
 Source: https://arxiv.org/abs/2606.17612v1
-PDF: https://arxiv.org/abs/2606.17612v1 (full PDF not vendored; build-time copy at /Users/sergii/.fleet/workflows/summarise/wfr-x7r0cc23/source.pdf exceeds 2 MB limit)
+PDF: https://arxiv.org/abs/2606.17612v1 (full PDF not vendored; build-time copy at ~/.fleet/workflows/summarise/wfr-x7r0cc23/source.pdf exceeds 2 MB limit)
 Kind: pdf
 Fetched: 2026-09-23T19:56:19.493980+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                      1

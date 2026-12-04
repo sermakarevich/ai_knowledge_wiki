@@ -1,7 +1,7 @@
 # Plan — Find and Fix Latency Leaks in Real-time Voice Agents (Pipecat)
 
 Source: https://www.youtube.com/watch?v=GUxNi4qmsYE (youtube → Video)
-Paper dir: /Users/sergii/.ai/knowledge/research/FindAndFixLatencyLeaksInRealTimeVoiceAgentsPipecat
+Paper dir: ~/ai/knowledge/research/FindAndFixLatencyLeaksInRealTimeVoiceAgentsPipecat
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

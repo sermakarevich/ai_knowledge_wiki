@@ -1,6 +1,6 @@
 # Task: chapter 01 — Concepts: what an LLM is, the Qwen3.5/3.8 architecture piece by piece, the modern training pipeline, the compute budget
 
-Read `specs/COMMON.md`, `index.md` and `00_setup.md` first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md` and `00_setup.md` first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 Before touching data or training loops the reader must understand (a) what the model computes,

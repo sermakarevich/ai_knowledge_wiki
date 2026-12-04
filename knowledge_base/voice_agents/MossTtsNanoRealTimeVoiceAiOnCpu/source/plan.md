@@ -1,7 +1,7 @@
 # Plan — MOSS-TTS-Nano: Real-Time Voice AI on CPU, Part of an Open-Source Stack Rivaling Gemini - Firethering
 
 Source: https://firethering.com/moss-tts-nano-open-source-tts/ (kind: article)
-Paper dir: /Users/sergii/.ai/knowledge/research/MossTtsNanoRealTimeVoiceAiOnCpu
+Paper dir: ~/ai/knowledge/research/MossTtsNanoRealTimeVoiceAiOnCpu
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

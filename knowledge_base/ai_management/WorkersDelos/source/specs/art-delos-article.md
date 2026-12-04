@@ -2,17 +2,17 @@
 
 ## Problem
 
-`/Users/sergii/.ai/knowledge/research/WorkersDelos/` holds 35 wiki pages of dense
+`~/ai/knowledge/research/WorkersDelos/` holds 35 wiki pages of dense
 material. Nobody outside the field will read it. We need a single article that
 explains in simple words what Delos is, how it works, and what is inside.
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+Work dir: `~/ai/knowledge/research/WorkersDelos`.
 Read `summary.md`, `digest.md`, and skim `wiki/` pages as needed (never
 `source/topics/`, never the web).
 
-Write `/Users/sergii/.ai/knowledge/articles/delos-ai-workers-explained.md`:
+Write `~/ai/knowledge/articles/delos-ai-workers-explained.md`:
 
 - Audience: a smart non-engineer. Every piece of jargon (AI worker, memory,
   integrations, GDPR, confidence) gets a one-line plain explanation on first use.
@@ -32,7 +32,7 @@ Write `/Users/sergii/.ai/knowledge/articles/delos-ai-workers-explained.md`:
 ## Tests
 
 ```bash
-f=/Users/sergii/.ai/knowledge/articles/delos-ai-workers-explained.md
+f=~/ai/knowledge/articles/delos-ai-workers-explained.md
 test -s "$f"; wc -l "$f"; grep -ciE "delve|tapestry|crucial|game-changer|deep dive|evolving landscape|not just" "$f"
 ```
 
@@ -48,5 +48,5 @@ File exists, 80–150 lines, banned-phrase count is 0.
 
 - WRITE ONLY the article file. Read-only everywhere else. Do not touch the
   WorkersDelos folder at all.
-- cwd: `/Users/sergii/.ai`.
+- cwd: `~/ai`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

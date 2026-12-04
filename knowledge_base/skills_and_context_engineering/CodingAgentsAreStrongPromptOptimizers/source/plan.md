@@ -11,5 +11,5 @@ Chunks: 5 (titles only, bodies reserved for later workers)
 | 04-6-4-why-does-corpus-scope-reflection-win | 04-why-corpus-scope-wins.md | Section 6.4 mechanism: statistical rules, duplicate counts, no-gate effect, Figure 4 episode |
 | 05-table-4-recovering-the-reasoning-gap | 05-reasoning-gap-ablation.md | Table 4 think-vs-skill ablation, limitations, conclusion, references |
 
-Research dir: /Users/sergii/.ai/knowledge/research/CodingAgentsAreStrongPromptOptimizers
+Research dir: ~/ai/knowledge/research/CodingAgentsAreStrongPromptOptimizers
 PDF: copied to source/source.pdf (741 KB < 2 MB); provenance header already in source.md.

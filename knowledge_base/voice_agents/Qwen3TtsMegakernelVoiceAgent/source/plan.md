@@ -1,7 +1,7 @@
 # Source plan — Akshat21Shah/e3-tts-assessment
 
 Source: https://github.com/Akshat21Shah/e3-tts-assessment (kind: repo via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/Qwen3TtsMegakernelVoiceAgent
+Paper dir: ~/ai/knowledge/research/Qwen3TtsMegakernelVoiceAgent
 
 Codebase track: one wiki page per macro component plus an overview, overview first, ordered by structural importance.
 

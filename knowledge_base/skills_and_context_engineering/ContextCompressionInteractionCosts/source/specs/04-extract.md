@@ -2,7 +2,7 @@
 
 ## Input
 
-Read ONLY this file: `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/source/chunks/04.txt`
+Read ONLY this file: `~/ai/knowledge/research/ContextCompressionInteractionCosts/source/chunks/04.txt`
 
 This chunk covers Section 5 (Discussion), Section 6 (Limitations), the Appendix
 (Seed-level association), Acknowledgments, and References.
@@ -18,7 +18,7 @@ There are no figures in this chunk.
 
 ## Output
 
-Write the wiki page to: `/Users/sergii/.ai/knowledge/research/ContextCompressionInteractionCosts/wiki/04-discussion-and-limitations.md`
+Write the wiki page to: `~/ai/knowledge/research/ContextCompressionInteractionCosts/wiki/04-discussion-and-limitations.md`
 
 If this file already exists (a retry), overwrite it completely.
 

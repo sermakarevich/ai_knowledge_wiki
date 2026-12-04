@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/08_rag_evals_impl.md` (full design — this task is its SECOND HALF:
 `deepeval` and `agreement`), `project/runs/08a_findings.md`, `research/SOURCES_tools.md` (DeepEval entry
 only), `--help` of `evals_tutorial.rag_evals` and `grep -n "^def \|^@app"` of it.
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `deepeval --split test --n 30` on the same 30 tickets RAGAS used (read their ids from

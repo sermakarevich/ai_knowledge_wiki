@@ -1,6 +1,6 @@
 # Task: chapter 12 — Complete RAG applications: Open WebUI and RAGFlow scored on our corpus, survey of the rest
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–11 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–11 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 Research: `specs/research/systems_and_infra.md` Part 1 (deployment requirements, Ollama configuration,
 API endpoints for each app).
 

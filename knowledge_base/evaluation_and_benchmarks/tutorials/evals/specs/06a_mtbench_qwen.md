@@ -2,7 +2,7 @@
 
 Read ONLY `specs/COMMON.md`, `specs/06_judges_under_the_microscope_impl.md` (the full design — this task is
 its FIRST HALF), `project/data/public/README.md`, and the signatures of `results.write_metrics` and `llm.chat`.
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `project/src/evals_tutorial/mtbench.py` with ALL commands from the original spec stubbed, and these

@@ -4,8 +4,8 @@
 Write wiki page `wiki/03-global-bottom-line.md` for the `PaceTheFrontier` entry from exactly one source chunk. The worker sees only this spec + the chunk — never the full essay.
 
 ## Fix
-1. Read ONLY `/Users/sergii/.ai/knowledge/research/PaceTheFrontier/source/chunks/03.txt` (plain text, ~4427 chars). Do NOT read fleet artifacts/logs, sibling wiki pages, or anything else.
-2. Write `/Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md` COMPLETELY (overwrite if it exists — retries reuse this spec) following this format contract exactly:
+1. Read ONLY `~/ai/knowledge/research/PaceTheFrontier/source/chunks/03.txt` (plain text, ~4427 chars). Do NOT read fleet artifacts/logs, sibling wiki pages, or anything else.
+2. Write `~/ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md` COMPLETELY (overwrite if it exists — retries reuse this spec) following this format contract exactly:
    - Backlink line: `> [[../index|Wiki]] | [[../summary|Summary]] | [[../digest|Digest]]`
    - `# Global pacing and bottom line`
    - `**In one sentence:** <the section's whole argument in one sentence>`
@@ -15,7 +15,7 @@ Write wiki page `wiki/03-global-bottom-line.md` for the `PaceTheFrontier` entry 
 3. No git commands (repo auto-syncs). Touch ONLY the one output file.
 
 ## Tests
-- `test -f /Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md && wc -l /Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md` >= 40 lines; `grep -c "^**In one sentence:**" /Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md` == 1; `grep -c "^- " /Users/sergii/.ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md` >= 5.
+- `test -f ~/ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md && wc -l ~/ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md` >= 40 lines; `grep -c "^**In one sentence:**" ~/ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md` == 1; `grep -c "^- " ~/ai/knowledge/research/PaceTheFrontier/wiki/03-global-bottom-line.md` >= 5.
 
 ## DoD
 1. Tests green.

@@ -1,7 +1,7 @@
 # Plan — 🎙️ AI Voice Agent — Mission Control
 
 Source: https://github.com/Abdullah-Zafarr/Customer-Support-Voice-Agent (article, fetched 2026-09-22, raw-github).
-Paper dir: `/Users/sergii/.ai/knowledge/research/CustomerSupportVoiceAgent` (reused — provenance match).
+Paper dir: `~/ai/knowledge/research/CustomerSupportVoiceAgent` (reused — provenance match).
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

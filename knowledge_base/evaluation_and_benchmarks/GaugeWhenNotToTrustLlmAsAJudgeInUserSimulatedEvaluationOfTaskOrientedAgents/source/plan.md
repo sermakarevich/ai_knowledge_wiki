@@ -1,7 +1,7 @@
 # Plan — GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents
 
 Source: https://arxiv.org/pdf/2609.12191 (kind pdf, tool pdftotext)
-Paper dir: /Users/sergii/.ai/knowledge/research/GaugeWhenNotToTrustLlmAsAJudgeInUserSimulatedEvaluationOfTaskOrientedAgents
+Paper dir: ~/ai/knowledge/research/GaugeWhenNotToTrustLlmAsAJudgeInUserSimulatedEvaluationOfTaskOrientedAgents
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2606.01208
 Kind: pdf
 Fetched: 2026-09-23T12:58:42.538960+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/ontology_ai/research/ontology-ai
+Research-Target: ~/ai/knowledge/research_topics/ontology_ai/research/ontology-ai
 Topic: ontology_ai
 
                                           Schema-Agnostic Knowledge Graph Construction via Hybrid

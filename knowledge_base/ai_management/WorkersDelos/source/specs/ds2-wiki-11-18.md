@@ -2,13 +2,13 @@
 
 ## Problem
 
-`/Users/sergii/.ai/knowledge/research/WorkersDelos/` covers only the homepage.
+`~/ai/knowledge/research/WorkersDelos/` covers only the homepage.
 This bead writes pages 11–18 (depends on DS1 only for ordering on the shared
 tree, not for content).
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+Work dir: `~/ai/knowledge/research/WorkersDelos`.
 Read ONLY these eight topic files (your sole source of facts):
 
 - `source/topics/solutions_design.md` → write `wiki/11-solutions-design.md`
@@ -39,7 +39,7 @@ web or other wiki pages.
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/WorkersDelos
+cd ~/ai/knowledge/research/WorkersDelos
 for f in wiki/11-solutions-design.md wiki/12-solutions-developpement.md wiki/13-solutions-finance.md wiki/14-solutions-marketing.md wiki/15-solutions-rh.md wiki/16-tech.md wiki/17-use-cases.md wiki/18-workers.md; do test -s "$f" || echo "MISSING $f"; grep -c "In one sentence" "$f"; done
 ```
 
@@ -53,5 +53,5 @@ for f in wiki/11-solutions-design.md wiki/12-solutions-developpement.md wiki/13-
 
 - Touch ONLY the eight `wiki/` files listed. Do not touch `summary.md`, `digest.md`,
   `index.md`, `questions.md`, `explainer.md`, `critical_thinking.md`, `source/`.
-- cwd: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+- cwd: `~/ai/knowledge/research/WorkersDelos`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

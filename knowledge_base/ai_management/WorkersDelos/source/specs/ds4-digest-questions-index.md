@@ -3,14 +3,14 @@
 ## Problem
 
 `digest.md`, `questions.md`, and `index.md` in
-`/Users/sergii/.ai/knowledge/research/WorkersDelos/` cover only the homepage
+`~/ai/knowledge/research/WorkersDelos/` cover only the homepage
 (`wiki/01`). After DS1–DS3 the folder holds `wiki/01`–`wiki/35` and the derived
 files are stale. This bead refreshes the three mechanical files (DS5 rewrites
 `summary.md`, DS6 `explainer.md` + `critical_thinking.md`).
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+Work dir: `~/ai/knowledge/research/WorkersDelos`.
 Read ONLY `wiki/01-*.md` … `wiki/35-*.md`
 (never `source/`, the topic files, or the web).
 
@@ -42,7 +42,7 @@ Read ONLY `wiki/01-*.md` … `wiki/35-*.md`
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/WorkersDelos
+cd ~/ai/knowledge/research/WorkersDelos
 grep -c "^## [0-9]*\. " digest.md
 grep -c "^### Q" questions.md
 grep -c "wiki/3" index.md
@@ -61,5 +61,5 @@ index table must reference pages 30–35 (spot check the tail).
 
 - Touch ONLY `digest.md`, `questions.md`, `index.md`, `source/plan.md`. Do not
   touch `summary.md`, `explainer.md`, `critical_thinking.md`, `wiki/`, or topics.
-- cwd: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+- cwd: `~/ai/knowledge/research/WorkersDelos`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

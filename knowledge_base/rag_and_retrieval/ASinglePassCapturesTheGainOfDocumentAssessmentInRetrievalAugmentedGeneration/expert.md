@@ -1,0 +1,81 @@
+> [[index|Wiki]] | [[summary|Summary]] | [[beginner|Beginner]] | [[intermediate|Intermediate]]
+# Expert Analysis: A Single Pass Captures the Gain of Document Assessment in Retrieval-Augmented Generation
+## Claims vs. evidence
+- Core positive claim: one greedy 0–5 relevance judgment per doc (RelScore, N calls + 1 answer call) beats unfiltered first-k (NF).
+- Pooled over five open-weight models (Mistral-7B, Llama-3.1-70B-AWQ, Qwen3-4B/8B, R1-Distill-8B), RelScore−NF intervals sit above zero on all three benchmarks.
+- Pooled effects: CONFLICTS +3.29 [+0.34,+6.41] (n=237), RAMDocs +1.04 [+0.28,+1.84] (n=500), NQ Open +2.69 [+1.06,+4.39] (n=618).
+- Pooled method averages the five paired model differences with equal weight and resamples questions as clusters over 10,000 draws.
+- Shared questions move together across models (379 NQ Open questions shared between the two question sets), so pooling respects the paired structure.
+- Core negative claim is stronger: nothing spending 2–3x calls helps reliably.
+- RepeatRel/RepeatScore (3N+1), RoleScore (2N+2), RepeatAnswer (3 answer calls) all have RelScore contrasts including zero in every Table 1 row.
+- Table 21 controls agree: RoleScore−RelScore is +2.1 [−1.3,+5.9] on CONFLICTS k=3 and −0.6 [−2.8,+1.4] on RAMDocs; RepeatAnswer−NF is 0.0 on both.
+- Repetition itself is isolated and null: RepeatScore−QualityOnce is −0.4 [−2.2,+1.4] (generated) and −0.4 [−1.8,+1.0] (other-question).
+- Averaged over three runs, three samples vs one sample moves accuracy by at most 0.6 points for either instruction.
+- Mechanism: averaging mostly reselects the same docs (same set for ≥2/3 of questions; correctness differs on ≤14/237 CONFLICTS, ≤12/500 RAMDocs).
+- The one exception proves the rule: NQ Open shows ~1 point for repeated quality over relevance (pooled RelScore−RepeatScore −1.08 [−2.12,−0.04]).
+- But QualityOnce matches or beats RepeatScore (Llama 42.7 vs 42.9; Mistral single beats triple), so the lead is not from repetition.
+- In initial order the NQ Open gap vanishes (QualityOnce−RelScore +0.2 [−2.0,+2.4]); the lead is instruction plus presentation order.
+- Mechanism claim holds: gain is selection under tight budget, not reranking.
+- At k=3 RelScore gains +7.6 (Mistral) and +11.4 (Llama) on CONFLICTS; at k=10, where 233/237 pools fit entirely, it falls to +1.3 and +2.1.
+- Selection-only control (RelScore set sent in initial order) keeps at least the gain; on NQ Open score order is worse (−2.4 [−4.4,−0.6], p=.023).
+- Table 12 detail: NQ Open RelScore set scores 36.2 in score order but 33.8 in initial order from NF 32.6; RAMDocs N>5 subset gains +3.8 in either order.
+- Shuffling every RAMDocs pool lowers NF by 1.4 points averaged over five models, and RelScore then improves by 1.2 with interval above zero, confirming selection matters beyond order.
+- Pilot claim is modest and supported: 50-pool H-bar with 1.1-bit threshold plus known-ambiguity flag picks the validation order.
+- All three primary H-bars (1.39/1.11/1.42) keep RelScore; held-out MuSiQue (1.08) and AmbigQA (1.03) trigger RepeatScore.
+- On MuSiQue recommended RepeatScore is best (25.6 vs 24.0 vs NF 11.6); on AmbigQA the two are tied (52.2 vs 52.8) and the labeled rule keeps cheaper RelScore.
+- Held-out gains survive metric changes: MuSiQue/AmbigQA assessed recipes beat NF on EM and token F1 too, and both beat a padding-skip rule (AmbigQA +5.4/+4.8 AM).
+- QualityOnce as a single-sample control reaches 24.4 on MuSiQue and 53.0 on AmbigQA, so even where the quality instruction wins, repetition adds nothing.
+- Caveats in authors' own tables: most per-model RelScore−NF intervals include zero (Table 19); Mistral CONFLICTS k=5 is negative (65.8 NF vs 63.7 RelScore).
+- RAMDocs headroom is small because released order already puts a correct doc first in 476/500 pools and 262/500 pools fit within k=5.
+## Genuinely new vs. repackaged
+- New: the matched selection interface fixing questions, ordered pools, generator, prompt, truncation, and budget k across recipes.
+- Assessor scores never enter the prompt; NF sends first-k, assessed recipes send top-k with tie-by-initial-order in score order.
+- This isolates assessment from retriever and generator where prior system comparisons, differing in prompts and context sizes, could not.
+- New: budget sweeps (k=3/5/10) plus the selection-only control resending the chosen set in initial order.
+- Together they separate "which documents enter" from "what order they appear in" instead of asserting it.
+- New in framing: an unlabeled whole-setting router from integer score histograms (H-bar over six levels, no token probs, no draft answer).
+- It costs one scoring pass over ~50 pools; prior routing used per-query stats or short answers, and Lee et al. 2026c probed the model rather than the pool construction.
+- Repackaged by design: none of the recipes are novel — greedy relevance, sampled quality, consistency/conflict roles (Si=0.5ri+0.3ui+0.2ci), self-consistency voting, MiniLM/BGE, RankGPT.
+- The contribution is the cost-controlled comparison (N vs 3N vs 2N+1 calls), not a new assessor.
+- Exact call accounting matters: RelScore/RelOnce/QualityOnce cost N assessment calls, RoleScore 2N+1, RepeatRel/RepeatScore 3N, plus one answer call except RepeatAnswer (three answer calls, zero assessment).
+- Prompt details are fixed and reproducible: assessment reads ≤2,000 chars per passage, answer contexts keep ≤5 passages of ≤1,500 chars (held-out ≤2,000), greedy decoding except R1 answers at 0.1.
+- Related-work positioning is fair: Self-RAG, RankRAG, Corrective RAG, debate and self-consistency are cited as the expensive practices being audited.
+## Weaknesses and blind spots
+- Scope is narrow: English short-answer QA only, open-weight models ≤70B, pools ≤20 docs fixed before assessment.
+- No iterative retrieval, no full multi-agent debate, no long-form coverage metric; authors state long-form needs a completeness measure.
+- Same checkpoint assesses and answers in every comparison; no small-assessor plus large-generator split is tested.
+- Cost is calls, not tokens, latency, or money; authors note tokens/latency also depend on input lengths, batching, hardware.
+- A 0–5 judgment with quote/paraphrase evidence is not free: N LLM calls per query can still dominate a cheap retriever.
+- The 1.1-bit threshold is fragile: tied to one six-level rubric and one assessor, requiring recalibration for any new rubric or assessor.
+- Changing CONFLICTS assessor Mistral→Llama shifts H-bar 1.39→1.28 and raises score-5 share; a new assessor or pool needs a new pilot.
+- AmbigQA pools are padded (1,484/5,000 slots are fixed "no relevant information" text scoring zero), which shapes its entropy.
+- Statistics are careful but thin per cell: 237 CONFLICTS questions leave most per-model contrasts non-significant; the headline relies on pooled cluster bootstrap.
+- Difference reporting is paired throughout: 10,000 paired resamples for 95% intervals plus exact McNemar (binomial on helped vs hurt); few discordant questions can split interval and p-value.
+- Score parsing is clean (<0.3% greedy-relevance failures per primary benchmark on Mistral-7B; missing scores become zero, ties break by initial order), so results are not a parsing artifact.
+- RAMDocs uses a strict all-gold plus wrong-answer-rejection rule with absolute scores at 12–23%, so small point gains matter but are brittle.
+- No single assessor wins everywhere: MiniLM leads CONFLICTS (68.4%), BGE leads NQ Open (36.2%, interval above NF), RelScore leads RAMDocs (20.6%).
+- A 33M–568M cross-encoder needing zero LLM calls is competitive, which undercuts "always use LLM relevance".
+- RankGPT with Mistral-7B in one window (first 500 chars per passage) never reliably beats RelScore either (e.g. RAMDocs −3.6 [−6.2,−1.0] for RankGPT−RelScore), reinforcing that the interface matters more than the ranker.
+- Controlled TriviaQA pools confirm generality across distractor kinds: every assessed recipe beats NF under generated and other-question injections on AM, EM, and F1.
+- Safety caveat is explicit: reducing exposure to misleading evidence does not make the answer reliable; filtering is not fact-checking.
+## Applicability
+- Directly applicable when budget k is small relative to pool size N: filter-then-generate with one cheap score per candidate.
+- Value collapses once nearly all pools fit (k=10 case: +1.3/+2.1), so skip per-doc LLM scoring for large-window setups without a matched A/B.
+- Use the decision process, not the 1.1 number: pilot ~50 unlabeled pools, validate the recommended instruction first, then keep the fewest-call recipe within one point of the best in a labeled comparison including NF.
+- Match the instruction to the distractor type: relevance separates off-topic passages (evidence share under-half → ~3/4); quality-wording helped only on generated plausible-wrong-answer distractors under AM, not EM/F1.
+- **Relevance to my work**
+  - AI/ML engineering: make single-pass select-top-k the default baseline; require any 3N or multi-role variant to beat it in a paired bootstrap with NF included before shipping; log per-doc scores so H-bar is free later.
+  - Agentic systems: resist adding consistency/conflict agents or answer-voting loops for evidence filtering (2N+2 and 3-call recipes never reliably beat N+1 here); spend the budget on retrieval breadth or generator quality unless a matched comparison shows changed answers.
+  - Elisity data platform: telemetry pools resemble RAMDocs/AmbigQA (entity ambiguity, mixed misinformation and noise, correct-first ordering); pilot a relevance histogram on live pools and, if H-bar is low with known ambiguity, validate a quality-worded single judgment first under the within-one-point cheapest-wins rule.
+## What this changes
+- Default architecture flips: start from NF vs one-pass filter, not from multi-agent assessment.
+- Extra calls must prove they change the selected set on a large share of questions and change answers, not just add roles or samples.
+- Ordering work is deprioritized: score-order is not reliably better than initial order and is sometimes worse; invest in selection precision/recall.
+- Table 13 shows why: every role-weight combination reaches ~73% precision and ~90% recall, essentially the same as relevance alone.
+- Evaluation practice is the main export: always include NF, fix pools and generator, report paired intervals with help/hurt counts, test k=3 and k=5/10.
+- Without NF and fixed pools, any "assessor gain" is uninterpretable.
+- For new deployments without labels, one scoring pass over 50 pools gives a cheap prior on which instruction to label-test first; it does not replace labels.
+## Verdict
+- Single-pass assessment is the best-supported cheap default here, but generality is bounded by short answers, fixed pools, same-checkpoint scoring, and a rubric-tied threshold.
+- No ranker dominates all benchmarks, and pooled gains are a few points, so this is a cost-saving default plus an evaluation discipline, not a capability jump.
+- Adopt the comparison method everywhere; deploy the single pass after a local NF-controlled check; treat the entropy pilot as triage. **trial**

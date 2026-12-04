@@ -1,7 +1,7 @@
 # Plan — ASLP-lab/FlashTTS
 
 Source: https://github.com/ASLP-lab/FlashTTS (kind: repo, fetched 2026-09-22T14:08:06.984641+00:00 via git-clone)
-Paper dir: /Users/sergii/.ai/knowledge/research/FlashTTS
+Paper dir: ~/ai/knowledge/research/FlashTTS
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

@@ -1,7 +1,7 @@
 # Plan — The AI economy: Interconnected
 
-Source: /Users/sergii/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf (pdf → Paper)
-Paper dir: /Users/sergii/.ai/knowledge/research/TheAiEconomyInterconnected
+Source: ~/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf (pdf → Paper)
+Paper dir: ~/ai/knowledge/research/TheAiEconomyInterconnected
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

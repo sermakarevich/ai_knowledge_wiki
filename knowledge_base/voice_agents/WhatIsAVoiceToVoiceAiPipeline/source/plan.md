@@ -1,7 +1,7 @@
 # Plan — What is a Voice to Voice AI Pipeline? | Reduce Latency & Add Emotion to Voice Agents
 
 Source: https://www.youtube.com/watch?v=fma4F37o8EY (youtube → Video)
-Paper dir: /Users/sergii/.ai/knowledge/research/WhatIsAVoiceToVoiceAiPipeline
+Paper dir: ~/ai/knowledge/research/WhatIsAVoiceToVoiceAiPipeline
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

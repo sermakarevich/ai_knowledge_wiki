@@ -1,7 +1,7 @@
 # EvoOntology: A Self-Evolving Ontology Layer for Data Agents — Wiki Plan
 
 Source: https://arxiv.org/pdf/2609.15779 (pdf, via pdftotext)
-Paper dir: /Users/sergii/.ai/knowledge/research/EvoOntology
+Paper dir: ~/ai/knowledge/research/EvoOntology
 
 Chunk → wiki page mapping (chunk bodies not read; topics derived from chunk index/slug/title list only):
 

@@ -171,7 +171,7 @@ def load_li_documents():
     """`SimpleDirectoryReader` over the 12 parsed papers; `paper` = file stem."""
     _configure()
     # NOTE (installed version wins over the research note): this repo lives
-    # under `~/.ai`, and 0.14.x `is_hidden` flags any path with a dot-part
+    # under `~/ai`, and 0.14.x `is_hidden` flags any path with a dot-part
     # (`.ai`) as hidden — so every file would be skipped with the default
     # `exclude_hidden=True`. Our corpus has no dot-files; disable the filter.
     docs = SimpleDirectoryReader(

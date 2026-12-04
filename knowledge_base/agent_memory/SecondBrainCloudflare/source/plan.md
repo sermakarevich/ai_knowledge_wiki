@@ -11,4 +11,4 @@ No source.pdf in run dir; provenance pinned via `PDF-Location:` line at top of s
 Notes:
 - Codebase track: overview first, then components ordered by structural importance.
 - No provenance reuse found in research/*/source/source.md or investment/*/source/source.md.
-- New folder: /Users/sergii/.ai/knowledge/research/SecondBrainCloudflare (no collision; AgentSecondBrain/CogSecondBrain/OpenSecondBrain are distinct names).
+- New folder: ~/ai/knowledge/research/SecondBrainCloudflare (no collision; AgentSecondBrain/CogSecondBrain/OpenSecondBrain are distinct names).

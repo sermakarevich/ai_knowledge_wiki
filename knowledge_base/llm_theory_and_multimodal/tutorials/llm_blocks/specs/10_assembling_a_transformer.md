@@ -1,6 +1,6 @@
 # Task: chapter 10 — assemble a decoder from our blocks and match transformers' Qwen3 output token-for-token
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, chapters 03–08 and their modules (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, chapters 03–08 and their modules (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch10_transformer.py`
 - `DecoderLayer` (pre-norm: RMSNorm → GQA with RoPE and QK-norm → residual; RMSNorm → SwiGLU → residual) and `Decoder` (embedding → N layers → final RMSNorm → tied/untied LM head) built **only** from the classes in ch02–ch06 modules (import them; do not re-implement).

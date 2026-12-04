@@ -1,6 +1,6 @@
 # MSI-Bench: Evaluating Multi-Speaker Voice Interaction for Collaborative AI Agents
 Source: http://arxiv.org/abs/2609.24812v1
-PDF: http://arxiv.org/abs/2609.24812v1 (not vendored; source.pdf 2263875 bytes > 2 MB, see run work dir /Users/sergii/.fleet/workflows/summary_get/wfr-qikz250u/source.pdf)
+PDF: http://arxiv.org/abs/2609.24812v1 (not vendored; source.pdf 2263875 bytes > 2 MB, see run work dir ~/.fleet/workflows/summary_get/wfr-qikz250u/source.pdf)
 Kind: pdf
 Fetched: 2026-09-22T08:36:52.722359+00:00
 Tool: pdftotext

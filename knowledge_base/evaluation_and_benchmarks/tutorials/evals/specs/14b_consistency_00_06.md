@@ -2,7 +2,7 @@
 
 Read: `index.md`, `specs/COMMON.md`, `project/runs/results.md`, then the chapters `00_setup.md` …
 `06_judges_under_the_microscope.md` **one at a time** (read, fix, commit, move on — never hold two in
-context). (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+context). (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Problem
 Chapters were written by different workers from findings notes. Numbers may have drifted from

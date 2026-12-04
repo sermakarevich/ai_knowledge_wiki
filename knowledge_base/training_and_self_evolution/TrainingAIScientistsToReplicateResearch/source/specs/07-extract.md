@@ -7,7 +7,7 @@ one section: **Appendix worked examples: agent system prompt, sample replication
 
 ## Input
 Read ONLY this file (plain text, extracted from the paper's PDF via pymupdf4llm):
-`/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/source/chunks/07.txt`
+`~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/source/chunks/07.txt`
 
 Context is tight on this worker model -- read ONLY the chunk file listed above (+ the figure
 description files listed below, if any). Do NOT read this task's own fleet artifacts/log/event
@@ -17,7 +17,7 @@ a prior failure by reading logs -- just re-read the chunk and write directly.
 
 ## Output
 Write the finished wiki page to (absolute path):
-`/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/07-appendix-example-tasks-and-rubrics.md`
+`~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/07-appendix-example-tasks-and-rubrics.md`
 
 If this file already exists (a retry), overwrite it completely with a fresh, complete page --
 do not append or partially edit.
@@ -45,13 +45,13 @@ do not append or partially edit.
 
 
 ## Scope & constraints
-- Touch ONLY the one output file: `/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/07-appendix-example-tasks-and-rubrics.md`.
+- Touch ONLY the one output file: `~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/07-appendix-example-tasks-and-rubrics.md`.
 - No git commands at all -- this is a `.ai` knowledge-base folder that auto-syncs itself.
 - Do not run any fleet commands other than the final `bd close`.
 - Do not run `fleet serve restart` / `fleet run`.
 
 ## Definition of Done
-1. The output file `/Users/sergii/.ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/07-appendix-example-tasks-and-rubrics.md` exists and is non-trivial (well over 40 lines),
+1. The output file `~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/07-appendix-example-tasks-and-rubrics.md` exists and is non-trivial (well over 40 lines),
    follows the format contract above, and covers the WHOLE chunk (including its ending, not
    just the opening).
 2. `bd close <own-id> --reason "chunk 07 extracted: appendix-example-tasks-and-rubrics"`

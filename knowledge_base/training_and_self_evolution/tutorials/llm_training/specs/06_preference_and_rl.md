@@ -1,6 +1,6 @@
 # Task: chapter 06 — Preference optimisation and RL: DPO on UltraFeedback, GRPO on GSM8K with a verifiable reward
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–05 first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–05 first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 After SFT the model imitates examples. The last two stages of modern post-training make it

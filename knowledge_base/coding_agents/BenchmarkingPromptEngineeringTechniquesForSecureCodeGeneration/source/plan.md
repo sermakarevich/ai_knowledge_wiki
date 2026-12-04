@@ -1,7 +1,7 @@
 # Plan — Benchmarking Prompt Engineering Techniques for Secure Code Generation
 
 Source: https://arxiv.org/abs/2502.06039v1 (pdf via pdftotext).
-Research dir: /Users/sergii/.ai/knowledge/research/BenchmarkingPromptEngineeringTechniquesForSecureCodeGeneration
+Research dir: ~/ai/knowledge/research/BenchmarkingPromptEngineeringTechniquesForSecureCodeGeneration
 
 Each chunk slug maps to one planned wiki page. Later workers own chunk bodies and page content.
 

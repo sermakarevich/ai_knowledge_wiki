@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2507.03156v3
 Kind: pdf
 Fetched: 2026-09-23T19:55:39.765310+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                          The Impact of LLM-Assistants on Software Developer Productivity: A Systematic

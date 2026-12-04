@@ -1,10 +1,10 @@
 # finalize: SwarmAgentic (judgment — read wiki, not raw source)
 
 Paper: "SwarmAgentic: Towards Fully Automated Agentic System Generation via Swarm Intelligence" (Yao Zhang et al., 2025), https://arxiv.org/abs/2506.15672
-Entry: `/Users/sergii/.ai/knowledge/research/SwarmAgentic/`
+Entry: `~/ai/knowledge/research/SwarmAgentic/`
 
 ## Task — write four files + one append
-1. `/Users/sergii/.ai/knowledge/research/SwarmAgentic/summary.md` — EXACTLY the structure below (classic form, match precisely):
+1. `~/ai/knowledge/research/SwarmAgentic/summary.md` — EXACTLY the structure below (classic form, match precisely):
 ```
 # SwarmAgentic: Towards Fully Automated Agentic System Generation via Swarm Intelligence
 
@@ -52,16 +52,16 @@ Numbered list of the authors' proposed next steps, limitations acknowledged, and
 Comma-separated list of authors with affiliations.
 ```
 Derive it from the wiki pages' headlines + key points (spot-check numbers against `source/full.md`). Binding prose rules: flowing paragraphs, NEVER one sentence per line; abbreviations expanded on first use only; NO `**Wiki:**`/`**Digest:**` header lines.
-2. `/Users/sergii/.ai/knowledge/research/SwarmAgentic/critical_thinking.md`: Claims vs. evidence / Genuinely new vs. repackaged / Weaknesses and blind spots / Applicability / What this changes / Verdict.
-3. `/Users/sergii/.ai/knowledge/research/SwarmAgentic/connections.md`: links to related KB entries — read `/Users/sergii/.ai/knowledge/research_topics/index.md` and `ls /Users/sergii/.ai/knowledge/research/`; path-qualified links only, never invented paths.
-4. `/Users/sergii/.ai/knowledge/research/SwarmAgentic/index.md`: wiki hub — front-matter (`type: Paper`), orientation paragraph, reading ladder, wiki page table in reading order, original source link https://arxiv.org/abs/2506.15672.
-5. Append ONE evaluation question to `/Users/sergii/.ai/knowledge/research/SwarmAgentic/questions.md` whose answer links to `critical_thinking.md`.
+2. `~/ai/knowledge/research/SwarmAgentic/critical_thinking.md`: Claims vs. evidence / Genuinely new vs. repackaged / Weaknesses and blind spots / Applicability / What this changes / Verdict.
+3. `~/ai/knowledge/research/SwarmAgentic/connections.md`: links to related KB entries — read `~/ai/knowledge/research_topics/index.md` and `ls ~/ai/knowledge/research/`; path-qualified links only, never invented paths.
+4. `~/ai/knowledge/research/SwarmAgentic/index.md`: wiki hub — front-matter (`type: Paper`), orientation paragraph, reading ladder, wiki page table in reading order, original source link https://arxiv.org/abs/2506.15672.
+5. Append ONE evaluation question to `~/ai/knowledge/research/SwarmAgentic/questions.md` whose answer links to `critical_thinking.md`.
 
 ## Tests
-- `ls /Users/sergii/.ai/knowledge/research/SwarmAgentic/summary.md /Users/sergii/.ai/knowledge/research/SwarmAgentic/index.md /Users/sergii/.ai/knowledge/research/SwarmAgentic/critical_thinking.md /Users/sergii/.ai/knowledge/research/SwarmAgentic/connections.md` all exist
-- `grep -c '^## ' /Users/sergii/.ai/knowledge/research/SwarmAgentic/summary.md` >= 6
-- `grep -c '^\*\*Wiki:' /Users/sergii/.ai/knowledge/research/SwarmAgentic/summary.md` == 0
-- `wc -l /Users/sergii/.ai/knowledge/research/SwarmAgentic/summary.md` < 300
+- `ls ~/ai/knowledge/research/SwarmAgentic/summary.md ~/ai/knowledge/research/SwarmAgentic/index.md ~/ai/knowledge/research/SwarmAgentic/critical_thinking.md ~/ai/knowledge/research/SwarmAgentic/connections.md` all exist
+- `grep -c '^## ' ~/ai/knowledge/research/SwarmAgentic/summary.md` >= 6
+- `grep -c '^\*\*Wiki:' ~/ai/knowledge/research/SwarmAgentic/summary.md` == 0
+- `wc -l ~/ai/knowledge/research/SwarmAgentic/summary.md` < 300
 
 ## DoD (close-out shape c — shared tree)
 1. Tests green (exact commands above).
@@ -71,5 +71,5 @@ Derive it from the wiki pages' headlines + key points (spot-check numbers agains
 5. `bd close <your-own-id> --reason "<done>"`. Close ONLY your own bead. Never exit rc=0 without closing.
 
 ## Scope & constraints
-- cwd: /Users/sergii/.ai. Touch ONLY the paths named above.
+- cwd: ~/ai. Touch ONLY the paths named above.
 - Do not run `fleet serve restart` / `fleet run`. No live-LLM tests.

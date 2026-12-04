@@ -2,7 +2,7 @@
 
 # Connections
 
-This source is one of several mid-2026 "graph engineering" pieces in the KB responding to the same public discourse (the loops-vs-graphs debate, sparked partly by a Peter Steinberger tweet this article itself cites). See `/Users/sergii/.ai/knowledge/research_topics/graph_engineering/graph_engineering.md` for the full category.
+This source is one of several mid-2026 "graph engineering" pieces in the KB responding to the same public discourse (the loops-vs-graphs debate, sparked partly by a Peter Steinberger tweet this article itself cites). See `~/ai/knowledge/research_topics/graph_engineering/graph_engineering.md` for the full category.
 
 - [[research/LangGraph3YearsGraphEngineering/summary|3 Years of Graph Engineering with LangGraph]] — published the *same day* (2026-07-22) as this article, from the framework this piece explicitly positions itself against/above ("LangGraph models a single agent's internals; we orchestrate across multiple agents"). LangGraph's own retrospective independently argues loops are a special case of graphs (a directed cycle), which lines up with — and predates — this article's claim that a directed agentic graph simply permits cycles a traditional DAG forbids. Worth reading back-to-back to see both sides of the "who owns the graph layer" framing.
 - [[research/MarkTechPostPromptLoopGraph/summary|Prompt Engineering vs Loop Engineering vs Graph Engineering]] — the same prompt→loop→graph staged progression, the same "graphs cost more but pay off on hard tasks" tradeoff (this article doesn't quantify it; MarkTechPost puts a number on it: ~15x tokens for ~90% gains), and a shared skepticism about how much of "graph engineering" is genuinely new vocabulary versus established practice.

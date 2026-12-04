@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2310.02059v4
 Kind: pdf
 Fetched: 2026-09-23T19:57:42.932377+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                         Security Weaknesses of Copilot-Generated Code in GitHub

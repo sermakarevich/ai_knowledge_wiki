@@ -1,7 +1,7 @@
 # Task: chapter 04 — Chunking strategies and the small-to-big / contextual tricks
 
 Read `specs/COMMON.md`, `index.md`, chapters 00–03 (esp. the failure analysis in 03) first
-(cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`). Research: `specs/research/models_eval_papers.md` Part 5,
+(cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`). Research: `specs/research/models_eval_papers.md` Part 5,
 `systems_and_infra.md` Part 3.
 
 ## Problem

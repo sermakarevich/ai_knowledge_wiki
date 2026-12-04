@@ -3,7 +3,7 @@
 Read ONLY `specs/COMMON.md`, `specs/07_statistics_impl.md` (full design — this task is its FIRST HALF: the
 `stats.py` module and the `retrofit`), `index.md` ("Data contracts": metrics.json), the signature of
 `results.write_metrics`/`results.build`, and `head -3` of two `project/runs/*/predictions.jsonl` files.
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Your part
 1. `project/src/evals_tutorial/stats.py` exactly as designed in the original spec (`bootstrap_ci`,

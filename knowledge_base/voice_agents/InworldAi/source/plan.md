@@ -1,7 +1,7 @@
 # Plan — InworldAi
 
 Source: api-evangelist/inworld-ai (https://github.com/api-evangelist/inworld-ai, kind repo via git-clone).
-Run work dir: /Users/sergii/.fleet/workflows/summary_get/wfr-edtzydkq
+Run work dir: ~/.fleet/workflows/summary_get/wfr-edtzydkq
 Track: Codebase (overview first, then macro components ordered by structural importance).
 
 | Chunk slug | Planned wiki page | Covers |

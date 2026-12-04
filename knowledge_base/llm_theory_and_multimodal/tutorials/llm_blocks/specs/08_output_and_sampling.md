@@ -1,6 +1,6 @@
 # Task: chapter 08 — from logits to text: decoding strategies, perplexity, thinking tokens
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `02_*.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `02_*.md` (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch08_sampling.py`
 - From scratch, each as a pure function on a logits vector: `greedy`, `temperature`, `top_k`, `top_p` (nucleus), `min_p`, `repetition_penalty(logits, prev_ids, penalty)`, `presence/frequency` optional. Tests vs `transformers.generation.logits_process` classes (`TemperatureLogitsWarper`, `TopKLogitsWarper`, `TopPLogitsWarper`, `MinPLogitsWarper`, `RepetitionPenaltyLogitsProcessor`) — find 5.16 names.

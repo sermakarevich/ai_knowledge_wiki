@@ -7,7 +7,7 @@ generated:
   at: 2026-09-19T15:15:30Z
 sources:
   - id: original
-    resource: /Users/sergii/Downloads/mckinsey technology trends outlook 2026.pdf
+    resource: ~/Downloads/mckinsey technology trends outlook 2026.pdf
   - id: local-copy
     resource: source/source.md
 tags: [artificial-intelligence, enterprise-technology, semiconductors, cybersecurity, energy]
@@ -53,5 +53,5 @@ This folder distills McKinsey's Technology Trends Outlook 2026 (McKinsey & Compa
 
 ## Original Source
 
-- Original PDF: [/Users/sergii/Downloads/mckinsey technology trends outlook 2026.pdf](/Users/sergii/Downloads/mckinsey technology trends outlook 2026.pdf)
+- Original PDF: [~/Downloads/mckinsey technology trends outlook 2026.pdf](~/Downloads/mckinsey technology trends outlook 2026.pdf)
 - Local copy: [source/source.md](source/source.md)

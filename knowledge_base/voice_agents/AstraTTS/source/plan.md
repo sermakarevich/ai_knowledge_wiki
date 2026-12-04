@@ -1,7 +1,7 @@
 # Plan — AstraTTS
 
 Source: https://github.com/Blackwood416/AstraTTS (article via raw-github)
-Paper dir: /Users/sergii/.ai/knowledge/research/AstraTTS
+Paper dir: ~/ai/knowledge/research/AstraTTS
 
 | chunk slug | planned wiki page | covers |
 |---|---|---|

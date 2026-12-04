@@ -1,6 +1,6 @@
 # Task: chapter 08 — Evaluation: lm-evaluation-harness general suite, Ollama endpoint eval, the CyberMetric domain harness, LLM-as-judge, `metrics.json`
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–07 first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–07 first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 Chapters 09–10 fine-tune real models to a domain and must answer two questions with numbers:

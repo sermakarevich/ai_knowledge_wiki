@@ -2,14 +2,14 @@
 
 ## Problem
 
-`summary.md` in `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction/`
+`summary.md` in `~/ai/knowledge/research/TypeSafeAiIntroduction/`
 summarizes only the introduction page. After TS1–TS5 the folder covers the whole
 TypeSafe docs (24 wiki pages + fresh digest). This bead rewrites the summary from
 the wiki pages.
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+Work dir: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 Read ONLY `wiki/01-documentation-index.md` … `wiki/23-agent-skill.md`
 (never `source/`, the topic files, or the web).
 
@@ -28,7 +28,7 @@ Rewrite `summary.md`:
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction
+cd ~/ai/knowledge/research/TypeSafeAiIntroduction
 test -s summary.md; wc -l summary.md; grep -c "^## " summary.md
 ```
 
@@ -44,5 +44,5 @@ File non-empty, under 300 lines, with all 7 `##` sections present.
 
 - Touch ONLY `summary.md`. Do not touch `wiki/`, `digest.md`, `index.md`,
   `questions.md`, `explainer.md`, `critical_thinking.md`, `source/`.
-- cwd: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+- cwd: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

@@ -1,6 +1,6 @@
 # Task: chapter 10 — Catastrophic forgetting: measure it, then reduce it (replay, lr/rank/epochs, self-distillation, model merging); final export to Ollama; production checklist
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–09 first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`). Read `runs/ablation_4b/summary.json` — this chapter starts from what 09 measured.
+Read `specs/COMMON.md`, `index.md`, chapters 00–09 first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`). Read `runs/ablation_4b/summary.json` — this chapter starts from what 09 measured.
 
 ## Problem
 Chapter 09 showed the trade-off: domain accuracy up, some general benchmarks down (how much is in

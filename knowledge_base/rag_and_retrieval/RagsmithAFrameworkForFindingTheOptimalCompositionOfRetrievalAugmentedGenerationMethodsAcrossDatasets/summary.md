@@ -1,0 +1,41 @@
+# RAGSmith: A Framework for Finding the Optimal Composition of Retrieval-Augmented Generation Methods Across Datasets
+
+**Paper:** [RAGSmith: A Framework for Finding the Optimal Composition of Retrieval-Augmented Generation Methods Across Datasets](https://arxiv.org/abs/2511.01386)
+
+## Human Readable TL;DR
+
+This work looks at how to build assistants that look up information before answering questions. There are many small choices in how such assistants find and use information, and the best mix changes with the topic. The authors built a system that tries many mixes automatically and keeps the ones that answer best. They tested it on questions about six different topics. On average the automatically chosen mixes answered better than a simple setup.
+
+## TL;DR
+
+RAGSmith treats Retrieval-Augmented Generation design as end-to-end architecture search over nine technique families spanning pre-embedding enrichment, query expansion, retrieval, reranking, passage filtering, passage augmentation, passage compression, prompt making, and post-generation refinement, totaling 46,080 feasible pipeline configurations. A genetic algorithm with elite selection, uniform crossover, and adaptive mutation evolves complete pipelines against a scalar fitness that averages retrieval metrics (recall@k, mAP, nDCG, MRR) and generation metrics (LLM-Judge and semantic similarity), exploring only about 100 unique configurations per run. Evaluated on six Wikipedia-derived domains with 100 questions each, the discovered pipelines outperform naive vector-retrieval RAG by 3.8% on average, revealing a robust backbone of vector retrieval plus reflection-based revision with domain- and question-type-dependent attachments.
+
+---
+
+## Problem & Motivation
+
+Large language models still struggle with factual accuracy, knowledge currency, and domain expertise, and retrieval-augmented generation addresses this by retrieving evidence from an external corpus and conditioning generation on that evidence. Prior work has produced many advanced techniques for query expansion, reranking, contextual embeddings, and iterative refinement, but optimization has largely followed a greedy per-module approach that evaluates retrievers, rerankers, and generators independently and then combines the individual winners. RAGSmith argues this assumption is untenable because components interact in complex non-linear ways, where a retriever that excels with one reranker may fail with another and an augmentation helpful for one generator may hinder another. The problem is compounded by domain dependence, since optimal choices vary with content structure, terminology consistency, chunk density, and question-type mix, as illustrated by the contrast between standardized medical articles and variable-length legal documents. What is missing is a unified data-driven framework that enumerates full pipelines, runs them on the target corpus, scores them with objective retrieval and generation metrics, and produces an explicit ranking per corpus, rather than optimizing only prompts, inference-time retrieval control, or diagnosis in isolation.
+
+## Main Original Ideas
+
+1. **Holistic nine-stage pipeline search space:** RAGSmith formalizes RAG design as selecting one technique or none from each of nine families from pre-embedding through post-generation, yielding 46,080 feasible configurations with feasibility checks, so that suboptimal-in-isolation modules can emerge when they improve whole-system performance.
+
+2. **Genetic architecture search with joint fitness:** the framework evolves populations of categorical genes using elite selection, uniform crossover, and adaptive mutation with caching and elitist replacement, optimizing a scalar objective that equally weights retrieval score and generation score, which makes full-pipeline optimization tractable where exhaustive grid search would be prohibitive.
+
+3. **Question-type sensitivity framework:** the work explicitly links question distribution across factual, interpretation, and long-answer types to both optimal configuration and achievable gain, showing that factual and long-answer heavy sets benefit far more than interpretation-heavy sets and exposing limits of current techniques for inferential reasoning.
+
+4. **Domain-specific optimization guidelines:** by mapping dataset characteristics to winning combinations across six domains, RAGSmith derives practical rules where chunk density determines reranker choice, information density uniformity guides augmentation choice between fixed-window and adaptive-window methods, and hierarchical structure motivates pre-embedding enrichment.
+
+5. **Robust backbone identification:** the search repeatedly discovers vector retrieval paired with reflection-based revision as a subject-agnostic foundation present in all best pipelines, with multi-query expansion, reranking, augmentation, and prompt reordering serving as adaptive attachments while passage compression and restrictive expansion methods are systematically pruned.
+
+## Key Findings
+
+Across Mathematics, Law, Finance, Medicine, Defense Industry, and Computer Science, optimized configurations improve overall score by 3.8% on average over naive RAG, ranging from 1.2% in Defense Industry to 6.9% in Computer Science, with retrieval gains up to 12.5% and generation gains up to 7.5%. Search is efficient, typically evaluating only about 0.2% of the space or roughly 100 unique candidates from a population of 16 over 20 generations, yet consistently finds high performers and correctly prunes ineffective branches. Vector retrieval wins in all six domains and reflection-based revision wins in all six for post-generation, while passage compression is never selected, indicating that information loss outweighs efficiency gains at current context sizes, and flexible multi-query expansion in four domains is favored over decomposition and step-back prompting. Domain patterns are clear: high-density Medicine at 50.9 chunks per article and Defense Industry at 50.6 omit query expansion and require hybrid reranking, while lower-density Finance and Law use cross-encoder reranking, Mathematics uniquely benefits from contextual chunk headers for hierarchical content, and long-context reorder appears where density or tokens per chunk are high to counter the lost-in-the-middle effect. Gains are governed by question mix, with datasets below 40% interpretation averaging 6.0% improvement versus 2.8% for those above 45% interpretation, and Mathematics with 41% long-answer questions achieving 7.5% LLM-Judge improvement through preserved definition-to-application links, confirming that current methods improve retrieval and contextual organization far more than inferential reasoning.
+
+## Suggestions & Future Directions
+
+The authors propose extending RAGSmith with emerging techniques such as HyperGraph retrieval and advanced reasoning modules, leveraging its extensible categorization to keep the analysis comprehensive as the field advances. They call for new methods targeting interpretation-heavy questions, potentially incorporating multi-hop reasoning chains, explicit reasoning traces, or knowledge graph integration, since retrieval improvements alone do not address deep contextual inference. They also suggest multi-objective optimization that incorporates latency and computational cost alongside accuracy, because parallel reranking and reflection-based revision introduce significant overhead, and meta-learning approaches that use chunk density, question distribution, and content structure to predict configurations zero-shot for new domains. Finally, they note the need for factorial ablation studies to isolate synergistic and antagonistic interactions between modules, and for finer question taxonomies beyond factual, interpretation, and long-answer, such as single-hop versus multi-hop, comparison, and causal reasoning.
+
+## Authors & Institutions
+
+The paper is authored by Muhammed Yusuf Kartal, Suha Kagan Kose, Korhan Sevinç, and Burak Aktas, affiliated with TOBB University of Economics and Technology and Roketsan Inc., with arXiv identifier 2511.01386v1 in cs.CL dated 3 November 2025 and code and datasets released at https://github.com/yAquila/RAGSmith.

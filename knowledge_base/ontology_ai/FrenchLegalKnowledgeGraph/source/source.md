@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2607.24551v1
 Kind: pdf
 Fetched: 2026-09-23T12:57:20.644862+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/ontology_ai/research/ontology-ai
+Research-Target: ~/ai/knowledge/research_topics/ontology_ai/research/ontology-ai
 Topic: ontology_ai
 
 LLM-Assisted Ontology Engineering and Construction of a

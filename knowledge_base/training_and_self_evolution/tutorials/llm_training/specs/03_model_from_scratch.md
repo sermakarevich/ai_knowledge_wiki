@@ -1,6 +1,6 @@
 # Task: chapter 03 — The model from scratch: instantiate, inspect, forward pass, loss, sanity checks, kernel check
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–02 first (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–02 first (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 Chapter 01 built the model on the `meta` device to count parameters. Now we need a real,

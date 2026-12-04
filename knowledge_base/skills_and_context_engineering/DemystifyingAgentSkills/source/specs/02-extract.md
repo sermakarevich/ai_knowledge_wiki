@@ -14,11 +14,11 @@ logs; just re-read the inputs and write directly.
 
 Read these files in full:
 
-1. `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/source/chunks/02.txt` — the paper's
+1. `~/ai/knowledge/research/DemystifyingAgentSkills/source/chunks/02.txt` — the paper's
    Section 3 "Study Design" (research questions, experimental setup, experimental design),
    extracted from the PDF as markdown-ish text with some OCR-style ligature artifacts — read
    past minor glyph noise.
-2. `/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/images/01-fig1-overview-page2-description.md`
+2. `~/ai/knowledge/research/DemystifyingAgentSkills/wiki/images/01-fig1-overview-page2-description.md`
    — a vision-model description of Figure 1 (the two-panel experimental pipeline schematic),
    which belongs to this section. Use it to write about the figure without seeing the image.
 
@@ -26,7 +26,7 @@ Read these files in full:
 
 Write the page to this exact absolute path:
 
-`/Users/sergii/.ai/knowledge/research/DemystifyingAgentSkills/wiki/02-study-design.md`
+`~/ai/knowledge/research/DemystifyingAgentSkills/wiki/02-study-design.md`
 
 **If this file already exists (a retry), overwrite it completely.**
 

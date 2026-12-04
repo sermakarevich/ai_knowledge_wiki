@@ -1,6 +1,6 @@
 # Task: chapter 02 — tokens, embeddings, softmax, tied LM head
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_*.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `01_*.md` (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch02_tokens_embeddings.py`
 - `Embedding` from scratch (a lookup into a `(vocab, d)` matrix via indexing; show it equals one-hot × matrix) — test vs `torch.nn.Embedding`.

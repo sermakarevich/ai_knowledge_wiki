@@ -1,6 +1,6 @@
 # Task: chapter wrap-up — README, Q&A seed, cross-links, knowledge-base index entry, consistency pass
 
-Read `specs/COMMON.md`, `index.md` and ALL chapters `00_*.md`–`10_*.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
+Read `specs/COMMON.md`, `index.md` and ALL chapters `00_*.md`–`10_*.md` (cwd `~/ai/knowledge/research_topics/training_and_self_evolution/tutorials/llm_training`).
 
 ## Problem
 Ten chapters were written by different workers over days. The tutorial needs a consistency pass

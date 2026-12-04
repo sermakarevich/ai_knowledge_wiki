@@ -1,7 +1,7 @@
 # Plan — The Ultimate Voice AI Tier List: Vapi, LiveKit, Retell, ElevenLabs, Telnyx, Pipecat
 
 Source: https://www.youtube.com/watch?v=wjRDOWk0AXE (kind: youtube → Video)
-Paper dir: /Users/sergii/.ai/knowledge/research/UltimateVoiceAITierListVapiLiveKitRetellElevenLabsTelnyxPipecat
+Paper dir: ~/ai/knowledge/research/UltimateVoiceAITierListVapiLiveKitRetellElevenLabsTelnyxPipecat
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

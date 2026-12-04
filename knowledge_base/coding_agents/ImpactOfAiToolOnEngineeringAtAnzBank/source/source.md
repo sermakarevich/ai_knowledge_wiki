@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2402.05636v2
 Kind: pdf
 Fetched: 2026-09-23T19:56:57.082030+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
     THE IMPACT OF AI TOOL ON ENGINEERING AT

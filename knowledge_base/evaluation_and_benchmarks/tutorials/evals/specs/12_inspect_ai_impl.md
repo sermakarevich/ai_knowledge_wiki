@@ -4,7 +4,7 @@ Read ONLY `specs/COMMON.md`, `index.md`, `project/src/evals_tutorial/{helpdesk,j
 (signatures: `retrieve`, `answer`, the judge prompt loader, `write_metrics`, `bootstrap_ci`),
 `project/runs/results.md` (rows `05_judge_overall`, `11_gsm8k_qwen*`), and `research/SOURCES_tools.md`
 (Inspect AI entry: version, Ollama/OpenAI-compatible provider, `inspect eval`, `inspect view`). Do not
-read chapter markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+read chapter markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Everything so far is a hand-rolled harness. Inspect AI (UK AI Security Institute) is the leading open

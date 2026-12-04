@@ -3,7 +3,7 @@ Source: https://github.com/chubbyguan/chubbyskills
 Kind: repo
 Fetched: 2026-09-26T13:43:23.884611+00:00
 Tool: git-clone
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/agent_memory/research/AgentBrain
+Research-Target: ~/ai/knowledge/research_topics/agent_memory/research/AgentBrain
 Topic: agent_memory
 
 # chubbyguan/chubbyskills

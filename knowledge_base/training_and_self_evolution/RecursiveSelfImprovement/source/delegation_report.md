@@ -19,7 +19,7 @@ Page-by-page verification of `wiki/*.md` (all 6 present):
 
 All 6 pages GOOD: no meta-junk, no repetition-loop tails, format contract holds. No bad pages, no retries needed.
 
-Digest skeleton built: `python3 /Users/sergii/.ai/skills/summary/build_digest.py .../RecursiveSelfImprovement` exited 0, wrote `digest.md` from 6 pages with `FIVE_MOVES` markers intact.
+Digest skeleton built: `python3 ~/ai/skills/summary/build_digest.py .../RecursiveSelfImprovement` exited 0, wrote `digest.md` from 6 pages with `FIVE_MOVES` markers intact.
 
 Tests: `ls wiki/*.md | wc -l` = 6 (>=3 ✓); `test -f digest.md` ✓.
 

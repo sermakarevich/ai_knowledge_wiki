@@ -5,7 +5,7 @@ Read: `index.md`, `specs/COMMON.md`, `project/runs/results.md`, `project/runs/14
 results table" section of each chapter 04–13 (`grep -n -A 12 "What landed" <chapter>` — excerpts only,
 never a whole chapter), `research/SOURCES_practitioner.md` (its "Key ideas" and "Disagreements" sections),
 `../index.md` (the tutorials index) and, for the entry format, its existing `rag`/`neo4j` lines.
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`)
 
 ## Problem
 The chapters exist and are consistent; the tutorial has no ending, no Q&A file, and is not listed in the

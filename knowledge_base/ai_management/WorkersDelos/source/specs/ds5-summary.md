@@ -2,13 +2,13 @@
 
 ## Problem
 
-`summary.md` in `/Users/sergii/.ai/knowledge/research/WorkersDelos/` summarizes
+`summary.md` in `~/ai/knowledge/research/WorkersDelos/` summarizes
 only the homepage. After DS1–DS4 the folder covers the whole Delos site
 (36 wiki pages + fresh digest). This bead rewrites the summary from the wiki pages.
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+Work dir: `~/ai/knowledge/research/WorkersDelos`.
 Read ONLY `wiki/01-*.md` … `wiki/35-*.md`
 (never `source/`, the topic files, or the web).
 
@@ -28,7 +28,7 @@ Rewrite `summary.md`:
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/WorkersDelos
+cd ~/ai/knowledge/research/WorkersDelos
 test -s summary.md; wc -l summary.md; grep -c "^## " summary.md
 ```
 
@@ -44,5 +44,5 @@ File non-empty, under 300 lines, with all 7 `##` sections present.
 
 - Touch ONLY `summary.md`. Do not touch `wiki/`, `digest.md`, `index.md`,
   `questions.md`, `explainer.md`, `critical_thinking.md`, `source/`.
-- cwd: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+- cwd: `~/ai/knowledge/research/WorkersDelos`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

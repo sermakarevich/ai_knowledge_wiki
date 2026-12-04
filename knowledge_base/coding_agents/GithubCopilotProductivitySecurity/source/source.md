@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2502.13199v2
 Kind: pdf
 Fetched: 2026-09-23T19:52:34.468444+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
 The Role of GitHub Copilot on Software

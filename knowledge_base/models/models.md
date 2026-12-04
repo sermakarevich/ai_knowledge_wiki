@@ -9,6 +9,7 @@ Specific **LLM and multimodal model releases** — flagship and frontier model c
 - [[IntroducingMuseSpark]] — Meta's natively multimodal reasoning model with Contemplating Mode; 58% on HLE, >10x compute efficiency vs Llama 4.
 - [[LanguageModelsAreFewShotLearners]] — GPT-3 (175B): scaling enables strong few-shot in-context learning across NLP tasks without fine-tuning.
 - [[Nemotron3Super/summary]] — 120B/12B active MoE hybrid Mamba-Transformer achieving 7.5x higher throughput via LatentMoE routing, MTP speculative decoding, and NVFP4 end-to-end 4-bit pre-training on 25T tokens.
+- [[OpenEmbed/summary]] — Open-data/code/weights multimodal embedding family covering caption-to-photo through chart QA; matches proprietary retrieval models across search formats.
 - [[Qwen35Omni/summary]] — Fully omnimodal (text/image/audio/video in, text+speech out) with Thinker-Talker + ARIA streaming.
 - [[Qwen36-35B-A3B/summary]] — Open-weight sparse 35B-total/3B-active MoE multimodal model with novel Gated DeltaNet hybrid attention and MTP training; 73.4% SWE-bench Verified, runs on single RTX 4090.
 - [[RaschkaOpenWeightAIExplosion/summary]] — Podcast dissection of Kimi K3, GLM-5.2, DeepSeek V4, and Qwen 3.5/3.6 architecture trends (hybrid/linear attention, latent MoE, effort-level specialists); argues most "smarter model" gains are product-layer, not training-layer, innovations.

@@ -8,7 +8,7 @@ Triage tier: secondary journalism — cheap fleet brief.
 Fetch with `curl -sL --max-time 60` (network allowed ONLY to aiengineerinsights.com and
 web.archive.org, Wayback fallback `https://web.archive.org/web/2026/<URL>`); strip tags
 locally; validate the body mentions at least two coding agents by name.
-Write `/Users/sergii/.ai/knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md`:
+Write `~/ai/knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md`:
 ```
 # [Secondary] aiengineerinsights — best AI coding agents
 - Source: <URL>
@@ -23,15 +23,15 @@ Write `/Users/sergii/.ai/knowledge/research_topics/coding_agents/hypothesis_blog
 Style: tight bullets; expand abbreviations on first use only.
 
 ## Tests
-`test -s /Users/sergii/.ai/knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md && grep -c "## Tier" /Users/sergii/.ai/knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md`
+`test -s ~/ai/knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md && grep -c "## Tier" ~/ai/knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md`
 
 ## DoD
 1. Test above green.
-2. `git add /Users/sergii/.ai/knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md` then `git commit -m "blog09: insights brief"`.
+2. `git add ~/ai/knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md` then `git commit -m "blog09: insights brief"`.
 3. Verify: `git show HEAD:knowledge/research_topics/coding_agents/hypothesis_blog09_insights.md | grep -c "## Tier"` prints >= 1.
 4. `bd close fleet-blog09 --reason "brief landed"` — close ONLY your own task. Never exit rc=0 without closing.
 
 ## Scope & constraints
-- cwd: /Users/sergii/.ai (shared tree, git repo in isolation_exclude).
+- cwd: ~/ai (shared tree, git repo in isolation_exclude).
 - Touch ONLY your one output file. NEVER touch interviews/, other topics, specs/, index files.
 - Network ONLY to aiengineerinsights.com / web.archive.org via curl. NEVER `git add -A` / `.` / `-a`; NEVER reset/checkout/stash/restore; NEVER run `fleet serve` / `fleet run`.

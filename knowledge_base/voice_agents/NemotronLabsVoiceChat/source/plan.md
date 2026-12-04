@@ -1,8 +1,8 @@
 # Plan — NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
 
 Source: https://arxiv.org/abs/2609.21967 (kind: pdf via pdftotext)
-Run dir: /Users/sergii/.fleet/workflows/summary_get/wfr-6816papv
-Paper dir: /Users/sergii/.ai/knowledge/research/NemotronLabsVoiceChat
+Run dir: ~/.fleet/workflows/summary_get/wfr-6816papv
+Paper dir: ~/ai/knowledge/research/NemotronLabsVoiceChat
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

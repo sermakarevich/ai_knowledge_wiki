@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2609.14652v1
 Kind: pdf
 Fetched: 2026-09-23T12:57:35.395640+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/ontology_ai/research/ontology-ai
+Research-Target: ~/ai/knowledge/research_topics/ontology_ai/research/ontology-ai
 Topic: ontology_ai
 
                                                             Natural Language Knowledge Graph Query Execution:

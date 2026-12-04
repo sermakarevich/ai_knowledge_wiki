@@ -3,7 +3,7 @@ Source: https://arxiv.org/abs/2411.02320v1
 Kind: pdf
 Fetched: 2026-09-23T21:14:53.349614+00:00
 Tool: pdftotext
-Research-Target: /Users/sergii/.ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
+Research-Target: ~/ai/knowledge/research_topics/coding_agents/research/ai_coding_best_practices
 Topic: coding_agents
 
                                         An Empirical Study on the Code Refactoring Capability of Large Language

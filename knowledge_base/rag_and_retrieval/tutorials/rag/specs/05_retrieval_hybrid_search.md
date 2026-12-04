@@ -1,6 +1,6 @@
 # Task: chapter 05 — Retrieval: dense vs BM25 vs hybrid (RRF), MMR, metadata filters, Qdrant native hybrid
 
-Read `specs/COMMON.md`, `index.md`, chapters 00–04 first (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+Read `specs/COMMON.md`, `index.md`, chapters 00–04 first (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 Research: `specs/research/systems_and_infra.md` Part 2 (Qdrant, bm25s), `models_eval_papers.md` Part 5.
 
 ## Problem

@@ -5,7 +5,7 @@ Read ONLY `specs/COMMON.md`, `index.md`, `project/src/evals_tutorial/{llm,result
 `llm.py` minimally if it does not, keeping the cache), `project/data/handbook/order_changes.md` and
 `returns.md`, and `research/SOURCES_practitioner.md` (Anthropic "Demystifying evals for AI agents" section)
 plus `research/SOURCES_papers.md` (agent evaluation: τ-bench, pass^k). Do not read chapter markdown
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Chapters 02–09 evaluated single replies. Agents act: they call tools, change state, and can succeed by

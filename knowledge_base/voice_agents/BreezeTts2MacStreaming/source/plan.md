@@ -1,7 +1,7 @@
 # Plan — breezetts2_mac_fast.py
 
 Source: https://github.com/xzf-thu/BreezeTTS2_Mac_Streaming (kind: article)
-Paper dir: /Users/sergii/.ai/knowledge/research/BreezeTts2MacStreaming
+Paper dir: ~/ai/knowledge/research/BreezeTts2MacStreaming
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

@@ -1,7 +1,7 @@
 # Task: chapter 14 — Wrap-up: consistency pass, Q&A, README, tutorials index
 
 Read `specs/COMMON.md`, `index.md`, ALL chapters 00–13, `project/runs/scoreboard.md` and
-`project/runs/scoreboard_analysis.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
+`project/runs/scoreboard_analysis.md` (cwd `~/ai/knowledge/research_topics/rag_and_retrieval/tutorials/rag`).
 
 ## Problem
 Fourteen chapters were written by different workers over several days. The tutorial needs one
@@ -31,7 +31,7 @@ the tutorials index so `ai show research_topics/rag_and_retrieval/tutorials/rag`
 5. **`project/README.md`**: one page — what the project is, quick start, the `just` recipe list with
    one line each, the layout, how to add a new experiment (the `evaluate_run` contract), how the cache
    works, the Docker profiles and ports.
-6. **`../index.md`** (tutorials index, `/Users/sergii/.ai/knowledge/tutorials/index.md`): add under
+6. **`../index.md`** (tutorials index, `~/ai/knowledge/tutorials/index.md`): add under
    "Machine learning & LLMs" a line:
    `- [rag/index.md](rag/index.md) — RAG from zero, hands-on: open-source frameworks (LangChain/LangGraph, LlamaIndex, Haystack, DSPy), systems (LightRAG, RAGFlow, Open WebUI), vector stores and rerankers compared on one corpus and one scoreboard; chunking/hybrid/reranking/query-rewriting tricks measured; evaluation with a local judge and RAGAS; production checklist.`
    Also confirm `ai show research_topics/rag_and_retrieval/tutorials/rag` and `ai show research_topics/rag_and_retrieval/tutorials/rag/13_evaluation_and_production` work.

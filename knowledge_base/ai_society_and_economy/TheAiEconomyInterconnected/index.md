@@ -7,7 +7,7 @@ generated:
   at: 2026-09-23T04:18:27Z
 sources:
   - id: original
-    resource: /Users/sergii/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf
+    resource: ~/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf
   - id: local-copy
     resource: source/source.md
 tags: [ai-economics, systems-thinking, productivity, infrastructure, governance]
@@ -48,5 +48,5 @@ Start with the [summary](summary.md) (~2 min) for the orchestra analogy and core
 
 ## Original Source
 
-- Original PDF: [/Users/sergii/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf](/Users/sergii/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf)
+- Original PDF: [~/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf](~/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf)
 - Local copy: [source/source.md](source/source.md)

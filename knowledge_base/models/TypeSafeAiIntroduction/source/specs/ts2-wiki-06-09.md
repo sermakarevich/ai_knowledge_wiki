@@ -2,13 +2,13 @@
 
 ## Problem
 
-`/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction/` covers only the
+`~/ai/knowledge/research/TypeSafeAiIntroduction/` covers only the
 introduction page. This bead writes the three primitives + advanced-structure
 pages (depends on TS1 only for ordering on the shared tree, not for content).
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+Work dir: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 Read ONLY these four topic files (your sole source of facts):
 
 - `source/topics/primitives_choice.md` → write `wiki/06-choice.md`
@@ -35,7 +35,7 @@ other topic file, the original web, or other wiki pages (except 01 for style).
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction
+cd ~/ai/knowledge/research/TypeSafeAiIntroduction
 for f in wiki/06-choice.md wiki/07-score.md wiki/08-noul.md wiki/09-advanced-structure.md; do test -s "$f" || echo "MISSING $f"; grep -c "In one sentence" "$f"; grep -c "## Key points" "$f"; done
 ```
 
@@ -52,5 +52,5 @@ Every file must exist, non-empty, with exactly one `In one sentence` line and on
 
 - Touch ONLY the four `wiki/` files listed. Do not touch `summary.md`, `digest.md`,
   `index.md`, `questions.md`, `explainer.md`, `critical_thinking.md`, `source/`.
-- cwd: `/Users/sergii/.ai/knowledge/research/TypeSafeAiIntroduction`.
+- cwd: `~/ai/knowledge/research/TypeSafeAiIntroduction`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.

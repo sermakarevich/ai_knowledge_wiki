@@ -1,7 +1,7 @@
 # Plan — Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot
 
 Source: https://arxiv.org/abs/2309.05687v1 (pdf via pdftotext)
-Run dir: /Users/sergii/.fleet/workflows/summarise/wfr-ssfsu512
+Run dir: ~/.fleet/workflows/summarise/wfr-ssfsu512
 
 | Chunk slug | Wiki page | Covers |
 |---|---|---|

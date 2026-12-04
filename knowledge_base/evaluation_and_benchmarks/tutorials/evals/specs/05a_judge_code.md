@@ -6,7 +6,7 @@ Read ONLY `specs/COMMON.md`, `index.md` ("Data contracts"), `project/data/labels
 v1 and v2 for `missing_required_fact`, `unsupported_claim`, `wrong_section_retrieved`, `did_not_answer`,
 plus `judge_likert_v1.txt`, `judge_missing_required_fact_nocontext_v1.txt`), and the signatures of
 `results.write_metrics`, `llm.chat_json`, `helpdesk.load_traces`. Do NOT read research notes or chapter
-markdown (cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+markdown (cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 A previous attempt wrote the judge module and all prompts but ran out of context before it ever ran:

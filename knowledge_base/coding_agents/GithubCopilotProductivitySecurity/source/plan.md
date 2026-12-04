@@ -1,7 +1,7 @@
 # Plan — Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000
 
 Source: https://arxiv.org/abs/2502.13199v2 (pdf via pdftotext; body: survey "The Role of GitHub Copilot on Software Development: Productivity, Security, Best Practices and Future Directions").
-Research dir: /Users/sergii/.ai/knowledge/research/GithubCopilotProductivitySecurity
+Research dir: ~/ai/knowledge/research/GithubCopilotProductivitySecurity
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|

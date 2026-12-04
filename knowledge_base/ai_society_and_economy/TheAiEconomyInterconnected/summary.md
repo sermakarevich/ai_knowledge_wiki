@@ -1,6 +1,6 @@
 # The AI economy: Interconnected
 
-**Paper:** [The AI economy: Interconnected forces, feedback loops and speeds of change](/Users/sergii/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf) — McKinsey Global Institute, September 2026
+**Paper:** [The AI economy: Interconnected forces, feedback loops and speeds of change](~/Downloads/the-ai-economy-interconnected-forces-feedback-loops-and-speeds-of-change.pdf) — McKinsey Global Institute, September 2026
 
 ## Human Readable TL;DR
 

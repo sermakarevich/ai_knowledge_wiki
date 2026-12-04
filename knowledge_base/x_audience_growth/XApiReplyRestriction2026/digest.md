@@ -1,0 +1,18 @@
+> [[index|Wiki]] | [[summary|Summary]]
+# The 2026 X API Reply Restriction: What Happened, and Which Tools Survived — Digest
+## 1. [[wiki/01-x-api-reply-restriction-what-happened|The 2026 X API Reply Restriction: What Happened, and Which Tools Survived]]
+**In one sentence:** In February 2026 X restricted API replies so automated apps can only reply when the post author explicitly mentions or quote-posts the app first, killing API-based reply automation overnight while leaving scheduling, self-replies, independent-infrastructure tools, and enterprise partners intact.
+## Key points
+- In February 2026, automated apps lost the ability to post a reply via the API unless the target post's author explicitly mentioned or quote-posted the app first, confirmed by X staff in developer forums after third-party tools started failing.
+- The restriction arrived with pay-as-you-go API billing bridging the $200/mo Basic and $5,000/mo Pro tiers, followed by a March 2026 enforcement wave suspending accounts with mass-liking, templated replies, and predictable timing, and April 2026 Grok-powered ranking updates weighting long-form replies and dwell time.
+- X's stated logic was threefold: reply spam with dozens of near-identical AI replies on viral posts was degrading conversations, Grok-era ranking needs human-like reply signals to reward reading time and follow-up engagement, and API economics already pushed legitimate use toward scheduling and analytics.
+- Every API-based engagement feature broke overnight: schedulers (Hypefury, Tweet Hunter, Typefully, Buffer) kept posting own content but lost replies to others, auto-DM/auto-reply bots went dark or pivoted to manual draft suggestions, and n8n/Zapier/custom scripts hit the same reply-endpoint wall.
+- Only two categories kept fully automated replies: tools with independent infrastructure not routing through restricted endpoints (notably Fireply, from $69/month), and a small number of whitelisted enterprise integrations on five-figure-per-month arrangements for brands and platforms.
+- The durable 2026 distinction is behaviorally plausible vs. behaviorally robotic: X detects timing regularity, interaction velocity, and identical phrasing, summarized by X's head of product warning that if "a human is not tapping on the screen," accounts risk suspension.
+- Growth options in 2026 are manual replies (1–2 hrs/day), AI-assisted drafting with Bisonary, XreplyAI, or Tweet Hunter drafts (30–60 min/day), full automation via Fireply (~0 time), or custom enterprise API deals (~0 time, five-figure budgets), with replies still the highest-leverage organic action.
+## The argument in five moves
+1. In February 2026 X gated the reply endpoint behind an author-mention requirement, ending API-based reply automation overnight.
+2. Pay-as-you-go billing, the March enforcement wave against mass actions and templated timing, and April Grok ranking updates raised the value of genuine replies while raising the cost of fake ones.
+3. The motive was product and signal quality plus API economics: industrial reply spam degraded conversations and poisoned engagement signals, while pricing already confined legitimate API use to scheduling and analytics.
+4. Schedulers kept posting own content but lost replies to others, bots went dark or became draft assistants, and custom stacks hit the same endpoint wall — while independent-infrastructure tools and whitelisted enterprise deals kept full automation.
+5. The surviving bar is behaviorally plausible over behaviorally robotic, leaving manual replies, AI-assisted drafting, Fireply automation, or enterprise deals as the 2026 growth options with replies still the highest-leverage organic action.

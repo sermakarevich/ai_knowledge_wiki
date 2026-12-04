@@ -1,6 +1,6 @@
 # Task: chapter 01 — neural networks in one page (neurons, matmul, activations, loss, gradient descent)
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md` (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch01_neural_networks.py`
 - `Linear` (from scratch: `W x + b`), `MLP2` (Linear→activation→Linear) — compare to `torch.nn.Linear`/`torch.nn.Sequential` in tests.

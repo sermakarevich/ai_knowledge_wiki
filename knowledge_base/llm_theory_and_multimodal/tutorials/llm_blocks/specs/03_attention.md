@@ -1,6 +1,6 @@
 # Task: chapter 03 — attention: Q/K/V, causal mask, multi-head, GQA, QK-norm, output gate, KV cache
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `02_*.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `02_*.md` (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch03_attention.py`
 - `scaled_dot_product_attention(q, k, v, causal=True)` from scratch (scores = q·kᵀ/√d, mask with `-inf`, softmax, weighted sum; also return the weights) — test vs `F.scaled_dot_product_attention(is_causal=True)`.

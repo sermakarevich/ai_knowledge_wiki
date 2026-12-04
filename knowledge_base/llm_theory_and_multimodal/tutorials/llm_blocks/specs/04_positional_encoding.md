@@ -1,6 +1,6 @@
 # Task: chapter 04 — positional encoding: sinusoidal, RoPE, partial RoPE, context extension
 
-Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `03_attention.md` (cwd `/Users/sergii/.ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
+Read `specs/COMMON.md`, `index.md`, `00_setup.md`, `03_attention.md` (cwd `~/ai/knowledge/research_topics/llm_theory_and_multimodal/tutorials/llm_blocks`).
 
 ## Code — `src/llm_blocks/ch04_positional_encoding.py`
 - `sinusoidal_pe(seq, d)` (Vaswani 2017) from scratch.

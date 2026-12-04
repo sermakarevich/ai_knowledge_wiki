@@ -5,7 +5,7 @@ Read ONLY `specs/COMMON.md`, `index.md` ("Data contracts", "Results table column
 `project/src/evals_tutorial/llm.py` (`chat_json` signature), `project/src/evals_tutorial/helpdesk.py`
 (`load_traces`, `run` signature) and `research/SOURCES_practitioner.md` (sections "LLM-as-judge" /
 "binary pass-fail" / "judge alignment" only). Do not read chapter markdown
-(cwd `/Users/sergii/.ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
+(cwd `~/ai/knowledge/research_topics/evaluation_and_benchmarks/tutorials/evals`).
 
 ## Problem
 Chapter 03 produced labels with a *reference-aware* grader that sees the gold answer. A production judge

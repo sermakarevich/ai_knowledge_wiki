@@ -3,12 +3,12 @@
 ## Problem
 
 `explainer.md` and `critical_thinking.md` in
-`/Users/sergii/.ai/knowledge/research/WorkersDelos/` cover only the homepage.
+`~/ai/knowledge/research/WorkersDelos/` cover only the homepage.
 After DS1–DS5 the folder covers the whole Delos site. This bead refreshes both.
 
 ## Fix
 
-Work dir: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+Work dir: `~/ai/knowledge/research/WorkersDelos`.
 Read `digest.md` plus `wiki/01-*.md` … `wiki/35-*.md`
 (never `source/`, the topic files, or the web).
 
@@ -32,7 +32,7 @@ Read `digest.md` plus `wiki/01-*.md` … `wiki/35-*.md`
 ## Tests
 
 ```bash
-cd /Users/sergii/.ai/knowledge/research/WorkersDelos
+cd ~/ai/knowledge/research/WorkersDelos
 test -s explainer.md; test -s critical_thinking.md; grep -c "^## " explainer.md critical_thinking.md; grep -c "adopt\|trial\|watch\|skip" critical_thinking.md
 ```
 
@@ -49,5 +49,5 @@ contains one of the four calls.
 
 - Touch ONLY `explainer.md` and `critical_thinking.md`. Do not touch `wiki/`,
   `summary.md`, `digest.md`, `index.md`, `questions.md`, `source/`.
-- cwd: `/Users/sergii/.ai/knowledge/research/WorkersDelos`.
+- cwd: `~/ai/knowledge/research/WorkersDelos`.
 - Do not run `fleet serve restart` / `fleet run`. No network access needed.
