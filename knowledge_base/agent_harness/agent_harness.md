@@ -4,6 +4,10 @@ Research on the **harness** — the deterministic scaffolding around an LLM that
 
 ## Papers
 
+- [[11-longcapharness/summary]] — Harnessing beats post-training for long context: a harnessing agent builds executable capability primitives that lift Llama3-8B ~64 points at a fraction of training cost.
+- [[13-nvidia-harness-hkust/summary]] — Pointer only: HKUST + NVIDIA on harness design for auto-research agents — the harness, not the model, decides whether research agents work. Placeholder until the full paper is distilled.
+- [[14-nvidia-context-mgmt/summary]] — Pointer only: NVIDIA on context-management co-design — compaction as part of model training rather than bolted on. Placeholder until the full paper is distilled.
+- [[15-nvidia-sandbox/summary]] — TimeTravelContainer live-forks a running container (processes, memory, filesystem) in 1–3s rootless on gVisor; clones chip-design sessions 84x faster with 70% less memory.
 - [[AI_Harness_Engineering/summary]] — Seven-layer harness model (Instruction, Tools, Memory, Execution, Policy, Observability, Evaluation) for production-grade agents.
 - [[AGENTIC_ENGINEERING_PATTERS]] — Practitioner guide: harness quality, review discipline, and reusable knowledge as the engineer's new core responsibilities.
 - [[AgentHarnessEngineering]] / [[AgentHarnessEngineering/summary]] — Two practitioners converge on: Agent = Model + Harness. Harness quality is the new competitive moat.
@@ -12,8 +16,10 @@ Research on the **harness** — the deterministic scaffolding around an LLM that
 - [[AutoHarnessImprovingLLMAgents]] — Duplicate of AutoHarness; same paper on automatic harness synthesis.
 - [[BuildingEffectiveAICodingAgents]] — OPENDEV: open-source terminal coding agent with 5-layer safety, adaptive context compaction, multi-model routing.
 - [[ClaudeManagedAgents]] — Anthropic's production platform abstracts agent infrastructure; 10x faster deployment with self-evaluation loops.
+- [[ContextLanguageModels/summary]] — Give the model its working memory as an editable text file and it decides what to keep and drop itself, beating fixed compaction rules on web, coding and optimization tasks.
 - [[ExternalizationInLLMAgents]] / [[ExternalizationInLLMAgents/summary]] — Survey: agent progress comes from externalizing memory, skills, and protocols into persistent runtime.
 - [[FreehandTheBitterLessonComesToAgentHarnesses/summary]] — Minimal harness (work tool, own history, time/cost counter) beats heavy scaffolding for frontier models; scaffolding helps weak models and holds strong ones back.
+- [[HarnessLearningEnablesGeneralizableTestTimeAdaptation/summary]] — A learned second program rewrites the harness's built-in instructions after seeing practice mistakes; the rewriting skill generalizes to new question types.
 - [[HermesAgent/summary]] — Nous Research's self-hosted, provider-agnostic personal agent: ~54 tools, SQLite+FTS5 session store, plugin/skill extensibility, 200+ models via OpenRouter, MIT-licensed.
 - [[HowMuchLlmDoesASelfRevisingAgentActuallyNeed]] — Decomposing agent competence shows explicit world-model planning matters most; LLM's marginal contribution is small.
 - [[LettingModelsManageTheirOwnContextWhereWeStand/summary]] — Lets the model itself decide when and what to compact instead of fixed harness rules; survey of where context self-management stands.

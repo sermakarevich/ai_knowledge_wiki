@@ -4,10 +4,13 @@ Research on **persistent memory systems for agents** — short-term context mana
 
 ## Papers
 
+- [[02-self-improvement-memory/summary]] — Self-Improvement Memory records why harness edits worked and carries them across benchmarks and models, fixing continual recursive self-improvement's carry-over gap.
+- [[10-somem/summary]] — Agent organizes its own memory as linked Markdown documents with evidence links to immutable sources; beats fixed schemas on LoCoMo, BEAM-100K and LongMemEval.
 - [[AIMeetsBrain/summary]] — Unified survey bridging cognitive neuroscience and AI agent memory; proposes episodic/semantic × inside-trail/cross-trail taxonomy, maps biological to artificial storage lifecycles, and covers memory security threats.
 - [[ArtifactsAsMemoryBeyondAgentBoundary/summary]] — Formalizes environmental artifacts as external agent memory in RL; proves the Artifact Reduction Theorem showing observable traces lower required internal capacity, validated with Q-learning and DQN in maze tasks.
 - [[CodexMemories/summary]] — OpenAI Codex opt-in local memory persists preferences and project conventions in `~/.codex/memories/`.
 - [[GaamaGraphAugmentedAssociativeMemoryForAgents]] — Hierarchical KG with concept-mediated nodes + hybrid PageRank+semantic retrieval; 78.9% LoCoMo-10.
+- [[IsComplexAgenticMemoryAlwaysNeeded/summary]] — Plain search over past messages beats complex memory systems on most long-conversation tests — before buying a memory layer, try retrieval over raw history.
 - [[MemCollab]] — Contrastive trajectory distillation between heterogeneous agents; Qwen-7B 57.1%→71.6%.
 - [[MemFactory/summary]] — Unified training + inference framework for memory-augmented agents with modular Extractors/Updaters/Retrievers; GRPO-based RL training yields 7–15% gains on long-context tasks, single-GPU.
 - [[MemoryMattersButRetrievalIsNotEnough/summary]] — Three memory tools raise step completion on multi-step shopping tasks, yet almost no run gets all six steps; more stored notes alone do not help.

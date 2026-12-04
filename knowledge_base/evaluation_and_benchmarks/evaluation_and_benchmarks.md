@@ -13,7 +13,9 @@ Benchmarks, evaluation methodologies, verifiers, and empirical head-to-head comp
 
 ## Papers
 
+- [[17-openai-everyday/summary]] — LifeVal: 169 agent tasks from 3,837 consumers' willingness-to-pay rankings of 148 life tasks (~$1.7T/yr); memory-dependent criteria win only 33% vs 48% for saved memories.
 - [[AskEarlyAskLateAskRight/summary]] — Forced-injection framework across 3 benchmarks/4 models shows clarification value decays dimension-specifically: goal-clarification window closes by 10% trajectory, input by ~50%; no frontier model asks within the optimal window.
+- [[PromptfooMultiAgentEvals/summary]] — How to grade whole multi-agent runs, not just the final answer: record real runs, turn them into reviewed test cases, score trajectories with a free tool.
 - [[ReeScientificResearchEntranceExamForAiAgents/summary]] — 100 real research tasks with hidden tests and 12-hour budgets; top agents beat expert solutions on more than 8 of 10 tasks.
 
 

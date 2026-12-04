@@ -4,6 +4,8 @@ Research on **multi-agent coordination, workflow orchestration, and collective i
 
 ## Papers
 
+- [[09-s3/summary]] — N copies of one shared policy learn organization from a team reward and free messaging — no leaders, roles or turn order; org emerges from cooperative RL.
+- [[AgenshScalingOrganizationalIntelligenceTo1024Agents/summary]] — Self-organized multi-agent harness with no central orchestrator: 1,024 equal workers rebuild complex software from scratch via shared workspace and self-assignment.
 - [[AIRA2OvercomingBottlenecksInAIResearchAgents]] / [[AIRA2OvercomingBottlenecksInAIResearchAgents/summary]] — Async multi-GPU workers + tamper-proof evaluation + ReAct operators; 76% percentile on MLE-bench-30.
 - [[ASurveyOfWorkflowOptimizationForLlmAgents]] — Unifies 77 works via the Agentic Computation Graph abstraction; graph-level optimization beats prompt tuning.
 - [[AgenticAiAndTheNextIntelligenceExplosion]] — Argues the next intelligence explosion will be plural/social — communities of agents, not a monolithic ASI.
@@ -26,6 +28,7 @@ Research on **multi-agent coordination, workflow orchestration, and collective i
 - [[OnTheReliabilityLimitsOfLlmBasedMultiAgentPlanning]] — Formal proof: multi-agent delegation always dominated by centralized agent with same info; 90%→22% over 5-agent chain.
 - [[Optimas]] — Framework learning locally aligned reward functions per component; 11.92% avg improvement across 5 tasks.
 - [[PaperOrchestraAutomatedAiResearchPaperWriting/summary]] — Multi-agent pipeline turns research notes into LaTeX papers; 84% simulated CVPR acceptance.
+- [[Raven/summary]] — Producer-style meta-agent that writes a plan naming which specialist handles which step and verifies it; composable agentic intelligence over a roster of sub-agents.
 - [[RecursiveMultiAgentSystems/summary]] — RecursiveMAS replaces inter-agent text communication with latent-space thought sharing via RecursiveLink; achieves +8.3% accuracy, 2.4× speedup, and 75.6% token reduction over text-based baselines.
 - [[RethinkingFailureAttributionInMultiAgentSystems]] — MP-Bench shows LLMs are actually good at MAS failure attribution given multiple valid causes.
 - [[Ruflo/summary]] — Multi-agent coordination layer for Claude Code: 15-agent hierarchical mesh swarm with HNSW-backed vector memory, capability-matched routing, and native MCP/plugin integration.

@@ -13,5 +13,6 @@ Specific **LLM and multimodal model releases** — flagship and frontier model c
 - [[Qwen35Omni/summary]] — Fully omnimodal (text/image/audio/video in, text+speech out) with Thinker-Talker + ARIA streaming.
 - [[Qwen36-35B-A3B/summary]] — Open-weight sparse 35B-total/3B-active MoE multimodal model with novel Gated DeltaNet hybrid attention and MTP training; 73.4% SWE-bench Verified, runs on single RTX 4090.
 - [[RaschkaOpenWeightAIExplosion/summary]] — Podcast dissection of Kimi K3, GLM-5.2, DeepSeek V4, and Qwen 3.5/3.6 architecture trends (hybrid/linear attention, latent MoE, effort-level specialists); argues most "smarter model" gains are product-layer, not training-layer, innovations.
+- [[ReflectionBeam/summary]] — Reflection's 501B open-weight MoE (23B active per token), trained on 23.8T tokens with an RL practice phase; the specialist-team model as a release.
 - [[RunningLocalModelsIsGoodNow/summary]] — Quantized Gemma 4/Qwen via llama.cpp/LM Studio now achieve ~75% of frontier accuracy; practitioner documents routine coding workflows (refactoring, test gen, repo bootstrapping) completing without API fallback in mid-2026.
 - [[SakanaFugu/summary]] — Multi-agent orchestration layer exposed as a single OpenAI-compatible API; TRINITY 3-role architecture + Conductor RL coordinator benchmark at/above frontier models on coding, reasoning, and science.

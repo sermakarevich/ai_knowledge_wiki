@@ -4,6 +4,7 @@ Research on **agent skills** (reusable procedural modules), prompt/context evolu
 
 ## Papers
 
+- [[01-efficientskill/summary]] — Learn the skill first, then compress it under an accuracy floor: guarded pruning cuts output tokens on 11 of 12 model-benchmark pairs while raising accuracy.
 - [[AgenticContextEngineering/summary]] — ACE evolves LLM "playbooks" via incremental delta updates; +10% agent gains, 91% lower adaptation latency.
 - [[AutomatingSkillAcquisitionThroughLargeScaleMining]] — Mines GitHub for reusable skill cards (SKILL.md); SkillNet cuts steps 30%, boosts reward 40%, 26% have vulns.
 - [[GepaReflectivePromptEvolution]] — Prompt optimizer via natural-language reflection + Pareto evolution; +10% over GRPO with 35x fewer rollouts.

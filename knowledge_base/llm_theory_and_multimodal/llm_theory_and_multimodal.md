@@ -4,9 +4,11 @@ Research on **core LLM theory, transformer architecture, reasoning mechanics, sc
 
 ## Papers
 
+- [[08-iwsp/summary]] — An LLM coding agent writes model weights and features directly in code over 30–50 iterations; models become readable programs, ~166 parameters on 13 algorithmic tasks.
 - [[AgenticWorldModeling/summary]] — Survey of 400+ works proposing L1–L3 capability levels (Predictor, Simulator, Evolver) for world models across four governing-law regimes; replaces generative metrics with decision-centric ASR/COD evaluation.
 - [[AllElementaryFunctionsFromASingleOperator/summary]] — A single binary operator `eml(x,y)=exp(x)-ln(y)` generates all 36 standard math functions — continuous NAND universality.
 - [[ASurveyOfLargeLanguageModels]] — Comprehensive encyclopedia of LLMs: pre-training, RLHF, prompting, emergent abilities, evaluation.
+- [[AttentionIsAllYouNeed/summary]] — The original Transformer paper: attention replaces recurrence, parallelizes training, and sets the architecture every modern LLM descends from.
 - [[DirectEditingExecutablesDecodingBottleneck/summary]] — Six models edit stripped AArch64 executables from bits alone; a listing lifts DeepSeek from 238/500 to 490/500, separating a decoding bottleneck from a patch-writing one.
 - [[FormalComparisonCoTLatentThought/summary]] — Formal proof that CoT enables PSPACE reasoning via sequential token positions while latent thought is bounded by NC; yields principled criteria for choosing between the two paradigms.
 - [[HowEmotionShapesTheBehaviorOfLLMsAndAgents]] — E-STEER injects emotions via SAEs; positive valence +14.5% reasoning, dominance +28% agent success.
