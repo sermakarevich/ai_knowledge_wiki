@@ -31,7 +31,6 @@ This folder studies "OpenEmbed" (arXiv:2612.02432), a 0.8B–9B family of multim
 - [Beginner](beginner.md) — plain-language explanation of the models, training steps, and uses.
 - [Intermediate](intermediate.md) — problem background, main ideas, how it works, evidence, application guide.
 - [Expert](expert.md) — claims versus evidence, genuinely new versus repackaged, weaknesses, applicability, verdict.
-- [X post](x_post.md) — draft post for X about this source, with short and long versions.
 
 ## Wiki
 

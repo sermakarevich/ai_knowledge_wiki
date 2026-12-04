@@ -31,7 +31,6 @@ This folder distills the paper comparing parallel agents, one large team, and pa
 - [Beginner](beginner.md) — plain-language explainer.
 - [Intermediate](intermediate.md) — full technical walkthrough.
 - [Expert](expert.md) — critical analysis and applicability.
-- [X post](x_post.md) — the draft post for X about this source.
 
 ## Wiki
 

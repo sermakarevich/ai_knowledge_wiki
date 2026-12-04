@@ -23,7 +23,6 @@ REE is a 100-task benchmark that gives AI agents 12 hours to iteratively improve
 2. Read [beginner](beginner.md) next (~5 min) for the plain-language version: what REE is, why it matters, and key terms.
 3. Read [intermediate](intermediate.md) next (~10 min) for the full protocol: problem design, 0–100 scale, run stages, and results over time.
 4. Read [expert](expert.md) next (~10 min) for claims vs. evidence, novelty, weaknesses, and the trial verdict.
-5. Dive into [wiki pages](#wiki) as needed for per-section detail, then check the [X post draft](x_post.md).
 
 ## Read This Folder
 
@@ -31,7 +30,6 @@ REE is a 100-task benchmark that gives AI agents 12 hours to iteratively improve
 - [beginner](beginner.md) — plain-language explainer: what REE is, why it matters, how it works, where to use it, key terms.
 - [intermediate](intermediate.md) — the problem, main ideas, how a run works, evidence and results, how to apply it, limitations.
 - [expert](expert.md) — claims vs. evidence, novelty, weaknesses and blind spots, applicability, verdict (trial).
-- [x_post](x_post.md) — the draft post for X about this source, with long version.
 
 ## Wiki
 

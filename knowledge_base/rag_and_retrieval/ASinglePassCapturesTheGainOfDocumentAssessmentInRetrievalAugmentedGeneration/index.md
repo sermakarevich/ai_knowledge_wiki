@@ -31,7 +31,6 @@ This folder distills Lee et al. (arXiv:2611.37839) on how much document checking
 - [Beginner](beginner.md) — plain-steps explanation of single-pass scoring.
 - [Intermediate](intermediate.md) — protocol, recipes, evidence, and how to apply it.
 - [Expert](expert.md) — claims vs. evidence, numbers, blind spots, and verdict.
-- [X post](x_post.md) — the draft post for X about this source.
 
 ## Wiki
 

@@ -23,7 +23,6 @@ This folder studies "Understanding Transformers and Attention Mechanisms: An Int
 2. Read [beginner](beginner.md) (~5 min) for the plain-language walkthrough in fixed steps.
 3. Read [intermediate](intermediate.md) (~10 min) for the full argument with dimensions, costs, and model examples.
 4. Read [expert](expert.md) (~10 min) for claims versus evidence, novelty, weaknesses, and applicability.
-5. Go deep in the wiki pages below, then check the [X post](x_post.md) draft.
 
 ## Read This Folder
 
@@ -31,7 +30,6 @@ This folder studies "Understanding Transformers and Attention Mechanisms: An Int
 - [Beginner](beginner.md) — plain-language guide: tokens, queries/keys/values, heads, caching.
 - [Intermediate](intermediate.md) — full pipeline: embeddings, attention, encoder-decoder, KV cache, latent attention.
 - [Expert](expert.md) — claims versus evidence, novelty, weaknesses, applicability, verdict.
-- [X post](x_post.md) — the draft post for X about this source, with long version and media note.
 
 ## Wiki
 

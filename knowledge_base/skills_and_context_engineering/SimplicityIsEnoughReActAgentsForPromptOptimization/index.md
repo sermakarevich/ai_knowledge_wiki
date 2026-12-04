@@ -27,7 +27,6 @@ Read in order, from short to deep: [Summary](summary.md) (~2 min) for the headli
 - [Beginner](beginner.md) — plain-language walkthrough of the test-and-fix loop and where it applies.
 - [Intermediate](intermediate.md) — problem setup, method, evidence, application guidance, and limits.
 - [Expert](expert.md) — claims vs evidence, novelty, blind spots, applicability, and verdict.
-- [X post](x_post.md) — the draft post for X about this source (short post, long version, reply, media note).
 
 ## Wiki
 

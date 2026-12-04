@@ -27,7 +27,6 @@ Start with [summary](summary.md) (~2 min) for the headline numbers, then [beginn
 - [beginner](beginner.md) — plain-language explainer of memory folder, LOAD/OFFLOAD, and the three steps.
 - [intermediate](intermediate.md) — practitioner walkthrough: setup, search loop, results, how to apply it.
 - [expert](expert.md) — critical analysis: what is new, weaknesses, applicability, verdict.
-- [x_post](x_post.md) — the draft post for X about this source.
 
 ## Wiki
 

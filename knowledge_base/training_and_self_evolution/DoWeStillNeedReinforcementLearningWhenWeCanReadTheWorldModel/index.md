@@ -32,7 +32,6 @@ Read in this order: [summary](summary.md) (~2 min) for the core claim and result
 - [beginner](beginner.md) — Plain-language explanation of the question, method, and why it matters.
 - [intermediate](intermediate.md) — Problem setup, PS-RWM loop, evaluation protocol, results, and how to apply it.
 - [expert](expert.md) — Critical review: claims vs. evidence, novelty, weaknesses, applicability, verdict.
-- [x_post](x_post.md) — Draft post for X about this source.
 
 ## Wiki
 

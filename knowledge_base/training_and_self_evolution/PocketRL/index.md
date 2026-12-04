@@ -31,7 +31,6 @@ PocketRL shows how reinforcement learning with verifiable rewards for math reaso
 - [beginner](beginner.md): plain-language explanation
 - [intermediate](intermediate.md): mechanisms, memory breakdown, and results
 - [expert](expert.md): claims vs. evidence, novelty, weaknesses, and verdict
-- [x_post](x_post.md): draft post for X about this source
 
 ## Wiki
 

@@ -23,7 +23,6 @@ This folder distills the paper that trains Qwen3.8-27B entirely in simulation wi
 2. Read [beginner](beginner.md) next (~5 min) for the plain-language version: what the program sees and does, and where it could be used.
 3. Read [intermediate](intermediate.md) next (~10 min) for the protocol, RURL, PEAR engine, curriculum, evidence, and how to apply it.
 4. Read [expert](expert.md) next (~10 min) for claims vs. evidence, novelty, weaknesses, applicability, and verdict.
-5. Dive into the [wiki pages](#wiki) as needed for section-by-section detail, then check the [X post draft](x_post.md).
 
 ## Read This Folder
 
@@ -31,7 +30,6 @@ This folder distills the paper that trains Qwen3.8-27B entirely in simulation wi
 - [beginner](beginner.md) — plain-language explainer: what it is, why it matters, how it works in steps, where it could be used, key terms.
 - [intermediate](intermediate.md) — problem, main ideas, how it works, evidence and results, how to apply it, limitations.
 - [expert](expert.md) — claims vs. evidence, genuinely new vs. repackaged, weaknesses and blind spots, applicability, what this changes, verdict.
-- [x_post](x_post.md) — the draft post for X about this source, with long version and reply notes.
 
 ## Wiki
 

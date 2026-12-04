@@ -27,7 +27,6 @@ Start with [summary](summary.md) (~2 min) for the TL;DR, then [beginner](beginne
 - [beginner](beginner.md) — Plain-language explainer: harness, bash tool, editable record, cost report.
 - [intermediate](intermediate.md) — Practitioner guide: design, loop, evidence, how to apply, limits.
 - [expert](expert.md) — Critical analysis: claims vs evidence, novelty, blind spots, verdict.
-- [x_post](x_post.md) — Draft post for X about this source.
 
 ## Wiki
 

@@ -35,7 +35,6 @@ This folder distills a matched comparison of a stateless baseline against three 
 - [Beginner](beginner.md)
 - [Intermediate](intermediate.md)
 - [Expert](expert.md)
-- [X post](x_post.md)
 
 ## Wiki
 

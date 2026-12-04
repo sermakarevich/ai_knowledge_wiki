@@ -35,7 +35,6 @@ This folder distils a 6,000-run study of whether language models can patch small
 - [beginner](beginner.md) — plain-language version: setup, why it matters, steps, terms.
 - [intermediate](intermediate.md) — problem, ideas, method, results, application, limitations.
 - [expert](expert.md) — critical appraisal: what is new, blind spots, verdict.
-- [x_post](x_post.md) — the draft post for X about this source.
 
 ## Wiki
 

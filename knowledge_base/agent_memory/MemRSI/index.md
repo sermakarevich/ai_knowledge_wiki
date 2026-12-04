@@ -31,7 +31,6 @@ This folder distills the MemRSI paper on self-improving memory agents for long-h
 - [beginner](beginner.md): plain-language explanation
 - [intermediate](intermediate.md): problem, mechanism, evidence, and application guidance
 - [expert](expert.md): critical analysis of claims, novelty, weaknesses, and verdict
-- [x_post](x_post.md): draft post for X about this source
 
 ## Wiki
 

@@ -31,7 +31,6 @@ This paper asks what a looped language model should carry with it when it goes o
 - [beginner](beginner.md): plain-language explanation
 - [intermediate](intermediate.md): practitioner guide with costs and results
 - [expert](expert.md): critical analysis with strengths, weaknesses, and verdict
-- [x_post](x_post.md): draft post for X about this source
 
 ## Wiki
 

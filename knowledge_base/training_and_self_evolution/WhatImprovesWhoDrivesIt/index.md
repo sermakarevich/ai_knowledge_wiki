@@ -27,7 +27,6 @@ Read [summary](summary.md) (~2 min) for the TL;DR and key claims, then [beginner
 - [Beginner](beginner.md) — plain-language explainer: agents, feedback, improver, and checks.
 - [Intermediate](intermediate.md) — problem framing, seven milestones, how-it-works, evidence, and application guidance.
 - [Expert](expert.md) — claims vs evidence, novelty, weaknesses, applicability, and verdict (trial).
-- [X post draft](x_post.md) — short and long draft posts about this source.
 
 ## Wiki
 

@@ -31,7 +31,6 @@ This folder distills the paper on why memory systems that rewrite their own rule
 - [beginner](beginner.md) — plain-language explainer of the loop and its three failure modes.
 - [intermediate](intermediate.md) — methods, results with numbers, and how to apply them.
 - [expert](expert.md) — critical appraisal: what is new, what is weak, verdict.
-- [x_post](x_post.md) — the draft post for X about this source.
 
 ## Wiki
 

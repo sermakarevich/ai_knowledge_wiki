@@ -27,7 +27,6 @@ Read in order: [summary](summary.md) (~2 min) for the TL;DR and decision rules �
 - [Beginner](beginner.md) — plain-language explainer of the five stages.
 - [Intermediate](intermediate.md) — problem, mechanisms, evidence, how to apply.
 - [Expert](expert.md) — claims vs evidence, new vs repackaged, weaknesses, verdict.
-- [X post](x_post.md) — draft post for X about this source.
 
 ## Wiki
 

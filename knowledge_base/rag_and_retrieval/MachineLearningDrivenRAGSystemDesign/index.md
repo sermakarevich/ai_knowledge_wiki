@@ -31,7 +31,6 @@ This folder distills the paper that reframes RAG configuration tuning as a super
 - [beginner](beginner.md) — plain-language explainer: what the system is, why it matters, how it works in steps, where to use it, key terms.
 - [intermediate](intermediate.md) — problem, main ideas, pipeline and grid, evidence and results, how to apply it, limitations.
 - [expert](expert.md) — claims vs. evidence, genuinely new vs. repackaged, weaknesses and blind spots, applicability, verdict (trial).
-- [x_post](x_post.md) — the draft post for X about this source, with long version, reply, and angle notes.
 
 ## Wiki
 

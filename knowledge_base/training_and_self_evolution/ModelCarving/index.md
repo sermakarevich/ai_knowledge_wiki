@@ -38,7 +38,6 @@ This folder distills arXiv:2611.27962 (20 Nov 2026) into layered notes. Model Ca
 - [beginner](beginner.md) — plain-language explainer: what it is, why it matters, how it works, where to use it.
 - [intermediate](intermediate.md) — problem, main ideas, training loop, evidence, application, limitations.
 - [expert](expert.md) — claims vs. evidence, novelty, blind spots, applicability, verdict.
-- [x_post](x_post.md) — the draft post for X about this source.
 
 ## Wiki
 
