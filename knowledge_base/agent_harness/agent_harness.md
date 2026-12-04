@@ -17,6 +17,7 @@ Research on the **harness** — the deterministic scaffolding around an LLM that
 - [[BuildingEffectiveAICodingAgents]] — OPENDEV: open-source terminal coding agent with 5-layer safety, adaptive context compaction, multi-model routing.
 - [[ClaudeManagedAgents]] — Anthropic's production platform abstracts agent infrastructure; 10x faster deployment with self-evaluation loops.
 - [[ContextLanguageModels/summary]] — Give the model its working memory as an editable text file and it decides what to keep and drop itself, beating fixed compaction rules on web, coding and optimization tasks.
+- [[distill-predev-harness/summary]] — Frontier labs need compute burned but good harnesses cut tokens per job; why incentives work against efficient agent scaffolding.
 - [[ExternalizationInLLMAgents]] / [[ExternalizationInLLMAgents/summary]] — Survey: agent progress comes from externalizing memory, skills, and protocols into persistent runtime.
 - [[FreehandTheBitterLessonComesToAgentHarnesses/summary]] — Minimal harness (work tool, own history, time/cost counter) beats heavy scaffolding for frontier models; scaffolding helps weak models and holds strong ones back.
 - [[HarnessLearningEnablesGeneralizableTestTimeAdaptation/summary]] — A learned second program rewrites the harness's built-in instructions after seeing practice mistakes; the rewriting skill generalizes to new question types.
