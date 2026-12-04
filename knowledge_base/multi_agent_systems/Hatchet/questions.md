@@ -8,87 +8,87 @@ review_count: 0
 
 # Retrieval Practice: hatchet-dev/hatchet
 
-### Q1. What is Hatchet in one sentence, and why does its Postgres durability layer matter for self-hosting?
+### Q1. What is Hatchet in one sentence, and which task, workflow, scale, and observability primitives define it?
 
 > [!tip]- Answer
-> Hatchet is a self-hostable orchestration engine for background tasks, AI agents, and durable workflows with queuing, retries, durability, monitoring, alerting, and logging. It uses Postgres as the durability layer for both the task runtime and observability, which eases self-hosting for systems needing correctness, reliability, and horizontal scalability. Local startup uses the Hatchet CLI with Docker via `hatchet server start`. See [[wiki/01-overview|Overview]].
+> Hatchet is a Postgres-backed orchestration engine for background tasks, AI agents, and durable workflows with queuing, retries, durability, monitoring, alerting, and logging. Task primitives include fire-and-forget/wait functions, retries with exponential backoff, cron and scheduled runs, worker-label routing, event listeners, and webhooks. Workflows add durable tasks, DAGs, and pause/resume via durable sleep or event waits, scaled by priority, static/dynamic rate limits, concurrency-based fair scheduling, and worker slots. See [[wiki/01-overview|Overview]].
 
-### Q2. What does `pkg/` hold, and how do tenant API tokens get validated?
-
-> [!tip]- Answer
-> `pkg/` holds shared Go libraries for analytics batching, auth (sessions, JWT, OAuth, RBAC), config, repository/SQLC access, scheduling, and worker/client runtimes. Tenant API tokens are Tink JWTs carrying `token_id`/`server_url`/`grpc_broadcast_address` claims, and validation checks signature, issuer/audience, server-URL match, DB existence, revocation, and expiry (default 90 days). Cookie sessions persist in Postgres with revocation on `MaxAge < 0`. See [[wiki/02-pkg|pkg]].
-
-### Q3. What lives in `internal/`, and how does CEL evaluation plus the message-queue layer work?
+### Q2. What two agent skills live in `.claude/`, and what is the single most important rule of each?
 
 > [!tip]- Answer
-> `internal/` holds the server-side engine: CEL evaluation, message queues, background services (dispatcher, scheduler, controllers, ticker, ingestor, admin, streams), and shared utilities. CEL provides five pre-declared environments plus a `checksum()` extension with cost limits and timeouts, while the msgqueue layer uses one `Message` envelope capped at 16 MiB with pub/sub topics and per-(tenant, msgId) batching. Alerting fans failures to Slack and email, capped at 5 items per alert. See [[wiki/03-internal|internal]].
+> `.claude/` holds the `build-tui-view` skill for building Hatchet CLI TUI views with `bubbletea` and `lipgloss` using reusable `view.go` components, and the `sdk-reference-docs` skill for regenerating SDK reference docs. The TUI skill mandates a frontend-first workflow mapping `frontend/app/src/pages/main/v1/` columns, hooks, and API queries to Go client calls. The docs skill forbids hand-editing generated `.mdx` under `frontend/docs/content/docs/reference/`, requiring regeneration via `task generate-sdk-docs`. See [[wiki/02-claude|.claude]].
 
-### Q4. How does the `api/` REST control plane authenticate and authorize requests?
-
-> [!tip]- Answer
-> The Echo-based `api/` plane tries authN in fixed order bearer, custom, then cookie, recording the winner in `auth_strategy`, with an `authdisabled` short-circuit. AuthZ dispatches on that strategy, enforces verified email plus tenant membership and RBAC (`OWNER` to `VIEWER`), and blocks bearer tokens from API-token management endpoints. A populator loads tenant and resource getters into context before strict OpenAPI handlers run. See [[wiki/04-api|Api]].
-
-### Q5. What is `api-contracts`, and which gRPC services define the worker and ingest paths?
+### Q3. What do the six `.cursor/` rules enforce about comments, logging, docs snippets, and Taskfile usage?
 
 > [!tip]- Answer
-> `api-contracts` is the single source of truth for API shapes: gRPC worker/operator/workflow/stream services plus OpenAPI REST schemas and paths. The legacy `Dispatcher` service defines the worker lifecycle (Register, Listen/ListenV2, Heartbeat, step-action events), while `EventsService` handles ingest (Push, BulkPush, PutLog, PutStreamEvent). V1 durable execution runs over a bidirectional `DurableTask` stream keyed by `invocation_count`. See [[wiki/05-api-contracts|api-contracts]].
+> The six `.mdc` rules ban section-separator banners and what-only narration, require why-explanations, set Python Google-style docstrings with specific type-ignore codes, and set Go godoc plus a `l` (not `logger`) `*zerolog.Logger` field. SDK examples under `sdks/` are the source of truth with `# >` / `# !!` snippet markers, regenerated via `task generate-docs`, while docs prose bans em dashes and mandates `task <task-name>` over raw shell commands. See [[wiki/03-cursor|.cursor]].
 
-### Q6. Which runnable binaries live in `cmd/`, and what do the admin, engine, and CLI binaries each do?
-
-> [!tip]- Answer
-> `cmd/` holds `hatchet-admin`, `hatchet-api`, `hatchet-cli`, `hatchet-engine`, `hatchet-lite`, `hatchet-loadtest`, `hatchet-migrate`, and `hatchet-staticfileserver`. `hatchet-admin` bootstraps instances (quickstart, keyset, seed, tokens), `hatchet-engine` runs scheduler/dispatcher/ingestor service sets, and the `hatchet` CLI offers trigger, worker dev, cron, and runs commands with JSON or Bubble Tea TUI output. `hatchet-migrate` applies embedded goose migrations. See [[wiki/06-cmd|cmd]].
-
-### Q7. What does the `sql/` Postgres layer contain, and how are Atlas migrations converted to Goose?
+### Q4. How does `.github/` standardize issue intake, dependency updates, PR labeling, and releases?
 
 > [!tip]- Answer
-> `sql/` holds the durability layer: the Atlas-to-Goose converter, sqlc stub views, and v0/v1-core/v1-OLAP schemas. The converter walks `./sql/atlas`, renames dots to underscores, emits `-- +goose Up` headers, maps `atlas:txmode none` to `NO TRANSACTION`, and wraps functions in StatementBegin/End blocks. v0 is the legacy baseline, v1-core adds partitioned queues, and v1-olap is the append-only analytics tier. See [[wiki/07-sql|SQL]].
+> Intake uses `[BUG]` and `[FEAT]` issue templates with environment, repro, and AI-disclosure sections, plus a PR template requiring a `Fixes #` link and docs/CHANGELOG checks. Dependabot updates weekly on Mondays for github-actions, gomod, and npm, while `labeler.yml` maps changed paths to `sdk-*`, `engine`, `dashboard`, and `documentation` labels. CI splits by area (app, docs, build, test, per-language SDK workflows) and releases fan out through pre-release GHCR images, CLI GoReleaser, SDK-doc regenerators, and VS Code publishers. See [[wiki/04-github|.github]].
 
-### Q8. What do the four SDKs in `sdks/` provide, and how is durable execution handled across languages?
-
-> [!tip]- Answer
-> `sdks/` ships Go, Python, TypeScript, and Ruby worker/client SDKs that declare workflows/tasks, run workers, push events, and manage runs via gRPC plus REST feature clients. The Go `Client` uses option bridges and per-client workers defaulting to 100 slots, while every language exposes the same feature-client surface (metrics, crons, rate limits, runs, webhooks). Durable execution is first-class, with eviction caches, durable listeners, and version-gated engine compatibility. See [[wiki/08-sdks|SDKS]].
-
-### Q9. What makes up `frontend/`, and how does the dashboard talk to the backend?
+### Q5. How does the `api` v1 server authenticate, authorize, and populate each REST request?
 
 > [!tip]- Answer
-> `frontend/` is the React 18 + Vite dashboard app plus the Next.js docs site, the SDK-snippet generator, and the VS Code DAG-visualizer extension. The dashboard mounts a TanStack Router inside React Query, accesses backends through three generated Axios clients with an exchange-token interceptor, and centralizes polling via a `RefetchIntervalProvider` plus Jotai atoms. Quality gates are Cypress specs, and the VS Code extension renders workflow DAGs. See [[wiki/09-frontend|Frontend]].
+> The Echo-based server authenticates in `AuthN.authenticate` by trying bearer, then custom, then cookie strategies, with bearer supporting `X-Exchange-Token` exchange tokens and tenant JWT validation. Authorization dispatches on the `auth_strategy` context value, blocks bearer tokens from API-token management operations, requires verified email except for current-user/logout, and enforces tenant membership with OWNER > ADMIN > MEMBER > VIEWER RBAC inheritance. The `Populator` hydrates `x-resources` path params with registered getters and rejects mismatched child resources with 403. See [[wiki/05-api|api]].
 
-### Q10. What does `examples/` demonstrate, and where must new doc snippets actually be contributed?
-
-> [!tip]- Answer
-> `examples/` is a 588-file, four-SDK demo tree for declaring workflows/tasks, triggering them, and operating workers across every major feature. Contributions must go to SDK sources (`sdks/typescript/src/v1/examples`, `sdks/python/examples`, `sdks/go/examples`, `sdks/ruby/examples`), not the generated mirrors, using `// >` / `// !!` block markup. Demos cover concurrency, affinity labels, crons, priorities, durable sleep/event/eviction, and multi-agent plus MCP tool patterns. See [[wiki/10-examples|Examples]].
-
-### Q11. What is `hack/` for, and which CI guardrails diagnose load failures?
+### Q6. Which gRPC services and REST surfaces do `api-contracts` define for workers, operators, and event ingestion?
 
 > [!tip]- Answer
-> `hack/` is the dev/CI toolbox: one-off Postgres maintenance binaries, CI guardrails, load-observability samplers, local-dev bootstrapping, DB-model visualization, and OpenAPI/proto codegen plus installers. CI guards include `assert-auth-enabled.sh` for auth checks and `load-online-migrate.sh` for migrate-under-load, while cpu/pgstat/pprof samplers plus a loadreport renderer diagnose failures. Local runs boot via `start-api/engine/frontend/lite` scripts. See [[wiki/11-hack|Hack]].
+> The legacy `Dispatcher` service exposes worker lifecycle RPCs (`Register`, `Listen`/`ListenV2`, `Heartbeat`, `Unsubscribe`) plus task-reporting RPCs, while `EventsService` handles `Push`, `BulkPush`, replay, and log/stream events. V1 adds `V1Dispatcher.DurableTask` bidirectional streaming and `OperatorService` (`Register`, `Listen`, `SendStepActionEvent`, `DurableTask`) for out-of-process operators. The REST surface is declared in `openapi.yaml` (3.1.0, bearer plus cookie auth) with per-resource schemas and path files. See [[wiki/06-api-contracts|api-contracts]].
 
-### Q12. What automation lives in `.github/`, and how do builds, tests, and releases split?
-
-> [!tip]- Answer
-> `.github/` defines issue/PR templates with AI-disclosure checklists, Dependabot schedules, path-based labeler rules, stale and close-unaccepted-PR bots, and about 30 CI/release workflows. `build.yml` builds engine/API/dashboard images on amd64 and arm64, `test.yml` runs generate-diff, unit, integration, and e2e suites, and release chains pre-release manifests, CHANGELOG-gated `latest` promotion, and GoReleaser CLI publishing. See [[wiki/12-github|.github]].
-
-### Q13. What do the two `.claude/` agent skills codify?
+### Q7. Which binaries live in `cmd/`, and what does each of `hatchet-admin`, `hatchet-api`/`hatchet-engine`, and the `hatchet` CLI do?
 
 > [!tip]- Answer
-> `.claude/` holds two self-updating skills: `build-tui-view` for building CLI terminal views with bubbletea/lipgloss from `frontend/app/src/pages/main/v1/` references using shared header/footer components, and `sdk-reference-docs` declaring generated `.mdx` must never be hand-edited with regeneration via `task generate-sdk-docs*`. Both require verifying paths and updating the SKILL.md when drift is found. See [[wiki/13-claude|.claude]].
+> `cmd/` holds `hatchet-admin`, `hatchet-api`, `hatchet-cli`, `hatchet-engine`, `hatchet-lite`, `hatchet-loadtest`, `hatchet-migrate`, and `hatchet-staticfileserver`, each a cobra entrypoint. `hatchet-admin` provisions instances via `quickstart` (certs, keys, seed), identity seeding, and token minting. `hatchet-api` and `hatchet-engine` are the split server processes (REST API versus scheduler/dispatcher/ingestor/controllers), while the `hatchet` CLI offers profile-driven `runs`, `cron`, `worker`, and `trigger` commands with TUI and `--output json` modes. See [[wiki/07-cmd|cmd]].
 
-### Q14. What conventions do the six `.cursor/` rule files enforce?
-
-> [!tip]- Answer
-> `.cursor/rules/` holds six `.mdc` files enforcing comment, logging, docs, Taskfile, and e2e-test conventions. Always-applied rules ban section-separator and what-narrating comments and require `task <name>` over raw shell; snippet rules name SDK trees the source of truth with `task generate-docs` regeneration; e2e rules require a running engine and shared-worker registration; docs rules ban em dashes and hand-edited generated `.mdx`. See [[wiki/14-cursor|.cursor]].
-
-### Q15. What is the end-to-end flow for adding a new Hatchet server configuration option?
+### Q8. What is the three-step workflow for adding a new Hatchet server configuration value?
 
 > [!tip]- Answer
-> Add the field to the appropriate `pkg/config` struct with a `mapstructure` tag, wire it in the loader, and bind the env var in `BindAllEnv()` with `v.BindEnv`. Every new variable must then be documented in the self-hosting configuration reference plus any other relevant docs. The guide uses `request_timeout` and `HATCHET_REQUEST_TIMEOUT` as the canonical example. See [[wiki/15-server-config|Server config]].
+> First add the typed struct field with a `mapstructure` tag in the appropriate `pkg/config` package. Then bind the key to its env var with a `BindEnv` call in `BindAllEnv()` in `pkg/config/loader/loader.go`. Finally document the variable in a `Variable | Description | Default Value` table in the self-hosting configuration docs. See [[wiki/08-contributing|Contributing]].
 
-### Q16. How do the repository root files jointly govern style, lint, and dev orchestration?
-
-> [!tip]- Answer
-> The root pins editor style (`.editorconfig`), VCS/linguist hygiene (`.gitattributes`), nine Go linters plus gofmt/goimports (`.golangci.yml`), and pre-commit changelog/lint gates. `AGENTS.md` and `AI_POLICY.md` set CI boot flags and AI-disclosure rules, while `Taskfile.yaml` orchestrates setup, codegen, lint, test, and release, and `docker-compose.release.yml` pins release images with shared Postgres config. See [[wiki/16-top-level-files|Top-Level Files]].
-
-### Q17. Evaluation: A team needing durable background tasks and AI-agent orchestration with self-hosting asks whether to adopt Hatchet — what do you recommend and what should they verify first?
+### Q9. How are the 582 `examples/` files organized, and what is the rule for contributing to them?
 
 > [!tip]- Answer
-> Recommend a scoped pilot over a blind rollout: Hatchet fits durable tasks, agent loops, and multi-agent patterns with Postgres durability, version-gated SDKs, and full dashboard observability. First verify the Postgres cost at their throughput versus Redis-backed queues, the engine/API plus `hatchet-lite` topology against their ops capacity, and SDK plus examples coverage for their language. Also trial migrations, alerting, and CI release gates on staging before committing. See [[wiki/01-overview|Overview]].
+> `examples/` is a four-SDK (Go, Python, Ruby, TypeScript) runnable cookbook pairing each worker/task definition with a trigger or run script, following a `NewClient` to declare to `NewWorker` to `StartBlocking` lifecycle. It demonstrates DAGs with `WithParents`, concurrency and batch controls, event/cron/schedule/webhook triggers, durable `SleepFor`/`WaitForEvent` primitives, and agent patterns like reasoning loops, fan-out, RAG, and human-in-the-loop approval. Contributions must be made in the SDK sources since `examples/` mirrors are generated and docs snippets use `// >` block markup. See [[wiki/09-examples|Examples]].
+
+### Q10. What are the four parts of `frontend/`, and how does the dashboard talk to the backend?
+
+> [!tip]- Answer
+> The frontend is a Vite plus React dashboard SPA in `frontend/app`, a Next.js/Fumadocs docs site in `frontend/docs`, a snippet generator in `frontend/snippets`, and a VS Code extension visualizing workflow DAGs inline. The SPA boots via `src/main.tsx` with `QueryClientProvider` around the router and accesses backends only through three generated OpenAPI clients (`api`, `cloudApi`, `controlPlaneApi`) with repeat-array param serialization. Tenant onboarding uses `generateTenantSlug` plus saver forms, and quality gates are Cypress E2E specs. See [[wiki/10-frontend|Frontend]].
+
+### Q11. What lives in `hack/`, and how does it guard images, load-test, and regenerate code?
+
+> [!tip]- Answer
+> `hack/` holds one-off operational Go tools, CI/E2E/load-test harnesses, and local-dev, codegen, install, and observability scripts with no production service code. `assert-auth-enabled.sh` boots images and asserts `authDisabled=false` plus 401/403 on unauthenticated calls, while the sampler-plus-`loadreport` pipeline collects CPU/pgstat/pprof data into sanitized GitHub markdown with Mermaid charts. Codegen tooling bundles OpenAPI, regenerates protobuf stubs, and renders the HTML DB explorer, with local dev driven by `hack/dev` starters. See [[wiki/11-hack|hack]].
+
+### Q12. What engine internals does `internal/` provide for expression evaluation, messaging, and runtime services?
+
+> [!tip]- Answer
+> `internal/cel` evaluates tenant CEL with hard guardrails (`MaxEvalCost`, 5s max duration) across five typed environments plus a 50000-entry LRU of compiled boolean programs. `internal/msgqueue` defines the 16MiB `Message` contract with per-tenant pub/sub buffers and three backends: NATS (at-most-once), Postgres (LISTEN/NOTIFY with durable fallback), and RabbitMQ channel-pooled queues. `internal/services/*` implements the runtime with admin, dispatcher, ingestor services plus task, OLAP, retention, and metrics background controllers. See [[wiki/12-internal|internal]].
+
+### Q13. What shared libraries does `pkg/` provide, and how do analytics, auth, and persistence fit in?
+
+> [!tip]- Answer
+> `pkg/` is the shared Go library tree imported by every Hatchet service. `pkg/analytics` batches high-throughput counts keyed by resource, action, tenant, and token into PostHog, while `pkg/auth` provides DB-backed sessions, Tink-JWT tenant and exchange tokens, OAuth configs, and RBAC validated against the OpenAPI spec. `pkg/repository` plus generated `sqlcv1` is the persistence interface layer consumed by `pkg/scheduling/v1` and `pkg/operator`, with `pkg/client` and `pkg/v1` as thin SDK-facing shims. See [[wiki/13-pkg|pkg]].
+
+### Q14. How are the four SDKs structured, and what do Go workers, batch tasks, and eviction policies look like?
+
+> [!tip]- Answer
+> `sdks/` ships parallel Go, TypeScript, Python, and Ruby client libraries (1915 source files) that declare workflows, run workers, push events, and manage runs, crons, and schedules. The Go `Client` lazy-loads feature clients while workers use unified `slot_config` with fallback to a legacy dual-worker on engines older than `v0.78.23`. Batch tasks use `BatchConfig` with forced zero retries, and durable-task eviction (`TTL 15m`, capacity eviction allowed, priority 0) is mirrored across all four SDKs. See [[wiki/14-sdks|sdks]].
+
+### Q15. How does `sql/` convert migrations, stub Postgres features, and layer the v0, v1-core, and v1-OLAP schemas?
+
+> [!tip]- Answer
+> The Atlas-to-Goose converter rewrites `./sql/atlas` migrations into Goose format with `-- +goose Up`, `NO TRANSACTION` mapping, and `StatementBegin/End` wrapping for functions and `DO` blocks. Six `WHERE false` stub views satisfy the sqlc generator for Postgres system catalogs. The legacy v0 baseline defines ~25 enums plus core tables, v1-core adds range/hourly/weekly/monthly partition helpers with duration utilities, and v1-OLAP adds status-priority functions with range-partitioned task, DAG, and run fact tables. See [[wiki/15-sql|sql]].
+
+### Q16. Which root-level files control formatting, linting, commits, local runtime, and repo policy?
+
+> [!tip]- Answer
+> `.editorconfig` forces LF endings with tab indent for Go and 2-space for TS/JS/YAML, while `.golangci.yml` enables nine linters with `gofmt` plus `goimports`. Commits follow conventional types with a 120-char header limit via commitlint and pre-commit changelog-sync hooks. `Caddyfile` plus compose files wire the local proxy and release runtimes, `Taskfile.yaml` is the dev entrypoint, and `AGENTS.md`, `AI_POLICY.md`, and `SECURITY.md` mandate CI security-check disabling, AI disclosure, and vulnerability reporting. See [[wiki/16-top-level-files|top-level-files]].
+
+### Q17. Evaluation: A team needing durable AI-agent workflows with self-hosting asks whether to adopt Hatchet — what should you recommend and what must they verify first?
+
+> [!tip]- Answer
+> Recommend a pilot, not a blind rollout: Hatchet fits durable agent loops, fan-out, RAG, and human-in-the-loop approval with Postgres-backed durability, fair scheduling, and Cloud or self-hosted deployment. First verify their throughput against the ~10k tasks/second durable-queue profile versus higher-throughput Redis/RabbitMQ needs, confirm their trigger mix (events, cron, webhooks, durable sleeps/waits) and scale controls match, and trial local setup via the CLI plus the relevant SDK cookbook before committing. See [[wiki/01-overview|Overview]].

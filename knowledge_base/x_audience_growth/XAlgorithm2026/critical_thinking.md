@@ -1,62 +1,67 @@
 > [[index|Wiki]] | [[summary|Summary]] | [[digest|Digest]]
-# Critical Analysis: The X Algorithm in 2026: What xAI Just Open-Sourced, and How to Actually Grow on X | Postory
+# Critical Analysis: X Algorithm 2026: Every Question Answered From the Source Code | Tereza Tizkova | Tereza Tizkova
+
 ## Claims vs. evidence
-- Claim: one Grok-architecture transformer (Phoenix Ranker) predicts ~15 actions per post, combined as Final Score = sum(weight_i x P(action_i)) + NEGATIVE_SCORES_OFFSET. Evidence: strong — grounded in named code (`weighted_scorer.rs`, `home-mixer/`, `phoenix/`, `thunder/`).
-- Claim: follows-from-feed dominate; likes sit at the bottom. Evidence: moderate — sign ordering is in the open code, but exact weights live in unshipped `crate::params`, so magnitudes are inferred, not observed.
-- Claim: viral ratios such as author-replied reply ~150x like, repost ~20x, bookmark ~10x. Evidence: weak — the digest itself flags these as external reverse-engineered estimates, directional only, not OSS values.
-- Claim: six 2023-era tactics each map to a specific filter or decay. Evidence: mixed — diversity decay, `lte_1000` spam bucket, already-seen bloom filter, and no link penalty are code-grounded; the "pods don't translate because the transformer reads content" step is plausible inference, not a demonstrated causal test.
-- Claim: this is the "full, runnable For You stack" (187 files, 18,000+ lines) versus the 2023 "partial photo." Evidence: moderate — it quotes the release scope and README ("eliminated every single hand-engineered feature"), but runnable code is not the same as production parity without params, training data, and serving config.
-- Claim: ship video above `MIN_VIDEO_DURATION_MS`, conservatively ~60 seconds. Evidence: weak — the gate is real (VQV only fires above threshold) but the constant value is a guess until xAI ships it.
-- Claim: new posts face a "prove you're safe" tax, starting at MediumRisk until Grok clears them. Evidence: moderate — the PTOS_CUTOFF_TWEET_ID rule and `brand_safety.rs` labels are named, but clearance latency and reach cost in the first minutes are not measured.
-- Claim: burst-posting is crushed by author-diversity decay and self-reposts are no-ops via the already-seen bloom filter. Evidence: moderate — both mechanisms (`author_diversity_scorer.rs` decay formula, one-impression-ever filter) are code-grounded, but "halves the second, crushes the third" reads precise numbers off an undisclosed floor/decay pair.
-- Claim: links do not tank reach because no link penalty ships in the open code. Evidence: moderate-as-absence — Click is a positive signal and no penalty path is shown, yet absence in this snapshot does not rule out downstream demotion or behavioral (not coded) underperformance.
-- Claim: reply quality is judged on a Grok 0–3 scale with a separate large-account prompt, so "this" and emoji-only replies score near zero. Evidence: moderate — the rubric and prompt split are documented, but prompt text, calibration, and author-engagement pass-through rates are not.
+- Claim: follower, like, and impression counts do not appear in the ranking formula. Evidence: strong — digest cites heavy-ranker formula `score = sum(weight_i * probability_i)` over predicted per-user engagement probabilities, with no count variable named.
+- Claim: exact config weights (author-replied reply +75, reply/quote ~13.5, profile-click +12, bookmark/dwell +10, retweet +1, like +0.5, mute/block −74, report −369). Evidence: strong — attributed to `scored_tweets_model_weight_*` via `ScoredTweetsParam.scala` line 84, confirmed across 2023 and 2026 releases.
+- Claim: MaskNet parallel network outputs per user-tweet probabilities in [0,1]. Evidence: moderate — architecture named but digest gives no layer, training, or evaluation detail to independently verify.
+- Claim: 30-minute velocity window compounds reach (`is_replied 30.minutes.count`) with ~7-day Earlybird cluster and ~24-hour meaningful push. Evidence: moderate — feature names and windows are cited, but half-life, refresh cadence, and candidate-batch size (~1,500) are admitted as unpublished or inferred.
+- Claim: author-diversity decay halves successive same-author posts (1.0, 0.5, 0.25 floor). Evidence: strong — exact params cited (`decay_factor = 0.5`, `floor = 0.25`) with worked 100 → 50 → 25 example.
+- Claim: threads rank as one content unit and escape diversity decay, but weak later tweets de-rank the whole thread. Evidence: weak — digest states the rule and prescription (front-load first 2–3 tweets) without any cited variable, threshold, or aggregation formula.
+- Claim: quote tweets outweigh plain retweets ~13x at equal probability. Evidence: strong as arithmetic (13.5 × 0.1 vs 1.0 × 0.1) conditional on the weight table holding; weak as behavioral prediction since equal-probability assumption rarely holds.
+- Claim: dwell/bookmark (+10) and profile-click engagement (+12) beat likes ~20–24x. Evidence: moderate — weights cited but no dwell-threshold validation or click-quality definition in digest.
+- Claim: posting cadence guidance (mix of 1 substantial + 2–3 lighter posts; ~15–20 min apart shares a batch, 4+ hours apart escapes it). Evidence: weak — spacing inference explicitly flagged as design reading, not a named variable.
+- Claim: personalized per-user scoring (Rust tweet scores differently per viewer). Evidence: moderate — consistent with MaskNet user-tweet pair framing, but no user-feature list or calibration data shown.
+
 ## Genuinely new vs. repackaged
-- Genuinely new: single Grok-1 ranker replacing hand-tuned features — no tweepcred scalar, no SimClusters, no explicit topic affinity per the 2026 release notes.
-- Genuinely new: Grox as a Python VLM layer over every post for spam, safety, "banger" quality, and reply ranking (`banger_initial_screen.py`, `reply_ranking.py`, `task_spam_detection.py`).
-- Genuinely new: the "banger" screen formalism — quality_score 0–1, slop_score, `is_image_editable_by_grok`, pass at >= 0.4 — and the reply 0–3 scale with a separate large-account prompt.
-- Genuinely new: structural small-account mechanics — `lte_100/lte_500/lte_1000/gt_1000` reply buckets with dedicated logging/metrics, plus the 1K face-pile badge gate (`VIEWER_FOLLOWERS_THRESHOLD = 1000`).
-- Genuinely new: Community Notes as a ranking input (NSFA_COMMUNITY_NOTE in MediumRisk), cold-start MediumRisk-until-cleared rule (PTOS_CUTOFF_TWEET_ID), out-of-network handicap factor, and multimodal v5 media embeddings.
-- Repackaged: "follows and real replies beat likes," "don't burst-post," "don't spam replies," "video wins," and "write for shares, not vanity metrics" — familiar creator advice now re-anchored to file names rather than proven anew.
-- Repackaged: the 3–5 posts/day cadence and "reply to 5–10 larger accounts" playbook — sensible pacing heuristics dressed as code-derived optima without disclosed ablations or creator experiments.
-- Genuinely new: predicted negatives (Not Interested, block, mute, report) subtracted before sorting, with VFFilter hard-dropping `SafetyResult(action: Drop)` candidates silently.
-- Genuinely new: stacked dwell (binary plus continuous) and split share intents (DM share vs. copy-link share vs. profile click vs. link click) as separately weighted first-class signals.
-- Repackaged: "engage your replies in the first hour" — standard community-management advice, now justified through the author-engaged-reply scoring path rather than new data.
+- Genuinely new: quantified weight ladder with worked example (1% author-replied reply at 0.75 beats 40% like at 0.20) — turns vague "engagement matters" advice into allocatable arithmetic.
+- Genuinely new: diversity-decay math as a spacing rule — 3–4 mixed posts/day is fine, same-day announcement bursts self-cannibalize at quarter strength beyond post three.
+- Genuinely new: velocity operationalized as "post only when you can reply 30–60 min" — replaces generic best-time-to-post tables with audience-awake plus author-present logic.
+- Repackaged: "conversation over likes," "reply fast," "front-load threads," and "don't post at 2am" are familiar creator maxims now backfilled with config numbers.
+- Repackaged: time-decay and per-user day/hour patterns (`user_request_context_aggregate`, `time_since_tweet_creation`) restate standard recency-plus-personalization decay found in every feed ranker.
+- Genuinely new: bookmark/dwell parity (+10 each) reframes saves and 2-minute reads as first-class ranking assets, not vanity extras — justifies explicit save/read CTA design.
+- Genuinely new: catastrophic-negative framing (−74 mute/block, −369 report) quantifies why polarizing bait is negative-EV even when it earns replies.
+- Repackaged: quote-over-repost distinction echoes long-standing "add commentary" advice, now with a 13x multiplier attached.
+
 ## Weaknesses and blind spots
-- Missing weights are load-bearing: without `crate::params`, every prioritization (follows vs. replies vs. shares vs. profile clicks) is ordinal, and the headline 150x/20x/13.5x ratios cannot justify budget or effort splits.
-- No causal growth evidence: the article shows scoring machinery, not randomized tests that posting cadence, reply volume, or video length caused reach gains for comparable accounts.
-- Threshold opacity: banger >= 0.4, VQV duration floor, MediumRisk clearance latency, diversity-decay floor/decay constants, and OON_WEIGHT_FACTOR values are named but not quantified, so operators cannot compute trade-offs.
-- Small-account gap is structural yet under-addressed: extra VLM screening plus badge gating below 1,000 followers is a headwind the playbook answers only with "higher effort per reply," with no timeline for crossing 1K.
-- Grok-judge risk is unexamined: VLM-scored quality, slop, safety, and reply-rank prompts can drift with model updates every four weeks, making today's winning format tomorrow's screen-fodder.
-- Single-vendor, single-reader bias: one commercial interpreter (Postory, with an audit-hook CTA) reads one xAI snapshot; no independent replication, no failure cases, no accounts for which the playbook failed.
-- Serving gaps: Safe-Gap ads blender, new-user cold-start cluster, notification/push ranking, and Grok model-refresh cadence are mentioned as new but not connected to day-to-day posting decisions.
-- No base rates or distributions: rarity is used to justify weight ordering (follows rarest, hence strongest), but the article supplies no action frequencies, so readers cannot estimate expected score per post format.
-- Dwell gaming ignored: stacked dwell rewards watch/read time, yet the piece offers no guardrails against rage-bait, misleading hooks, or slow-burn video that earns dwell while inviting mutes and blocks.
-- Reply-to-large-account asymmetry: a separate Grok prompt scores replies to large accounts, but the article never tests whether small-account replies are systematically down-weighted beyond the spam screen.
-- Time-window vagueness: "spread across sessions," "first hour" engagement, and "within hours" reposts are never tied to session definitions or decay half-lives in the code, leaving scheduling advice unfalsifiable.
+- Two-question scope: digest covers only reach formula and threads, so filtering, trust/safety demotion, ads-vs-organic mixing, video/graph signals, and Grok-era changes are absent.
+- No uncertainty on weights: fixed config values are presented as durable truth, yet configs are the easiest thing for X to tune without changing code structure.
+- Missing base rates: weights without predicted-probability distributions mislead — a 150x weight on a 0.001-probability event may still lose to a common like in practice.
+- Unpublished mechanics treated as guidance: refresh cadence, candidate-window overlap, and "4+ hours apart avoids same batch" are inference, not code, but read like rules.
+- Thread de-ranking is underspecified: no formula for how later-tweet engagement aggregates to thread score, nor what "significantly less" means quantitatively.
+- Negative-signal asymmetry unexamined: −74 and −369 dwarf positive weights, yet there is no guidance on false-positive risk, borderline content, or recovery after a mute/report spike.
+- No counterfactual or experiment: all evidence is code-reading, with no A/B test, account-level before/after, or holdout showing the prescriptions actually move reach.
+- Personalization gap: per-user probabilities mean the same post scores differently per viewer, yet all prescriptions are written as if one global score applies to the author.
+- Gaming risk ignored: reply-bait and author-reply loops that the weights reward are exactly what spam/abuse classifiers punish, but the digest never reconciles the two forces.
+- Cold-start silence: no treatment of new or small accounts with thin 30-minute velocity history — the feedback-loop framing implies rich-get-richer without a stated escape path.
+- Format blindness: text, image, video, and link posts likely carry different dwell/report priors, but weights are discussed as format-neutral.
+
 ## Applicability
-- Applies directly to individual creators and small teams posting original content and replies on X who can sustain daily cadence, video production, and first-hour reply engagement.
-- Applies partially to brand and developer-relations accounts that already clear 1K followers and can instrument follows-from-feed, DM/copy-link shares, and profile clicks instead of likes.
-- Does not apply as a paid-growth or cross-platform system: no ads-blender tactics, no impression-portability claims beyond the already-seen bloom filter, and no evidence the weights generalize off X.
-- Applies to measurement design: replace like-count dashboards with follow-attributed, reply-depth, share-intent, and profile-click funnels segmented by follower bucket (sub-1K vs. post-1K).
-- Applies with modification to teams that cannot post daily: the decay and bloom-filter logic still argues for spacing fewer posts across sessions rather than batching them.
-- Limited applicability where content is regulated or sensitive: MediumRisk-by-default plus silent VFFilter drops raise the cost of edge-case topics, so compliance-heavy accounts need pre-flight review, not just punchier hooks.
+- Directly applicable to anyone growing a technical audience on X: prioritize reply-bait structure, 30-minute reply staffing, quote-tweetable takes, and front-loaded threads over like-chasing or burst announcements.
+- Partially applicable as a recommender-systems case study: weighted multi-objective scoring, velocity features, and diversity decay are transferable patterns for any feed or agent-curated surface.
+- Not applicable as a general growth playbook beyond X: weights, windows, and decay constants are platform-specific and do not transfer to LinkedIn, newsletters, or SEO.
 - **Relevance to my work**
-  - AI/ML engineering: useful reference design for collapsing hand-tuned features into one transformer with learned heads per action, plus explicit negative-head subtraction and diversity/OON down-weighting after scoring.
-  - Agentic systems: the Grox pattern — a VLM sidecar judging quality, spam, safety, and reply depth on a 0–3 rubric before ranking — transfers to agent output moderation and reply-prioritization pipelines.
-  - The Elisity data platform: adopt the KPI discipline (optimize for rare high-intent actions — follows, shares, profile clicks — over likes/views) and the anti-gaming controls (bloom-filter dedup, diversity decay, tiered spam buckets, MediumRisk-until-cleared) for feed and notification ranking.
+  - AI/ML engineering: useful reference design for multi-head engagement prediction (MaskNet) with fixed business-rule weights on top — separates learned probabilities from tunable policy, a pattern worth copying in ranking prototypes.
+  - Agentic systems: velocity-plus-decay loop is a template for agent attention scheduling — boost items with fast early interaction, decay stale candidates, and enforce author/source diversity so one producer cannot flood a batch.
+  - Elisity data platform: thread-as-one-unit plus diversity floor suggests how to group related telemetry/alerts into a single rankable unit while capping same-source dominance in operator feeds and digest surfaces.
+  - AI/ML engineering: Earlybird (~7-day realtime index) plus decayed-count features is a cheap velocity-signal pattern for prototypes before building full streaming infra.
+  - Agentic systems: author-reply-back (+75) models human-in-the-loop confirmation as the strongest quality signal — agents should similarly uprank threads where the originator re-engages.
+  - Elisity data platform: 30-minute aggregation windows plus per-user hour/day patterns argue for time-aware notification ranking (alert when the operator acts, not fixed morning digests).
+
 ## What this changes
-- KPI set: demote likes; promote follows-from-feed, author-engaged replies, DM and copy-link shares, profile clicks, photo expands, and qualified video views as the scoreboard.
-- Cadence: cap at roughly 3–5 standalone posts per day spread across sessions so the second and third posts in one viewer session are not decayed away.
-- Reply strategy: fewer, additive replies to in-niche larger accounts aimed at earning author likes or reply-backs under the 0–3 ranker, especially while under 1K followers and inside the extra VLM screen.
-- Content bar: every post must clear the banger screen (>= 0.4) and safety clearance; low-effort text, emoji-only replies, and sub-threshold video earn near-zero on their respective signals.
-- Packaging: treat bio, pinned post, video length, and first-hour reply engagement as ranking inputs, not cosmetics — profile-click and follow-from-feed weights reward curiosity and a clear next step.
-- Link policy: stop avoiding links on reach superstition; since Click is positive and no link penalty ships in the open code, test links directly and blame the post, not the URL, when they underperform.
-- Negative-signal hygiene: add mute/block/Not-Interested avoidance to the checklist — polarizing bait that buys dwell can subtract more than it earns once negative heads and silent drops apply.
-- Reply operations: staff the first hour after posting to answer substantive replies and route promising threads toward author engagement, since author-replied replies score through a separate Grok path.
-- Video gating: hold short clips to a higher creative bar or extend past the duration floor before counting on VQV weight; sub-threshold video contributes zero on that signal by construction.
+- Stops optimizing follower count and like totals as goals; they are outputs, not inputs, under this model.
+- Reallocates effort from polishing standalone posts to engineering the first 30 minutes: audience-awake timing plus guaranteed author reply presence.
+- Replaces volume bursts with paced slates: one substantial post plus 2–3 reply/quote interactions beats four announcements in one batch at 0.25 strength.
+- Elevates quote-tweet and reply-back design as the highest-leverage unit of work, demotes plain reposts and passive likes to near-noise.
+- Treats threads as exempt from spacing penalties but stricter on quality control: ship only threads whose first 2–3 posts stand alone.
+- Adds a do-no-harm constraint: anything likely to earn mute, block, show-less, or report is mathematically worse than posting nothing.
+- Changes thread QA bar: every thread needs a standalone hook in tweet one and a second payoff by tweet three, or it risks dragging the unit down.
+- Changes measurement: track replies-per-post, author-replied rate, bookmarks, and profile-click-through rather than likes and follower deltas.
+- Changes scheduling: calendar slots matter less than staffing the reply window — a good post at a staffed hour beats a great post at an unstaffed one.
+
 ## Verdict
-- The code reading is substantive and the mechanism-to-tactic mapping is unusually concrete, but missing weights, guessed constants, absent causal tests, and a single commercial interpreter cap how literally to take the ratios and cadence rules.
-- Treat sign ordering and gates as durable (follows/replies/shares/clicks over likes; diversity decay; spam/safety/banger screens; 1K structural threshold) and every numeric multiplier as provisional.
-- Practical move: instrument the real KPIs, run a four-week trial of paced posting plus high-effort replies and one qualifying video per week, and keep the four-week xAI refresh cadence under review before committing team effort.
-- Verdict: **trial**
+- The weight table and decay math are the strongest code-grounded creator guidance available in this digest, but the narrow two-topic scope, missing distributions, and tunable-config risk cap how literally to take the numbers.
+- Use it as a directional betting guide (conversation first, velocity staffed, volume spaced, threads front-loaded) rather than a precise scoring calculator.
+- Biggest open question is durability: if X retunes the six cited weights or the 30-minute window, the tactics survive but the arithmetic does not — recheck against the next code release before hard-coding anything.
+- Trial protocol: pick one content pillar, post at audience-awake hours with 60-minute reply coverage, space announcements across days, and compare reply/bookmark rate vs. baseline before scaling.
+- Verdict: **trial** — run the reply-velocity, spacing, and thread front-loading playbook as a 30-day experiment with reach-per-post tracked, without rebuilding wider strategy around the exact constants.

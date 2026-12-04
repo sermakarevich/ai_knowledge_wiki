@@ -1,208 +1,212 @@
-PDF: https://postory.io/blog/x-algorithm-2026
-# The X Algorithm in 2026: What xAI Just Open-Sourced, and How to Actually Grow on X | Postory
-Source: https://postory.io/blog/x-algorithm-2026
+PDF: https://www.terezatizkova.com/writing/x-algorithm (no local source.pdf archived; use Source URL)
+# X Algorithm 2026: Every Question Answered From the Source Code | Tereza Tizkova | Tereza Tizkova
+Source: https://www.terezatizkova.com/writing/x-algorithm
 Kind: article
-Fetched: 2026-10-03T08:34:02.041009+00:00
+Fetched: 2026-10-03T08:45:52.389341+00:00
 Tool: urllib
 Research-Target: ~/ai/knowledge/research_topics/x_audience_growth/research/x_growth_playbook
 Topic: x_audience_growth
 
-The X Algorithm in 2026: What xAI Just Open-Sourced, and How to Actually Grow on X | Postory
+X Algorithm 2026: Every Question Answered From the Source Code | Tereza Tizkova | Tereza Tizkova
 
-May 16, 2026·13 min read
+Toggle theme
 
-No sign-up · $4.99 once
+I spent some time digging into how the X algorithm actually works — reading through the open-sourced code rather than the usual "growth hack" threads. I ran the research with the help of my AI agents, having them comb the repositories line by line so I could answer the questions that keep coming up about reach, timing, and engagement. What follows is what we found, straight from the source.
 
-## See how your account scores on those signals
+All sources are the open-sourced GitHub repositories (twitter/the-algorithm, twitter/the-algorithm-ml, xai-org/x-algorithm) and official X team communications — no third-party marketing studies. The algorithm changes, so check whether there have been new commits since this was written.
 
-The ranking inputs you can actually control — posting consistency, reply volume, content mix, profile, timing — graded for your handle out of 100, with each fix priced in the points it's worth.
+X is the only major social platform where the algorithm is fully open-source — twice, in March 2023 (twitter/the-algorithm, twitter/the-algorithm-ml) and January 2026 (xai-org/x-algorithm, Grok-powered rewrite). The weights are public, the scoring formula is documented, and most people still haven't read it. Everything below links directly to the relevant file in the repo.
 
-your X @handle
+## "What actually matters for reach? Likes? Followers? Impressions?"
 
-Audit X
+Follower count, impression count, like count — none of these appear in the ranking formula. The heavy ranker source code is explicit about what moves the score, and the mechanism is worth understanding because it explains why the same post performs differently for different users.
 
-Open the Instant X Profile Audit
+The model is a neural network (parallel MaskNet architecture) that takes in features about a tweet and features about the user viewing it, then outputs a set of numbers between 0 and 1 — each representing the predicted probability that THIS specific user will engage with THIS specific tweet in a particular way. So for every user-tweet pair, the model produces predictions like "12% chance this user will reply, 3% chance they'll bookmark, 45% chance they'll like, 0.1% chance they'll report it." These predictions are personalized — a tweet about Rust programming might get a 30% predicted reply probability for a developer who follows the author, but 0.1% for someone who only follows sports accounts.
 
-Key Takeaway
+Each predicted probability is then multiplied by a fixed weight (set in the config, not learned) and summed into a final score. The weights determine how much the system cares about each type of engagement — a higher weight means that engagement type contributes more to the ranking position. The formula from the README is literally score = sum_i { weight_i * probability_i }.
 
-The new X algorithm is one Grok-1 transformer scoring ~15 engagement actions per post. Follows are the strongest positive. Replies the author engages with come second. Small accounts (under 1K followers) get extra spam screening on replies — by name, in the code. Video over a duration threshold and a passing "banger" score unlock the rest. No tweepcred, no SimClusters, no link penalty in the open source — but every new post starts at MediumRisk until Grok safety-clears it. Below: the code receipts, plus a weekly playbook.
+SignalWeightvs. a Like
 
-xAI first open-sourced the Grok-powered X algorithm in January 2026, then promised updates every four weeks. On May 15, 2026 the largest of those landed — 187 files and over 18,000 new lines — and it is the one worth reading: the full, runnable For You stack. The 2023 dump was a partial photo of a dying system. This one is the live engine — Rust, Python, a Grok-1 transformer, and a content-understanding service called Grox.
+Reply that gets author reply back+75150x
 
-## What did xAI actually ship on May 15, 2026?
+Reply+13.527x
 
-The release contains the end-to-end For You pipeline. Thunder (thunder/) serves recent posts from accounts you follow via in-memory gRPC. Phoenix Retrieval (phoenix/) is a two-tower model that pulls out-of-network candidates by embedding similarity. Both feed Home Mixer (home-mixer/) — the Rust orchestrator that filters, hydrates context, and scores everything with a Grok-architecture transformer predicting ~15 engagement actions per candidate. A new Python service called Grox (grox/) runs Vision-Language Models over every post for spam, safety, "banger" quality, and reply ranking. The README is blunt: "We have eliminated every single hand-engineered feature and most heuristics from the system." One thing is missing — the exact weight values live in a crate::params module that wasn't shipped. We know the signs and order of the signals, not the precise ratios. Every "reply is worth 150 likes" quote going around right now is reverse-engineered, not from the OSS release.
+Quote tweet (RT with comment)~13.527x
 
-## How does the For You feed score your post?
+Profile click + engagement+1224x
 
-Every candidate runs through one formula in weighted_scorer.rs: Final Score = Σ (weight_i × P(action_i)) + NEGATIVE_SCORES_OFFSET. The Phoenix Ranker — a Grok-architecture transformer — predicts the probability you'll perform each of ~15 actions on a given post. Each predicted probability is multiplied by a weight, then summed. After that, the author diversity scorer attenuates repeat-author posts, and the OON scorer down-weights out-of-network candidates. There's no separate tweepcred, no SimClusters bucket, no hand-tuned topic affinity — the transformer reads your action history and the post content directly. The strongest positive predictions are follow-from-feed, author-engaged replies, and reposts; the strongest negatives are predicted "Not Interested" and block/mute/report. Likes sit at the bottom of the positive stack, so a post that earns hearts but no follows, replies, or shares is engineering itself into the floor. Here are the signals the ranker predicts:
+Dwell time (click in, stay 2+ min)+1020x
 
-SignalSignNotes
+Bookmark+1020x
 
-Follow author from feed+++Strongest single positive — rarest action
+Retweet (plain, no comment)+12x
 
-Reply++Author-replied replies scored separately by Grok
+Like+0.5baseline
 
-Retweet / repost++
+Mute/Block/"Show less"-74catastrophic
 
-Quote post+
+Report-369nuclear
 
-Profile click+Separate from link click
+These weights come from the scored_tweets_model_weight_* variables in the heavy ranker README, which are read by the serving stack from ScoredTweetsParam.scala line 84. Confirmed in both the 2023 release and the 2026 xAI release.
 
-Share via DM+First-class signal
+To walk through an example: say the model predicts for a specific user-tweet pair that there's a 5% chance of a reply (0.05), a 1% chance of a reply that gets author engagement (0.01), a 40% chance of a like (0.40), and a 2% chance of a bookmark/dwell (0.02). The score calculation would be: (13.5 × 0.05) + (75 × 0.01) + (0.5 × 0.40) + (10 × 0.02) = 0.675 + 0.75 + 0.20 + 0.20 = 1.825. Notice that the 1% reply_engaged_by_author probability contributes more to the final score than the 40% like probability, because 75 × 0.01 = 0.75 while 0.5 × 0.40 = 0.20. This is why the algorithm structurally rewards conversation over passive engagement — even a small probability of high-weight engagement outranks a large probability of low-weight engagement in the scoring formula.
 
-Share via copy link+Separate from DM share
+## "Does it matter if I quote tweet or just repost?"
 
-Photo expand+
+In the scoring model, a plain retweet is handled by scored_tweets_model_weight_retweet which carries a weight of 1.0, while a quote tweet is treated more like a reply and falls under the reply-class weights at ~13.5. To understand what that means concretely: say the model predicts a 10% probability someone will retweet your post. That contributes 1.0 × 0.1 = 0.1 to the final score. If instead someone quote-tweets it (also at 10% predicted probability), that contributes 13.5 × 0.1 = 1.35 to the score. Same predicted probability, but 13x more impact on where the post ranks in someone's feed. The reason the system values these differently is that a plain retweet is passive redistribution — you're just forwarding content unchanged — while a quote tweet creates a new engagement surface where people can reply to your commentary, bookmark it, and click through to the original, generating additional signals.
 
-Click (link)+No hard-coded link penalty in the OSS
+## "How fast do I need to react to comments?"
 
-Video Quality View (VQV)+Gated by MIN_VIDEO_DURATION_MS
+The FEATURES.md file documents that the heavy ranker uses real-time aggregate features computed over 30-minute windows. Specifically, features named like user_author ... timelines.engagement.is_replied 30.minutes.count feed directly into the model — they literally count how many replies, favorites, retweets, and other engagements a post has accumulated in the last 30 minutes. These counts become inputs to the scoring model, which means a post with 15 replies in its first 30 minutes produces a fundamentally different (higher) score than the same post with 2 replies. The high-scoring post gets ranked into more people's For You feeds, which generates more engagement, which increases the counts further on the next scoring pass.
 
-Dwell binary + continuous+Stacked
+On top of the velocity effect, there's a separate and even larger signal: scored_tweets_model_weight_reply_engaged_by_author at weight +75. This fires when someone replies to your post AND you reply back to them. The model predicts the probability of this happening, and that prediction is multiplied by 75 in the final score calculation. For comparison, a like is multiplied by 0.5. So if you post something, someone replies, and you reply back — that single interaction contributes 150x more to your post's ranking score than if someone had just liked it. The algorithm is literally measuring whether you showed up to the conversation.
 
-Favorite / like+Lowest-tier positive
+Post only when you can actively reply for at least 30–60 minutes afterward. Walking away for 2 hours means you miss both the 30-minute velocity window and the 75-weight reply_engaged_by_author signal.
 
-Not Interested−Predicted "Not Interested" actively subtracts
+## "Does it matter if I post in the morning vs evening?"
 
-Block / mute / report−−
+The source code uses time-decayed engagement counts (timelines.earlybird.decayed_favorite_count, timelines.earlybird.decayed_retweet_count) as inputs to the ranker, and the feature time_features.time_since_tweet_creation is used directly in scoring. The Earlybird search system indexes the realtime cluster covering approximately the last 7 days, with engagement counts decaying over time. The exact half-life constant isn't published as a named variable, but based on the decay curves and the 7-day realtime window, posts lose meaningful algorithmic push within roughly 24 hours.
 
-Grow on autopilot
+The algorithm itself doesn't have a "morning boost" or "evening penalty" — there's no variable in the code that says "posts at 9am score higher." What matters is the interaction between timing and the velocity mechanics described above. The 30-minute real-time aggregate features need actual humans engaging with your post during that window. If you post when your audience is asleep or busy, those 30-minute counts stay low, the model scores the post lower, and by the time people wake up the time_features.time_since_tweet_creation feature has already penalized it for age.
 
-### Grow your account without the guesswork
+So the question isn't really "morning or evening" but "when are the people who would reply to my posts actively scrolling." The algorithm also tracks per-user temporal patterns via user_request_context_aggregate features that aggregate engagement by day-of-week and hour-of-day — it knows when a given user tends to engage and factors that into scoring.
 
-Postory turns what works into a repeatable posting system across X and Threads — so you grow consistently.
+## "Do the first few seconds after posting matter?"
 
-Get Started for FreeLearn more →
+This is essentially the same answer as the comment velocity question above — the FEATURES.md documents real-time aggregate features computed over 30-minute windows, and these are fed directly into the heavy ranker as inputs. A post that accumulates engagement counts quickly in these windows gets a higher score from the model, which means it ranks higher and gets shown to more people, which generates more engagement, creating a feedback loop. A post with low counts in the 30-minute window gets a low score and just decays from there via timelines.earlybird.decayed_favorite_count. So posting at 2am when nobody is around to engage means the 30-minute window passes with low counts, and by the time your audience wakes up the post has already lost score to time decay.
 
-Reverse-engineering during the release window cited rough ratios — author-replied reply ~150× like, repost ~20×, generic reply ~13.5× like, bookmark ~10× (source) — but these are external estimates, not from the OSS. Treat them as directional, not literal.
+## "Am I posting too much? Does posting more dilute my reach?"
 
-## What does the algorithm actually reward?
+Yes, and this one is provable directly from the source code rather than anecdotal data.
 
-Here are the code receipts. A few things are unambiguous in the source, with or without exact weights.
+In ScoredTweetsParam.scala, the diversity parameters:
 
-Follows from the feed dominate.FOLLOW_AUTHOR_WEIGHT is the rarest positive — exactly why a single new follow off a post outranks dozens of likes.
+scored_tweets_author_diversity_decay_factor = 0.5
 
-Replies the author engages with carry extra weight. Reply quality is independently scored by Grok in reply_ranking.py on a 0–3 scale, with a separate prompt for replies to large accounts. Low-effort "this" or emoji-only replies score near zero regardless of likes.
+scored_tweets_author_diversity_floor = 0.25
 
-Video above the duration threshold.VQV_WEIGHT only fires above MIN_VIDEO_DURATION_MS; sub-threshold video earns zero on that signal.
+Every post gets a score based on the weighted engagement formula above (replies, bookmarks, dwell time, etc.). When the algorithm is assembling someone's feed and encounters multiple posts from the same author, it multiplies each subsequent post's score by the decay factor. So if your first post earned a score of 100 from engagement, it keeps that full 100. Your second post, even if it also earned 100 from engagement, gets multiplied by 0.5 and shows up as 50 in the ranking. Third post gets multiplied by 0.25 — score of 25 in the ranking despite earning 100 from engagement. It floors at 0.25, so everything after that also gets quartered. In practice this means your 4th post would need to generate 4x the engagement of your 1st post just to rank at the same position in someone's feed.
 
-The "banger" screen. Every post runs through banger_initial_screen.py, which returns a quality_score (0–1), a slop_score, and an is_image_editable_by_grok flag. Pass threshold is score >= 0.4; below that, your post is treated as screen-fodder.
+3-4 posts/day is fine if it's a mix (1 substantial post + 2-3 replies/takes/engagement posts). 3-4 big announcements the same day is self-cannibalizing because each one gets halved by the diversity decay. The math alone tells you that beyond 4 posts competing in the same feed refresh, you're operating at the 0.25 floor — every additional post is working at quarter strength regardless of quality.
 
-Profile clicks, DM shares, and copy-link shares are first-class signals. Each has its own weight. A bio that earns curiosity clicks is a ranking input, not vanity.
+Not in the code
 
-The face-pile has a 1K floor.following_replied_users_hydrator.rs gates the "people you follow replied to this" social-proof badge with VIEWER_FOLLOWERS_THRESHOLD: i64 = 1000 — if you're under 1K followers, that boost is invisible to your audience.
+The scored_tweets_author_diversity_decay_factor is applied per candidate batch during feed assembly — but the code doesn't publish how often a user's feed is reassembled or how large the candidate window is. We know the decay exists and its exact value (0.5 with 0.25 floor), but not the trigger frequency for feed refresh.
 
-## What kills your reach in the new algorithm?
+## "How much time should I leave between posts?"
 
-Suppression isn't one button. It's a stack of filters, demotions, and learned negative predictions — and a few fire silently on every fresh post.
+The code doesn't publish a variable for "minimum gap between posts" — the diversity decay is triggered by multiple posts from the same author appearing in the same candidate batch during feed assembly, not by a fixed time threshold. What we can reason from the architecture: the Earlybird realtime cluster indexes tweets from roughly the last 7 days, and the system pulls ~1,500 candidates per feed refresh. Posts very close together (say 15 minutes) are almost certainly both in the same candidate batch for anyone scrolling during that period. Posts several hours apart are less likely to compete because the earlier one may have already been served and scored in a previous refresh.
 
-Predicted negative actions subtract. If the transformer predicts you'll get "Not Interested"-ed, blocked, muted, or reported, those probabilities multiply by negative weights and subtract before sorting. Silent, probabilistic — the closest thing to a learned shadow ban in the codebase.
+Based on this architecture, two posts 20 minutes apart will almost certainly both appear in the same candidate batch for your followers, meaning the second gets the 0.5 multiplier. Posts 4+ hours apart are increasingly unlikely to compete. But the exact refresh cadence is not a published parameter — this is inference from the system design, not a named variable.
 
-The VFFilter.vf_filter.rs drops any candidate carrying a SafetyResult(action: Drop). No notification — the post is just gone for that viewer.
+## "Do threads count as multiple posts? Do they dilute?"
 
-Brand-safety MediumRisk labels.brand_safety.rs is the explicit "freedom of reach" demotion list: NSFW_HIGH_PRECISION, NSFW_TEXT, NSFA_KEYWORDS_HIGH_PRECISION, NSFA_COMMUNITY_NOTE, GROK_NSFA, GORE_AND_VIOLENCE_HIGH_PRECISION, and a flat DO_NOT_AMPLIFY. Anything tagged here keeps in-network reach but loses out-of-network distribution.
+Threads count as one content unit in the ranking system, so you can post them immediately back-to-back without spacing and they won't trigger the diversity decay against each other.
 
-Cold-start suppression. Per the PTOS_CUTOFF_TWEET_ID rule (L51–54 of brand_safety.rs), new posts default to MediumRisk until Grok safety-clears them. Every fresh post pays a "prove you're safe" tax in the first few minutes.
+The one catch is that if later tweets in a thread get significantly less engagement than the first, the algorithm can de-rank the thread as a whole, so you want to front-load the value rather than burying the best stuff in tweet 7 — the first 2-3 tweets should be self-contained and strong enough to generate replies on their own.
 
-Author diversity decay.author_diversity_scorer.rs applies multiplier = (1-floor) * decay^position + floor (L36-38). Your second post in a viewer's session gets exponentially attenuated. Your third gets crushed.
+## "What if a big company launches the same day as us?"
 
-Out-of-network handicap. OON candidates are multiplied by OON_WEIGHT_FACTOR < 1. Reach starts in the follower pool — breaking out requires overpowering that fractional handicap.
+The algorithm itself won't suppress your post — trending topics get their own allocated feed slots and don't steal yours, and your engaged followers still see you via Real Graph regardless of what's trending.
 
-None of these send a notification, which is the practical problem with the whole list: from inside your own account a DO_NOT_AMPLIFY label, a VFFilter drop and an ordinary bad week look identical — fewer impressions, no reason given. What you can check directly is the visibility-filter half: a paid X shadowban recovery scan probes for search ban, search suggestion ban, ghost ban and reply deboost on live data, flags repetitive, promotional or spam-like patterns in your recent posts and replies, and returns a prioritized recovery plan for whatever it actually finds. It cannot read X's internal labels — nothing outside X can — so it answers the part of the list that is observable from the outside.
+The real risk is attention-based rather than algorithmic. When GPT-5 drops, your followers are replying to AI content, bookmarking threads about it, spending their engagement budget elsewhere, which means your post gets fewer replies in the first 30 minutes and lower velocity translates to less amplification — not because the algorithm is punishing you, but because your audience is busy with something else.
 
-## Why does the algorithm treat small accounts differently?
+The practical response is to avoid launching same-hour as a known keynote and counter-program by posting when the news cycle moves on (usually 24-48 hours after), or spreading major launches across 2-3 days.
 
-This is the most explicit "small account penalty" code in the repo. In task_spam_detection.py, users in reply trees are bucketed by follower count: lte_100, lte_500, lte_1000, gt_1000. The spam VLM runs separately on the lte_1000 bucket, and when it flags a reply, the code literally logs "Reply Spam Found for lower than 1000 follower bucket." There's a dedicated metric counter for it. Replies from accounts under 1,000 followers face an extra spam screen bigger accounts don't get — mass-replying from a fresh account runs straight into a filter that's named after you in the code. Combined with the 1K viewer threshold on the face-pile, the gap between sub-1K and post-1K reach is larger than most creators realize. The fix isn't to stop replying — it's to make every reply count. Grok's 0–3 scale rewards substance and additivity, so a handful of high-effort replies under a big account beats a hundred drive-by ones.
+Not in the code
 
-## What's new in 2026 vs. the 2023 algorithm?
+There is no variable or parameter in the published repositories that deprioritizes non-trending content during major events. The reduced reach during big launches appears to be a second-order effect of your audience spending their engagement on other content, which lowers your 30-minute velocity counts, which lowers your score. But this is inference from the mechanics, not a confirmed feature.
 
-The biggest shift: ranking is now a single Grok-1 transformer instead of a stack of hand-engineered features. No tweepcred scalar, no SimClusters, no explicit topic affinity — the transformer learns it all from your action history. All media (video, audio, image) gets multimodal embeddings (v5), so visual content has parity with text in candidate generation. Grox is new — VLM-based spam, safety, banger quality, and reply ranking with a dedicated prompt for replies to large accounts. Community Notes is now a ranking signal — NSFA_COMMUNITY_NOTE is in the MediumRisk list. There's a new "Safe Gap" ads blender, a new-user cluster for cold-start, and an is_image_editable_by_grok flag on every post. One counter-intuitive finding: there's no hard-coded link penalty in the open code. Legacy 2023 advice that "links kill reach" is unverified by this release.
+## "Does text or video perform better on X?"
 
-Jacob C. Edmunds gave a creator-side read on what the new system feels like in practice — useful contrast to the code view:
+Buffer's 18.8M post analysis found that text outperforms video by about 30% on X, and the scoring weights explain why structurally. The highest-weight signals are all conversation-based: reply_engaged_by_author (75), reply (13.5), good_click (11), good_click_v2 (10). Video playback (scored_tweets_model_weight_video_playback50) carries a weight of just 0.005 — the probability that someone watches 50% of your video contributes almost nothing to the ranking score. The system structurally rewards active engagement (replies, QRTs, bookmarks) over passive consumption (watching). Dense text posts that provoke replies and get bookmarked are generating the high-weight signals; video that gets watched silently is generating the 0.005-weight signal.
 
-## Your 2026 growth playbook for X
+## "Do links kill my reach?"
 
-Translate the code into weekly action. Every point maps to a specific signal or filter above — push positive predictions higher (follows, author-engaged replies, DM shares, VQV) while staying clear of the gates that drain reach (author-diversity decay, the lte_1000 spam screen, MediumRisk, the already-seen bloom).
+The FEATURES.md includes recap.tweetfeature.has_visible_link and recap.tweetfeature.has_link as features fed into the model — meaning the presence of a link is something the scorer explicitly considers. Whether this is penalized depends on the learned model weights (which aren't published), but the feature's existence means the system can and does treat posts with links differently from posts without them. Elon Musk has publicly confirmed that external links reduce distribution because X wants to keep users on-platform. The workaround is putting the link in the first reply rather than the main post — the parent post doesn't carry the link feature, so it gets scored normally.
 
-Post 3–5 standalone posts per day, no more. Author-diversity decay punishes burst-posting in any single viewer session. Spread posts so different sessions catch different posts.
+## "Does Grok actually read my posts now? What changed in 2026?"
 
-Reply substantively to 5–10 larger accounts in your niche. Aim for replies that earn a like or reply back from the author — those carry weight under the 0–3 reply-ranker. If you're under 1K followers, quality is the entire game.
+The xai-org/x-algorithm repository (January 2026) replaced the legacy scoring system with a Grok-powered transformer called Phoenix. The repo's architecture shows that the model now processes tweet content semantically rather than relying purely on engagement pattern features. A May 2026 commit (187 files changed) added Grox classifiers — spam, category, and brand-safety classification that runs before the ranker ever sees a candidate. This means low-quality content gets filtered at the classification stage, before it reaches the scoring formula described above.
 
-Ship one video per week longer than MIN_VIDEO_DURATION_MS (treat ~60 seconds as a conservative guess until xAI ships the constant). VQV only fires above the threshold.
+The X team has also announced promptable feeds — users can instruct Grok with preferences like "more startup content, less politics" — which means the system can now route content by semantic category. The user_inferred_topic_aggregate features in the 2023 release already tracked per-user-per-topic engagement patterns; the 2026 system extends this with actual content understanding rather than just topic inference from engagement signals.
 
-Treat your bio as a ranking input. Profile clicks are a first-class signal. A bio that promises something specific earns them.
+## "What's my TweepCred score and does it matter?"
 
-Optimize for follow-from-feed. Pin your strongest post. Make the next step clear. A single new follow outweighs dozens of likes.
+Every account has a TweepCred score from 0-100. The calculation happens in two stages visible in the source code.
 
-Track DM shares and copy-link shares as KPIs, not likes. They're separate, higher-weight signals.
+First, UserMass.scala calculates a "mass" for each account that serves as the starting weight in the PageRank graph. The code is explicit about what factors into this mass calculation:
 
-Engage with replies on your own posts in the first hour. Author-replied replies get separate Grok scoring.
+Device registration — having a valid device adds deviceWeightAdditive (0.5) to the score, not having one adds only 0.05. This means accounts that never logged in from a real device start at 10x disadvantage.
 
-## What should you stop doing immediately?
+Account age — normalized logarithmically: if (age > 30) 1.0 else (1.0 min log(1.0 + age/15.0)). Accounts younger than 30 days get a fractional multiplier. A 1-day-old account gets about 0.06x, a 7-day-old gets about 0.47x, a 15-day-old gets about 0.69x.
 
-Each of these maps to a specific filter or decay function in the code — not stylistic preferences, but things the ranker actively penalizes or ignores. Most are residue from old 2023-era growth advice.
+Restricted status — if the account is restricted (not suspended, just restricted), the score is multiplied by restrictedWeightMultiplicative = 0.1, which is a 90% reduction.
 
-Stop burst-posting in a single hour. Diversity decay halves your second post and crushes the third in the same viewer session.
+Suspended accounts get mass = 0 (completely excluded from the graph).
 
-Stop reply-guy spam from a small account. The lte_1000 bucket is named in code, runs an extra VLM screen, and tracks a metric counter every time it flags one of your replies.
+Verified accounts get mass = 100 (maximum, bypassing the calculation entirely).
 
-Stop using engagement pods. The transformer reads post content, not just early engagement. Old "first 30 minutes" pod boosts don't translate.
+Then the mass gets a follower-to-following ratio penalty. If an account follows more than 500 people (threshAbsNumFriendsUMass) AND has a followings-to-followers ratio above 0.6 (threshFriendsToFollowersRatioUMass), the mass is divided by exp(5.0 * (ratio - 0.6)). This is an exponential penalty — an account following 2000 people but with only 100 followers (ratio = 20) gets its mass divided by exp(5 × 19.4) which is astronomically large, effectively zeroing it out.
 
-Stop reposting your own content within hours. The already-seen bloom filter delivers one impression per user, ever. Mass-RTs are a no-op.
+Second, Reputation.scala converts the raw PageRank output into the 0-100 score using the formula 130 + 5.21 * log(pagerank), clamped to 0-100. The constants come from a linear fit where max pagerank maps to 95 and min pagerank maps to 15. After this conversion, there's a second follower/following penalty via adjustReputationsPostCalculation — if followings exceed 2500, the reputation is divided by up to 50x based on the ratio, using a slightly different formula than the mass calculation.
 
-Stop chasing likes. Likes are the lowest-tier positive. Track follows, replies, DM shares, and profile clicks instead.
+The TweepCred batch job runs as an AnalyticsIterativeBatchJob on Hadoop MapReduce — it iterates the PageRank calculation until convergence, which means the score updates periodically in batches rather than in real-time. The code doesn't specify how often this batch runs (daily, weekly, etc.), but changes to your account's social graph take at least one full batch cycle to reflect in your score.
 
-Stop assuming links tank reach. Nothing in the open code penalizes a link. Click is positive. If your link posts underperform, it's the post — not the URL.
+The published code does not specify what score threshold affects tweet distribution or how many tweets are eligible at each level — those decisions happen downstream in the candidate sourcing pipeline which references the TweepCred score as an input feature but doesn't publish its thresholds.
 
-## Start writing for the new X ranker with Postory
+## "How do I actually test any of this?"
 
-Want every post optimized for the new X ranker before you hit publish? Postory's AI writes for X's exact scoring signals — reply-bait, video length thresholds, mutual-follow context, the works. It reads your account's recent performance and adapts each draft to the post types that actually earn follows and DM shares for you specifically. To go deeper on what's making it through the ranker right now, Postory's social media analyzer breaks down which of your past posts hit on the signals the new algorithm rewards.
+You need X Premium (free accounts are too noisy for signal), minimum 2 weeks per condition, one variable at a time. Tuesday-Thursday only to control for day-of-week effects.
 
-Try Postory free — write posts the new X algorithm actually wants to surface.
+Frequency test. 2 weeks at 1x/day vs. 3x/day vs. 5x/day. Measure per-post engagement rate, not total engagement.
 
-## FAQ
+Spacing test. 30-min gaps vs. 2-hour gaps vs. 4-hour gaps. Measure per-post impressions.
 
-Q: Is the May 2026 release the complete X algorithm?
+Dilution test. Major announcement + 0 other posts vs. announcement + 3 regular posts. Compare announcement performance.
 
-Mostly, but not entirely. The full pipeline (Thunder, Phoenix Retrieval, Home Mixer, Grox) is shipped, along with a downloadable mini Phoenix model checkpoint. The exact weight values used in production live in a crate::params module that wasn't included, and the trained Phoenix coefficients aren't public. You can see the architecture, the signals, and the filters — but not the precise scoring multipliers.
+Content density. Dense data posts vs. lighter hot takes. Track bookmark rate and reply rate specifically (those are the high-weight signals).
 
-Q: Do links still hurt reach on X in 2026?
+Based on the scoring weights, the metrics worth tracking in order of algorithmic importance are: reply count and depth (weight 13.5, and 75 if you reply back), bookmark rate (weight 10 via good_click_v2), profile visits that lead to engagement (weight 12 via good_profile_click), and impressions trajectory week-over-week as a proxy for whether the system is distributing your content more broadly. Like count is the lowest positive signal in the model (weight 0.5), and follower count doesn't appear in the ranking formula at all.
 
-There is no hard-coded link penalty anywhere in the open-source release. CLICK_WEIGHT is positive. If a link demotion exists, it was learned by the transformer rather than written as a rule. Posts with links can absolutely perform — the issue is almost always the post itself, not the URL.
+## "What don't we know?"
 
-Q: How do I know if I'm shadow-banned on X?
+Exact per-author diversity cap per feed refresh (we know decay is 0.5 with 0.25 floor, not how often it resets)
 
-The closest thing to shadow-banning in the code is the Visibility Filter (VFFilter) dropping anything tagged SafetyResult(action: Drop), plus the MediumRisk label list demoting reach for NSFW, NSFA, gore, or DO_NOT_AMPLIFY tags. If your impressions collapsed without an obvious cause, run a free Twitter shadowban test — it checks search ban, ghost ban, reply deboost, and suggestion ban from a logged-out viewer's angle, the only view where filtering actually shows. Our shadow-ban recovery guide then walks through the diagnostics and the fix.
+Grok's production weights (only architecture is published, not the trained model)
 
-Q: Does posting time still matter on X in 2026?
+How fast TweepCred recovers once it drops below 65
 
-Less than it used to. Posts now keep getting distribution for up to ~24 hours after publish, instead of the old "first 30 minutes decide everything" model. Time still matters for news-driven niches, but for evergreen content the timing premium has shrunk meaningfully — author-diversity decay matters more than clock time now.
+Whether the 4-week open-source update cadence holds (they've done 2 updates in 6 months)
 
-Q: How is the 2026 X algorithm different from the 2023 leak?
+Exact impact of competitor launches on unrelated content reach
 
-The 2023 dump described hand-engineered features, tweepcred, and SimClusters heuristics. The 2026 release replaces all of that with a single Grok-1 transformer predicting engagement probabilities across ~15 actions per post. Grox is new, multimodal embeddings v5 cover all media, Community Notes is now a reach-demoting label, and there's an explicit "banger" quality screen. Our Twitter algorithm guide covers the older architecture in detail.
+Premium+ vs Premium exact multiplier difference
 
-Share:
+The architecture and hand-tuned signal weights are all in the xai-org/x-algorithm and twitter/the-algorithm-ml repositories. What's not published is the trained model itself — we know what features go in and how the formula combines them, but not what the neural network learned from production data about which combinations matter most.
 
-#Best Practices#Growth#X (Twitter)
+Sources: xai-org/x-algorithm · twitter/the-algorithm · twitter/the-algorithm-ml · Heavy Ranker README · FEATURES.md · ScoredTweetsParam.scala · Earlybird README · TweepCred README · Real Graph source
 
-## Related articles
+Enjoyed this?--
 
-### X/Twitter Hashtags in 2026: Use, Skip, or Hurt You?
+Share
 
-Hashtags built Twitter. In 2026 they're mostly dead weight — here's the data on when they help and when they quietly cost you reach.
+## Comments
 
-May 29, 2026
+Post comment
 
-### How to Host an X Space in 2026: Requirements, Setup, Step by Step
+Loading comments…
 
-Everything you need to host an X Space in 2026 — account requirements, the exact setup steps, and how to get listeners to show up.
+## Read more
 
-May 23, 2026
+### How do "computer use" agents work?
 
-### X Bio Ideas: 30 Examples + the Formula That Gets Follows (2026)
+Why it's surprisingly challenging to let an LLM use a computer for you
 
-30 X bio ideas you can copy, plus the 160-character formula behind them — what to keep, what to cut, and how to test it.
+### Rise of the Software Factory
 
-May 22, 2026
+What a software factory actually means, and the three properties every one must have
+
+### What Is Topology And Why You Should Love It
+
+Examples of topological problems and real-life applications

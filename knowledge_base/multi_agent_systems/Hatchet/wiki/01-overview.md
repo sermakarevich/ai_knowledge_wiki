@@ -1,78 +1,54 @@
 [[../index|Wiki]] | [[../summary|Summary]] | [[../digest|Digest]]
 # Overview
-**In one sentence:** Hatchet is a self-hostable orchestration engine for background tasks, AI agents, and durable workflows with queuing, retries, durability, monitoring, alerting, and logging.
+**In one sentence:** Hatchet is an orchestration engine for background tasks, AI agents, and durable workflows with queuing, retries, durability, monitoring, alerting, and logging (README.md:7, README.md:31).
 ## Key points
-- Hatchet is a platform for orchestrating background tasks, AI agents, and durable workflows at scale (README.md:31).
-- Applications can be written in Python, TypeScript, Go and Ruby, and run via Hatchet Cloud or self-hosting (README.md:31).
-- The platform provides queuing, automatic retries, durability, real-time monitoring, alerting, and logging (README.md:31).
-- It targets systems where correctness, reliability, horizontal scalability, and observability are essential, using Postgres as the durability layer for both task runtime and observability to ease self-hosting (README.md:53).
-- Local startup is via the Hatchet CLI on MacOS, Linux or WSL with Docker installed, using `hatchet server start` (README.md:39).
-- Hatchet is a durable task queue that persists full execution history up to a retention period, load-tested to 10k tasks/second at higher resource cost than Redis/RabbitMQ-backed queues (README.md:140).
-- The repo top level spans `api/`, `api-contracts/`, `cmd/`, `examples/`, `frontend/`, `internal/`, `pkg/`, `sdks/`, `sql/` plus config/tooling dirs (01-overview.md:172).
----
-## Purpose and positioning
-Hatchet is described as "An orchestration engine for background tasks, AI agents, and durable workflows" (README.md:7) and defined as "a platform for orchestrating background tasks, AI agents, and durable workflows at scale" (README.md:31). It supports "applications written in Python, TypeScript, Go and Ruby" usable "as a service through Hatchet Cloud or self-hosting" (README.md:31), providing "a full platform for queuing, automatic retries, durability, real-time monitoring, alerting, and logging" (README.md:31).
-
-Design differentiator: "it uses Postgres as a durability layer for both the task runtime and the observability system, making it particularly easy to self-host" (README.md:53), for "systems where **correctness, reliability, horizontal scalability, and observability** are essential" (README.md:53).
-
+- Hatchet orchestrates background tasks, AI agents, and durable workflows at scale for Python, TypeScript, Go, and Ruby apps, usable via Hatchet Cloud or self-hosting (README.md:31).
+- The design target is correctness, reliability, horizontal scalability, and observability, using Postgres as the durability layer for both the task runtime and the observability system to ease self-hosting (README.md:53).
+- Task primitives include one-off fire-and-forget and fire-and-wait functions, configurable retries with exponential backoff, cron jobs, scheduled runs, worker-label/affinity routing, event-based triggering with listeners, and webhook triggering (README.md:63, README.md:64, README.md:65, README.md:66, README.md:67, README.md:68).
+- Workflow primitives include durable tasks for fault-tolerant long-running workflows, DAGs for pipelines, and pause/resume via durable sleep, event waits, or both (README.md:72, README.md:73, README.md:74).
+- Scale controls include task priority, static and dynamic (per-user) rate limits, concurrency-based fair scheduling on dynamic keys, and worker slots bounding work per worker (README.md:78, README.md:79, README.md:80, README.md:81).
+- Observability and management are real-time web UI with alerting/monitoring/logging, OpenTelemetry (built-in collector or external destinations), Prometheus metrics, plus multi-tenancy, users, and roles by default (README.md:85, README.md:86, README.md:87, README.md:88, README.md:89).
+- Hatchet Cloud adds autoscaling with pay-as-you-go plans, multi-region deployments, SSO, and improved monitoring/logging/observability performance (README.md:93, README.md:94, README.md:95, README.md:96).
 ## Getting started
-Fastest path is signing up for Hatchet Cloud "even if you plan on self-hosting, so you can have a look at what a fully-deployed Hatchet platform looks like" (README.md:37). Local run requires the Hatchet CLI plus Docker (README.md:39):
+Local setup requires Docker and installs the Hatchet CLI, then starts the server (README.md:39):
 
 ```sh
 curl -fsSL https://install.hatchet.run/install.sh | bash
 hatchet --version
 hatchet server start
 ```
-(README.md:41)
 
-Full self-hosting and cloud docs are at `https://docs.hatchet.run` (README.md:47); end-to-end workflow examples are in the cookbooks (README.md:55).
-
+The excerpt above is verbatim from README.md:41-45. The fastest cloud path is signing up for Hatchet Cloud, recommended even for future self-hosters to see a fully deployed platform (README.md:37). Full self-hosting and cloud docs live at `https://docs.hatchet.run` (README.md:47, README.md:102).
+## When to use it
+Use Hatchet for background tasks, AI agents, or other long-running workflows where correctness, reliability, horizontal scalability, and observability are essential (README.md:53). End-to-end workflow examples are published as cookbooks (README.md:55).
 ## Background tasks
-| Capability | Verbatim description | Source |
-|---|---|---|
-| Background tasks | "one-off background tasks defined as simple functions" with "fire-and-forget and fire-and-wait tasks with subscriptions" | README.md:63 |
-| Retries | "flexible and configurable retry policies for tasks, with optional exponential backoff" | README.md:64 |
-| Cron / scheduled | "Cron jobs and scheduled runs for scheduling tasks at some point in the future" | README.md:65 |
-| Task routing | "based on strict conditions, like **worker labels**, or more complex, weighted scheduling rules using **worker affinity**" | README.md:66 |
-| Event triggering | "Event-based triggering and listeners to build event-driven, highly distributed systems" | README.md:67 |
-| Webhook triggering | "for easily triggering Hatchet tasks from upstream data sources" | README.md:68 |
-
+- One-off background tasks defined as simple functions, fire-and-forget and fire-and-wait with subscriptions (README.md:63).
+- Flexible configurable retry policies with optional exponential backoff (README.md:64).
+- Cron jobs and scheduled runs for future execution (README.md:65).
+- Routing on strict conditions (worker labels) or weighted worker-affinity rules (README.md:66).
+- Event-based triggering and listeners for event-driven distributed systems (README.md:67).
+- Webhook-based triggering from upstream data sources (README.md:68).
 ## Task orchestration and workflows
-| Capability | Verbatim description | Source |
-|---|---|---|
-| Durable tasks | "for building fault-tolerant, long-running workflows which can easily recover from failure" | README.md:72 |
-| DAGs | "[DAGs (directed acyclic graphs)] for building data pipelines and simple workflows" | README.md:73 |
-| Pause/resume | "Complex pause/resume conditions using durable sleep, event waits, or a combination of both" | README.md:74 |
-
-Durable tasks are positioned as "a drop-in replacement for Temporal or DBOS workflows" plus "End-to-end observability of durable tasks using OpenTelemetry, monitoring and logging", "Features built for running workflows at scale, such as rate limiting, complex routing, and worker-level slot control", and "Multi-tenancy, users and roles supported out of the box" (README.md:122). Hatchet can be "a general-purpose queue, a DAG-based orchestrator, a durable execution engine, or all three" (README.md:128).
-
+- Durable tasks for fault-tolerant, long-running workflows that recover from failure (README.md:72).
+- DAGs (directed acyclic graphs) for data pipelines and simple workflows, with a guide on choosing durable tasks vs. DAGs (README.md:73).
+- Complex pause/resume via durable sleep, event waits, or a combination (README.md:74).
 ## Scale
-| Capability | Verbatim description | Source |
-|---|---|---|
-| Priority | "so that critical tasks can run before tasks which aren't latency sensitive, like backfill jobs" | README.md:78 |
-| Rate limiting | "to deal with third-party APIs, or even to enforce per-user rate limits using **dynamic rate limits**" | README.md:79 |
-| Fair scheduling | "using Hatchet's concurrency policies, which can set a concurrency limit for tasks based on dynamic keys" | README.md:80 |
-| Worker slots | "for ensuring that workers cannot take on more work than they can handle" | README.md:81 |
-
+| Control | Purpose stated in README |
+|---|---|
+| Priority | Critical tasks run before non-latency-sensitive tasks like backfills (README.md:78) |
+| Rate limiting | Third-party APIs or per-user limits via dynamic rate limits (README.md:79) |
+| Fair scheduling (concurrency) | Concurrency limit for tasks based on dynamic keys (README.md:80) |
+| Worker slots | Workers cannot take on more work than they can handle (README.md:81) |
 ## Monitoring, observability, and management
-- "Real-time web UI with alerting, monitoring, and logging" (README.md:85).
-- "OpenTelemetry (using Hatchet's built-in collector or external destinations)" (README.md:86).
-- "Prometheus metrics" (README.md:87).
-- "**Multi-tenant** by default, so a single Hatchet instance can support multiple teams" (README.md:88).
-- "Users and roles" (README.md:89).
-
-Hatchet Cloud adds "Autoscaling and pay-as-you-go plans", "Multi-region deployments", "SSO", and "Improved performance for monitoring, logging, and observability" (README.md:93).
-
-## Hatchet vs alternatives
-- Vs Durable Execution Platforms (Temporal, DBOS): durable tasks plus observability, scale features, and multi-tenancy; centralizes "async and background processing in a single platform" (README.md:118).
-- Vs Task Queues (Celery, BullMQ): traditional queues "trade off durability for throughput" persisting tasks on the broker "while the task is executing, but are not persisted afterwards", with "no persistent intermediate state" and difficult replay; Hatchet "persists the history of all executions (up to a defined retention period)" for "monitoring, debugging and durable task features" at "10k tasks/second" with higher resource use than Redis/RabbitMQ (README.md:134).
-- Vs DAG-based platforms (Airflow, Prefect, Dagster): those are "built with data engineers in mind, and aren't designed to run as part of a high-volume application" being "higher latency and higher cost" with datastore connectors as the selling point; use Hatchet when writing own integrations and needing ">100/s" throughput, others when wanting out-of-box connectors (README.md:146).
-
-## Top-level layout
-Macro components listed in the chunk (01-overview.md:170):
-
-`.claude/`, `.cursor/`, `.github/`, `api/`, `api-contracts/`, `cmd/`, `contributing/`, `examples/`, `frontend/`, `hack/`, `internal/`, `pkg/`, `sdks/`, `sql/`, `top-level-files/` (01-overview.md:172).
-
-Community/support channels are Discord, GitHub Issues, GitHub Discussions, and `contact@hatchet.run` for Cloud/billing support (README.md:108); bugs go via GitHub issues (README.md:162) and contributions are coordinated in `#contributing` on Discord (README.md:168).
-
-**Covers:** `README.md` (repo purpose, features, comparisons, getting started), top-level macro-component layout
+Real-time web UI with alerting, monitoring, and logging (README.md:85); OpenTelemetry via built-in collector or external destinations (README.md:86); Prometheus metrics (README.md:87); multi-tenant by default so one instance supports multiple teams (README.md:88); users and roles (README.md:89).
+## Positioning vs alternatives
+- Vs durable execution platforms (Temporal, DBOS): durable tasks are positioned as a drop-in replacement, adding end-to-end observability, scale features (rate limiting, complex routing, worker slot control), multi-tenancy/users/roles, and a single platform covering queue, DAG orchestration, and durable execution (README.md:122, README.md:124, README.md:125, README.md:126, README.md:128).
+- Vs task queues (Celery, BullMQ): traditional queues trade durability for throughput, persisting tasks on the broker (Redis/RabbitMQ) only during execution with no persistent intermediate state or easy replay, while Hatchet is a durable queue persisting execution history up to a retention period for monitoring/debugging/durable tasks, at the cost of more resources (load-tested to 10k tasks/second) versus higher-throughput Redis/RabbitMQ systems (README.md:138, README.md:140).
+- Vs DAG platforms (Airflow, Prefect, Dagster): those target data engineers, are higher latency/cost, and sell datastore integrations; Hatchet is recommended when writing own integrations/functions with throughput above 100/s, others when needing out-of-the-box stores/connectors (README.md:150, README.md:152, README.md:154).
+## Community, support, and contributing
+- Docs: `https://docs.hatchet.run` (README.md:102).
+- Discord for maintainers/community, GitHub Issues for bug reports, GitHub Discussions for async technical discussion, email for Cloud support/billing/data deletion (README.md:108, README.md:109, README.md:110, README.md:111).
+- Bugs via GitHub issues (README.md:162); contributors coordinate in the `#contributing` Discord channel (README.md:168).
+## Repo layout covered by this page
+The chunk's macro-component listing names the top-level tree this wiki series covers (README.md:170-187): `.claude/`, `.cursor/`, `.github/`, `api/`, `api-contracts/`, `cmd/`, `contributing/`, `examples/`, `frontend/`, `hack/`, `internal/`, `pkg/`, `sdks/`, `sql/`, `top-level-files/`. No truncated files are noted in this chunk.
+**Covers:** README.md (repo purpose, features, positioning); top-level macro-component listing (`.claude/`, `.cursor/`, `.github/`, `api/`, `api-contracts/`, `cmd/`, `contributing/`, `examples/`, `frontend/`, `hack/`, `internal/`, `pkg/`, `sdks/`, `sql/`, `top-level-files/`)

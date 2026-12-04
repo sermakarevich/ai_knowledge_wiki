@@ -1,7 +1,8 @@
 # Using the Messages API - Claude Platform Docs
-Source: https://docs.anthropic.com/en/docs/build-with-claude/working-with-messages
+Source: https://docs.claude.com/en/docs/build-with-claude/working-with-messages
 Kind: article
-Fetched: 2026-10-05T04:44:16.173129+00:00
+PDF: not available locally; original at https://docs.claude.com/en/docs/build-with-claude/working-with-messages
+Fetched: 2026-10-05T04:47:14.470103+00:00
 Tool: urllib
 Research-Target: article 2026-10-05-ai-layers
 Topic: skills_and_context_engineering

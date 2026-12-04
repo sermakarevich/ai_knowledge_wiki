@@ -3,31 +3,33 @@
 
 ## What is this about?
 
-This is a how-to page from Anthropic's documentation. It explains the most basic way to talk to Claude from your own code: the **Messages API**.
+This is Anthropic's guide to the most basic way of talking to Claude from your own code. It is called the **Messages API**.
 
-Think of the Messages API as a text chat with a very smart assistant, but done through a program instead of a chat window. Your program sends a list of messages. Claude sends one reply back.
+Think of it like sending a letter to a very smart pen pal. You write down the whole conversation so far, put it in an envelope, and send it. Claude reads it and writes back the next reply.
 
-The page shows five simple patterns:
+The guide covers four everyday patterns:
 
-- A **basic request**: you say "Hello, Claude" and get "Hello!" back.
-- A **multi-turn conversation**: a back-and-forth with several messages.
-- **System messages in the middle** of a conversation, to give new instructions later.
-- **Prefilling**: starting Claude's answer for it, so it continues from there.
-- **Images**: sending a picture and asking what is in it.
+- **A basic request**: you name the model, set a length limit, and send one message.
+- **Multi-turn conversations**: how to keep a back-and-forth chat going.
+- **Prefilling**: starting Claude's answer for it, so it continues in the direction you want.
+- **Vision**: sending pictures along with text.
 
-The page also names a second option, **Claude Managed Agents**. We cover the difference below.
+It also says there are two ways to build with Claude. The Messages API is the "do it yourself" way. Claude Managed Agents is the "ready-made" way.
 
 ## Why does it matter?
 
-If you want to build anything on top of Claude (a support bot, a document reader, an automated worker), you start here. Every other feature builds on this one.
+Nearly everything built on Claude sits on top of this. Chatbots, coding helpers, and agents that use tools all send messages in this same format.
 
-Three reasons the guide is useful:
+If you understand it, a few things stop being surprising:
 
-- **It shows the simplest working shape.** One request needs just a model name, a limit on reply length, and a list of messages. You can have something running in minutes.
-- **It explains a key rule.** The API has no memory (it is "stateless"). If you forget this, your bot will seem to forget what you said a minute ago.
-- **It shows ways to steer Claude cheaply and precisely.** The mid-conversation system message and prefilling help you control answers without rewriting everything.
+- Why Claude "forgets" things you did not resend.
+- Why long chats cost more over time.
+- Why you can control tone and format so precisely.
 
-It also helps you choose between two routes. Use the Messages API when you want full control. Use Managed Agents when you want a ready-made setup.
+Two choices in the guide have a direct effect on cost and control:
+
+- **Keeping cached text valid.** A new kind of mid-chat instruction can be added without breaking saved work (see below). That can save money and time.
+- **Pre-written replies.** Prefilling lets you force a very short answer, such as a single letter. That is handy for quizzes, sorting, and yes/no decisions.
 
 ## How does it work?
 
@@ -35,93 +37,95 @@ It also helps you choose between two routes. Use the Messages API when you want 
 
 | | Messages API | Claude Managed Agents |
 |---|---|---|
-| What it is | Direct access to the model | A ready-made agent that runs on Anthropic's infrastructure |
-| Best for | Building your own agent loop, fine control | Long tasks and work that runs in the background |
+| What it is | Direct access to the model | A ready-made agent set-up that runs on managed infrastructure |
+| Best for | Custom agent loops, fine control | Long jobs and work that runs in the background |
 
-An "agent loop" just means: ask the model, do what it says, ask again, repeat. With the Messages API, you write that loop yourself.
+### A basic request and response
 
-### The basic request
+You send three things: the model name, a maximum length for the reply (`max_tokens`), and a list of messages. The simplest message is `"Hello, Claude"`.
 
-You send three things: which model to use, the maximum length of the reply (`max_tokens`), and the list of messages. In the guide's example, the user message is "Hello, Claude".
+You get back a reply that includes:
 
-The reply contains:
+- the text itself (`"Hello!"`),
+- a **stop reason** that says why Claude stopped (for example `end_turn`, meaning it finished naturally),
+- a **usage** count showing how many tokens went in and out. In the guide's example, 12 went in and 6 came out.
 
-- an `id` for the message,
-- the `content` (the text, here "Hello!"),
-- a `stop_reason` that says why Claude stopped (here `end_turn`, meaning it finished naturally),
-- `usage`, which counts the tokens used (12 in, 6 out in the example).
+If Claude declines a request, the stop reason is `refusal`. A `stop_details` note then names which policy rule was triggered. This works on every model.
 
-If Claude declines a request, the stop reason is `refusal`. A `stop_details` field then names the policy category. This works on every model.
+### Stateless: you resend everything
 
-### Conversations have no memory
+The API has no memory between calls. As the docs put it, you "always send the full conversational history to the API."
 
-The guide puts it plainly: "The Messages API is stateless, which means that you always send the full conversational history to the API."
+So for a second question, you send:
 
-So for a follow-up question, you send everything again: your first message, Claude's reply, and your new question. In the guide's example the input grows from 12 to 30 tokens for this reason.
+1. your first message,
+2. Claude's first answer,
+3. your new question.
 
-A useful side effect: earlier "assistant" turns do not have to come from Claude. You can write them yourself.
+The earlier turns do not have to be real. You can write fake "assistant" messages yourself to set up a scene.
 
-### System messages in the middle
+### System messages in the middle of a chat
 
-Normally, you give standing instructions in the top-level `system` field. Newer models also let you add a `"role": "system"` message after a user turn. Use it for instructions that only matter later in the conversation.
+Normally, standing instructions go in a top-level `system` field at the start. On newer models you can also insert a message with `"role": "system"` later in the conversation.
 
-Rules to remember:
-
-- It cannot be the first message. Use the top-level `system` field for that.
 - It has the same authority as the top-level one.
-- It is added at the end, so it does not break the **cache** (the saved copy of the earlier part of the conversation that makes repeat requests cheaper and faster).
+- It can't be the very first message.
+- It goes at the end of the history. That means text already saved in the cache stays valid and does not need to be reprocessed.
 
-The guide lists eight models that support this, including Opus 5.5 and Sonnet 5.5.
+Use the top-level field for rules that apply from the start. Use a mid-chat one for instructions that only matter later.
 
-### Prefilling
+### Prefilling Claude's answer
 
-You put the start of Claude's answer in the last message. Claude carries on from there.
+You can put the beginning of Claude's reply in the last message slot. Claude then carries on from there.
 
-In the example, the question is a multiple-choice quiz. The prefill is "The answer is (" and the limit is one token. Claude replies with just "C". The stop reason is `max_tokens` because the limit was hit on purpose.
+In the guide's example, the question was a multiple-choice quiz about the Latin word for "ant". The prefill was `"The answer is ("`. With the length set to 1 token, Claude replied just `C`. The stop reason was `max_tokens`, because the limit was hit on purpose.
 
-### Images
+### Vision
 
-You can give Claude an image in three ways:
+Claude can read images as well as text. You can supply an image three ways:
 
-- **base64**: the image data is included in the request,
-- **url**: you give a web address,
-- **file**: you point to a file uploaded earlier through the Files API.
+- **base64**: the picture's data pasted straight into the request,
+- **url**: a link to the picture,
+- **file**: a picture you uploaded earlier through the Files API.
 
-Supported types are JPEG, PNG, GIF and WebP. In the example, Claude describes a sunset illustration. That request used 1,030 input tokens, which shows that images are not free.
+Supported types are JPEG, PNG, GIF and WebP. In the example, Claude described a flat-design sunset with mountains, birds and water.
 
 ## Where can this be used?
 
-- **Chatbots and assistants.** Resend the history each turn to keep a conversation going.
-- **Custom agents.** Build your own loop that calls tools and decides what to do next.
-- **Quick classification.** Use prefilling with a one-token limit to get a single letter or label back. This is fast and cheap.
-- **Changing rules mid-chat.** A later system message can say "from now on, answer only in French" without touching the cached start.
-- **Reading images.** Describe photos, read screenshots, or check diagrams.
-- **Long background jobs.** The guide points to Managed Agents for these instead.
+- **Customer-support bots** that need to keep a conversation going while following changing rules.
+- **Quick classifiers**: sort emails or tickets into A, B or C using a one-token prefilled answer.
+- **Document and screenshot reading**: describe, check or pull facts from images.
+- **Custom agents** where you write the loop yourself and decide when to call tools.
+- **Long, cost-sensitive chats** where saved (cached) text keeps repeated work cheap.
+- **Testing and role-play setups** where you invent earlier turns to put Claude in a given situation.
 
-Next steps the page suggests: handling stop reasons, tool use, computer use, browser use, structured outputs (guaranteed valid JSON), and task budgets (a soft token limit across a loop).
+If you would rather not build the loop yourself, the guide points to Managed Agents for long-running or background work.
 
 ## Conclusions & takeaways
 
-- The Messages API is the **direct, do-it-yourself route**. Managed Agents is the ready-made route.
-- It is **stateless**: you own the conversation history and must send all of it every time.
-- **Mid-conversation system messages** add instructions later and keep the cache valid.
-- **Prefilling** lets you start Claude's answer to force a format or a short reply.
-- **Images** can be sent as base64, URL or uploaded file.
-- Always check `stop_reason` and `usage`. They tell you why Claude stopped and what it cost.
+1. **The Messages API is the plain, direct way to use Claude.** You get full control, and you do more of the work.
+2. **It has no memory.** Your code must resend the full history on every call.
+3. **History can be edited or invented.** Earlier turns need not come from Claude.
+4. **Mid-chat system messages are cache-friendly.** They are added at the end, so saved text before them stays valid.
+5. **Prefilling steers the reply.** Combined with a tiny length limit, it gives clean one-letter answers.
+6. **Images use the same message format** as text. You pick how to deliver them.
+7. **Check the stop reason every time.** It tells you whether Claude finished, was cut off, or refused.
+8. **This page is a starting point.** It points on to guides about stop reasons, tool use, computer use, browser use, structured JSON output, and task budgets.
 
-A note on reading the source: the "Cookie settings" heading in the page text is just a site banner, not part of the guide.
+One caution: the mid-chat system role works only on a list of named models. Check that your model is on it before relying on it.
 
 ## Jargon decoder
 
 | Term | Plain meaning |
 |---|---|
-| Messages API | The way your code sends a list of messages to Claude and gets a reply. |
-| Stateless | The server remembers nothing between requests, so you send the whole history each time. |
-| Agent loop | A cycle of asking the model, acting on its answer, and asking again. |
-| Managed Agents | A ready-made agent setup that Anthropic runs for you. |
-| System message | Instructions to Claude about how to behave, as opposed to what the user says. |
+| Messages API | The standard way for your code to send a conversation to Claude and get a reply. |
+| Stateless | The service remembers nothing between calls, so you resend everything each time. |
+| Token | A small chunk of text (roughly a word or part of one) used to measure length and cost. |
+| `max_tokens` | The cap on how long Claude's reply can be. |
+| Stop reason | A label saying why Claude stopped writing, such as finished, hit the limit, or refused. |
+| System message | A behind-the-scenes instruction that sets rules or tone for Claude. |
 | Prefill | Starting Claude's reply yourself so it continues from your text. |
-| `max_tokens` | The maximum length of the reply. A token is roughly a word piece. |
-| `stop_reason` | The reason Claude stopped: finished (`end_turn`), hit the limit (`max_tokens`), or declined (`refusal`). |
-| Cache | A saved copy of the early part of a conversation, so repeat requests are cheaper and faster. |
-| base64 | A way of writing a file, such as an image, as plain text so it fits inside a request. |
+| Prompt caching | Saving already-processed text so repeat requests are cheaper and faster. |
+| Base64 | A way of writing an image's data as plain text so it can travel inside a request. |
+| Files API | A service for uploading a file once and then pointing to it in later requests. |
+| Managed Agents | Anthropic's ready-made, hosted agent set-up for long or background tasks. |

@@ -2,66 +2,72 @@
 
 # Critical Analysis: Tool use with Claude - Claude Platform Docs
 
-This is vendor documentation, not research. It is a reference page that explains how to call tools and what they cost. It does not argue for anything. So the question is how accurate and complete it is for our needs, not whether its claims hold up.
+This is an overview page from the vendor's own documentation. It is mostly a map, not an argument. So the analysis below is less about "is the thesis true" and more about "what does the page really tell us, and what does it leave out".
 
 ## Claims vs. evidence
 
-| Claim | Evidence in the source | Assessment |
-|---|---|---|
-| Claude decides when to call a tool from the request and the tool description. | Description of `auto` mode, plus two system-prompt wordings that make it call more or less. | Plausible and matches common experience. No measured call rates. |
-| Opus is "much more likely" to ask for missing parameters than Sonnet. | One example of Sonnet guessing "New York, NY". | Anecdote only. The page itself says it is "not guaranteed". "Much more likely" has no number behind it. |
-| A fixed tool-use system prompt adds 286 to 804 tokens depending on model. | A full per-model table. | Strong. It is a checkable number, and we can confirm it with token counting. |
-| Client tools cost the same as any request. | Pricing section. | True for the tool call itself, but it hides the real cost (see weaknesses). |
-| Server tools run on Anthropic's side and return results in the same response. | Minimal web search example. | Fine, but the source notes an exception when server and client tools are called in parallel. |
-| Tool Runner removes the hand-written round trip. | One sentence. | Not demonstrated. No code or limits shown. |
-
-Overall: the mechanics are well backed, and the behavioral claims are thin.
+- **"Claude decides when to call a tool from the request and the tool description."** Supported only by one worked example (`get_weather`) and one sample output. There is no measurement of how often the model picks the right tool, or the wrong one.
+- **"System prompt wording steers tool use"** (light push, stronger push, conservative). The page gives the three phrases and says which way each pushes. It gives no numbers, no test set, no model list. Treat it as vendor guidance, not a result.
+- **"Opus is much more likely to ask for a missing parameter; Sonnet may guess."** Backed by one illustrative example (Sonnet guessing `"New York, NY"` and `"fahrenheit"`). "Much more likely" has no rate. The page itself says the behavior "is not guaranteed".
+- **Token overhead table.** This is the most concrete, checkable part: fixed tool-use system prompt of 286 tokens for Opus 5.5 and Sonnet 5.5, 496 or 588 for Haiku 4.5, and so on. It is a stated fact, easy to verify with the token counter. But it covers only the fixed prompt, not the real cost driver (see below).
+- **"Client tools cost the same as any request."** True in a narrow billing sense, but misleading in practice, since the tool definitions and results are input tokens that grow with every turn.
+- **Overall:** the page has almost no independent evidence. It is documentation, so that is expected, but readers should not mistake it for a benchmark.
 
 ## Genuinely new vs. repackaged
 
-- **Repackaged:** the basic loop (`tool_use` out, `tool_result` back) is the standard function-calling pattern that every major provider uses. The idea of steering with prompt wording and `tool_choice` is also well known.
-- **Useful and specific:** the split into three groups: your own tools, Anthropic-schema client tools (bash, text editor, memory, computer use), and server tools. The key difference is who runs the code. This is a clean mental model.
-- **Newer pieces:** the Advisor tool (a fast model consults a stronger one mid-generation), Tool search (load thousands of tools on demand), and the MCP connector (no separate MCP client). The page only names these in one line each, so it gives us the list but not the detail.
-- **Genuinely helpful:** the per-model token overhead table. Most docs hide this.
+**Repackaged (not new):**
+- Function calling as a concept: the model returns a structured call, your code runs it, you send back the result. Same pattern as other major providers for years.
+- The `tool_use` / `tool_result` round trip and `tool_choice` (auto, any, specific tool, none) are standard.
+
+**Useful framing:**
+- The split by *where the code runs*: client tools vs server tools. This is a clean mental model and the most valuable idea on the page.
+- Anthropic-schema client tools (`bash`, `text_editor`, memory, computer use): Anthropic trains the model on a fixed schema, but you still execute. This middle category is less common elsewhere.
+
+**New-ish product surface (listed, not explained here):**
+- Server tools such as `tool_search` (thousands of tools loaded on demand), `advisor` (a fast model consults a stronger one), and the MCP connector. These are the interesting parts, and the overview only names them.
 
 ## Weaknesses and blind spots
 
-- **The hidden cost is not discussed.** Tool definitions (names, descriptions, schemas) are billed as input tokens on every request. With many tools this dwarfs the 286-token system prompt. The page lists the sources of cost but gives no example or guidance.
-- **No failure handling.** Nothing on malformed arguments, tool errors, retries, timeouts, or loops that never end. These are linked to other pages ("Handle tool calls") and not covered here.
-- **Safety is absent.** Server tools run on Anthropic's infrastructure, so data leaves our boundary. Nothing here on data handling, prompt injection through tool results, or permissioning bash and computer use.
-- **No quality evidence.** No benchmarks on how accurately Claude picks tools or fills arguments, and none on how quality drops as the tool count grows.
-- **The table is incomplete.** Opus 5.5 and Sonnet 5.5 have no value for `any`/`tool` choice ("n/a in source"). The page does not say whether that means zero or unpublished.
-- **Contradiction to check:** older models (Opus 4.7 at 675) cost more overhead than newer ones (Opus 5.5 at 286). That is plausible but unexplained.
-- **Scope:** the source is one page that is mostly links. Depth lives elsewhere, and we did not read those pages.
+- **Security is missing.** Tool results go back into the model's context as text. Nothing here mentions prompt injection through tool output, least privilege for `bash`, or what to do with untrusted web content from `web_fetch`.
+- **Reliability is missing.** No error rates, no guidance on wrong tool choice, malformed arguments, or retries. The "handle errors" topic is only a pointer.
+- **Cost is under-explained.** The real bill comes from many tool definitions repeated every turn and large tool results, not the 286-token system prompt. The page does not give a way to estimate this, and server-tool fees are only mentioned as "e.g. per search" with no figures.
+- **Latency is missing.** Each client round trip is a full extra request. No mention.
+- **Vendor lock-in is not discussed.** Anthropic-schema tools and server tools tie you to this API. Server tools also send your data through Anthropic's infrastructure; no data-handling note here.
+- **Mixed parallel calls are glossed.** One line says server tools are not fully hands-off when called alongside client tools. That is a real edge case, deferred to another page.
+- **Model-dependent behavior is vague.** The Opus vs Sonnet difference on missing parameters means switching models can silently change behavior. No test advice is given.
+- **Table gaps.** Some rows show "n/a listed" for the any/tool column, and the numbers vary a lot between model versions (e.g. 675 for Opus 4.7). The page does not explain why.
 
 ## Applicability
 
-The page is a good entry point and a poor decision tool. It tells us what exists, not what works best.
+Good for: a first read when deciding how to wire tools into an application, and for choosing between client and server tools.
+
+Not enough for: production design. You will need the linked pages on defining tools, handling calls, parallel use, and the agent loop.
 
 **Relevance to my work**
 
-- **AI/ML engineering:**
-  - Use the three-way split (own / Anthropic-schema / server) as the checklist when designing any Claude integration.
-  - Run token counting on our real tool sets, because the table covers only the fixed part.
-  - Test missing-parameter behavior on the exact model we deploy. Do not trust the Opus vs. Sonnet claim, and add a required-field check in our own code.
-- **Agentic systems:**
-  - `tool_choice` and prompt wording are the main levers for how eager an agent is to act. Compare with the harness work in our KB on loops and unattended runs, where forced calls and `disable_parallel_tool_use` matter.
-  - Tool search and the Advisor tool are worth a closer look for agents with large tool sets or cost pressure.
-  - Bash and text editor are the same primitives that coding agents are built on.
-- **Elisity data platform:**
-  - Athena queries over the data lake are a natural client tool: we write the schema, run the query ourselves, and keep data in our account. Keep it read-only and bounded.
-  - Server tools such as web search or code execution would send content outside our boundary. Check data-handling rules before using them with customer data.
-  - If we expose many internal tools (Athena, KB, tickets), tool-definition tokens become a real cost and a selection-accuracy risk. That is where tool search would help.
+- **AI/ML engineering**
+  - Use `tool_choice` plus a clear tool description as the first lever before reaching for fine-tuning or prompt rewrites.
+  - Build a small test set to measure tool-selection accuracy per model. The page gives no such numbers, so we must create them.
+  - Count tokens for the full `tools` parameter, not only the fixed system prompt.
+  - Do not rely on the model asking for missing arguments. Validate inputs in the tool code.
+- **Agentic systems**
+  - The client/server split maps onto our own design question: what runs in our sandbox and what runs elsewhere.
+  - `tool_search` and the MCP connector matter once we have many tools; the context cost of tool definitions is the main scaling problem.
+  - Parallel calls and the loop need explicit handling; the overview does not cover them.
+- **Elisity data platform**
+  - Natural fit: client tools wrapping `athena` queries against the data lake, with our code enforcing read-only access, query limits, and tenant scoping.
+  - Avoid server tools like `web_fetch` or `code_execution` on customer data unless data-handling terms are checked first.
+  - Network/asset data returned in a `tool_result` can contain attacker-controlled strings (hostnames, device names), so injection risk is real. Sanitize and limit what goes back.
 
 ## What this changes
 
-- We should treat tool definitions as a budget line, not as free.
-- We should stop assuming "newer model means fewer clarifying questions" or the reverse, and test it.
-- We should write explicit tool descriptions and system-prompt rules about when to call, since the page confirms they directly drive behavior.
-- Nothing here requires a change of architecture. It confirms what we already do.
+- Not much that is new in practice. It confirms that tool definitions are part of the prompt and cost tokens.
+- It gives a clear vocabulary (client, Anthropic-schema client, server tools) to use in design docs.
+- It suggests we should budget tokens and test steering phrases, rather than assume defaults.
+- It points us to `tool_search` and the MCP connector as things to test when our tool count grows.
 
 ## Verdict
 
-A clear, accurate overview of the tool-use surface, with one genuinely useful table and a good mental model, but little evidence on behavior and nothing on cost at scale, errors, or safety. Read it once, then go to the linked pages for the parts we will actually build on (handling tool calls, tool search, MCP connector).
+A clear, accurate entry point with a useful client-vs-server mental model, but thin on evidence, security, reliability, and real cost. Read it as an index to the deeper pages, and run our own tests before depending on any of the steering or missing-parameter behavior.
 
 **trial**

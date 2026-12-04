@@ -1,7 +1,7 @@
 # Tool use with Claude - Claude Platform Docs
-Source: https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview
+Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 Kind: article
-Fetched: 2026-10-05T04:44:16.528016+00:00
+Fetched: 2026-10-05T04:47:49.113335+00:00
 Tool: urllib
 Research-Target: article 2026-10-05-ai-layers
 Topic: skills_and_context_engineering

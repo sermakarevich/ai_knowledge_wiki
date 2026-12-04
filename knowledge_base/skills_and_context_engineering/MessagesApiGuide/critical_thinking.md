@@ -1,68 +1,69 @@
 > [[index|Wiki]] | [[summary|Summary]] | [[digest|Digest]]
-
 # Critical Analysis: Using the Messages API - Claude Platform Docs
 
-This is a vendor reference page, not an argument. It says how to call one API. So "critical analysis" here means: what does it actually prove, what is new, and what does it leave out.
+This is a reference page, not an argument. It describes how to call the API. So "critical analysis" here means: what does it prove, what does it leave out, and what should we do with it.
 
 ## Claims vs. evidence
 
-| Claim | Evidence given | Strength |
+| Claim | Evidence in the page | Strength |
 |---|---|---|
-| The Messages API is stateless; you resend the full history every turn. | One quote and a two-turn example (input 12 tokens, then 30). | Strong. It is a design fact, and the example shows it. |
-| A mid-conversation `system` message has the same authority as the top-level `system` field. | A plain statement. No test of what happens when the two conflict. | Weak. Stated, not shown. |
-| A late system message does not break the cached prefix. | A statement only. No cache hit numbers, no `usage` fields showing cache reads. | Weak. This is the most useful claim and the least proven. |
-| Prefill with `max_tokens: 1` gives a clean single-letter answer. | One example that returns "C". | Anecdotal. One case, one question. |
-| Images work as base64, url or file. | Two code samples (base64, url) and a described output (1030 input tokens). | Fine for "it works". Says nothing about quality. |
-| Messages API is for custom loops; Managed Agents is for long-running, async work. | A two-row table. | Marketing-level. No cost, latency or limits comparison. |
+| The API is stateless; you resend the full history | One example: 3 turns, 30 input tokens, 309 output tokens | Strong. It is a definition, and the example is consistent with it. |
+| A mid-conversation `system` message keeps cached prefixes valid | One sentence of reasoning: it is appended at the end, so the earlier prefix is unchanged | Plausible and logical, but no cache-hit numbers are shown. The page defers to another guide. |
+| A mid-conversation system message has "the same authority" as the top-level `system` field | Stated only | Weak. No test or example shows how the model weighs it against earlier user turns. |
+| Prefill with `max_tokens: 1` gives a clean multiple-choice answer | One example (answer "C", `stop_reason: max_tokens`) | Anecdotal. A single question proves nothing about reliability. |
+| Refusals return `stop_details` on every model | Stated only | Not demonstrated. No sample refusal payload is shown. |
+| Managed Agents suit long-running, asynchronous work | A two-row comparison table | Marketing-level. No cost, latency or limit figures. |
 
-Small oddities: the main example uses `claude-opus-5-5`, but the prefill example uses `claude-sonnet-4-5`. The page never says whether prefill still works on the newer models listed for system messages.
+In short: the facts are checkable API behaviour, and most are believable. Almost none come with measured data.
 
 ## Genuinely new vs. repackaged
 
-**Repackaged**
-- Statelessness, multi-turn history, basic request/response and vision are long-standing patterns and are the same in other vendors' chat APIs.
-- Prefilling is an older Claude technique, shown here in a mostly unchanged form.
-
-**Genuinely new (as far as this page shows)**
-- A `system` role inside `messages`, after a user turn, on a short list of newer models. The cache-friendliness angle is the real contribution: you can change instructions late without paying to re-read the whole prefix.
-- `stop_details` on refusals, with a policy category, on every model.
-- The `file` image source (Files API) and the pointer to `output_config.task_budget` (an advisory token budget for a loop).
-
-I cannot tell from the digest whether any of these are new compared with earlier docs versions. That needs a docs diff.
+- **Repackaged:** statelessness, the basic request/response shape, token usage fields, image inputs (base64 or URL), and prefill. All are long-standing parts of the API.
+- **Relatively new:**
+  - The `"role": "system"` message inside `messages`, and its cache-friendly design.
+  - The `file` image source through the Files API.
+  - `stop_details` on refusals.
+  - The framing of Messages API versus Managed Agents as two build paths.
+- **Caution on prefill:** the example uses `claude-sonnet-4-5` while the rest of the page uses newer models. The page does not say whether prefill works on the latest models. Anthropic has been moving away from prefill on some models, so this is a gap worth checking in the model-specific docs.
 
 ## Weaknesses and blind spots
-- **No failure modes.** Nothing on rate limits, retries, timeouts, partial responses or streaming. Those are where real systems break.
-- **Cost of statelessness is not discussed.** Resending the full history grows cost and latency each turn. The page does not show how caching, compaction or truncation fit in.
-- **Safety of mid-conversation system messages.** Equal authority to the top-level prompt is a risk if an app lets untrusted text reach that slot (prompt injection). No warning is given.
-- **Thin on placement rules.** The wiki mentions "subject to placement rules" but does not say what they are.
-- **No guidance on choosing.** Messages API vs Managed Agents is a two-line table. No criteria such as data residency, control, price or lock-in.
-- **Vendor-only view.** No comparison with other providers, no benchmarks, no independent evidence.
-- **Image limits missing.** No size caps, image-count caps, or token cost formula, only one sample count.
+
+- **No numbers for the main benefit.** The cache claim is the most valuable one, yet there is no price, hit rate or latency figure.
+- **Statelessness costs are not discussed.** Resending the whole history means input tokens grow every turn. There is no guidance on truncation, summarising or context limits.
+- **Safety of system-role messages is unaddressed.** If an application lets untrusted text reach a system-role message, it gets full system authority. That is a prompt-injection risk, and the page says nothing about it.
+- **Model list is long and fragile.** Eight named models support mid-conversation system messages. The list will go stale, and the page gives no rule for what happens on an unsupported model (error? ignored?).
+- **Placement rules are only hinted at.** "Subject to placement rules" is not explained here.
+- **Thin on errors.** No rate limits, retries, streaming, or error codes. Only the happy path is shown.
+- **Source quality:** the scraped chunk starts with a cookie banner. It is the vendor's own documentation, so it is accurate about its own product but not neutral about Managed Agents versus DIY.
+- **Vision example is minimal.** One illustration, 1030 input tokens, and no guidance on image size, count limits or cost.
 
 ## Applicability
 
-Useful as a quick reference for people who already build on Claude. It is not a design guide. Teams must fill in the production gaps themselves.
+The page is a good quick reference but is not enough to design a system from.
 
 **Relevance to my work**
 - **AI/ML engineering:**
-  - Prefill with `max_tokens: 1` is a cheap way to run classification or multiple-choice judgments. Worth comparing against `jev`, which gives calibrated probabilities, whereas a prefilled letter gives no confidence.
-  - `stop_reason` and `usage` should be logged in every eval run to catch truncation and cost drift.
+  - Statelessness is the basis for any evaluation harness. We can replay or edit synthetic history to test prompts reproducibly.
+  - Prefill with `max_tokens: 1` is a cheap classifier pattern. For labelling, compare it against `jev` or structured outputs, which are more reliable.
+  - Always log `usage` and `stop_reason` per call. They are the cheapest quality and cost signals available.
 - **Agentic systems:**
-  - Statelessness means the harness owns memory. This matches the agent-loop and context-engineering notes in the KB.
-  - The mid-conversation system message is a clean way to inject "new rule from now on" without cache loss in long loops. Needs a real test of cache hit rates.
-  - Task budgets (`output_config.task_budget`) fit unattended loops, but advisory means not enforced; keep our own hard limits.
+  - Mid-conversation system messages fit agent loops well. For example, we can inject "budget low" or "switch to review mode" without breaking the cache.
+  - The Messages API versus Managed Agents split matches our own build-or-buy question for `af` and Temporal-based workers. Our own loop gives control. Managed Agents may reduce the infrastructure we maintain.
+  - Treat `stop_reason: refusal` as a branch in the loop, not an error.
 - **Elisity data platform:**
-  - Image input could read network diagrams or dashboard screenshots, but customer data would leave our environment. Check data-handling rules first.
-  - Treat any text from the data lake or customer assets as untrusted. Do not place it in a system-role message.
-  - For long unattended jobs (e.g. scheduled analysis over Athena results), compare the custom loop to Managed Agents on cost and auditability.
+  - For Athena-backed analysis assistants, the full history includes tool results, which can be large. We need our own history trimming.
+  - Never route data-lake content (device names, log text) into system-role messages. Keep it in user or tool turns to limit injection risk.
+  - Image input could help with network-topology screenshots, but the page gives no accuracy data, so it needs testing on our own samples.
 
 ## What this changes
-- Small: we can move changing instructions out of the top-level prompt and into late system messages to protect the cache.
-- Small: log `stop_details` on refusals instead of treating them as generic failures.
-- Nothing changes in how we think about agent design. The page does not cover that.
+
+- We should use mid-conversation system messages for controller instructions in long agent runs, after verifying cache hits on our own traffic.
+- We should add a small check that the target model supports system-role messages, and fall back to appending text to the last user turn if it does not.
+- We should not rely on prefill for new work without confirming support on the chosen model.
+- We should record token usage per turn to see how much statelessness actually costs us.
 
 ## Verdict
 
-A clear, accurate but shallow reference. Its one new idea (late system messages that keep the cache) is promising but unproven on the page. Worth a short test with measured cache-read tokens, not a change in architecture.
+A clear, accurate, short reference for the basics, with one genuinely useful newer feature (cache-safe system messages). It offers little evidence, no failure modes, and no security discussion, so it should inform design but not replace testing. Read it once, then validate the cache and model-support claims with a quick experiment.
 
 **trial**

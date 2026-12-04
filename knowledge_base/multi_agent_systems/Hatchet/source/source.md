@@ -2,14 +2,14 @@ PDF: https://github.com/hatchet-dev/hatchet
 # hatchet-dev/hatchet
 Source: https://github.com/hatchet-dev/hatchet
 Kind: repo
-Fetched: 2026-10-10T04:45:23.678929+00:00
+Fetched: 2026-10-08T10:47:24.949098+00:00
 Tool: git-clone
-Research-Target: ~/ai/knowledge/research_topics/multi_agent_systems/research/2026-10-10
+Research-Target: ~/ai/knowledge/research_topics/multi_agent_systems/research/agentic_factories_survey_202610
 Topic: multi_agent_systems
 
 # hatchet-dev/hatchet
 
-Commit: bd16213b120e99554b3da58332545820f66dd525
+Commit: ab8427170f92084943185a81f8342d760c301092
 
 ## README
 
@@ -364,32 +364,33 @@ require (
 - .tool-versions (~1 lines)
 - AGENTS.md (~30 lines)
 - AI_POLICY.md (~25 lines)
-- api/ (dir, 230 files, ~35347 lines)
-- api-contracts/ (dir, 59 files, ~14449 lines)
+- api/ (dir, 230 files, ~35043 lines)
+- api-contracts/ (dir, 59 files, ~14290 lines)
 - assets/ (dir, 2 files, ~12 lines)
 - build/ (dir, 13 files, ~461 lines)
 - Caddyfile (~17 lines)
 - CHANGELOG.md (~2653 lines)
 - cliff.toml (~88 lines)
-- cmd/ (dir, 409 files, ~66464 lines)
+- cmd/ (dir, 403 files, ~65233 lines)
 - commitlint.config.js (~25 lines)
 - contributing/ (dir, 1 files, ~22 lines)
 - CONTRIBUTING.md (~190 lines)
 - docker-compose.infra.yml (~51 lines)
 - docker-compose.release.yml (~71 lines)
 - docker-compose.yml (~62 lines)
-- examples/ (dir, 592 files, ~33934 lines)
-- frontend/ (dir, 941 files, ~179653 lines)
+- examples/ (dir, 586 files, ~33690 lines)
+- frontend/ (dir, 940 files, ~179349 lines)
 - go.mod (~290 lines)
 - go.sum (~699 lines)
 - hack/ (dir, 78 files, ~8590 lines)
-- internal/ (dir, 247 files, ~74893 lines)
+- internal/ (dir, 246 files, ~74660 lines)
 - LICENSE (~21 lines)
 - nodemon.api.json (~6 lines)
 - nodemon.engine.json (~6 lines)
-- pkg/ (dir, 486 files, ~208218 lines)
+- pkg/ (dir, 485 files, ~206856 lines)
 - README.md (~152 lines)
-- sdks/ (dir, 1947 files, ~344871 lines)
+- sdks/ (dir, 1936 files, ~342845 lines)
 - SECURITY.md (~21 lines)
-- sql/ (dir, 5 files, ~6765 lines)
+- sql/ (dir, 5 files, ~6741 lines)
 - Taskfile.yaml (~465 lines)
+

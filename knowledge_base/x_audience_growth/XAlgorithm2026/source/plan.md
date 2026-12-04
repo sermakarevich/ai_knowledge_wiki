@@ -1,9 +1,9 @@
-# Plan — The X Algorithm in 2026: What xAI Just Open-Sourced, and How to Actually Grow on X | Postory
+# Plan — X Algorithm 2026: Every Question Answered From the Source Code | Tereza Tizkova
 
-Source: https://postory.io/blog/x-algorithm-2026
-Type: Article
+Source: https://www.terezatizkova.com/writing/x-algorithm
+Research dir: ~/ai/knowledge/research/XAlgorithm2026
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|
-| 01-see-how-your-account-scores-on-those-signals | 01-see-how-your-account-scores-on-those-signals.md | Covers the X audit hook plus the 2026 Grok-1 ranker, scoring signals, and growth playbook. |
-| 02-what-should-you-stop-doing-immediately | 02-what-should-you-stop-doing-immediately.md | Covers reach-killing behaviors to stop under the 2026 X algorithm. |
+| 01-what-actually-matters-for-reach-likes-followers | 01-what-actually-matters-for-reach.md | Covers what drives reach per the ranking formula (predicted-engagement weights, not follower/like counts). |
+| 02-do-threads-count-as-multiple-posts-do-they-dilut | 02-do-threads-count-as-multiple-posts.md | Covers whether threads count as multiple posts and dilute reach. |

@@ -1,25 +1,23 @@
 # Plan — hatchet-dev/hatchet (Codebase)
 
 Source: https://github.com/hatchet-dev/hatchet
-Kind: repo → Type: Codebase
-
-Codebase track: one wiki page per macro component, overview first, ordered by structural importance.
+Research dir: ~/ai/knowledge/research/Hatchet
 
 | Chunk slug | Planned wiki page | Covers |
 |---|---|---|
-| 01-overview | 01-overview.md | Repo purpose, orchestration engine for tasks/agents/workflows, top-level layout |
-| 13-pkg | 02-pkg.md | Core `pkg/` libraries — runtime, queueing, scheduling building blocks |
-| 12-internal | 03-internal.md | `internal/` server internals and service implementations |
-| 05-api | 04-api.md | `api/` generated server surface and REST handlers |
-| 06-api-contracts | 05-api-contracts.md | `api-contracts/` shared API schemas and contracts |
-| 07-cmd | 06-cmd.md | `cmd/` service entrypoints, CLI, and runnable binaries |
-| 15-sql | 07-sql.md | `sql/` Postgres durability schema and migrations |
-| 14-sdks | 08-sdks.md | `sdks/` Python/TypeScript/Go/Ruby worker clients |
-| 10-frontend | 09-frontend.md | `frontend/` real-time monitoring UI and dashboards |
-| 09-examples | 10-examples.md | `examples/` end-to-end workflow and agent demos |
-| 11-hack | 11-hack.md | `hack/` dev scripts and local tooling |
-| 04-github | 12-github.md | `.github/` CI workflows, templates, repo automation |
-| 02-claude | 13-claude.md | `.claude/` agent configuration and assistant rules |
-| 03-cursor | 14-cursor.md | `.cursor/` editor configuration and assistant rules |
-| 08-contributing | 15-contributing.md | `contributing/` contribution guide entry point |
-| 16-top-level-files | 16-top-level-files.md | Root config, Docker/Taskfile builds, license, changelog |
+| 01-overview | 01-overview.md | Repo purpose and positioning: orchestration engine for background tasks, agents, durable workflows |
+| 02-claude | 02-claude.md | .claude agent scaffolding and repo assistant configuration |
+| 03-cursor | 03-cursor.md | .cursor rules and editor configuration |
+| 04-github | 04-github.md | .github CI workflows, issue templates, and repo automation |
+| 05-api | 05-api.md | api service surface and HTTP/gRPC endpoints |
+| 06-api-contracts | 06-api-contracts.md | api-contracts schema and versioned contract definitions |
+| 07-cmd | 07-cmd.md | cmd binaries, CLI entrypoints, and server commands |
+| 08-contributing | 08-contributing.md | Contributing guide and development workflow |
+| 09-examples | 09-examples.md | examples showing task, workflow, and agent usage patterns |
+| 10-frontend | 10-frontend.md | frontend dashboard app and operator UI |
+| 11-hack | 11-hack.md | hack dev scripts and local tooling |
+| 12-internal | 12-internal.md | internal engine services: scheduling, dispatch, workers |
+| 13-pkg | 13-pkg.md | pkg shared Go libraries used across services |
+| 14-sdks | 14-sdks.md | sdks for TypeScript, Python, and Go clients |
+| 15-sql | 15-sql.md | sql schema, migrations, and persistence layer |
+| 16-top-level-files | 16-top-level-files.md | Root build, Docker, and repo-level configuration files |

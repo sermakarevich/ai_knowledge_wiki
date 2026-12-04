@@ -4,128 +4,123 @@
 
 ## What is this about?
 
-Hatchet is an open-source engine for running work behind the scenes.
+Hatchet is a system for running work in the background.
 
-Think of every app as having two kinds of work: what the user sees
-right away, and what has to happen quietly in the background — sending
-emails, processing uploads, charging a card, running an AI agent.
+Most apps do two kinds of work. There is the fast kind: show a page,
+save a form, answer a click. Then there is the slow kind: send a batch
+of emails, process an upload, run an AI agent, retry a failed payment,
+run a nightly report. Hatchet handles the slow kind.
 
-Hatchet manages that second kind. You tell it what the job is, and it
-queues the job, hands it to a worker, retries it if it fails, remembers
-what happened, and shows you all of it on a dashboard.
+You describe your background work in code using one of four languages:
+Python, TypeScript, Go, or Ruby. You run small programs called workers
+that wait for jobs. Hatchet decides which worker gets which job, retries
+failures, and shows you what is happening in a web dashboard.
 
-It works with code written in Python, TypeScript, Go, and Ruby. You can
-use it as a hosted cloud service or run it yourself on your own servers.
-Local development starts with one command through its command-line tool
-plus Docker.
-
-Under the covers it is a big Go project with a web API, a Postgres
-database for memory, four language libraries for developers, a React
-dashboard, and lots of examples and automation.
+You can use it two ways: pay for the hosted Hatchet Cloud, or run it
+yourself on your own servers with Docker.
 
 ## Why does it matter?
 
-Background work is where apps most often break.
+Background work looks easy until it breaks at 3 a.m.
 
-Without a tool like Hatchet, a failed payment retry, a crashed AI task,
-or a lost upload means writing custom recovery code over and over —
-and hoping you notice failures in time.
+Computers crash mid-job. A partner API goes down. One customer floods
+you with jobs and starves everyone else. A job runs twice and charges
+a card twice. Nobody can tell which step failed or why.
 
-Hatchet matters because it makes background work reliable by default:
+Hatchet exists to make this boring and safe:
 
-- Jobs survive crashes and restarts instead of disappearing.
-- Failures retry automatically instead of needing manual fixes.
-- Every run keeps a history, so you can debug what actually happened.
-- Live monitoring, alerts, and logs come built in.
-- It scales sideways by adding more workers when load grows.
+- If a worker crashes mid-job, the job is not lost. It can resume or retry.
+- If a job fails, it retries automatically, waiting longer between tries.
+- If one customer is heavy, limits and fair sharing keep others moving.
+- If something goes wrong, logs, alerts, and a live dashboard show where.
+- If you self-host, you mostly need Postgres, a database many teams
+  already run, instead of a pile of special infrastructure.
 
-Its standout choice is using Postgres — an ordinary, well-understood
-database — as the memory layer for both running jobs and observing them.
-That makes self-hosting much simpler than systems that need a cluster
-of special-purpose services. The trade-off is higher resource cost than
-lighter queues like Redis or RabbitMQ, but with stronger guarantees.
-
-It is built for systems where correctness, reliability, scale, and
-visibility are not optional.
+In short: fewer lost jobs, fewer double-charges, fewer midnight pages,
+and answers when things do go wrong.
 
 ## How does it work?
 
-In everyday terms, Hatchet works like a post office with tracking.
+The flow has five steps, in plain terms:
 
-1. **You drop off a letter.** Your app pushes an event, such as
-   "new signup" or "run this AI workflow," through a library or API.
-2. **It gets sorted and queued.** The engine records the request in
-   Postgres, decides which queue it belongs to, and applies rules such
-   as schedule, priority, rate limits, or which worker is allowed to take it.
-3. **A worker picks it up.** A worker — just your code running somewhere —
-   registers what jobs it can do, says "I am alive" with regular
-   heartbeats, and receives tasks over a fast messaging channel.
-4. **It runs with a safety net.** If a step fails, Hatchet retries it,
-   enforces timeouts, and routes failures to alerts in Slack or email.
-5. **Everything is written down.** Each run, step, log line, and status
-   change is stored, so the dashboard, command-line tool, and API can
-   show progress, replay runs, or cancel them.
+1. You write a task. A task is just a function: "when X happens, do Y."
+   You also say how it starts: on an event (a signup happened), on a
+   schedule (every night at 2 a.m.), at a future time, or via a webhook
+   (another service calls a URL).
 
-Behind that simple story are a few moving parts: a web API that checks
-who you are and what you may see, an engine of background services that
-schedule and dispatch work, a set of fixed API shapes so all four
-language libraries agree, and small rule expressions that let tenants
-customize routing and concurrency safely.
+2. You start workers. A worker is a program you run that says: "I can
+   do these tasks, and I have this much room." That "room" is measured
+   in slots, so a small machine takes less work than a big one.
 
-Long-running AI work gets extra help: tasks can sleep, wait for outside
-events, branch into child tasks, and resume without losing their place.
+3. Something triggers work. Your app pushes an event like
+   "user:created", or the clock hits a cron time, or a webhook arrives.
+   Hatchet writes that down in Postgres first, so nothing is lost even
+   if everything restarts.
+
+4. The scheduler hands out jobs. It looks at who is free, who is allowed
+   (labels match skills to workers), who is over their limit (rate
+   limits, per-customer caps), and who is most urgent (priority). Then it
+   sends the job to a worker over a fast internal channel.
+
+5. The worker reports back. It says started, finished, or failed.
+   On failure, Hatchet retries with growing delays. Long jobs can pause
+   on purpose: sleep for an hour, wait for a human approval click, then
+   pick up exactly where they stopped. That pause-and-resume trick is
+   called a durable task.
+
+Around this core sit three helpers: a web API that checks who you are
+and what you may see, a dashboard and command-line tool for watching
+and managing runs, and the database layer that keeps the record of
+everything.
 
 ## Where can this be used?
 
-Anywhere work must happen reliably outside a single web request:
+Anywhere slow, repeated, or fragile work lives:
 
-- **Web apps:** welcome emails, image or video processing, report
-  generation, webhook delivery, subscription billing retries.
-- **AI products:** chat agents, multi-step reasoning loops, teams of
-  specialist agents coordinated by one boss task, tool calls that wait
-  for model or human input and then continue.
-- **Data pipelines:** scheduled imports, fan-out jobs that split one
-  event into hundreds of parallel tasks, nightly cleanups with cron rules.
-- **Operations:** rate-limited calls to outside APIs, priority lanes for
-  paying customers, affinity rules that send GPU jobs to GPU machines.
-- **Platform teams:** self-hosted job infrastructure with audit history,
-  per-team access roles, and one dashboard for every workflow and worker.
-
-If the job is quick, rare, and losing it would not matter, a simpler
-queue may be enough. Hatchet pays off when jobs are many, long-lived,
-valuable, or must be explained afterwards.
+- Web app chores: welcome emails, image or video processing, exports,
+  password-reset and notification delivery.
+- Recurring jobs: nightly billing, daily reports, cleanup scripts, cron
+  replacements you can watch and retry from a UI.
+- AI features: agents that loop (think, act, check), fan-out work to
+  specialist sub-tasks, retrieval pipelines (ingest, chunk, embed,
+  answer), and flows that pause for human approval.
+- Data pipelines: multi-step jobs where step B needs step A's output,
+  with branching and skipping when data is missing.
+- Event-driven systems: one event fans out to many listeners across
+  services, instead of tangled direct calls.
+- Webhook receivers: accept calls from Stripe, GitHub, or Shopify and
+  process them reliably with retries.
+- Multi-team products: separate customers or teams into tenants with
+  their own users, roles, and visibility rules.
 
 ## Conclusions & takeaways
 
-Hatchet turns "hope the background job worked" into something you can
-see, retry, and trust.
-
-The big ideas to remember are: describe jobs in the language you already
-use, let the engine handle queuing and recovery, keep every run's
-history in Postgres, and watch it all from one place.
-
-For builders, that means less custom plumbing for retries, schedules,
-and alerts, and more time on the actual product. For operators, it means
-one self-hostable system instead of a patchwork of queues, cron tools,
-and log scrapers.
-
-The cost is real — running a durable engine takes more resources and
-learning than a bare queue — but for AI agents and business-critical
-workflows, the reliability and visibility are the point.
+- Hatchet is a background-work manager: you bring the functions, it
+  brings delivery, retries, scheduling, and visibility.
+- Its headline trick is durability: long jobs survive crashes and can
+  sleep or wait for events, then resume.
+- Fairness is built in: priorities, rate limits, concurrency caps, and
+  worker slots stop one tenant or task from hogging everything.
+- It speaks four SDK languages and runs hosted or self-hosted, with
+  Postgres as the main record-keeper.
+- Operations come first: live dashboard, logs, alerts, metrics, and a
+  CLI with both human-friendly screens and JSON output.
+- The tradeoff is scope: for one tiny script on one machine it is
+  overkill; it pays off when jobs matter, multiply, or must not be lost.
 
 ## Jargon decoder
 
-| Term | What it means in plain language |
-| ---- | ------------------------------- |
-| Workflow / task | A recipe (workflow) made of individual jobs (tasks) that run in order or in parallel. |
-| Worker | Your program running somewhere, waiting to pick up jobs Hatchet sends it. |
-| Queue | A waiting line where jobs sit until a suitable worker is free. |
-| Retry | Trying a failed job again automatically, with pauses between attempts. |
-| Durable execution | A job that remembers where it stopped, so it can resume after a crash or a long wait. |
-| Event | A signal like "order placed" that triggers one or more jobs. |
-| Cron / schedule | A timetable rule, such as "every night at midnight," that starts jobs on its own. |
-| Rate limit | A speed cap, such as "at most 10 calls per second," that protects outside services. |
-| Tenant | One customer or team sharing the system, kept separate from the others. |
-| RBAC (roles) | Permission levels — owner, admin, member, viewer — that decide who can see or change things. |
-| Postgres durability layer | Using a trusted database as the system's memory, so no job history is lost. |
-| Observability | Dashboards, logs, and alerts that show what ran, what failed, and why. |
+| Term | What it really means |
+|---|---|
+| Workflow | A named bundle of steps that run in order or as a graph |
+| Task / step | One unit of work, usually a single function run |
+| Worker | A program you run that picks up tasks and executes them |
+| Event trigger | Starting work because something happened, e.g. a signup |
+| Cron / scheduled run | Starting work by the clock, now or at a future time |
+| Retry with backoff | Trying a failed job again, waiting longer after each failure |
+| DAG | A recipe where steps depend on each other, with no loops |
+| Durable task | A long job that can pause, survive a crash, and resume |
+| Rate limit / concurrency | Rules that cap how much runs at once, per API or per customer |
+| Queue / scheduler | The waiting line plus the dispatcher that hands jobs to workers |
+| Tenant | One customer or team kept separate, with its own users and roles |
+| Observability | Logs, metrics, alerts, and dashboards that show what happened |

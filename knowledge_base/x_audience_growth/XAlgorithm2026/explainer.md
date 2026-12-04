@@ -1,140 +1,150 @@
 > [[index|Wiki]] | [[summary|Summary]] | [[digest|Digest]]
-# The X Algorithm in 2026: What xAI Just Open-Sourced, and How to Actually Grow on X | Postory — In Plain Language
-
+# X Algorithm 2026: Every Question Answered From the Source Code | Tereza Tizkova | Tereza Tizkova — In Plain Language
 ## What is this about?
 
-In plain terms, this is a guide to how posts get picked for your X feed in 2026.
+This is a plain-language guide to how posts get picked for the X For You feed in 2026.
 
-In May 2026, xAI published a large chunk of the code behind the For You feed.
-That code shows one smart system now decides what you see, instead of many
-hand-tuned rules like in the older 2023 version.
+The core idea is simple: reach is not a prize for having many followers, likes, or impressions.
 
-Think of it like this: every time you open X, the system gathers hundreds
-of possible posts, then asks one question about each one — "what is this
-person likely to do with it?" It guesses the odds of about 15 actions:
-follow the author, reply, repost, like, share, click the profile, open
-the photo, watch the video, ignore it, block it, and so on.
+Those counts do not appear in the ranking formula at all.
 
-Each guess gets a score. Strong actions count more than weak ones.
-The posts with the highest total score win a place in your feed.
+Instead, every post gets a personal score for every viewer: how likely is this specific person to engage with this specific post?
 
-The same release also added automatic quality and safety checks.
-Every post passes through filters that judge whether it looks like
-a strong original post, spam, or something unsafe — before it can spread.
+The system predicts many kinds of engagement — reply, bookmark, like, report, and more — and adds them up into one number.
+
+Posts with the highest numbers win the feed.
+
+Two follow-up questions are answered in the same guide: does posting a lot hurt you, and do threads count as many posts?
 
 ## Why does it matter?
 
-It matters because the rules for growing on X have changed, and old
-advice can now hurt you.
+Because most advice about growing on X is backwards.
 
-Not all engagement is equal anymore. A follow from the feed counts
-far more than a like. A thoughtful reply the author responds to counts
-far more than a dozen quick likes. Likes alone sit near the bottom.
+People chase likes, post at magic hours, or worry about follower counts.
 
-Small accounts face a steeper climb by design. If you have fewer than
-1,000 followers, your replies get extra spam screening, and you miss
-out on a badge that shows "people you follow replied to this."
-That gap is built into the system, not bad luck.
+None of those directly move the score.
 
-Old tricks from 2023 mostly stop working: posting five times in one hour,
-spamming short replies everywhere, joining like-for-like pods, reposting
-your own post all day, chasing likes, or avoiding links out of fear.
-Each of those hits a specific filter or simply gets ignored now.
+What moves the score is starting conversations that the author keeps alive.
 
-If you create content, run a brand, or just want your posts seen, you need
-the new playbook: fewer but better posts, real conversations, and content
-that earns follows and shares — not just taps on the heart.
+A single reply that gets an author reply-back is worth about 150 likes in ranking power.
+
+A plain reply or a quote tweet is worth about 27 likes.
+
+A bookmark or a long read is worth about 20 likes.
+
+A plain repost without comment is worth only about 2 likes.
+
+On the negative side, one mute, block, or "show less" wipes out roughly 148 likes, and one report wipes out roughly 738 likes.
+
+So mattering means: write things people reply to, bookmark, and stick with — and reply back fast.
 
 ## How does it work?
 
-Imagine the feed as a contest in four steps.
+Think of it as a prediction machine plus a scorecard.
 
-Step 1: Gather candidates. The system pulls recent posts from people you
-follow, plus posts from outside your circle that look similar to things
-you liked before.
+Step 1: Predict.
 
-Step 2: Predict what you will do. One prediction model gives each post
-about 15 probabilities — how likely you are to follow, reply, repost,
-share by message, copy the link, click the profile, watch the video,
-like it, or mark it as not interesting, block, or report.
+For each viewer and each post, a neural network (a parallel MaskNet model) guesses probabilities between 0 and 1.
 
-Step 3: Add up the score. Each probability is multiplied by its importance
-and added together. Following the author counts the most because it is
-rare. Replies, reposts, shares, and profile clicks sit in the middle.
-Likes count the least among the positive signals. Predicted complaints
-subtract from the score.
+Example: "This developer has a 5% chance to reply, a 1% chance to reply and get an author reply, a 40% chance to like, and a 2% chance to bookmark."
 
-Step 4: Apply gates and penalties. Even a high-scoring post can be held
-back. Very short videos earn nothing on the video-quality signal. Posts
-judged low-quality by the "banger" screen fall away. Unsafe posts are
-dropped quietly or kept only among followers. New posts start under a
-"prove you are safe" hold for the first few minutes. If one author already
-appears in your session, their next posts are pushed down sharply.
-Out-of-network posts get a small handicap.
+A different viewer gets completely different numbers for the same post.
 
-Two details matter a lot. Replies are judged on a 0-to-3 quality scale —
-short "this" or emoji-only replies score near zero, while replies the
-author likes or answers score high. And everyone only sees a post once:
-a filter remembers who already saw it, so reposting the same thing for
-hours reaches almost nobody new.
+Step 2: Weight and add.
 
-One caution: the published code shows the order of importance, but not
-the exact numbers. Viral claims like "one reply equals 150 likes" are
-outside estimates, not official values from the release.
+Each guess is multiplied by a fixed weight and summed:
+
+score = sum(weight x probability)
+
+The weights are set in config, not learned.
+
+The worked example from the source makes this concrete:
+
+(13.5 x 0.05) + (75 x 0.01) + (0.5 x 0.40) + (10 x 0.02) = 1.825.
+
+Notice the tiny 1% chance of an author-replied reply contributes 0.75, while the huge 40% chance of a like contributes only 0.20.
+
+Small high-weight signals beat big low-weight signals.
+
+Step 3: Speed up or fade out.
+
+The system watches the last 30 minutes closely.
+
+Lots of replies, reposts, and likes in 30 minutes pushes the score up, which brings more viewers, which brings more engagement.
+
+That is the velocity loop: fast start leads to wider spread.
+
+At the same time, posts get older and fade.
+
+The realtime index covers roughly the last 7 days, but meaningful push is mostly gone within about a day.
+
+Posting when repliers are asleep wastes the 30-minute window.
+
+Step 4: Avoid crowding yourself out.
+
+If several of your posts land in the same feed batch, each extra one is halved: the first keeps 100%, the second drops to 50%, the third to 25%, and it stays at 25% after that.
+
+So a fourth post needs about 4x the engagement to rank equally.
+
+Posts 15–20 minutes apart almost always compete; posts 4+ hours apart usually do not.
+
+Step 5: Threads get special treatment.
+
+A thread counts as one content unit, not many posts.
+
+You can post thread tweets back-to-back without them penalizing each other.
+
+The catch: if later tweets flop compared to the first, the whole thread can be pulled down.
+
+So put the best value in the first 2–3 tweets, and make each one strong enough to earn replies on its own.
 
 ## Where can this be used?
 
-For everyday posters: post 3 to 5 solid posts a day, spread out across
-the day instead of all at once. Answer replies on your own posts in the
-first hour, because your engagement lifts those replies.
+For everyday posting: post only when you can stay and reply for 30–60 minutes afterward.
 
-For small accounts trying to grow: leave 5 to 10 thoughtful replies a day
-on bigger accounts in your topic. Add something useful so the author is
-likely to respond. Avoid mass drive-by replies — they trigger the extra
-screen for accounts under 1,000 followers.
+That captures both the velocity window and the big +75 author-reply bonus.
 
-For video makers: publish at least one video a week that is long enough
-to count for the quality-view signal. Very short clips earn zero there,
-so do not cut everything down to a few seconds.
+For timing: forget "morning vs. evening" rules.
 
-For brands and creators: treat your bio as part of the post. A clear,
-specific bio turns curiosity clicks into follows, and follows are the
-top signal. Track follows, replies, message shares, link copies, and
-profile clicks — not likes.
+Ask instead: when are the people who reply to me scrolling?
 
-For everyone: you can include links without fear. The code has no
-automatic link penalty, and clicks count as a positive. If a link post
-flops, the post itself likely did not earn attention.
+For volume: 3–4 posts a day is fine as a mix — one substantial post plus a few replies and takes.
 
-What not to do anywhere: do not burst-post, do not run pods, do not
-spam replies, and do not repost yourself within hours expecting new reach.
+Do not drop 3–4 big announcements on the same day; they eat each other.
+
+For format choice: prefer a quote tweet with your take over a plain repost.
+
+At equal odds, the quote tweet carries about 13x more ranking impact because it creates a new place to reply and discuss.
+
+For threads: use them for connected ideas, front-load the value, and never bury the payoff in tweet 7.
 
 ## Conclusions & takeaways
 
-The 2026 feed rewards depth over volume.
+Reach is earned per viewer, per post, from predicted conversation — not from follower or like totals.
 
-Post less often, but make each post worth following for. Start real
-conversations that earn replies, reposts, shares, and profile visits.
-Make your bio and pinned post turn visitors into followers.
+Conversation-creating signals outweigh passive signals by 20x to 150x.
 
-If you are small, patience plus quality beats shortcuts. A few strong
-replies that get noticed beat fifty throwaway ones that get flagged.
+Speed matters: the first 30–60 minutes decide whether a post compounds or fades.
 
-Stop measuring success in likes. Likes are the weakest cheer. Follows,
-author-answered replies, shares, and clicks are what actually move
-a post up the ranking.
+Volume self-cannibalizes through halving, so space posts and mix heavy and light ones.
+
+Threads escape the volume penalty but live or die on their opening tweets.
+
+And negatives are brutal: avoid anything that earns mutes, blocks, or reports.
+
+Write to be replied to, bookmarked, and stayed with — then reply back quickly.
 
 ## Jargon decoder
 
 | Term | What it means in plain language |
 |---|---|
-| For You feed | The main X feed that mixes posts from people you follow with suggested posts |
-| Ranker / Phoenix Ranker | The prediction system that scores each post by what you will likely do with it |
-| Engagement signal | Any action you might take — follow, reply, share, click, like, block — used as a clue |
-| Follow-from-feed | When someone follows you right from seeing your post; the strongest positive clue |
-| Author-engaged reply | A reply the post author likes or answers; counts much more than an ignored reply |
-| Banger screen | An automatic quality check that scores each post 0 to 1; below 0.4 it is treated as filler |
-| Video Quality View (VQV) | Credit for a video view, only given if the video is longer than a minimum length |
-| Spam screen / VLM screen | An automatic check that looks at posts and replies for spam, with stricter review under 1,000 followers |
-| Safety hold / MediumRisk | A temporary caution label every new post starts with until it is cleared as safe |
-| Diversity decay | A rule that pushes down an author's second and third posts in the same session |
+| Heavy ranker | The main scoring step that ranks candidate posts for your For You feed. |
+| Predicted probability | The system's guess (0 to 1) that you will do something, like reply or bookmark. |
+| Weight | A fixed multiplier that says how much each action is worth; replies weigh far more than likes. |
+| Score | The final number: all weights times probabilities added up; higher wins. |
+| MaskNet | The type of neural network used to make the per-viewer predictions. |
+| Velocity window | The roughly 30-minute period after posting when fast engagement boosts spread. |
+| Time decay | The fade applied as a post ages; old posts score lower even with good engagement. |
+| Author-diversity decay | The halving rule (100 to 50 to 25) for multiple posts from the same author in one batch. |
+| Earlybird | The realtime index of recent posts (about the last 7 days) that feeds ranking. |
+| Quote tweet vs. repost | A repost shares as-is (low weight); a quote tweet adds your comment and acts like a reply (high weight). |
