@@ -1,0 +1,37 @@
+---
+type: Retrieval Prompts
+last_reviewed: null
+review_count: 0
+---
+> [[index|Wiki]] | [[summary|Summary]] | [[digest|Digest]]
+# Retrieval Practice: TimeTravelContainer: A Live Forking Sandbox for Stateful Agent Exploration
+### Q1. What is TimeTravelContainer (TTC), who built it, and what motivating demand does the abstract state?
+> [!tip]- Answer
+> TTC is a live-forking sandbox for stateful agent exploration by Zizheng Guo, Yanqing Zhang, Nathaniel Pinckney, Cunxi Yu, and Brucek Khailany at NVIDIA Corporation. It targets LLM agents driving stateful tools such as interactive shells, design environments, and simulation engines. The partial abstract says the hosting sandbox must support instant cloning, cheap branching, and transparent continuation, though the chunk truncates mid-sentence. See [[wiki/01-overview-live-forking-sandbox|Overview: TimeTravelContainer, a live-forking sandbox]].
+### Q2. What does "stateful exploration" mean for agents, and why does cloning cost control which algorithms work?
+> [!tip]- Answer
+> Stateful exploration means cloning a live tool session, trying alternative actions in parallel, and rolling back without losing work. It is the primitive behind tree search, Monte Carlo rollouts, and speculative execution. Because those methods live or die by the cost of creating and managing alternative states, slow or memory-hungry cloning forces agents to explore sequentially or attempt fewer alternatives. See [[wiki/02-problem-cloning-stateful-sessions|The problem: cloning live stateful tool sessions is too slow]].
+### Q3. Why are today's cloning paths — relaunch, microVM snapshots, and kernel modules — impractical for interactive agent use?
+> [!tip]- Answer
+> Relaunching from scratch or checkpointing to disk discards or serializes in-memory state and is prohibitively slow for interactive loops. MicroVM platforms such as AgentENV, CubeSandbox, and forkd serialize the full guest memory image to storage, which fails when tools hold tens of gigabytes of resident RAM. Kernel approaches like TClone and DeltaBox are faster but need custom modules or privileges, blocking deployment on shared farms, laptops, and edge devices. See [[wiki/02-problem-cloning-stateful-sessions|The problem: cloning live stateful tool sessions is too slow]].
+### Q4. According to TABLE I, which four properties does only TTC satisfy at once, and how do the main families fall short?
+> [!tip]- Answer
+> TABLE I scores 12 platforms on live fork support, in-memory CoW, unmodified kernel, and unprivileged operation, with only TTC scoring yes on all four. Docker-like systems and gVisor lack live fork and in-memory CoW; AgentENV, CubeSandbox, and forkd fork live but without in-memory CoW and need kernel or privilege changes. TClone and DeltaBox add in-memory CoW yet still need kernel changes and privileges, while FEC forks only the filesystem, not live process state. See [[wiki/03-design-comparison-of-agent-sandboxes|Comparison of Agent Sandboxes (TABLE I)]].
+### Q5. Why are plain Unix fork() and CRIU each insufficient, and what foundation does TTC use instead?
+> [!tip]- Answer
+> Plain fork() is near-instant via copy-on-write but duplicates only the calling thread, drops other threads, and does not preserve PIDs, parent–child relations, or container-local descriptors such as sockets and pseudo-terminals, so multithreaded tools can crash or deadlock. CRIU captures the full process tree but writes the whole memory image to disk, needs elevated restore privileges, and gives the copy fully private pages with no sharing. TTC instead builds on gVisor's userspace kernel Sentry, which holds all OS state in its own memory so fork, pause, dehydrate, and migration become unprivileged in-memory operations invisible to the unmodified tool binary. See [[wiki/03-design-comparison-of-agent-sandboxes|Comparison of Agent Sandboxes (TABLE I)]].
+### Q6. How do TTC's copy-on-write memory and filesystem keep branch cost proportional to divergence?
+> [!tip]- Answer
+> Memory pages and files are shared across branches by reference, with a branch-local copy created only on first write. For memory, pages are marked copy-on-write so the MMU faults once per changed 4 KiB page and hardware handles later accesses; for files, Sentry intercepts I/O and uses host reflinks where available or whole-file copy otherwise. No FUSE module or kernel driver is needed because Sentry already mediates all guest I/O. See [[wiki/04-implementation-cow-memory-filesystem-network|Implementation: CoW Memory, Filesystem, and Resource Management]].
+### Q7. How does TTC manage idle branches and run across machines and operating systems?
+> [!tip]- Answer
+> Pause stops threads and releases CPU while keeping memory resident for instant resume during short idles such as waiting for LLM inference. Dehydrate writes only private diverged pages to storage and releases physical memory for cold branches, then rehydrates on demand with background loading while preserving CoW sharing. TTC is portable via seccomp on Linux, Hypervisor.framework on Apple Silicon, and WSL 2 on Windows, and supports remote fork and migration with lazy 1 MiB chunk and file-delta transfer so cost follows touched pages. See [[wiki/04-implementation-cow-memory-filesystem-network|Implementation: CoW Memory, Filesystem, and Resource Management]].
+### Q8. What do the MAGE/Innovus results show for cloning latency and memory across branches?
+> [!tip]- Answer
+> On Ariane133 TTC cuts cloning from 86.5 s to 1.03 s for an 84.1x speedup, and on BlackParrot from 185.7 s to 3.01 s for 61.8x, because fork cost follows metadata rather than resident size. With six branches TTC saves 70% of memory at fork on Ariane133 and 72% on BlackParrot, retaining 56% and 34% savings after full divergence. The savings come from sharing read-only netlist, library, and routing state that predates the fork. See [[wiki/05-evaluation-benchmark-designs-mage|Evaluation Benchmark Designs and MAGE/Innovus Results]].
+### Q9. What end-to-end gains does TTC deliver on the EvoDRC/KLayout flow, and when are they transformative?
+> [!tip]- Answer
+> On small DAC26 blocks TTC gives steady gains of about 1.8–2.3x for one call and 1.7–2.1x over ten calls. On large designs where KLayout loading dominates, single-call speedups reach 31.9x on AES, 103.5x on Ibex, and 173.0x on JPEG, with ten-call speedups of 8.0x, 9.7x, and 9.4x. JPEG over ten calls falls from 85,273 s to 9,032 s, turning multi-day runs into sub-hour experiments when per-branch work is short relative to startup cost. See [[wiki/06-results-evodrc-klayout-end-to-end|EvoDRC/KLayout: end-to-end tool-call results (TABLE V)]].
+### Q10. A team on a shared cluster without root access must choose between TTC, microVM snapshots, and kernel-module forking for parallel EDA exploration; what should they pick and why?
+> [!tip]- Answer
+> They should pilot TTC first because it is the only option in the comparison that works unprivileged on an unmodified kernel while forking live process state with in-memory sharing. MicroVM snapshots would reintroduce full-image disk serialization against tens of gigabytes of EDA RAM, and kernel-module paths such as TClone or DeltaBox face IT approval and security barriers on shared farms. The choice should still be validated by reproducing the team's own tool startup and divergence costs, since the reported 84.1x and multi-hour savings are EDA-specific. See [[wiki/07-related-work-references|Related Work and References: Sandboxes, Stateful Agents, and EDA Agents]].
