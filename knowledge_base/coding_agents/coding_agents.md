@@ -24,3 +24,7 @@ Research on **LLM-powered coding agents, code generation, program analysis, soft
 ## Tutorials
 
 - [[tutorials/herdr/index|herdr]] — Herdr, a mouse-first terminal multiplexer for coding agents: install, the workspace→tab→pane→agent model, pane split/move/resize/zoom/swap/close (mouse + `Ctrl+B` + CLI), the full keymap cheat-sheet, and power features (sessions, agents, remote/phone, notifications, plugins).
+
+## Articles
+- [[../../media/2026-12-09-sdd/index|Spec-first, code-second: the whole system regenerable from spec]] — Whole-system spec-as-source in five levels with the Marri banking constitution as the running example, tools table, decision guide, and 12 takeaways.
+- [[../../media/2026-12-10-dec-priority-papers/index|December 2026 priority papers (2026-12-10)]] — 24 papers on harness cost, recursive self-improvement, multi-agent honesty, science evals, agentic RAG and training, each with its distilled wiki summary.
