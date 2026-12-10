@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'Dense Passage Retrieval for Open-Domain Question Answering' (arXiv 2004.04906):\nasy and memory-efficient way to reuse the negative examples already in the batch rather than creating new ones. It produces more pairs and thus increases the number of training examples, which might contribute to the good model performance. As a result, accuracy consistently improves as the batch size grows. \n\nFinally, we explore in-batch negative training with additional \u201chard\u201d negative passages that have high BM25 scores given the question, but do not contain the answer string (the bottom block). These additional passages are used as negative passages for all questions in the same batch. We find that adding a single BM25 negative passage improves the result substantially while adding two does not help further. \n\n**Impact of gold passages** We use passages that match the gold contexts in the original datasets (when available) as positive examples (Section 4.2). \n\n|**Type**|**#N**|**IB**|**Top-5**|**Top-20**|**Top-100**|\n|---|---|---|---|---|---|\n|Random|7|\u0017|47.0|64.3|77.8|\n|BM25|7|\u0017|50.0|63.3|74.8|\n|Gold|7|\u0017|42.6|63.1|78.3|\n|Gold|7|\u0013|51.1|69.1|80.8|\n|Gold|31|\u0013|52.1|70.8|82.1|\n|Gold|127|\u0013|55.8|73.0|83.1|\n|G.+BM25<sup>(1)</sup>|31+32|\u0013|65.0|77.3|84.4|\n|G.+BM25<sup>(2)</sup>|31+64|\u0013|64.5|76.4|84.0|\n|G.+BM25<sup>(1)</sup>|127+128|\u0013|**65.8**|**78.0**|**84.9**|\n\n\n\nTable 3: Comparison of different training schemes, measured as top- _k_ retrieval accuracy on Natural Questions (development set). #N: number of negative examples, IB: in-batch training. G.+BM25<sup>(1)</sup> and G.+BM25<sup>(2)</sup> denote in-batch training with 1 or 2 additional BM25 negatives, which serve as negative passages for all questions in the batch. \n\nOur experiments on Natural Questions show that switching to distantly-supervised passages (using the highest-ranked BM25 passage that contains the answer), has only a small impact: 1 point lower top- _k_ accuracy for retrieval. Appendix A contains more details. \n\n**Similarity and loss** Besides dot product, cosine and Euclidean L2 distance are also commonly used as decomposable similarity functions. We test these alternatives and find that L2 performs comparable to dot product, and both of them are superior to cosine. Similarly, in addition to negative loglikelihood, a popular option for ranking is triplet loss, which compares a positive passage and a negative one directly with respect to a question (Burges et al., 2005). Our experiments show that using triplet loss does not affect the results much. More details can be found in Appendix B. \n\n**Cross-dataset generalization** One interesting question regarding DPR\u2019s discriminative training is how much performance degradation it may suffer from a non-iid setting. In other words, can it still generalize well when directly applied to a different dataset without additional fine-tuning? To test the cross-dataset generalization, we train DPR on Natural Questions only and test it directly on the smaller WebQuestions and CuratedTREC datasets. We find that DPR generalizes well, with 3-5 points loss from the best performing fine-tuned model in top-20 retrieval accuracy (69.9/86.3 vs. 75.0/89.1 for WebQuestions and TREC, respectivel\n\nPassage B, from 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (arXiv 2404.16130):\nture text -->\nSource Documents Global Answer<br>text extraction query-focused<br>and chunking summarization<br>Text Chunks Community Answers<br>domain-tailored query-focused<br>summarization summarization<br>Entities & Relationships Community Summaries<br>domain-tailored domain-tailored<br>summarization community summarization<br>detection<br>Knowledge Graph Graph Communities<br>Indexing Time Pipeline Stage Query Time<br><!-- End of picture text -->\n\nFigure 1: Graph RAG pipeline using an LLM-derived graph index of source document text. This graph index spans nodes (e.g., entities), edges (e.g., relationships), and covariates (e.g., claims) that have been detected, extracted, and summarized by LLM prompts tailored to the domain of the dataset. Community detection (e.g., Leiden, Traag et al., 2019) is used to partition the graph index into groups of elements (nodes, edges, covariates) that the LLM can summarize in parallel at both indexing time and query time. The \u201cglobal answer\u201d to a given query is produced using a final round of query-focused summarization over all community summaries reporting relevance to that query. \n\ngenerated texts such as \u201cfluency\u201d (Wang et al., 2023a) Some of these criteria are generic to vector RAG systems and not relevant to global sensemaking, such as \u201ccontext relevance\u201d, \u201cfaithfulness\u201d, and \u201canswer relevance\u201d (RAGAS, Es et al. 2023). Lacking a gold standard for evaluation, one can quantify relative performance for a given criterion by prompting the LLM to compare generations from two different competing models (LLM-as-a-judge, (Zheng et al., 2024)). In this work, we design criteria for evaluating RAG-generated answers to global sensemaking questions and evaluate our results using the comparative approach. We also validate results using statistics derived from LLM-extracted statements of verifiable facts, or \u201cclaims.\u201d \n\n## **3 Methods** \n\n### **3.1 GraphRAG Workflow** \n\nFigure 1 illustrates the high-level data flow of the GraphRAG approach and pipeline. In this section, we describe the key design parameters, techniques, and implementation details for each step. \n\n### **3.1.1 Source Documents** _\u2192_ **Text Chunks** \n\nTo start, the documents in the corpus are split into text chunks. The LLM extracts information from each chunk for downstream processing. Selecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of information that appears early in the chunk (Kuratov et al., 2024; Liu et al., 2023). See Section A.1 for prompts and examples of the recall-precision trade-offs. \n\n### **3.1.2 Text Chunks** _\u2192_ **Entities & Relationships** \n\nIn this step, the LLM is prompted to extract instances of important _entities_ and the _relationships_ between the entities from a given chunk. Additionally, the LLM generates short description\n\nWrite ONE question that can only be answered by combining information from BOTH passages (a reader who only saw one of them could not fully answer it). Give a short reference answer, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\",\n  \"answer\": \"Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\",\n  \"quote_a\": \"We use passages that match the gold contexts in the original datasets (when available) as positive examples (Section 4.2).\",\n  \"quote_b\": \"To start, the documents in the corpus are split into text chunks. The LLM extracts information from each chunk for downstream processing.\"\n}",
+  "usage": {
+    "eval_count": 177,
+    "prompt_eval_count": 1718,
+    "total_duration": 3579053826
+  }
+}

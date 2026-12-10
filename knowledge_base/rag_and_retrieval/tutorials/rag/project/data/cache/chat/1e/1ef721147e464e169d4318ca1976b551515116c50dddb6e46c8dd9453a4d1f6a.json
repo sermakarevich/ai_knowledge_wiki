@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a search query rewriter. Output only the requested lines, one per item.",
+          "role": "system"
+        },
+        {
+          "content": "Rewrite the question below into 3 different search queries that a corpus of research papers would be indexed by \u2014 change the vocabulary, use synonyms, shift from definition to application and vice-versa. Reply with exactly 3 numbered lines, each line being one complete query (no other text).\n\nQuestion: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\n\nQueries:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.3
+    }
+  },
+  "response": "1. Comparative analysis of retrieval-augmented generation versus context selection methods for FEVER fact verification\n2. Differences in evidence utilization between RAG pipelines and traditional context retrieval strategies in claim verification tasks\n3. Evaluating the impact of retrieved evidence integration in RAG-based fact checking compared to Passage B's context selection techniques",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 133,
+    "total_duration": 35350831866
+  }
+}

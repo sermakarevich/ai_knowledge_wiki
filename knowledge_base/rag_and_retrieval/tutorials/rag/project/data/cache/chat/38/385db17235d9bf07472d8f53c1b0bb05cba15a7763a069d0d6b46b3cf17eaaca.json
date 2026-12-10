@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **D Joint Training of Retriever and Reader**]\n-based FAISS index for efficient low-latency retrieving, without reindexing the passages during model updates. Our loss function largely follows ORQA\u2019s approach, which uses log probabilities of positive passages selected from the retriever model, and correct spans and passages selected from the reader model. Since the passage encoder is fixed, we could use larger amount of retrieved passages when calculating the retriever loss. Specifically, we get top 100 passages for each question in a mini-batch and use the method similar to in-batch negative training: all retrieved passages\u2019 vectors participate in the loss calculation for _all_ questions in a batch. Our training batch size is set to 16, which effectively gives 1,600 passages per question to calculate retriever loss. The reader still uses 24 passages per question\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **D Joint Training of Retriever and Reader**]\n Cycling selects and sup-<br>ports the **England** team. Cycling is represented on the Isle<br>of Man by the Isle of Man Cycling Association. Cycling in<br>Northern **Ireland** is organised under Cycling Ulster, part of<br>the all-Ireland governing**body**Cycling**Ireland**. Until 2006,<br>a rival governing**body**existed, . . .|Title: Irish Sea<br>. . . Annual traffic between Great Britain and**Ireland**amounts<br>to over 12 million passengers and of traded goods. **The Irish**<br>**Sea** is connected to the North Atlantic at both its northern<br>and southern ends. To the north, the connection is through<br>the North Channel\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **References**]\n, Yamen Ajjour, Alexander Panchenko, Chris Biemann, Benno Stein, Henning Wachsmuth, Martin Potthast, et al. 2020. Overview of touch\u00e9 2020: Argument Retrieval. In _International Conference of the Cross-Language Evaluation Forum for European Languages_ , pages 384\u2013 395. Springer. \n\n- Sebastian Borgeaud, Arthur Mensch, Jordan Hoffmann, Trevor Cai, Eliza Rutherford, Katie Millican, George van den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan Clark, et al. 2021. Improving language models by retrieving from trillions of tokens. _arXiv preprint arXiv:2112\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **References**]\n, and Daniel Weld. 2020. SPECTER: Document-level representation learning using citation-informed transformers. In _Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics_ , pages 2270\u20132282, Online. Association for Computational Linguistics. \n\n- Nachshon Cohen, Amit Portnoy, Besnik Fetahu, and Amir Ingber. 2021. SDR: Efficient Neural Reranking using Succinct Document Representation. _arXiv preprint arXiv:2110.02065_ . \n\n- Zhuyun Dai and Jamie Callan. 2020. Context-aware term weighting for first stage passage retrieval. In _Proceedings of the 43rd International ACM SIGIR conference on research and development in\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **References**]\n. 2021b. SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking. In _Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval_ , pages 2288\u20132292. \n\n- Luyu Gao and Jamie Callan. 2021. Unsupervised corpus aware language model pre-training for dense passage retrieval. _arXiv preprint arXiv:2108.05540_ . \n\n- Luyu Gao, Zhuyun Dai, and Jamie Callan. 2020. Modularized transfomer-based ranking framework. In _Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)_ , pages 4180\u20134190\n\nQuestion: According to the survey, what specific mechanism does the ITERRETGEN model use to leverage content required to address an input task as a contextual basis for retrieving pertinent knowledge?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1094,
+    "total_duration": 978674612
+  }
+}

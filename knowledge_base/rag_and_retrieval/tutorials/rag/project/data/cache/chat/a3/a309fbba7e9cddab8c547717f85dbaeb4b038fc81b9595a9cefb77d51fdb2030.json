@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to handling document segmentation and context in retrieval differ between the ColBERTv2 paper and the RAG survey?\n\nPassage:\n now incorporate the entire document directly into the prompt. This has also sparked discussions on whether RAG is still necessary when LLMs \n\n> 8https://www.trulens.org/trulens <u>eval/core concepts rag triad/</u> \n\n> 9https://kimi.moonshot.cn \n\nare not constrained by context. In fact, RAG still plays an irreplaceable role. On one hand, providing LLMs with a large amount of context at once will significantly impact its inference speed, while chunked retrieval and on-demand input can significantly improve operational efficiency. On the other hand, RAG-based generation can quickly locate the original references for LLMs to help users verify the generated answers. The entire retrieval and reasoning process is observable, while generation solely relying on long context remains a black box. Conversely, the expansion of context provides new opportunities for the development of RAG, enabling it to address more complex problems and integrative or summary questions that require reading a large amount of material to answer [49]. Developing new RAG methods in the context of super-long contexts is one of the future research trends. \n\n## _B. RAG Robustness_ \n\nThe presence of noise or contradictory information during retrieval can detrimentally affect RAG\u2019s output quality. This situation is figuratively referred to as \u201cMisinformation can be worse than no information at all\u201d. Improving RAG\u2019s resistance to such adversarial or counterfactual inputs is gaining research momentum and has become a key performance metric [48], [50], [82]. Cuconasu et al. [54] analyze which type of documents should be retrieved, evaluate the relevance of the documents to the prompt, their position, and the number included in the context. The research findings reveal that including irrelevant documents can unexpectedly increase accuracy by over 30%, contradicting the initial assumption of reduced quality. These results underscore the importance of developing specialized strategies to integrate retrieval with language generation models, highlighting the need for further research and exploration into the robustness of RAG. \n\n## _C. Hybrid Approaches_ \n\nCombining RAG with fine-tuning is emerging as a leading strategy. Determining the optimal integration of RAG and fine-tuning whether sequential, alternating, or through end-toend joint training\u2014and how to harness both parameterized \n\n\n\n<!-- page 15 -->\n15 \n\nTABLE IV \n\nSUMMARY OF EVALUATION FRAMEWORKS \n\n|**Evaluation Framework**|**Evaluation Targets**|**Evaluation Aspects**|**Quantitative Metrics**|\n|---|---|---|---|\n|RGB<sup>_\u2020_</sup>|Retrieval Quality<br>Generation Quality|Noise Robustness<br>Negative Rejection<br>Information Integration<br>Counterfactual Robustness|Accuracy<br>EM<br>Accuracy<br>Accuracy|\n|RECALL<sup>_\u2020_</sup>|Generation Quality|Counterfactual Robustness|R-Rate (Reappearance Rate)|\n|RAGAS<sup>_\u2021_</sup>|Retrieval Quality<br>Generation Quality|Context Relevance<br>Faithfulness<br>Answer Relevance|*<br>*<br>Cosine Similarity|\n|ARES<sup>_\u2021_</sup>|Retrieval Quality<br>Generation Quality|Context Relevance<br>Faithfulness<br>Answer Relevance|Accuracy<br>Accuracy<br>Accuracy|\n|TruLens<sup>_\u2021_</sup>|Retrieval Quality<br>Generation Quality|Context Relevance<br>Faithfulness<br>Answer Relevance|*<br>*<br>*|\n|||Creative Generation|BLEU|\n|CRUD<sup>_\u2020_</sup>|Retrieval Quality<br>Generation Quality|Knowledge-intensive QA<br>Error Correction|ROUGE-L<br>BertScore|\n|||Summarization|RAGQuestEval|\n\n\n\n_\u2020 represents a benchmark,\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 927,
+    "total_duration": 857826025
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **5.2 Experiment 2**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **5.2 Experiment 2**\n won twice, **SS** won once, and they tied twice, then there was no majority outcome, so the final label was a tie. \n\nWe found that exact ties were rare for the claim-based metrics. One possible solution is to define a tie based on a threshold (e.g., the absolute difference between the claim-based results for condition A and condition B must be less than or equal to _x_ ). However, we observed that the results were sensitive to the choice of threshold. As a result, we focused on cases where the aggregated LLM label was not a tie, representing 33% and 39% of pairwise comparisons for comprehensiveness and diversity, respectively. In these cases, the aggregated LLM label matched the claim-based label in 78% of pairwise comparisons for comprehensiveness and 69-70% for diversity (across all distance thresholds), indicating moderately strong alignment. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk details the evaluation methodology for Experiment 2, where the authors compare LLM-based judgments against claim-based metrics to assess the quality of GraphRAG's generated summaries. It explains how ties in the LLM labels were handled and reports the alignment between the two evaluation methods for comprehensiveness and diversity.",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 597,
+    "total_duration": 1487105762
+  }
+}

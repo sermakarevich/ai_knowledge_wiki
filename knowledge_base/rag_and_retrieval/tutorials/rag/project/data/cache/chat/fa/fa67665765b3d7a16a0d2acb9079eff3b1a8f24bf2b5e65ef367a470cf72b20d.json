@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task (Passage A) differs from the context selection strategies in Passage B (Self-RAG) in the following ways:\n\n**RAG Approach (Passage A):**\n*   **Marginalization:** The RAG model classifies the claim by marginalizing across all retrieved documents to obtain class probabilities [rag \u00a7E Further Details on FEVER].\n*   **No Explicit Relevance Filtering:** The excerpts do not describe a mechanism for RAG to explicitly filter out irrelevant documents or assess the relevance of individual passages before generation; instead, it relies on the marginalization process over the retrieved set [rag \u00a7E Further Details on FEVER].\n*   **Null Document Mechanism:** RAG experimented with a \"Null document\" mechanism to model cases where no useful information was retrieved, but found it did not improve performance and omitted it, noting that the model learned to retrieve specific documents for questions unlikely to benefit from retrieval [rag \u00a7F Null Document Probabilities].\n\n**Self-RAG Context Selection Strategy (Passage B):**\n*   **Explicit Relevance Assessment:** Self-RAG generates special \"reflection tokens\" (specifically `IS_REL`) to evaluate whether the retrieved evidence is **Relevant** or **Irrelevant** to the input [self_rag \u00a7A.1 REFLECTION TOKENS].\n*   **Critique-Based Filtering:** It uses a critic model to predict the relevance of retrieved passages and can use these scores to filter out segments where the model generates undesirable critique tokens (e.g., `IS_SUP = No support` or `IS_REL = Irrelevant`) during decoding [self_rag \u00a73.3 SELF-RAG INFERENCE].\n*   **Adaptive Retrieval:** Self-RAG dynamically decides when to retrieve passages by predicting a `Retrieve` token, allowing it to tailor behavior based\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the difference in mechanisms (marginalization vs. explicit filtering) but fails to explicitly state the key point from the reference that Passage A's RAG approach does not use supervision on retrieved evidence, instead focusing on marginalization and null documents.\"\n}",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 560,
+    "total_duration": 9912812667
+  }
+}

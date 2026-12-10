@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.1 In-Domain Retrieval Quality**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.1 In-Domain Retrieval Quality**\n**86.3**|**98.3**|\n\n\n\nTable 4: In-domain performance on the development set of MS MARCO Passage Ranking as well the \u201cLocal Eval\u201d test set described by Khattab and Zaharia (2020). Dev-set results for baseline systems are from their respective papers: Zhan et al. (2020b), Xiong et al. (2020) for DPR and ANCE, Zhan et al. (2020a), Khattab and Zaharia (2020), Hofst\u00e4tter et al. (2021), Gao and Callan (2021), Ren et al. (2021a), Formal et al. (2021a), and Ren et al. (2021b). \n\nPAIR, and RocketQAv2 to achieve higher quality than vanilla ColBERT. These supervision gains challenge the value of fine-grained late interaction, and it is not inherently clear whether the stronger inductive biases of ColBERT-like models permit it to accept similar gains under distillation, especially when using compressed representations. Despite this, we find that with denoised supervision and residual compression, ColBERTv2 achieves the highest quality across all systems. As we discuss in \u00a75.3, it exhibits space footprint competitive with these single-vector models and much lower than vanilla ColBERT. \n\nBesides the official dev set, we evaluated ColBERTv2, SPLADEv2, and RocketQAv2 on the \u201cLocal Eval\u201d test set described by Khattab and Zaharia (2020) for MS MARCO, which consists of 5000 queries disjoint with the training and the official dev sets. These queries are obtained from labeled 50k queries that are provided in the official MS MARCO Passage Ranking task as additional validation data.<sup>4</sup> On this test set, ColBERTv2 obtains 40.8% MRR@10, considerably outperforming the baselines, including RocketQAv2 which makes use of document titles in addition to the passage text unlike the other systems. \n\n> 4These are sampled from delta between qrels.dev.tsv and qrels.dev.small.tsv on https://microsoft. github.io/msmarco/Datasets. We refer to Khattab and Zaharia (2020) for details. All our query IDs will be made public to aid reproducibility. \n\n\n\n<!-- page 8 -->\n|Corpus|Mode|ls with|out Dis|tillation|Mode|ls with\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents the in-domain retrieval quality results for ColBERTv2 on the MS MARCO Passage Ranking benchmark, comparing its performance against single-vector and other late interaction baselines. The text highlights that ColBERTv2 achieves state-of-the-art quality on both the official development set and the \"Local Eval\" test set while maintaining a significantly smaller space footprint than vanilla ColBERT.",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 877,
+    "total_duration": 1541828020
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: Based on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n*   **ColBERTv2:** The paper explicitly states that it evaluates ColBERTv2 on \"13 diverse retrieval and semantic-similarity tasks from BEIR\" as part of its out-of-domain benchmarks [colbertv2 \u00a71 Introduction]. It reports that ColBERTv2 achieves the highest quality on 22 of 28 out-of-domain tests, which include these BEIR tasks [colbertv2 \u00a71 Introduction]. The paper notes that ColBERTv2 outperforms baselines like SPLADEv2 and RocketQAv2 on these benchmarks, with specific mentions of performance on tasks like TREC-COVID (which is in BEIR) [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n*   **RAPTOR:** The provided excerpts for RAPTOR do **not** mention the BEIR benchmark. Instead, the RAPTOR paper reports performance on the **QuALITY**, **QASPER**, and **NarrativeQA** datasets [raptor \u00a74 EXPERIMENTS; raptor \u00a76 REPRODUCIBILITY STATEMENT].\n\nTherefore, the ColBERTv2 paper includes BEIR in its evaluation suite, while the provided RAPTOR excerpts do not report results on BEIR.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that ColBERTv2 reports BEIR metrics while RAPTOR does not, but it misses the specific qualitative detail from the reference that RAPTOR uses a Cinderella narrative analysis to illustrate its retrieval benefits.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 510,
+    "total_duration": 1411881792
+  }
+}

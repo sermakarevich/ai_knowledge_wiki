@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **4 Experimental Setup** > **4.2 Question Answering Datasets**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **4 Experimental Setup** > **4.2 Question Answering Datasets**\n\nWe use the same five QA datasets and training/dev/testing splitting method as in previous work (Lee et al., 2019). Below we briefly describe each dataset and refer readers to their paper for the details of data preparation. \n\n**Natural Questions (NQ)** (Kwiatkowski et al., 2019) was designed for end-to-end question answering. The questions were mined from real Google search queries and the answers were spans in Wikipedia articles identified by annotators. \n\n**TriviaQA** (Joshi et al., 2017) contains a set of trivia questions with answers that were originally scraped from the Web. \n\n**WebQuestions (WQ)** (Berant et al., 2013) consists of questions selected using Google Suggest API, where the answers are entities in Freebase. **CuratedTREC (TREC)** (Baudis\u02c7 and Sediv<sup>\u02c7</sup> y`, 2015) sources questions from TREC QA tracks \n\n> 5However, Wang et al. (2019) also propose splitting documents into overlapping passages, which we do not find advantageous compared to the non-overlapping version. \n\n|**Dataset**|**Tr**|**ain**|**Dev**|**Test**|\n|---|---|---|---|---|\n|Natural Questions|79,168|58,880|8,757|3,610|\n|TriviaQA|78,785|60,413|8,837|11,313|\n|WebQuestions|3,417|2,474|361|2,032|\n|CuratedTREC|1,353|1,125|133|694|\n|SQuAD|78,713|70,096|8,886|10,570|\n\n\n\nTable 1: Number of questions in each QA dataset. The two columns of **Train** denote the original training examples in the dataset and the actual questions used for training DPR after filtering. See text for more details. \n\nas well as various Web sources and is intended for open-domain QA from unstructured corpora. **SQuAD v1.1** (Rajpurkar et al., 2016) is a popular benchmark dataset for reading comprehension. Annotators were presented with a Wikipedia paragraph, and asked to write questions that could be answered from the given text. Although SQuAD has been used previously for open-domain QA research, it is not ideal because many questions lack context\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the specific open-domain question answering datasets used to evaluate the proposed dense passage retrieval model. It outlines the sources and characteristics of five benchmarks, including Natural Questions, TriviaQA, WebQuestions, CuratedTREC, and SQuAD, while providing a table of their respective training, development, and test set sizes.",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 884,
+    "total_duration": 1993515704
+  }
+}

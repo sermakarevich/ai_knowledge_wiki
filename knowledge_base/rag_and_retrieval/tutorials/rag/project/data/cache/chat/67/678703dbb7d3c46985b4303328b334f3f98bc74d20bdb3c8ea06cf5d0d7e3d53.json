@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric memory have so far been only investigated for extractive downstream tasks. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token\n\nSection: **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.4 Fact Verification**\n\nChunk:\nRetrieval-Augmented Generation for Knowledge-Intensive NLP Tasks \u2014 **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.4 Fact Verification**\n\nTable 2 shows our results on FEVER. For 3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does not require. \n\n6 \n\n\n\n<!-- page 7 -->\n\n\n<!-- Start of picture text -->\nDocument 1 : his works are considered classics of American Doc 1<br>literature ... His wartime experiences formed the basis for his novel Doc 2<br>\u201dA Farewell to Arms\u201d  (1929) ... Doc 3<br>Document 2 : ... artists of the 1920s \u201dLost Generation\u201d expatriate Doc 4<br>community. His debut novel,  \u201dThe Sun Also Rises\u201d , was published<br>in 1926. Doc 5<br>BOS \u201d TheSunAlsoR ises \u201d is a novelbythisauthorof \u201d AFarewell toArms\u201d<br><!-- End of picture text -->\n\nFigure 2: RAG-Token document posterior _p_ ( _zi|x, yi, y\u2212i_ ) for each generated token for input \u201cHemingway\" for Jeopardy generation with 5 retrieved documents. The posterior for document 1 is high when generating \u201cA Farewell to Arms\" and for document 2 when generating \u201cThe Sun Also Rises\". \n\nTable 3: Examples from generation tasks. RAG models generate more specific and factually accurate responses. \u2018?\u2019 indicates factually incorrect responses, * indicates partially correct responses. \n\n|Task|Input|Model|Generation|\n|---|---|---|---|\n|MS-<br>|define middle<br>ear|BART<br>RAG-T <br>RAG-S|?The middle ear is the part of the ear between the middle ear and the nose.<br> The middle ear is the portion of the ear internal to the eardrum.<br> The middle ear includes the tympanic cavity and the three ossicles.|\n|MARCO|what currency<br>needed in<br>scotland|BART<br>RAG-T <br>RAG-S|The currency needed in Scotland is Pound sterling.<br> Pound is the currency needed in Scotland.<br> The currency needed in Scotland is the pound sterling.|\n|||BART|?This state has the largest number of counties in the U.S.|\n|Jeopardy<br>Question<br>|Washington|RAG-T <\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents the fact verification results for Retrieval-Augmented Generation (RAG) models on the FEVER dataset, demonstrating that RAG achieves performance within 4.3% of complex state-of-the-art pipeline systems without requiring intermediate retrieval supervision. The accompanying figures and tables illustrate how RAG-Token dynamically selects relevant Wikipedia passages to generate more specific and factually accurate responses compared to standard BART models.",
+  "usage": {
+    "eval_count": 82,
+    "prompt_eval_count": 900,
+    "total_duration": 2131868939
+  }
+}

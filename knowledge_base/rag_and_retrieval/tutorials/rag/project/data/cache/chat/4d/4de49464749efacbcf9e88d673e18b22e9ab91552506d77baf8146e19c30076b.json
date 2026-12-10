@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR** addresses recursive retrieval structures and global summarization. It introduces a method of \"recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up\" to integrate information across lengthy documents at different levels of abstraction [raptor \u00a7Abstract]. It specifically targets the limitation of existing methods that retrieve only short contiguous chunks, which limits holistic understanding [raptor \u00a71 Introduction].\n*   **Lost in the Middle** addresses the challenges of handling long contexts and multi-document reasoning. It analyzes how language models use long input contexts, finding that performance degrades significantly when relevant information is located in the middle of the context, even for explicitly long-context models [lost_in_the_middle \u00a7Abstract]. It provides evaluation protocols for multi-document question answering and key-value retrieval to understand this \"lost in the middle\" phenomenon [lost_in_the_middle \u00a7Abstract].\n*   **GraphRAG** addresses global summarization and multi-hop queries. It is described as a \"GraphRAG Approach to Query-Focused Summarization\" [graphrag \u00a7Title]. The references section lists \"MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries\" as a related work, indicating the field's focus on these challenges [graphrag \u00a7References].\n*   **RAG Survey** discusses recursive retrieval and multi-hop retrieval techniques. It notes that recursive retrieval involves iteratively refining search queries and using structured indices to process data hierarchically, while multi-hop retrieval is designed to delve deeper into graph-structured data sources to extract interconnected information [rag_survey \u00a7B. Recursive Retrieval]. It also mentions that iterative retrieval can be affected by semantic discontinuity and the",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR addresses recursive retrieval structures.\",\n    \"RAPTOR addresses global summarization.\",\n    \"RAPTOR introduces a method of recursively embedding chunks of text.\",\n    \"RAPTOR introduces a method of recursively clustering chunks of text.\",\n    \"RAPTOR introduces a method of recursively summarizing chunks of text.\",\n    \"RAPTOR constructs a tree with differing levels of summarization from the bottom up.\",\n    \"RAPTOR integrates information across lengthy documents at different levels of abstraction.\",\n    \"RAPTOR targets the limitation of existing methods that retrieve only short contiguous chunks.\",\n    \"Retrieving only short contiguous chunks limits holistic understanding.\",\n    \"Lost in the Middle addresses the challenges of handling long contexts.\",\n    \"Lost in the Middle addresses the challenges of multi-document reasoning.\",\n    \"Lost in the Middle analyzes how language models use long input contexts.\",\n    \"Performance degrades significantly when relevant information is located in the middle of the context.\",\n    \"Performance degradation occurs even for explicitly long-context models.\",\n    \"Lost in the Middle provides evaluation protocols for multi-document question answering.\",\n    \"Lost in the Middle provides evaluation protocols for key-value retrieval.\",\n    \"Lost in the Middle aims to understand the 'lost in the middle' phenomenon.\",\n    \"GraphRAG addresses global summarization.\",\n    \"GraphRAG addresses multi-hop queries.\",\n    \"GraphRAG is described as a 'GraphRAG Approach to Query-Focused Summarization'.\",\n    \"The references section of GraphRAG lists 'MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries'.\",\n    \"The inclusion of MultiHop-RAG in GraphRAG references indicates the field's focus on multi-hop queries.\",\n    \"RAG Survey discusses recursive retrieval techniques.\",\n    \"RAG Survey discusses multi-hop retrieval techniques.\",\n    \"Recursive retrieval involves iteratively refining search queries.\",\n    \"Recursive retrieval involves using structured indices to process data hierarchically.\",\n    \"Multi-hop retrieval is designed to delve deeper into graph-structured data sources.\",\n    \"Multi-hop retrieval extracts interconnected information.\",\n    \"Iterative retrieval can be affected by semantic discontinuity.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 467,
+    "prompt_eval_count": 422,
+    "total_duration": 31407057841
+  }
+}

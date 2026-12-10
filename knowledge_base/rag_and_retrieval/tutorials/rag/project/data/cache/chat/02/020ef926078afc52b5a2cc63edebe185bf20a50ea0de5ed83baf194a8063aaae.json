@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in their focus on the type of external knowledge sources as follows:\n\n**1. RAG (Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks)**\nThe original RAG paper emphasizes **unstructured data**, specifically **raw text**.\n*   It distinguishes its approach from systems that use distributed embeddings or fact embeddings by using a document index comprised of **raw text** [rag \u00a75 Related Work].\n*   This raw text memory is described as **human-readable** and **human-writable**, allowing for dynamic updates by editing the document index [rag \u00a75 Related Work].\n*   It retrieves **evidence documents** rather than related training pairs or entity embeddings [rag \u00a75 Related Work].\n\n**2. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\nThe survey provides a broader categorization of retrieval sources, distinguishing between **unstructured**, **semi-structured**, and **structured** data, and notes that different frameworks leverage different types:\n*   **Unstructured Data:** Identifies text (e.g., Wikipedia dumps) as the most widely used source, similar to the RAG paper [rag_survey \u00a7A. Retrieval Source].\n*   **Semi-structured Data:** Highlights challenges with data containing both text and tables (e.g., PDFs), noting that conventional RAG systems often struggle with this due to text splitting corrupting tables or complicating semantic search [rag_survey \u00a7A. Retrieval Source].\n*   **Structured Data:** Discusses the use of **Knowledge Graphs (KGs)** and other structured databases. It notes that frameworks like **HyKGE**, **KALMV**, **RoG**, and **G-Retriever** leverage KGs, Freebase, or TextGraphs to provide more precise, verified",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The original RAG paper emphasizes unstructured data.\",\n    \"The original RAG paper specifically emphasizes raw text.\",\n    \"The original RAG paper distinguishes its approach from systems using distributed embeddings.\",\n    \"The original RAG paper distinguishes its approach from systems using fact embeddings.\",\n    \"The original RAG paper uses a document index comprised of raw text.\",\n    \"The raw text memory in the original RAG paper is described as human-readable.\",\n    \"The raw text memory in the original RAG paper is described as human-writable.\",\n    \"The raw text memory in the original RAG paper allows for dynamic updates by editing the document index.\",\n    \"The original RAG paper retrieves evidence documents.\",\n    \"The original RAG paper does not retrieve related training pairs.\",\n    \"The original RAG paper does not retrieve entity embeddings.\",\n    \"The RAG Survey distinguishes between unstructured, semi-structured, and structured data.\",\n    \"The RAG Survey notes that different frameworks leverage different types of data.\",\n    \"The RAG Survey identifies text as the most widely used source of unstructured data.\",\n    \"The RAG Survey cites Wikipedia dumps as an example of unstructured text data.\",\n    \"The RAG Survey notes that the use of unstructured text is similar to the approach in the original RAG paper.\",\n    \"The RAG Survey highlights challenges with semi-structured data containing both text and tables.\",\n    \"The RAG Survey cites PDFs as an example of semi-structured data.\",\n    \"The RAG Survey notes that conventional RAG systems often struggle with semi-structured data.\",\n    \"The RAG Survey states that text splitting can corrupt tables in semi-structured data.\",\n    \"The RAG Survey states that text splitting can complicate semantic search in semi-structured data.\",\n    \"The RAG Survey discusses the use of Knowledge Graphs (KGs) as structured data.\",\n    \"The RAG Survey discusses the use of other structured databases.\",\n    \"The RAG Survey notes that the framework HyKGE leverages Knowledge Graphs.\",\n    \"The RAG Survey notes that the framework KALMV leverages Knowledge Graphs.\",\n    \"The RAG Survey notes that the framework RoG leverages Knowledge Graphs.\",\n    \"The RAG Survey notes that the framework G-Retriever leverages Knowledge Graphs.\",\n    \"The RAG Survey notes that frameworks leveraging KGs may use Freebase.\",\n    \"The RAG Survey notes that frameworks leveraging KGs may use TextGraphs.\",\n    \"The RAG Survey states that leveraging KGs provides more precise and verified information.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 574,
+    "prompt_eval_count": 422,
+    "total_duration": 7009216659
+  }
+}

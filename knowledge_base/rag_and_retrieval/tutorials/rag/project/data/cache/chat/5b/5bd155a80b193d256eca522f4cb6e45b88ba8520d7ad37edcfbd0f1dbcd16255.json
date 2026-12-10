@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric memory have so far been only investigated for extractive downstream tasks. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token\n\nSection: **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.4 Training**\n\nChunk:\nRetrieval-Augmented Generation for Knowledge-Intensive NLP Tasks \u2014 **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.4 Training**\n\nWe jointly train the retriever and generator components without any direct supervision on what document should be retrieved. Given a fine-tuning training corpus of input/output pairs ( _xj, yj_ ), we \n\n3 \n\n\n\n<!-- page 4 -->\nminimize the negative marginal log-likelihood of each target,<sup>\ufffd</sup> _j_<sup>_\u2212_log</sup><sup>_p_(</sup><sup>_yj|xj_) using stochastic</sup> gradient descent with Adam [28]. Updating the document encoder BERT _d_ during training is costly as it requires the document index to be periodically updated as REALM does during pre-training [20]. We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERT _q_ and the BART generator. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces Retrieval-Augmented Generation (RAG) models that combine a pre-trained seq2seq generator with a dense vector index of Wikipedia to improve performance on knowledge-intensive tasks. This section details the training procedure, explaining how the retriever and generator are jointly optimized while keeping the document encoder and index fixed to reduce computational costs.",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 555,
+    "total_duration": 2174166601
+  }
+}

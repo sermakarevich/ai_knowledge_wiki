@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, here is the comparison and the findings regarding the GraphRAG study:\n\n**Difference in Primary Focus**\n*   **Answer Relevance (RAGAS):** This metric is categorized under **Generation Quality** and focuses on the generator\u2019s capacity to synthesize coherent and relevant answers from the retrieved context. It is one of the standard aspects evaluated alongside Context Relevance and Faithfulness in frameworks like RAGAS, ARES, and TruLens [rag_survey \u00a7TABLE IV].\n*   **Directness (GraphRAG):** This metric serves as a **\"control criterion\"** that evaluates how specifically and clearly an answer addresses the question. Its primary focus is on the **concision** of the answer in a generic sense. It is used as a reference to judge the soundness of results for other criteria (comprehensiveness and diversity) and is noted to be effectively in opposition to those criteria [graphrag \u00a73.3 Criteria for Evaluating Global Sensemaking].\n\n**GraphRAG Findings on Vector RAG Performance**\nThe GraphRAG study found that **vector RAG produces the most direct responses** across all comparisons. Specifically, when using directness as a validity test, vector RAG outperformed global approaches in this specific criterion, confirming that it generates the most direct answers [graphrag \u00a75.1 Experiment 1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance is a metric categorized under Generation Quality.\",\n    \"Answer Relevance focuses on the generator's capacity to synthesize coherent and relevant answers from retrieved context.\",\n    \"Answer Relevance is evaluated alongside Context Relevance and Faithfulness in frameworks like RAGAS, ARES, and TruLens.\",\n    \"Directness is a metric used in the GraphRAG study.\",\n    \"Directness serves as a control criterion.\",\n    \"Directness evaluates how specifically and clearly an answer addresses the question.\",\n    \"The primary focus of Directness is the concision of the answer.\",\n    \"Directness is used as a reference to judge the soundness of results for comprehensiveness and diversity.\",\n    \"Directness is noted to be effectively in opposition to comprehensiveness and diversity.\",\n    \"The GraphRAG study found that vector RAG produces the most direct responses across all comparisons.\",\n    \"Vector RAG outperformed global approaches in the directness criterion.\",\n    \"Vector RAG generates the most direct answers according to the GraphRAG study.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 241,
+    "prompt_eval_count": 319,
+    "total_duration": 2444104780
+  }
+}

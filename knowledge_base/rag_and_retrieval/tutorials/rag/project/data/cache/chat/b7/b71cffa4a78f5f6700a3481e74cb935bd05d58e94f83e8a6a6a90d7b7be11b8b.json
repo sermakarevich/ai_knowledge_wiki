@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What was the reported F1 score for the 'Temporal-Contextual Retrieval' model on the 2027 Open-Domain QA benchmark, as detailed in the 2027 paper 'Advancing RAG with Temporal Awareness'?\n\nPassage:\n fast retrieval [37]. During training, we retrieve the top _k_ documents for each query. We consider _k \u2208{_ 5 _,_ 10 _}_ for training and set _k_ for test time using dev data. We now discuss experimental details for each task. \n\n#### **3.1 Open-domain Question Answering** \n\nOpen-domain question answering (QA) is an important real-world application and common testbed for knowledge-intensive tasks [20]. We treat questions and answers as input-output text pairs ( _x, y_ ) and train RAG by directly minimizing the negative log-likelihood of answers. We compare RAG to the popular extractive QA paradigm [5, 7, 31, 26], where answers are extracted spans from retrieved documents, relying primarily on non-parametric knowledge. We also compare to \u201cClosed-Book QA\u201d approaches [52], which, like RAG, generate answers, but which do not exploit retrieval, instead relying purely on parametric knowledge. We consider four popular open-domain QA datasets: Natural Questions (NQ) [29], TriviaQA (TQA) [24]. WebQuestions (WQ) [3] and CuratedTrec (CT) [2]. As CT and WQ are small, we follow DPR [26] by initializing CT and WQ models with our NQ RAG model. We use the same train/dev/test splits as prior work [31, 26] and report Exact Match (EM) scores. For TQA, to compare with T5 [52], we also evaluate on the TQA Wiki test set. \n\n#### **3.2 Abstractive Question Answering** \n\nRAG models can go beyond simple extractive QA and answer questions with free-form, abstractive text generation. To test RAG\u2019s natural language generation (NLG) in a knowledge-intensive setting, we use the MSMARCO NLG task v2.1 [43]. The task consists of questions, ten gold passages retrieved from a search engine for each question, and a full sentence answer annotated from the retrieved passages. We do not use the supplied passages, only the questions and answers, to treat \n\n4 \n\n\n\n<!-- page 5 -->\nMSMARCO as an open-domain abstractive QA task. MSMARCO has some questions that cannot be answered in a way that matches the reference answer without access to the gold passages, such as \u201cWhat is the weather in Volcano, CA?\u201d so performance will be lower without using gold passages. We also note that some MSMARCO questions cannot be answered using Wikipedia alone. Here, RAG can rely on parametric knowledge to generate reasonable responses. \n\n#### **3.3 Jeopardy Question Generation** \n\nTo evaluate RAG\u2019s generation abilities in a non-QA setting, we study open-domain question generation. Rather than use questions from standard open-domain QA tasks, which typically consist of short, simple questions, we propose the more demanding task of generating Jeopardy questions. Jeopardy is an unusual format that consists of trying to guess an entity from a fact about that entity. For example, \u201cThe World Cup\u201d is the answer to the question \u201cIn 1986 Mexico scored as the first country to host this international sports competition twice.\u201d As Jeopardy questions are precise, factual statements, generating Jeopardy questions conditioned on their answer entities constitutes a challenging knowledge-intensive generation task. \n\nWe use the splits from SearchQA [10], with 100K train, 14K dev, and 27K test examples. As this is a new task, we train a BART model for comparison. Following [67], we evaluate using the SQuAD-tuned Q-BLEU-1 metric [42]. Q-BLEU is a variant of BLEU with a higher weight for matching entities and has higher correlation with human judgment for question generation than standard metrics. We also perform two\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 962,
+    "total_duration": 868880715
+  }
+}

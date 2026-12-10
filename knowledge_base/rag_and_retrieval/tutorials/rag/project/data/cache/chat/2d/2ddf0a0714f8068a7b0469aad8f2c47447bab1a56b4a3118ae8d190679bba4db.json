@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **[2404.16130]**: This paper proposes **GraphRAG**, which utilizes a knowledge graph index and applies graph-based community detection to create a thematic partitioning. It recursively creates increasingly global summaries using an LLM to summarize this community hierarchy, contrasting with standard flat chunk retrieval [2404.16130].\n*   **[2312.10997]**: This survey paper discusses several structural and iterative approaches:\n    *   It describes **Hierarchical Index Structures** (such as those implemented by **RAPTOR** [63] and **ToC** [57]) where files are arranged in parent-child relationships with data summaries stored at each node to aid in swift traversal and determine which chunks to extract [2312.10997].\n    *   It details **Knowledge Graph Indexes** used by methods like **G-Retriever** [84] and **RoG** [83], which construct hierarchical structures or use graph neural networks to transform retrieval into instructions for LLMs, enhancing consistency and reducing hallucinations [2312.10997].\n    *   It categorizes **Iterative Retrieval** methods (e.g., **Iter-RetGen** [14], **1-Pager** [68], **DSP** [23]) that involve alternating between retrieval and generation steps to refine the user query or provide more comprehensive knowledge, as opposed to a single \"once\" retrieval step [2312.10997].\n*   **[2310.11511]**: This paper introduces **Self-RAG**, which implements a **self-reflective loop**. Unlike standard RAG that retrieves once, Self-RAG trains an LM to reflect on its generation process, determining on-demand if retrieval is helpful, evaluating the relevance of retrieved passages, and generating critique tokens to select the best output in terms of factuality and quality [2310.11511].\n*   **[2401.18059]**: This paper presents **RAPTOR**, which uses a recursive tree-based approach (tree-organized retrieval) to build hierarchical structures for information retrieval, addressing the limitations of contiguous segmentation in standard chunking methods [2401.18059].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies all three papers mentioned in the reference answer (RAPTOR, GraphRAG/From Local to Global, and Self-RAG) and accurately describes their structural or iterative approaches, while also providing additional relevant context from a survey paper.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 762,
+    "total_duration": 1423265156
+  }
+}

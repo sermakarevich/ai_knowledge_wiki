@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation\n\n[1] To address these issues, in this paper we present Ragas<sup>1</sup> , a framework for the automated assessment\n> 1Ragas is available at https://github.com/ explodinggradients/ragas.\n<!-- page 2 -->\nof retrieval augmented generation systems. We focus on settings where reference answers may not be available, and where we want to estimate different proxies for correctness, in addition to the usefulness of the retrieved passages. The Ragas framework provides an integration with both llama-index and Langchain, the most widely used frameworks for building RAG solutions, thus enabling developers to easily integrate Ragas into their standard workflow.\n\n[2] ## **6 Conclusions**\nWe have highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused). To support the development of such a framework, we have introduced _WikiEval_ , a dataset which human judgements of these three different aspects. Finally, we have also described Ragas, our implementation of the three considered quality aspects. This framework is easy to use and can provide deverlopers of RAG systems with valuable insights, even in the absence of any ground truth. Our evaluation on WikiEval has shown that the predictions from Ragas are closely aligned with human predictions, especially for faithfulness and answer relevance.\n<!-- page 6 -->\n\n[3] human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.\n\nClaims:\n- Ragas allows users to avoid relying on ground truth human annotations when evaluating RAG architectures.\n- Ragas provides a suite of metrics for assessing different dimensions of RAG systems.\n- Ragas assesses the retrieval system's ability to identify relevant passages.\n- Ragas assesses the LLM's ability to exploit passages faithfully.\n- Ragas assesses the quality of the generation itself.\n- Ragas does not need reference answers for evaluation.\n- Ragas does not need human-labeled ground truth data for evaluation.\n- The authors emphasize that avoiding ground truth annotations contributes to faster evaluation cycles of RAG architectures.\n- Faster evaluation cycles are important given the rapid adoption of LLMs.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Ragas allows users to avoid relying on ground truth human annotations when evaluating RAG architectures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas provides a suite of metrics for assessing different dimensions of RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas assesses the retrieval system's ability to identify relevant passages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas assesses the LLM's ability to exploit passages faithfully.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas assesses the quality of the generation itself.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas does not need reference answers for evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas does not need human-labeled ground truth data for evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The authors emphasize that avoiding ground truth annotations contributes to faster evaluation cycles of RAG architectures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Faster evaluation cycles are important given the rapid adoption of LLMs.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 305,
+    "prompt_eval_count": 763,
+    "total_duration": 2702794403
+  }
+}

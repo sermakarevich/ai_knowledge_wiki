@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: Based on the provided context, I can describe how **ColBERTv2** evaluates its retrieval performance on BEIR, but I do not have any information about the **RAPTOR** paper in the given sources. Here's what the context tells us about ColBERTv2's approach:\n\n**ColBERTv2's BEIR evaluation:**\n\n- It evaluates ColBERTv2 **outside the training domain** in a zero-shot setting, using BEIR along with Wikipedia Open QA retrieval and LoTTE [1].\n- It compares against a wide range of recent and state-of-the-art retrieval systems, splitting them into two groups: models **without** distillation from cross-encoders (ColBERT, DPR-MARCO, ANCE, MoDIR) and models **with** distillation (TAS-B, SPLADEv2, RocketQAv2) [1].\n- The BEIR tasks are further divided into **\"search\"** (natural queries and questions) and **\"semantic relatedness\"** (e.g., citation relatedness, claim verification) categories to reflect the different nature of queries [1].\n- A key distinguishing point is that ColBERTv2 emphasizes its capacity to answer **natural search queries with practical intent**, setting itself apart from many of BEIR's semantic-similarity-focused tasks [1].\n- ColBERTv2 embeddings are compressed to **2 bits per dimension** for the evaluation [1].\n- On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outperforming the next best retriever by up to 8% relative gain [1].\n\n**Regarding RAPTOR:** I do not have any source in the provided context that discusses the RAPTOR paper or its BEIR evaluation methodology. If you could share the relevant RAPTOR text, I'd be happy to draw a detailed comparison. From my general knowledge, RAPTOR focuses on building tree-structured indexes to improve retrieval-augmented generation over long documents, and its evaluation tends to emphasize multi-hop and summarization-style retrieval rather than the passage-level zero-shot comparison that ColBERTv2 emphasizes. However, I cannot confirm specific BEIR metric or task-selection differences without the actual RAPTOR text in context.\n\nCould you provide the RAPTOR passage so I can give you a precise side-by-side comparison?\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly describes the ColBERTv2 evaluation but fails to provide the specific RAPTOR evaluation details (qualitative Cinderella analysis) required by the reference, instead stating it lacks the source information.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 706,
+    "total_duration": 1359708946
+  }
+}

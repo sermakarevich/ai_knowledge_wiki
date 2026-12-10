@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: Based on the provided excerpts, I cannot fully answer this question because the RAPTOR excerpts do not contain any information about BEIR benchmark evaluation. The RAPTOR paper's experiments, as shown in the excerpts, focus on **NarrativeQA** (using ROUGE-L, BLEU-1, BLEU-4, and METEOR), **QuALITY** (using Accuracy), and **QASPER** (using F-1 Match) datasets, comparing against BM25, DPR, and SBERT [raptor \u00a74 EXPERIMENTS].\n\nIn contrast, the ColBERTv2 paper explicitly evaluates on **BEIR** as an out-of-domain retrieval benchmark [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality]. Key aspects of ColBERTv2's BEIR evaluation include:\n\n- **Metric:** nDCG@10 [colbertv2 \u00a75.2]\n- **Task categorization:** They divide BEIR datasets into \"search\" (natural queries and questions) and \"semantic relatedness\" (e.g., citation-relatedness and claim verification) tasks [colbertv2 \u00a75.2]\n- **Baselines compared:** ColBERT, DPR-MARCO, ANCE, MoDIR (without distillation), and TAS-B, SPLADEv2, RocketQAv2 (with distillation) [colbertv2 \u00a75.2]\n- **Findings:** ColBERTv2 has an advantage over SPLADEv2 on six benchmarks (largest improvements on NQ, TREC-COVID, and FiQA-2018), while SPLADEv2 leads on five benchmarks (largest gains on Climate-FEVER and HotPotQA) [colbertv2 \u00a75.2]\n- **Additional evaluation:** They also test on a \"Local Eval\" test set of 5,000 queries for MS MARCO, where ColBERTv2 obtains 40.8% MRR@10 [colbertv2 \u00a75.1]\n\nSince the RAPTOR excerpts do not describe any BEIR evaluation, I cannot provide a direct comparison of how the two papers differ in their BEIR evaluation methodology.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that ColBERTv2 reports quantitative BEIR metrics and that the provided RAPTOR excerpts do not contain BEIR data, but it fails to mention the specific qualitative analysis of the Cinderella narrative used in the RAPTOR context to illustrate retrieval quality, which is a key part of the reference answer's contrast.\"\n}",
+  "usage": {
+    "eval_count": 85,
+    "prompt_eval_count": 684,
+    "total_duration": 1554942558
+  }
+}

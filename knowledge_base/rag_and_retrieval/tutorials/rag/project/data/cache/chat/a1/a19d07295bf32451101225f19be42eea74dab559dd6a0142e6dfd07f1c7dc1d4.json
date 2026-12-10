@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n.|Robert Oppenheimer in the film.<br>_Low_<br>_Faithfulness_:<br>James<br>Cameron directed the film Op-<br>penheimer. Tom Cruise stars as J.<br>Robert Oppenheimer in the film.|\n\n\n\nTable 2: Example from WikiEval, showing answers with high and low faithfulness. \n\n|**Question**|**Answer**|\n|---|---|\n|When is the scheduled|_High answer relevance_: The PSLV-C56 mission is scheduled to be launched on Sunday, 30|\n|launch date and time for|July 2023 at 06:30 IST / 01:00 UTC. It will be launched from the Satish Dhawan Space|\n|the PSLV-C56 mission\n\n[excerpt 2]\n 06:30 IST / 01:00 UTC. It will be launched from the Satish Dhawan Space|\n|the PSLV-C56 mission,<br>and where will it be<br>launched from?|Centre, Sriharikota, Andhra Pradesh, India.<br>_Low answer relevance_: The scheduled launch date and time for the PSLV-C56 mission have<br>not been provided.The PSLV-C56 mission is an important space mission for India. It aims to<br>launch a satellite into orbit to study weather patterns.|\n\n\n\nTable 3: Example from WikiEval, showing answers with high and low answer relevance. \n\n|**Question**|**Context**|\n|---|---|\n|When was the Chimnabai<br>C",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The provided excerpts from WikiEval illustrate examples of answer faithfulness and relevance: one example contrasts a low-faithfulness claim that James Cameron directed the film *Oppenheimer* with Tom Cruise starring as J. Robert Oppenheimer, while another compares a high-relevance answer stating the PSLV-C56 mission is scheduled for July 30, 2023, at 06:30 IST / 01:00 UTC from the Satish Dhawan Space Centre in Sriharikota, Andhra Pradesh, India, against a low-relevance response that fails to provide the specific launch details.",
+  "usage": {
+    "eval_count": 130,
+    "prompt_eval_count": 395,
+    "total_duration": 1853977804
+  }
+}

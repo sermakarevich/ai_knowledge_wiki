@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **Extended-context models are not necessarily bet-**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **Extended-context models are not necessarily bet-**\n\n**ter at using input context.** When the input context fits in the context window of both a model and its extended-context counterpart, we see that performance between them is nearly identical. For example, the 10- and 20-document settings both fit in the context window of GPT-3.5-Turbo and GPT-3.5-Turbo (16K), and we observe that their performance as a function of position of relative information is nearly superimposed (solid purple and dashed brown series in Figure 5). These results \n\n\n\n<!-- page 6 -->\n|Input Context|\n|---|\n|Extract the value corresponding to the specified key in the JSON object below.|\n|JSON data:|\n|{\"2a8d601d-1d69-4e64-9f90-8ad825a74195\": \"bb3ba2a5-7de8-434b-a86e-a88bb9fa7289\",<br>\"a54e2eed-e625-4570-9f74-3624e77d6684\": \"d1ff29be-4e2a-4208-a182-0cea716be3d4\",<br>\"**9f4a92b9-5f69-4725-ba1e-403f08dea695**\": \"703a7ce5-f17f-4e6d-b895-5836ba5ec71c\",<br>\"52a9c80c-da51-4fc9-bf70-4a4901bc2ac3\": \"b2f8ea3d-4b1b-49e0-a141-b9823991ebeb\",<br>\"f4eb1c53-af0a-4dc4-a3a5-c2d50851a178\": \"d733b0d2-6af3-44e1-8592-e5637fdb76fb\"}|\n|Key: \"**9f4a92b9-5f69-4725-ba1e-403f08dea695**\"|\n|Corresponding value:|\n|Desired Output|\n|703a7ce5-f17f-4e6d-b895-5836ba5ec71c|\n\n\n\nFigure 6: Example of the key-value retrieval task, with an input context and the desired model output. Given a key, the goal\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper investigates how language models utilize long input contexts, finding that performance often degrades when relevant information is located in the middle of the context. This section specifically examines multi-document question answering to demonstrate that extended-context models do not necessarily outperform standard models when the input fits within both their respective context windows.",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 950,
+    "total_duration": 1556039914
+  }
+}

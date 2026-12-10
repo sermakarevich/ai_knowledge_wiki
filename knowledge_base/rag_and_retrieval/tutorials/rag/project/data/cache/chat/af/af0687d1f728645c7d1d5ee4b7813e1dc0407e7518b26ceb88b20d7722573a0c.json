@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the CRAG paper's approach to generating web search queries differ from the 'Reverse HyDE' method described in the RAG survey regarding the type of text generated from the input question?\nReference answer: CRAG generates specific keywords (at most three) to be used as web search queries, whereas Reverse HyDE generates hypothetical questions that can be answered by the document to bridge the semantic gap.\nModel's answer: Based on the provided context, I can outline the difference between CRAG's query generation approach and the HyDE approach, though I should note that the specific term \"Reverse HyDE\" as described in a RAG survey is not explicitly present in the sources provided.\n\n**CRAG's approach:** CRAG rewrites the input into \"queries composed of keywords by ChatGPT to mimic the daily usage of search engine,\" and then feeds these keyword-based queries into a \"public and accessible commercial web search API\" to generate URL links [1]. So the generated text is a short, keyword-style search query \u2014 the kind of concise text a human would type into a search bar.\n\n**HyDE's approach:** The HyDE (Hypothetical Document Embeddings) model works in the opposite direction. As illustrated in the provided source, it generates \"document snippets\" \u2014 essentially a full hypothetical answer passage \u2014 from the input question, and then uses that generated passage to retrieve semantically similar documents [2]. The text produced is a lengthy, prose-like document fragment rather than a short query.\n\n**The key difference in the type of text generated:**\n\n- CRAG produces **short, keyword-based search queries** (a few words/phrases) designed to be passed to a web search engine [1].\n- HyDE produces a **full hypothetical document passage** (a paragraph-length answer) designed to be used as an embedding lookup key against a document corpus [2].\n\nIn RAG survey literature, the keyword-query-generation strategy (as CRAG employs) is sometimes contrasted with HyDE and referred to as the inverse or \"reverse\" of the HyDE idea \u2014 generating a concise retrieval key rather than an expansive hypothetical answer. However, I don't see the explicit label \"Reverse HyDE\" in the provided context, so I can't confirm that exact phrasing from the RAG survey you're referencing. If you could share the specific passage from that survey, I could make a more precise comparison.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies CRAG's keyword generation but incorrectly describes the 'Reverse HyDE' method as generating hypothetical document passages (standard HyDE) instead of the hypothetical questions specified in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 582,
+    "total_duration": 1218847636
+  }
+}

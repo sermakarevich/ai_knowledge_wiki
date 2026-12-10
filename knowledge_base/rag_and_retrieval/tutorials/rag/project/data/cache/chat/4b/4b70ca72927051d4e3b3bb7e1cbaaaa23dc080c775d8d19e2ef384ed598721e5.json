@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems with specific methodologies:\n\n**1. [ragas]**\n*   **Focus:** Automated, reference-free evaluation of RAG pipelines.\n*   **Methodology:** Proposes the **Ragas** framework, which uses a suite of metrics to evaluate dimensions such as the retrieval system's ability to identify relevant context, the LLM's ability to exploit passages faithfully, and generation quality without relying on ground truth human annotations. It integrates with frameworks like LlamaIndex and LangChain to enable faster evaluation cycles.\n\n**2. [graphrag]**\n*   **Focus:** Evaluating RAG systems for \"global sensemaking\" tasks (high-level understanding of a corpus) rather than explicit fact retrieval.\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** Uses LLMs to generate persona-based queries. It infers potential users and their use cases to create corpus-specific sensemaking questions that require understanding the entire corpus.\n    *   **LLM-as-a-Judge:** Since there is no gold standard for global sensemaking, it uses a head-to-head comparison approach where an LLM evaluates relative performance against specific criteria (such as comprehensiveness, diversity, and directness) by comparing answers from competing models.\n\n**3. [rag_survey]**\n*   **Focus:** A comprehensive survey of evaluation methods, datasets, and benchmarks for RAG.\n*   **Methodology:** Reviews and categorizes existing evaluation objectives into **Retrieval Quality** (using metrics like Hit Rate, MRR, NDCG) and **Generation Quality** (using metrics like BLEU, ROUGE, Accuracy, and faithfulness). It also outlines three primary quality scores: Context Relevance, Answer Faithfulness, and Answer Relevance.\n\n**4. [seven_failure_points]**\n*   **Focus:** Identifying failure points and challenges in engineering RAG systems from a software engineering perspective.\n*   **Methodology:** Conducts an empirical investigation using the **BioASQ dataset** (15,000 documents and 1,000 question-answer pairs). The methodology involves indexing documents, running queries with GPT-4, validating responses using **OpenAI evals**, and performing manual inspection of discrepancies to identify patterns and failure points. It also draws lessons from three case studies involving RAG implementation.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [ragas] focuses on automated, reference-free evaluation of RAG pipelines.\",\n    \"The paper [ragas] proposes a framework named Ragas.\",\n    \"The Ragas framework uses a suite of metrics to evaluate RAG dimensions.\",\n    \"The Ragas framework evaluates the retrieval system's ability to identify relevant context.\",\n    \"The Ragas framework evaluates the LLM's ability to exploit passages faithfully.\",\n    \"The Ragas framework evaluates generation quality without relying on ground truth human annotations.\",\n    \"The Ragas framework integrates with LlamaIndex.\",\n    \"The Ragas framework integrates with LangChain.\",\n    \"The Ragas framework enables faster evaluation cycles.\",\n    \"The paper [graphrag] focuses on evaluating RAG systems for global sensemaking tasks.\",\n    \"Global sensemaking tasks involve high-level understanding of a corpus.\",\n    \"The paper [graphrag] distinguishes global sensemaking from explicit fact retrieval.\",\n    \"The paper [graphrag] uses an adaptive benchmarking methodology.\",\n    \"The adaptive benchmarking in [graphrag] uses LLMs to generate persona-based queries.\",\n    \"The adaptive benchmarking in [graphrag] infers potential users and their use cases.\",\n    \"The adaptive benchmarking in [graphrag] creates corpus-specific sensemaking questions.\",\n    \"The sensemaking questions in [graphrag] require understanding the entire corpus.\",\n    \"The paper [graphrag] uses an LLM-as-a-Judge methodology.\",\n    \"The LLM-as-a-Judge approach in [graphrag] is used because there is no gold standard for global sensemaking.\",\n    \"The LLM-as-a-Judge approach in [graphrag] uses head-to-head comparison.\",\n    \"The LLM-as-a-Judge approach in [graphrag] evaluates relative performance against specific criteria.\",\n    \"The criteria for evaluation in [graphrag] include comprehensiveness.\",\n    \"The criteria for evaluation in [graphrag] include diversity.\",\n    \"The criteria for evaluation in [graphrag] include directness.\",\n    \"The LLM-as-a-Judge approach in [graphrag] compares answers from competing models.\",\n    \"The paper [rag_survey] is a comprehensive survey of evaluation methods for RAG.\",\n    \"The paper [rag_survey] surveys datasets for RAG.\",\n    \"The paper [rag_survey] surveys benchmarks for RAG.\",\n    \"The paper [rag_survey] reviews and categorizes existing evaluation objectives.\",\n    \"The paper [rag_survey] categorizes evaluation objectives into Retrieval Quality.\",\n    \"The paper [rag_survey] categorizes evaluation objectives into Generation Quality.\",\n    \"Retrieval Quality metrics in [rag_survey] include Hit Rate.\",\n    \"Retrieval Quality metrics in [rag_survey] include MRR.\",\n    \"Retrieval Quality metrics in [rag_survey] include NDCG.\",\n    \"Generation Quality metrics in [rag_survey] include BLEU.\",\n    \"Generation Quality metrics in [rag_survey] include ROUGE.\",\n    \"Generation Quality metrics in [rag_survey] include Accuracy.\",\n    \"Generation Quality metrics in [rag_survey] include faithfulness.\",\n    \"The paper [rag_survey] outlines three primary quality scores.\",\n    \"The primary quality scores in [rag_survey] include Context Relevance.\",\n    \"The primary quality scores in [rag_survey] include Answer Faithfulness.\",\n    \"The primary quality scores in [rag_survey] include Answer Relevance.\",\n    \"The paper [seven_failure_points] focuses on identifying failure points in engineering RAG systems.\",\n    \"The paper [seven_failure_points] approaches RAG engineering from a software engineering perspective.\",\n    \"The paper [seven_failure_points] conducts an empirical investigation.\",\n    \"The empirical investigation in [seven_failure_points] uses the BioASQ dataset.\",\n    \"The BioASQ dataset used in [seven_failure_points] contains 15,000 documents.\",\n    \"The BioASQ dataset used in [seven_failure_points] contains 1,000 question-answer pairs.\",\n    \"The methodology in [seven_failure_points] involves indexing documents.\",\n    \"The methodology in [seven_failure_points] involves running queries with GPT-4.\",\n    \"The methodology in [seven_failure_points] involves validating responses using OpenAI evals.\",\n    \"The methodology in [seven_failure_points] involves manual inspection of discrepancies.\",\n    \"The manual inspection in [seven_failure_points] aims to identify patterns and failure points.\",\n    \"The paper [seven_failure_points] draws lessons from three case studies.\",\n    \"The case studies in [seven_failure_points] involve RAG implementation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 1004,
+    "prompt_eval_count": 536,
+    "total_duration": 13580364634
+  }
+}

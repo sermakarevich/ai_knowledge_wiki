@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **1 Introduction**]\n on their capacity to answer natural search queries with a practical intent, unlike many of BEIR\u2019s semanticsimilarity tasks. On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outperforming the next best retriever by up to 8% relative gain, while using its compressed representations. \n\nThis work makes the following contributions: \n\n1. We propose ColBERTv2, a retriever that combines denoised supervision and residual compression, leveraging the token-level decomposition of late interaction to achieve high robustness with a reduced space footprint. \n\n2. We introduce LoTTE, a new resource for outof-domain evaluation of retrievers. LoTTE focuses on natural information-seeking queries over long-tail topics, an important yet understudied application\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **2 Background & Related Work** > **2.1 Token-Decomposed Scoring in Neural IR**]\n systems leverage multi-vector representations, including Poly-encoders (Humeau et al., 2020), PreTTR (MacAvaney et al., 2020), and MORES (Gao et al., 2020), but these target attention-based re-ranking as opposed to ColBERT\u2019s scalable MaxSim end-to-end retrieval. \n\nME-BERT (Luan et al., 2021) generates tokenlevel document embeddings similar to ColBERT, but retains a single embedding vector for queries. COIL (Gao et al., 2021) also generates token-level document embeddings, but the token interactions are restricted to lexical matching between query and document terms. uniCOIL (Lin and Ma, 2021) limits the token embedding vectors of COIL to a single\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **2 Background & Related Work** > **2.1 Token-Decomposed Scoring in Neural IR**]\n to lexical matching between query and document terms. uniCOIL (Lin and Ma, 2021) limits the token embedding vectors of COIL to a single dimension, reducing them to scalar weights that extend models like DeepCT (Dai and Callan, 2020) and DeepImpact (Mallia et al., 2021). To produce scalar weights, SPLADE (Formal et al., 2021b) and SPLADEv2 (Formal et al., 2021a) produce a sparse vocabulary-level vector that retains the term-level decomposition of late interaction while simplifying the storage into one dimension per token. The SPLADE family also piggybacks on the language modeling capacity acquired by BERT during pretraining. SPLADEv2 has been shown to be\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **2 Background & Related Work** > **2.1 Token-Decomposed Scoring in Neural IR**]\n token. The SPLADE family also piggybacks on the language modeling capacity acquired by BERT during pretraining. SPLADEv2 has been shown to be highly effective, within and across domains, and it is a central point of comparison in the experiments we report on in this paper. \n\n### **2.2 Vector Compression for Neural IR** \n\nThere has been a surge of recent interest in compressing representations for IR. Izacard et al. (2020) explore dimension reduction, product quantization (PQ), and passage filtering for single-vector retrievers. BPR (Yamada et al., 2021a) learns to directly hash embeddings to binary codes using a differentiable tanh function. JPQ (Zhan et al., 2021a) and\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **2 Background & Related Work** > **2.2 Vector Compression for Neural IR**]\n al., 2021a) is a system for Open-QA that relies on a multi-vector encoding of passages, though its search is conducted at the level of individual vectors and not aggregated with late interaction. Very recently, Lee et al. (2021b) propose a quantization-aware finetuning method based on PQ to reduce the space footprint of DensePhrases. While DensePhrases is effective at Open-QA, its retrieval quality\u2014as measured by top-20 retrieval accuracy on NaturalQuestions and TriviaQA\u2014is competitive with DPR (Karpukhin et al., 2020) and considerably less effective than ColBERT (Khattab et al., 2021b). \n\nIn this work, we focus on late-interaction retrieval and investigate compression using a residual compression approach\n\nQuestion: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1137,
+    "total_duration": 965397089
+  }
+}

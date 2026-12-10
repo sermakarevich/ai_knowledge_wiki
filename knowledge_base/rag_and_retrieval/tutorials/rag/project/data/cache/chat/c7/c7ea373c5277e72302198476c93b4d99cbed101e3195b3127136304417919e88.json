@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in Passage B (Self-RAG) in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision on Evidence:** The RAG approach for FEVER explicitly states that it **does not use supervision on retrieved evidence**, arguing that this makes the model applicable to a wider range of tasks where retrieval supervision signals are unavailable [rag \u00a7FEVER]. In contrast, the Self-RAG approach (Passage B) focuses on **dynamically deciding when to retrieve** passages based on predicted probabilities or thresholds to ensure the output aligns closely with available evidence for factual accuracy [self_rag \u00a7Adaptive retrieval with threshold].\n2.  **Mechanism of Use:** The RAG approach for FEVER involves **re-generating the claim** and then classifying using the representation of the final hidden state, while **marginalizing across documents** to obtain class probabilities [rag \u00a7Details on FEVER]. The Self-RAG approach uses **tree-decoding with critique tokens** and retrieves $K$ passages at specific segment steps when retrieval is required by hard or soft conditions [self_rag \u00a7Tree-decoding with critique tokens].\n3.  **Objective:** The RAG approach treats FEVER as a **classification task** (mapping labels to single output tokens) rather than a generation task, and it explores handling classification without generation supervision [rag \u00a7FEVER]. The Self-RAG approach aims to **enforce control** during inference to meet distinct objectives, such as prioritizing factual accuracy by retrieving more frequently or prioritizing creativity by retrieving less [self_rag \u00a7Introduction].\n\nIn summary, the RAG approach in Passage A emphasizes a classification framework that marginalizes over retrieved documents without relying on retrieval supervision, whereas the Self-RAG approach in Passage B emphasizes adaptive",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task does not use supervision on retrieved evidence.\",\n    \"The RAG approach argues that not using supervision on retrieved evidence makes the model applicable to a wider range of tasks.\",\n    \"The RAG approach argues that not using supervision on retrieved evidence is beneficial when retrieval supervision signals are unavailable.\",\n    \"The Self-RAG approach dynamically decides when to retrieve passages.\",\n    \"The Self-RAG approach uses predicted probabilities or thresholds to decide when to retrieve passages.\",\n    \"The Self-RAG approach aims to ensure the output aligns closely with available evidence for factual accuracy.\",\n    \"The RAG approach for FEVER involves re-generating the claim.\",\n    \"The RAG approach for FEVER classifies using the representation of the final hidden state.\",\n    \"The RAG approach for FEVER marginalizes across documents to obtain class probabilities.\",\n    \"The Self-RAG approach uses tree-decoding with critique tokens.\",\n    \"The Self-RAG approach retrieves K passages at specific segment steps.\",\n    \"The Self-RAG approach triggers retrieval when required by hard or soft conditions.\",\n    \"The RAG approach treats FEVER as a classification task.\",\n    \"The RAG approach maps labels to single output tokens.\",\n    \"The RAG approach explores handling classification without generation supervision.\",\n    \"The Self-RAG approach aims to enforce control during inference.\",\n    \"The Self-RAG approach can prioritize factual accuracy by retrieving more frequently.\",\n    \"The Self-RAG approach can prioritize creativity by retrieving less frequently.\",\n    \"The RAG approach in Passage A emphasizes a classification framework.\",\n    \"The RAG approach in Passage A marginalizes over retrieved documents.\",\n    \"The RAG approach in Passage A does not rely on retrieval supervision.\",\n    \"The Self-RAG approach in Passage B emphasizes adaptive retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 402,
+    "prompt_eval_count": 422,
+    "total_duration": 9442900002
+  }
+}

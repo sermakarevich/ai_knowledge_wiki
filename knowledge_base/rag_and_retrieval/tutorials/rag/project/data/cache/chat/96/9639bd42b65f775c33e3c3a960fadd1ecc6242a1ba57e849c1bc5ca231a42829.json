@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: Based on the available information, the corpus includes the survey paper **\"Retrieval-Augmented Generation for Large Language Models: A Survey\"** (paper 2312.10997), which dedicates a dedicated section to the assessment of RAG systems.\n\nThis survey addresses the evaluation of RAG models as a critical area of research within the LLM community, noting that the rapid advancement and growing adoption of RAG in NLP have propelled evaluation to the forefront. The primary objective of this evaluation work is to **comprehend and optimize the performance of RAG models across diverse application scenarios**.\n\nHistorically, RAG model assessments have centered on execution in specific downstream tasks, employing established metrics suitable to those tasks:\n\n- **Question answering** evaluations rely on **EM (Exact Match)** and **F1 scores**.\n- **Fact-checking** tasks hinge on **Accuracy** as the primary metric.\n- **BLEU** and **ROUGE** metrics are commonly used to evaluate answer quality.\n- Tools like **RALLE**, designed for the automatic evaluation of RAG applications, base their assessments on these task-specific metrics.\n\nDespite this task-centric tradition, the survey highlights a notable paucity of research dedicated to evaluating the **distinct characteristics** of RAG models. It identifies two main evaluation objectives:\n\n1. **Retrieval Quality** \u2013 Evaluating the effectiveness of the context sourced by the retriever component. Standard metrics from search engines, recommendation systems, and information retrieval are employed, including **Hit Rate**, **MRR (Mean Reciprocal Rank)**, and **NDCG (Normalized Discounted Cumulative Gain)**.\n\n2. **Generation Quality** \u2013 Assessing the generator's capacity to synthesize coherent and relevant answers from retrieved context. This is further categorized by content type:\n   - **Unlabeled content**: evaluation encompasses **faithfulness**, **relevance**, and **non-harmfulness** of generated answers.\n   - **Labeled content**: focus is on the **accuracy** of the information produced by the model.\n\nBoth retrieval and generation quality assessments can be conducted through **manual or automatic evaluation methods**.\n\nWithin the broader evaluation methodology, the survey also identifies two prominent categories of assessment instruments:\n\n- **Benchmarks for appraising essential RAG abilities**: The survey highlights **RGB**, **RECALL**, and **CRUD** as prominent benchmarks that focus on evaluating the core capabilities of RAG models, providing quantitative metrics to gauge model performance across various evaluation aspects. Additionally, the survey catalogs domain-specific benchmarks for targeted evaluation:\n  - **Code Search**: CodeSearchNet\n  - **Robustness Evaluation**: NoMIRACL\n  - **Math**: GSM8K\n  - **Machine Translation**: JRC-Acquis\n\n- **Automated LLM-based evaluation tools**: The survey identifies **RAGAS**, **ARES**, and **TruLens** as state-of-the-art automated tools that employ large language models to adjudicate quality scores, leveraging LLMs as judges to assess the quality of RAG outputs.\n\nThe survey further provides a detailed mapping of **metrics to specific evaluation aspects**, revealing how different measures apply across the RAG evaluation landscape:\n\n| Evaluation Aspect | Applicable Metrics |\n|---|---|\n| Context Relevance | Accuracy, Recall, Hit Rate, MRR, NDCG, BLEU, ROUGE/ROUGE-L |\n| Faithfulness | Accuracy, BLEU, ROUGE/ROUGE-L |\n| Answer Relevance | Accuracy, Cosine Similarity, BLEU, ROUGE/ROUGE-L |\n| Noise Robustness | Accuracy, Precision, BLEU |\n| Negative Rejection | Accuracy, EM |\n| Information Integration | Accuracy |\n| Counterfactual Robustness | Accuracy, R-Rate |\n\nImportantly, the survey cautions that these metrics, derived from related work, are **traditional measures and do not yet represent a mature or standardized approach** for quantifying RAG evaluation aspects. It notes that **custom metrics tailored to the nuances of RAG models**, though not included in the survey's summary, have also been developed in some evaluation studies.\n\nTogether, these benchmarks, tools, and metric frameworks form a **robust, systematic framework** for evaluating RAG models. The benchmarks target fundamental capability assessment, the task-specific metrics (EM, F1, BLEU, ROUGE, Accuracy) address downstream performance, the retrieval/generation quality dimensions (Hit Rate, MRR, NDCG, faithfulness, relevance, non-harmfulness) capture RAG-specific characteristics, and the automated LLM-based tools provide flexible, nuanced quality scoring\u2014collectively covering structured metric-based evaluation and generation-quality assessment.\n\nThe survey further emphasizes that as RAG's application landscape continues to broaden\u2014expanding into multimodal domains (images, videos, code) and integrating with other AI methodologies such as fine-tuning and reinforcement learning\u2014there is an ongoing and pressing need to **refine evaluation methodologies to keep pace with RAG's evolution**. Ensuring accurate and representative performance assessments is identified as crucial for fully capturing RAG's contributions to the AI research and development community, particularly as the ecosystem of RAG-centric applications and supportive tools continues to grow.\n\nIn summary, the corpus contains a major survey that systematically organizes the RAG evaluation landscape, cataloging specific benchmarks (RGB, RECALL, CRUD, CodeSearchNet, NoMIRACL, GSM8K, JRC-Acquis), LLM-based automated evaluation tools (RAGAS, ARES, TruLens), task-specific metrics (EM, F1, BLEU, ROUGE, Accuracy), retrieval-quality metrics (Hit Rate, MRR, NDCG), generation-quality dimensions (faithfulness, relevance, non-harmfulness, accuracy), and a detailed metric-to-aspect mapping across seven evaluation dimensions (Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, Counterfactual Robustness) as the principal methodologies for assessing RAG system performance, while also flagging that these remain traditional measures rather than a fully standardized approach and noting the existence of custom RAG-specific metrics developed in the broader research community.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model fails to identify the specific paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) as the primary work, instead attributing the evaluation framework to a survey paper and listing RAGAS merely as a tool mentioned within that survey.\"\n}",
+  "usage": {
+    "eval_count": 82,
+    "prompt_eval_count": 1554,
+    "total_duration": 1887736645
+  }
+}

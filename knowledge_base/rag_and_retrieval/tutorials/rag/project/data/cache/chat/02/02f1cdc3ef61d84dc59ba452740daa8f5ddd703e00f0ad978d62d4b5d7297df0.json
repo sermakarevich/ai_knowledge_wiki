@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer the question using only the given excerpts from papers, citing the paper id. If the excerpts are not enough, say so.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[2307.03172] While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question\n\n[2401.18059] Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel ap\n\n[2404.16130] The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text co\n\nQuestion: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the following papers address the challenges of multi-document reasoning, long contexts, and global understanding:\n\n*   **[2307.03172]** specifically analyzes the performance of language models on tasks that require identifying relevant information in long input contexts, explicitly mentioning **multi-document question** answering.\n*   **[2401.18059]** addresses the limitation of retrieving only short contiguous chunks, which limits **holistic understanding of the overall document context**, and introduces a novel approach to improve this.\n*   **[2404.16130]** notes that Retrieval-Augmented Generation (RAG) fails on **global questions directed at an entire text corpus**, highlighting the challenge of handling broader document contexts rather than just local chunks.\n\nNone of the provided excerpts explicitly mention \"recursive retrieval structures\" or \"global summarization\" as primary topics, though [2401.18059] and [2404.16130] discuss the need for holistic/global understanding of documents.",
+  "usage": {
+    "eval_count": 225,
+    "prompt_eval_count": 278,
+    "total_duration": 2501832371
+  }
+}

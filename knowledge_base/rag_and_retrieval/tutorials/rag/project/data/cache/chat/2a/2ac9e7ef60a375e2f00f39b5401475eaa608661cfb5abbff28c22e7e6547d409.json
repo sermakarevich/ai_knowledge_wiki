@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] # Corrective Retrieval Augmented Generation (CRAG)\n<!-- page 1 -->\n\n[1] # RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL\n**Parth Sarthi, Salman Abdullah, Aditi Tuli, Shubh Khanna, Anna Goldie, Christopher D. Manning** Stanford University psarthi@cs.stanford.edu\n\n[2] # RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval\n<!-- page 1 -->\nPublished as a conference paper at ICLR 2024\n\n[3] ### **5.7 Consistent Supplementation of Web Search Knowledge**\nThis paper highlights the necessity of enhancing the retrieved context by incorporating additional information when the initial retrieval results are irrelevant and unreliable. Meanwhile, it is also crucial to confirm that the primary improvements in our method stem from the self-correction mech-\n<!-- page 10 -->\n||TFLOPs per token|executing time(s)|\n|---|---|---|\n|RAG|26.5|0.363|\n|CRAG|27.2|0.512|\n|Self-RAG|26.5_\u223c_132.4|0.741|\n|Self-CRAG|27.2_\u223c_80.2|0.908|\nTable 6: computational overhead assessment of RAG, CRAG, Self-CRAG, and Self-RAG about FLOPs per token on GPUs and executing time per instance. The upper bound of Self-CRAG is lower because only three passages are provided as input (correct, incorrect and ambiguous content). All the data in the table only represents a rough estimate of the generation phase, the retrieval and data-processing stages are not included.\n\n[4] # Ragas: Automated Evaluation of Retrieval Augmented Generation\n<!-- page 1 -->\n\nClaims:\n- The CRAG paper provides a table of computational overhead for its variants during the generation phase.\n- RAG requires 26.5 TFLOPs per token.\n- RAG has an executing time of 0.363 seconds.\n- CRAG requires 27.2 TFLOPs per token.\n- CRAG has an executing time of 0.512 seconds.\n- Self-RAG requires between 26.5 and 132.4 TFLOPs per token.\n- Self-RAG has an executing time of 0.741 seconds.\n- Self-CRAG requires between 27.2 and 80.2 TFLOPs per token.\n- Self-CRAG has an executing time of 0.908 seconds.\n- The upper bound for Self-CRAG is lower because only three passages are provided as input.\n- The three passages provided as input for Self-CRAG are correct, incorrect, and ambiguous content.\n- The computational overhead figures represent only a rough estimate of the generation phase.\n- The computational overhead figures exclude retrieval and data-processing stages.\n- The provided context for the RAPTOR paper contains only the title and author information.\n- RAPTOR stands for Recursive Abstractive Processing for Tree-Organized Retrieval.\n- RAPTOR was authored by Sarthi et al. from Stanford University.\n- RAPTOR was presented at ICLR 2024.\n- No details about RAPTOR's computational overhead are available in the provided sources.\n- No details about RAPTOR's retrieval strategy specifics are available in the provided sources.\n- No quantitative benchmarks for RAPTOR are available in the provided sources.\n- The provided context references CRAG's self-correction mechanism.\n- The provided context references the importance of enhancing retrieved context when initial results are irrelevant or unreliable.\n- The provided context does not explicitly state a specific limitation acknowledged regarding an external evaluator.\n- RAPTOR's tree-structured retrieval is designed to reduce retrieval cost by building hierarchical summaries.\n- CRAG's self-correction adds iterative verification steps.\n- CRAG's self-correction increases per-token FLOPs and latency.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The CRAG paper provides a table of computational overhead for its variants during the generation phase.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG requires 26.5 TFLOPs per token.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG has an executing time of 0.363 seconds.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG requires 27.2 TFLOPs per token.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG has an executing time of 0.512 seconds.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG requires between 26.5 and 132.4 TFLOPs per token.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG has an executing time of 0.741 seconds.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-CRAG requires between 27.2 and 80.2 TFLOPs per token.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-CRAG has an executing time of 0.908 seconds.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The upper bound for Self-CRAG is lower because only three passages are provided as input.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The three passages provided as input for Self-CRAG are correct, incorrect, and ambiguous content.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The computational overhead figures represent only a rough estimate of the generation phase.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The computational overhead figures exclude retrieval and data-processing stages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context for the RAPTOR paper contains only the title and author information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR stands for Recursive Abstractive Processing for Tree-Organized Retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR was authored by Sarthi et al. from Stanford University.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR was presented at ICLR 2024.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No details about RAPTOR's computational overhead are available in the provided sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No details about RAPTOR's retrieval strategy specifics are available in the provided sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No quantitative benchmarks for RAPTOR are available in the provided sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context references CRAG's self-correction mechanism.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context references the importance of enhancing retrieved context when initial results are irrelevant or unreliable.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context does not explicitly state a specific limitation acknowledged regarding an external evaluator.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR's tree-structured retrieval is designed to reduce retrieval cost by building hierarchical summaries.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"CRAG's self-correction adds iterative verification steps.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"CRAG's self-correction increases per-token FLOPs and latency.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 895,
+    "prompt_eval_count": 925,
+    "total_duration": 6650816524
+  }
+}

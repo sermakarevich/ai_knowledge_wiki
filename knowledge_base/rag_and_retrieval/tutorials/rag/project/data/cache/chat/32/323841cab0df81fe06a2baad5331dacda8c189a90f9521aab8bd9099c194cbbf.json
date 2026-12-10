@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [crag] ### **4.5 Web Search** \n\nIt would be more intelligent if a system itself could determine that its existing knowledge corpus could not solve the problem well and turn to additional external knowledge for help. On the contrary, even if a system knows that the existing knowledge cannot solve the problem, but still sticks to the limited knowledge corpus, it will only give a fabricated fact in the end, which is called hallucination.. Therefore, it is extremely important to seek complementary external knowledge if the retrieved results are all assumed irrelevant, and we consider a system that knows what it doesn\u2019t know and what it cannot answer to be more intelligent than one that clings to limited knowledge and is incapable of seeking external knowledge. Since retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches (Piktus et al., 2021; Komeili et al., 2022) are integrated as a strategic extension of RAG. Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine. The prompt for rewriting is shown in Appendix A. In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links \n\nfor every query. 3 Considering that knowledge from large-scale web searches could introduce biases or unreliable information, authoritative and regulated web pages like Wikipedia are preferred, which can significantly help mitigate these issues. Moreover, we utilize the URL links to navigate web pages, transcribe their content, and employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge.\n\n[1] [rag] For 2-way classification, we compare against Thorne and Vlachos [57], who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between the top _k_ documents retrieved by RAG and gold evidence annotations. We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\n[2] [rag] ### **E Further Details on FEVER** \n\nFor FEVER classification, we follow the practice from [32], and first re-generate the claim, and then classify using the representation of the final hidden state, before finally marginalizing across documents to obtain the class probabilities. The FEVER task traditionally has two sub-tasks. The first is to classify the claim as either \"Supported\", \"Refuted\" or \"Not Enough Info\", which is the task we explore in the main paper. FEVER\u2019s other sub-task involves extracting sentences from Wikipedia as evidence supporting the classification prediction. As FEVER uses a different Wikipedia dump to us, directly tackling this task is not straightforward. We hope to address this in future work.\n\n[3] [rag] ### **H Retrieval Collapse** \n\nIn preliminary experiments, we observed that for some tasks such as story generation [11], the retrieval component would \u201ccollapse\u201d and learn to retrieve the same documents regardless of the input. In these cases, once retrieval had collapsed, the generator would learn to ignore the documents, and the RAG model would perform equivalently to BART. The collapse could be due to a less-explicit requirement for factual knowledge in some tasks, or the longer target sequences, which could result in less informative gradients for the retriever. Perez et al. [46] also found spurious retrieval results when optimizing a retrieval component in order to improve performance on downstream tasks.\n\n[4] [rag] Roberts et al. [52] used the TriviaQA official Wikipedia test set instead. F\u00e9vry et al. [14] follow this convention in order to compare with Roberts et al. [52] (See appendix of [14]). We report results on both test sets to enable fair comparison to both approaches. We find that our performance is much higher using the official Wiki test set, rather than the more conventional open-domain test set, which we attribute to the official Wiki test set questions being simpler to answer from Wikipedia.\n\nClaims:\n- CRAG integrates large-scale web searches.\n- CRAG uses a commercial web search API to generate URL links.\n- CRAG prefers authoritative and regulated web pages.\n- CRAG specifically prefers Wikipedia.\n- CRAG's preference for authoritative pages is intended to mitigate biases.\n- CRAG's preference for authoritative pages is intended to mitigate unreliable information.\n- CRAG treats web search as a strategic extension of RAG.\n- CRAG uses web search when static corpora are insufficient.\n- RAG retrieves from a static corpus.\n- RAG retrieves from a limited corpus.\n- RAG references Wikipedia dumps for the FEVER task.\n- RAG references Wikipedia dumps for the TriviaQA task.\n- The RAG paper notes it uses a different Wikipedia dump than the FEVER task traditionally does.\n- RAG's retrieval is constrained to a pre-defined corpus.\n- RAG's retrieval is not based on live web searches.\n- CRAG actively seeks dynamic web search results when internal knowledge is inadequate.\n- CRAG has a preference for Wikipedia within its web search results.\n- RAG relies on retrieval from a fixed corpus.\n- RAG's corpus is Wikipedia-based.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"CRAG integrates large-scale web searches.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG uses a commercial web search API to generate URL links.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG prefers authoritative and regulated web pages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG specifically prefers Wikipedia.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG's preference for authoritative pages is intended to mitigate biases.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG's preference for authoritative pages is intended to mitigate unreliable information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG treats web search as a strategic extension of RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG uses web search when static corpora are insufficient.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG retrieves from a static corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG retrieves from a limited corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG references Wikipedia dumps for the FEVER task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG references Wikipedia dumps for the TriviaQA task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG paper notes it uses a different Wikipedia dump than the FEVER task traditionally does.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG's retrieval is constrained to a pre-defined corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG's retrieval is not based on live web searches.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG actively seeks dynamic web search results when internal knowledge is inadequate.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG has a preference for Wikipedia within its web search results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG relies on retrieval from a fixed corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG's corpus is Wikipedia-based.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 570,
+    "prompt_eval_count": 1220,
+    "total_duration": 4663054341
+  }
+}

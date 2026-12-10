@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\nReference answer: Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\nModel's answer: Based on the provided context, the two approaches handle the initial processing of text in fundamentally different ways:\n\n**Dense Passage Retrieval (DPR):** DPR works with a pre-existing collection of *M* text passages and aims to index all of them in a \"low-dimensional and continuous space\" so that, at query time, it can efficiently retrieve the top *k* passages relevant to an input question [1]. In practice, this aligns with the general RAG index process where each document is split into smaller chunks, converted into an embedding (a vector of numbers) using an embedding model, and then the original chunk and its embedding are stored in a database [3]. The key unit of retrieval is the **chunk itself**.\n\n**GraphRAG:** Rather than treating chunks as the primary retrieval unit, GraphRAG uses LLMs to perform **entity and relationship extraction** from the source text, building a knowledge graph as its index [2]. The initial processing involves:\n- Using generic prompts (with domain-tailored entity types and few-shot examples) to extract entities and relationships from the text [2].\n- Handling entity matching (reconciling different extracted names for the same entity), typically via exact string matching, though softer approaches are also possible [2].\n- Shuffling and chunking source texts for **map-reduce summarization stages**, producing community summaries rather than relying on raw chunks at retrieval time [2].\n\n**In summary:** DPR's initial processing centers on converting text chunks into vector embeddings for fast similarity-based retrieval of individual passages [1][3]. GraphRAG's initial processing instead extracts structured entities and relationships via LLMs to build a graph index, and its summarization pipeline works over shuffled, chunked source texts to produce higher-level community summaries [2]. The result is that DPR retrieves *passages* while GraphRAG retrieves *graph structures and summaries*, leading to different strengths\u2014DPR is optimized for fast, direct passage lookup, whereas GraphRAG is better suited for multi-hop and thematic queries across large corpora.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Graph RAG uses LLMs to extract entities and relationships to build a knowledge graph, while DPR uses text chunks directly for similarity-based retrieval, fully aligning with the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 614,
+    "total_duration": 1253292758
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag]\nWe also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between the top _k_ documents retrieved by RAG and gold evidence annotations. We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\n[rag]\nThe FEVER task traditionally has two sub-tasks. The first is to classify the claim as either \"Supported\", \"Refuted\" or \"Not Enough Info\", which is the task we explore in the main paper. FEVER\u2019s other sub-task involves extracting sentences from Wikipedia as evidence supporting the classification prediction. As FEVER uses a different Wikipedia dump to us, directly tackling this task is not straightforward.\n\n[dpr]\nmeasured as the percentage of top 20/100 retrieved passages that contain the answer.\n\n[rag]\nTable 6 shows the results. For FEVER, BM25 performs best, perhaps since FEVER claims are heavily entity-centric and thus well-suited for word overlap-based retrieval. Differentiable retrieval improves results on all other tasks, especially for Open-Domain QA, where it is crucial.\n\n[colbertv2]\ndisplaying the largest gains on Climate-FEVER (C-FEVER) and HotPotQA. In C-FEVER,\n\nQuestion: In the FEVER task analysis, what percentage of cases had the top retrieved document from a gold article?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "71% [rag \u00a7We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER.]",
+  "usage": {
+    "eval_count": 27,
+    "prompt_eval_count": 379,
+    "total_duration": 930983639
+  }
+}

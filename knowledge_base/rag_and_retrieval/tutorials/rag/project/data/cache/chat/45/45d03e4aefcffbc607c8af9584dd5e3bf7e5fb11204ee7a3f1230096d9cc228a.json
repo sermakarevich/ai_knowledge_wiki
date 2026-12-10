@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two papers differ significantly in the scope and nature of the external knowledge sources they draw from:\n\n**RAG (2005.11401)** retrieves from a **static, pre-defined corpus** \u2014 specifically a fixed Wikipedia dump. The system is limited to the documents within that corpus, and its retrieval is constrained by the scope and diversity of that collection. For example, in the FEVER task, the model retrieves evidence sentences from Wikipedia articles, and the paper notes that the top retrieved document comes from a gold article in 71% of cases, with a gold article present in the top 10 in 90% of cases. The knowledge boundary is fixed at training time.\n\n**CRAG (2401.15884)**, by contrast, extends beyond a static corpus to the **open web**. It integrates large-scale web searches via a public commercial web search API, generating URL links for each query. The system can navigate to and transcribe content from arbitrary web pages, with a preference for authoritative sources like Wikipedia to mitigate bias and unreliability. This represents a fundamentally different kind of external knowledge: rather than being bounded by a pre-assembled document collection, CRAG can access a much broader and more diverse set of information sources in real time.\n\nIn essence, RAG is confined to a fixed, limited document set, while CRAG treats the entire web as a potential knowledge source, using web search as a strategic extension when the static corpus is deemed insufficient.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two papers differ in the scope of external knowledge sources.\",\n    \"The two papers differ in the nature of external knowledge sources.\",\n    \"RAG (2005.11401) retrieves from a static, pre-defined corpus.\",\n    \"RAG (2005.11401) uses a fixed Wikipedia dump as its corpus.\",\n    \"RAG (2005.11401) is limited to documents within its specific corpus.\",\n    \"RAG (2005.11401) retrieval is constrained by the scope of its collection.\",\n    \"RAG (2005.11401) retrieval is constrained by the diversity of its collection.\",\n    \"In the FEVER task, the RAG model retrieves evidence sentences from Wikipedia articles.\",\n    \"In the FEVER task, the top retrieved document comes from a gold article in 71% of cases.\",\n    \"In the FEVER task, a gold article is present in the top 10 retrieved documents in 90% of cases.\",\n    \"The knowledge boundary for RAG (2005.11401) is fixed at training time.\",\n    \"CRAG (2401.15884) extends beyond a static corpus to the open web.\",\n    \"CRAG (2401.15884) integrates large-scale web searches.\",\n    \"CRAG (2401.15884) uses a public commercial web search API.\",\n    \"CRAG (2401.15884) generates URL links for each query.\",\n    \"CRAG (2401.15884) can navigate to arbitrary web pages.\",\n    \"CRAG (2401.15884) can transcribe content from arbitrary web pages.\",\n    \"CRAG (2401.15884) has a preference for authoritative sources like Wikipedia.\",\n    \"CRAG (2401.15884) prefers authoritative sources to mitigate bias.\",\n    \"CRAG (2401.15884) prefers authoritative sources to mitigate unreliability.\",\n    \"CRAG (2401.15884) is not bounded by a pre-assembled document collection.\",\n    \"CRAG (2401.15884) can access a broader set of information sources than RAG.\",\n    \"CRAG (2401.15884) can access a more diverse set of information sources than RAG.\",\n    \"CRAG (2401.15884) accesses information sources in real time.\",\n    \"RAG is confined to a fixed, limited document set.\",\n    \"CRAG treats the entire web as a potential knowledge source.\",\n    \"CRAG uses web search as a strategic extension when the static corpus is deemed insufficient.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 664,
+    "prompt_eval_count": 348,
+    "total_duration": 12913489109
+  }
+}

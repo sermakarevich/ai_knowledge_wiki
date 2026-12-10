@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers that propose specific methods to improve the retrieval step itself (or the retrieval process) are:\n\n*   **[rag_survey]**: This paper describes **Iterative retrieval** (alternating between retrieval and generation to allow for richer context) and **Recursive retrieval** (refining the user query and breaking down problems into sub-problems for continuous retrieval) as specific types of retrieval augmentation processes [rag_survey \u00a7Fig. 5]. It also mentions **ITERRETGEN**, which employs a synergistic approach leveraging \u201cretrieval-enhanced generation\u201d alongside \u201cgeneration-enhanced retrieval\u201d [rag_survey \u00a7base for LLMs].\n*   **[crag]**: This paper studies scenarios where the retriever returns inaccurate results and designs **corrective strategies for RAG** to improve robustness, specifically targeting the retrieval component's failure modes [crag \u00a7Compared with recent studies].\n\nThe other excerpts focus primarily on evaluation methods ([graphrag], [ragas]) or general task formulation ([crag] \u00a73 Task Formulation) rather than proposing new retrieval mechanisms.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [rag_survey] describes Iterative retrieval.\",\n    \"Iterative retrieval involves alternating between retrieval and generation.\",\n    \"Iterative retrieval allows for richer context.\",\n    \"The paper [rag_survey] describes Recursive retrieval.\",\n    \"Recursive retrieval involves refining the user query.\",\n    \"Recursive retrieval involves breaking down problems into sub-problems.\",\n    \"Recursive retrieval enables continuous retrieval.\",\n    \"The paper [rag_survey] mentions ITERRETGEN.\",\n    \"ITERRETGEN employs a synergistic approach.\",\n    \"ITERRETGEN leverages retrieval-enhanced generation.\",\n    \"ITERRETGEN leverages generation-enhanced retrieval.\",\n    \"The paper [crag] studies scenarios where the retriever returns inaccurate results.\",\n    \"The paper [crag] designs corrective strategies for RAG.\",\n    \"The corrective strategies in [crag] aim to improve robustness.\",\n    \"The corrective strategies in [crag] target the retrieval component's failure modes.\",\n    \"The excerpt [graphrag] focuses primarily on evaluation methods.\",\n    \"The excerpt [ragas] focuses primarily on evaluation methods.\",\n    \"The excerpt [crag] \u00a73 Task Formulation focuses on general task formulation.\",\n    \"The excerpts [graphrag], [ragas], and [crag] \u00a73 do not propose new retrieval mechanisms.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 298,
+    "prompt_eval_count": 262,
+    "total_duration": 10106527469
+  }
+}

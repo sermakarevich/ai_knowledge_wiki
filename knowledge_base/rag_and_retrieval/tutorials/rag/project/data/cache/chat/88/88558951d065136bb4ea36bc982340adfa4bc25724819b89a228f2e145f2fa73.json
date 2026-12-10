@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2005.11401] Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence.\n\n[1] [2312.10997] Reranking fundamentally reorders document chunks to highlight the most pertinent results first, effectively reducing the overall document pool\n\nClaims:\n- The provided excerpts contain insufficient information to answer the question.\n- The excerpts do not contain a 'Passage A' describing a specific RAG approach to the FEVER task.\n- The excerpts do not contain a 'Passage B' discussing context selection strategies for direct comparison regarding the use of retrieved evidence.\n- Excerpt [2005.11401] mentions an approach to FEVER that does not use supervision on retrieved evidence.\n- Excerpt [2005.11401] does not explicitly identify the mentioned approach as a 'RAG approach'.\n- Excerpt [2005.11401] does not provide enough detail to compare the approach to a specific context selection strategy.\n- Excerpt [2312.10997] describes reranking as a method to reorder document chunks.\n- Excerpt [2312.10997] does not explicitly discuss 'context selection strategies' in the context of FEVER.\n- Excerpt [2312.10997] does not compare its method to the approach in [2005.11401].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided excerpts contain insufficient information to answer the question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not contain a 'Passage A' describing a specific RAG approach to the FEVER task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not contain a 'Passage B' discussing context selection strategies for direct comparison regarding the use of retrieved evidence.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2005.11401] mentions an approach to FEVER that does not use supervision on retrieved evidence.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2005.11401] does not explicitly identify the mentioned approach as a 'RAG approach'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2005.11401] does not provide enough detail to compare the approach to a specific context selection strategy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2312.10997] describes reranking as a method to reorder document chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2312.10997] does not explicitly discuss 'context selection strategies' in the context of FEVER.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2312.10997] does not compare its method to the approach in [2005.11401].\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 413,
+    "prompt_eval_count": 370,
+    "total_duration": 3198315230
+  }
+}

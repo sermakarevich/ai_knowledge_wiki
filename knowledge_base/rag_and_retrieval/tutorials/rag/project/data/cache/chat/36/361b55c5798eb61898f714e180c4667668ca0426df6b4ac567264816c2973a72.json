@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE\n\nWe introduce Self-Reflective Retrieval-Augmented Generation (SELF-RAG), shown in Figure 1. SELF-RAG is a framework that enhances the quality and factuality of an LLM through retrieval and self-reflection, without sacrificing LLM\u2019s original creativity and versatility. Our end-to-end training lets an LM _M_ **generate** text informed by **retrieved** passages, if needed, and **criticize** the output by learning to generate special tokens. These _reflection tokens_ (Table 1) signal the need for retrieval or confirm the output\u2019s relevance, support, or completeness. In contrast, common RAG approaches retrieve passages indiscriminately, without ensuring complete support from cited sources. \n\n3.1 PROBLEM FORMALIZATION AND OVERVIEW \n\nFormally, given input _x_ , we train _M_ to sequentially generate textual outputs _y_ consisting of multiple segments _y_ = [ _y_ 1 _, . . . , yT_ ], where _yt_ indicates a sequence of tokens for the _t_ -th segment.<sup>3</sup> Generated tokens in _yt_ include text from the original vocabulary as well as the reflection tokens (Table 1). \n\n> 2All work is arXived within a week of this preprint. \n\n> 3In this paper, we treat one sentence as a segment in our experiments, but our framework is applicable to any segment unit (i.e., sub-sentence). \n\n3 \n\n\n\n<!-- page 4 -->\nPreprint. \n\n|Type|Input|Output|Definitions|\n|---|---|---|---|\n|**Retrieve**|_x_/_x, y_|_{_yes, no, continue_}_|Decides when to retrieve with_R_|\n|**ISREL**|_x, d_|_{_**relevant**, irrelevant_}_|_d_provides useful information to solve_x_.|\n|**ISSUP**|_x, d, y_|_{_**fully supported**, partially|All of the verification-worthy statement in_y_|\n|||supported, no support_}_|is supported by_d_.|\n|**ISUSE**|_x, y_|_{_**5**, 4, 3, 2, 1_}_|_y_is a useful response to_x_.|\n\n\n\nTable 1: Four types of reflection tokens used in SELF-RAG. Each type uses several tokens to represent its output values.\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section formally defines the Self-Reflective Retrieval-Augmented Generation (SELF-RAG) framework, which trains a single language model to adaptively retrieve passages and critique its own outputs using special reflection tokens. It contrasts this approach with standard RAG methods by detailing how the model learns to decide when to retrieve and to evaluate the relevance, support, and utility of generated text.",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 932,
+    "total_duration": 1698429106
+  }
+}

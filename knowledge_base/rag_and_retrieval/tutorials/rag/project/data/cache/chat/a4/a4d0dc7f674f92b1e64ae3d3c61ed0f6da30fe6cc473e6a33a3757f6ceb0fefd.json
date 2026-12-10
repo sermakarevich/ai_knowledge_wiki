@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **1 Introduction**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **1 Introduction**\n\nRetrieval augmented generation (RAG) (Lewis et al., 2020) is an established approach to using LLMs to answer queries based on data that is too large to contain in a language model\u2019s _context window_ , meaning the maximum number of _tokens_ (units of text) that can be processed by the LLM at once (Kuratov et al., 2024; Liu et al., 2023). In the canonical RAG setup, the system has access to a large external corpus of text records and retrieves a subset of records that are individually relevant to the query and collectively small enough to fit into the context window of the LLM. The LLM then \n\nPreprint. Under review. \n\n\n\n<!-- page 2 -->\ngenerates a response based on both the query and the retrieved records (Baumel et al., 2018; Dang, 2006; Laskar et al., 2020; Yao et al., 2017). This conventional approach, which we collectively call _vector RAG_ , works well for queries that can be answered with information localized within a small set of records. However, vector RAG approaches do not support _sensemaking_ queries, meaning queries that require global understanding of the entire dataset, such as \u201d _What are the key trends in how scientific discoveries are influenced by interdisciplinary research over the past decade?_ \u201d \n\n_Sensemaking_ tasks require reasoning over \u201c _connections (which can be among people, places, and events) in order to anticipate their trajectories and act effectively_ \u201d (Klein et al., 2006). LLMs such as GPT (Achiam et al., 2023; Brown et al., 2020), Llama (Touvron et al., 2023), and Gemini (Anil et al., 2023) excel at sensemaking in complex domains like scientific discovery (Microsoft, 2023) and intelligence analysis (Ranade and Joshi, 2023). Given a sensemaking query and a text with an implicit and interconnected set of concepts, an LLM can generate a summary that answers the query. The challenge, however, arises when the volume of data requires a RAG approach, since vector RAG approaches are unable to support sensemaking over an entire corpus. \n\nIn this paper, we present **GraphRAG** \u2013 a graph-based RAG approach that enables sensemaking over the entirety of a large text corpus. GraphR\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk introduces the limitations of standard vector-based RAG systems, which struggle with global sensemaking queries that require understanding the entire corpus rather than just localized records. It sets the stage for the proposed GraphRAG method by highlighting the need for a graph-based approach that can handle complex, interconnected concepts across large datasets.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 929,
+    "total_duration": 1516396511
+  }
+}

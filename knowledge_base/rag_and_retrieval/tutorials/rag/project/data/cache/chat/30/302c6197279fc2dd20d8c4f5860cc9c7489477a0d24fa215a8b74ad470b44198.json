@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **rag_survey**: This paper discusses **recursive retrieval** and **multi-hop retrieval** techniques. It notes that recursive retrieval uses a structured index to process data hierarchically (e.g., summarizing sections before secondary retrieval), while multi-hop retrieval is designed to extract interconnected information from graph-structured data sources [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Recursive Retrieval_].\n*   **raptor**: This paper addresses **recursive summarization** as a method to provide context, noting that contiguous segmentation may lack semantic depth and that summarization techniques enable more focused engagement with content [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 2 RELATED WORK].\n*   **lost_in_the_middle**: This paper specifically addresses the challenge of **long contexts**, showing that precise knowledge access in long contexts is a distinct challenge compared to general perplexity evaluation, and discusses how language models use long-term context [lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **6 Related Work** > **6.1 Long-Context Language Models**].\n*   **graphrag**: This paper addresses **global summarization** (query-focused summarization) over entire text corpora, proposing a graph-based approach (GraphRAG) to handle questions that require understanding the whole dataset rather than just retrieving specific snippets [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **Abstract**].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies all four papers mentioned in the reference answer and accurately maps them to the specific challenges (recursive retrieval, long contexts, global summarization) described in the reference.\"\n}",
+  "usage": {
+    "eval_count": 54,
+    "prompt_eval_count": 614,
+    "total_duration": 1587149441
+  }
+}

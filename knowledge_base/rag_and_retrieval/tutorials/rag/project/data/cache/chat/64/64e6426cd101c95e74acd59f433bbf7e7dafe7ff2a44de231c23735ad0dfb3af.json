@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Structural Alternative (Hierarchical Trees):** RAPTOR proposes an indexing and retrieval system that uses a **tree structure** to capture both high-level and low-level details. It recursively clusters chunks of text, generates text summaries of those clusters, and repeats this process to construct a tree from the bottom up. This allows the system to load chunks representing the text at different levels into the LLM\u2019s context, addressing the limitation of standard retrieval which only retrieves short, contiguous text chunks [raptor \u00a71 INTRODUCTION].\n*   **Iterative/Recursive Process:** The tree construction involves a recursive process of clustering and summarization [raptor \u00a71 INTRODUCTION].\n\n**2. GraphRAG**\n*   **Structural Alternative (Knowledge Graphs & Hierarchies):** GraphRAG proposes a graph-based RAG approach that uses an LLM to construct a **knowledge graph** where nodes correspond to key entities and edges represent relationships. It then partitions this graph into a **hierarchy of communities** of closely related entities. This structure enables \"sensemaking\" over the entire corpus, which standard vector RAG (flat top-k retrieval) cannot support [graphrag \u00a71 Introduction].\n*   **Iterative/Recursive Summarization:** The method generates community-level summaries in a **bottom-up manner**, where summaries at higher levels of the hierarchy recursively incorporate lower-level summaries [graphrag \u00a71 Introduction].\n\n**3. rag_survey (Surveying various methods)**\n*   **Structural Alternative (Hierarchical & KG Indexes):** The survey describes **Structural Index** methods, including **Hierarchical index structures** where files are arranged in parent-child relationships with data summaries stored at each node to aid swift traversal. It also describes\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG (From Local to Global) but fails to mention Self-RAG, which is explicitly listed in the reference answer as a key paper proposing iterative alternatives.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 626,
+    "total_duration": 1325029567
+  }
+}

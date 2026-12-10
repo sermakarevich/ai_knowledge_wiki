@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR**: This paper proposes a method that \"recursively embeds, clusters, and summarizes text chunks to construct a hierarchical tree,\" allowing the model to integrate information across lengthy documents at different levels of abstraction [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL].\n*   **GraphRAG (From Local to Global)**: This paper proposes a \"graph-based approach to query-focused summarization\" that utilizes knowledge graphs to support technical claims and methodological foundations, moving beyond standard retrieval [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **References**].\n*   **RAG Survey (Indexing Optimization)**: This survey details \"Knowledge Graph index\" methods that utilize KGs to construct hierarchical structures of documents, delineate connections between concepts, and transform retrieval into instructions for LLMs, thereby enhancing accuracy and coherence in multi-document environments [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Indexing Optimization_].\n*   **RAG Survey (Retrieval Source)**: This section discusses \"Structured data, such as knowledge graphs (KGs)\" as a retrieval source that provides more precise information than unstructured data, and mentions methods like G-Retriever that integrate Graph Neural Networks (GNNs) and LLMs for targeted graph retrieval [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Retrieval Source_].\n*   **Self-Refine / SelfCheckGPT (cited in GraphRAG)**: The references in the GraphRAG paper cite works on \"Self-refine:",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a method that recursively embeds text chunks.\",\n    \"RAPTOR proposes a method that clusters text chunks.\",\n    \"RAPTOR proposes a method that summarizes text chunks.\",\n    \"RAPTOR constructs a hierarchical tree from text chunks.\",\n    \"RAPTOR allows models to integrate information across lengthy documents.\",\n    \"RAPTOR integrates information at different levels of abstraction.\",\n    \"GraphRAG proposes a graph-based approach to query-focused summarization.\",\n    \"GraphRAG utilizes knowledge graphs to support technical claims.\",\n    \"GraphRAG utilizes knowledge graphs to support methodological foundations.\",\n    \"GraphRAG moves beyond standard retrieval.\",\n    \"The RAG Survey details Knowledge Graph index methods.\",\n    \"Knowledge Graph index methods utilize KGs to construct hierarchical structures of documents.\",\n    \"Knowledge Graph index methods delineate connections between concepts.\",\n    \"Knowledge Graph index methods transform retrieval into instructions for LLMs.\",\n    \"Knowledge Graph index methods enhance accuracy in multi-document environments.\",\n    \"Knowledge Graph index methods enhance coherence in multi-document environments.\",\n    \"The RAG Survey discusses structured data as a retrieval source.\",\n    \"Knowledge graphs are considered structured data in the RAG Survey.\",\n    \"Structured data provides more precise information than unstructured data.\",\n    \"The RAG Survey mentions methods like G-Retriever.\",\n    \"G-Retriever integrates Graph Neural Networks (GNNs).\",\n    \"G-Retriever integrates Large Language Models (LLMs).\",\n    \"G-Retriever is used for targeted graph retrieval.\",\n    \"The GraphRAG paper cites works on Self-refine.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 359,
+    "prompt_eval_count": 422,
+    "total_duration": 4670019271
+  }
+}

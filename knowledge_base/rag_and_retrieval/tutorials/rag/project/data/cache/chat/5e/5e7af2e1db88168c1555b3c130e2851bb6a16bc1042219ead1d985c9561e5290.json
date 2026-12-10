@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\n\nPassage:\n results, so we use this querying strategy for our main results. \n\nOverall, given the collapsed tree approach\u2019s greater flexibility and its superior performance on the subset of the QASPER dataset, this is the querying approach with which we proceed. Specifically, we use the collapsed tree with 2000 maximum tokens, which approximately equates to retrieving the top-20 nodes. Using a token-based approach ensures the context does not exceed model context constraints as token counts can vary across nodes. For experiments with the UnifiedQA model, we provide 400 tokens of context, as UnifiedQA has a max context length of 512 tokens. We provide the same amount of tokens of context to RAPTOR and to the baselines. \n\n**Qualitative Study** We conduct a qualitative analysis to understand the benefits of RAPTOR\u2019s retrieval process compared to Dense Passage Retrieval (DPR) methods. Our study focuses on thematic, multi-hop questions using a 1500-word Cinderella fairytale. As illustrated \n\nin Figure 4, RAPTOR\u2019s tree-based retrieval allows it to choose nodes from different tree layers, matching the question\u2019s detail level. This approach often yields more relevant and comprehensive information for downstream tasks than DPR. For a detailed discussion and examples, including the text retrieved by both RAPTOR and DPR for specific questions, please refer to the appendix G. \n\n## 4 EXPERIMENTS \n\n**Datasets** We measure RAPTOR\u2019s performance across three question-answering datasets: NarrativeQA, QASPER, and QuALITY. \n\nNarrativeQA is a dataset that comprises question-answer pairs based on the full texts of books and movie transcripts, totaling 1,572 documents (Ko\u02c7cisk`y et al., 2018; Wu et al., 2021). The NarrativeQA-Story task requires a comprehensive understanding of the entire narrative in order to accurately answer its questions, thus testing the model\u2019s ability to comprehend longer texts in the literary domain. We measure performance on this dataset using the standard BLEU (B-1, B-4), ROUGE (R-L), and METEOR (M) metrics. Please see appendix H for more details on the NarrativeQA evaluation script used in our experiments. \n\nThe QASPER dataset includes 5,049 questions across 1,585 NLP papers, with each question probing for information embedded within the full text (Dasigi et al., 2021). The answer types in QASPER are categorized as Answerable/Unanswerable, Yes/No, Abstractive, and Extractive. Accuracy is measured using standard F1. \n\nLastly, the QuALITY dataset consists of multiple-choice questions, each accompanied by context passages averaging approximately 5,000 tokens in length (Pang et al., 2022). This dataset calls for reasoning over the entire document for QA tasks, enabling us to measure the performance of our retrieval system on medium-length documents. The dataset includes a challenging subset, QuALITYHARD, which contains questions that a majority of human annotators answered incorrectly in a speed-setting. We report accuracies for both the entire test set and the HARD subset. \n\n**Controlled Baseline Comparisons** We first present controlled comparisons using the UnifiedQA 3B as the reader, with SBERT (Reimers & Gurevych, 2019), BM25 (Robertson et al., 1995; 2009), and DPR (Karpukhin et al., 2020) as the embedding models with and without the RAPTOR tree structure, on three datasets: QASPER, NarrativeQA, and QuALITY. As shown in Tables 1 and 2, \n\n6 \n\n\n\n<!-- page 7 -->\nPublished as a conference paper at ICLR 2024 \n\n\n\n\n\n\n\nFigure 4: **Querying Process:** Illustration of how RAPTOR retrieves information for two\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "As illustrated in Figure 4, RAPTOR\u2019s tree-based retrieval allows it to choose nodes from different tree layers, matching the question\u2019s detail level. This approach often yields more relevant and comprehensive information for downstream tasks than DPR.",
+  "usage": {
+    "eval_count": 46,
+    "prompt_eval_count": 952,
+    "total_duration": 1174079494
+  }
+}

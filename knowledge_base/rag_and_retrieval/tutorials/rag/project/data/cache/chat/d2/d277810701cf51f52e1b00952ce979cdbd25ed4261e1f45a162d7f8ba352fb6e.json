@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (Self-RAG)**\nSelf-RAG employs a **soft reward function** and **critique tokens** to evaluate generation quality during inference. The score of each generated segment is calculated as a linear weighted sum of the normalized probabilities of specific **Critique** token types (e.g., `IS_SUP` for support, `IS_REL` for relevance) [self_rag \u00a73.3 SELF-RAG INFERENCE]. This allows for customizable behaviors at test time by adjusting the weights of these critique types without additional training [self_rag \u00a73.3 SELF-RAG INFERENCE]. Additionally, the framework can enforce **hard constraints** by explicitly filtering out segment continuations if the model generates an undesirable critique token (e.g., `IS_SUP = No support`) [self_rag \u00a73.3 SELF-RAG INFERENCE]. The analysis section notes that increasing the weight for `IS_SUP` improves citation precision but may lower MAUVE scores [self_rag \u00a75.2 ANALYSIS].\n\n**Passage B (GraphRAG)**\nGraphRAG uses **Relative Assessment Metrics** via a pairwise comparison approach. An LLM-based evaluator grades two answers to a question against specific criteria (such as **comprehensiveness** and **diversity**) to determine a winner (1, 2, or 0 for a tie) and provides reasoning [graphrag \u00a7F.1 Relative Assessment Prompt]. The statistical analysis involves **non-parametric tests** (Wilcoxon signed-rank tests) with Holm-Bonferroni correction to assess performance differences between conditions, as the data did not follow a normal distribution [graphrag \u00a7G Statistical Analysis].\n\n**Passage C (CRAG)**\nCRAG utilizes a **Retrieval Evaluator** (fine",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Self-RAG employs a soft reward function to evaluate generation quality during inference.\",\n    \"Self-RAG employs critique tokens to evaluate generation quality during inference.\",\n    \"In Self-RAG, the score of each generated segment is calculated as a linear weighted sum of normalized probabilities of specific Critique token types.\",\n    \"IS_SUP is a Critique token type in Self-RAG representing support.\",\n    \"IS_REL is a Critique token type in Self-RAG representing relevance.\",\n    \"Self-RAG allows for customizable behaviors at test time by adjusting the weights of critique types.\",\n    \"Adjusting critique weights in Self-RAG does not require additional training.\",\n    \"Self-RAG can enforce hard constraints by filtering out segment continuations if the model generates an undesirable critique token.\",\n    \"Generating an IS_SUP = No support token in Self-RAG can trigger filtering of segment continuations.\",\n    \"Increasing the weight for IS_SUP in Self-RAG improves citation precision.\",\n    \"Increasing the weight for IS_SUP in Self-RAG may lower MAUVE scores.\",\n    \"GraphRAG uses Relative Assessment Metrics via a pairwise comparison approach.\",\n    \"GraphRAG uses an LLM-based evaluator to grade two answers to a question.\",\n    \"GraphRAG evaluates answers against specific criteria such as comprehensiveness and diversity.\",\n    \"The GraphRAG evaluator determines a winner by assigning a value of 1, 2, or 0 for a tie.\",\n    \"The GraphRAG evaluator provides reasoning for its grading.\",\n    \"GraphRAG statistical analysis involves non-parametric tests.\",\n    \"GraphRAG uses Wilcoxon signed-rank tests for statistical analysis.\",\n    \"GraphRAG applies Holm-Bonferroni correction to its statistical tests.\",\n    \"GraphRAG uses non-parametric tests because the data did not follow a normal distribution.\",\n    \"CRAG utilizes a Retrieval Evaluator.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 420,
+    "prompt_eval_count": 422,
+    "total_duration": 3672962417
+  }
+}

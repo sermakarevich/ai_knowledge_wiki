@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [raptor]  However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20\n\n[1] [rag_survey]  The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. \n\nTo address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive \n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106]. \n\n## _C. Adaptive Retrieval_ \n\nAdaptive retrieval methods, exemplified by Flare [24] and Self-RAG\n\n[2] [graphrag]  queries. _arXiv preprint arXiv:2106.00104_ . \n\n- Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W. W., Salakhutdinov, R., and Manning, C. D. (2018). HotpotQA: A dataset for diverse, explainable multi-hop question answering. In _Conference on Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n- Yao, J.-g., Wan, X., and Xiao, J. (2017). Recent advances in document summarization. _Knowledge and Information Systems_ , 53:297\u2013336. \n\n- Yao, L., Peng, J., Mao, C., and Luo, Y. (2023\n\n[3] [graphrag] 2018). HotpotQA: A dataset for diverse, explainable multi-hop question answering. In _Conference on Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n- Yao, J.-g., Wan, X., and Xiao, J. (2017). Recent advances in document summarization. _Knowledge and Information Systems_ , 53:297\u2013336. \n\n- Yao, L., Peng, J., Mao, C., and Luo, Y. (2023). Exploring large language models for knowledge graph completion. \n\n- Yates, A., Banko, M., Broadhead, M., Cafarella, M., Etzioni, O., and Soderland, S. (2007). TextRunner: Open information extraction on the web. In Carpenter\n\n[4] [lost_in_the_middle] This study investigates how large language models (LLMs) utilize long input contexts, revealing a U-shaped performance curve where accuracy is highest when relevant information is at the beginning (primacy bias) or end (recency bias) of the context, but significantly degrades when located in the middle. Using controlled experiments on multi-document question answering and synthetic key-value retrieval tasks, the authors evaluate models including GPT-3.5-Turbo, Claude-1.3, MPT-30B-Instruct, and LongChat-13B, finding that even extended-context models (e.g., 16K or 100K tokens) do not necessarily outperform their smaller counterparts in using context effectively. For instance, GPT-3.5-Turbo\u2019s performance on multi-document QA drops below its closed-book baseline (56.1%) when the answer is in the middle of the context, and using 50 retrieved documents instead of 20 yields only marginal improvements (~1.5% for GPT-3.5-Turbo, ~1% for Claude-1.3) on NaturalQuestions-Open. The analysis attributes these limitations to architectural constraints, noting that encoder-decoder models are more robust to position changes within their training length, while query-aware contextualization improves key-value retrieval but has minimal impact on QA. These findings highlight a trade-off where increased context length often reduces accuracy due to the models' inability to robustly access mid-context information, suggesting that effective reranking or truncation of retrieved documents is necessary for optimal performance.\n\nClaims:\n- RAPTOR introduces a method for recursively embedding, clustering, and summarizing chunks of text.\n- RAPTOR constructs a tree structure using its recursive method.\n- RAPTOR targets holistic understanding of the overall document context.\n- RAPTOR demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\n- The survey 'Retrieval-Augmented Generation for Large Language Models: A Survey' discusses recursive retrieval.\n- Recursive retrieval uses a structured index to process and retrieve data in a hierarchical manner.\n- Recursive retrieval includes summarizing sections before retrieval.\n- The survey contrasts recursive retrieval with multi-hop retrieval.\n- Multi-hop retrieval is designed to extract interconnected information from graph-structured data.\n- The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' focuses on Query-Focused Summarization.\n- The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' focuses on multi-hop question answering.\n- The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' cites datasets like HotpotQA.\n- HotpotQA is designed for diverse, explainable multi-hop reasoning.\n- The study 'Lost in the Middle' investigates how LLMs utilize long input contexts.\n- The study 'Lost in the Middle' reveals performance degradation when relevant information is in the middle of the context.\n- The study 'Lost in the Middle' evaluates models on multi-document question answering.\n- The study 'Lost in the Middle' highlights a trade-off where increased context length often reduces accuracy.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"RAPTOR introduces a method for recursively embedding, clustering, and summarizing chunks of text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR constructs a tree structure using its recursive method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR targets holistic understanding of the overall document context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey 'Retrieval-Augmented Generation for Large Language Models: A Survey' discusses recursive retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval uses a structured index to process and retrieve data in a hierarchical manner.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval includes summarizing sections before retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey contrasts recursive retrieval with multi-hop retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Multi-hop retrieval is designed to extract interconnected information from graph-structured data.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' focuses on Query-Focused Summarization.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' focuses on multi-hop question answering.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' cites datasets like HotpotQA.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HotpotQA is designed for diverse, explainable multi-hop reasoning.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The study 'Lost in the Middle' investigates how LLMs utilize long input contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The study 'Lost in the Middle' reveals performance degradation when relevant information is in the middle of the context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The study 'Lost in the Middle' evaluates models on multi-document question answering.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The study 'Lost in the Middle' highlights a trade-off where increased context length often reduces accuracy.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 628,
+    "prompt_eval_count": 1424,
+    "total_duration": 5091241623
+  }
+}

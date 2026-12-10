@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, there is no content explicitly labeled as \"Passage A\" or \"Passage B.\" However, the excerpts from **[rag]** describe the RAG approach to the FEVER task, and excerpts from **[crag]** and **[self_rag]** discuss context selection and evidence usage strategies.\n\nThe **RAG approach** described in the excerpts for the FEVER task differs from typical context selection strategies in the following ways:\n\n1.  **No Retrieval Supervision:** Unlike most other approaches to FEVER, RAG does not use supervision on retrieved evidence. The text states, \"Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" noting that this allows applicability to a wider range of tasks where such signals are unavailable **[rag]**.\n2.  **Direct Training on Claim-Class Pairs:** RAG maps FEVER class labels (supports, refutes, not enough info) to single output tokens and directly trains with claim-class pairs, rather than relying on intermediate evidence extraction supervision **[rag]**.\n3.  **Marginalization over Documents:** RAG handles the retrieved documents by treating them as latent variables. In the RAG-Sequence model, it uses the same retrieved document to generate the complete sequence, while RAG-Token can predict each target token based on a different document, marginalizing over the top-K retrieved documents to obtain class probabilities **[rag]**.\n\nIn contrast, the excerpts regarding **context selection strategies** (such as those in **CRAG** and **Self-RAG**) focus on actively evaluating and filtering retrieved evidence:\n\n*   **CRAG** employs a \"lightweight retrieval evaluator\" to assess the overall quality and relevance of retrieved documents. It triggers corrective actions (Correct, Incorrect, Ambiguous) based on confidence scores, potentially discarding inaccurate results or refining them into \"knowledge strips\" before generation **[crag]**.\n*   **Self-RAG** uses specific reflection tokens to judge the relevance of evidence. It determines if evidence is \"[Relevant]\" or \"[Irrelevant]\" and checks if the output is \"[Fully supported],\" \"[Partially supported],\" or \"[No support / Contradictory]\" by the evidence. It can even decide whether to \"[Continue to Use Evidence]\" or if \"[No Retrieval]\" is necessary **[self_rag]**.\n\nWhile the RAG paper notes that RAG's top retrieved document matches gold evidence in 71% of cases, its core distinction is the lack of explicit supervision on the retrieval component and the direct marginalization over documents for classification, whereas strategies like CRAG and Self-RAG explicitly evaluate and correct or filter the context quality before or during generation **[rag]**, **[crag]**, **[self_rag]**.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Passage A (RAG) does not use supervision on retrieved evidence, while Passage B (interpreted as CRAG/Self-RAG) uses strategies to evaluate and filter evidence, which aligns perfectly with the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 744,
+    "total_duration": 1441541348
+  }
+}

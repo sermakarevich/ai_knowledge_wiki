@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction' (arXiv 2112.01488):\nataset well beyond its typical reach to new domains and applications. \n\nWhile our contributions have made ColBERT\u2019s late interaction more efficient at storage costs, largescale distillation with hard negatives increases system complexity and accordingly increases training cost, when compared with the straightforward training paradigm of the original ColBERT model. While ColBERTv2 is efficient in terms of latency and storage at inference time, we suspect that under extreme resource constraints, simpler model designs like SPLADEv2 or RocketQAv2 could lend themselves to easier-to-optimize environments. We leave low-level systems optimizations of all systems to future work. Another worthwhile dimension for future exploration of tradeoffs is reranking architectures over various systems with \n\ncross-encoders, which are known to be expensive yet precise due to their highly expressive capacity. \n\n## **Research Limitations** \n\nWhile we evaluate ColBERTv2 on a wide range of tests, all of our benchmarks are in English and, in line with related work, our out-of-domain tests evaluate models that are trained on MS MARCO. We expect our approach to work effectively for other languages and when all models are trained using other, smaller training set (e.g., NaturalQuestions), but we leave such tests to future work. \n\nWe have observed consistent gains for ColBERTv2 against existing state-of-the-art systems across many diverse settings. Despite this, almost all IR datasets contain false negatives (i.e., relevant but unlabeled passages) and thus some caution is needed in interpreting any individual result. Nonetheless, we intentionally sought out benchmarks with dissimilar annotation biases: for instance, TREC-COVID (in BEIR) annotates the pool of documents retrieved by the systems submitted at the time of the competition, LoTTE uses automatic Google rankings (for \u201csearch\u201d queries) and StackExchange question\u2013answer pairs (for \u201cforum\u201d queries), and the Open-QA tests rely on passageanswer overlap for factoid questions. ColBERTv2 performed well in all of these settings. We discuss other issues pertinent to LoTTE in Appendix \u00a7D. \n\nWe have compared with a wide range of strong baselines\u2014including sparse retrieval and singlevector models\u2014and found reliable patterns across tests. However, we caution that empirical trends can change as innovations are introduced to each of these families of models and that it can be difficult to ensure exact apple-to-apple comparisons across families of models, since each of them calls for different sophisticated tuning strategies. We thus primarily used results and models from the rich recent literature on these problems, with models like RocketQAv2 and SPLADEv2. \n\nOn the representational side, we focus on reducing the storage cost using residual compression, achieving strong gains in reducing footprint while largely preserving quality. Nonetheless, we have not exhausted the space of more sophisticated optimizations possible, and we would expect more sophisticated forms of residual compres\n\nPassage B, from 'Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)' (arXiv 2212.10496):\note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks. \n\nHyDE appears unsupervised. **No** model is trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM. \n\nIn our experiments, we show HyDE using InstructGPT (Ouyang et al., 2022) and Contriever (Izacard et al., 2021) as backbone models significantly outperforms the previous state-of-the-art Contrieveronly zero-shot no-relevance system on 11 queries \n\nsets, covering tasks like Web Search, Question Answering, Fact Verification and languages like Swahili, Korean, Japanese. \n\n## **2 Related Works** \n\n**Dense Retrieval** (Lee et al., 2019; Karpukhin et al., 2020) has been extensively studied after the emergence of pre-trained Transformer language models (Devlin et al., 2019). Researchers studied the metric learning problems, such as training loss (Karpukhin et al., 2020) and negative sampling (Xiong et al., 2021; Qu et al., 2021), and also introduced distillation (Qu et al., 2021; Lin et al., 2021b; Hofst\u00e4tter et al., 2021). Later works studied the second stage pre-training of language model specifically for retrieval (Izacard et al., 2021; Gao and Callan, 2021; Lu et al., 2021; Gao and Callan, 2022; Liu and Shao, 2022). \n\nThe popularity of dense retrieval can be partially attributed to the rich and successful research in very efficient minimum inner product search (MIPS) at very large (billion) scales (Johnson et al., 2017). \n\n**Instructions-Following Language Models** Soon after the emergence of LLMs, several groups of researchers discover that LLMs trained on data consisting of instructions and their execution can zero-shot generalize to perform new tasks with new instructions (Ouyang et al., 2022; Sanh et al., 2022; Min et al., 2022; Wei et al., 2022). This can be done by standard supervised sequence-to-sequence learning or more effectively with reinforcement learning (Ouyang et al., 2022). \n\nConcurrent to us, Asai et al. (2022) studied \u201cTask-aware Retrieval with Instructions\u201d. They _fine-tuned dense encoders_ that can also encode task-specific instruction prepended to query. In comparison, we use an unsupervised encoder and handle different tasks and their instruction with an \n\n\n\n<!-- page 3 -->\ninstruction following generative LLM, as described above. \n\n**Zero-Shot Dense Retrieval** The tasks of zeroshot (dense) retrieval are arguably empirically defined by Thakur et al. (2021) for the neural retrieval community. Their BEIR benchmark consists of diverse retrieval tasks. The paper and many follow-up research generally consider the Transfer Learning setup where the dense retriever is first learned using a diverse and richly supervised corpus and query co\n\nWrite ONE question that can only be answered by combining information from BOTH passages (a reader who only saw one of them could not fully answer it). Give a short reference answer, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How does the training paradigm of HyDE differ from that of ColBERTv2, and what specific limitation regarding language diversity do the authors of ColBERTv2 acknowledge in their evaluation?\",\n  \"answer\": \"HyDE is an unsupervised method where no model is trained (both generative and contrastive models remain intact), whereas ColBERTv2 involves large-scale distillation with hard negatives which increases training cost. The authors of ColBERTv2 acknowledge that all their benchmarks are in English, leaving tests for other languages to future work.\",\n  \"quote_a\": \"all of our benchmarks are in English and, in line with related work, our out-of-domain tests evaluate models that are trained on MS MARCO. We expect our approach to work effectively for other languages\",\n  \"quote_b\": \"HyDE appears unsupervised. **No** model is trained in HyDE: both the generative model and the contrastive encoder remain intact.\"\n}",
+  "usage": {
+    "eval_count": 205,
+    "prompt_eval_count": 1490,
+    "total_duration": 3600084942
+  }
+}

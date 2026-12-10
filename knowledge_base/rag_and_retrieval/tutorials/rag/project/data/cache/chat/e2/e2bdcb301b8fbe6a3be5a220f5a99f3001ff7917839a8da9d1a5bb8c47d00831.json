@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI'm unable to make the comparison you're asking for. While the 2023\u20132024 papers in this corpus do report on retrieval-related evaluation metrics, there is no information available to me regarding a \"2026 Industry RAG Leaderboard\" or its top-performing systems, so I cannot draw a direct comparison.\n\nHere is what the 2023\u20132024 papers do report on retrieval accuracy and related metrics:\n\n**2023 Survey (2312.10997):** This paper provides a taxonomy of metrics applicable to various RAG evaluation aspects, including Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness. The metrics listed include Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L. The authors explicitly note that these are \"traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects,\" and that custom metrics tailored to RAG models have also been developed in some studies.\n\n**2024 Corrective RAG paper (2401.15884):** This paper evaluates the accuracy of a retrieval evaluator on the PopQA dataset, comparing a lightweight T5-based retrieval evaluator against ChatGPT (in base, chain-of-thought, and few-shot settings). The T5-based evaluator significantly outperformed ChatGPT in all settings.\n\n**2020 RAG paper (2005.11401):** While slightly earlier, it reports retrieval accuracy in the context of index hot-swapping (e.g., 70% correct with a 2016 index for 2016 world leaders, 68% with a 2018 index for 2018 leaders, and as low as 4\u201312% with mismatched indices), and compares differentiable dense retrieval against BM25.\n\nWithout access to the specific 2026 Industry RAG Leaderboard data, I cannot benchmark these figures against that leaderboard's top systems. If you can provide the relevant leaderboard results, I'd be happy to help with a structured comparison.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The assistant is unable to make the requested comparison.\",\n    \"The 2023\u20132024 papers in the corpus report on retrieval-related evaluation metrics.\",\n    \"There is no information available regarding a '2026 Industry RAG Leaderboard'.\",\n    \"There is no information available regarding the top-performing systems of the '2026 Industry RAG Leaderboard'.\",\n    \"The assistant cannot draw a direct comparison due to the lack of leaderboard information.\",\n    \"The 2023 Survey (2312.10997) provides a taxonomy of metrics for RAG evaluation.\",\n    \"The 2023 Survey (2312.10997) lists Context Relevance as an evaluation aspect.\",\n    \"The 2023 Survey (2312.10997) lists Faithfulness as an evaluation aspect.\",\n    \"The 2023 Survey (2312.10997) lists Answer Relevance as an evaluation aspect.\",\n    \"The 2023 Survey (2312.10997) lists Noise Robustness as an evaluation aspect.\",\n    \"The 2023 Survey (2312.10997) lists Negative Rejection as an evaluation aspect.\",\n    \"The 2023 Survey (2312.10997) lists Information Integration as an evaluation aspect.\",\n    \"The 2023 Survey (2312.10997) lists Counterfactual Robustness as an evaluation aspect.\",\n    \"The 2023 Survey (2312.10997) lists Accuracy as a metric.\",\n    \"The 2023 Survey (2312.10997) lists EM as a metric.\",\n    \"The 2023 Survey (2312.10997) lists Recall as a metric.\",\n    \"The 2023 Survey (2312.10997) lists Precision as a metric.\",\n    \"The 2023 Survey (2312.10997) lists R-Rate as a metric.\",\n    \"The 2023 Survey (2312.10997) lists Cosine Similarity as a metric.\",\n    \"The 2023 Survey (2312.10997) lists Hit Rate as a metric.\",\n    \"The 2023 Survey (2312.10997) lists MRR as a metric.\",\n    \"The 2023 Survey (2312.10997) lists NDCG as a metric.\",\n    \"The 2023 Survey (2312.10997) lists BLEU as a metric.\",\n    \"The 2023 Survey (2312.10997) lists ROUGE/ROUGE-L as a metric.\",\n    \"The authors of the 2023 Survey (2312.10997) note that the listed metrics are traditional measures.\",\n    \"The authors of the 2023 Survey (2312.10997) note that the listed metrics do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\",\n    \"Custom metrics tailored to RAG models have been developed in some studies.\",\n    \"The 2024 Corrective RAG paper (2401.15884) evaluates the accuracy of a retrieval evaluator on the PopQA dataset.\",\n    \"The 2024 Corrective RAG paper (2401.15884) compares a lightweight T5-based retrieval evaluator against ChatGPT.\",\n    \"The comparison in the 2024 Corrective RAG paper (2401.15884) includes ChatGPT in base settings.\",\n    \"The comparison in the 2024 Corrective RAG paper (2401.15884) includes ChatGPT in chain-of-thought settings.\",\n    \"The comparison in the 2024 Corrective RAG paper (2401.15884) includes ChatGPT in few-shot settings.\",\n    \"The T5-based evaluator significantly outperformed ChatGPT in all settings in the 2024 Corrective RAG paper (2401.15884).\",\n    \"The 2020 RAG paper (2005.11401) reports retrieval accuracy in the context of index hot-swapping.\",\n    \"The 2020 RAG paper (2005.11401) reports 70% correct retrieval with a 2016 index for 2016 world leaders.\",\n    \"The 2020 RAG paper (2005.11401) reports 68% correct retrieval with a 2018 index for 2018 leaders.\",\n    \"The 2020 RAG paper (2005.11401) reports retrieval accuracy as low as 4\u201312% with mismatched indices.\",\n    \"The 2020 RAG paper (2005.11401) compares differentiable dense retrieval against BM25.\",\n    \"The assistant cannot benchmark the reported figures against the 2026 Industry RAG Leaderboard's top systems.\",\n    \"The assistant offers to help with a structured comparison if the user provides the relevant leaderboard results.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 1280,
+    "prompt_eval_count": 526,
+    "total_duration": 15480198135
+  }
+}

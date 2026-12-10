@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[dpr \u00a7summary/L1]\nThe approach involves selecting a passage from a small number of retrieved candidates, a method shown to be effective by Wang et al. (2019, 2018) and Lin et al. (2018). In this framework, each passage $i$ (where $1 \\le i \\le k$) is represented by a BERT (base, uncased) vector $\\mathbf{P}_i \\in \\mathbb{R}^{L \\times h}$, with $L$ denoting the maximum passage length and $h$ the hidden dimension. The model defines probabilities for a token being the starting or ending position of an answer span and for a passage being selected, utilizing parameters $\\mathbf{P}^{\\hat{}} \\in \\mathbb{R}^{h \\times k}$ (composed of $[\\mathbf{P}^{[CLS]}_1, \\dots, \\mathbf{P}^{[CLS]}_k]$) and weight vectors $\\mathbf{w}_{start}$, $\\mathbf{w}_{end}$, and $\\mathbf{w}_{selected}$.\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 5.2 ANALYSIS]\n benefit of our proposed framework is that it enables us to control how much each critique type affects the final generation sampling. We analyze the effects of different parameter weights on the top of our 7B model during inference time on ASQA, where multiple evaluation aspects are considered. Figure 3b shows the effects of changing the weighting term for **<mark>I</mark> S** **<mark>S</mark> UP** , which criticizes how supported the output is by the text passage. As the figure shows, increasing the weight leads to positive effects on the models\u2019 citation precision since this puts more emphasis on whether model generation is supported by the evidence. On the \n\n9 \n\n\n\n<!-- page 10 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\n55<br>50 73 Pop Bio\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.2 TRAINING THE GENERATOR MODEL]\nYes is added, and _R_ retrieves the top _K_ passages, **D** . For each passage, _C_ further evaluates whether the passage is relevant and predicts **<mark>I</mark> S** **<mark>R</mark> EL** . If a passage is relevant, _C_ further evaluates whether the passage supports the model generation and predicts **<mark>I</mark> S** **<mark>S</mark> UP** . Critique tokens **<mark>I</mark> S** **<mark>R</mark> EL** and **<mark>I</mark> S** **<mark>S</mark> UP** are appended after the retrieved passage or generations. At the end of the output, _y_ (or _yT_ ),\n\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.1 Tasks, Datasets and Metrics**]\n PubHealth, and Arc-Challenge. FactScore (Min et al., 2023) was adopted as the evaluation metric for Biography. Readers can refer to Appendix B.1 for more details. The same metrics are used because our proposed method is comparable to previous studies, since we used the same retrieval results as previous work. The difference lies in that our motivation is to improve the retrieval quality by correcting the retrieval results that the system judges to be of low quality. This can be analogous to RAG\u2019s augmentation to standalone parameterized language models and we further augment RAG with corrective strategies. \n\n### **5.2 Baselines** \n\nWe primarily compared CRAG with both approaches with and without retrieval, where the latter can be further split into standard RAG and latest advanced RAG, including\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.3 SELF-RAG INFERENCE]\n search (with the beam size= _B_ ) to obtain the top- _B_ segment continuations at each timestamp _t_ , and return the best sequence at the end of generation. The score of each segment _yt_ with respect to passage _d_ is updated with a critic score _S_ that is the linear weighted sum of the normalized probability of each **<mark>Critique</mark>** token type. For each critique token group _G_ (e.g., **<mark>I</mark> S** **<mark>R</mark> EL** ), we denote its score at timestamp _t_ as _s_<sup>_G_</sup> _t_<sup>, and we compute a segment score as follows:</sup> \n\n\n\n\n\nwhere _\n\nQuestion: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1177,
+    "total_duration": 21282236863
+  }
+}

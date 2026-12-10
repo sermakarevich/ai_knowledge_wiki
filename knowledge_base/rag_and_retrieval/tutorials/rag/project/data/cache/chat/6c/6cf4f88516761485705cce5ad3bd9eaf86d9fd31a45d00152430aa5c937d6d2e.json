@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 5.2 ANALYSIS\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 5.2 ANALYSIS\n\n**Ablation studies.** We conduct a set of ablations of our framework to identify which factors play key roles. We evaluate two model variants trained differently than our model: _No Retriever_ trains an LM using the standard instruction-following method given instruction-output pairs, without retrieved passages; _No Critic_ trains an LM trained with input-output pairs that are always augmented with the top one retrieved document without reflection tokens. This is similar to SAIL (Luo et al., 2023), and we use our instruction-output data instead of using the Alpaca dataset (Dubois et al., 2023), as in SAIL. We also conduct ablation on our inference-time algorithm, including _No retrieval_ disables retrieval during inference; _Hard constraints_ indicates the model performance that retrieves when **<mark>Retrieve</mark>** =Yes instead of using the adaptive threshold; _Retrieve top 1_ always retrieves and uses the top one document only, similar to standard RAG approaches; _Remove_ **<mark>I</mark> S** **<mark>S</mark> UP** indicates the model performance that removes **<mark>I</mark> S** **<mark>S</mark> UP** score only during critique-guided beam search in Eq. 4. In this ablation experiment, we use a training instance size of 50k for a more efficient exploration of training variations. Later in this section, we conduct an analysis of the effect of training data size. We conduct the ablation studies on three datasets, PopQA, PubHealth, and ASQA. On ASQA, we evaluate models on sampled 150 instances and exclude ablations involving adaptive or no retrieval processes. \n\nWe show in Table 3a the ablation results. The top part of the table shows results for training ablations, and the bottom part is for inference ablations. We see that all components play important roles. We also observe a large performance gap between SELF-RAG and No Retriever or Critic baselines across tasks, indicating that training an LM with those models largely contributes to the performance gain of SELF-RAG. Using the top passages regardless of their relevance (Retrieve top 1) as in conventional RAG approaches causes a large drop in PopQA and ASQA, and removing **<mark>I</mark> S** **<mark>S</mark> UP** during the beam search results hurts performance on ASQA. This demonstrates the effectiveness of SELF-RAG\u2019s capabilities\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents ablation studies for the Self-RAG framework, evaluating the individual contributions of its retrieval and self-reflection components. The analysis compares the full model against variants lacking the retriever or critic, as well as different inference-time strategies, to isolate which factors drive performance gains on datasets like PopQA and ASQA.",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 919,
+    "total_duration": 1625977206
+  }
+}

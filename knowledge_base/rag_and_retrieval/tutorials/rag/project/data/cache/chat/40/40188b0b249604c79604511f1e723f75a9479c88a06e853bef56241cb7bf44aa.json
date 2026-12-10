@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.2 Baselines**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.2 Baselines**\n.0<br>30.0|48.0|\n|Alpaca7_B_|46.7|76.6<br>40.2|48.0|\n|SAIL|-|-<br>69.2|48.4|\n|LLaMA213_B_|45.7|77.5<br>30.2|26.0|\n|Alpaca13_B_|46.1|77.7<br>51.1|57.6|\n||_LLa_|_MA2-hf-7b_||\n|RAG|50.5|44.9<br>48.9|43.4|\n|CRAG|**54.9**|47.7<br>**59.5**|**53.7**|\n|Self-RAG*|29.0|32.2<br>0.7|23.9|\n|Self-CRAG|49.0|**69.1**<br>0.6|27.9|\n||_SelfRAG_|_-LLaMA2-7b_||\n|RAG|52.8|59.2<br>39.0|53.2|\n|CRAG|59.8|74.1<br>**75.6**|68.6|\n|Self-RAG|54.9|81.2<br>72.4|67.3|\n|Self-CRAG|**61.8**|**86.2**<br>74.8|67.2|\n\n\n\nTable 1: Overall evaluation results on the test sets of four datasets. Results are separated based on the generation LLMs. **Bold** numbers indicate the best performance among all methods and LLMs. **Gray-colored** bold scores indicate the best performance using a specific LLM. * indicates the results reproduced by us, otherwise results except ours are cited from their original papers. \n\nto improve the factuality of LLM generations. Propriety LLMs such as LLaMA2-chat13 _B_ and ChatGPT are also included. \n\n**Standard RAG.** We evaluated the standard RAG (Lewis et al., 2020) where an LM generates output given the query prepended with the top retrieved documents using the same retriever as in our system. Here we adopted several public instruction-tuned LLMs, including LLaMA27B, 13B (Touvron et al., 202\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents the experimental results comparing CRAG against standard RAG and other baselines across various LLMs and datasets. It follows the description of the baseline methods used to evaluate the proposed framework's effectiveness in improving generation factuality.",
+  "usage": {
+    "eval_count": 48,
+    "prompt_eval_count": 954,
+    "total_duration": 1387572099
+  }
+}

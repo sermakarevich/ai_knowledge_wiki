@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n Table 2. \n\n**Search Queries.** We collect search queries from GooAQ (Khashabi et al., 2021), a recent dataset of Google search-autocomplete queries and their answer boxes, which we filter for queries whose answers link to a specific StackExchange post. As Khashabi et al. (2021) hypothesize, Google Search likely maps these natural queries to their answers by relying on a wide variety of signals for relevance, including expert annotations, user clicks, and hyperlinks as well as specialized QA components for various question types _with access to the post title and question body_ . Using those annotations as ground truth, we evaluate the models on their capacity for retrieval using _only_ free text of the answer posts (i.e., no hyperlinks or user\n\n[excerpt 2]\n DRAM.**|\n\n\n\nTable 2: Examples of queries and shortened snippets of answer passages from LoTTE. The first two examples show \u201csearch\u201d queries, whereas the last two are \u201cforum\u201d queries. Snippets are shortened for presentation. \n\nThese queries tend to have a wider variety than the \u201csearch\u201d queries, while the search queries may exhibit more natural patterns. Table 3 compares a random samples of search and forum queries. It can be seen that search queries tend to be brief, knowledge-based questions with direct answers, whereas forum queries tend to reflect more openended questions. Both query sets target topics that exceed the scope of a general-purpose knowledge repository such as Wikipedia. \n\nFor search as well as forum queries, the resulting evaluation set consists of a query and a target set\n\n[excerpt 3]\n than the \u201csearch\u201d queries, while the search queries may exhibit more natural patterns. Table 3 compares a random samples of search and forum queries. It can be seen that search queries tend to be brief, knowledge-based questions with direct answers, whereas forum queries tend to reflect more openended questions. Both query sets target topics that exceed the scope of a general-purpose knowledge repository such as Wikipedia. \n\nFor search as well as forum queries, the resulting evaluation set consists of a query and a target set of StackExchange answer posts (in particular, the answer posts from the target StackExchange page). Similar to evaluation in the Open-QA literature (Karpukhin et al., 2020; Khattab et al., \n\n\n\n<!-- page 7 -->\n**Q:** _what is xerror\n\n[excerpt 4]\n AI ocean: A survey on hallucination in large language models. _CoRR_ , abs/2309.01219. \n\n- Qihuang Zhong, Liang Ding, Juhua Liu, Bo Du, and Dacheng Tao. 2023. Can chatgpt understand too? A comparative study on chatgpt and fine-tuned BERT. _CoRR_ , abs/2302.10198. \n\n\n\n<!-- page 14 -->\n## **A Task Prompts** \n\nThe prompts for generating knowledge keywords as web search queries were illustrated in Table 7. \n\nTable 7: The few-shot prompt to GPT-3.5 Turbo for generating knowledge keywords as web search queries. \n\nExtract at most three keywords separated by comma from the following dialog\n\n[excerpt 5]\n understand too? A comparative study on chatgpt and fine-tuned BERT. _CoRR_ , abs/2302.10198. \n\n\n\n<!-- page 14 -->\n## **A Task Prompts** \n\nThe prompts for generating knowledge keywords as web search queries were illustrated in Table 7. \n\nTable 7: The few-shot prompt to GPT-3.5 Turbo for generating knowledge keywords as web search queries. \n\nExtract at most three keywords separated by comma from the following dialogues and questions as queries for the web search, including topic background within dialogues and main intent within questions. \n\nquestion: What is Henry Feilden\u2019s occupation? query: Henry Feilden, occupation \n\nquestion: In what city was Billy Carlson born? query: city, Billy Carlson, born \n\n",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The LoTTE dataset, detailed in Table 2, comprises \"search\" and \"forum\" queries derived from GooAQ (Khashabi et al., 2021) and StackExchange, where search queries are brief, natural, knowledge-based questions with direct answers, while forum queries are more open-ended and varied; both target topics exceeding the scope of general repositories like Wikipedia. Evaluation involves matching queries to target StackExchange answer posts using only free text, excluding hyperlinks and user metadata, to assess retrieval capacity. Additionally, Table 7 presents a few-shot prompt for GPT-3.5 Turbo to generate web search queries by extracting up to three keywords from dialogues, as illustrated by examples such as converting \"What is Henry Feilden\u2019s occupation?\" to \"Henry Feilden, occupation.\"",
+  "usage": {
+    "eval_count": 165,
+    "prompt_eval_count": 902,
+    "total_duration": 2399163035
+  }
+}

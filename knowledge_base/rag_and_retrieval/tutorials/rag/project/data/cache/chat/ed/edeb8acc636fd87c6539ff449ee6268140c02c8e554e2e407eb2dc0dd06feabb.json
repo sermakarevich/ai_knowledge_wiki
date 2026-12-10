@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers that propose specific methods to improve the retrieval step itself (specifically regarding efficiency, generalization, or the retrieval mechanism) are:\n\n*   **[colbertv2]**: This paper focuses on making \"ColBERT\u2019s late interaction more efficient at storage costs\" and improving \"out-of-the-box generalization to small domain-specific applications.\" It explicitly states its contribution is toward \"retrieval models that generalize better while performing reasonably efficiently in terms of space consumption\" [colbertv2 \u00a7Broader Impact & Ethical Considerations].\n\nThe other papers focus on different aspects:\n*   **[crag]** focuses on \"corrective strategies for RAG to improve its robustness of generation\" when the retriever returns inaccurate results, rather than improving the retrieval model itself [crag \u00a7Introduction].\n*   **[ragas]** focuses on \"Automated evaluation of retrieval-augmented systems\" [ragas \u00a7Introduction].\n*   **[self_rag]** provides instructions for rating the \"perceived utility\" of a response, which is an evaluation metric for the final answer [self_rag \u00a7Instructions].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [colbertv2] proposes methods to improve the retrieval step.\",\n    \"The paper [colbertv2] focuses on making ColBERT\u2019s late interaction more efficient at storage costs.\",\n    \"The paper [colbertv2] aims to improve out-of-the-box generalization to small domain-specific applications.\",\n    \"The paper [colbertv2] states its contribution is toward retrieval models that generalize better.\",\n    \"The paper [colbertv2] states its contribution is toward retrieval models that perform reasonably efficiently in terms of space consumption.\",\n    \"The paper [crag] focuses on corrective strategies for RAG.\",\n    \"The paper [crag] aims to improve the robustness of generation when the retriever returns inaccurate results.\",\n    \"The paper [crag] does not focus on improving the retrieval model itself.\",\n    \"The paper [ragas] focuses on automated evaluation of retrieval-augmented systems.\",\n    \"The paper [self_rag] provides instructions for rating the perceived utility of a response.\",\n    \"The paper [self_rag] uses perceived utility as an evaluation metric for the final answer.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 257,
+    "prompt_eval_count": 272,
+    "total_duration": 2492437163
+  }
+}

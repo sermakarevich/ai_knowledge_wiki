@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\nReference answer: CRAG's self-correction mechanism is described as a lightweight, plug-and-play solution that incurs only modest computational overhead while significantly enhancing performance. In contrast, RAPTOR focuses on recursive abstractive processing for tree-organized retrieval. A key limitation acknowledged by CRAG is that fine-tuning an external retrieval evaluator is inevitable, and eliminating this dependency to equip LLMs with better internal retrieval evaluation capabilities is identified as future work.\nModel's answer: Based on the provided excerpts, I cannot answer the part of the question regarding **RAPTOR**, as RAPTOR is not mentioned in the documents.\n\nHowever, regarding the computational overhead of CRAG and its limitations:\n\n*   **Computational Overhead:** The self-correction mechanism in CRAG incurs only modest computational overhead. Specifically, Table 6 shows that CRAG has a predicted FLOPs per token of **27.2** and an average execution time of **0.512 seconds** per instance on PopQA. This is slightly higher than standard RAG (26.5 FLOPs, 0.363 seconds) but significantly lower than the upper bound of Self-RAG (up to 132.4 FLOPs, 0.741 seconds). The paper validates this as a \"lightweight\" solution [crag \u00a75.8].\n*   **Limitation regarding External Evaluator:** The paper acknowledges that **fine-tuning an external retrieval evaluator is inevitable** for the current CRAG framework. It states that eliminating this external evaluator and equipping LLMs with better intrinsic retrieval evaluation capabilities is future work [crag \u00a76].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the computational overhead and the specific limitation regarding the external evaluator, but it fails to address the comparison with RAPTOR, which is explicitly required by the question and present in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 469,
+    "total_duration": 123187677372
+  }
+}

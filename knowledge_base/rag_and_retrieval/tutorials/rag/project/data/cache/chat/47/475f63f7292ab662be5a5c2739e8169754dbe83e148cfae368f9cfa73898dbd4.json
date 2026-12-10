@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\nReference answer: CRAG's self-correction mechanism is described as a lightweight, plug-and-play solution that incurs only modest computational overhead while significantly enhancing performance. In contrast, RAPTOR focuses on recursive abstractive processing for tree-organized retrieval. A key limitation acknowledged by CRAG is that fine-tuning an external retrieval evaluator is inevitable, and eliminating this dependency to equip LLMs with better internal retrieval evaluation capabilities is identified as future work.\nModel's answer: Based on the provided context, I can offer partial information but must note significant gaps.\n\n**CRAG's Computational Overhead (Self-Correction Mechanism):**\n\nThe CRAG paper provides a table of computational overhead for its variants during the generation phase [1]:\n\n| Method | TFLOPs per token | Executing time (s) |\n|---|---|---|\n| RAG | 26.5 | 0.363 |\n| CRAG | 27.2 | 0.512 |\n| Self-RAG | 26.5 ~ 132.4 | 0.741 |\n| Self-CRAG | 27.2 ~ 80.2 | 0.908 |\n\nThe paper notes that the upper bound for Self-CRAG is lower because only three passages (correct, incorrect, and ambiguous content) are provided as input. It also cautions that these figures represent only a rough estimate of the generation phase, excluding retrieval and data-processing stages [1].\n\n**Comparison with RAPTOR:**\n\nUnfortunately, the context provided for the RAPTOR paper (Recursive Abstractive Processing for Tree-Organized Retrieval, by Sarthi et al., Stanford University, ICLR 2024) contains only the title and author information [2]. No details about its computational overhead, retrieval strategy specifics, or quantitative benchmarks are available in the provided sources. Therefore, I cannot draw a meaningful comparison between CRAG's self-correction overhead and RAPTOR's tree-organized retrieval approach based solely on this context.\n\n**CRAG's External Evaluator Limitation:**\n\nThe provided context references CRAG's \"self-correction mechanism\" and the importance of enhancing retrieved context when initial results are irrelevant or unreliable [1], but it does **not** explicitly state a specific limitation acknowledged regarding an \"external evaluator.\" This detail is not present in the available excerpts.\n\n**In summary:** If you could share the specific section of the CRAG paper discussing its external evaluator, or a more detailed excerpt from the RAPTOR paper covering its computational profile, I could provide a more complete and accurate comparison. Otherwise, based on my own general knowledge, RAPTOR's tree-structured retrieval is designed to reduce retrieval cost by building hierarchical summaries, whereas CRAG's self-correction adds iterative verification steps that increase per-token FLOPs and latency \u2014 but I would be cautious in making precise comparative claims without direct source material for both.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that it lacks sufficient context to answer the specific questions about RAPTOR and CRAG's external evaluator limitation, but it fails to provide the specific limitation acknowledged by CRAG (fine-tuning dependency) which is explicitly stated in the reference answer, thus missing a key component of the required response.\"\n}",
+  "usage": {
+    "eval_count": 82,
+    "prompt_eval_count": 741,
+    "total_duration": 1674865157
+  }
+}

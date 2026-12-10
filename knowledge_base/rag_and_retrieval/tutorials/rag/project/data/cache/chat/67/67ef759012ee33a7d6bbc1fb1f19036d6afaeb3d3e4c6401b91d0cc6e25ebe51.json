@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the available information, the CRAG paper's approach to generating web search queries involves rewriting the input into **queries composed of keywords** using ChatGPT, specifically designed to mimic the daily usage of a search engine. In other words, CRAG produces short, keyword-style search strings rather than longer passages of text.\n\nUnfortunately, the provided sources do not contain a description of the 'Reverse HyDE' method from a RAG survey, so I cannot make a direct comparison regarding the type of text that method generates from the input question. What I can confirm from the CRAG paper is that its query generation strategy is explicitly keyword-based and search-engine-oriented, as opposed to generating a full hypothetical document or passage. If you could provide the relevant passage describing Reverse HyDE, I would be happy to draw a more precise contrast between the two approaches.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The CRAG paper's approach to generating web search queries involves rewriting the input into queries composed of keywords.\",\n    \"The CRAG paper uses ChatGPT to generate these keyword-based queries.\",\n    \"The CRAG paper's query generation is designed to mimic the daily usage of a search engine.\",\n    \"CRAG produces short, keyword-style search strings.\",\n    \"CRAG does not produce longer passages of text for query generation.\",\n    \"The provided sources do not contain a description of the 'Reverse HyDE' method from a RAG survey.\",\n    \"The CRAG paper's query generation strategy is explicitly keyword-based.\",\n    \"The CRAG paper's query generation strategy is search-engine-oriented.\",\n    \"The CRAG paper's approach is distinct from generating a full hypothetical document or passage.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 183,
+    "prompt_eval_count": 210,
+    "total_duration": 8077337804
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > A SELF-RAG DETAILS > A.1 REFLECTION TOKENS.\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > A SELF-RAG DETAILS > A.1 REFLECTION TOKENS.\n higher than 80% accuracy, indicating the powerful ability of fine-tuned specialized LMs to evaluate text. While both models show relatively lower performance on **<mark>I</mark> S** **<mark>U</mark> SE** , this is because both models often confuse between the two highest cases (5 and 4), where human annotators can also disagree. \n\n**Details of** _M_ **data creation.** Here, we provide detailed data creation procedures. Algorithm 3 summarizes the process. Here we set _yt_ to _y_ for simplification. Once we train the critic model, we first run it on input data from the aforementioned datasets, to predict whether retrieval is needed or not. For the instances where the critic predicts **<mark>Retrieve</mark>** =No, we only predict the **<mark>I</mark> S** **<mark>U</mark> SE** given input and output. For the instances where the critic predicts **<mark>Retrieve</mark>** =Yes, we first retrieve passages using the input and the entire output as queries, to find passages that are relevant to the entire output. We then split output sentences using Spacy.<sup>7</sup> For each sentence, we run _C_ to predict whether the retrieval is necessary or not, given the input, preceding segments, and the initial retrieved passage. If _C_ predicts **<mark>Retrieve</mark>** =No, then do not insert any paragraph at the _t_ th segment. If _C_ predicts **<mark>Retrieve</mark>** =Yes, then we use the original input and the _t_ th segment as a retrieval query to find relevant passages for the _t_ -th segment. For each retrieved passage, we predict **<mark>I</mark> S** **<mark>R</mark> EL** and **<mark>I</mark> S** **<mark>S</mark> UP** . If there is any passage and continuation with **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant and **<mark>I</mark> S** **<mark>S</mark> UP** =Fully Supported / **<mark>I</mark> S** **<mark>S</mark> UP** =Partially \n\n> 7https://spacy.io/ \n\n18 \n\n\n\n<!-- page 19 -->\nPreprint. \n\nSupported, then we sample it as the continuation\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the data creation procedure for the critic model in the Self-RAG framework, specifically outlining how reflection tokens like Retrieve, ISREL, and ISSUP are generated. It describes the algorithmic steps for determining when retrieval is necessary and how to evaluate the relevance and support of retrieved passages for each sentence segment.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 919,
+    "total_duration": 2279569139
+  }
+}

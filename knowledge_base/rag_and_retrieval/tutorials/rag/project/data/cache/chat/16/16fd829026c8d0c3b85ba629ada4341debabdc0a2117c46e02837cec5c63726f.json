@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers and methods specifically address multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for recursively embedding, clustering, and summarizing text chunks to construct a tree with differing levels of summarization. It addresses the limitation of retrieving only short contiguous chunks by integrating information across lengthy documents at different levels of abstraction, specifically improving performance on question-answering tasks involving complex, multi-step reasoning [raptor \u00a7ABSTRACT].\n*   **IRCoT**: This method uses chain-of-thought to guide the retrieval process and refines the chain-of-thought with obtained retrieval results, which is categorized under recursive retrieval aimed at improving depth and relevance [rag_survey \u00a7B. Recursive Retrieval].\n*   **ToC**: This approach creates a clarification tree to systematically optimize ambiguous parts of a query, which is useful in complex search scenarios where user needs are not entirely clear or information is highly specialized [rag_survey \u00a7B. Recursive Retrieval].\n*   **MultiHop-RAG**: This paper benchmarks retrieval-augmented generation specifically for multi-hop queries [graphrag \u00a7References].\n*   **HotpotQA**: This dataset is designed for diverse, explainable multi-hop question answering [graphrag \u00a7References].\n*   **Interleaving retrieval with chain-of-thought reasoning**: This work addresses knowledge-intensive multi-step questions by interleaving retrieval with chain-of-thought reasoning [graphrag \u00a7References].\n*   **Knowledge graph prompting for multi-document question answering**: This paper specifically addresses multi-document question answering using knowledge graph prompting [graphrag \u00a7References].\n*   **Caire-covid**: This system is described as a question answering and query-focused multi-document summarization system [graphrag \u00a7References].\n\nAdditionally, the survey notes that recursive retrieval and multi\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention the other two specific papers required by the reference answer ('Lost in the Middle' and 'From Local to Global'), instead listing various other related works.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 636,
+    "total_duration": 1362393229
+  }
+}

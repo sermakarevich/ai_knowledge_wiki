@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG approach to FEVER and the CRAG context selection strategy differ fundamentally in how they handle retrieved evidence:\n\n**RAG's approach to FEVER** [rag \u00a73.4 Fact Verification]: RAG treats FEVER as a classification task where it maps class labels (supports, refutes, not enough info) to single output tokens and \"directly train[s] with claim-class pairs.\" Crucially, the paper states: \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence.\" The rationale is that \"in many real-world applications, retrieval supervision signals aren't available.\" In other words, RAG simply feeds whatever documents the retriever returns into the generator without any explicit mechanism to assess, filter, or correct the quality of those retrieved documents. The model is expected to handle the classification based on the retrieved context as-is.\n\n**CRAG's context selection strategy** [crag \u00a71 Introduction]: CRAG explicitly addresses the problem that \"most conventional RAG approaches indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not.\" It introduces a lightweight retrieval evaluator that \"assess[es] the overall quality of retrieved documents for a query,\" quantifies a confidence degree, and triggers different actions ({Correct, Incorrect, Ambiguous}). For the latter two cases, it supplements with large-scale web searches. Additionally, a \"decompose-then-recompose algorithm\" is used to \"eliminate redundant contexts contained in retrieved documents that are unhelpful for RAG.\"\n\n**Key difference**: RAG's FEVER approach uses retrieved evidence passively\u2014without any quality assessment, filtering, or corrective mechanism\u2014relying on the model to handle whatever is retrieved. CRAG, by contrast, actively evaluates, filters, and potentially replaces retrieved documents before they are used for generation, treating the quality of retrieved evidence as a first-class concern that must be addressed explicitly.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAG treats FEVER as a classification task.\",\n    \"RAG maps class labels to single output tokens.\",\n    \"RAG directly trains with claim-class pairs.\",\n    \"RAG does not use supervision on retrieved evidence.\",\n    \"RAG feeds documents returned by the retriever into the generator.\",\n    \"RAG lacks an explicit mechanism to assess the quality of retrieved documents.\",\n    \"RAG lacks an explicit mechanism to filter retrieved documents.\",\n    \"RAG lacks an explicit mechanism to correct retrieved documents.\",\n    \"CRAG states that most conventional RAG approaches indiscriminately incorporate retrieved documents.\",\n    \"CRAG introduces a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator assesses the overall quality of retrieved documents for a query.\",\n    \"The CRAG retrieval evaluator quantifies a confidence degree.\",\n    \"The CRAG retrieval evaluator triggers actions labeled Correct, Incorrect, or Ambiguous.\",\n    \"CRAG supplements with large-scale web searches for Incorrect or Ambiguous cases.\",\n    \"CRAG uses a decompose-then-recompose algorithm.\",\n    \"The decompose-then-recompose algorithm eliminates redundant contexts in retrieved documents.\",\n    \"RAG uses retrieved evidence passively.\",\n    \"CRAG actively evaluates retrieved documents before generation.\",\n    \"CRAG actively filters retrieved documents before generation.\",\n    \"CRAG potentially replaces retrieved documents before generation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 306,
+    "prompt_eval_count": 429,
+    "total_duration": 3011645781
+  }
+}

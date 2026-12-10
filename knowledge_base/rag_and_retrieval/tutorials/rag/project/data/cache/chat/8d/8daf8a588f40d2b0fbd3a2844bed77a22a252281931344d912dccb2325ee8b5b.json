@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\nre Valheim Hagen (born 6 November 1980) is a Nor-<br>wegian stage and screen actor. He appeared in the Norwe-<br>gian film \u201dMax Manus\u201d and played Thor Heyerdahl in the<br>Oscar-nominated 2012 film \u201dKon-Tiki\u201d. Pl Hagen was born<br>in Stavanger, Norway, the son of Roar Hagen, a Norwegian<br>cartoonist who has long been associated with Norway\u00b4s largest<br>daily, \u201dVG\u201d. He lived in Jtten, a neighborhood in the city of<br>Stavanger in south-western Norway. . . .|\n\n\n\nTable 7: Examples of passages returned from BM25 and DPR. Correct answers are written in\n\n[excerpt 2]\n2 film \u201dKon-Tiki\u201d. Pl Hagen was born<br>in Stavanger, Norway, the son of Roar Hagen, a Norwegian<br>cartoonist who has long been associated with Norway\u00b4s largest<br>daily, \u201dVG\u201d. He lived in Jtten, a neighborhood in the city of<br>Stavanger in south-western Norway. . . .|\n\n\n\nTable 7: Examples of passages returned from BM25 and DPR. Correct answers are written in **blue** and the content words in the question are written in bold. \n\nfrom the top 5 positive and top 30 negative passages (from the set of top 100 passages retrieved from the same question). The question encoder\u2019s initial state is taken from a DPR model previously trained on the N",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "P\u00e5l Valheim Hagen, a Norwegian stage and screen actor born on 6 November 1980 in Stavanger, Norway, is the son of cartoonist Roar Hagen, who was associated with the daily newspaper \"VG\"; Hagen lived in the Jtten neighborhood of Stavanger and appeared in the films \"Max Manus\" and the Oscar-nominated 2012 film \"Kon-Tiki,\" in which he played Thor Heyerdahl.",
+  "usage": {
+    "eval_count": 97,
+    "prompt_eval_count": 383,
+    "total_duration": 22172713816
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: Based on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (rag_survey)**\nThe survey notes that the metrics used for evaluating Retrieval-Augmented Generation (RAG) are **traditional measures** derived from related work. It explicitly states that these metrics \"do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" [rag_survey \u00a7C. Evaluation Aspects]. The survey lists specific traditional metrics such as Accuracy, EM, Recall, Precision, BLEU, and ROUGE, and acknowledges that while custom metrics have been developed in some studies, the listed ones are standard but not fully tailored to RAG nuances [rag_survey \u00a7C. Evaluation Aspects].\n\n**Passage B (self_rag)**\nIn contrast, the Self-RAG paper describes a framework that enables **inference-time customization** of evaluation criteria. It uses specific \"critique types\" (reflection tokens) such as **IS_SUP** (whether the output is supported by the text passage) and **IS_REL** (relevance). The approach allows practitioners to adjust the **weighting terms** for these critique types during inference to control how much each aspect affects the final generation [self_rag \u00a75.2 ANALYSIS]. For example, increasing the weight of IS_SUP improves citation precision but may lower MAUVE scores, demonstrating a trade-off that can be managed without additional training [self_rag \u00a75.2 ANALYSIS]. This represents a more dynamic, model-integrated approach to evaluating and optimizing generation quality compared to the static, traditional metrics cited in the survey.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Passage A uses traditional metrics, but it incorrectly characterizes Passage B as using inference-time critique tokens (Self-RAG) rather than the specific reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) mentioned in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 75,
+    "prompt_eval_count": 488,
+    "total_duration": 1397257535
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Structural Alternative (Hierarchical Trees):** RAPTOR proposes a tree-based retrieval system that uses recursive clustering and summarization to create a hierarchical tree structure. This allows the system to retrieve information at various levels of abstraction (from leaf nodes to root summaries) rather than just flat chunks. The paper states that a \"full-tree search, utilizing all layers, outperformed retrieval strategies that focused only on specific layers\" and that this structure helps handle thematic questions requiring integration of knowledge from multiple parts of a text [raptor \u00a71 INTRODUCTION], [raptor \u00a74 EXPERIMENTS > 4.1 CONTRIBUTION OF THE TREE STRUCTURE].\n\n**2. GraphRAG**\n*   **Structural Alternative (Knowledge Graphs and Hierarchies):** GraphRAG uses an LLM to construct a knowledge graph where nodes are entities and edges are relationships. It then partitions this graph into a hierarchy of communities and generates community-level summaries in a bottom-up manner. This approach enables \"sensemaking\" over an entire corpus, which standard vector RAG (flat retrieval) cannot support [graphrag \u00a71 Introduction].\n*   **Iterative Alternative (Self-Reflective Loops):** In the process of extracting entities for the knowledge graph, GraphRAG employs a \"self-reflection\" prompt engineering technique. This is an iterative process where the LLM evaluates its own extraction output for completeness and generates an improved response (gleaning missed entities) up to a specified maximum number of times [graphrag \u00a7A Entity and Relationship Extraction Approach > A.2 Self-Reflection].\n\n**3. rag_survey (Survey of RAG techniques)**\n*   **Structural Alternative (Hierarchical and KG Indexes):** The survey describes \"Struct\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG (From Local to Global) but fails to mention Self-RAG, which is explicitly listed in the reference answer as a key paper proposing iterative/self-reflective alternatives.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 626,
+    "total_duration": 14245241903
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, here is the answer:\n\n**Difference in Primary Focus:**\n*   **Answer Relevance (Ragas):** This metric measures the degree to which a response directly addresses and is appropriate for a given question. It specifically penalizes the presence of redundant information or incomplete answers [ragas \u00a75 Experiments].\n*   **Directness (GraphRAG):** The provided excerpts do not contain a definition for a metric explicitly named \"Directness\" in the GraphRAG paper. Instead, the GraphRAG paper states that it designs criteria for evaluating RAG-generated answers to global sensemaking questions and evaluates results using a comparative approach (LLM-as-a-judge) and statistics derived from LLM-extracted statements of verifiable facts, or \"claims\" [graphrag \u00a72.4 RAG evaluation criteria]. It notes that generic criteria like \"answer relevance\" (from RAGAS) are not relevant to global sensemaking [graphrag \u00a72.4 RAG evaluation criteria].\n\n**Performance of Vector RAG on Directness:**\nThe provided excerpts do not contain specific findings regarding the performance of vector RAG on a metric called \"Directness.\" The excerpts state that GraphRAG shows substantial improvements over a vector RAG baseline for both the **comprehensiveness** and **diversity** of answers [graphrag \u00a77 Conclusion]. They do not report on a \"Directness\" metric.\n\nTherefore, I cannot answer the specific part of the question regarding the performance of vector RAG on the \"Directness\" metric from the provided documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance is a metric that measures the degree to which a response directly addresses a given question.\",\n    \"Answer Relevance measures the appropriateness of a response for a given question.\",\n    \"Answer Relevance penalizes the presence of redundant information.\",\n    \"Answer Relevance penalizes incomplete answers.\",\n    \"The provided excerpts do not contain a definition for a metric explicitly named 'Directness' in the GraphRAG paper.\",\n    \"The GraphRAG paper designs criteria for evaluating RAG-generated answers to global sensemaking questions.\",\n    \"The GraphRAG paper evaluates results using a comparative approach involving LLM-as-a-judge.\",\n    \"The GraphRAG paper evaluates results using statistics derived from LLM-extracted statements of verifiable facts.\",\n    \"The GraphRAG paper refers to LLM-extracted statements of verifiable facts as 'claims'.\",\n    \"The GraphRAG paper notes that generic criteria like 'answer relevance' are not relevant to global sensemaking.\",\n    \"The provided excerpts do not contain specific findings regarding the performance of vector RAG on a metric called 'Directness'.\",\n    \"GraphRAG shows substantial improvements over a vector RAG baseline for the comprehensiveness of answers.\",\n    \"GraphRAG shows substantial improvements over a vector RAG baseline for the diversity of answers.\",\n    \"The provided excerpts do not report on a 'Directness' metric.\",\n    \"The answer cannot determine the performance of vector RAG on the 'Directness' metric based on the provided documents.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 338,
+    "prompt_eval_count": 362,
+    "total_duration": 42147309028
+  }
+}

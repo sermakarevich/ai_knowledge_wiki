@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers are cited as proposing specific methods to improve the retrieval step itself:\n\n**Indexing / Chunking improvements:**\n- **Small2Big [90]** \u2013 proposes using sentences (\"small\") as the retrieval unit while providing preceding and following sentences as expanded (\"big\") context to the LLM, addressing the trade-off between semantic completeness and context length [rag_survey \u00a7B. Indexing Optimization > 1) Chunking Strategy].\n- **Reverse HyDE** (described in the survey) \u2013 uses an LLM to generate hypothetical questions answerable by a document, then computes similarity between the user's question and those hypothetical questions during retrieval to reduce the semantic gap [rag_survey \u00a7B. Indexing Optimization > 2) Metadata Attachments].\n\n**Iterative / Recursive retrieval:**\n- **ITERRETGEN [14]** \u2013 employs a synergistic \"retrieval-enhanced generation\" + \"generation-enhanced retrieval\" loop, using generated content as context to retrieve further knowledge in subsequent iterations [rag_survey \u00a7A. Iterative Retrieval].\n- **IRCoT [61]** \u2013 uses chain-of-thought reasoning to guide the retrieval process and refines the CoT with obtained retrieval results (recursive retrieval) [rag_survey \u00a7B. Recursive Retrieval].\n- **ToC [57]** \u2013 builds a clarification tree that systematically optimizes ambiguous parts of the query, enabling iterative refinement of retrieval [rag_survey \u00a7B. Recursive Retrieval].\n\n**Reranking / Context curation (post-retrieval refinement):**\n- **Ma et al. [103]** \u2013 propose the \"Filter-Reranker\" paradigm combining LLMs and SLMs to reduce the document pool and improve answer accuracy [rag_survey \u00a7A. Context Curation > 2) Context Selection/Compression].\n- **LLMLingua [100], [101]** \u2013 use small language models (e.g., GPT-2 Small, LLaMA-7B) to detect and remove unimportant tokens, compressing the retrieval prompt [rag_survey \u00a7A. Context Curation > 2) Context Selection/Compression].\n- **PRCA [69]** \u2013 trains an information extractor to condense retrieved context [rag_survey \u00a7A. Context Curation > 2) Context Selection/Compression].\n- **RECOMP [71]** \u2013 trains an information condenser via contrastive learning (one positive + five negative samples per data point) [rag_survey \u00a7A. Context Curation > 2) Context Selection/Compression].\n\n**Query-side improvements (engineering practice):**\n- The **seven_failure_points** paper describes using an LLM-based **Rewriter** to generalize the user query (incorporating chat history) before computing the embedding for retrieval, and a **Reranker** to reorder retrieved chunks [seven_failure_points \u00a73.2 Query Process].\n\nIn summary, the papers most directly targeting the retrieval step (as opposed to generation or evaluation) are **Small2Big [90]**, **ITERRETGEN [14]**, **IRCoT [61]**, **ToC [57]**, **Ma et al. [103]**, **LLMLingua [100,101]**, **PRCA [69]**, and **RECOMP [71]**, all referenced within the *rag_survey* excerpts.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Small2Big [90] proposes using sentences as the retrieval unit.\",\n    \"Small2Big [90] provides preceding and following sentences as expanded context to the LLM.\",\n    \"Small2Big [90] addresses the trade-off between semantic completeness and context length.\",\n    \"Small2Big [90] is categorized under Indexing Optimization in the rag_survey.\",\n    \"Reverse HyDE uses an LLM to generate hypothetical questions answerable by a document.\",\n    \"Reverse HyDE computes similarity between the user's question and hypothetical questions during retrieval.\",\n    \"Reverse HyDE aims to reduce the semantic gap.\",\n    \"Reverse HyDE is described in the rag_survey under Metadata Attachments.\",\n    \"ITERRETGEN [14] employs a synergistic retrieval-enhanced generation and generation-enhanced retrieval loop.\",\n    \"ITERRETGEN [14] uses generated content as context to retrieve further knowledge in subsequent iterations.\",\n    \"ITERRETGEN [14] is categorized under Iterative Retrieval in the rag_survey.\",\n    \"IRCoT [61] uses chain-of-thought reasoning to guide the retrieval process.\",\n    \"IRCoT [61] refines the chain-of-thought with obtained retrieval results.\",\n    \"IRCoT [61] is categorized under Recursive Retrieval in the rag_survey.\",\n    \"ToC [57] builds a clarification tree that systematically optimizes ambiguous parts of the query.\",\n    \"ToC [57] enables iterative refinement of retrieval.\",\n    \"ToC [57] is categorized under Recursive Retrieval in the rag_survey.\",\n    \"Ma et al. [103] propose the Filter-Reranker paradigm.\",\n    \"The Filter-Reranker paradigm combines LLMs and SLMs.\",\n    \"The Filter-Reranker paradigm reduces the document pool.\",\n    \"The Filter-Reranker paradigm improves answer accuracy.\",\n    \"Ma et al. [103] is categorized under Context Selection/Compression in the rag_survey.\",\n    \"LLMLingua [100, 101] uses small language models to detect and remove unimportant tokens.\",\n    \"LLMLingua [100, 101] compresses the retrieval prompt.\",\n    \"LLMLingua [100, 101] is categorized under Context Selection/Compression in the rag_survey.\",\n    \"PRCA [69] trains an information extractor to condense retrieved context.\",\n    \"PRCA [69] is categorized under Context Selection/Compression in the rag_survey.\",\n    \"RECOMP [71] trains an information condenser via contrastive learning.\",\n    \"RECOMP [71] uses one positive and five negative samples per data point.\",\n    \"RECOMP [71] is categorized under Context Selection/Compression in the rag_survey.\",\n    \"The seven_failure_points paper describes using an LLM-based Rewriter to generalize the user query.\",\n    \"The Rewriter in seven_failure_points incorporates chat history before computing the embedding for retrieval.\",\n    \"The seven_failure_points paper describes using a Reranker to reorder retrieved chunks.\",\n    \"Small2Big [90] is cited as a paper targeting the retrieval step.\",\n    \"ITERRETGEN [14] is cited as a paper targeting the retrieval step.\",\n    \"IRCoT [61] is cited as a paper targeting the retrieval step.\",\n    \"ToC [57] is cited as a paper targeting the retrieval step.\",\n    \"Ma et al. [103] is cited as a paper targeting the retrieval step.\",\n    \"LLMLingua [100, 101] is cited as a paper targeting the retrieval step.\",\n    \"PRCA [69] is cited as a paper targeting the retrieval step.\",\n    \"RECOMP [71] is cited as a paper targeting the retrieval step.\",\n    \"The cited papers are referenced within the rag_survey excerpts.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 869,
+    "prompt_eval_count": 753,
+    "total_duration": 6714430526
+  }
+}

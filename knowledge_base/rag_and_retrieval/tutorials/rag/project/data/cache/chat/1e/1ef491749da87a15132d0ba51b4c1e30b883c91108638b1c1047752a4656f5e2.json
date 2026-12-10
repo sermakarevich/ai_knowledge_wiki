@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **CRAG** integrates **large-scale web searches** using a commercial web search API (specifically mentioning the Google Search API) to retrieve URL links and web pages. It explicitly prefers **authoritative and regulated web pages like Wikipedia** to mitigate biases and ensure reliability [crag \u00a74.5 Web Search] [crag \u00a7B.3 Implementation Details].\n*   **Lost in the Middle** does not describe a retrieval system that fetches new external knowledge from the web. Instead, it evaluates models using **pre-provided search results** (documents) that are part of the input context, which may include distractors [lost_in_the_middle \u00a72.1 Experimental Setup]. The excerpts do not indicate that this paper retrieves from an external source during generation, but rather tests how models use long contexts of provided documents.\n\nTherefore, CRAG actively retrieves from the open web (with a preference for Wikipedia), while the Lost in the Middle paper uses static, pre-supplied documents in its experimental setup.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer is factually incorrect regarding the reference papers (CRAG and Lost in the Middle are not the papers cited in the reference answer) and fails to address the specific categories of retrieval sources (flat text, hierarchical/graph, corrective mechanisms) described in the reference.\"\n}",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 483,
+    "total_duration": 1357421125
+  }
+}

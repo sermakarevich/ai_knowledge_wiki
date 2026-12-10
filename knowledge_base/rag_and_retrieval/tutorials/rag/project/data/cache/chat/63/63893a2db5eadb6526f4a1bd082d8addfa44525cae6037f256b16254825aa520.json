@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the survey (Passage B) in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision on Evidence:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** for the FEVER task, mapping class labels directly to output tokens and training with claim-class pairs [rag \u00a7I Number of instances per dataset]. In contrast, the survey (Passage B) discusses strategies for handling **noise or contradictory information** during retrieval, noting that including irrelevant documents can unexpectedly increase accuracy and highlighting the need for specialized strategies to integrate retrieval with generation to handle such adversarial or counterfactual inputs [rag_survey \u00a7B. RAG Robustness].\n2.  **Handling of Irrelevant/Noisy Context:** The RAG paper focuses on the model's ability to handle classification without evidence supervision and notes that the top retrieved document is from a gold article in 71% of cases [rag \u00a74.4 Fact Verification]. The survey, however, emphasizes the challenge of **misinformation** and the detrimental effects of noise, stating that \"Misinformation can be worse than no information at all\" and that research is focused on improving resistance to such inputs [rag_survey \u00a7B. RAG Robustness].\n3.  **Null Document Mechanism:** The RAG paper explores adding a \"Null document\" mechanism to model cases where **no useful information could be retrieved**, predicting a logit for an empty document [rag \u00a7F Null Document Probabilities]. The survey does not describe a specific null document mechanism but rather discusses the general impact of irrelevant or contradictory documents on output quality [rag_survey \u00a7B. RAG Robustness].\n\nIn summary, the RAG approach for FEVER is characterized by the **absence of",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task does not use supervision on retrieved evidence.\",\n    \"The RAG approach maps class labels directly to output tokens for the FEVER task.\",\n    \"The RAG approach trains with claim-class pairs for the FEVER task.\",\n    \"The survey discusses strategies for handling noise or contradictory information during retrieval.\",\n    \"The survey notes that including irrelevant documents can unexpectedly increase accuracy.\",\n    \"The survey highlights the need for specialized strategies to integrate retrieval with generation to handle adversarial or counterfactual inputs.\",\n    \"The RAG paper notes that the top retrieved document is from a gold article in 71% of cases for the FEVER task.\",\n    \"The survey emphasizes the challenge of misinformation.\",\n    \"The survey states that misinformation can be worse than no information at all.\",\n    \"The survey states that research is focused on improving resistance to misinformation inputs.\",\n    \"The RAG paper explores adding a 'Null document' mechanism.\",\n    \"The 'Null document' mechanism models cases where no useful information could be retrieved.\",\n    \"The 'Null document' mechanism predicts a logit for an empty document.\",\n    \"The survey does not describe a specific null document mechanism.\",\n    \"The survey discusses the general impact of irrelevant or contradictory documents on output quality.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 289,
+    "prompt_eval_count": 422,
+    "total_duration": 26936415651
+  }
+}

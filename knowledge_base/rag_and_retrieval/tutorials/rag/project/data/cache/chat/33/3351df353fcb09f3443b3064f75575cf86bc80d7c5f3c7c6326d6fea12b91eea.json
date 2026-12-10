@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the HyDE paper describes the contrastive encoder as serving as a **\"lossy compressor\"** where \"extra (hallucinated) details are filtered out from the embedding\" [hyde \u00a71 Introduction]. It further states that the encoder function serves to \"ground the hypothetical vector to the actual corpus and the real documents\" [hyde \u00a73.2 HyDE].\n\nRegarding the second part of your question, the provided excerpts **do not contain** the references for the \"Dense Passage Retrieval\" paper (Karpukhin et al., 2020). The excerpts only list the references *of the HyDE paper*, which cites Karpukhin et al. (2020) [hyde \u00a7References]. Therefore, I cannot answer which specific 2020 paper by Gautier Izacard and Edouard Grave is cited in the references of the Dense Passage Retrieval paper, as that document is not included in the provided text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as a lossy compressor.\",\n    \"The HyDE paper states that extra hallucinated details are filtered out from the embedding.\",\n    \"The HyDE paper states that the encoder function grounds the hypothetical vector to the actual corpus.\",\n    \"The HyDE paper states that the encoder function grounds the hypothetical vector to real documents.\",\n    \"The provided excerpts do not contain the references for the Dense Passage Retrieval paper.\",\n    \"The provided excerpts list the references of the HyDE paper.\",\n    \"The HyDE paper cites Karpukhin et al. (2020).\",\n    \"The provided text does not include the Dense Passage Retrieval paper.\",\n    \"The provided text does not identify which 2020 paper by Gautier Izacard and Edouard Grave is cited in the Dense Passage Retrieval paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 201,
+    "prompt_eval_count": 243,
+    "total_duration": 3104918532
+  }
+}

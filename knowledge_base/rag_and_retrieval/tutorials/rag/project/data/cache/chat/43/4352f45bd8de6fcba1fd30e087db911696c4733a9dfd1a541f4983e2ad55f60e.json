@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: The two passages take fundamentally different approaches to evaluation metrics, reflecting their distinct evaluation targets:\n\n**Passage A (Retrieval Evaluation \u2013 ColBERTv2):**\n- **Primary metric:** MRR@10 (Mean Reciprocal Rank at 10), a standard information-retrieval ranking metric.\n- **Test sets:** Fixed, disjoint benchmark sets (the official MS MARCO Passage Ranking dev set and a \"Local Eval\" set of 5,000 queries drawn from a pool of 50,000 labeled queries) to prevent data contamination.\n- **Comparison strategy:** Results are benchmarked against a fixed set of baseline systems (DPR, ANCE, SPLADEv2, RocketQAv2, etc.), with baseline numbers sourced from their respective papers.\n- **Dual focus:** Beyond retrieval quality, the approach explicitly measures model efficiency (space footprint), positioning ColBERTv2 between single-vector models and vanilla ColBERT in terms of storage.\n- **Nature of evaluation:** Inherently reference-based\u2014relevance is determined by whether a passage contains the correct answer, and ranking quality is measured against that ground truth.\n\n**Passage B (Generation Evaluation \u2013 Ragas / LLM-based methods):**\n- **Primary metrics:** Quality dimensions such as Faithfulness (consistency of an answer with its context), Answer Relevance (how directly a response addresses the question), and Context Relevance (how well retrieved context supports the answer).\n- **Evaluation mechanism:** Large language models themselves serve as the evaluators. Strategies include:\n  - *Prompt-based scoring* (GPTScore): scoring passages based on token probabilities under an autoregressive LM.\n  - *Direct LLM scoring*: asking ChatGPT to assign a numerical score (e.g., 0\u201310) per quality dimension.\n  - *LLM-based ranking/selection*: asking an LLM to pick the best candidate from a set, though this risks order bias.\n  - *Embedding-based similarity*: BERTScore and MoverScore compare generated text to reference answers using contextualized embeddings.\n- **Comparison strategy:** Baselines include GPT Score, GPT Ranking, BERTScore, MoverScore, and BARTScore, each representing a different way of leveraging model outputs as evaluation signals.\n- **Nature of evaluation:** Explores both reference-free evaluation (LLM scoring without ground truth) and reference-based evaluation (comparing against known correct answers), with a noted observation that factual answers tend to be more semantically stable across samples than hallucinated ones.\n\n**Key Differences Summarized:**\n\n| Dimension | Passage A | Passage B |\n|---|---|---|\n| **What is evaluated** | Passage retrieval/ranking quality | Quality of generated text (faithfulness, relevance) |\n| **Core metric** | MRR@10 (fixed IR metric) | LLM-assigned scores across multiple quality dimensions |\n| **Evaluator** | Fixed benchmark + statistical ranking | LLMs act as the evaluators themselves |\n| **Reference dependence** | Strictly reference-based (ground-truth relevant passages) | Mix of reference-free (LLM scoring) and reference-based (embedding similarity) |\n| **Efficiency consideration** | Explicitly measures space footprint | Not a stated focus |\n| **Test protocol** | Fixed, disjoint benchmark sets | Flexible; LLMs judge on a per-instance basis |\n\nIn essence, Passage A treats evaluation as a **measurement problem**\u2014applying a well-defined ranking metric against a fixed benchmark\u2014while Passage B treats evaluation as a **judgment problem**, delegating the assessment of nuanced text quality to the reasoning capabilities of large language models.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Passage A focuses on retrieval metrics and storage costs while Passage B proposes reference-free metrics like Faithfulness and Relevance, fully aligning with the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 54,
+    "prompt_eval_count": 931,
+    "total_duration": 1416737601
+  }
+}

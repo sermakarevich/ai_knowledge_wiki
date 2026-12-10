@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address challenges related to multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of retrieving only short contiguous chunks, which limits holistic understanding of document context [raptor \u00a7Abstract]. It constructs a tree with differing levels of summarization to integrate information across lengthy documents at different levels of abstraction [raptor \u00a7Abstract]. The paper demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning, such as the QuALITY and NarrativeQA benchmarks, which require integrating knowledge from multiple parts of a text [raptor \u00a7Abstract]. It specifically notes that upper nodes in the tree structure play a crucial role in handling thematic or multi-hop queries requiring a broader understanding of the text [raptor \u00a74.1].\n*   **GraphRAG**: This paper addresses \"query-focused summarization\" using a graph-based approach, moving from local to global perspectives [graphrag \u00a7Title]. It is cited in the context of retrieval-augmented generation for multi-hop queries [graphrag \u00a7References].\n*   **MultiHop-RAG**: This paper is explicitly titled \"Benchmarking retrieval-augmented generation for multi-hop queries,\" indicating a direct focus on this challenge [graphrag \u00a7References].\n*   **KGP**: This paper proposes a method of building an index between multiple documents using a Knowledge Graph (KG) to address knowledge retrieval and reasoning problems in a multi-document environment [rag_survey \u00a7B. Indexing Optimization].\n*   **IRCoT**: This paper uses chain-of-thought to guide the retrieval process and refines the CoT with obtained retrieval results, a technique often associated with multi-step or multi-hop reasoning in retrieval [\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG but fails to mention 'Lost in the Middle' (2307.03172), which is explicitly listed in the reference answer as a key paper addressing long context challenges.\"\n}",
+  "usage": {
+    "eval_count": 69,
+    "prompt_eval_count": 636,
+    "total_duration": 38987918870
+  }
+}

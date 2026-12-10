@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the three papers differ in their external knowledge sources as follows:\n\n- **lost_in_the_middle** uses **search results** (described as \"provided search results (some of which might be irrelevant)\") drawn from a document set, with distractor passages from the NaturalQuestions dataset. The example documents shown are Wikipedia-style articles (e.g., \"Asian Americans in science and technology,\" \"List of Nobel laureates in Physics\") [lost_in_the_middle \u00a72.1].\n\n- **rag** uses a **static document index** of raw text, described as \"a large external memory for neural networks to attend to.\" The memory is \"comprised of raw text rather distributed representations,\" making it \"human-readable\" and \"human-writable, enabling us to dynamically update the model's memory by editing the document index.\" The retrieval index can be \"hot-swapped to update the model without requiring any retraining\" [rag \u00a75, \u00a76].\n\n- **crag** uses **both a static corpus and large-scale web search**. It retrieves from \"an accessible corpus containing a large amount of knowledge documents C = {d\u2081, ..., d_N}\" [crag \u00a73], and additionally integrates \"large-scale web searches (Piktus et al., 2021; Komeili et al., 2022) as a strategic extension of RAG\" when the static corpus is deemed insufficient, noting that \"retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity\" [crag \u00a74.5].\n\nIn summary, *lost_in_the_middle* and *rag* rely on a fixed set of documents (search results / a document index), while *crag* extends beyond a static corpus by also turning to open web search as a complementary knowledge source.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"lost_in_the_middle uses search results as its external knowledge source.\",\n    \"The search results used by lost_in_the_middle may include irrelevant items.\",\n    \"lost_in_the_middle draws search results from a document set.\",\n    \"lost_in_the_middle uses distractor passages from the NaturalQuestions dataset.\",\n    \"Example documents shown for lost_in_the_middle are Wikipedia-style articles.\",\n    \"An example document for lost_in_the_middle is 'Asian Americans in science and technology'.\",\n    \"An example document for lost_in_the_middle is 'List of Nobel laureates in Physics'.\",\n    \"rag uses a static document index of raw text as its external knowledge source.\",\n    \"rag describes its external memory as a large external memory for neural networks to attend to.\",\n    \"The memory in rag is comprised of raw text rather than distributed representations.\",\n    \"The memory in rag is human-readable.\",\n    \"The memory in rag is human-writable.\",\n    \"The model's memory in rag can be dynamically updated by editing the document index.\",\n    \"The retrieval index in rag can be hot-swapped to update the model.\",\n    \"Hot-swapping the retrieval index in rag does not require retraining.\",\n    \"crag uses a static corpus as an external knowledge source.\",\n    \"crag uses large-scale web search as an external knowledge source.\",\n    \"crag retrieves from an accessible corpus containing knowledge documents.\",\n    \"crag integrates large-scale web searches as a strategic extension of RAG.\",\n    \"crag uses web search when the static corpus is deemed insufficient.\",\n    \"Retrieval from static and limited corpora can return sub-optimal documents in terms of scope.\",\n    \"Retrieval from static and limited corpora can return sub-optimal documents in terms of diversity.\",\n    \"lost_in_the_middle relies on a fixed set of documents.\",\n    \"rag relies on a fixed set of documents.\",\n    \"crag extends beyond a static corpus.\",\n    \"crag uses open web search as a complementary knowledge source.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 447,
+    "prompt_eval_count": 421,
+    "total_duration": 3907089678
+  }
+}

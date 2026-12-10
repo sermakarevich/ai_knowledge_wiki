@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER fact verification task differs from the context selection strategies discussed in the SELF-RAG excerpts in the following ways:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Evidence:** The RAG model does not use supervision on retrieved evidence during training. It retrieves its own evidence and classifies the claim (supports/refutes/not enough info) directly using the claim and the retrieved documents [rag \u00a73.4 Fact Verification].\n*   **Marginalization over Documents:** The model treats the retrieved document as a latent variable. It re-generates the claim and classifies it using the representation of the final hidden state, then marginalizes across documents to obtain class probabilities [rag \u00a7E Further Details on FEVER].\n*   **Retrieval Quality:** The paper notes that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases, indicating the model relies on its own retrieval capability without explicit evidence supervision [rag \u00a74.4 Fact Verification].\n\n**SELF-RAG Context Selection Strategies (Passage B):**\n*   **Explicit Verification and Relevance Checks:** The SELF-RAG approach involves explicit instructions to determine if retrieval is needed based on the input [self_rag \u00a7D FULL LIST OF INSTRUCTIONS... > Demonstrations].\n*   **Evidence Verification:** It includes a step to determine whether the information in the output sentence can be fully verified by the evidence or if it requires further external verification, with options such as [Continue to Use Evidence], [No Retrieval], or [Retrieval] [self_rag \u00a7D FULL LIST OF INSTRUCTIONS... > Instructions].\n*   **Relevance Assessment:** It explicitly assesses if the evidence is relevant",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER fact verification task differs from the context selection strategies in SELF-RAG.\",\n    \"The RAG model does not use supervision on retrieved evidence during training.\",\n    \"The RAG model retrieves its own evidence.\",\n    \"The RAG model classifies claims as supports, refutes, or not enough info.\",\n    \"The RAG model uses the claim and retrieved documents for classification.\",\n    \"The RAG model treats the retrieved document as a latent variable.\",\n    \"The RAG model re-generates the claim.\",\n    \"The RAG model classifies the claim using the representation of the final hidden state.\",\n    \"The RAG model marginalizes across documents to obtain class probabilities.\",\n    \"In 71% of cases, the top retrieved document in the RAG approach is from a gold article.\",\n    \"In 90% of cases, a gold article is present in the top 10 retrieved articles for the RAG approach.\",\n    \"The RAG model relies on its own retrieval capability without explicit evidence supervision.\",\n    \"The SELF-RAG approach involves explicit instructions to determine if retrieval is needed.\",\n    \"The SELF-RAG approach includes a step to determine if output sentence information can be fully verified by evidence.\",\n    \"The SELF-RAG approach includes a step to determine if output sentence information requires further external verification.\",\n    \"SELF-RAG options include [Continue to Use Evidence].\",\n    \"SELF-RAG options include [No Retrieval].\",\n    \"SELF-RAG options include [Retrieval].\",\n    \"The SELF-RAG approach explicitly assesses if the evidence is relevant.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 368,
+    "prompt_eval_count": 422,
+    "total_duration": 16528266911
+  }
+}

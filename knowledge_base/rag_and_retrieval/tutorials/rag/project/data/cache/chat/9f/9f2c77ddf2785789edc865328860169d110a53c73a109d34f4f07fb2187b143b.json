@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself (including query transformation, routing, granularity, and adaptive retrieval mechanisms):\n\n*   **[rag_survey]**: This paper discusses several methods to optimize the retrieval process, including:\n    *   **Query Transformation**: Using prompt engineering to generate new queries, **HyDE** (constructing hypothetical documents to focus on answer-to-answer embedding similarity), and **Step-back Prompting** (abstracting the query to a high-level concept) [rag_survey \u00a73].\n    *   **Query Routing**: Routing queries to distinct RAG pipelines based on metadata or keywords [rag_survey \u00a73].\n    *   **Retrieval Granularity**: Proposing the use of **propositions** (atomic factual segments) as retrieval units to enhance precision, as well as adapting granularity to tasks (e.g., Item IDs, Sentence pairs) [rag_survey \u00a7B].\n    *   **Indexing Optimization**: Processing and segmenting documents into embeddings for vector databases to ensure correct context retrieval [rag_survey \u00a7B].\n    *   **Adaptive/Iterative Retrieval**: Describing **Iterative retrieval** (alternating retrieval and generation), **Recursive retrieval** (refining queries into sub-problems), and **Adaptive retrieval** (autonomously determining when to retrieve) [rag_survey \u00a7Fig. 5].\n\n*   **[rag_survey]**: Specifically mentions **Self-RAG**, which introduces \"reflection tokens\" (\"retrieve\" and \"critic\") that allow the model to autonomously decide when to activate retrieval and conduct fragment-level beam search to derive coherent sequences, thereby improving the retrieval decision-making process [rag_survey \u00a7VI].\n\n*   **[crag]**: Proposes a **Retrieval Evaluator** that predicts relevance scores for question-document pairs to determine if retrieval is correct.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model fails to identify any of the specific papers listed in the reference answer (DPR, ColBERTv2, HyDE, RAPTOR, From Local to Global) and instead cites a generic survey and an unrelated paper (CRAG).\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 656,
+    "total_duration": 1398778891
+  }
+}

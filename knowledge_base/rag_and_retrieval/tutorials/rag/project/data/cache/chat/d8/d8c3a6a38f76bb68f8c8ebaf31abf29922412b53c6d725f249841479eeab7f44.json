@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n with high and low answer relevance. \n\n|**Question**|**Context**|\n|---|---|\n|When was the Chimnabai<br>Clock Tower completed,<br>and who was it named af-<br>ter?|_High context relevance_: The Chimnabai Clock Tower, also known as the Raopura Tower, is<br>a clock tower situated in the Raopura area of Vadodara, Gujarat, India. It was completed<br>in 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife of<br>Sayajirao Gaekwad III of Baroda State.|\n||_Low context relevance_: The Chimnabai Clock Tower, also known\n\n[excerpt 2]\nai Clock Tower, also known as the Raopura Tower, is<br>a clock tower situated in the Raopura area of Vadodara, Gujarat, India. It was completed<br>in 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife of<br>Sayajirao Gaekwad III of Baroda State.|\n||_Low context relevance_: The Chimnabai Clock Tower, also known as the Raopura Tower, is<br>a clock tower situated in the Raopura area of Vadodara, Gujarat, India. It was completed<br>in 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife\n\n[excerpt 3]\n It was completed<br>in 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife of<br>Sayajirao Gaekwad III of Baroda State. It was built in Indo-Saracenic architecture style.<br>History. Chimnabai Clock Tower was built in 1896. The tower was named after Chimnabai<br>I (1864\u20131885), a queen and the first wife of Sayajirao Gaekwad III of Baroda State. It was<br>inaugurated by Mir Kamaluddin Hussainkhan, the last Nawab of Baroda. During the rule of<br>Gaekwad, it was a stoppage\n\n[excerpt 4]\naluddin Hussainkhan, the last Nawab of Baroda. During the rule of<br>Gaekwad, it was a stoppage for horse drawn trams. The clock tower was erected at the cost<br>of 25,000 (equivalent to 9.2 million or USD 120,000 in 2023).|\n\n\n\nTable 4: Example from WikiEval, showing answers with high and low context relevance. \n\n\n",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The Chimnabai Clock Tower, also known as the Raopura Tower, is located in Vadodara, Gujarat, India, and was completed in 1896 in the Indo-Saracenic architectural style. Named in memory of Chimnabai I (1864\u20131885), the first wife of Sayajirao Gaekwad III of Baroda State, the tower was inaugurated by Mir Kamaluddin Hussainkhan, the last Nawab of Baroda. During the Gaekwad rule, it served as a stoppage for horse-drawn trams, and its construction cost 25,000 (equivalent to 9.2 million or USD 120,000 in 2023).",
+  "usage": {
+    "eval_count": 165,
+    "prompt_eval_count": 674,
+    "total_duration": 1924795125
+  }
+}

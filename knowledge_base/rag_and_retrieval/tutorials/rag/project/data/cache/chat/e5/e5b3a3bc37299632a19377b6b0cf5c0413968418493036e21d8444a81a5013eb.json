@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\n\nPassage:\n2018). HotpotQA: A dataset for diverse, explainable multi-hop question answering. In _Conference on Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n- Yao, J.-g., Wan, X., and Xiao, J. (2017). Recent advances in document summarization. _Knowledge and Information Systems_ , 53:297\u2013336. \n\n- Yao, L., Peng, J., Mao, C., and Luo, Y. (2023). Exploring large language models for knowledge graph completion. \n\n- Yates, A., Banko, M., Broadhead, M., Cafarella, M., Etzioni, O., and Soderland, S. (2007). TextRunner: Open information extraction on the web. In Carpenter, B., Stent, A., and Williams, J. D., editors, _Proceedings of Human Language Technologies: The Annual Conference of the North American Chapter of the Association for Computational Linguistics (NAACL-HLT)_ , pages 25\u201326, Rochester, New York, USA. Association for Computational Linguistics. \n\n- Yuan, X., Li, J., Wang, D., Chen, Y., Mao, X., Huang, L., Xue, H., Wang, W., Ren, K., and Wang, J. (2024). S-eval: Automatic and adaptive test generation for benchmarking safety evaluation of large language models. _arXiv preprint arXiv:2405.14191_ . \n\n- Zhang, J. (2023). Graph-toolformer: To empower llms with graph reasoning ability via prompt augmented by chatgpt. _arXiv preprint arXiv:2304.11116_ . \n\n16 \n\n\n\n<!-- page 17 -->\n- Zhang, Y., Zhang, Y., Gan, Y., Yao, L., and Wang, C. (2024a). Causal graph discovery with retrievalaugmented generation based large language models. _arXiv preprint arXiv:2402.15301_ . \n\n- Zhang, Z., Chen, J., and Yang, D. (2024b). Darg: Dynamic evaluation of large language models via adaptive reasoning graph. _arXiv preprint arXiv:2406.17271_ . \n\n- Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E., et al. (2024). Judging llm-as-a-judge with mt-bench and chatbot arena. _Advances in Neural Information Processing Systems_ , 36. \n\n- Zhu, Y., Wang, X., Chen, J., Qiao, S., Ou, Y., Yao, Y., Deng, S., Chen, H., and Zhang, N. (2024). Llms for knowledge graph construction and reasoning: Recent capabilities and future opportunities. \n\n17 \n\n\n\n<!-- page 18 -->\n## **A Entity and Relationship Extraction Approach** \n\nThe following prompts, designed for GPT-4, are used in the default GraphRAG initialization pipeline: \n\n- Default Graph Extraction Prompt \n\n- Claim Extraction Prompt \n\n### **A.1 Entity Extraction** \n\nWe do this using a multipart LLM prompt that first identifies all _entities_ in the text, including their name, type, and description, before identifying all _relationships_ between clearly related entities, including the source and target entities and a description of their relationship. Both kinds of element instance are output in a single list of delimited tuples. \n\n### **A.2 Self-Reflection** \n\nThe choice of prompt engineering techniques has a strong impact on the quality of knowledge graph extraction (Zhu et al., 2024), and different techniques have different costs in terms of tokens consumed and generated\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 959,
+    "total_duration": 881742196
+  }
+}

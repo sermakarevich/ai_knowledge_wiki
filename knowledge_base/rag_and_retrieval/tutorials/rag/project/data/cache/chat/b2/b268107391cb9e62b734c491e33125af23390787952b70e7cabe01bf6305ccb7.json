@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: The RAG approach to FEVER and the CRAG context selection strategy differ fundamentally in how they handle retrieved evidence:\n\n**RAG's approach to FEVER** [rag \u00a73.4 Fact Verification]: RAG treats FEVER as a classification task where it maps class labels (supports, refutes, not enough info) to single output tokens and \"directly train[s] with claim-class pairs.\" Crucially, the paper states: \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence.\" The rationale is that \"in many real-world applications, retrieval supervision signals aren't available.\" In other words, RAG simply feeds whatever documents the retriever returns into the generator without any explicit mechanism to assess, filter, or correct the quality of those retrieved documents. The model is expected to handle the classification based on the retrieved context as-is.\n\n**CRAG's context selection strategy** [crag \u00a71 Introduction]: CRAG explicitly addresses the problem that \"most conventional RAG approaches indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not.\" It introduces a lightweight retrieval evaluator that \"assess[es] the overall quality of retrieved documents for a query,\" quantifies a confidence degree, and triggers different actions ({Correct, Incorrect, Ambiguous}). For the latter two cases, it supplements with large-scale web searches. Additionally, a \"decompose-then-recompose algorithm\" is used to \"eliminate redundant contexts contained in retrieved documents that are unhelpful for RAG.\"\n\n**Key difference**: RAG's FEVER approach uses retrieved evidence passively\u2014without any quality assessment, filtering, or corrective mechanism\u2014relying on the model to handle whatever is retrieved. CRAG, by contrast, actively evaluates, filters, and potentially replaces retrieved documents before they are used for generation, treating the quality of retrieved evidence as a first-class concern that must be addressed explicitly.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Passage A (RAG) does not use supervision on retrieved evidence for FEVER, while Passage B (CRAG) uses active strategies like evaluation and filtering to refine context, which aligns perfectly with the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 567,
+    "total_duration": 1308944781
+  }
+}

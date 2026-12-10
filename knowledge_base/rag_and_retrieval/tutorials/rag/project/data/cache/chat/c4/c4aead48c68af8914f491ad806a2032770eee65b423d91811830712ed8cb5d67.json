@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (DPR)** focuses on **retrieval accuracy** and **exact match (EM) accuracy** for open-domain question answering. Specifically, it reports:\n*   **Retrieval Top-k accuracy** (Top-1, Top-5, Top-20, Top-100) on the development set of Natural Questions [dpr \u00a7B Alternative Similarity Functions & Triplet Loss].\n*   **Exact Match (EM) accuracy** on Natural Questions (e.g., 40.8 vs. 41.5 EM) [dpr \u00a76.2 Results].\n\n**Passage B (CRAG)** uses **task-specific accuracy** and **factuality scores** across four different datasets:\n*   **Accuracy** for PopQA, PubHealth, and Arc-Challenge [crag \u00a75.1 Tasks, Datasets and Metrics].\n*   **FactScore** for the Biography dataset [crag \u00a75.1 Tasks, Datasets and Metrics].\n\nIn summary, Passage A evaluates the quality of retrieved passages and final answer exact matches on a single QA dataset, while Passage B evaluates generation quality using accuracy and factuality metrics across multiple diverse tasks (short-form, long-form, true/false, and multiple-choice).",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes the DPR approach.\",\n    \"Passage B describes the CRAG approach.\",\n    \"Passage A focuses on retrieval accuracy.\",\n    \"Passage A focuses on exact match (EM) accuracy.\",\n    \"Passage A is applied to open-domain question answering.\",\n    \"Passage A reports Retrieval Top-k accuracy.\",\n    \"Passage A reports Top-1 accuracy.\",\n    \"Passage A reports Top-5 accuracy.\",\n    \"Passage A reports Top-20 accuracy.\",\n    \"Passage A reports Top-100 accuracy.\",\n    \"Passage A reports retrieval accuracy on the development set of Natural Questions.\",\n    \"Passage A reports Exact Match (EM) accuracy on Natural Questions.\",\n    \"Passage A cites section B Alternative Similarity Functions & Triplet Loss for retrieval metrics.\",\n    \"Passage A cites section 6.2 Results for EM accuracy.\",\n    \"Passage B uses task-specific accuracy.\",\n    \"Passage B uses factuality scores.\",\n    \"Passage B evaluates across four different datasets.\",\n    \"Passage B reports Accuracy for the PopQA dataset.\",\n    \"Passage B reports Accuracy for the PubHealth dataset.\",\n    \"Passage B reports Accuracy for the Arc-Challenge dataset.\",\n    \"Passage B reports FactScore for the Biography dataset.\",\n    \"Passage B cites section 5.1 Tasks, Datasets and Metrics for its metrics.\",\n    \"Passage A evaluates the quality of retrieved passages.\",\n    \"Passage A evaluates final answer exact matches.\",\n    \"Passage A uses a single QA dataset.\",\n    \"Passage B evaluates generation quality.\",\n    \"Passage B uses accuracy metrics.\",\n    \"Passage B uses factuality metrics.\",\n    \"Passage B uses multiple diverse tasks.\",\n    \"Passage B includes short-form tasks.\",\n    \"Passage B includes long-form tasks.\",\n    \"Passage B includes true/false tasks.\",\n    \"Passage B includes multiple-choice tasks.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 448,
+    "prompt_eval_count": 318,
+    "total_duration": 6840942095
+  }
+}

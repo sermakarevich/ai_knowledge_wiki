@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **2 Background & Related Work** > **2.3 Improving the Quality of Single-Vector Representations**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **2 Background & Related Work** > **2.3 Improving the Quality of Single-Vector Representations**\n\nInstead of compressing multi-vector representations as we do, much recent work has focused on improving the quality of single-vector models, which are often very sensitive to the specifics of supervision. This line of work can be decomposed into three directions: (1) distillation of more expressive architectures (Hofst\u00e4tter et al., 2020; Lin et al., 2020) including explicit denoising (Qu et al., 2021; Ren et al., 2021b), (2) hard negative sampling (Xiong et al., 2020; Zhan et al., 2020a, 2021b), and (3) improved pretraining (Gao and Callan, 2021; O\u02d8guz et al., 2021). We adopt similar techniques to (1) and (2) for ColBERTv2\u2019s multivector representations (see \u00a73.2). \n\n\n\n<!-- Start of picture text -->\nscore<br>MaxSim MaxSim MaxSim<br>Question Encoder Passage Encoder<br>Question Passage<br>Offline Indexing<br><!-- End of picture text -->\n\nFigure 1: The late interaction architecture, given a query and a passage. Diagram from Khattab et al. (2021b) with permission. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces ColBERTv2, a late interaction retriever that uses residual compression and denoised supervision to improve both the quality and space efficiency of multi-vector representations. This section reviews prior work on enhancing single-vector models, noting that ColBERTv2 adapts similar distillation and hard negative sampling techniques for its multi-vector approach.",
+  "usage": {
+    "eval_count": 69,
+    "prompt_eval_count": 635,
+    "total_duration": 1992150140
+  }
+}

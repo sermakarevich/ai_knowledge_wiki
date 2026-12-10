@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > E HALLUCINATION ANALYSIS > E.3 IMPACT ON QA TASKS]\n1** Tree Traversal Algorithm **function** TRAVERSETREE(tree _,_ query _, k_ ) _S_ current _\u2190_ tree.layer[0] **for** layer in range(tree.num ~~l~~ ayers) **do** _topk \u2190_ [] **for** node in _S_ current **do** _score \u2190_ dot ~~p~~ roduct(query, node) top k.append((node, score)) **end for** _S_ layer _\u2190_ sorted(top ~~k~~ )[:k].nodes _S_ current _\u2190 S_ layer **end for return** _S_ 0 _\u222a S_ 1 _\u222a S_ 2 _\u222a . . . \u222a Sk_ **end function** \n\n\n\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > G QUALITATIVE ANALYSIS]\n each question are highlighted, while the leaf nodes that DPR selects for the same question are indicated with arrows. This comparison illustrates the advantage of RAPTOR\u2019s tree structure. RAPTOR selects nodes from different layers depending on the level of granularity required by the \n\n18 \n\n\n\n<!-- page 19 -->\nPublished as a conference paper at ICLR 2024 \n\n**Algorithm 2** Collapsed Tree Algorithm \n\n**function** COLLAPSEDTREE(tree _,_ query _, k,_ max ~~t~~ okens) tree _\u2190_ flatten(tree) _\u25b7_ Flatten tree into 1D top nodes _\u2190_ [] **for** node in tree **do** top nodes.append((node, dot ~~p~~ roduct(query, node)) **end for** top nodes _\u2190_\n\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > G QUALITATIVE ANALYSIS]\n in top ~~n~~ odes **do if** total ~~t~~ okens + node.token ~~s~~ ize _<_ max ~~t~~ okens **then** result.append(node) **end if** total ~~t~~ okens _\u2190_ total ~~t~~ okens + node.token ~~s~~ ize **end for return** result **end function** \n\n**<u>Question:</u> What is the central theme of the story? RAPTOR** Fairy Godmother helps Cinderella attend a ball by transforming her rags. . . Cinderella impresses the Prince at the ball. . . she loses track of time and has to run home alone in the darkness. The Prince is unable to find Cinderella and goes in search of her . . .\n\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > G QUALITATIVE ANALYSIS]\n she loses track of time and has to run home alone in the darkness. The Prince is unable to find Cinderella and goes in search of her . . . She forgave her sisters, and treated them always very kindly, and the Prince had great cause to be glad that he had found the glass slipper. **DPR** Two mice were turned into footmen; four grasshoppers into white horses. Next, the Fairy touched Cinderella\u2019s rags, and they became rich satin robes, trimmed with point lace. ... Alas! the clock had struck Eleven. She found no coach, only a pumpkin, and the rat and mice ran quickly away when they saw her; while all her fine dress turned to rags, and she had to run home alone. . . They told\n\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > G QUALITATIVE ANALYSIS]\n and mice ran quickly away when they saw her; while all her fine dress turned to rags, and she had to run home alone. . . They told her a beautiful Princess had been at the ball, with whom the Prince was delighted. They did not know it was Cinderella. **<u>Question:</u> How does Cinderella find a happy ending? RAPTOR** The story of Cinderella involves her godmother, a fairy, who transforms a pumpkin into a grand coach with her wand and allows Cinderella to attend the ball. However, Cinderella must return home before the clock strikes eleven or her dress will turn back into rags... Cinderella impresses the Prince at the ball but leaves before he can find out who she is... The Prince searched for the owner\n\nQuestion: In the provided example output, what is the specific title of the generated summary?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1061,
+    "total_duration": 955154551
+  }
+}

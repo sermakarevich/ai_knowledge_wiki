@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\nReference answer: CRAG's self-correction mechanism is described as a lightweight, plug-and-play solution that incurs only modest computational overhead while significantly enhancing performance. In contrast, RAPTOR focuses on recursive abstractive processing for tree-organized retrieval. A key limitation acknowledged by CRAG is that fine-tuning an external retrieval evaluator is inevitable, and eliminating this dependency to equip LLMs with better internal retrieval evaluation capabilities is identified as future work.\nModel's answer: The available material does not contain information comparing CRAG's computational overhead to the retrieval strategies discussed in RAPTOR.\n\nRegarding the specific limitation CRAG acknowledges about its external evaluator: the paper explicitly states that **fine-tuning an external retrieval evaluator is inevitable** within the current CRAG framework. The authors identify eliminating this external evaluator and equipping LLMs with better intrinsic retrieval evaluation capabilities as their future work. In other words, CRAG's self-correction mechanism currently depends on a separately trained evaluator to discriminate among its three retrieval actions (Correct, Incorrect, and Ambiguous), and removing that dependency remains an open challenge.\n\nTo partially mitigate the sensitivity to the evaluator's accuracy, CRAG introduces an **Ambiguous** action. This is triggered when the retrieval quality is hard to distinguish and the evaluator gives an intermediate score\u2014essentially when the evaluator is not confident in its judgment. In this case, both types of processed knowledge (from the Correct and Incorrect pathways) are combined to complement each other. This moderating strategy reduces the system's dependence on the evaluator making a perfectly binary call, strengthening robustness and resilience.\n\nAdditionally, CRAG's self-correction mechanism is notably flexible with respect to the underlying LLM generator. CRAG maintained competitive performance when the base model was switched from SelfRAG-LLaMA2-7b to LLaMA2-hf-7b (scoring 54.9 versus 59.8), whereas SelfRAG's performance dropped significantly under the same swap, even falling below standard RAG on several benchmarks. The key distinction is that SelfRAG requires instruction-tuning with human- or LLM-annotated data to learn the output of special critic tokens, while CRAG imposes no such requirement, allowing it to be paired with more advanced LLMs as they become available without additional fine-tuning.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the specific limitation regarding the external evaluator but fails to address the comparison of computational overhead with RAPTOR, instead stating that the information is not available.\"\n}",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 600,
+    "total_duration": 1213733033
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **3 RETRIEVAL AUGMENTED GENERATION**]\nIf chunks are too small certain questions cannot be answered, if the chunks are too long then the answers include generated noise.\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **2 Background** > **2.3 Adaptive benchmarking for RAG Evaluation**]\nSelecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of information that appears early in the chunk (Kuratov et al., 2024; Liu et al., 2023).\n\nQuestion: According to the paper, what are the two specific consequences of choosing chunk sizes that are too small or too long in the Index process?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 256,
+    "total_duration": 614754255
+  }
+}

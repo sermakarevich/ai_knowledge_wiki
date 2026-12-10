@@ -1,0 +1,27 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Contriever\n\nDescription List:\n\n```\n{\"Description\": \"Contriever is an unsupervised contrastively learned encoder used in the HyDE method to encode hypothetical documents into embedding vectors for retrieval.\"}\n{\"Description\": \"Contriever is a contrastive encoder used in the HyDE method to encode hypothetical documents into embedding vectors for retrieval. It is also referenced as a state-of-the-art zero-shot retrieval system.\"}\n{\"Description\": \"Contriever is a retrieval model trained using unsupervised contrastive learning. It serves as a major baseline for HyDE and shares the same embedding space. An English-only version is used for English retrieval tasks.\"}\n{\"Description\": \"Contriever is an unsupervised retrieval model that can underperform BM25 but is significantly improved by the HyDE method.\"}\n{\"Description\": \"Contriever is a contrastive encoder-based dense retrieval model that serves as a baseline or component in the HyDE framework, particularly in its fine-tuned version.\"}\n{\"Description\": \"A retrieval system fine-tuned on MS-MARCO, used to retrieve relevant Wikipedia chunks that do not contain the answer to serve as distractors.\"}\n{\"Description\": \"Contriever is a retrieval system, fine-tuned on MS-MARCO, used in a standard retriever-reader setup to retrieve relevant documents from Wikipedia for question answering tasks.\"}\n{\"Description\": \"A retrieval model evaluated in the study for its recall performance.\"}\n```\n\n---Output---",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 32768,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Contriever is a dense retrieval model and contrastive encoder trained using unsupervised contrastive learning. It functions as a state-of-the-art zero-shot retrieval system and serves as a major baseline or core component within the HyDE (Hypothetical Document Embeddings) framework. In this context, Contriever encodes hypothetical documents into embedding vectors for retrieval, sharing the same embedding space as the HyDE method. While the model can underperform traditional sparse methods like BM25 in certain scenarios, its performance is significantly improved when integrated with the HyDE approach. For specific English retrieval tasks, an English-only version of the model is utilized.\n\nBeyond its role in the HyDE framework, Contriever is frequently employed in standard retriever-reader setups for question answering tasks. In these applications, it is often fine-tuned on the MS-MARCO dataset to retrieve relevant documents from sources such as Wikipedia. This fine-tuned variant is specifically used to identify relevant Wikipedia chunks that do not contain the direct answer to a query, serving as distractors in evaluation contexts. Additionally, the model is evaluated in academic studies for its recall performance, establishing it as a significant benchmark in the field of unsupervised and fine-tuned retrieval systems.",
+  "usage": {
+    "eval_count": 252,
+    "prompt_eval_count": 741,
+    "total_duration": 15933331557
+  }
+}

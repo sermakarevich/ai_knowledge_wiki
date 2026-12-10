@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nRegarding the comparison with RAPTOR, the provided information does not contain any discussion of RAPTOR or its retrieval strategies, so a direct comparison of computational overhead between CRAG's self-correction mechanism and RAPTOR cannot be made from the available material.\n\nAs for the specific limitation CRAG acknowledges regarding its external evaluator, the paper explicitly states that **fine-tuning an external retrieval evaluator is inevitable** for the CRAG framework. While CRAG is designed to be plug-and-play and can be seamlessly coupled with various RAG-based approaches, it still requires a lightweight retrieval evaluator to estimate and trigger its three knowledge retrieval actions (Correct, Incorrect, and Ambiguous). The authors identify as future work the goal of **eliminating this external evaluator entirely** and instead equipping LLMs with better built-in retrieval evaluation capabilities. This is presented as a key limitation of the current approach, as the system's performance depends on the accuracy of this separately fine-tuned evaluator, even though the Ambiguous action design helps mitigate that dependence.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided information does not contain any discussion of RAPTOR.\",\n    \"The provided information does not contain any discussion of RAPTOR's retrieval strategies.\",\n    \"A direct comparison of computational overhead between CRAG's self-correction mechanism and RAPTOR cannot be made from the available material.\",\n    \"The paper explicitly states that fine-tuning an external retrieval evaluator is inevitable for the CRAG framework.\",\n    \"CRAG is designed to be plug-and-play.\",\n    \"CRAG can be seamlessly coupled with various RAG-based approaches.\",\n    \"CRAG requires a lightweight retrieval evaluator.\",\n    \"The retrieval evaluator estimates and triggers CRAG's three knowledge retrieval actions.\",\n    \"CRAG's three knowledge retrieval actions are Correct, Incorrect, and Ambiguous.\",\n    \"The authors identify eliminating the external evaluator entirely as future work.\",\n    \"The authors identify equipping LLMs with better built-in retrieval evaluation capabilities as future work.\",\n    \"The dependence on a separately fine-tuned evaluator is presented as a key limitation of the current approach.\",\n    \"The system's performance depends on the accuracy of the separately fine-tuned evaluator.\",\n    \"The Ambiguous action design helps mitigate the dependence on the evaluator's accuracy.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 270,
+    "prompt_eval_count": 243,
+    "total_duration": 10505584863
+  }
+}

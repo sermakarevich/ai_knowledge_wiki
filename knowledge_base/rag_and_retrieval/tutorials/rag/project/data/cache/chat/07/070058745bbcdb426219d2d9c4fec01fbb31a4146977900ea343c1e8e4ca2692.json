@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You route questions for a RAG system to a single paper filter. Reply with JSON only, matching the schema. Only name a paper if the question is clearly and specifically about that one paper (e.g. names its method, title, or arXiv id); if the question could be about several papers, the whole corpus, or you are not sure, reply with paper: null.",
+          "role": "system"
+        },
+        {
+          "content": "Papers:\n- 2005.11401: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\n- 2004.04906: Dense Passage Retrieval for Open-Domain Question Answering\n- 2112.01488: ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction\n- 2212.10496: Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)\n- 2307.03172: Lost in the Middle: How Language Models Use Long Contexts\n- 2309.15217: Ragas: Automated Evaluation of Retrieval Augmented Generation\n- 2310.11511: Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection\n- 2312.10997: Retrieval-Augmented Generation for Large Language Models: A Survey\n- 2401.05856: Seven Failure Points When Engineering a Retrieval Augmented Generation System\n- 2401.15884: Corrective Retrieval Augmented Generation (CRAG)\n- 2401.18059: RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval\n- 2404.16130: From Local to Global: A Graph RAG Approach to Query-Focused Summarization\n\nQuestion: According to the paper, what are the two specific consequences of choosing chunk sizes that are too small or too long in the Index process?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "paper": {
+            "description": "the arXiv id of the one paper the question names, or null",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "paper"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 100,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\"paper\": \"2401.05856\"}",
+  "usage": {
+    "eval_count": 16,
+    "prompt_eval_count": 458,
+    "total_duration": 14482810144
+  }
+}

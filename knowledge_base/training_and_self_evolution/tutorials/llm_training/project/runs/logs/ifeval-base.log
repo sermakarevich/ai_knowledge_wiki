@@ -1,0 +1,44 @@
+2026-08-30:21:14:52 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:14:55 INFO     [_cli.run:388] Selected Tasks: ['ifeval']
+2026-08-30:21:14:56 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:14:56 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-base', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:14:57 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:14:57 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 3205.97it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:15:01 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:15:01 INFO     [evaluator_utils:480] Task: ifeval (ifeval/ifeval.yaml)
+2026-08-30:21:15:01 INFO     [evaluator:314] ifeval: Using gen_kwargs: {'until': [], 'do_sample': False, 'temperature': 0.0, 'max_gen_toks': 1280}
+2026-08-30:21:15:01 INFO     [evaluator:329] num_fewshot has been set to 0 for ifeval in its config. Manual configuration will be ignored.
+2026-08-30:21:15:01 INFO     [api.task:312] Building contexts for ifeval on rank 0...
+  0%|          | 0/200 [00:00<?, ?it/s]100%|██████████| 200/200 [00:00<00:00, 141293.72it/s]
+2026-08-30:21:15:01 INFO     [evaluator:585] Running generate_until requests
+Running generate_until requests:   0%|          | 0/200 [00:00<?, ?it/s]Running generate_until requests:   0%|          | 1/200 [00:12<41:17, 12.45s/it]Running generate_until requests:   4%|▍         | 9/200 [00:24<07:33,  2.37s/it]Running generate_until requests:   8%|▊         | 17/200 [00:36<05:41,  1.87s/it]Running generate_until requests:  12%|█▎        | 25/200 [00:48<04:57,  1.70s/it]Running generate_until requests:  16%|█▋        | 33/200 [01:00<04:30,  1.62s/it]Running generate_until requests:  20%|██        | 41/200 [01:12<04:10,  1.57s/it]Running generate_until requests:  24%|██▍       | 49/200 [01:24<03:53,  1.55s/it]Running generate_until requests:  28%|██▊       | 57/200 [01:35<03:38,  1.53s/it]Running generate_until requests:  32%|███▎      | 65/200 [01:47<03:24,  1.52s/it]Running generate_until requests:  36%|███▋      | 73/200 [01:59<03:11,  1.51s/it]Running generate_until requests:  40%|████      | 81/200 [02:11<02:58,  1.50s/it]Running generate_until requests:  44%|████▍     | 89/200 [02:23<02:46,  1.50s/it]Running generate_until requests:  48%|████▊     | 97/200 [02:35<02:34,  1.50s/it]Running generate_until requests:  52%|█████▎    | 105/200 [02:47<02:22,  1.50s/it]Running generate_until requests:  56%|█████▋    | 113/200 [02:59<02:09,  1.49s/it]Running generate_until requests:  60%|██████    | 121/200 [03:10<01:56,  1.47s/it]Running generate_until requests:  64%|██████▍   | 129/200 [03:22<01:44,  1.47s/it]Running generate_until requests:  68%|██████▊   | 137/200 [03:34<01:32,  1.47s/it]Running generate_until requests:  72%|███████▎  | 145/200 [03:46<01:21,  1.48s/it]Running generate_until requests:  76%|███████▋  | 153/200 [03:58<01:09,  1.48s/it]Running generate_until requests:  80%|████████  | 161/200 [04:09<00:57,  1.48s/it]Running generate_until requests:  84%|████████▍ | 169/200 [04:21<00:45,  1.48s/it]Running generate_until requests:  88%|████████▊ | 177/200 [04:33<00:34,  1.48s/it]Running generate_until requests:  92%|█████████▎| 185/200 [04:45<00:22,  1.48s/it]Running generate_until requests:  96%|█████████▋| 193/200 [04:57<00:10,  1.48s/it]Running generate_until requests: 100%|██████████| 200/200 [04:57<00:00,  1.49s/it]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:19:59 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:19:59 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-base/ifeval/runs__models__tiny-qwen35-110m-base/*.jsonl
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-base', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 200.0, num_fewshot: 0, batch_size: 8
+|Tasks |Version|Filter|n-shot|        Metric         |   |Value |   |Stderr|
+|------|------:|------|-----:|-----------------------|---|-----:|---|------|
+|ifeval|      4|none  |     0|inst_level_loose_acc   |↑  |0.2484|±  |   N/A|
+|      |       |none  |     0|inst_level_strict_acc  |↑  |0.2453|±  |   N/A|
+|      |       |none  |     0|prompt_level_loose_acc |↑  |0.0950|±  |0.0208|
+|      |       |none  |     0|prompt_level_strict_acc|↑  |0.0950|±  |0.0208|
+

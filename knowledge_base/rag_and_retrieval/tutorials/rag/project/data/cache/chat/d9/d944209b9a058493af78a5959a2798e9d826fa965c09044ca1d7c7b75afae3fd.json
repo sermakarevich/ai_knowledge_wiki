@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (rag_survey)** focuses on **traditional, quantitative metrics** and **standardized benchmarks** to gauge performance across specific evaluation aspects.\n*   It lists specific traditional measures such as Accuracy, EM, Recall, Precision, BLEU, and ROUGE, noting that these are \"traditional measures and do not yet represent a mature or standardized approach\" for RAG [rag_survey \u00a7C. Evaluation Aspects].\n*   It highlights the use of prominent benchmarks like RGB, RECALL, and CRUD, as well as automated tools like RAGAS, ARES, and TruLens that employ LLMs to adjudicate quality scores [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n*   The approach is described as forming a \"robust framework for the systematic evaluation\" using these instruments [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\n**Passage B (self_rag)** focuses on **fine-grained, self-reflective critique tokens** and **inference-time customization** of evaluation criteria.\n*   It utilizes specific reflection tokens (such as **IS SUP**, **IS REL**, and **IS USE**) to assess whether generation is supported by evidence, relevant, or useful, rather than relying solely on external standardized metrics [self_rag \u00a73.2.1 TRAINING THE CRITIC MODEL].\n*   It emphasizes the ability to **control the weight** of different critique types (e.g., adjusting the weight for **IS SUP**) during inference to balance trade-offs like citation precision versus fluency (MAUVE scores) [self_rag \u00a75.2 ANALYSIS].\n*   It allows practitioners to customize model behavior at test time by adjusting parameters without additional training, focusing on the internal consistency and support of the generation rather than just",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A (rag_survey) focuses on traditional, quantitative metrics.\",\n    \"Passage A (rag_survey) focuses on standardized benchmarks.\",\n    \"Passage A lists Accuracy as a traditional measure.\",\n    \"Passage A lists EM as a traditional measure.\",\n    \"Passage A lists Recall as a traditional measure.\",\n    \"Passage A lists Precision as a traditional measure.\",\n    \"Passage A lists BLEU as a traditional measure.\",\n    \"Passage A lists ROUGE as a traditional measure.\",\n    \"Passage A notes that these traditional measures do not yet represent a mature or standardized approach for RAG.\",\n    \"Passage A highlights the use of the RGB benchmark.\",\n    \"Passage A highlights the use of the RECALL benchmark.\",\n    \"Passage A highlights the use of the CRUD benchmark.\",\n    \"Passage A highlights the use of the RAGAS automated tool.\",\n    \"Passage A highlights the use of the ARES automated tool.\",\n    \"Passage A highlights the use of the TruLens automated tool.\",\n    \"The tools RAGAS, ARES, and TruLens employ LLMs to adjudicate quality scores.\",\n    \"Passage A describes its approach as forming a robust framework for systematic evaluation.\",\n    \"Passage B (self_rag) focuses on fine-grained, self-reflective critique tokens.\",\n    \"Passage B (self_rag) focuses on inference-time customization of evaluation criteria.\",\n    \"Passage B utilizes the IS SUP reflection token.\",\n    \"Passage B utilizes the IS REL reflection token.\",\n    \"Passage B utilizes the IS USE reflection token.\",\n    \"The IS SUP token assesses whether generation is supported by evidence.\",\n    \"The IS REL token assesses whether generation is relevant.\",\n    \"The IS USE token assesses whether generation is useful.\",\n    \"Passage B emphasizes the ability to control the weight of different critique types during inference.\",\n    \"Passage B allows adjusting the weight for IS SUP to balance trade-offs.\",\n    \"Passage B mentions balancing citation precision versus fluency using MAUVE scores.\",\n    \"Passage B allows practitioners to customize model behavior at test time by adjusting parameters.\",\n    \"Passage B allows customization without additional training.\",\n    \"Passage B focuses on the internal consistency and support of the generation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 518,
+    "prompt_eval_count": 422,
+    "total_duration": 7944607993
+  }
+}

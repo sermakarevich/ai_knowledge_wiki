@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, I can highlight the differences in how these approaches handle source documents during initial text processing, though I should note that the sources don't explicitly use the term \"Graph RAG.\" The closest descriptions involve a chunking/LLM-extraction pipeline and RAPTOR's tree structure, both of which contrast with DPR.\n\n**Dense Passage Retrieval (DPR):**\nDPR's initial approach is to take a pre-existing collection of text passages (e.g., 21 million passages) and index them directly in a low-dimensional continuous vector space, enabling efficient retrieval of the top-*k* passages relevant to a query at run-time [1]. The key characteristic is that DPR works with passages as fixed units and retrieves at the \"leaf\" level \u2014 individual passages are the atomic unit of retrieval.\n\n**The Chunking/LLM-Extraction Approach (Graph RAG\u2013style pipeline):**\nIn contrast, the approach described in the sources begins by splitting corpus documents into text chunks and then using an LLM to extract structured information from each chunk for downstream processing. Selecting the chunk size is described as a \"fundamental design decision,\" with longer chunks reducing the number of LLM calls (and thus cost) but suffering from degraded recall of information that appears early in the chunk [2]. This is fundamentally different from DPR, which does not involve an extraction step \u2014 it directly encodes passages into a vector space.\n\n**RAPTOR's Tree Structure (a graph-based alternative):**\nRAPTOR further differentiates itself by building a tree structure over the text, allowing it to select nodes from *different layers* depending on the level of granularity required by the question, whereas DPR selects only leaf-level passages [3]. This hierarchical, multi-granularity retrieval is a structural advantage that DPR's flat passage-indexing approach does not provide.\n\n**Summary of the core difference in initial processing:**\n- DPR: Takes existing passages \u2192 encodes them into a low-dimensional continuous space \u2192 retrieves by similarity [1].\n- The Graph RAG\u2013style approach: Splits documents into chunks \u2192 runs an LLM to extract information from each chunk \u2192 builds a higher-level structure (e.g., a tree) over those extractions, enabling retrieval at multiple levels of abstraction [2][3].\n\nIf you are referring to a specific \"Graph RAG\" paper or system not covered in the provided sources, I'd be happy to clarify further if you can share additional context or specify which paper you have in mind.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided sources do not explicitly use the term 'Graph RAG'.\",\n    \"The sources describe a chunking and LLM-extraction pipeline.\",\n    \"The sources describe RAPTOR's tree structure.\",\n    \"The described approaches contrast with Dense Passage Retrieval (DPR).\",\n    \"DPR takes a pre-existing collection of text passages.\",\n    \"DPR indexes passages directly in a low-dimensional continuous vector space.\",\n    \"DPR enables efficient retrieval of top-k passages relevant to a query at run-time.\",\n    \"DPR works with passages as fixed units.\",\n    \"DPR retrieves at the 'leaf' level.\",\n    \"Individual passages are the atomic unit of retrieval in DPR.\",\n    \"The Graph RAG-style approach begins by splitting corpus documents into text chunks.\",\n    \"The Graph RAG-style approach uses an LLM to extract structured information from each chunk.\",\n    \"Selecting the chunk size is described as a fundamental design decision in the Graph RAG-style approach.\",\n    \"Longer chunks in the Graph RAG-style approach reduce the number of LLM calls.\",\n    \"Longer chunks in the Graph RAG-style approach reduce cost.\",\n    \"Longer chunks in the Graph RAG-style approach suffer from degraded recall of information appearing early in the chunk.\",\n    \"DPR does not involve an extraction step.\",\n    \"DPR directly encodes passages into a vector space.\",\n    \"RAPTOR builds a tree structure over the text.\",\n    \"RAPTOR allows selection of nodes from different layers depending on the required granularity.\",\n    \"DPR selects only leaf-level passages.\",\n    \"RAPTOR provides hierarchical, multi-granularity retrieval.\",\n    \"DPR's flat passage-indexing approach does not provide hierarchical, multi-granularity retrieval.\",\n    \"The Graph RAG-style approach builds a higher-level structure over extractions.\",\n    \"The Graph RAG-style approach enables retrieval at multiple levels of abstraction.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 428,
+    "prompt_eval_count": 551,
+    "total_duration": 9796762714
+  }
+}

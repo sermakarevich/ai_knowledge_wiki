@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.3 Efficiency**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.3 Efficiency**\n\nColBERTv2\u2019s residual compression approach significantly reduces index sizes compared to vanilla ColBERT. Whereas ColBERT requires 154 GiB to store the index for MS MARCO, ColBERTv2 only requires 16 GiB or 25 GiB when compressing embeddings to 1 or 2 bit(s) per dimension, respectively, resulting in compression ratios of 6\u201310 _\u00d7_ . This storage figure includes 4.5 GiB for storing the inverted list. \n\nThis matches the storage for a typical singlevector model on MS MARCO, with 4-byte lossless floating-point storage for one 768-dimensional vector for each of the 9M passages amounting to a little over 25 GiBs. In practice, the storage for a singlevector model could be even larger when using a nearest-neighbor index like HNSW for fast search. Conversely, single-vector representations could be themselves compressed very aggressively (Zhan et al., 2021a, 2022), though often exacerbating the loss in quality relative to late interaction methods like ColBERTv2. \n\nWe discuss the impact of our compression method on search quality in Appendix B and present query latency results on the order of 50\u2013 250 milliseconds per query in Appendix C. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces ColBERTv2, a neural information retrieval model that uses residual compression and denoised supervision to improve the quality and space efficiency of late interaction methods. This section specifically details the efficiency gains of ColBERTv2, demonstrating how its compression mechanism reduces index storage requirements by 6\u201310 times compared to the original ColBERT model.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 601,
+    "total_duration": 1457675089
+  }
+}

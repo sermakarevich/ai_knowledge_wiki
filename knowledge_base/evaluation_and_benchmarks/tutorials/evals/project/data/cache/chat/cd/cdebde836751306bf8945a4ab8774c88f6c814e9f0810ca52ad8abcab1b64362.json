@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 18.951,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: calm and terse: short, polite, to the point, no extra chatter\n\nOriginal customer message:\nOrder O111 is the custom-configured bike I ordered. It's not really what I wanted. I want to return it and get a full refund.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"I would like to return Order O111 and request a full refund. It is not what I wanted.\"\n}",
+  "usage": {
+    "eval_count": 33,
+    "prompt_eval_count": 218,
+    "total_duration": 18932957336
+  }
+}

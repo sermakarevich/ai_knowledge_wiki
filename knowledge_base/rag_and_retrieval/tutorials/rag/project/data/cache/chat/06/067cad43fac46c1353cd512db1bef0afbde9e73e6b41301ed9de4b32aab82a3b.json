@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n as ground truth, we evaluate the models on their capacity for retrieval using _only_ free text of the answer posts (i.e., no hyperlinks or user clicks, question title or body, etc.), posing a significant challenge for IR and NLP systems trained only on public datasets. \n\n**Forum Queries.** We collect the forum queries by extracting post titles from the StackExchange communities to use as queries and collect their corresponding answer posts as targets. We select questions in order of their popularity and sample questions according to the proportional contribution of individual communities within each topic. \n\n|**Q:**_what is the difference between root and stem in lin-_<br>_guistics?_ **A:**A root is**the form to which derivational**<br>**affixes are added\n\n[excerpt 2]\n lin-_<br>_guistics?_ **A:**A root is**the form to which derivational**<br>**affixes are added** to form a stem. A stem is**the form**<br>**to which inflectional affixes are added**to form a word.|\n|---|\n|**Q:** _are there any airbenders left?_ **A:** the Fire Nation<br>had wiped out all Airbenders while Aang was frozen.<br>**Tenzin and his 3 children are the only Airbenders left**<br>**in Korra\u2019s time.**|\n|**Q:** _Why are there two Hydrogen atoms on some peri-_<br>_odic tables?_ **A",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The study evaluates models on retrieval capacity using only the free text of StackExchange answer posts, posing a challenge for systems trained on public datasets. Forum queries are derived from post titles, with questions selected by popularity and sampled proportionally across communities. Examples include distinguishing linguistic roots and stems, identifying Tenzin and his three children as the only remaining Airbenders in Korra\u2019s time, and addressing periodic table variations.",
+  "usage": {
+    "eval_count": 84,
+    "prompt_eval_count": 372,
+    "total_duration": 21719567054
+  }
+}

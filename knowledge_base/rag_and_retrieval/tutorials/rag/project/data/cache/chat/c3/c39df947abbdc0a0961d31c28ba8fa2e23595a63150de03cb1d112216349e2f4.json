@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, I can address part of your question but not all of it.\n\n**Regarding RAPTOR:** The provided excerpts do not mention RAPTOR or its retrieval strategies at all, so I cannot make a comparison between CRAG's computational overhead and RAPTOR's. I cannot answer this portion from the provided documents.\n\n**Regarding CRAG's computational overhead (what is available):** The paper reports that the self-correction mechanism incurs only modest computational overhead. Specifically, Table 6 shows predicted FLOPs per token on GPUs: RAG at 26.5 TFLOPs, CRAG at 27.2 TFLOPs, Self-RAG at 26.5\u2013132.4 TFLOPs, and Self-CRAG at 27.2\u201380.2 TFLOPs. Execution times per instance on PopQA were 0.363 s (RAG), 0.512 s (CRAG), 0.741 s (Self-RAG), and 0.908 s (Self-CRAG). The paper notes that \"the self-correction mechanism incurs only modest computational overhead while significantly enhancing performance, thereby validating its lightweight nature\" [crag \u00a75.8 Computational Overhead Analysis].\n\n**Regarding the limitation of the external evaluator:** CRAG explicitly acknowledges that \"fine-tuning an external retrieval evaluator is inevitable\" and states that \"How to eliminate this external evaluator and equip LLMs with better retrieval evaluation capabilities will be our future work\" [crag \u00a76 Conclusion & Limitation]. This is identified as a key limitation of the current approach.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts do not mention RAPTOR.\",\n    \"The provided excerpts do not mention RAPTOR's retrieval strategies.\",\n    \"A comparison between CRAG's computational overhead and RAPTOR's cannot be made from the provided documents.\",\n    \"The paper reports that CRAG's self-correction mechanism incurs modest computational overhead.\",\n    \"Table 6 shows predicted FLOPs per token on GPUs.\",\n    \"RAG has a predicted FLOPs per token of 26.5 TFLOPs.\",\n    \"CRAG has a predicted FLOPs per token of 27.2 TFLOPs.\",\n    \"Self-RAG has a predicted FLOPs per token range of 26.5\u2013132.4 TFLOPs.\",\n    \"Self-CRAG has a predicted FLOPs per token range of 27.2\u201380.2 TFLOPs.\",\n    \"Execution times per instance on PopQA were measured.\",\n    \"RAG has an execution time of 0.363 seconds per instance on PopQA.\",\n    \"CRAG has an execution time of 0.512 seconds per instance on PopQA.\",\n    \"Self-RAG has an execution time of 0.741 seconds per instance on PopQA.\",\n    \"Self-CRAG has an execution time of 0.908 seconds per instance on PopQA.\",\n    \"The paper states that the self-correction mechanism significantly enhances performance.\",\n    \"The paper validates the lightweight nature of the self-correction mechanism.\",\n    \"CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable.\",\n    \"CRAG identifies eliminating the external evaluator as future work.\",\n    \"CRAG identifies equipping LLMs with better retrieval evaluation capabilities as future work.\",\n    \"The reliance on an external evaluator is identified as a key limitation of the current approach.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 418,
+    "prompt_eval_count": 381,
+    "total_duration": 3507796470
+  }
+}

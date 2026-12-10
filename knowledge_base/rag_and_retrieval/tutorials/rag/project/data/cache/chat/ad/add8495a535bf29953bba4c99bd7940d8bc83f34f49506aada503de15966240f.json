@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Hierarchical Trees:** RAPTOR proposes a tree-based retrieval system that constructs a hierarchical structure by recursively clustering text chunks and generating summaries of those clusters [raptor \u00a71 INTRODUCTION]. This allows the system to retrieve information at different levels of abstraction, addressing the limitation of standard retrieval which only retrieves short, contiguous chunks [raptor \u00a71 INTRODUCTION].\n*   **Iterative Construction:** The tree is built from the bottom up through an iterative cycle of embedding, clustering, and summarization until further clustering is infeasible [raptor \u00a73 METHODS].\n*   **Retrieval Strategies:** It introduces specific retrieval strategies such as \"tree traversal\" (pruning and selecting nodes layer-by-layer) and \"collapsed tree\" (evaluating nodes collectively across all layers) to leverage this structure [raptor \u00a73 METHODS].\n\n**2. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n*   **Hierarchical Index Structure:** The survey describes a \"Hierarchical index structure\" where files are arranged in parent-child relationships with chunks linked to them, and data summaries stored at each node to aid in swift traversal and determine which chunks to extract [rag_survey \u00a7B. Indexing Optimization > 3) Structural Index].\n*   **Knowledge Graph Index:** The survey details the use of Knowledge Graphs (KG) to construct hierarchical structures that delineate connections between concepts and entities. It specifically mentions KGP, which builds an index between multiple documents using a KG consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity) to address retrieval and reasoning in multi-document environments [rag_survey \u00a7B. Indexing Optimization > 3) Structural Index].\n*   **",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a tree-based retrieval system.\",\n    \"RAPTOR constructs a hierarchical structure by recursively clustering text chunks.\",\n    \"RAPTOR generates summaries of clustered text chunks.\",\n    \"RAPTOR allows the system to retrieve information at different levels of abstraction.\",\n    \"Standard retrieval is limited to retrieving short, contiguous chunks.\",\n    \"RAPTOR builds its tree structure from the bottom up.\",\n    \"RAPTOR's tree construction involves an iterative cycle of embedding, clustering, and summarization.\",\n    \"RAPTOR's tree construction continues until further clustering is infeasible.\",\n    \"RAPTOR introduces a retrieval strategy called 'tree traversal'.\",\n    \"The 'tree traversal' strategy involves pruning and selecting nodes layer-by-layer.\",\n    \"RAPTOR introduces a retrieval strategy called 'collapsed tree'.\",\n    \"The 'collapsed tree' strategy evaluates nodes collectively across all layers.\",\n    \"The RAG Survey describes a 'Hierarchical index structure'.\",\n    \"In the Hierarchical index structure, files are arranged in parent-child relationships.\",\n    \"In the Hierarchical index structure, chunks are linked to parent files.\",\n    \"Data summaries are stored at each node in the Hierarchical index structure.\",\n    \"Data summaries in the Hierarchical index structure aid in swift traversal.\",\n    \"Data summaries in the Hierarchical index structure help determine which chunks to extract.\",\n    \"The RAG Survey details the use of Knowledge Graphs to construct hierarchical structures.\",\n    \"Knowledge Graphs delineate connections between concepts and entities.\",\n    \"The RAG Survey mentions a system called KGP.\",\n    \"KGP builds an index between multiple documents using a Knowledge Graph.\",\n    \"KGP's Knowledge Graph consists of nodes representing paragraphs or structures.\",\n    \"KGP's Knowledge Graph consists of edges representing semantic or lexical similarity.\",\n    \"KGP addresses retrieval and reasoning in multi-document environments.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 411,
+    "prompt_eval_count": 422,
+    "total_duration": 38486377967
+  }
+}

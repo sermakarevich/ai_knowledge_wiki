@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (SELF-RAG)** focuses on **controllable, inference-time adjustments** using internal \"reflection tokens\" or critique types.\n*   It uses specific critique tokens such as **IS SUP** (support), **IS REL** (relevance), and **IS USE** (utility) to evaluate generation quality [self_rag \u00a73.3 SELF-RAG INFERENCE].\n*   The framework allows practitioners to adjust the **weights** of these critique types at inference time to customize model behavior (e.g., increasing the weight for **IS SUP** to improve citation precision) without additional training [self_rag \u00a75.2 ANALYSIS].\n*   It employs a scoring mechanism based on the probabilities of these desirable reflection tokens to rank generated segments [self_rag \u00a7A.3 SELF-RAG INFERENCE].\n\n**Passage B (Ragas)** focuses on **automated, LLM-based scoring** of specific quality dimensions using external prompts.\n*   It measures three distinct quality aspects: **Faithfulness**, **Answer Relevance**, and **Context Relevance** [ragas \u00a73 Evaluation Strategies].\n*   For **Faithfulness**, it decomposes the answer into statements and uses an LLM to verify if each statement is supported by the context, calculating a score based on the ratio of verified statements [ragas \u00a73 Evaluation Strategies].\n*   It compares these automated metrics against human judgments and baselines like \"GPT Score\" and \"GPT Ranking\" to validate alignment with human preferences [ragas \u00a75 Experiments].\n\nIn summary, SELF-RAG (Passage A) integrates evaluation into the generation process via weighted internal critique tokens for real-time control, whereas Ragas (Passage B) uses separate LLM prompts to score specific quality dimensions",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes the SELF-RAG approach.\",\n    \"SELF-RAG focuses on controllable, inference-time adjustments.\",\n    \"SELF-RAG uses internal reflection tokens or critique types.\",\n    \"SELF-RAG uses the critique token IS SUP to evaluate support.\",\n    \"SELF-RAG uses the critique token IS REL to evaluate relevance.\",\n    \"SELF-RAG uses the critique token IS USE to evaluate utility.\",\n    \"SELF-RAG allows practitioners to adjust the weights of critique types at inference time.\",\n    \"Adjusting weights in SELF-RAG customizes model behavior without additional training.\",\n    \"Increasing the weight for IS SUP in SELF-RAG can improve citation precision.\",\n    \"SELF-RAG employs a scoring mechanism based on the probabilities of desirable reflection tokens.\",\n    \"SELF-RAG uses this scoring mechanism to rank generated segments.\",\n    \"Passage B describes the Ragas approach.\",\n    \"Ragas focuses on automated, LLM-based scoring.\",\n    \"Ragas uses external prompts for scoring.\",\n    \"Ragas measures the quality aspect of Faithfulness.\",\n    \"Ragas measures the quality aspect of Answer Relevance.\",\n    \"Ragas measures the quality aspect of Context Relevance.\",\n    \"For Faithfulness, Ragas decomposes the answer into statements.\",\n    \"For Faithfulness, Ragas uses an LLM to verify if each statement is supported by the context.\",\n    \"The Faithfulness score in Ragas is calculated based on the ratio of verified statements.\",\n    \"Ragas compares its automated metrics against human judgments.\",\n    \"Ragas compares its automated metrics against baselines like GPT Score and GPT Ranking.\",\n    \"Ragas validates alignment with human preferences through these comparisons.\",\n    \"SELF-RAG integrates evaluation into the generation process.\",\n    \"SELF-RAG uses weighted internal critique tokens for real-time control.\",\n    \"Ragas uses separate LLM prompts to score specific quality dimensions.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 423,
+    "prompt_eval_count": 422,
+    "total_duration": 3707453818
+  }
+}

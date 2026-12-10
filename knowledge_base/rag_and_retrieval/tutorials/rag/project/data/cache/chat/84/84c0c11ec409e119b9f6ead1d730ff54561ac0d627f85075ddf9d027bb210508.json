@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nFour papers in the corpus focus on evaluating or benchmarking RAG systems, each proposing distinct methodologies:\n\n**1. Ragas (ragas paper)**\nThis paper is dedicated to RAG evaluation. It proposes **Ragas**, a framework for automated assessment of RAG systems that",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"There are four papers in the corpus that focus on evaluating or benchmarking RAG systems.\",\n    \"Each of the four papers proposes distinct methodologies.\",\n    \"The first paper is dedicated to RAG evaluation.\",\n    \"The first paper proposes a framework named Ragas.\",\n    \"Ragas is a framework for automated assessment of RAG systems.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 88,
+    "prompt_eval_count": 95,
+    "total_duration": 7151768986
+  }
+}

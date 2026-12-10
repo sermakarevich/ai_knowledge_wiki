@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n[hyde] proposes a method using Hypothetical Document Embeddings to improve zero-shot dense retrieval by generating a hypothetical document to identify a neighborhood in the corpus embedding space. [rag] describes a learned retrieval module that can be fine-tuned for strong performance across various tasks. [rag_survey] lists query transformation methods such as Query Rewrite, HyDE, and Step-back Prompting, as well as metadata and semantic routing, to optimize the retrieval process. [graphrag] proposes using an LLM to build a graph index (entity knowledge graph and community summaries) to enable retrieval and summarization for global questions.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"HyDE proposes a method using Hypothetical Document Embeddings.\",\n    \"HyDE aims to improve zero-shot dense retrieval.\",\n    \"HyDE generates a hypothetical document to identify a neighborhood in the corpus embedding space.\",\n    \"RAG describes a learned retrieval module.\",\n    \"The RAG retrieval module can be fine-tuned.\",\n    \"The RAG retrieval module achieves strong performance across various tasks.\",\n    \"The RAG survey lists query transformation methods.\",\n    \"Query Rewrite is a query transformation method listed in the RAG survey.\",\n    \"HyDE is a query transformation method listed in the RAG survey.\",\n    \"Step-back Prompting is a query transformation method listed in the RAG survey.\",\n    \"The RAG survey lists metadata routing as a method to optimize retrieval.\",\n    \"The RAG survey lists semantic routing as a method to optimize retrieval.\",\n    \"GraphRAG proposes using an LLM to build a graph index.\",\n    \"The GraphRAG graph index includes an entity knowledge graph.\",\n    \"The GraphRAG graph index includes community summaries.\",\n    \"GraphRAG enables retrieval for global questions.\",\n    \"GraphRAG enables summarization for global questions.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 270,
+    "prompt_eval_count": 162,
+    "total_duration": 9683757386
+  }
+}

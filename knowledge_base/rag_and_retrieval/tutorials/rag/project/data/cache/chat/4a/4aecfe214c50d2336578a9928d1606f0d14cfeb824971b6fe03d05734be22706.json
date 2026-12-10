@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers differ notably in the kind of external knowledge source they retrieve from:\n\n**RAG (2005.11401)** retrieves from a **fixed corpus of documents**. In the FEVER task, for example, RAG is supplied only with the claim and retrieves its own evidence from a pre-built collection of Wikipedia articles. The system's retrieval is evaluated against gold evidence annotations drawn from that same fixed set of articles, with the top retrieved document matching a gold article in 71% of cases and a gold article appearing in the top 10 retrieved articles in 90% of cases. The knowledge source is thus a static, bounded document collection.\n\n**CRAG (2401.15884)**, by contrast, turns to **large-scale web searches** as its external knowledge source. It employs a public and accessible commercial web search API to generate URL links for rewritten keyword-based queries. To mitigate the risk of biases or unreliable information that open-web searches might introduce, CRAG preferentially selects **authoritative and regulated web pages such as Wikipedia**. The system then navigates those web pages, transcribes their content, and applies a knowledge refinement method to extract relevant external knowledge. CRAG frames this approach as a response to the limitations of static, limited corpora, which can only return sub-optimal documents in terms of scope and diversity. Rather than relying solely on a fixed knowledge base, CRAG turns to the open web as a complementary source when retrieved results are deemed irrelevant.\n\nIn summary, RAG operates within a **pre-defined, static document corpus**, while CRAG extends beyond any fixed collection by leveraging **live web search** (with a preference for authoritative sources) to access a broader and more dynamic pool of external knowledge.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAG (2005.11401) retrieves from a fixed corpus of documents.\",\n    \"In the FEVER task, RAG is supplied only with the claim.\",\n    \"In the FEVER task, RAG retrieves evidence from a pre-built collection of Wikipedia articles.\",\n    \"RAG's retrieval is evaluated against gold evidence annotations.\",\n    \"The gold evidence annotations are drawn from the same fixed set of articles used for retrieval.\",\n    \"The top retrieved document matches a gold article in 71% of cases.\",\n    \"A gold article appears in the top 10 retrieved articles in 90% of cases.\",\n    \"RAG's knowledge source is a static, bounded document collection.\",\n    \"CRAG (2401.15884) uses large-scale web searches as its external knowledge source.\",\n    \"CRAG employs a public and accessible commercial web search API.\",\n    \"CRAG generates URL links for rewritten keyword-based queries.\",\n    \"CRAG preferentially selects authoritative and regulated web pages to mitigate bias and unreliable information.\",\n    \"Wikipedia is an example of an authoritative web page selected by CRAG.\",\n    \"CRAG navigates selected web pages.\",\n    \"CRAG transcribes the content of navigated web pages.\",\n    \"CRAG applies a knowledge refinement method to extract relevant external knowledge.\",\n    \"CRAG frames its approach as a response to the limitations of static, limited corpora.\",\n    \"Static, limited corpora can only return sub-optimal documents in terms of scope and diversity.\",\n    \"CRAG turns to the open web as a complementary source when retrieved results are deemed irrelevant.\",\n    \"RAG operates within a pre-defined, static document corpus.\",\n    \"CRAG extends beyond any fixed collection by leveraging live web search.\",\n    \"CRAG accesses a broader and more dynamic pool of external knowledge.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 418,
+    "prompt_eval_count": 401,
+    "total_duration": 9652645281
+  }
+}

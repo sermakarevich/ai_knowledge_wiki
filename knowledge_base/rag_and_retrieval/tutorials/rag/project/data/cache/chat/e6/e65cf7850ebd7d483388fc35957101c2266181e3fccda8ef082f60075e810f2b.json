@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[graphrag]\nOur use of directness as a validity test confirmed that vector RAG produces the most direct responses across all comparisons. \n\n**Empowerment** . Empowerment comparisons showed mixed results for both global approaches versus vector RAG ( **SS** ) and GraphRAG approaches versus source text summarization ( **TS** ).\n\n[graphrag]\nOur use of directness as a validity test confirmed that vector RAG produces the most direct responses across all comparisons.\n\n[ragas]\nIn this case, the prompt again includes a definition of the considered quality metric. For instance, for evaluating answer relevance, we used the following prompt: \n\n_Answer Relevancy measures the degree to which a response directly addresses and is appropriate for a given question. It penalizes the present of redundant information or incomplete answers given a question.\n\n[ragas]\nFor faithfulness, the Ragas prediction are in general highly accurate. For answer relevance, the agreement is lower, but this is largely due to the fact that the differences between the two candidate answers are often very subtle. We found context relevance to be the hardest quality dimension to evaluate.\n\n[ragas]\nGiven an question and answer, rank each answer based on Answer Relevancy._ \n\n_question_ : [question] \n\n_answer 1_ : [answer 1] _answer 2_ : [answer 2] \n\nThe results in Table 1 show that our proposed metrics are much closer aligned with the human judgements than the predictions from the two baselines.\n\nQuestion: How do the evaluation metrics 'Answer Relevance' (defined in the Ragas paper) and 'Directness' (used in the Graph RAG paper) differ in their primary focus, and what did the Graph RAG study find regarding the performance of vector RAG on the Directness metric?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The **Answer Relevance** metric, as defined in the Ragas paper, focuses on the degree to which a response directly addresses and is appropriate for a given question, while specifically penalizing redundant information or incomplete answers [ragas \u00a7prompt]. In contrast, the **Directness** metric used in the Graph RAG study serves as a validity test to assess how direct the responses are, without the explicit mention of penalizing redundancy or incompleteness in the provided excerpts [graphrag \u00a7validity test].\n\nRegarding the performance of vector RAG on the Directness metric, the Graph RAG study found that vector RAG produces the most direct responses across all comparisons [graphrag \u00a7validity test].",
+  "usage": {
+    "eval_count": 143,
+    "prompt_eval_count": 437,
+    "total_duration": 2006893156
+  }
+}

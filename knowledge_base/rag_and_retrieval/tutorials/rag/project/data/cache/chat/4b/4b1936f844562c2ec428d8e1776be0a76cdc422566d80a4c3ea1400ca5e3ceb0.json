@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **CRAG** utilizes **large-scale web searches** via a commercial web search API (specifically Google Search API) to retrieve external knowledge when internal retrieval is judged as incorrect or ambiguous. It prefers authoritative and regulated web pages, such as **Wikipedia**, to mitigate biases and unreliable information [crag \u00a74.5 Web Search].\n*   **Self-RAG** does not specify a particular external source in the provided excerpts, but rather describes a mechanism where the model determines if **retrieval** is needed and then retrieves **web documents** or **evidence** to verify output sentences. The excerpts focus on the decision process (e.g., \"Need retrieval? [Yes]\") and the verification of evidence rather than the specific external database or API used [self_rag \u00a7D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4 > Demonstrations].\n*   **RAG Survey** discusses general query optimization techniques (such as query expansion, transformation, and routing) that can be applied to various retrieval systems but does not specify a unique external knowledge source distinct from standard retrieval corpora or web sources in the context of the specific comparison requested [rag_survey \u00a7C. Query Optimization].\n\nIn summary, **CRAG** explicitly integrates **web search APIs** (like Google) and **Wikipedia** as corrective external sources, while **Self-RAG** focuses on the **decision to retrieve** and verify against **evidence/web documents** without detailing the specific external infrastructure in the provided text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG utilizes large-scale web searches to retrieve external knowledge.\",\n    \"CRAG uses a commercial web search API for external knowledge retrieval.\",\n    \"CRAG specifically uses the Google Search API.\",\n    \"CRAG retrieves external knowledge when internal retrieval is judged as incorrect or ambiguous.\",\n    \"CRAG prefers authoritative and regulated web pages to mitigate biases.\",\n    \"CRAG prefers Wikipedia as an external knowledge source.\",\n    \"CRAG prefers Wikipedia to mitigate unreliable information.\",\n    \"Self-RAG does not specify a particular external source in the provided excerpts.\",\n    \"Self-RAG describes a mechanism where the model determines if retrieval is needed.\",\n    \"Self-RAG retrieves web documents to verify output sentences.\",\n    \"Self-RAG retrieves evidence to verify output sentences.\",\n    \"The Self-RAG excerpts focus on the decision process for retrieval.\",\n    \"The Self-RAG excerpts focus on the verification of evidence.\",\n    \"The Self-RAG excerpts do not detail the specific external database or API used.\",\n    \"The RAG Survey discusses general query optimization techniques.\",\n    \"The RAG Survey mentions query expansion as a technique.\",\n    \"The RAG Survey mentions query transformation as a technique.\",\n    \"The RAG Survey mentions query routing as a technique.\",\n    \"The RAG Survey does not specify a unique external knowledge source distinct from standard retrieval corpora.\",\n    \"The RAG Survey does not specify a unique external knowledge source distinct from web sources.\",\n    \"CRAG explicitly integrates web search APIs as corrective external sources.\",\n    \"CRAG explicitly integrates Wikipedia as a corrective external source.\",\n    \"Self-RAG focuses on the decision to retrieve.\",\n    \"Self-RAG focuses on verifying against evidence or web documents.\",\n    \"The provided text for Self-RAG does not detail specific external infrastructure.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 398,
+    "prompt_eval_count": 367,
+    "total_duration": 32661855903
+  }
+}

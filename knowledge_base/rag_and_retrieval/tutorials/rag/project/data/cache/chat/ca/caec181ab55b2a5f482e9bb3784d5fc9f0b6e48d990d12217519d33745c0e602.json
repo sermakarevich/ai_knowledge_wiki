@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAPTOR paper does not use the BEIR benchmark for its evaluation. Instead, it evaluates RAPTOR on three specific question-answering datasets: **QASPER, NarrativeQA, and QuALITY** [raptor].\n\nIn contrast, the ColBERTv2 paper uses **BEIR** as one of its primary out-of-domain benchmarks to evaluate retrieval quality. It reports results on BEIR using the **nDCG@10** metric, testing models on both \"search\" tasks (e.g., NQ, TREC-COVID, FiQA-2018) and \"semantic relatedness\" tasks (e.g., ArguAna, Climate-FEVER, FEVER) [colbertv2].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAPTOR paper does not use the BEIR benchmark for its evaluation.\",\n    \"The RAPTOR paper evaluates RAPTOR on the QASPER dataset.\",\n    \"The RAPTOR paper evaluates RAPTOR on the NarrativeQA dataset.\",\n    \"The RAPTOR paper evaluates RAPTOR on the QuALITY dataset.\",\n    \"The ColBERTv2 paper uses BEIR as a primary out-of-domain benchmark.\",\n    \"The ColBERTv2 paper uses BEIR to evaluate retrieval quality.\",\n    \"The ColBERTv2 paper reports results on BEIR using the nDCG@10 metric.\",\n    \"The ColBERTv2 paper tests models on 'search' tasks.\",\n    \"NQ is a 'search' task in the ColBERTv2 paper.\",\n    \"TREC-COVID is a 'search' task in the ColBERTv2 paper.\",\n    \"FiQA-2018 is a 'search' task in the ColBERTv2 paper.\",\n    \"The ColBERTv2 paper tests models on 'semantic relatedness' tasks.\",\n    \"ArguAna is a 'semantic relatedness' task in the ColBERTv2 paper.\",\n    \"Climate-FEVER is a 'semantic relatedness' task in the ColBERTv2 paper.\",\n    \"FEVER is a 'semantic relatedness' task in the ColBERTv2 paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 307,
+    "prompt_eval_count": 196,
+    "total_duration": 9934169733
+  }
+}

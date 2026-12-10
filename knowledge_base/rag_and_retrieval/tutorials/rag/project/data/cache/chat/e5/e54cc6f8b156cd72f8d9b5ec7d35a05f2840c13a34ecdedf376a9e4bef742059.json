@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: Based on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (Self-RAG)**\nSelf-RAG employs a **soft reward function** and **critique tokens** to evaluate generation quality during inference. The score of each generated segment is calculated as a linear weighted sum of the normalized probabilities of specific **Critique** token types (e.g., `IS_SUP` for support, `IS_REL` for relevance) [self_rag \u00a73.3 SELF-RAG INFERENCE]. This allows for customizable behaviors at test time by adjusting the weights of these critique types without additional training [self_rag \u00a73.3 SELF-RAG INFERENCE]. Additionally, the framework can enforce **hard constraints** by explicitly filtering out segment continuations if the model generates an undesirable critique token (e.g., `IS_SUP = No support`) [self_rag \u00a73.3 SELF-RAG INFERENCE]. The analysis section notes that increasing the weight for `IS_SUP` improves citation precision but may lower MAUVE scores [self_rag \u00a75.2 ANALYSIS].\n\n**Passage B (GraphRAG)**\nGraphRAG uses **Relative Assessment Metrics** via a pairwise comparison approach. An LLM-based evaluator grades two answers to a question against specific criteria (such as **comprehensiveness** and **diversity**) to determine a winner (1, 2, or 0 for a tie) and provides reasoning [graphrag \u00a7F.1 Relative Assessment Prompt]. The statistical analysis involves **non-parametric tests** (Wilcoxon signed-rank tests) with Holm-Bonferroni correction to assess performance differences between conditions, as the data did not follow a normal distribution [graphrag \u00a7G Statistical Analysis].\n\n**Passage C (CRAG)**\nCRAG utilizes a **Retrieval Evaluator** (fine\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer describes specific papers (Self-RAG, GraphRAG, CRAG) that do not match the reference answer's description of Passage A (comparing retrieval models/storage costs) and Passage B (Faithfulness/Answer Relevance metrics), indicating a complete mismatch with the provided ground truth.\"\n}",
+  "usage": {
+    "eval_count": 80,
+    "prompt_eval_count": 545,
+    "total_duration": 1353995742
+  }
+}

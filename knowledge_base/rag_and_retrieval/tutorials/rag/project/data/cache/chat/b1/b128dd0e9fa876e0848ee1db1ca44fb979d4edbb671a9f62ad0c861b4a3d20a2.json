@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**Structural Alternatives (Hierarchical Trees and Knowledge Graphs)**\n\n*   **RAPTOR**: Proposes a tree-based retrieval mechanism. It constructs a tree structure where nodes represent clusters of text chunks. Retrieval can be performed via \"Tree Traversal\" (starting at the root and moving to child nodes based on similarity) or \"Collapsed Tree\" (retrieving from a single flattened layer until a token threshold is reached) [raptor \u00a7Figure 2].\n*   **GraphRAG**: Utilizes a knowledge graph index that focuses on the inherent modularity of graphs. It partitions graphs into nested modular communities and recursively creates increasingly global summaries using an LLM to span this community hierarchy, contrasting with approaches that simply traverse nodes and edges [graphrag \u00a72.3, \u00a73.1].\n*   **KGP (Wang et al.)**: Proposes building an index between multiple documents using a Knowledge Graph (KG). This KG consists of nodes representing paragraphs or structures (pages, tables) and edges indicating semantic/lexical similarity or structural relationships [rag_survey \u00a73) Structural Index].\n*   **G-Retriever**: Integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension. It employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval [rag_survey \u00a7Structured data].\n*   **Hierarchical Index Structure (General Method)**: Describes arranging files in parent-child relationships with chunks linked to them, storing data summaries at each node to aid in swift traversal and determining which chunks to extract [rag_survey \u00a73) Structural Index].\n\n**Iterative and Self-Reflective Alternatives**\n\n*   **Self-RAG**: Introduces a framework",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a tree-based retrieval mechanism.\",\n    \"RAPTOR constructs a tree structure where nodes represent clusters of text chunks.\",\n    \"RAPTOR allows retrieval via a method called Tree Traversal.\",\n    \"RAPTOR's Tree Traversal starts at the root and moves to child nodes based on similarity.\",\n    \"RAPTOR allows retrieval via a method called Collapsed Tree.\",\n    \"RAPTOR's Collapsed Tree method retrieves from a single flattened layer until a token threshold is reached.\",\n    \"GraphRAG utilizes a knowledge graph index.\",\n    \"GraphRAG focuses on the inherent modularity of graphs.\",\n    \"GraphRAG partitions graphs into nested modular communities.\",\n    \"GraphRAG recursively creates increasingly global summaries using an LLM.\",\n    \"GraphRAG's summaries span a community hierarchy.\",\n    \"GraphRAG contrasts with approaches that simply traverse nodes and edges.\",\n    \"KGP proposes building an index between multiple documents using a Knowledge Graph.\",\n    \"KGP's Knowledge Graph consists of nodes representing paragraphs or structures.\",\n    \"KGP's Knowledge Graph nodes can represent pages or tables.\",\n    \"KGP's Knowledge Graph edges indicate semantic or lexical similarity.\",\n    \"KGP's Knowledge Graph edges indicate structural relationships.\",\n    \"G-Retriever integrates Graph Neural Networks (GNNs), LLMs, and RAG.\",\n    \"G-Retriever aims to enhance graph comprehension.\",\n    \"G-Retriever employs the Prize-Collecting Steiner Tree (PCST) optimization problem.\",\n    \"G-Retriever uses PCST for targeted graph retrieval.\",\n    \"A general Hierarchical Index Structure method arranges files in parent-child relationships.\",\n    \"In the Hierarchical Index Structure, chunks are linked to parent files.\",\n    \"The Hierarchical Index Structure stores data summaries at each node.\",\n    \"The Hierarchical Index Structure uses summaries to aid in swift traversal.\",\n    \"The Hierarchical Index Structure uses summaries to determine which chunks to extract.\",\n    \"Self-RAG introduces a framework.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 446,
+    "prompt_eval_count": 422,
+    "total_duration": 9470713277
+  }
+}

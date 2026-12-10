@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.1 Overview**]\n_ ) that maps the input question to a _d_ -dimensional vector, and retrieves _k_ passages of which vectors are the closest to the question vector. We define the similarity between the question and the passage using the dot product of their vectors: \n\n\n\nAlthough more expressive model forms for measuring the similarity between a question and a passage do exist, such as networks consisting of multiple layers of cross attentions, the similarity function needs to be decomposable so that the representations of the collection of passages can be precomputed. Most decomposable similarity functions are some transformations of Euclidean distance (L2). For instance, cosine is equivalent to inner product for unit vectors and the Mahalanobis distance is equivalent to L2 distance in a transformed space. Inner product search has been widely used and studied\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.1 Overview**]\n inner product for unit vectors and the Mahalanobis distance is equivalent to L2 distance in a transformed space. Inner product search has been widely used and studied, as well as its connection to cosine similarity and L2 distance (Mussmann and Ermon, 2016; Ram and Gray, 2012). As our ablation study finds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose the simpler inner product function and improve the dense passage retriever by learning better encoders. \n\n**Encoders** Although in principle the question and passage encoders can be implemented by any neural networks, in this work we use two independent BERT (Devlin et al., 2019) networks (base, uncased) and take the representation\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.2 Training**]\n_<sup>_m_</sup> =1<sup>bethe</sup> training data that consists of _m_ instances. Each instance contains one question _qi_ and one relevant (positive) passage _p_<sup>+</sup> _i_<sup>, along with</sup><sup>_n_irrelevant (neg-</sup> ative) passages _p_<sup>_\u2212_</sup> _i,j_<sup>.We optimize the loss function</sup> as the negative log likelihood of the positive passage: \n\n\n\n**Positive and negative passages** For retrieval problems, it is often the case that positive examples are available explicitly, while negative examples need to be selected from an extremely large pool. For instance, passages relevant to a question may be given in a QA dataset,\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.2 Training**]\n available explicitly, while negative examples need to be selected from an extremely large pool. For instance, passages relevant to a question may be given in a QA dataset, or can be found using the answer. All other passages in the collection, while not specified explicitly, can be viewed as irrelevant by default. In practice, how to select negative examples is often overlooked but could be decisive for learning a high-quality encoder. We consider three different types of negatives: (1) Random: any random passage from the corpus; (2) BM25: top passages returned by BM25 which don\u2019t contain the answer but match most question tokens; (3) Gold: positive passages paired with other questions which appear in the training set. We will discuss the impact of different types of negative passages and training schemes in Section\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.2 Training**]\n) Gold: positive passages paired with other questions which appear in the training set. We will discuss the impact of different types of negative passages and training schemes in Section 5.2. Our best model uses gold passages from the same mini-batch and one BM25 negative passage. In particular, re-using gold passages from the same batch as negatives can make the computation efficient while achieving great performance. We discuss this approach below. \n\n**In-batch negatives** Assume that we have _B_ questions in a mini-batch and each one is associated with a relevant passage. Let **Q** and **P** be the ( _B \u00d7d_ ) matrix of question and passage embeddings in a batch of size _B_ . **S** = **QP**<sup>_T_</\n\nQuestion: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1083,
+    "total_duration": 841767770
+  }
+}

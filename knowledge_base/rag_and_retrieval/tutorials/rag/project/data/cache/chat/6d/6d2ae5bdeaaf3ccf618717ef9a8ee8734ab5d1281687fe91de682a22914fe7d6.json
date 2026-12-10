@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: In the provided example output, what is the specific title of the generated summary?\nReference answer: Verdant Oasis Plaza and Unity March\nModel's answer: Based on the provided context, there is no specific title of a generated summary present. The JSON format template shown in the context only includes a placeholder field: `\"title\": <report title>` [1]. This is a structural template indicating where a title should go, not an actual generated summary with a concrete title.\n\nIf you are referring to a different example or document, could you clarify or provide the specific output you're asking about? I'd be happy to help identify the title if more context is available.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model failed to identify the specific title 'Verdant Oasis Plaza and Unity March' and instead claimed no title was present.\"\n}",
+  "usage": {
+    "eval_count": 44,
+    "prompt_eval_count": 223,
+    "total_duration": 946440821
+  }
+}

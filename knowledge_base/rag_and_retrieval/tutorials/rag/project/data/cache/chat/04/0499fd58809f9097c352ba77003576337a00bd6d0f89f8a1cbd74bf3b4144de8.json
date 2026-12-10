@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n gold passages. We also note that some MSMARCO questions cannot be answered using Wikipedia alone. Here, RAG can rely on parametric knowledge to generate reasonable responses. \n\n#### **3.3 Jeopardy Question Generation** \n\nTo evaluate RAG\u2019s generation abilities in a non-QA setting, we study open-domain question generation. Rather than use questions from standard open-domain QA tasks, which typically consist of short, simple questions, we propose the more demanding task of generating Jeopardy questions. Jeopardy is an unusual format that consists of trying to guess an entity from a fact about that entity. For example, \u201cThe World Cup\u201d is the answer to the question \u201cIn 1986 Mexico scored as the first country to host this international sports competition twice.\u201d As Jeopardy\n\n[excerpt 2]\n World Cup\u201d is the answer to the question \u201cIn 1986 Mexico scored as the first country to host this international sports competition twice.\u201d As Jeopardy questions are precise, factual statements, generating Jeopardy questions conditioned on their answer entities constitutes a challenging knowledge-intensive generation task. \n\nWe use the splits from SearchQA [10], with 100K train, 14K dev, and 27K test examples. As this is a new task, we train a BART model for comparison. Following [67], we evaluate using the SQuAD-tuned Q-BLEU-1 metric [42]. Q-BLEU is a variant of BLEU with a higher weight for matching entities and has higher correlation with human judgment for question generation than standard metrics. We also perform two",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "To evaluate RAG\u2019s generation abilities in a non-QA setting, the authors propose the challenging task of generating Jeopardy-style questions, which are precise, factual statements requiring knowledge-intensive generation. Using splits from SearchQA comprising 100K train, 14K dev, and 27K test examples, they train a BART model for comparison and evaluate performance using the SQuAD-tuned Q-BLEU-1 metric, a variant of BLEU that prioritizes entity matching and correlates better with human judgment than standard metrics.",
+  "usage": {
+    "eval_count": 113,
+    "prompt_eval_count": 388,
+    "total_duration": 22181872726
+  }
+}

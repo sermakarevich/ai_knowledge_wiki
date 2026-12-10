@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n respective retrieval method. \n\n|**Model**|**ROUGE**|**BLEU-1**|**BLEU-4**|**METEOR**|\n|---|---|---|---|---|\n|**SBERT with RAPTOR**|**30.87%**|**23.50%**|**6.42%**|**19.20%**|\n|SBERT without RAPTOR|29.26%|22.56%|5.95%|18.15%|\n|**BM25 with RAPTOR**|**27.93%**|**21.17%**|**5.70%**|**17.03%**|\n|BM25 without RAPTOR|23.\n\n[excerpt 2]\n METEOR metric. \n\n|**Model**|**ROUGE-L**|**BLEU-1**|**BLEU-4**|**METEOR**|\n|---|---|---|---|---|\n|BiDAF (Ko\u02c7cisk`y et al.,2018)|6_._2|5_._7|0_._3|3_._7|\n|BM25 + BERT (Mou et al.,2020)|15_._5|14_._5|1_._4|5_._0|\n|Recursively Summarizing Books (Wu et al.,2021)|21_._6|22_._3|4_._2|10_._6|\n|Ret",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The provided excerpts present comparative performance metrics for various retrieval and summarization models. In the first table, SBERT with RAPTOR achieves the highest scores with 30.87% ROUGE, 23.50% BLEU-1, 6.42% BLEU-4, and 19.20% METEOR, outperforming SBERT without RAPTOR (29.26% ROUGE) and BM25 with RAPTOR (27.93% ROUGE). The second table compares different architectures, showing that Recursively Summarizing Books (Wu et al., 2021) yields the best results with 21.6 ROUGE-L, 22.3 BLEU-1, 4.2 BLEU-4, and 10.6 METEOR, surpassing BM25 + BERT (Mou et al., 2020) and BiDAF (Ko\u02c7cisk`y et al., 2018).",
+  "usage": {
+    "eval_count": 221,
+    "prompt_eval_count": 397,
+    "total_duration": 2446110276
+  }
+}

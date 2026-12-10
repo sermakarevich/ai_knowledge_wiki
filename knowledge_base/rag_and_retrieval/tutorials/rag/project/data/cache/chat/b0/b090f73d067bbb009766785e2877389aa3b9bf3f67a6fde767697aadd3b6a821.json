@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] **Learned Retrieval** There is significant work on learning to retrieve documents in information retrieval, more recently with pre-trained, neural language models [44, 26] similar to ours. Some work optimizes the retrieval module to aid in a specific, downstream task such as question answering, using search [46], reinforcement learning [6, 63, 62], or a latent variable approach [31, 20] as in our work. These successes leverage different retrieval-based architectures and optimization techniques to achieve strong performance on a single task, while we show that a single retrieval-based architecture can be fine-tuned for strong performance on a variety of tasks.\n\n[1] ## 2 RELATED WORK\n**Why Retrieval?** Recent advances in hardware and algorithms have indeed expanded the context lengths that models can handle, leading to questions about the need for retrieval systems (Dai et al., 2019; Dao et al., 2022; Liu et al., 2023). However, as Liu et al. (2023) and Sun et al. (2021) have noted, models tend to underutilize long-range context and see diminishing performance as context length increases, especially when pertinent information is embedded within a lengthy context. Moreover, practically, use of long contexts is expensive and slow. This suggests that selecting the most relevant information for knowledge-intensive tasks is still crucial.\n\n[2] base for LLMs. This approach has been shown to enhance the robustness of subsequent answer generation by offering additional contextual references through multiple retrieval iterations. However, it may be affected by semantic discontinuity and the accumulation of irrelevant information. ITERRETGEN [14] employs a synergistic approach that leverages \"retrieval-enhanced generation\" alongside \"generationenhanced retrieval\" for tasks that necessitate the reproduction of specific information. The model harnesses the content required to address the input task as a contextual basis for retrieving pertinent knowledge, which in turn facilitates the generation of improved responses in subsequent iterations.\n\n[3] ## REFERENCES\n- Akari Asai, Kazuma Hashimoto, Hannaneh Hajishirzi, Richard Socher, and Caiming Xiong. Learning to retrieve reasoning paths over wikipedia graph for question answering. In _International Conference on Learning Representations_ , 2020. URL https://openreview.net/forum? id=SJgVHkrYDH.\n- Akari Asai, Sewon Min, Zexuan Zhong, and Danqi Chen. Retrieval-based language models and applications. In _Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Tutorial)_ , 2023a. URL https://aclanthology.org/2023.acl-tutorials.6.\n- Akari Asai, Timo Schick, Patrick Lewis, Xilun Chen, Gautier Izacard, Sebastian Riedel, Hannaneh Hajishirzi, and Wen-tau Yih. Task-aware retrieval with instructions. In _Findings of the Association for Computational Linguistics_ , 2023b. URL https://aclanthology.org/2023. findings-acl.225.\n\n[4] - [14] Z. Shao, Y. Gong, Y. Shen, M. Huang, N. Duan, and W. Chen, \"Enhancing retrieval-augmented large language models with iterative retrieval-generation synergy,\" _arXiv preprint arXiv:2305.15294_ , 2023.\n- [15] X. Wang, Q. Yang, Y. Qiu, J. Liang, Q. He, Z. Gu, Y. Xiao, and W. Wang, \"Knowledgpt: Enhancing large language models with retrieval and storage access on knowledge bases,\" _arXiv preprint arXiv:2308.11761_ , 2023.\n- [16] A. H. Raudaschl, \"Forget rag, the future is rag-fusion,\" https://towardsdatascience.com/ forget-rag-the-future-is-rag-fusion-1147298d8ad1, 2023.\n- [17] X. Cheng, D. Luo, X. Chen, L. Liu, D. Zhao, and R. Yan, \"Lift yourself up: Retrieval-augmented text generation with self memory,\" _arXiv preprint arXiv:2305.02437_ , 2023.\n- [18] S. Wang, Y. Xu, Y. Fang, Y. Liu, S. Sun, R. Xu, C. Zhu, and M. Zeng, \"Training data is more valuable than you think: A simple and effective method by retrieving from training data,\" _arXiv preprint arXiv:2203.08773_ , 2022.\n\nClaims:\n- The ITERRETGEN model employs a synergistic approach.\n- The ITERRETGEN model leverages two complementary components.\n- One component of the ITERRETGEN model is retrieval-enhanced generation.\n- Another component of the ITERRETGEN model is generation-enhanced retrieval.\n- The mechanism for leveraging content to address an input task as a contextual basis for retrieving knowledge falls under the generation-enhanced retrieval aspect.\n- The ITERRETGEN model uses content needed to address an input task as a contextual basis for retrieving pertinent knowledge.\n- Retrieving pertinent knowledge facilitates the generation of improved responses in subsequent iterations.\n- The retrieval and generation processes in the ITERRETGEN model reinforce each other in an iterative loop.\n- The ITERRETGEN model improves performance on tasks that necessitate the reproduction of specific information.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The ITERRETGEN model employs a synergistic approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ITERRETGEN model leverages two complementary components.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One component of the ITERRETGEN model is retrieval-enhanced generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Another component of the ITERRETGEN model is generation-enhanced retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The mechanism for leveraging content to address an input task as a contextual basis for retrieving knowledge falls under the generation-enhanced retrieval aspect.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ITERRETGEN model uses content needed to address an input task as a contextual basis for retrieving pertinent knowledge.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Retrieving pertinent knowledge facilitates the generation of improved responses in subsequent iterations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The retrieval and generation processes in the ITERRETGEN model reinforce each other in an iterative loop.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ITERRETGEN model improves performance on tasks that necessitate the reproduction of specific information.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 324,
+    "prompt_eval_count": 1289,
+    "total_duration": 3036058206
+  }
+}

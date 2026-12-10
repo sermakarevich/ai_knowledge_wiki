@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. GraphRAG**\n*   **Focus:** Evaluating \"global sensemaking\" over an entire corpus, distinct from standard vector RAG benchmarks that focus on explicit fact retrieval [graphrag \u00a72.3].\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** The paper proposes a method for dynamically generating evaluation benchmarks tailored to specific domains. It uses LLMs to infer potential users and their use cases to generate corpus-specific sensemaking queries [graphrag \u00a72.3].\n    *   **LLM-as-a-Judge:** The evaluation relies on LLMs to assess how well the RAG system answers the generated questions, using a comparative approach where the LLM compares generations from competing models [graphrag \u00a72.4].\n    *   **Claim Verification:** Results are also validated using statistics derived from LLM-extracted statements of verifiable facts, or \"claims\" [graphrag \u00a72.4].\n\n**2. Ragas**\n*   **Focus:** Automated, reference-free evaluation of RAG pipelines, specifically addressing the challenge of evaluating systems where ground truth human annotations are not available [ragas \u00a7Abstract].\n*   **Methodology:**\n    *   **Reference-Free Metrics:** Ragas provides a suite of metrics to evaluate different dimensions of RAG performance, including the retrieval system's ability to identify relevant context, the LLM's faithful exploitation of passages, and generation quality, without relying on ground truth [ragas \u00a7Abstract].\n    *   **Integration:** It offers integration with frameworks like `llama-index` and `Langchain` to facilitate automated assessment within standard developer workflows [ragas \u00a71].\n\n**3. Retrieval-Augmented Generation for Large Language Models: A",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG focuses on evaluating global sensemaking over an entire corpus.\",\n    \"GraphRAG's evaluation approach is distinct from standard vector RAG benchmarks.\",\n    \"Standard vector RAG benchmarks focus on explicit fact retrieval.\",\n    \"GraphRAG proposes a method for dynamically generating evaluation benchmarks tailored to specific domains.\",\n    \"GraphRAG uses LLMs to infer potential users and their use cases.\",\n    \"GraphRAG generates corpus-specific sensemaking queries using LLMs.\",\n    \"GraphRAG's evaluation relies on LLMs to assess how well the RAG system answers generated questions.\",\n    \"GraphRAG uses a comparative approach where the LLM compares generations from competing models.\",\n    \"GraphRAG validates results using statistics derived from LLM-extracted statements of verifiable facts.\",\n    \"Ragas focuses on automated, reference-free evaluation of RAG pipelines.\",\n    \"Ragas addresses the challenge of evaluating systems where ground truth human annotations are not available.\",\n    \"Ragas provides a suite of metrics to evaluate different dimensions of RAG performance.\",\n    \"Ragas metrics evaluate the retrieval system's ability to identify relevant context.\",\n    \"Ragas metrics evaluate the LLM's faithful exploitation of passages.\",\n    \"Ragas metrics evaluate generation quality.\",\n    \"Ragas metrics do not rely on ground truth.\",\n    \"Ragas offers integration with the llama-index framework.\",\n    \"Ragas offers integration with the Langchain framework.\",\n    \"Ragas facilitates automated assessment within standard developer workflows.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 335,
+    "prompt_eval_count": 422,
+    "total_duration": 3136471563
+  }
+}

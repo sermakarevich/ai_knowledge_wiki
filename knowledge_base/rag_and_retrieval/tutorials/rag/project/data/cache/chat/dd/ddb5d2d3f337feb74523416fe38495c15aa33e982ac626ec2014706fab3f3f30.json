@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**1. RAPTOR (raptor)**\n*   **Recursive Retrieval Structures & Global Summarization:** The paper introduces a novel approach of \"recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up\" to integrate information across lengthy documents [raptor \u00a7ABSTRACT].\n*   **Multi-Step Reasoning & Long Contexts:** It addresses the limitation of existing methods that retrieve only short contiguous chunks, which limits holistic understanding. RAPTOR is designed for \"question-answering tasks that involve complex, multi-step reasoning\" and handles \"thematic questions that require integrating knowledge from multiple parts of a text, such as understanding an entire book\" [raptor \u00a71 INTRODUCTION].\n*   **Performance:** It demonstrates state-of-the-art results on benchmarks like QuALITY, which involves complex reasoning, by improving performance by 20% in absolute accuracy when coupled with GPT-4 [raptor \u00a7ABSTRACT].\n\n**2. RAG Survey (rag_survey)**\n*   **Recursive Retrieval:** The survey defines recursive retrieval as a process that \"involves iteratively refining search queries based on the results obtained from previous searches\" and notes it is used to \"improve the depth and relevance of search results\" [rag_survey \u00a7B. Recursive Retrieval].\n*   **Multi-Document/Hierarchical Structures:** It discusses \"Recursive retrieval and multi-hop retrieval techniques\" utilized together to address specific data scenarios. It describes recursive retrieval as using a \"structured index to process and retrieve data in a hierarchical manner,\" which may include \"summarizing sections of a document or lengthy PDF before performing a retrieval based on this\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but misses the other two specific papers mentioned in the reference answer ('Lost in the Middle' and 'From Local to Global'), instead citing a survey paper not listed in the reference.\"\n}",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 636,
+    "total_duration": 45055178148
+  }
+}

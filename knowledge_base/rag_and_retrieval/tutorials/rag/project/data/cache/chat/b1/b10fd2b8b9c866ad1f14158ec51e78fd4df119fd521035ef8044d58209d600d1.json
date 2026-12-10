@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach differs from the Dense Passage Retrieval (DPR) approach in the initial processing of text chunks as follows:\n\n*   **GraphRAG:** Uses an LLM to build a graph index in two stages. First, it derives an **entity knowledge graph** from the source documents. Second, it pre-generates **community summaries** for groups of closely related entities [graphrag \u00a7Abstract]. This process involves applying graph-based community detection to create a thematic partitioning of the data [graphrag \u00a72.1].\n*   **DPR:** Uses a **bi-encoder architecture** where a document encoder (based on BERTBASE) produces a **dense representation** (embedding) of a document, and a query encoder produces a query representation [rag \u00a72.2]. The retrieval is based on calculating the top-k documents with the highest prior probability using Maximum Inner Product Search (MIPS) [rag \u00a72.2].\n\nIn summary, GraphRAG processes text by extracting entities and creating hierarchical community summaries via a knowledge graph, whereas DPR processes text by generating dense vector embeddings for documents to enable similarity search [graphrag \u00a7Abstract] [rag \u00a72.2].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG uses an LLM to build a graph index.\",\n    \"GraphRAG builds the graph index in two stages.\",\n    \"GraphRAG derives an entity knowledge graph from source documents.\",\n    \"GraphRAG pre-generates community summaries for groups of closely related entities.\",\n    \"GraphRAG applies graph-based community detection.\",\n    \"GraphRAG creates a thematic partitioning of the data.\",\n    \"DPR uses a bi-encoder architecture.\",\n    \"DPR uses a document encoder based on BERTBASE.\",\n    \"The DPR document encoder produces a dense representation of a document.\",\n    \"DPR uses a query encoder to produce a query representation.\",\n    \"DPR retrieval is based on calculating the top-k documents with the highest prior probability.\",\n    \"DPR uses Maximum Inner Product Search (MIPS).\",\n    \"GraphRAG processes text by extracting entities.\",\n    \"GraphRAG processes text by creating hierarchical community summaries via a knowledge graph.\",\n    \"DPR processes text by generating dense vector embeddings for documents.\",\n    \"DPR enables similarity search using dense vector embeddings.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 254,
+    "prompt_eval_count": 290,
+    "total_duration": 2488812041
+  }
+}

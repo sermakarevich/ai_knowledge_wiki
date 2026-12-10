@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Computational Overhead Comparison\n\nThe provided context does not offer a direct, quantitative comparison of the computational overhead between CRAG's self-correction mechanism and RAPTOR's retrieval strategies. What can be gathered from the sources is the following:\n\n- **CRAG** employs a \"lightweight retrieval evaluator\" that discriminately triggers three actions (Correct, Incorrect, Ambiguous), and further leverages web search and optimized knowledge utilization [1]. The emphasis on \"lightweight\" suggests an intent to keep the correction step computationally modest, though no specific overhead figures are given.\n- **RAPTOR** builds a hierarchical tree structure through \"recursive clustering and summarization techniques\" during the indexing phase, and then leverages that tree for retrieval at query time [2]. The computational cost here is front-loaded into the construction of the tree (multiple rounds of clustering and LLM summarization), while query-time retrieval operates over the pre-built structure.\n\nBecause neither source reports benchmarked latency, FLOPs, or cost-per-query, a fair head-to-head overhead comparison cannot be drawn from the available context alone. Any such comparison would require running both systems under identical conditions, which is outside the scope of these papers' reported results.\n\n## CRAG's Acknowledged Limitation Regarding the External Evaluator\n\nCRAG explicitly identifies a key limitation and an open research question:\n\n1. **Inevitability of fine-tuning an external evaluator:** The authors state that \"fine-tuning an external retrieval evaluator is inevitable\" and pose the unresolved question, \"How to eliminate this external evaluator?\" [1]. This means CRAG currently depends on a separately trained model to judge retrieval quality, adding a dependency and training cost that the authors see as a constraint.\n\n2. **Sensitivity to evaluator accuracy:** Preliminary experiments showed that \"the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator,\" particularly when only the Correct and Incorrect actions were used [1]. The Ambiguous action was introduced as a moderating strategy to reduce this sensitivity by blending both knowledge streams when the evaluator is uncertain [1].\n\nIn summary, CRAG acknowledges that its self-correction pipeline is only as robust as the external evaluator it relies on, and the elimination or replacement of that evaluator remains an open challenge [1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context does not offer a direct, quantitative comparison of the computational overhead between CRAG and RAPTOR.\",\n    \"CRAG employs a lightweight retrieval evaluator.\",\n    \"CRAG's evaluator discriminately triggers three actions: Correct, Incorrect, and Ambiguous.\",\n    \"CRAG leverages web search.\",\n    \"CRAG leverages optimized knowledge utilization.\",\n    \"The term 'lightweight' in CRAG suggests an intent to keep the correction step computationally modest.\",\n    \"No specific overhead figures are given for CRAG in the sources.\",\n    \"RAPTOR builds a hierarchical tree structure during the indexing phase.\",\n    \"RAPTOR uses recursive clustering and summarization techniques to build its tree structure.\",\n    \"RAPTOR leverages its tree structure for retrieval at query time.\",\n    \"RAPTOR's computational cost is front-loaded into the construction of the tree.\",\n    \"RAPTOR's tree construction involves multiple rounds of clustering and LLM summarization.\",\n    \"RAPTOR's query-time retrieval operates over a pre-built structure.\",\n    \"Neither source reports benchmarked latency for CRAG or RAPTOR.\",\n    \"Neither source reports FLOPs for CRAG or RAPTOR.\",\n    \"Neither source reports cost-per-query for CRAG or RAPTOR.\",\n    \"A fair head-to-head overhead comparison cannot be drawn from the available context alone.\",\n    \"A fair head-to-head overhead comparison would require running both systems under identical conditions.\",\n    \"Running both systems under identical conditions is outside the scope of the papers' reported results.\",\n    \"CRAG explicitly identifies a key limitation regarding the external evaluator.\",\n    \"CRAG authors state that fine-tuning an external retrieval evaluator is inevitable.\",\n    \"CRAG authors pose the unresolved question of how to eliminate the external evaluator.\",\n    \"CRAG currently depends on a separately trained model to judge retrieval quality.\",\n    \"The dependency on a separately trained model adds a training cost to CRAG.\",\n    \"CRAG authors view the dependency on the external evaluator as a constraint.\",\n    \"Preliminary experiments showed that CRAG's efficacy was easily affected by the accuracy of the retrieval evaluator.\",\n    \"CRAG's sensitivity to evaluator accuracy was particularly observed when only the Correct and Incorrect actions were used.\",\n    \"The Ambiguous action was introduced as a moderating strategy.\",\n    \"The Ambiguous action reduces sensitivity to evaluator accuracy by blending both knowledge streams when the evaluator is uncertain.\",\n    \"CRAG acknowledges that its self-correction pipeline is only as robust as the external evaluator it relies on.\",\n    \"The elimination or replacement of the external evaluator remains an open challenge for CRAG.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 570,
+    "prompt_eval_count": 505,
+    "total_duration": 10657016599
+  }
+}

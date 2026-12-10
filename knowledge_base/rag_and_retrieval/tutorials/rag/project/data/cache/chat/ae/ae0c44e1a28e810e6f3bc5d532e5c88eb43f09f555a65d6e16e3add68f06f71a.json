@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **F Implementation & Hyperparameters**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **F Implementation & Hyperparameters**\n\nWe implement ColBERTv2 using Python 3.7, PyTorch 1.9, and HuggingFace Transformers 4.10 (Wolf et al., 2020), extending the original implementation of ColBERT by Khattab and Zaharia (2020). We use FAISS 1.7 (Johnson et al., 2019) for \n\n\n\n<!-- page 19 -->\n_k_ -means clustering,<sup>9</sup> though unlike ColBERT we do not use it for nearest-neighbor search. Instead, we implement our candidate generation mechanism (\u00a73.5) using PyTorch primitives in Python. \n\nWe conducted our experiments on an internal cluster, typically using up to four 12GB Titan V GPUs for each of the inference tasks (e.g., indexing, computing distillation scores, and retrieval) and four 80GB A100 GPUs for training, though GPUs with smaller RAM can be used via gradient accumulation. Using this infrastructure, computing the distillation scores takes under a day, training a 64-way model on MS MARCO for 400,000 steps takes around five days, and indexing takes approximately two hours. We very roughly estimate an upper bound total of 20 GPU-months for all experimentation, development, and evaluation performed for this work over a period of several months. \n\nLike ColBERT, our encoder is a bert-base-uncased model that is shared between the query and passage encoders and which has 110M parameters. We retain the default vector dimension suggested by Khattab and Zaharia (2020) and used in subsequent work, namely, _d_ =128. For the experiments reported in this paper, we train on MS MARCO training set. We use simple defaults with limited manual exploration on the official development set for the learning rate (10<sup>_\u2212_5</sup> ), batch size (32 examples), and warm up (for 20,000 steps) with linear decay. \n\nHyperparameters corresponding to retrieval are explored in \u00a7C. We default to probe = 2, but use probe = 4 on the largest datasets, namely, MS MARCO and Wikipedia. By default we set candidates = probe _\u2217_ 2<sup>12</sup> , but for Wikipedia we set candidates = probe _\u2217_ 2<sup>13</sup> and for MS MARCO we set candidates = probe _\u2217_ 2<sup>14</sup> . We leave extensive tuning of\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the implementation and hyperparameters for ColBERTv2, a late interaction retrieval model that improves quality while reducing space footprint. It specifies the software stack, hardware requirements, and training configurations used to evaluate the model's performance across various benchmarks.",
+  "usage": {
+    "eval_count": 51,
+    "prompt_eval_count": 864,
+    "total_duration": 1552845959
+  }
+}

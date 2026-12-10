@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] ## VI. TASK AND EVALUATION \n\nThe rapid advancement and growing adoption of RAG in the field of NLP have propelled the evaluation of RAG models to the forefront of research in the LLMs community. The primary objective of this evaluation is to comprehend and optimize the performance of RAG models across diverse application scenarios.This chapter will mainly introduce the main downstream tasks of RAG, datasets, and how to evaluate RAG systems.\n\n[1] [rag_survey] ## _D. Evaluation Benchmarks and Tools_ \n\nA series of benchmark tests and tools have been proposed to facilitate the evaluation of RAG.These instruments furnish quantitative metrics that not only gauge RAG model performance but also enhance comprehension of the model\u2019s capabilities across various evaluation aspects. Prominent benchmarks such as RGB, RECALL and CRUD [167]\u2013[169] focus on appraising the essential abilities of RAG models. Concurrently, state-of-the-art automated tools like RAGAS [164], ARES [165], and TruLens<sup>8</sup> employ LLMs to adjudicate the quality scores. These tools and benchmarks collectively form a robust framework for the systematic evaluation of RAG models, as summarized in Table IV.\n\n[2] [rag_survey] ## _B. Evaluation Target_ \n\nHistorically, RAG models assessments have centered on their execution in specific downstream tasks. These evaluations employ established metrics suitable to the tasks at hand. For instance, question answering evaluations might rely on EM and F1 scores [7], [45], [59], [72], whereas fact-checking tasks often hinge on Accuracy as the primary metric [4], [14], [42]. BLEU and ROUGE metrics are also commonly used to evaluate answer quality [26], [32], [52], [78]. Tools like RALLE, designed for the automatic evaluation of RAG applications, similarly base their assessments on these taskspecific metrics [160]. Despite this, there is a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.The main evaluation objectives include: \n\n_Retrieval Quality_ . Evaluating the retrieval quality is crucial for determining the effectiveness of the context sourced by the retriever component. Standard metrics from the domains \n\nof search engines, recommendation systems, and information retrieval systems are employed to measure the performance of the RAG retrieval module. Metrics such as Hit Rate, MRR, and NDCG are commonly utilized for this purpose [161], [162]. \n\n_Generation Quality_ . The assessment of generation quality centers on the generator\u2019s capacity to synthesize coherent and relevant answers from the retrieved context. This evaluation can be categorized based on the content\u2019s objectives: unlabeled and labeled content. For unlabeled content, the evaluation encompasses the faithfulness, relevance, and non-harmfulness of the generated answers. In contrast, for labeled content, the focus is on the accuracy of the information produced by the model [161]. Additionally, both retrieval and generation quality assessments can be conducted through manual or automatic evaluation methods [29], [161], [163].\n\n[3] [rag_survey] ## VIII. CONCLUSION \n\nThe summary of this paper, as depicted in Figure 6, emphasizes RAG\u2019s significant advancement in enhancing the capabilities of LLMs by integrating parameterized knowledge from language models with extensive non-parameterized data from external knowledge bases. The survey showcases the evolution of RAG technologies and their application on many different tasks. The analysis outlines three developmental paradigms within the RAG framework: Naive, Advanced, and Modular RAG, each representing a progressive enhancement over its predecessors. RAG\u2019s technical integration with other AI methodologies, such as fine-tuning and reinforcement learning, has further expanded its capabilities. Despite the progress in RAG technology, there are research opportunities to improve its robustness and its ability to handle extended contexts. RAG\u2019s application scope is expanding into multimodal domains, adapting its principles to interpret and process diverse data forms like images, videos, and code. This expansion highlights RAG\u2019s significant practical implications for AI deployment, attracting interest from academic and industrial sectors. \n\n\n\n<!-- page 17 -->\n17 \n\nThe growing ecosystem of RAG is evidenced by the rise in RAG-centric AI applications and the continuous development of supportive tools. As RAG\u2019s application landscape broadens, there is a need to refine evaluation methodologies to keep pace with its evolution. Ensuring accurate and representative performance assessments is crucial for fully capturing RAG\u2019s contributions to the AI research and development community.\n\n[4] [rag_survey] [38]|\n||Code Search|CodeSearchNet [157]|[76]||\n||Robustness Evaluation|NoMIRACL [56]|[56]||\n||Math|GSM8K [158]|[73]||\n||Machine Translation|JRC-Acquis [159]|[17]||\n\n\n\n\n\n<!-- page 14 -->\n14 \n\nTABLE III \n\nSUMMARY OF METRICS APPLICABLE FOR EVALUATION ASPECTS OF RAG \n\n||Context<br>Relevance|Faithfulness|Answer<br>Relevance|Noise<br>Robustness|Negative<br>Rejection|Information<br>Integration|Counterfactual<br>Robustness|\n|---|---|---|---|---|---|---|---|\n|Accuracy|\u2713|\u2713|\u2713|\u2713|\u2713|\u2713|\u2713|\n|EM|||||\u2713|||\n|Recall|\u2713|||||||\n|Precision|\u2713|||\u2713||||\n|R-Rate|||||||\u2713|\n|Cosine Similarity|||\u2713|||||\n|Hit Rate|\u2713|||||||\n|MRR|\u2713|||||||\n|NDCG|\u2713|||||||\n|BLEU|\u2713|\u2713|\u2713|||||\n|ROUGE/ROUGE-L|\u2713|\u2713|\u2713|||||\n\n\n\nThe specific metrics for each evaluation aspect are summarized in Table III. It is essential to recognize that these metrics, derived from related work, are traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects. Custom metrics tailored to the nuances of RAG models, though not included here, have also been developed in some evaluation studies.\n\nClaims:\n- RGB is a benchmark for evaluating RAG systems.\n- RECALL is a benchmark for evaluating RAG systems.\n- CRUD is a benchmark for evaluating RAG systems.\n- RGB, RECALL, and CRUD focus on appraising the essential abilities of RAG models.\n- NoMIRACL is a dataset or benchmark for Robustness Evaluation.\n- GSM8K is a dataset or benchmark for Math tasks.\n- JRC-Acquis is a dataset or benchmark for Machine Translation.\n- CodeSearchNet is a dataset or benchmark for Code Search.\n- RAGAS is an automated evaluation tool for RAG systems.\n- ARES is an automated evaluation tool for RAG systems.\n- TruLens is an automated evaluation tool for RAG systems.\n- RAGAS, ARES, and TruLens employ Large Language Models (LLMs) to adjudicate quality scores.\n- RALLE is designed for the automatic evaluation of RAG applications.\n- RALLE bases its assessments on task-specific metrics.\n- RALLE uses Exact Match (EM) as a metric.\n- RALLE uses F1 as a metric.\n- RALLE uses Accuracy as a metric.\n- RALLE uses BLEU as a metric.\n- RALLE uses ROUGE as a metric.\n- Exact Match (EM) is a metric used for Question Answering assessment.\n- F1 scores are a metric used for Question Answering assessment.\n- Accuracy is a metric used for Fact-Checking assessment.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"RGB is a benchmark for evaluating RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RECALL is a benchmark for evaluating RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRUD is a benchmark for evaluating RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RGB, RECALL, and CRUD focus on appraising the essential abilities of RAG models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"NoMIRACL is a dataset or benchmark for Robustness Evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GSM8K is a dataset or benchmark for Math tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"JRC-Acquis is a dataset or benchmark for Machine Translation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CodeSearchNet is a dataset or benchmark for Code Search.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAGAS is an automated evaluation tool for RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ARES is an automated evaluation tool for RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"TruLens is an automated evaluation tool for RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAGAS, ARES, and TruLens employ Large Language Models (LLMs) to adjudicate quality scores.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RALLE is designed for the automatic evaluation of RAG applications.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RALLE bases its assessments on task-specific metrics.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RALLE uses Exact Match (EM) as a metric.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"RALLE uses F1 as a metric.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"RALLE uses Accuracy as a metric.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"RALLE uses BLEU as a metric.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"RALLE uses ROUGE as a metric.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Exact Match (EM) is a metric used for Question Answering assessment.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"F1 scores are a metric used for Question Answering assessment.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Accuracy is a metric used for Fact-Checking assessment.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 685,
+    "prompt_eval_count": 1692,
+    "total_duration": 5596568067
+  }
+}

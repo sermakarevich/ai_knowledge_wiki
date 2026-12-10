@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **6 Discussion** > **6.2 Future work**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **6 Discussion** > **6.2 Future work**\n\nThe graph index, rich text annotations, and hierarchical community structure supporting the current GraphRAG approach offer many possibilities for refinement and adaptation. This includes RAG approaches that operate in a more local manner, via embedding-based matching of user queries and graph annotations. In particular, we see potential in hybrid RAG schemes that combine embeddingbased matching with just-in-time community report generation before employing our map-reduce summarization mechanisms. This \u201croll-up\u201d approach could also be extended across multiple levels of the community hierarchy, as well as implemented as a more exploratory \u201cdrill down\u201d mechanism that follows the information scent contained in higher-level community summaries. \n\n_Broader impacts_ . As a mechanism for question answering over large document collections, there are risks to downstream sensemaking and decision-making tasks if the generated answers do not accurately represent the source data. System use should be accompanied by clear disclosures of AI use and the potential for errors in outputs. Compared to vector RAG, however, GraphRAG shows promise as a way to mitigate these downstream risks for questions of a global nature, which might otherwise be answered by samples of retrieved facts falsely presented as global summaries. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces GraphRAG, a graph-based method that addresses the limitations of standard retrieval-augmented generation by enabling large language models to answer global questions over entire text corpora. This section outlines potential future refinements, such as hybrid RAG schemes and multi-level community hierarchies, while also discussing the broader ethical implications and risks associated with using AI for sensemaking tasks.",
+  "usage": {
+    "eval_count": 78,
+    "prompt_eval_count": 640,
+    "total_duration": 1762347152
+  }
+}

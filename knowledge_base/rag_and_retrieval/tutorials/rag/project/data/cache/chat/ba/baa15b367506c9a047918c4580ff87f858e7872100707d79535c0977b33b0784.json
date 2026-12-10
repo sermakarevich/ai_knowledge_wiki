@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the HyDE paper, the contrastive encoder is used to encode a generated document (which acts like a relevant document) into an embedding vector. The paper describes the encoder\u2019s dense bottleneck as serving a \"lossy compressor,\" where extra (hallucinated) details are filtered out from the embedding [hyde \u00a71 Introduction].\n\nThe specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval paper is titled \"Leveraging passage retrieval with generative models for open domain question answering\" [dpr \u00a7References].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper states that a contrastive encoder is used to encode a generated document.\",\n    \"In the HyDE paper, the generated document acts like a relevant document.\",\n    \"The contrastive encoder encodes the generated document into an embedding vector.\",\n    \"The HyDE paper describes the encoder's dense bottleneck as serving a lossy compressor.\",\n    \"The HyDE paper states that extra hallucinated details are filtered out from the embedding.\",\n    \"The description of the dense bottleneck as a lossy compressor is found in Section 1 (Introduction) of the HyDE paper.\",\n    \"The Dense Passage Retrieval paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The citation for the 2020 paper is located in the References section of the Dense Passage Retrieval paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 224,
+    "prompt_eval_count": 161,
+    "total_duration": 22359187847
+  }
+}

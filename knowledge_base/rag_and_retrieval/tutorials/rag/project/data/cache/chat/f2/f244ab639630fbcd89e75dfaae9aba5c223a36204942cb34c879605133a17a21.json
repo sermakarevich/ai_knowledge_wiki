@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step or the indexing/retrieval infrastructure:\n\n*   **ColBERTv2**: This paper proposes \"ColBERTv2,\" which makes \"ColBERT\u2019s late interaction more efficient at storage costs\" [colbertv2 \u00a7Broader Impact & Ethical Considerations]. It focuses on \"Effective and Efficient Retrieval via Lightweight Late Interaction\" [colbertv2 \u00a7ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction].\n*   **RAG Survey**: This survey discusses optimization strategies for the retrieval process, including \"selecting appropriate retrieval granularity,\" \"employing chunking strategies like Small2Big,\" \"enriching indices with metadata or hypothetical questions (Reverse HyDE),\" and \"Structural indexing using hierarchical parent-child relationships and KGs\" [rag_survey \u00a7summary/L1]. It also details \"pre-retrieval focusing on indexing optimization... and query optimization\" [rag_survey \u00a7summary/L1].\n*   **GraphRAG**: This paper proposes \"GraphRAG, a graph-based approach to question-focused summarization\" that combines retrieval with graph structures to handle global questions, implying a specific method for structuring the retrieval/indexing phase [graphrag \u00a7Abstract].\n\nThe **Crag** paper focuses on \"corrective strategies for RAG to improve its robustness of generation\" when retrieval fails, rather than improving the retrieval mechanism itself [crag \u00a72 Related Work].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies ColBERTv2 but misses three of the five specific papers listed in the reference (DPR, HyDE, RAPTOR) and incorrectly includes a survey and a different paper (GraphRAG) not in the reference list.\"\n}",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 576,
+    "total_duration": 1899713030
+  }
+}

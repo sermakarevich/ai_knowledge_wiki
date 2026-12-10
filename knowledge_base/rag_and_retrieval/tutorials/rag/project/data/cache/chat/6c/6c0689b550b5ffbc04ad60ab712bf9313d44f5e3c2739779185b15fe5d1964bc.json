@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: Based on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (rag_survey)**\nThe survey notes that the metrics used for evaluating Retrieval-Augmented Generation (RAG) are \"traditional measures\" derived from related work, such as Accuracy, Recall, Precision, BLEU, and ROUGE [rag_survey \u00a7C. Evaluation Aspects]. It explicitly states that these metrics \"do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" and that custom metrics tailored to RAG nuances have been developed but are not included in the summary table [rag_survey \u00a7C. Evaluation Aspects]. The survey also highlights the use of automated tools like RAGAS, ARES, and TruLens that employ LLMs to adjudicate quality scores [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\n**Passage B (crag)**\nThe CRAG paper adopts specific, task-dependent metrics for its experiments: **Accuracy** for short-form generation (PopQA), true-or-false questions (PubHealth), and multiple-choice questions (Arc-Challenge), and **FactScore** for long-form generation (Biography) [crag \u00a75.1 Tasks, Datasets and Metrics]. It justifies this choice by stating that these are the same metrics used in previous comparable studies to ensure consistency, as the goal is to improve retrieval quality using the same retrieval results as prior work [crag \u00a75.1 Tasks, Datasets and Metrics].\n\n**Key Difference:**\nPassage A describes a broad, survey-level view where standard NLP metrics are applied but acknowledged as not fully standardized or mature for RAG, while Passage B describes a specific experimental setup that selects established metrics (Accuracy and FactScore) based on task type to maintain comparability with existing baselines.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 3,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer contradicts the reference answer by describing Passage B as using established metrics like Accuracy and FactScore, whereas the reference states Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance).\"\n}",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 533,
+    "total_duration": 752004103
+  }
+}

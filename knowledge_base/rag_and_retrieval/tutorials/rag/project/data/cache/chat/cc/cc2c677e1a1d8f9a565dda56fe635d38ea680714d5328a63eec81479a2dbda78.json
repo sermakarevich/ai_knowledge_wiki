@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2404.16130] \"title\": \"Verdant Oasis Plaza and Unity March\"\n\nClaims:\n- The specific title is \"Verdant Oasis Plaza and Unity March\".\n- The title is associated with the identifier [2404.16130].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\"results\": [{\"claim\": \"The specific title is \\\"Verdant Oasis Plaza and Unity March\\\".\", \"supported\": true}, {\"claim\": \"The title is associated with the identifier [2404.16130].\", \"supported\": true}]}",
+  "usage": {
+    "eval_count": 58,
+    "prompt_eval_count": 108,
+    "total_duration": 879636204
+  }
+}

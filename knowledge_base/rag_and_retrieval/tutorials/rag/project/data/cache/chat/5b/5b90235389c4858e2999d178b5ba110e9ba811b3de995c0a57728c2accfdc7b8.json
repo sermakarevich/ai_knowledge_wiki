@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **crag:** Utilizes a **static and limited internal knowledge corpus** for initial retrieval. If the retrieval is deemed incorrect or ambiguous, it turns to **large-scale web search** as a complementary external knowledge source [crag \u00a74.5].\n*   **rag_survey:** Identifies **unstructured data** (such as text from corpora like Wikipedia Dump) as the mainstream source. It also notes an expansion to **semi-structured data** (PDFs) and **structured data** (Knowledge Graphs) [rag_survey \u00a7III.A].\n*   **graphrag:** Retrieves from **private text corpora** by building a graph index that includes an **entity knowledge graph** and **community summaries** derived from source documents [graphrag \u00a7Abstract].\n*   **rag:** Relies on **non-parametric (retrieval-based) memories** or external knowledge bases to complement parametric memory, allowing for direct revision and expansion of knowledge [rag \u00a71].\n*   **raptor:** Focuses on retrieving from **large-scale discourse structures** and multiple parts of a text (e.g., an entire book), rather than just short, contiguous text chunks [raptor \u00a71].\n*   **lost_in_the_middle:** Uses **search results** (documents) as the external knowledge source, including both relevant and irrelevant distractor passages [lost_in_the_middle \u00a72].\n*   **self_rag:** Retrieves from external sources when the model determines it is necessary (indicated by `[Retrieve = Yes]`), such as retrieving specific factual information (e.g., TV show air dates) [self_rag \u00a7Output].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the distinction between unstructured text and structured/graph-based sources, but it fails to explicitly mention the specific aspect of using retrieval quality as a corrective mechanism for hallucinations, which is a key component of the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 617,
+    "total_duration": 1314500455
+  }
+}

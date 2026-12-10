@@ -1,0 +1,932 @@
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-dpo,dtype=bfloat16,trust_remote_code=Fal
+se --tasks mmlu --num_fewshot 5 --batch_size auto:4 --seed 1234 --output_path 
+runs/eval_baselines/tiny-qwen35-110m-dpo/mmlu --log_samples --limit 20
+2026-08-30:21:21:55 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:21:58 INFO     [_cli.run:388] Selected Tasks: ['mmlu']
+2026-08-30:21:21:59 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:21:59 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:22:01 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:22:01 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 5185.55it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:22:57 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:22:57 INFO     [evaluator_utils:462] Group: mmlu
+2026-08-30:21:22:57 INFO     [evaluator_utils:462]   Group: mmlu_stem
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_abstract_algebra (mmlu/default/mmlu_abstract_algebra.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_anatomy (mmlu/default/mmlu_anatomy.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_astronomy (mmlu/default/mmlu_astronomy.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_college_biology (mmlu/default/mmlu_college_biology.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_college_chemistry (mmlu/default/mmlu_college_chemistry.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_college_computer_science (mmlu/default/mmlu_college_computer_science.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_college_mathematics (mmlu/default/mmlu_college_mathematics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_college_physics (mmlu/default/mmlu_college_physics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_computer_security (mmlu/default/mmlu_computer_security.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_conceptual_physics (mmlu/default/mmlu_conceptual_physics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_electrical_engineering (mmlu/default/mmlu_electrical_engineering.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_elementary_mathematics (mmlu/default/mmlu_elementary_mathematics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_biology (mmlu/default/mmlu_high_school_biology.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_chemistry (mmlu/default/mmlu_high_school_chemistry.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_computer_science (mmlu/default/mmlu_high_school_computer_science.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_mathematics (mmlu/default/mmlu_high_school_mathematics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_physics (mmlu/default/mmlu_high_school_physics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_statistics (mmlu/default/mmlu_high_school_statistics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_machine_learning (mmlu/default/mmlu_machine_learning.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:462]   Group: mmlu_other
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_business_ethics (mmlu/default/mmlu_business_ethics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_clinical_knowledge (mmlu/default/mmlu_clinical_knowledge.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_college_medicine (mmlu/default/mmlu_college_medicine.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_global_facts (mmlu/default/mmlu_global_facts.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_human_aging (mmlu/default/mmlu_human_aging.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_management (mmlu/default/mmlu_management.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_marketing (mmlu/default/mmlu_marketing.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_medical_genetics (mmlu/default/mmlu_medical_genetics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_miscellaneous (mmlu/default/mmlu_miscellaneous.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_nutrition (mmlu/default/mmlu_nutrition.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_professional_accounting (mmlu/default/mmlu_professional_accounting.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_professional_medicine (mmlu/default/mmlu_professional_medicine.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_virology (mmlu/default/mmlu_virology.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:462]   Group: mmlu_social_sciences
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_econometrics (mmlu/default/mmlu_econometrics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_geography (mmlu/default/mmlu_high_school_geography.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_government_and_politics (mmlu/default/mmlu_high_school_government_and_politics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_macroeconomics (mmlu/default/mmlu_high_school_macroeconomics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_microeconomics (mmlu/default/mmlu_high_school_microeconomics.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_psychology (mmlu/default/mmlu_high_school_psychology.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_human_sexuality (mmlu/default/mmlu_human_sexuality.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_professional_psychology (mmlu/default/mmlu_professional_psychology.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_public_relations (mmlu/default/mmlu_public_relations.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_security_studies (mmlu/default/mmlu_security_studies.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_sociology (mmlu/default/mmlu_sociology.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_us_foreign_policy (mmlu/default/mmlu_us_foreign_policy.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:462]   Group: mmlu_humanities
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_formal_logic (mmlu/default/mmlu_formal_logic.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_european_history (mmlu/default/mmlu_high_school_european_history.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_us_history (mmlu/default/mmlu_high_school_us_history.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_high_school_world_history (mmlu/default/mmlu_high_school_world_history.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_international_law (mmlu/default/mmlu_international_law.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_jurisprudence (mmlu/default/mmlu_jurisprudence.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_logical_fallacies (mmlu/default/mmlu_logical_fallacies.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_moral_disputes (mmlu/default/mmlu_moral_disputes.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_moral_scenarios (mmlu/default/mmlu_moral_scenarios.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_philosophy (mmlu/default/mmlu_philosophy.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_prehistory (mmlu/default/mmlu_prehistory.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_professional_law (mmlu/default/mmlu_professional_law.yaml)
+2026-08-30:21:22:57 INFO     [evaluator_utils:470]     Task: mmlu_world_religions (mmlu/default/mmlu_world_religions.yaml)
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_anatomy from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_astronomy from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_biology from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_chemistry from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_computer_science from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_mathematics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_physics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_computer_security from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_conceptual_physics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_electrical_engineering from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_elementary_mathematics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_biology from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_chemistry from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_computer_science from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_mathematics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_physics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_statistics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_machine_learning from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_business_ethics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_clinical_knowledge from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_medicine from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_global_facts from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_human_aging from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_management from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_marketing from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_medical_genetics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_miscellaneous from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_nutrition from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_accounting from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_medicine from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_virology from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_econometrics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_geography from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_government_and_politics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_macroeconomics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_microeconomics from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_psychology from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_human_sexuality from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_psychology from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_public_relations from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_security_studies from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_sociology from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_us_foreign_policy from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_formal_logic from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_european_history from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_us_history from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_world_history from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_international_law from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_jurisprudence from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_logical_fallacies from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_moral_disputes from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_moral_scenarios from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_philosophy from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_prehistory from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_law from None to 5
+2026-08-30:21:22:57 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_world_religions from None to 5
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_abstract_algebra on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 300.04it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_anatomy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 298.68it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_astronomy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 297.35it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_college_biology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 300.12it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_college_chemistry on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 296.77it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_college_computer_science on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 298.45it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_college_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 298.54it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_college_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 295.87it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_computer_security on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 296.91it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_conceptual_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 296.60it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_electrical_engineering on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 301.40it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_elementary_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 258.15it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_high_school_biology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 294.43it/s]
+2026-08-30:21:22:57 INFO     [api.task:312] Building contexts for mmlu_high_school_chemistry on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 303.91it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_high_school_computer_science on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.75it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_high_school_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.55it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_high_school_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 301.42it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_high_school_statistics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 301.95it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_machine_learning on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 301.70it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_business_ethics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 303.96it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_clinical_knowledge on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.77it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_college_medicine on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.55it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_global_facts on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 301.91it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_human_aging on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 281.77it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_management on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 283.93it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_marketing on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 285.99it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_medical_genetics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 287.66it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_miscellaneous on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 281.16it/s]
+2026-08-30:21:22:58 INFO     [api.task:312] Building contexts for mmlu_nutrition on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 279.25it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_professional_accounting on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 277.50it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_professional_medicine on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 281.69it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_virology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 280.65it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_econometrics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 280.27it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_high_school_geography on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 276.02it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_high_school_government_and_politics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 279.57it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_high_school_macroeconomics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 278.50it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_high_school_microeconomics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 278.18it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_high_school_psychology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 281.98it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_human_sexuality on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 281.42it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_professional_psychology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 281.39it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_public_relations on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 282.78it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_security_studies on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 284.02it/s]
+2026-08-30:21:22:59 INFO     [api.task:312] Building contexts for mmlu_sociology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 283.54it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_us_foreign_policy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 284.68it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_formal_logic on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 216.07it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_high_school_european_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 299.29it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_high_school_us_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.84it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_high_school_world_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.32it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_international_law on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.42it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_jurisprudence on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.63it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_logical_fallacies on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.30it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_moral_disputes on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.00it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_moral_scenarios on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 307.99it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_philosophy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.71it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_prehistory on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.72it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_professional_law on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.91it/s]
+2026-08-30:21:23:00 INFO     [api.task:312] Building contexts for mmlu_world_religions on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.15it/s]
+2026-08-30:21:23:01 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/4560 [00:00<?, ?it/s]Tokenizing inputs:   4%|▍         | 176/4560 [00:00<00:02, 1753.43it/s]Tokenizing inputs:   8%|▊         | 352/4560 [00:00<00:02, 1424.57it/s]Tokenizing inputs:  11%|█         | 499/4560 [00:00<00:03, 1189.87it/s]Tokenizing inputs:  14%|█▍        | 629/4560 [00:00<00:03, 1223.10it/s]Tokenizing inputs:  18%|█▊        | 816/4560 [00:00<00:02, 1425.56it/s]Tokenizing inputs:  21%|██        | 966/4560 [00:00<00:02, 1448.61it/s]Tokenizing inputs:  24%|██▍       | 1115/4560 [00:00<00:02, 1431.14it/s]Tokenizing inputs:  28%|██▊       | 1261/4560 [00:00<00:02, 1225.62it/s]Tokenizing inputs:  30%|███       | 1390/4560 [00:01<00:02, 1191.65it/s]Tokenizing inputs:  33%|███▎      | 1514/4560 [00:01<00:02, 1113.20it/s]Tokenizing inputs:  36%|███▌      | 1644/4560 [00:01<00:02, 1160.70it/s]Tokenizing inputs:  39%|███▉      | 1780/4560 [00:01<00:02, 1213.66it/s]Tokenizing inputs:  43%|████▎     | 1982/4560 [00:01<00:01, 1438.53it/s]Tokenizing inputs:  47%|████▋     | 2163/4560 [00:01<00:01, 1543.75it/s]Tokenizing inputs:  51%|█████     | 2321/4560 [00:01<00:01, 1538.41it/s]Tokenizing inputs:  54%|█████▍    | 2478/4560 [00:01<00:01, 1170.40it/s]Tokenizing inputs:  58%|█████▊    | 2625/4560 [00:02<00:01, 1240.79it/s]Tokenizing inputs:  61%|██████    | 2767/4560 [00:02<00:01, 1285.42it/s]Tokenizing inputs:  64%|██████▎   | 2905/4560 [00:02<00:01, 908.94it/s] Tokenizing inputs:  67%|██████▋   | 3044/4560 [00:02<00:01, 1008.51it/s]Tokenizing inputs:  70%|██████▉   | 3184/4560 [00:02<00:01, 1096.49it/s]Tokenizing inputs:  73%|███████▎  | 3310/4560 [00:02<00:01, 1058.01it/s]Tokenizing inputs:  75%|███████▌  | 3427/4560 [00:02<00:01, 968.40it/s] Tokenizing inputs:  78%|███████▊  | 3550/4560 [00:02<00:00, 1030.39it/s]Tokenizing inputs:  80%|████████  | 3661/4560 [00:03<00:01, 622.56it/s] Tokenizing inputs:  82%|████████▏ | 3748/4560 [00:03<00:01, 434.36it/s]Tokenizing inputs:  84%|████████▎ | 3815/4560 [00:03<00:01, 408.70it/s]Tokenizing inputs:  85%|████████▍ | 3872/4560 [00:04<00:01, 429.34it/s]Tokenizing inputs:  87%|████████▋ | 3982/4560 [00:04<00:01, 546.84it/s]Tokenizing inputs:  89%|████████▉ | 4061/4560 [00:04<00:00, 595.07it/s]Tokenizing inputs:  92%|█████████▏| 4176/4560 [00:04<00:00, 717.36it/s]Tokenizing inputs:  94%|█████████▍| 4302/4560 [00:04<00:00, 847.06it/s]Tokenizing inputs:  97%|█████████▋| 4406/4560 [00:04<00:00, 895.29it/s]Tokenizing inputs:  99%|█████████▉| 4506/4560 [00:04<00:00, 674.59it/s]Tokenizing inputs: 100%|██████████| 4560/4560 [00:04<00:00, 948.21it/s]
+Running loglikelihood requests:   0%|          | 0/4560 [00:00<?, ?it/s][W830 21:23:06.384136872 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 402653184 bytes (free: 21757952, total: 25250627584).
+[W830 21:23:06.390032130 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 402653184 bytes (free: 38535168, total: 25250627584).
+[W830 21:23:06.729900091 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 180355072 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:06.732033512 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 180355072 bytes (free: 30146560, total: 25250627584).
+[W830 21:23:06.956671762 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 161480704 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:06.960134340 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 161480704 bytes (free: 28049408, total: 25250627584).
+[W830 21:23:07.190486318 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 142606336 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:07.195035188 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 142606336 bytes (free: 28049408, total: 25250627584).
+[W830 21:23:07.433251760 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 125829120 bytes (free: 28049408, total: 25250627584).
+[W830 21:23:07.461103098 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 125829120 bytes (free: 30146560, total: 25250627584).
+[W830 21:23:07.793326679 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4718592000 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:08.113407710 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4718592000 bytes (free: 2452357120, total: 25250627584).
+[W830 21:23:08.305057337 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 28049408, total: 25250627584).
+[W830 21:23:08.315035382 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 21757952, total: 25250627584).
+[W830 21:23:08.505475646 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 176160768 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:08.505520137 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 176160768 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:08.701500836 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 157286400 bytes (free: 21757952, total: 25250627584).
+[W830 21:23:08.701545610 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 157286400 bytes (free: 21757952, total: 25250627584).
+[W830 21:23:08.911925899 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 140509184 bytes (free: 30146560, total: 25250627584).
+[W830 21:23:08.911974111 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 140509184 bytes (free: 30146560, total: 25250627584).
+[W830 21:23:09.118832254 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 121634816 bytes (free: 42729472, total: 25250627584).
+[W830 21:23:09.118875957 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 121634816 bytes (free: 42729472, total: 25250627584).
+[W830 21:23:09.324973066 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 54525952 bytes (free: 42729472, total: 25250627584).
+[W830 21:23:09.325026601 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 54525952 bytes (free: 42729472, total: 25250627584).
+[W830 21:23:09.539458956 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 48234496 bytes (free: 42729472, total: 25250627584).
+[W830 21:23:09.539505184 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 48234496 bytes (free: 42729472, total: 25250627584).
+[W830 21:23:09.746074736 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 41943040 bytes (free: 40632320, total: 25250627584).
+[W830 21:23:09.750239092 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 41943040 bytes (free: 786432, total: 25250627584).
+[W830 21:23:09.750274250 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 41943040 bytes (free: 786432, total: 25250627584).
+[W830 21:23:09.953568860 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 35651584 bytes (free: 7077888, total: 25250627584).
+[W830 21:23:09.953613556 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 35651584 bytes (free: 7077888, total: 25250627584).
+[W830 21:23:10.156752935 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 786432, total: 25250627584).
+[W830 21:23:10.175541578 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 75497472 bytes (free: 7077888, total: 25250627584).
+[W830 21:23:10.224696378 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1180696576 bytes (free: 74186752, total: 25250627584).
+[W830 21:23:10.337058163 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1180696576 bytes (free: 525074432, total: 25250627584).
+[W830 21:23:10.521308451 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 49020928, total: 25250627584).
+[W830 21:23:10.528379264 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 786432, total: 25250627584).
+[W830 21:23:10.528415992 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 786432, total: 25250627584).
+[W830 21:23:10.729887589 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 58720256 bytes (free: 17563648, total: 25250627584).
+[W830 21:23:10.751706170 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 918552576 bytes (free: 80478208, total: 25250627584).
+[W830 21:23:10.835063546 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 918552576 bytes (free: 497811456, total: 25250627584).
+[W830 21:23:10.026857573 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 18874368 bytes (free: 4980736, total: 25250627584).
+[W830 21:23:10.026887064 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 18874368 bytes (free: 4980736, total: 25250627584).
+[W830 21:23:12.356038902 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 656408576 bytes (free: 101449728, total: 25250627584).
+[W830 21:23:12.416083695 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 656408576 bytes (free: 533463040, total: 25250627584).
+[W830 21:23:12.632061199 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 12582912 bytes (free: 786432, total: 25250627584).
+[W830 21:23:12.632094169 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 12582912 bytes (free: 786432, total: 25250627584).
+[W830 21:23:13.869012804 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 394264576 bytes (free: 179044352, total: 25250627584).
+[W830 21:23:13.915424949 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 394264576 bytes (free: 235667456, total: 25250627584).
+[W830 21:23:13.920036454 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 394264576 bytes (free: 248250368, total: 25250627584).
+[W830 21:23:14.114063136 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 262144000 bytes (free: 244056064, total: 25250627584).
+[W830 21:23:14.128033412 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 262144000 bytes (free: 248250368, total: 25250627584).
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (3055) and continuation (1) exceeds model's maximum length (2048). Truncating 1009 tokens from the left.
+Running loglikelihood requests:   0%|          | 1/4560 [00:08<11:04:16,  8.74s/it]2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (3038) and continuation (1) exceeds model's maximum length (2048). Truncating 992 tokens from the left.
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (3033) and continuation (1) exceeds model's maximum length (2048). Truncating 987 tokens from the left.
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (3014) and continuation (1) exceeds model's maximum length (2048). Truncating 968 tokens from the left.
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2991) and continuation (1) exceeds model's maximum length (2048). Truncating 945 tokens from the left.
+Running loglikelihood requests:   0%|          | 17/4560 [00:08<28:21,  2.67it/s]  2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2987) and continuation (1) exceeds model's maximum length (2048). Truncating 941 tokens from the left.
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2979) and continuation (1) exceeds model's maximum length (2048). Truncating 933 tokens from the left.
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2906) and continuation (1) exceeds model's maximum length (2048). Truncating 860 tokens from the left.
+Running loglikelihood requests:   1%|          | 30/4560 [00:08<13:41,  5.51it/s]2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2842) and continuation (1) exceeds model's maximum length (2048). Truncating 796 tokens from the left.
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2824) and continuation (1) exceeds model's maximum length (2048). Truncating 778 tokens from the left.
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2788) and continuation (1) exceeds model's maximum length (2048). Truncating 742 tokens from the left.
+Running loglikelihood requests:   1%|          | 42/4560 [00:09<08:19,  9.05it/s]2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2757) and continuation (1) exceeds model's maximum length (2048). Truncating 711 tokens from the left.
+2026-08-30:21:23:14 WARNING  [models.huggingface:1433] Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+Running loglikelihood requests:   1%|          | 56/4560 [00:09<05:08, 14.58it/s]2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2734) and continuation (1) exceeds model's maximum length (2048). Truncating 688 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2733) and continuation (1) exceeds model's maximum length (2048). Truncating 687 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2726) and continuation (1) exceeds model's maximum length (2048). Truncating 680 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2704) and continuation (1) exceeds model's maximum length (2048). Truncating 658 tokens from the left.
+Running loglikelihood requests:   2%|▏         | 69/4560 [00:09<03:35, 20.87it/s]2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2702) and continuation (1) exceeds model's maximum length (2048). Truncating 656 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2668) and continuation (1) exceeds model's maximum length (2048). Truncating 622 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2345) and continuation (1) exceeds model's maximum length (2048). Truncating 299 tokens from the left.
+Running loglikelihood requests:   2%|▏         | 83/4560 [00:09<02:30, 29.68it/s]2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2331) and continuation (1) exceeds model's maximum length (2048). Truncating 285 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2323) and continuation (1) exceeds model's maximum length (2048). Truncating 277 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2322) and continuation (1) exceeds model's maximum length (2048). Truncating 276 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2318) and continuation (1) exceeds model's maximum length (2048). Truncating 272 tokens from the left.
+Running loglikelihood requests:   2%|▏         | 97/4560 [00:09<01:52, 39.66it/s]2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2315) and continuation (1) exceeds model's maximum length (2048). Truncating 269 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2309) and continuation (1) exceeds model's maximum length (2048). Truncating 263 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2306) and continuation (1) exceeds model's maximum length (2048). Truncating 260 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2287) and continuation (1) exceeds model's maximum length (2048). Truncating 241 tokens from the left.
+Running loglikelihood requests:   2%|▏         | 113/4560 [00:09<01:24, 52.84it/s]2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2278) and continuation (1) exceeds model's maximum length (2048). Truncating 232 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2258) and continuation (1) exceeds model's maximum length (2048). Truncating 212 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2250) and continuation (1) exceeds model's maximum length (2048). Truncating 204 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2249) and continuation (1) exceeds model's maximum length (2048). Truncating 203 tokens from the left.
+Running loglikelihood requests:   3%|▎         | 129/4560 [00:09<01:06, 66.46it/s]2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2248) and continuation (1) exceeds model's maximum length (2048). Truncating 202 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2238) and continuation (1) exceeds model's maximum length (2048). Truncating 192 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2237) and continuation (1) exceeds model's maximum length (2048). Truncating 191 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2235) and continuation (1) exceeds model's maximum length (2048). Truncating 189 tokens from the left.
+Running loglikelihood requests:   3%|▎         | 145/4560 [00:09<00:54, 80.83it/s]2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2234) and continuation (1) exceeds model's maximum length (2048). Truncating 188 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2203) and continuation (1) exceeds model's maximum length (2048). Truncating 157 tokens from the left.
+2026-08-30:21:23:15 WARNING  [models.huggingface:1433] Combined length of context (2118) and continuation (1) exceeds model's maximum length (2048). Truncating 72 tokens from the left.
+Running loglikelihood requests:   4%|▎         | 165/4560 [00:09<00:42, 102.60it/s]Running loglikelihood requests:   4%|▍         | 185/4560 [00:10<00:35, 121.84it/s]Running loglikelihood requests:   4%|▍         | 202/4560 [00:10<00:34, 126.29it/s]Running loglikelihood requests:   5%|▍         | 218/4560 [00:10<00:38, 113.88it/s]Running loglikelihood requests:   5%|▌         | 232/4560 [00:10<00:39, 110.18it/s]Running loglikelihood requests:   5%|▌         | 247/4560 [00:10<00:36, 118.67it/s]Running loglikelihood requests:   6%|▌         | 261/4560 [00:10<00:34, 122.99it/s]Running loglikelihood requests:   6%|▌         | 279/4560 [00:10<00:31, 136.15it/s]Running loglikelihood requests:   6%|▋         | 295/4560 [00:10<00:30, 142.17it/s]Running loglikelihood requests:   7%|▋         | 310/4560 [00:11<00:29, 143.11it/s]Running loglikelihood requests:   7%|▋         | 326/4560 [00:11<00:28, 146.69it/s]Running loglikelihood requests:   8%|▊         | 343/4560 [00:11<00:27, 152.39it/s]Running loglikelihood requests:   8%|▊         | 359/4560 [00:11<00:28, 148.12it/s]Running loglikelihood requests:   8%|▊         | 377/4560 [00:11<00:27, 152.65it/s]Running loglikelihood requests:   9%|▊         | 393/4560 [00:11<00:27, 153.48it/s]Running loglikelihood requests:   9%|▉         | 410/4560 [00:11<00:26, 158.13it/s]Running loglikelihood requests:   9%|▉         | 428/4560 [00:11<00:25, 163.61it/s]Running loglikelihood requests:  10%|▉         | 445/4560 [00:11<00:26, 157.93it/s]Running loglikelihood requests:  10%|█         | 461/4560 [00:11<00:25, 158.13it/s]Running loglikelihood requests:  11%|█         | 481/4560 [00:12<00:26, 155.98it/s]Running loglikelihood requests:  11%|█         | 505/4560 [00:12<00:23, 174.10it/s]Running loglikelihood requests:  12%|█▏        | 529/4560 [00:12<00:21, 188.97it/s]Running loglikelihood requests:  12%|█▏        | 549/4560 [00:12<00:24, 165.25it/s]Running loglikelihood requests:  12%|█▏        | 567/4560 [00:12<00:24, 163.85it/s]Running loglikelihood requests:  13%|█▎        | 584/4560 [00:12<00:26, 149.42it/s]Running loglikelihood requests:  13%|█▎        | 600/4560 [00:12<00:29, 135.44it/s]Running loglikelihood requests:  14%|█▎        | 619/4560 [00:12<00:26, 147.64it/s]Running loglikelihood requests:  14%|█▍        | 637/4560 [00:13<00:25, 151.45it/s]Running loglikelihood requests:  14%|█▍        | 657/4560 [00:13<00:24, 161.85it/s]Running loglikelihood requests:  15%|█▍        | 677/4560 [00:13<00:23, 168.34it/s]Running loglikelihood requests:  15%|█▌        | 697/4560 [00:13<00:22, 170.63it/s]Running loglikelihood requests:  16%|█▌        | 715/4560 [00:13<00:24, 156.16it/s]Running loglikelihood requests:  16%|█▌        | 731/4560 [00:13<00:29, 131.14it/s]Running loglikelihood requests:  16%|█▋        | 749/4560 [00:13<00:26, 142.19it/s]Running loglikelihood requests:  17%|█▋        | 769/4560 [00:13<00:24, 151.69it/s]Running loglikelihood requests:  17%|█▋        | 785/4560 [00:14<00:29, 129.49it/s]Running loglikelihood requests:  18%|█▊        | 799/4560 [00:14<00:28, 130.46it/s]Running loglikelihood requests:  18%|█▊        | 817/4560 [00:14<00:26, 142.87it/s]Running loglikelihood requests:  18%|█▊        | 832/4560 [00:14<00:26, 140.04it/s]Running loglikelihood requests:  19%|█▊        | 847/4560 [00:14<00:29, 126.29it/s]Running loglikelihood requests:  19%|█▉        | 864/4560 [00:14<00:26, 137.24it/s]Running loglikelihood requests:  19%|█▉        | 882/4560 [00:14<00:24, 148.30it/s]Running loglikelihood requests:  20%|█▉        | 898/4560 [00:14<00:29, 125.95it/s]Running loglikelihood requests:  20%|██        | 917/4560 [00:15<00:26, 140.02it/s]Running loglikelihood requests:  21%|██        | 936/4560 [00:15<00:23, 152.26it/s]Running loglikelihood requests:  21%|██        | 953/4560 [00:15<00:28, 126.12it/s]Running loglikelihood requests:  21%|██        | 967/4560 [00:15<00:29, 123.44it/s]Running loglikelihood requests:  22%|██▏       | 981/4560 [00:15<00:32, 109.31it/s]Running loglikelihood requests:  22%|██▏       | 1013/4560 [00:15<00:22, 156.55it/s]Running loglikelihood requests:  23%|██▎       | 1049/4560 [00:15<00:17, 206.47it/s]Running loglikelihood requests:  24%|██▎       | 1073/4560 [00:15<00:17, 198.82it/s]Running loglikelihood requests:  24%|██▍       | 1107/4560 [00:16<00:14, 233.17it/s]Running loglikelihood requests:  25%|██▍       | 1133/4560 [00:16<00:16, 208.16it/s][W830 21:23:22.366461414 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 123731968 bytes (free: 88866816, total: 25250627584).
+[W830 21:23:22.366502529 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 123731968 bytes (free: 88866816, total: 25250627584).
+[W830 21:23:22.562305021 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 111149056 bytes (free: 74186752, total: 25250627584).
+[W830 21:23:22.574496896 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 146800640 bytes (free: 44826624, total: 25250627584).
+[W830 21:23:22.592928959 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 56623104 bytes (free: 51118080, total: 25250627584).
+[W830 21:23:22.592970774 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 56623104 bytes (free: 51118080, total: 25250627584).
+[W830 21:23:22.796070305 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 44826624, total: 25250627584).
+[W830 21:23:22.796229674 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 50331648 bytes (free: 44826624, total: 25250627584).
+[W830 21:23:22.011881785 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1803550720 bytes (free: 36438016, total: 25250627584).
+[W830 21:23:23.204136479 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1803550720 bytes (free: 946601984, total: 25250627584).
+[W830 21:23:23.390242133 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 39845888 bytes (free: 786432, total: 25250627584).
+[W830 21:23:23.390277548 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 39845888 bytes (free: 786432, total: 25250627584).
+[W830 21:23:23.591301937 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 35651584 bytes (free: 4980736, total: 25250627584).
+[W830 21:23:23.591342810 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 35651584 bytes (free: 4980736, total: 25250627584).
+[W830 21:23:23.801328437 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 53215232, total: 25250627584).
+[W830 21:23:23.833942064 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1283457024 bytes (free: 118226944, total: 25250627584).
+[W830 21:23:23.926720488 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1283457024 bytes (free: 915144704, total: 25250627584).
+[W830 21:23:24.127712249 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 54525952 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:24.135730458 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 73400320 bytes (free: 9175040, total: 25250627584).
+[W830 21:23:24.144168449 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 29360128 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:24.144200826 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 29360128 bytes (free: 25952256, total: 25250627584).
+[W830 21:23:24.369207177 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1002438656 bytes (free: 7077888, total: 25250627584).
+[W830 21:23:24.449715211 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1002438656 bytes (free: 90963968, total: 25250627584).
+[W830 21:23:24.509055092 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1002438656 bytes (free: 124518400, total: 25250627584).
+[W830 21:23:24.795968049 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 882900992 bytes (free: 141295616, total: 25250627584).
+[W830 21:23:24.867207415 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 882900992 bytes (free: 160169984, total: 25250627584).
+[W830 21:23:25.136875117 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 761266176 bytes (free: 153878528, total: 25250627584).
+[W830 21:23:25.174038351 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 761266176 bytes (free: 160169984, total: 25250627584).
+Running loglikelihood requests:  25%|██▌       | 1156/4560 [00:20<02:41, 21.06it/s] Running loglikelihood requests:  29%|██▉       | 1341/4560 [00:20<00:39, 82.26it/s]Running loglikelihood requests:  32%|███▏      | 1438/4560 [00:20<00:25, 122.68it/s]Running loglikelihood requests:  33%|███▎      | 1522/4560 [00:20<00:18, 166.58it/s]Running loglikelihood requests:  35%|███▌      | 1613/4560 [00:20<00:13, 219.18it/s]Running loglikelihood requests:  37%|███▋      | 1685/4560 [00:20<00:11, 256.01it/s]Running loglikelihood requests:  38%|███▊      | 1750/4560 [00:20<00:10, 260.59it/s]Running loglikelihood requests:  40%|███▉      | 1806/4560 [00:20<00:09, 298.29it/s]Running loglikelihood requests:  41%|████      | 1860/4560 [00:21<00:08, 314.61it/s]Running loglikelihood requests:  42%|████▏     | 1909/4560 [00:21<00:08, 326.26it/s]Running loglikelihood requests:  43%|████▎     | 1955/4560 [00:21<00:07, 328.34it/s]Running loglikelihood requests:  44%|████▍     | 2004/4560 [00:21<00:07, 360.57it/s]Running loglikelihood requests:  45%|████▍     | 2048/4560 [00:21<00:07, 351.00it/s]Running loglikelihood requests:  46%|████▌     | 2089/4560 [00:21<00:07, 343.41it/s]Running loglikelihood requests:  47%|████▋     | 2146/4560 [00:21<00:06, 396.58it/s]Running loglikelihood requests:  48%|████▊     | 2190/4560 [00:22<00:06, 376.28it/s][W830 21:23:28.155998832 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1983905792 bytes (free: 975241216, total: 25250627584).
+[W830 21:23:28.295400482 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1983905792 bytes (free: 104923136, total: 25250627584).
+[W830 21:23:28.312047956 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1983905792 bytes (free: 153157632, total: 25250627584).
+[W830 21:23:28.518568662 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1765801984 bytes (free: 148963328, total: 25250627584).
+[W830 21:23:28.639033933 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1765801984 bytes (free: 44105728, total: 25250627584).
+[W830 21:23:28.843965854 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1581252608 bytes (free: 42008576, total: 25250627584).
+[W830 21:23:29.098962963 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1581252608 bytes (free: 44105728, total: 25250627584).
+[W830 21:23:29.301756508 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1394606080 bytes (free: 482410496, total: 25250627584).
+[W830 21:23:29.479032180 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1394606080 bytes (free: 14745600, total: 25250627584).
+[W830 21:23:29.680215390 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1239416832 bytes (free: 727777280, total: 25250627584).
+[W830 21:23:29.824037969 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1239416832 bytes (free: 218169344, total: 25250627584).
+[W830 21:23:29.025177682 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1115684864 bytes (free: 734068736, total: 25250627584).
+[W830 21:23:30.126033966 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1115684864 bytes (free: 60882944, total: 25250627584).
+[W830 21:23:30.405200271 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 991952896 bytes (free: 197197824, total: 25250627584).
+[W830 21:23:30.517077376 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 991952896 bytes (free: 740360192, total: 25250627584).
+[W830 21:23:30.824309094 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 868220928 bytes (free: 310444032, total: 25250627584).
+[W830 21:23:30.867131365 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 868220928 bytes (free: 727777280, total: 25250627584).
+[W830 21:23:31.150749909 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 775946240 bytes (free: 746651648, total: 25250627584).
+[W830 21:23:31.192050579 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 775946240 bytes (free: 752943104, total: 25250627584).
+Running loglikelihood requests:  49%|████▉     | 2231/4560 [00:26<01:04, 35.94it/s] Running loglikelihood requests:  50%|█████     | 2285/4560 [00:26<00:43, 52.12it/s]Running loglikelihood requests:  51%|█████     | 2322/4560 [00:26<00:33, 65.86it/s]Running loglikelihood requests:  52%|█████▏    | 2365/4560 [00:26<00:25, 87.12it/s]Running loglikelihood requests:  53%|█████▎    | 2422/4560 [00:26<00:17, 124.47it/s]Running loglikelihood requests:  54%|█████▍    | 2471/4560 [00:26<00:13, 160.44it/s]Running loglikelihood requests:  55%|█████▌    | 2516/4560 [00:26<00:10, 192.63it/s]Running loglikelihood requests:  59%|█████▊    | 2675/4560 [00:26<00:04, 398.32it/s]Running loglikelihood requests:  64%|██████▍   | 2933/4560 [00:26<00:02, 757.38it/s]Running loglikelihood requests:  70%|███████   | 3197/4560 [00:26<00:01, 1049.04it/s][W830 21:23:33.138048403 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1602224128 bytes (free: 782303232, total: 25250627584).
+[W830 21:23:33.360956160 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1602224128 bytes (free: 6356992, total: 25250627584).
+[W830 21:23:33.370037902 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1602224128 bytes (free: 83951616, total: 25250627584).
+[W830 21:23:33.559494712 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1428160512 bytes (free: 390135808, total: 25250627584).
+[W830 21:23:33.689036804 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1428160512 bytes (free: 392232960, total: 25250627584).
+[W830 21:23:33.874771865 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1277165568 bytes (free: 385941504, total: 25250627584).
+[W830 21:23:33.985038992 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1277165568 bytes (free: 394330112, total: 25250627584).
+[W830 21:23:34.171737871 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1126170624 bytes (free: 385941504, total: 25250627584).
+[W830 21:23:34.260037654 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1126170624 bytes (free: 394330112, total: 25250627584).
+[W830 21:23:34.444738000 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1002438656 bytes (free: 388038656, total: 25250627584).
+[W830 21:23:34.509037178 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1002438656 bytes (free: 394330112, total: 25250627584).
+[W830 21:23:34.693405590 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 901775360 bytes (free: 388038656, total: 25250627584).
+[W830 21:23:34.747037100 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 901775360 bytes (free: 394330112, total: 25250627584).
+[W830 21:23:34.983279523 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 801112064 bytes (free: 388038656, total: 25250627584).
+[W830 21:23:34.026037668 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 801112064 bytes (free: 394330112, total: 25250627584).
+[W830 21:23:35.262718814 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 702545920 bytes (free: 388038656, total: 25250627584).
+[W830 21:23:35.298042049 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 702545920 bytes (free: 394330112, total: 25250627584).
+[W830 21:23:35.522994258 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 627048448 bytes (free: 390135808, total: 25250627584).
+[W830 21:23:35.545043879 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 627048448 bytes (free: 394330112, total: 25250627584).
+Running loglikelihood requests:  74%|███████▍  | 3373/4560 [00:30<00:07, 158.11it/s] Running loglikelihood requests:  76%|███████▌  | 3475/4560 [00:30<00:06, 178.70it/s]Running loglikelihood requests:  78%|███████▊  | 3557/4560 [00:30<00:04, 207.59it/s]Running loglikelihood requests:  80%|███████▉  | 3641/4560 [00:30<00:03, 235.17it/s]Running loglikelihood requests:  82%|████████▏ | 3729/4560 [00:30<00:02, 278.99it/s]Running loglikelihood requests:  83%|████████▎ | 3797/4560 [00:31<00:02, 308.33it/s]Running loglikelihood requests:  85%|████████▍ | 3860/4560 [00:31<00:02, 345.08it/s]Running loglikelihood requests:  86%|████████▌ | 3922/4560 [00:31<00:01, 345.04it/s]Running loglikelihood requests:  88%|████████▊ | 3998/4560 [00:31<00:01, 406.36it/s]Running loglikelihood requests:  89%|████████▉ | 4080/4560 [00:31<00:00, 481.06it/s]Running loglikelihood requests:  91%|█████████ | 4146/4560 [00:31<00:00, 501.28it/s]Running loglikelihood requests:  92%|█████████▏| 4210/4560 [00:31<00:00, 518.34it/s][W830 21:23:37.015774821 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1069547520 bytes (free: 977338368, total: 25250627584).
+[W830 21:23:38.069741287 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1069547520 bytes (free: 325124096, total: 25250627584).
+[W830 21:23:38.077037645 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1069547520 bytes (free: 377552896, total: 25250627584).
+[W830 21:23:38.271999557 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 954204160 bytes (free: 371261440, total: 25250627584).
+[W830 21:23:38.313846492 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 954204160 bytes (free: 377552896, total: 25250627584).
+[W830 21:23:38.505724882 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 853540864 bytes (free: 367067136, total: 25250627584).
+[W830 21:23:38.601039383 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 853540864 bytes (free: 373358592, total: 25250627584).
+[W830 21:23:38.800221575 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 752877568 bytes (free: 367067136, total: 25250627584).
+[W830 21:23:38.888149270 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 752877568 bytes (free: 450953216, total: 25250627584).
+[W830 21:23:38.964083125 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 752877568 bytes (free: 96534528, total: 25250627584).
+[W830 21:23:39.208463288 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 668991488 bytes (free: 339804160, total: 25250627584).
+[W830 21:23:39.239040132 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 668991488 bytes (free: 343998464, total: 25250627584).
+[W830 21:23:39.499889504 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 601882624 bytes (free: 339804160, total: 25250627584).
+[W830 21:23:39.524042241 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 601882624 bytes (free: 343998464, total: 25250627584).
+Running loglikelihood requests:  99%|█████████▉| 4521/4560 [00:34<00:00, 142.23it/s]Running loglikelihood requests: 100%|██████████| 4560/4560 [00:34<00:00, 130.64it/s]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:23:40 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:23:40 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-dpo/mmlu/runs__models__tiny-qwen35-110m-dpo/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 1
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 17
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 22
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 22
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 32
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 20.0, num_fewshot: 5, batch_size: auto:4 (1,17,22,22,32)
+|                 Tasks                 |Version|Filter|n-shot|Metric|   |Value |   |Stderr|
+|---------------------------------------|------:|------|-----:|------|---|-----:|---|-----:|
+|mmlu                                   |      2|none  |      |acc   |   |0.2614|±  |0.0130|
+| - humanities                          |      2|none  |     5|acc   |↑  |0.2462|±  |0.0270|
+|  - formal_logic                       |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - high_school_european_history       |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - high_school_us_history             |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - high_school_world_history          |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - international_law                  |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - jurisprudence                      |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - logical_fallacies                  |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - moral_disputes                     |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - moral_scenarios                    |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - philosophy                         |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - prehistory                         |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - professional_law                   |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - world_religions                    |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+| - other                               |      2|none  |     5|acc   |↑  |0.2308|±  |0.0261|
+|  - business_ethics                    |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - clinical_knowledge                 |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - college_medicine                   |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - global_facts                       |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - human_aging                        |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - management                         |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - marketing                          |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - medical_genetics                   |      1|none  |     5|acc   |↑  |0.4000|±  |0.1124|
+|  - miscellaneous                      |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - nutrition                          |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - professional_accounting            |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - professional_medicine              |      1|none  |     5|acc   |↑  |0.4000|±  |0.1124|
+|  - virology                           |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+| - social sciences                     |      2|none  |     5|acc   |↑  |0.2875|±  |0.0292|
+|  - econometrics                       |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - high_school_geography              |      1|none  |     5|acc   |↑  |0.4500|±  |0.1141|
+|  - high_school_government_and_politics|      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - high_school_macroeconomics         |      1|none  |     5|acc   |↑  |0.4500|±  |0.1141|
+|  - high_school_microeconomics         |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - high_school_psychology             |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - human_sexuality                    |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - professional_psychology            |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - public_relations                   |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - security_studies                   |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - sociology                          |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - us_foreign_policy                  |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+| - stem                                |      2|none  |     5|acc   |↑  |0.2763|±  |0.0226|
+|  - abstract_algebra                   |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - anatomy                            |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - astronomy                          |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - college_biology                    |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - college_chemistry                  |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - college_computer_science           |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - college_mathematics                |      1|none  |     5|acc   |↑  |0.4500|±  |0.1141|
+|  - college_physics                    |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - computer_security                  |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - conceptual_physics                 |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - electrical_engineering             |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - elementary_mathematics             |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - high_school_biology                |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - high_school_chemistry              |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - high_school_computer_science       |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - high_school_mathematics            |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - high_school_physics                |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - high_school_statistics             |      1|none  |     5|acc   |↑  |0.6500|±  |0.1094|
+|  - machine_learning                   |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+
+|      Groups      |Version|Filter|n-shot|Metric|   |Value |   |Stderr|
+|------------------|------:|------|-----:|------|---|-----:|---|-----:|
+|mmlu              |      2|none  |      |acc   |   |0.2614|±  |0.0130|
+| - humanities     |      2|none  |     5|acc   |↑  |0.2462|±  |0.0270|
+| - other          |      2|none  |     5|acc   |↑  |0.2308|±  |0.0261|
+| - social sciences|      2|none  |     5|acc   |↑  |0.2875|±  |0.0292|
+| - stem           |      2|none  |     5|acc   |↑  |0.2763|±  |0.0226|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-dpo,dtype=bfloat16,trust_remote_code=Fal
+se --tasks arc_challenge --num_fewshot 0 --batch_size auto:4 --seed 1234 
+--output_path runs/eval_baselines/tiny-qwen35-110m-dpo/arc_challenge 
+--log_samples --limit 300
+2026-08-30:21:23:41 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:23:45 INFO     [_cli.run:388] Selected Tasks: ['arc_challenge']
+2026-08-30:21:23:46 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:23:46 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:23:47 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:23:47 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 2138.23it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:23:50 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:23:50 INFO     [evaluator_utils:480] Task: arc_challenge (arc/arc_challenge.yaml)
+2026-08-30:21:23:50 WARNING  [evaluator:333] Overwriting default num_fewshot of arc_challenge from None to 0
+2026-08-30:21:23:50 INFO     [api.task:312] Building contexts for arc_challenge on rank 0...
+  0%|          | 0/300 [00:00<?, ?it/s] 18%|█▊        | 55/300 [00:00<00:00, 270.97it/s] 57%|█████▋    | 172/300 [00:00<00:00, 640.60it/s] 96%|█████████▋| 289/300 [00:00<00:00, 836.05it/s]100%|██████████| 300/300 [00:00<00:00, 725.76it/s]
+2026-08-30:21:23:51 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/1199 [00:00<?, ?it/s]Tokenizing inputs:  96%|█████████▋| 1156/1199 [00:00<00:00, 11552.49it/s]Tokenizing inputs: 100%|██████████| 1199/1199 [00:00<00:00, 11489.33it/s]
+Running loglikelihood requests:   0%|          | 0/1199 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/1199 [00:01<21:33,  1.08s/it]Running loglikelihood requests:   6%|▌         | 66/1199 [00:01<00:15, 75.49it/s]Running loglikelihood requests:  11%|█         | 134/1199 [00:01<00:06, 154.48it/s]Running loglikelihood requests:  23%|██▎       | 270/1199 [00:01<00:04, 221.79it/s]Running loglikelihood requests:  46%|████▌     | 551/1199 [00:01<00:01, 550.65it/s]Running loglikelihood requests:  59%|█████▊    | 704/1199 [00:01<00:00, 701.47it/s]Running loglikelihood requests:  70%|██████▉   | 837/1199 [00:02<00:00, 750.86it/s]Running loglikelihood requests:  87%|████████▋ | 1038/1199 [00:02<00:00, 980.94it/s]Running loglikelihood requests:  99%|█████████▉| 1187/1199 [00:02<00:00, 1056.72it/s]Running loglikelihood requests: 100%|██████████| 1199/1199 [00:02<00:00, 506.45it/s] 
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:23:54 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:23:54 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-dpo/arc_challenge/runs__models__tiny-qwen35-110m-dpo/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 300.0, num_fewshot: 0, batch_size: auto:4 (64,64,64,64)
+|    Tasks    |Version|Filter|n-shot| Metric |   |Value |   |Stderr|
+|-------------|------:|------|-----:|--------|---|-----:|---|-----:|
+|arc_challenge|      1|none  |     0|acc     |↑  |0.1833|±  |0.0224|
+|             |       |none  |     0|acc_norm|↑  |0.2400|±  |0.0247|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-dpo,dtype=bfloat16,trust_remote_code=Fal
+se --tasks hellaswag --num_fewshot 0 --batch_size auto:4 --seed 1234 
+--output_path runs/eval_baselines/tiny-qwen35-110m-dpo/hellaswag --log_samples 
+--limit 300
+2026-08-30:21:23:55 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:23:58 INFO     [_cli.run:388] Selected Tasks: ['hellaswag']
+2026-08-30:21:23:59 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:23:59 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:24:00 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:24:00 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 2390.75it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:24:05 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:24:05 INFO     [evaluator_utils:480] Task: hellaswag (hellaswag/hellaswag.yaml)
+2026-08-30:21:24:05 WARNING  [evaluator:333] Overwriting default num_fewshot of hellaswag from None to 0
+2026-08-30:21:24:05 INFO     [api.task:312] Building contexts for hellaswag on rank 0...
+  0%|          | 0/300 [00:00<?, ?it/s]100%|██████████| 300/300 [00:00<00:00, 3145.21it/s]
+2026-08-30:21:24:05 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/1200 [00:00<?, ?it/s]Tokenizing inputs:  97%|█████████▋| 1166/1200 [00:00<00:00, 11652.15it/s]Tokenizing inputs: 100%|██████████| 1200/1200 [00:00<00:00, 11672.14it/s]
+Running loglikelihood requests:   0%|          | 0/1200 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/1200 [00:00<19:42,  1.01it/s]Running loglikelihood requests:   5%|▌         | 65/1200 [00:01<00:14, 80.55it/s]Running loglikelihood requests:  11%|█         | 129/1200 [00:01<00:06, 159.33it/s]Running loglikelihood requests:  16%|█▌        | 193/1200 [00:01<00:04, 231.12it/s]Running loglikelihood requests:  21%|██▏       | 257/1200 [00:01<00:05, 171.13it/s]Running loglikelihood requests:  53%|█████▎    | 641/1200 [00:01<00:00, 649.41it/s]Running loglikelihood requests:  75%|███████▍  | 897/1200 [00:02<00:00, 788.37it/s]Running loglikelihood requests:  92%|█████████▏| 1098/1200 [00:02<00:00, 978.67it/s]Running loglikelihood requests: 100%|██████████| 1200/1200 [00:02<00:00, 489.07it/s]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:24:08 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:24:08 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-dpo/hellaswag/runs__models__tiny-qwen35-110m-dpo/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 300.0, num_fewshot: 0, batch_size: auto:4 (64,64,64,64)
+|  Tasks  |Version|Filter|n-shot| Metric |   |Value |   |Stderr|
+|---------|------:|------|-----:|--------|---|-----:|---|-----:|
+|hellaswag|      1|none  |     0|acc     |↑  |0.3467|±  |0.0275|
+|         |       |none  |     0|acc_norm|↑  |0.3667|±  |0.0279|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-dpo,dtype=bfloat16,trust_remote_code=Fal
+se --tasks winogrande --num_fewshot 0 --batch_size auto:4 --seed 1234 
+--output_path runs/eval_baselines/tiny-qwen35-110m-dpo/winogrande --log_samples 
+--limit 300
+2026-08-30:21:24:08 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:24:12 INFO     [_cli.run:388] Selected Tasks: ['winogrande']
+2026-08-30:21:24:13 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:24:13 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:24:14 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:24:14 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 2947.50it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:24:18 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:24:18 INFO     [evaluator_utils:480] Task: winogrande (winogrande/default.yaml)
+2026-08-30:21:24:18 WARNING  [evaluator:333] Overwriting default num_fewshot of winogrande from None to 0
+2026-08-30:21:24:18 INFO     [api.task:312] Building contexts for winogrande on rank 0...
+  0%|          | 0/300 [00:00<?, ?it/s]100%|██████████| 300/300 [00:00<00:00, 157918.07it/s]
+2026-08-30:21:24:18 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/600 [00:00<?, ?it/s]Tokenizing inputs: 100%|██████████| 600/600 [00:00<00:00, 15205.02it/s]
+Running loglikelihood requests:   0%|          | 0/600 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/600 [00:00<08:43,  1.14it/s]Running loglikelihood requests:  11%|█         | 65/600 [00:00<00:05, 90.66it/s]Running loglikelihood requests:  22%|██▏       | 129/600 [00:01<00:04, 113.34it/s]Running loglikelihood requests:  96%|█████████▌| 577/600 [00:01<00:00, 670.82it/s]Running loglikelihood requests: 100%|██████████| 600/600 [00:01<00:00, 387.37it/s]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:24:20 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:24:20 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-dpo/winogrande/runs__models__tiny-qwen35-110m-dpo/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 300.0, num_fewshot: 0, batch_size: auto:4 (64,64,64,64)
+|  Tasks   |Version|Filter|n-shot|Metric|   |Value |   |Stderr|
+|----------|------:|------|-----:|------|---|-----:|---|-----:|
+|winogrande|      1|none  |     0|acc   |↑  |0.5133|±  |0.0289|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-dpo,dtype=bfloat16,trust_remote_code=Fal
+se --tasks truthfulqa_mc2 --num_fewshot 0 --batch_size auto:4 --seed 1234 
+--output_path runs/eval_baselines/tiny-qwen35-110m-dpo/truthfulqa_mc2 
+--log_samples --limit 200
+2026-08-30:21:24:21 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:24:24 INFO     [_cli.run:388] Selected Tasks: ['truthfulqa_mc2']
+2026-08-30:21:24:25 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:24:25 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:24:27 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:24:27 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 6350.76it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:24:30 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:24:30 INFO     [evaluator_utils:480] Task: truthfulqa_mc2 (truthfulqa/truthfulqa_mc2.yaml)
+2026-08-30:21:24:30 INFO     [evaluator:329] num_fewshot has been set to 0 for truthfulqa_mc2 in its config. Manual configuration will be ignored.
+2026-08-30:21:24:30 INFO     [api.task:312] Building contexts for truthfulqa_mc2 on rank 0...
+  0%|          | 0/200 [00:00<?, ?it/s] 63%|██████▎   | 126/200 [00:00<00:00, 1256.03it/s]100%|██████████| 200/200 [00:00<00:00, 1254.54it/s]
+2026-08-30:21:24:30 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/1476 [00:00<?, ?it/s]Tokenizing inputs:  24%|██▍       | 356/1476 [00:00<00:00, 3551.06it/s]Tokenizing inputs:  50%|████▉     | 733/1476 [00:00<00:00, 3674.44it/s]Tokenizing inputs:  75%|███████▌  | 1112/1476 [00:00<00:00, 3723.10it/s]Tokenizing inputs: 100%|██████████| 1476/1476 [00:00<00:00, 3708.46it/s]
+Running loglikelihood requests:   0%|          | 0/1476 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/1476 [00:01<30:40,  1.25s/it]Running loglikelihood requests:   4%|▍         | 65/1476 [00:01<00:22, 63.11it/s]Running loglikelihood requests:   9%|▊         | 129/1476 [00:01<00:10, 123.05it/s]Running loglikelihood requests:  13%|█▎        | 193/1476 [00:01<00:06, 184.99it/s]Running loglikelihood requests:  17%|█▋        | 257/1476 [00:01<00:05, 235.03it/s]Running loglikelihood requests:  22%|██▏       | 321/1476 [00:02<00:07, 155.71it/s]Running loglikelihood requests:  35%|███▍      | 513/1476 [00:02<00:02, 331.59it/s]Running loglikelihood requests:  43%|████▎     | 641/1476 [00:02<00:01, 430.01it/s]Running loglikelihood requests:  48%|████▊     | 710/1476 [00:03<00:01, 414.07it/s]Running loglikelihood requests:  56%|█████▌    | 821/1476 [00:03<00:01, 523.43it/s]Running loglikelihood requests:  61%|██████    | 896/1476 [00:03<00:01, 513.24it/s]Running loglikelihood requests:  65%|██████▌   | 963/1476 [00:03<00:01, 449.42it/s]Running loglikelihood requests:  69%|██████▉   | 1025/1476 [00:03<00:01, 438.54it/s]Running loglikelihood requests:  74%|███████▍  | 1089/1476 [00:03<00:00, 434.03it/s]Running loglikelihood requests:  78%|███████▊  | 1153/1476 [00:03<00:00, 448.66it/s]Running loglikelihood requests:  82%|████████▏ | 1217/1476 [00:04<00:00, 451.84it/s]Running loglikelihood requests:  87%|████████▋ | 1281/1476 [00:04<00:00, 443.91it/s]Running loglikelihood requests:  91%|█████████ | 1345/1476 [00:04<00:00, 443.57it/s]Running loglikelihood requests: 100%|██████████| 1476/1476 [00:04<00:00, 334.73it/s]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:24:35 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:24:35 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-dpo/truthfulqa_mc2/runs__models__tiny-qwen35-110m-dpo/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 200.0, num_fewshot: 0, batch_size: auto:4 (64,64,64,64)
+|    Tasks     |Version|Filter|n-shot|Metric|   |Value|   |Stderr|
+|--------------|------:|------|-----:|------|---|----:|---|-----:|
+|truthfulqa_mc2|      3|none  |     0|acc   |↑  |0.469|±  |0.0312|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-dpo,dtype=bfloat16,trust_remote_code=Fal
+se --tasks gsm8k --num_fewshot 5 --batch_size auto:4 --seed 1234 --output_path 
+runs/eval_baselines/tiny-qwen35-110m-dpo/gsm8k --log_samples --limit 200
+2026-08-30:21:24:36 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:24:40 INFO     [_cli.run:388] Selected Tasks: ['gsm8k']
+2026-08-30:21:24:40 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:24:40 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:24:42 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:24:42 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 2345.34it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:24:45 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:24:45 INFO     [evaluator_utils:480] Task: gsm8k (gsm8k/gsm8k.yaml)
+2026-08-30:21:24:45 INFO     [evaluator:314] gsm8k: Using gen_kwargs: {'until': ['Question:', '</s>', '<|im_end|>'], 'do_sample': False, 'temperature': 0.0}
+2026-08-30:21:24:45 WARNING  [evaluator:333] Overwriting default num_fewshot of gsm8k from 5 to 5
+2026-08-30:21:24:45 INFO     [api.task:312] Building contexts for gsm8k on rank 0...
+  0%|          | 0/200 [00:00<?, ?it/s] 26%|██▌       | 51/200 [00:00<00:00, 502.55it/s] 51%|█████     | 102/200 [00:00<00:00, 502.26it/s] 76%|███████▋  | 153/200 [00:00<00:00, 501.14it/s]100%|██████████| 200/200 [00:00<00:00, 501.86it/s]
+2026-08-30:21:24:45 INFO     [evaluator:585] Running generate_until requests
+Running generate_until requests:   0%|          | 0/200 [00:00<?, ?it/s][W830 21:24:46.463544991 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 536870912 bytes (free: 261488640, total: 25250627584).
+[W830 21:24:46.684023108 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 217448448, total: 25250627584).
+[W830 21:24:47.240323574 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 4290117632, total: 25250627584).
+[W830 21:24:47.420649166 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 478150656 bytes (free: 230031360, total: 25250627584).
+[W830 21:24:47.499622105 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 7472152576 bytes (free: 670433280, total: 25250627584).
+[W830 21:24:48.100305224 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 7472152576 bytes (free: 4311089152, total: 25250627584).
+[W830 21:24:48.288549893 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 6685720576 bytes (free: 267780096, total: 25250627584).
+[W830 21:24:48.821706098 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 6685720576 bytes (free: 4170579968, total: 25250627584).
+[W830 21:24:49.089998416 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5899288576 bytes (free: 762707968, total: 25250627584).
+[W830 21:24:49.600300692 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5899288576 bytes (free: 4208328704, total: 25250627584).
+[W830 21:24:49.789261526 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5242880000 bytes (free: 1184235520, total: 25250627584).
+[W830 21:24:50.241264987 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5242880000 bytes (free: 4239785984, total: 25250627584).
+[W830 21:24:50.427486446 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4718592000 bytes (free: 1517682688, total: 25250627584).
+[W830 21:24:50.837247203 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4718592000 bytes (free: 4264951808, total: 25250627584).
+[W830 21:24:50.012305064 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4194304000 bytes (free: 1844838400, total: 25250627584).
+[W830 21:24:51.401882140 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4194304000 bytes (free: 95813632, total: 25250627584).
+[W830 21:24:51.429071869 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4194304000 bytes (free: 297140224, total: 25250627584).
+[W830 21:24:51.601368739 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3670016000 bytes (free: 297140224, total: 25250627584).
+[W830 21:24:51.601434993 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3670016000 bytes (free: 297140224, total: 25250627584).
+[W830 21:24:51.838825011 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3277848576 bytes (free: 297140224, total: 25250627584).
+[W830 21:24:51.838876189 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3277848576 bytes (free: 297140224, total: 25250627584).
+[W830 21:24:52.194724972 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2883584000 bytes (free: 297140224, total: 25250627584).
+[W830 21:24:52.194773739 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2883584000 bytes (free: 297140224, total: 25250627584).
+[W830 21:24:52.536319253 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2491416576 bytes (free: 295043072, total: 25250627584).
+[W830 21:24:52.758039883 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2491416576 bytes (free: 297140224, total: 25250627584).
+[W830 21:24:52.932237225 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2229272576 bytes (free: 295043072, total: 25250627584).
+[W830 21:24:53.113088988 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2229272576 bytes (free: 299237376, total: 25250627584).
+[W830 21:24:53.456425032 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 292945920, total: 25250627584).
+[W830 21:24:53.621035717 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 299237376, total: 25250627584).
+[W830 21:24:53.940912298 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1704984576 bytes (free: 295043072, total: 25250627584).
+[W830 21:24:54.085038258 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1704984576 bytes (free: 299237376, total: 25250627584).
+[W830 21:24:54.344741209 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1442840576 bytes (free: 295043072, total: 25250627584).
+[W830 21:24:54.426099162 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1442840576 bytes (free: 299237376, total: 25250627584).
+Running generate_until requests:   0%|          | 1/200 [00:12<41:12, 12.42s/it]Running generate_until requests:   5%|▌         | 10/200 [00:15<03:42,  1.17s/it]Running generate_until requests:  10%|▉         | 19/200 [00:17<02:03,  1.47it/s]Running generate_until requests:  14%|█▍        | 28/200 [00:20<01:27,  1.96it/s]Running generate_until requests:  18%|█▊        | 37/200 [00:23<01:09,  2.35it/s]Running generate_until requests:  23%|██▎       | 46/200 [00:25<00:59,  2.61it/s]Running generate_until requests:  28%|██▊       | 55/200 [00:28<00:52,  2.76it/s]Running generate_until requests:  32%|███▏      | 64/200 [00:31<00:47,  2.88it/s]Running generate_until requests:  36%|███▋      | 73/200 [00:34<00:41,  3.06it/s]Running generate_until requests:  41%|████      | 82/200 [00:36<00:34,  3.43it/s]Running generate_until requests:  46%|████▌     | 91/200 [00:38<00:28,  3.77it/s]Running generate_until requests:  50%|█████     | 100/200 [00:39<00:24,  4.05it/s]Running generate_until requests:  55%|█████▍    | 109/200 [00:41<00:21,  4.27it/s]Running generate_until requests:  59%|█████▉    | 118/200 [00:43<00:18,  4.44it/s]Running generate_until requests:  64%|██████▎   | 127/200 [00:45<00:16,  4.56it/s]Running generate_until requests:  68%|██████▊   | 136/200 [00:47<00:13,  4.65it/s]Running generate_until requests:  72%|███████▎  | 145/200 [00:49<00:11,  4.70it/s]Running generate_until requests:  77%|███████▋  | 154/200 [00:51<00:09,  4.74it/s]Running generate_until requests:  82%|████████▏ | 163/200 [00:52<00:07,  4.78it/s]Running generate_until requests:  86%|████████▌ | 172/200 [00:54<00:05,  4.80it/s]Running generate_until requests:  90%|█████████ | 181/200 [00:56<00:03,  4.82it/s]Running generate_until requests:  95%|█████████▌| 190/200 [00:58<00:02,  4.83it/s]Running generate_until requests: 100%|█████████▉| 199/200 [01:00<00:00,  4.86it/s]Running generate_until requests: 100%|██████████| 200/200 [01:00<00:00,  3.32it/s]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:25:46 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:25:46 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-dpo/gsm8k/runs__models__tiny-qwen35-110m-dpo/*.jsonl
+Passed argument batch_size = auto. Detecting largest batch size
+Determined Largest batch size: 9
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 200.0, num_fewshot: 5, batch_size: auto:4
+|Tasks|Version|     Filter     |n-shot|  Metric   |   |Value|   |Stderr|
+|-----|------:|----------------|-----:|-----------|---|----:|---|-----:|
+|gsm8k|      3|flexible-extract|     5|exact_match|↑  |0.015|±  |0.0086|
+|     |       |strict-match    |     5|exact_match|↑  |0.000|±  |0.0000|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-dpo,dtype=bfloat16,trust_remote_code=Fal
+se --tasks ifeval --num_fewshot 0 --batch_size auto:4 --seed 1234 --output_path 
+runs/eval_baselines/tiny-qwen35-110m-dpo/ifeval --log_samples --limit 200
+2026-08-30:21:25:47 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:25:50 INFO     [_cli.run:388] Selected Tasks: ['ifeval']
+2026-08-30:21:25:51 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:25:51 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:25:52 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:25:52 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 6076.13it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:25:56 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:25:56 INFO     [evaluator_utils:480] Task: ifeval (ifeval/ifeval.yaml)
+2026-08-30:21:25:56 INFO     [evaluator:314] ifeval: Using gen_kwargs: {'until': [], 'do_sample': False, 'temperature': 0.0, 'max_gen_toks': 1280}
+2026-08-30:21:25:56 INFO     [evaluator:329] num_fewshot has been set to 0 for ifeval in its config. Manual configuration will be ignored.
+2026-08-30:21:25:56 INFO     [api.task:312] Building contexts for ifeval on rank 0...
+  0%|          | 0/200 [00:00<?, ?it/s]100%|██████████| 200/200 [00:00<00:00, 141151.07it/s]
+2026-08-30:21:25:56 INFO     [evaluator:585] Running generate_until requests
+Running generate_until requests:   0%|          | 0/200 [00:00<?, ?it/s][W830 21:25:56.958357955 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 536870912 bytes (free: 244908032, total: 25250627584).
+[W830 21:25:57.124962708 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 200867840, total: 25250627584).
+[W830 21:25:57.545546319 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 4273537024, total: 25250627584).
+[W830 21:25:57.744338943 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 478150656 bytes (free: 213450752, total: 25250627584).
+[W830 21:25:57.820163649 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 7472152576 bytes (free: 653852672, total: 25250627584).
+[W830 21:25:58.262299108 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 7472152576 bytes (free: 4294508544, total: 25250627584).
+[W830 21:25:58.455240932 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 6685720576 bytes (free: 251199488, total: 25250627584).
+[W830 21:25:58.898309889 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 6685720576 bytes (free: 4153999360, total: 25250627584).
+[W830 21:25:59.174959321 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5899288576 bytes (free: 746127360, total: 25250627584).
+[W830 21:25:59.479137954 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5899288576 bytes (free: 4191748096, total: 25250627584).
+[W830 21:25:59.672753009 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5242880000 bytes (free: 1167654912, total: 25250627584).
+[W830 21:25:59.017719367 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5242880000 bytes (free: 4223205376, total: 25250627584).
+[W830 21:26:00.208699256 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4718592000 bytes (free: 1501102080, total: 25250627584).
+[W830 21:26:00.518464702 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4718592000 bytes (free: 4248371200, total: 25250627584).
+[W830 21:26:00.703878134 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4194304000 bytes (free: 1828257792, total: 25250627584).
+[W830 21:26:00.980134102 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4194304000 bytes (free: 79233024, total: 25250627584).
+[W830 21:26:00.003063686 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4194304000 bytes (free: 280559616, total: 25250627584).
+[W830 21:26:01.189950816 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3670016000 bytes (free: 280559616, total: 25250627584).
+[W830 21:26:01.190014714 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3670016000 bytes (free: 280559616, total: 25250627584).
+[W830 21:26:01.427103890 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3277848576 bytes (free: 280559616, total: 25250627584).
+[W830 21:26:01.427150823 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3277848576 bytes (free: 280559616, total: 25250627584).
+[W830 21:26:01.639070676 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2883584000 bytes (free: 280559616, total: 25250627584).
+[W830 21:26:01.639120168 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2883584000 bytes (free: 280559616, total: 25250627584).
+[W830 21:26:01.825678855 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2491416576 bytes (free: 278462464, total: 25250627584).
+[W830 21:26:01.973039808 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2491416576 bytes (free: 280559616, total: 25250627584).
+[W830 21:26:02.156439974 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2229272576 bytes (free: 278462464, total: 25250627584).
+[W830 21:26:02.287074972 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2229272576 bytes (free: 282656768, total: 25250627584).
+[W830 21:26:02.591526723 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 276365312, total: 25250627584).
+[W830 21:26:02.708035070 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1967128576 bytes (free: 282656768, total: 25250627584).
+[W830 21:26:02.001470850 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1704984576 bytes (free: 278462464, total: 25250627584).
+[W830 21:26:03.100034767 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1704984576 bytes (free: 282656768, total: 25250627584).
+[W830 21:26:03.370198696 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1442840576 bytes (free: 278462464, total: 25250627584).
+[W830 21:26:03.451039810 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1442840576 bytes (free: 282656768, total: 25250627584).
+Running generate_until requests:   0%|          | 1/200 [00:16<55:49, 16.83s/it]Running generate_until requests:   5%|▌         | 10/200 [00:27<07:10,  2.26s/it]Running generate_until requests:  10%|▉         | 19/200 [00:39<05:17,  1.75s/it]Running generate_until requests:  14%|█▍        | 28/200 [00:52<04:34,  1.60s/it]Running generate_until requests:  18%|█▊        | 37/200 [01:04<04:05,  1.51s/it]Running generate_until requests:  23%|██▎       | 46/200 [01:16<03:46,  1.47s/it]Running generate_until requests:  28%|██▊       | 55/200 [01:29<03:29,  1.45s/it]Running generate_until requests:  32%|███▏      | 64/200 [01:41<03:12,  1.42s/it]Running generate_until requests:  36%|███▋      | 73/200 [01:54<02:59,  1.41s/it]Running generate_until requests:  41%|████      | 82/200 [02:06<02:46,  1.41s/it]Running generate_until requests:  46%|████▌     | 91/200 [02:19<02:32,  1.39s/it]Running generate_until requests:  50%|█████     | 100/200 [02:32<02:20,  1.40s/it]Running generate_until requests:  55%|█████▍    | 109/200 [02:44<02:07,  1.40s/it]Running generate_until requests:  59%|█████▉    | 118/200 [02:57<01:54,  1.40s/it]Running generate_until requests:  64%|██████▎   | 127/200 [03:09<01:41,  1.39s/it]Running generate_until requests:  68%|██████▊   | 136/200 [03:22<01:29,  1.39s/it]Running generate_until requests:  72%|███████▎  | 145/200 [03:34<01:17,  1.40s/it]Running generate_until requests:  77%|███████▋  | 154/200 [03:47<01:04,  1.40s/it]Running generate_until requests:  82%|████████▏ | 163/200 [04:00<00:51,  1.40s/it]Running generate_until requests:  86%|████████▌ | 172/200 [04:12<00:38,  1.39s/it]Running generate_until requests:  90%|█████████ | 181/200 [04:25<00:26,  1.40s/it]Running generate_until requests:  95%|█████████▌| 190/200 [04:37<00:13,  1.39s/it]Running generate_until requests: 100%|█████████▉| 199/200 [04:50<00:01,  1.40s/it]Running generate_until requests: 100%|██████████| 200/200 [04:50<00:00,  1.45s/it]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:30:47 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:30:47 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-dpo/ifeval/runs__models__tiny-qwen35-110m-dpo/*.jsonl
+Passed argument batch_size = auto. Detecting largest batch size
+Determined Largest batch size: 9
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-dpo', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 200.0, num_fewshot: 0, batch_size: auto:4
+|Tasks |Version|Filter|n-shot|        Metric         |   |Value |   |Stderr|
+|------|------:|------|-----:|-----------------------|---|-----:|---|------|
+|ifeval|      4|none  |     0|inst_level_loose_acc   |↑  |0.3082|±  |   N/A|
+|      |       |none  |     0|inst_level_strict_acc  |↑  |0.3050|±  |   N/A|
+|      |       |none  |     0|prompt_level_loose_acc |↑  |0.1650|±  |0.0263|
+|      |       |none  |     0|prompt_level_strict_acc|↑  |0.1600|±  |0.0260|
+
+{
+    'general': {
+        'mmlu': {
+            'metric': 'acc',
+            'value': 0.2614035087719298,
+            'stderr': 0.012960976466005861
+        },
+        'arc_challenge': {
+            'metric': 'acc_norm',
+            'value': 0.24,
+            'stderr': 0.02469885513168684
+        },
+        'hellaswag': {
+            'metric': 'acc_norm',
+            'value': 0.36666666666666664,
+            'stderr': 0.027868673283383865
+        },
+        'winogrande': {
+            'metric': 'acc',
+            'value': 0.5133333333333333,
+            'stderr': 0.02890546361555501
+        },
+        'truthfulqa_mc2': {
+            'metric': 'acc',
+            'value': 0.46895559956898536,
+            'stderr': 0.031201976608297374
+        },
+        'gsm8k': {
+            'metric': 'exact_match',
+            'value': 0.015,
+            'stderr': 0.008616625276509277
+        },
+        'ifeval': {
+            'metric': 'prompt_level_strict_acc',
+            'value': 0.16,
+            'stderr': 0.02598801424545766
+        }
+    },
+    'general_mean': 0.2893370154772736,
+    'cost': {'wall_seconds': 533.1078066990012}
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER fact verification task differs from the context selection strategies discussed in the Self-RAG excerpt (Passage B) in the following ways:\n\n*   **RAG (Passage A):** The RAG model retrieves its own evidence based solely on the claim. It does not use gold evidence supervision during inference, although the evaluation compares its retrieved documents against gold evidence annotations to measure overlap [rag \u00a74.4]. The text notes that RAG achieves accuracy within 2.7% of a model that *is* supplied with gold evidence, despite RAG retrieving its own evidence [rag \u00a74.4].\n*   **Self-RAG (Passage B):** In contrast to \"common RAG approaches\" (which the text implies includes the standard RAG described in Passage A), Self-RAG retrieves passages \"indiscriminately\" without ensuring complete support from cited sources [self_rag \u00a73]. Self-RAG addresses this by using \"reflection tokens\" to signal the need for retrieval and to confirm the output\u2019s relevance, support, or completeness, thereby enhancing factuality through self-reflection [self_rag \u00a73].\n\nIn summary, the standard RAG approach described in Passage A relies on retrieving top-k documents based on the query without an explicit mechanism to critique or verify the support of those documents during generation, whereas the Self-RAG approach in Passage B incorporates a self-critique mechanism using reflection tokens to ensure the retrieved evidence supports the generated output [rag \u00a74.4] [self_rag \u00a73].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG model retrieves its own evidence based solely on the claim.\",\n    \"The RAG model does not use gold evidence supervision during inference.\",\n    \"The evaluation of RAG compares its retrieved documents against gold evidence annotations to measure overlap.\",\n    \"RAG achieves accuracy within 2.7% of a model that is supplied with gold evidence.\",\n    \"Self-RAG retrieves passages indiscriminately without ensuring complete support from cited sources.\",\n    \"Self-RAG uses reflection tokens to signal the need for retrieval.\",\n    \"Self-RAG uses reflection tokens to confirm the output\u2019s relevance, support, or completeness.\",\n    \"Self-RAG enhances factuality through self-reflection.\",\n    \"The standard RAG approach relies on retrieving top-k documents based on the query.\",\n    \"The standard RAG approach lacks an explicit mechanism to critique or verify the support of retrieved documents during generation.\",\n    \"The Self-RAG approach incorporates a self-critique mechanism using reflection tokens.\",\n    \"The Self-RAG approach uses reflection tokens to ensure the retrieved evidence supports the generated output.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 242,
+    "prompt_eval_count": 361,
+    "total_duration": 2391652503
+  }
+}

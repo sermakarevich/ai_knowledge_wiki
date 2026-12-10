@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself (including query transformation, routing, granularity, and adaptive retrieval mechanisms):\n\n*   **[rag_survey]**: This paper discusses several methods to optimize the retrieval process, including:\n    *   **Query Transformation**: Using prompt engineering to generate new queries, **HyDE** (constructing hypothetical documents to focus on answer-to-answer embedding similarity), and **Step-back Prompting** (abstracting the query to a high-level concept) [rag_survey \u00a73].\n    *   **Query Routing**: Routing queries to distinct RAG pipelines based on metadata or keywords [rag_survey \u00a73].\n    *   **Retrieval Granularity**: Proposing the use of **propositions** (atomic factual segments) as retrieval units to enhance precision, as well as adapting granularity to tasks (e.g., Item IDs, Sentence pairs) [rag_survey \u00a7B].\n    *   **Indexing Optimization**: Processing and segmenting documents into embeddings for vector databases to ensure correct context retrieval [rag_survey \u00a7B].\n    *   **Adaptive/Iterative Retrieval**: Describing **Iterative retrieval** (alternating retrieval and generation), **Recursive retrieval** (refining queries into sub-problems), and **Adaptive retrieval** (autonomously determining when to retrieve) [rag_survey \u00a7Fig. 5].\n\n*   **[rag_survey]**: Specifically mentions **Self-RAG**, which introduces \"reflection tokens\" (\"retrieve\" and \"critic\") that allow the model to autonomously decide when to activate retrieval and conduct fragment-level beam search to derive coherent sequences, thereby improving the retrieval decision-making process [rag_survey \u00a7VI].\n\n*   **[crag]**: Proposes a **Retrieval Evaluator** that predicts relevance scores for question-document pairs to determine if retrieval is correct.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [rag_survey] discusses methods to optimize the retrieval process.\",\n    \"The paper [rag_survey] discusses Query Transformation methods.\",\n    \"Query Transformation involves using prompt engineering to generate new queries.\",\n    \"HyDE is a method that constructs hypothetical documents.\",\n    \"HyDE focuses on answer-to-answer embedding similarity.\",\n    \"Step-back Prompting is a method that abstracts the query to a high-level concept.\",\n    \"The paper [rag_survey] discusses Query Routing.\",\n    \"Query Routing involves routing queries to distinct RAG pipelines.\",\n    \"Query Routing is based on metadata or keywords.\",\n    \"The paper [rag_survey] discusses Retrieval Granularity.\",\n    \"The paper [rag_survey] proposes using propositions as retrieval units.\",\n    \"Propositions are defined as atomic factual segments.\",\n    \"Using propositions as retrieval units is proposed to enhance precision.\",\n    \"The paper [rag_survey] proposes adapting granularity to tasks.\",\n    \"Examples of adapted granularity include Item IDs and Sentence pairs.\",\n    \"The paper [rag_survey] discusses Indexing Optimization.\",\n    \"Indexing Optimization involves processing and segmenting documents into embeddings.\",\n    \"Indexing Optimization uses vector databases to ensure correct context retrieval.\",\n    \"The paper [rag_survey] discusses Adaptive and Iterative Retrieval.\",\n    \"Iterative retrieval involves alternating retrieval and generation.\",\n    \"Recursive retrieval involves refining queries into sub-problems.\",\n    \"Adaptive retrieval involves autonomously determining when to retrieve.\",\n    \"The paper [rag_survey] mentions Self-RAG.\",\n    \"Self-RAG introduces reflection tokens.\",\n    \"Self-RAG reflection tokens include 'retrieve' and 'critic'.\",\n    \"Self-RAG allows the model to autonomously decide when to activate retrieval.\",\n    \"Self-RAG conducts fragment-level beam search to derive coherent sequences.\",\n    \"Self-RAG improves the retrieval decision-making process.\",\n    \"The paper [crag] proposes a Retrieval Evaluator.\",\n    \"The Retrieval Evaluator predicts relevance scores for question-document pairs.\",\n    \"The Retrieval Evaluator determines if retrieval is correct.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 466,
+    "prompt_eval_count": 422,
+    "total_duration": 9941728211
+  }
+}

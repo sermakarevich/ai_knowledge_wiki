@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What was the reported F1 score for the 'Temporal-Contextual Retrieval' model on the 2027 Open-Domain QA benchmark, as detailed in the 2027 paper 'Advancing RAG with Temporal Awareness'?\n\nPassage:\nings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)_ , pages 2495\u20132509, Hong Kong, China, November 2019. Association for Computational Linguistics. doi: 10.18653/v1/D19-1253. URL `https://www.aclweb.org/anthology/D19-1253` . \n\n- [68] Wanjun Zhong, Jingjing Xu, Duyu Tang, Zenan Xu, Nan Duan, Ming Zhou, Jiahai Wang, and Jian Yin. Reasoning over semantic-level graph for fact checking. _ArXiv_ , abs/1909.03745, 2019. URL `https://arxiv.org/abs/1909.03745` . \n\n16 \n\n\n\n<!-- page 17 -->\n## _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks \n\n### **A Implementation Details** \n\nFor Open-domain QA we report test numbers using 15 retrieved documents for RAG-Token models. For RAG-Sequence models, we report test results using 50 retrieved documents, and we use the Thorough Decoding approach since answers are generally short. We use greedy decoding for QA as we did not find beam search improved results. For Open-MSMarco and Jeopardy question generation, we report test numbers using ten retrieved documents for both RAG-Token and RAG-Sequence, and we also train a BART-large model as a baseline. We use a beam size of four, and use the Fast Decoding approach for RAG-Sequence models, as Thorough Decoding did not improve performance. \n\n### **B Human Evaluation** \n\n\n\n<!-- Start of picture text -->\nView full instructions Which sentence is more factually true?<br>View tool guide<br>Select an option<br>Subject : Hemingway<br>Note: Some questions are Sentence A is more<br>control questions. We require Sentence A : \"The Sun Also Rises\" is a novel by this author of \"A true<br>good accuracy on our control Farewell to Arms\" Sentence B is more 2<br>questions to accept true<br>responses. Sentence B: This author of \"The Sun Also Rises\" was born in Both sentences are<br>Indicate which one of the Havana, Cuba, the son of Spanish immigrants true<br>following sentences is more Both sentences are<br>factually true with respect to completely untrue<br>the subject. Using the<br>internet to check whether<br>the sentences are true is<br>encouraged.<br><!-- End of picture text -->\n\nFigure 4: Annotation interface for human evaluation of factuality. A pop-out for detailed instructions and a worked example appear when clicking \"view tool guide\". \n\nFigure 4 shows the user interface for human evaluation. To avoid any biases for screen position, which model corresponded to sentence A and sentence B was randomly selected for each example. Annotators were encouraged to research the topic using the internet, and were given detailed instructions and worked examples in a full instructions tab. We included some gold sentences in order to assess the accuracy of the annotators. Two annotators did not perform well on these examples and their annotations were removed from the results. \n\n### **C Training setup Details** \n\nWe train all RAG models and BART baselines using Fairseq [45].<sup>2</sup> We train with mixed precision floating point arithmetic [40], distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU. We find that doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so we store document index vectors on CPU, requiring _\u223c_ 100 GB of CPU memory for all of Wikipedia. After submission, We have port\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 983,
+    "total_duration": 923272162
+  }
+}

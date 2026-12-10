@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ## **3.1 Index Process**\nIn a RAG system, the retrieval system works using embeddings that provide a compressed semantic representation of the document. An embedding is expressed as a vector of numbers. During the Index process each document is split into smaller chunks that are converted into an embedding using an embedding model. The original chunk and the embedding are then indexed in a database. Software engineers face design decisions around how best to chunk the document and how large a chunk should be. If chunks are too small certain questions cannot be answered, if the chunks are too long then the answers include generated noise.\n\n[1] _Indexing_ starts with the cleaning and extraction of raw data in diverse formats like PDF, HTML, Word, and Markdown, which is then converted into a uniform plain text format. To accommodate the context limitations of language models, text is segmented into smaller, digestible chunks. Chunks are then encoded into vector representations using an embedding model and stored in vector database. This step is crucial for enabling efficient similarity searches in the subsequent retrieval phase.\n_Retrieval_ . Upon receipt of a user query, the RAG system employs the same encoding model utilized during the indexing phase to transform the query into a vector representation. It then computes the similarity scores between the query vector and the vector of chunks within the indexed corpus. The system prioritizes and retrieves the top K chunks that demonstrate the greatest similarity to the query. These chunks are subsequently used as the expanded context in prompt.\n\n[2] _1) Chunking Strategy:_ The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256, 512) [88]. Larger chunks can capture more context, but they also generate more noise, requiring longer processing time and higher costs. While smaller chunks may not fully convey the necessary context, they do have less noise. However, chunks leads to truncation within sentences, prompting the optimization of a recursive splits and sliding window methods, enabling layered retrieval by merging globally related information across multiple retrieval processes [89]. Nevertheless, these approaches still cannot strike a balance between semantic completeness and context length. Therefore, methods like Small2Big have been proposed, where sentences (small) are used as the retrieval unit, and the preceding and following sentences are provided as (big) context to LLMs [90].\n\n[3] ## **6.1 Chunking and Embeddings**\nChunking documents sounds trivial. However, the quality of chunking affects the retrieval process in many ways and in particular on the embeddings of the chunk then affects the similarity and matching of chunks to user queries. There are two ways of chunking: heuristics based (using punctuation, end of paragraph, etc.), and semantic chunking (using the semantics in the text to inform start-end of a chunk). Further research should explore the tradeoffs between these methods and their effects on critical downstream processes like embedding and similarity matching. A systematic evaluation framework comparing chunking techniques on metrics like query relevance and retrieval accuracy would benefit the field.\n\n[4] This approach allows us to use larger chunk sizes without a drop in quality (Figure 3) or the forced introduction of noise. We interate self-reflection steps up to a specified maximum number of times.\n\nClaims:\n- The paper discusses the Index process of a RAG system.\n- Chunk size has specific consequences in the Index process of a RAG system.\n- If chunks are too small, certain questions cannot be answered.\n- Small chunks may not contain enough context to address a query.\n- If chunks are too long, answers include generated noise.\n- Excess content in long chunks dilutes relevant information.\n- Chunk size is a key design decision for software engineers.\n- Software engineers must decide how to chunk documents.\n- Software engineers must decide the size of each chunk.\n- Finding the right balance for chunk size is non-trivial.\n- Larger chunks can capture more context.\n- Larger chunks generate more noise.\n- Larger chunks require longer processing time.\n- Smaller chunks reduce noise.\n- Smaller chunks may fail to fully convey necessary context.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The paper discusses the Index process of a RAG system.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Chunk size has specific consequences in the Index process of a RAG system.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"If chunks are too small, certain questions cannot be answered.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Small chunks may not contain enough context to address a query.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"If chunks are too long, answers include generated noise.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excess content in long chunks dilutes relevant information.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Chunk size is a key design decision for software engineers.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Software engineers must decide how to chunk documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Software engineers must decide the size of each chunk.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Finding the right balance for chunk size is non-trivial.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Larger chunks can capture more context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Larger chunks generate more noise.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Larger chunks require longer processing time.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Smaller chunks reduce noise.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Smaller chunks may fail to fully convey necessary context.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 438,
+    "prompt_eval_count": 904,
+    "total_duration": 3651179366
+  }
+}

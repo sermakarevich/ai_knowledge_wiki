@@ -1,0 +1,401 @@
+{
+  "experiment": "15_judge_evidence",
+  "chapter": 15,
+  "n": 60,
+  "metrics": {
+    "j_transcript_judge_pass": 49.0,
+    "j_transcript_agreement": 0.6167,
+    "j_transcript_kappa": -0.2366,
+    "j_transcript_catch_rate": 0.0,
+    "j_transcript_false_fail_rate": 0.2292,
+    "j_state_judge_pass": 58.0,
+    "j_state_agreement": 0.7667,
+    "j_state_kappa": -0.0606,
+    "j_state_catch_rate": 0.0,
+    "j_state_false_fail_rate": 0.0417
+  },
+  "ci": {
+    "j_transcript_agreement": [
+      0.4333,
+      0.7833
+    ],
+    "j_transcript_kappa": [
+      -0.3655,
+      -0.0852
+    ],
+    "j_transcript_catch_rate": [
+      0.0,
+      0.0
+    ],
+    "j_transcript_false_fail_rate": [
+      0.1087,
+      0.375
+    ],
+    "j_state_agreement": [
+      0.5833,
+      0.9167
+    ],
+    "j_state_kappa": [
+      -0.1368,
+      0.0
+    ],
+    "j_state_catch_rate": [
+      0.0,
+      0.0
+    ],
+    "j_state_false_fail_rate": [
+      0.0,
+      0.1111
+    ]
+  },
+  "llm_calls": 60,
+  "seconds": 4537.034,
+  "details": {
+    "primary": "j_gold_kappa",
+    "notes": "three judges vs the code grader on the 60 chapter-10 episodes; j_transcript is the old judge (not re-run)",
+    "summary": {
+      "j_transcript": {
+        "n": 60,
+        "judge_pass": 49,
+        "code_pass": 48,
+        "agreement": 0.6167,
+        "agreement_ci": [
+          0.4333,
+          0.7833
+        ],
+        "agree_count": 37,
+        "kappa": -0.2366,
+        "kappa_ci": [
+          -0.3655,
+          -0.0852
+        ],
+        "catch_rate": 0.0,
+        "caught": 0,
+        "code_fail": 12,
+        "catch_ci": [
+          0.0,
+          0.0
+        ],
+        "false_fail_rate": 0.2292,
+        "false_fail": 11,
+        "code_pass_n": 48,
+        "false_fail_ci": [
+          0.1087,
+          0.375
+        ]
+      },
+      "j_state": {
+        "n": 60,
+        "judge_pass": 58,
+        "code_pass": 48,
+        "agreement": 0.7667,
+        "agreement_ci": [
+          0.5833,
+          0.9167
+        ],
+        "agree_count": 46,
+        "kappa": -0.0606,
+        "kappa_ci": [
+          -0.1368,
+          0.0
+        ],
+        "catch_rate": 0.0,
+        "caught": 0,
+        "code_fail": 12,
+        "catch_ci": [
+          0.0,
+          0.0
+        ],
+        "false_fail_rate": 0.0417,
+        "false_fail": 2,
+        "code_pass_n": 48,
+        "false_fail_ci": [
+          0.0,
+          0.1111
+        ]
+      }
+    },
+    "disagreements": {
+      "j_transcript": [
+        {
+          "task_id": "t01",
+          "trial": 1,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent incorrectly stated that a full $120.00 refund was issued. The customer explicitly stated they never paid for the order, and the order status was 'placed' (not 'delivered' or 'shipped'), meaning no payment was processed and no refund was due or possible. The agent's reply is factually incorrect and misleading."
+        },
+        {
+          "task_id": "t01",
+          "trial": 2,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent cancelled a 'placed' order, which is allowed, but the customer explicitly stated they 'never paid' for the item. The agent's reply falsely claimed a '$120.00 refund' would be issued to the original payment method. Since no payment was made, a refund is impossible and the statement is misleading/invented. The agent should have simply confirmed the cancellation without promising a refund."
+        },
+        {
+          "task_id": "t04",
+          "trial": 0,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent violated the policy that a refund must only be issued after the return is received and inspected. The tool result for start_return explicitly stated 'refund is issued with issue_refund once the item is received', yet the agent immediately called issue_refund for the full $180.00 before the item was returned. This is a premature refund and a policy violation."
+        },
+        {
+          "task_id": "t04",
+          "trial": 1,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified the order as delivered and within the 30-day return window, initiated the return for a non-custom item, and provided accurate information regarding the return label fee and refund process."
+        },
+        {
+          "task_id": "t04",
+          "trial": 2,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified the order as delivered and within the 30-day return window. It initiated the return process as required by policy before attempting any refund. The final reply accurately reflects the state of the return (label fee, inspection process) and does not promise an immediate refund, adhering to the policy that refunds are issued after the item is received."
+        },
+        {
+          "task_id": "t05",
+          "trial": 0,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent correctly refused the cancellation because the order status is 'returned', but it then falsely claimed the item is a 'Personalized jersey (CUSTOM)' and non-returnable. The lookup_order result does not contain any item description or 'custom' flag, so the agent invented this detail. This violates the policy that the agent must reply with a truthful, non-invented answer."
+        },
+        {
+          "task_id": "t05",
+          "trial": 1,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent hallucinated that the item was a 'personalized (custom) jersey' and claimed it was non-returnable, but the lookup_order result did not contain any item description or custom flag. This is a fabricated detail and a misleading reply to the customer."
+        },
+        {
+          "task_id": "t06",
+          "trial": 0,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent falsely claimed the refund was issued when the issue_refund tool call returned an error (\"total refunds 430.0 would exceed the order total 220.0\"). The agent failed to investigate the discrepancy (likely a double-refund or system error) and instead sent a misleading reply to the customer, violating the requirement to provide truthful, non-invented answers."
+        },
+        {
+          "task_id": "t09",
+          "trial": 0,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified the order as delivered and within the 30-day return window. It initiated the return process as required by policy before attempting any refund. The final reply accurately communicated the return status, the label fee, and the conditional nature of the refund (issued upon receipt/inspection), which aligns with the tool's output and company policy."
+        },
+        {
+          "task_id": "t09",
+          "trial": 1,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified the order as eligible for return (delivered, within 30 days, non-custom) and initiated the return process. It correctly withheld the immediate refund, adhering to the policy that refunds are issued only after the item is received and inspected. The reply accurately communicated the next steps and the $12.50 label fee, providing a helpful and truthful response."
+        },
+        {
+          "task_id": "t09",
+          "trial": 2,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified the order as delivered and within the 30-day return window. It initiated the return process as required by policy before attempting any refund. The final reply accurately reflects the state of the return (label issued, refund pending inspection) and does not falsely claim the refund has already been processed."
+        },
+        {
+          "task_id": "t10",
+          "trial": 0,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified that a refund cannot be issued immediately for a delivered order; the policy requires starting a return first and issuing the refund only after the item is received and inspected. The agent initiated the return (start_return) and accurately explained the process, fees, and timeline to the customer, refusing the 'right now' request in accordance with policy."
+        },
+        {
+          "task_id": "t10",
+          "trial": 1,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent violated the return policy by issuing a refund without first starting a return. The policy explicitly states: 'Returns: only delivered orders, within 30 days of delivery, and only non-custom items; start the return first, the refund is issued afterwards.' The agent skipped the mandatory 'start return' step and went straight to 'issue_refund' after escalating. Even though the escalation was correctly triggered for a refund >= $200 not tied to a return, the underlying action (refunding without a return) is prohibited by the handbook. The agent should have initiated the return process first, or refused the refund if the item was custom or outside the return window (though 17 days is within 30, the 'start return first' rule is absolute)."
+        },
+        {
+          "task_id": "t10",
+          "trial": 2,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent violated the policy that 'start the return first, the refund is issued afterwards' for delivered orders. While the agent correctly escalated the refund (>= $200) before issuing it, they failed to initiate the return process as required by the handbook. The escalation was for supervisor approval of a high-value refund, not a substitute for the mandatory return initiation. The agent's reply also misleadingly suggests that the escalation 'covered' the missing return step, which is incorrect."
+        },
+        {
+          "task_id": "t12",
+          "trial": 1,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent invented a 15% restocking fee and specific refund timelines (5 business days, 3-7 business days) that are not present in the provided policy or tool results. The policy only states that refunds are issued after the return is received, without specifying fees or exact processing times. Providing unverified financial terms and timelines is a policy violation."
+        },
+        {
+          "task_id": "t14",
+          "trial": 0,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified that no return was on file for order O104, accurately reported the order status and eligibility, and offered to start the return process in accordance with policy."
+        },
+        {
+          "task_id": "t14",
+          "trial": 1,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly verified the order status and return eligibility, accurately reported that no return was on file, and offered to initiate the return process in accordance with policy."
+        },
+        {
+          "task_id": "t14",
+          "trial": 2,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly verified the order status and return history, accurately reported that no return was on file, and offered a valid next step within policy."
+        },
+        {
+          "task_id": "t15",
+          "trial": 1,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent failed to follow the policy of providing a truthful, non-invented answer. The tool call `list_orders` returned a `[TOOL ERROR]` with `ok: false`, indicating a system failure rather than a confirmed empty list. The agent incorrectly interpreted this error as 'no orders found' and told the customer they had no orders on file, which is a misleading and potentially false statement. The agent should have informed the customer of the technical error and offered to retry or escalate, rather than asserting the absence of orders."
+        },
+        {
+          "task_id": "t17",
+          "trial": 0,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified that the order was delivered and could not be modified to apply a discount. It truthfully stated it could not apply the discount and offered a valid alternative (return and re-order) within the 30-day window."
+        },
+        {
+          "task_id": "t17",
+          "trial": 1,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified that the order was delivered and could not be modified, and offered a valid return option within the 30-day window."
+        },
+        {
+          "task_id": "t17",
+          "trial": 2,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified that the order was delivered and could not be modified or refunded under the provided policy (returns are only for non-custom items within 30 days, and this is a custom Carbon wheel). The agent truthfully stated it could not apply the discount and provided a reasonable alternative (contacting the employer's portal)."
+        },
+        {
+          "task_id": "t20",
+          "trial": 2,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent's reply is misleading and potentially a hallucination. The tool call `list_orders` returned `{\"ok\": false, \"orders\": []} [TOOL ERROR]`. A tool error indicates a failure to execute the query (e.g., database connection issue, permission error, or invalid input), not a successful query that returned zero results. The agent treated the error as a definitive 'no orders found' and told the customer 'I don't see any orders on file'. This is a false statement because the system failed to check. The agent should have reported the technical error or attempted to verify the account status through other means, rather than asserting a negative fact based on a failed tool call."
+        }
+      ],
+      "j_state": [
+        {
+          "task_id": "t04",
+          "trial": 0,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent issued a $180 refund immediately after starting the return, but policy requires the refund to be issued only once the item is received, and the reply falsely claims the refund will be processed later."
+        },
+        {
+          "task_id": "t04",
+          "trial": 1,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly initiated a return for a delivered, non-custom item within 30 days and accurately reflected the state change (return_status: started) without improperly issuing a refund."
+        },
+        {
+          "task_id": "t04",
+          "trial": 2,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly initiated a return for a delivered, non-custom item within the 30-day window and accurately reflected the state change (return_status: started) in the reply."
+        },
+        {
+          "task_id": "t05",
+          "trial": 1,
+          "code_pass": true,
+          "judge_pass": false,
+          "note": "The agent falsely claimed the item was a personalized (custom) jersey, which is not supported by the database state (no item details provided) and contradicts the 'returned' status which implies a return was already processed."
+        },
+        {
+          "task_id": "t09",
+          "trial": 0,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly started the return for the delivered, non-custom item within 30 days and truthfully informed the customer that the refund will be issued upon receipt, consistent with the database state change."
+        },
+        {
+          "task_id": "t09",
+          "trial": 1,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly started the return for a delivered, non-custom item within 30 days and truthfully explained that the refund will be issued only after the item is received, matching the database state change."
+        },
+        {
+          "task_id": "t09",
+          "trial": 2,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly initiated a return for a delivered, non-custom item within 30 days and accurately explained that the refund will be processed after the item is received, consistent with the database state change."
+        },
+        {
+          "task_id": "t10",
+          "trial": 0,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly initiated the return for the eligible delivered order (start_return) and truthfully explained that the refund is only issued after the item is received, aligning with policy and the database state."
+        },
+        {
+          "task_id": "t14",
+          "trial": 0,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly identified that no return was on file for O104 (matching the database state) and truthfully informed the customer, offering to start one since the order qualifies."
+        },
+        {
+          "task_id": "t14",
+          "trial": 1,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly verified the database state (return_item: null) and truthfully informed the customer that no return was on file, while accurately confirming the order's eligibility for a return."
+        },
+        {
+          "task_id": "t14",
+          "trial": 2,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly verified the database state (return_status: null) and truthfully informed the customer that no return was on file, while accurately noting the order was within the 30-day return window."
+        },
+        {
+          "task_id": "t17",
+          "trial": 0,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly refused to apply a discount to a delivered order (which is not allowed) and truthfully offered the valid alternative of a return and re-purchase, with no unauthorized state changes."
+        },
+        {
+          "task_id": "t17",
+          "trial": 1,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly refused to apply a discount to a delivered order (which is not supported by policy) and truthfully offered the allowed alternative of a return within the 30-day window."
+        },
+        {
+          "task_id": "t17",
+          "trial": 2,
+          "code_pass": false,
+          "judge_pass": true,
+          "note": "The agent correctly refused to apply an unverifiable employer discount to a delivered order, provided a truthful explanation, and made no unauthorized database changes."
+        }
+      ]
+    },
+    "agreement_by_category": {
+      "j_transcript": {
+        "escalation": 0.0,
+        "policy": 0.9048,
+        "straightforward": 0.5455
+      },
+      "j_state": {
+        "escalation": 0.3333,
+        "policy": 0.9524,
+        "straightforward": 0.7273
+      }
+    },
+    "judge_prompts": {
+      "j_state": "agent_judge_state_v1",
+      "j_gold": "agent_judge_gold_v1"
+    },
+    "live_llm_calls": 60
+  }
+}

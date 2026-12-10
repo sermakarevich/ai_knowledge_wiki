@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the HyDE paper, the contrastive encoder serves as an unsupervised component that encodes the hypothetical document into an embedding vector. It is expected to act as a \"lossy compressor,\" where its dense bottleneck filters out extra (hallucinated) details from the embedding. The retrieval process leverages the document-document similarity encoded in the inner-product during contrastive training to find the most similar real documents.\n\nThe specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval paper is titled \"Leveraging passage retrieval with generative models for open domain question answering\" (ArXiv: abs/2007.01282).",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes a contrastive encoder.\",\n    \"The contrastive encoder serves as an unsupervised component.\",\n    \"The contrastive encoder encodes the hypothetical document into an embedding vector.\",\n    \"The contrastive encoder is expected to act as a lossy compressor.\",\n    \"The dense bottleneck of the contrastive encoder filters out extra details from the embedding.\",\n    \"The extra details filtered out by the dense bottleneck are described as hallucinated details.\",\n    \"The retrieval process leverages document-document similarity.\",\n    \"The document-document similarity is encoded in the inner-product during contrastive training.\",\n    \"The retrieval process uses this similarity to find the most similar real documents.\",\n    \"Gautier Izacard and Edouard Grave authored a specific 2020 paper.\",\n    \"This 2020 paper is cited in the references of the Dense Passage Retrieval paper.\",\n    \"The title of the 2020 paper is 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The ArXiv identifier for the 2020 paper is abs/2007.01282.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 268,
+    "prompt_eval_count": 189,
+    "total_duration": 2802289859
+  }
+}

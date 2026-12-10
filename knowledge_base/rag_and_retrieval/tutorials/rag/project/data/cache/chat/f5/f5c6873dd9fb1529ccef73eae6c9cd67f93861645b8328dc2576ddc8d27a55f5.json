@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the retrieval accuracy metrics reported in the 2023-2024 papers within this corpus compare to the top-performing systems on the 2026 Industry RAG Leaderboard?\n\nPassage:\n-1|MSM<br>R-L|arco<br>B-1|FVR-3<br>Label A|FVR-2<br>ccuracy|\n|---|---|---|---|---|---|---|---|---|---|---|\n|RAG-Token-BM25|29.7|41.5|32.1|33.1|17.5|22.3|55.5|48.4|**751**|**916**|\n|RAG-Sequence-BM25|31.8|44.1|36.6|33.8|11.1|19.5|56.5|46.9|**.**|**.**|\n|RAG-Token-Frozen|37.8|50.1|37.1|51.1|16.7|21.7|55.9|49.4|729|894|\n|RAG-Sequence-Frozen|41.2|52.1|41.8|52.6|11.8|19.6|56.7|47.3|.|.|\n|RAG-Token|43.5|54.8|**46.5**|51.9|**17.9**|**22.6**|56.2|**49.4**|745|906|\n|RAG-Sequence|**44.0**|**55.8**|44.9|**53.4**|15.3|21.5|**57.2**|47.5|.|.|\n\n\n\nbetween these dates and use a template \u201cWho is {position}?\u201d (e.g. \u201cWho is the President of Peru?\u201d) to query our NQ RAG model with each index. RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and 2018 leaders). This shows we can update RAG\u2019s world knowledge by simply replacing its non-parametric memory. \n\n**Effect of Retrieving more documents** Models are trained with either 5 or 10 retrieved latent documents, and we do not observe significant differences in performance between them. We have the flexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Open-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved documents. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. \n\n\n\n<!-- Start of picture text -->\n44 80<br>56<br>43<br>70 54 RAG-Tok R-L<br>42 RAG-Tok B-1<br>41 60 RAG-Tok 52 RAG-Seq R-L<br>40 RAG-Tok 50 RAG-SeqFixed DPR 50 RAG-Seq B-1<br>39 RAG-Seq 40 BM25 48<br>10 20 30 40 50 10 20 30 40 50 10 20 30 40 50<br>K Retrieved Docs K Retrieved Docs K Retrieved Docs<br>NQ Exact Match<br>NQ Answer Recall @ K Bleu-1 / Rouge-L score<br><!-- End of picture text -->\n\nFigure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall performance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 1039,
+    "total_duration": 935246280
+  }
+}

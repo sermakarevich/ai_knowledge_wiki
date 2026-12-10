@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction' (arXiv 2112.01488):\ngber. 2021. SDR: Efficient Neural Reranking using Succinct Document Representation. _arXiv preprint arXiv:2110.02065_ . \n\n- Zhuyun Dai and Jamie Callan. 2020. Context-aware term weighting for first stage passage retrieval. In _Proceedings of the 43rd International ACM SIGIR conference on research and development in Information Retrieval, SIGIR 2020, Virtual Event, China, July 25-30, 2020_ , pages 1533\u20131536. ACM. \n\n- Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of deep bidirectional transformers for language understanding. In _Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)_ , pages 4171\u20134186, Minneapolis, Minnesota. Association for Computational Linguistics. \n\n- Thomas Diggelmann, Jordan Boyd-Graber, Jannis Bulian, Massimiliano Ciaramita, and Markus Leippold. 2020. CLIMATE-FEVER: A Dataset for Verification of Real-World Climate Claims. _arXiv preprint arXiv:2012.00614_ . \n\n- Thibault Formal, Carlos Lassance, Benjamin Piwowarski, and St\u00e9phane Clinchant. 2021a. SPLADE v2: Sparse Lexical and Expansion Model for Information Retrieval. _arXiv preprint arXiv:2109.10086_ . \n\n- Thibault Formal, Benjamin Piwowarski, and St\u00e9phane Clinchant. 2021b. SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking. In _Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval_ , pages 2288\u20132292. \n\n- Luyu Gao and Jamie Callan. 2021. Unsupervised corpus aware language model pre-training for dense passage retrieval. _arXiv preprint arXiv:2108.05540_ . \n\n- Luyu Gao, Zhuyun Dai, and Jamie Callan. 2020. Modularized transfomer-based ranking framework. In _Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)_ , pages 4180\u20134190, Online. Association for Computational Linguistics. \n\n- Luyu Gao, Zhuyun Dai, and Jamie Callan. 2021. COIL: Revisit exact lexical match in information retrieval with contextualized inverted list. In _Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies_ , pages 3030\u20133042, Online. Association for Computational Linguistics. \n\n- Robert Gray. 1984. Vector quantization. _IEEE Assp Magazine_ , 1(2):4\u201329. \n\n- Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Ming-Wei Chang. 2020. Realm: Retrievalaugmented language model pre-training. _arXiv preprint arXiv:2002.08909_ . \n\n\n\n<!-- page 12 -->\n- Sebastian Hofst\u00e4tter, Sophia Althammer, Michael Schr\u00f6der, Mete Sertkan, and Allan Hanbury. 2020. Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation. _arXiv preprint arXiv:2010.02666_ . \n\n- Sebastian Hofst\u00e4tter, Sheng-Chieh Lin, Jheng-Hong Yang, Jimmy Lin, and Allan Hanbury. 2021. Efficiently Teaching an Effective Dense Retriever with Balanced Topic Aware Sampling. _arXiv preprint arXiv:2104.06967_ . \n\n- Samuel Hu\n\nPassage B, from 'Retrieval-Augmented Generation for Large Language Models: A Survey' (arXiv 2312.10997):\nrieval granularity ranges from fine to coarse, including Token, Phrase, Sentence, Proposition, Chunks, Document. Among them, DenseX [30]proposed the concept of using propositions as retrieval units. Propositions are defined as atomic expressions in the text, each encapsulating a unique factual segment and presented in a concise, self-contained natural language format. This approach aims to enhance retrieval precision and relevance. On the Knowledge Graph (KG), retrieval granularity includes Entity, Triplet, and sub-Graph. The granularity of retrieval can also be adapted to downstream tasks, such as retrieving Item IDs [40]in recommendation tasks and Sentence pairs [38]. Detailed information is illustrated in Table I. \n\n## _B. Indexing Optimization_ \n\nIn the Indexing phase, documents will be processed, segmented, and transformed into Embeddings to be stored in a vector database. The quality of index construction determines whether the correct context can be obtained in the retrieval phase. \n\n_1) Chunking Strategy:_ The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256, 512) [88]. Larger chunks can capture more context, but they also generate more noise, requiring longer processing time and higher costs. While smaller chunks may not fully convey the necessary context, they do have less noise. However, chunks leads to truncation within sentences, prompting the optimization of a recursive splits and sliding window methods, enabling layered retrieval by merging globally related information across multiple retrieval processes [89]. Nevertheless, these approaches still cannot strike a balance between semantic completeness and context length. Therefore, methods like Small2Big have been proposed, where sentences (small) are used as the retrieval unit, and the preceding and following sentences are provided as (big) context to LLMs [90]. \n\n_2) Metadata Attachments:_ Chunks can be enriched with metadata information such as page number, file name, author,category timestamp. Subsequently, retrieval can be filtered based on this metadata, limiting the scope of the retrieval. Assigning different weights to document timestamps during retrieval can achieve time-aware RAG, ensuring the freshness of knowledge and avoiding outdated information. \n\nIn addition to extracting metadata from the original documents, metadata can also be artificially constructed. For example, adding summaries of paragraph, as well as introducing hypothetical questions. This method is also known as Reverse HyDE. Specifically, using LLM to generate questions that can be answered by the document, then calculating the similarity between the original question and the hypothetical question during retrieval to reduce the semantic gap between the question and the answer. \n\n_3) Structural Index:_ One effective method for enhancing information retrieval is to establish a hierarchical structure for the documents. By constructing In structure, RAG system can expedite the retrieval and processing of pertinent data. \n\nWrite ONE comparative question of the form 'how does <aspect> in paper A differ from <aspect> in paper B', where the aspect is something both passages actually describe (e.g. a method, a metric, a design choice). Give a short reference answer contrasting the two, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How does the approach to handling document segmentation and context in retrieval differ between the ColBERTv2 paper and the RAG survey?\",\n  \"answer\": \"The ColBERTv2 paper focuses on late interaction retrieval using token-level representations and references methods like COIL for exact lexical matching, whereas the RAG survey discusses chunking strategies (fixed tokens, recursive splits) and metadata attachments to optimize indexing and retrieval granularity for LLMs.\",\n  \"quote_a\": \"Luyu Gao, Zhuyun Dai, and Jamie Callan. 2021. COIL: Revisit exact lexical match in information retrieval with contextualized inverted list.\",\n  \"quote_b\": \"The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256, 512) [88].\"\n}",
+  "usage": {
+    "eval_count": 190,
+    "prompt_eval_count": 1698,
+    "total_duration": 3747900677
+  }
+}

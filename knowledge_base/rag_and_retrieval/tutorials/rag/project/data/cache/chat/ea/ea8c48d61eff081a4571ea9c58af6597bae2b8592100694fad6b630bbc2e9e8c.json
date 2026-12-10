@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided sources do not contain any reference to a specific architecture called the \"Retriever-Generator Alignment Network\" (RGAN) or describe its architectural modifications for improving context utilization in long-form generation.\n\nWhat the available information does discuss regarding retriever-generator alignment is the approach of **RA-DIT**, which aligns the scoring functions between the Retriever and the Generator using KL divergence. This is presented as a method to coordinate fine-tuning of the LLM with fine-tuning of the retriever to align preferences, particularly when access to powerful proprietary models or larger open-source models is not available.\n\nAdditionally, the sources describe several adapter-based approaches for improving how retrieved context is utilized by language models, including:\n\n- **BGM**, which keeps the retriever and LLM fixed and trains a bridge Seq2Seq model in between to transform retrieved information into a format the LLM can work with effectively, enabling reranking, dynamic passage selection, and more advanced strategies.\n- **AAR (Augmentation-Adapted Retriever)**, a universal adapter designed to accommodate multiple downstream tasks.\n- **PRCA**, which adds a pluggable reward-driven contextual adapter to enhance performance on specific tasks.\n\nHowever, none of these are identified as \"RGAN,\" and no specific architectural modifications under that name are described in the available material. If RGAN is a distinct system, its details are not present in the sources provided here.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided sources do not contain any reference to a specific architecture called the Retriever-Generator Alignment Network (RGAN).\",\n    \"The provided sources do not describe architectural modifications for improving context utilization in long-form generation under the name RGAN.\",\n    \"The available information discusses an approach called RA-DIT regarding retriever-generator alignment.\",\n    \"RA-DIT aligns the scoring functions between the Retriever and the Generator using KL divergence.\",\n    \"RA-DIT is presented as a method to coordinate fine-tuning of the LLM with fine-tuning of the retriever.\",\n    \"RA-DIT aims to align preferences when access to powerful proprietary models or larger open-source models is not available.\",\n    \"The sources describe several adapter-based approaches for improving how retrieved context is utilized by language models.\",\n    \"BGM is an adapter-based approach that keeps the retriever and LLM fixed.\",\n    \"BGM trains a bridge Seq2Seq model in between the retriever and LLM.\",\n    \"BGM transforms retrieved information into a format the LLM can work with effectively.\",\n    \"BGM enables reranking, dynamic passage selection, and more advanced strategies.\",\n    \"AAR stands for Augmentation-Adapted Retriever.\",\n    \"AAR is a universal adapter designed to accommodate multiple downstream tasks.\",\n    \"PRCA adds a pluggable reward-driven contextual adapter.\",\n    \"PRCA is used to enhance performance on specific tasks.\",\n    \"None of the described approaches are identified as RGAN.\",\n    \"No specific architectural modifications under the name RGAN are described in the available material.\",\n    \"If RGAN is a distinct system, its details are not present in the sources provided.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 378,
+    "prompt_eval_count": 333,
+    "total_duration": 9394545089
+  }
+}

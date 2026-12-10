@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nColBERTv2 uses **KL-Divergence loss** to distill cross-encoder scores into the ColBERT architecture. The reason for choosing KL-Divergence is that ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder [1].\n\nIn addition to this distillation loss, ColBERTv2 also employs in-batch negatives per GPU, where a cross-entropy loss is applied to the positive score of each query against all passages corresponding to other queries in the same batch [1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 uses KL-Divergence loss to distill cross-encoder scores into the ColBERT architecture.\",\n    \"ColBERT produces scores defined as the sum of cosine similarities.\",\n    \"ColBERT scores have a restricted scale.\",\n    \"The restricted scale of ColBERT scores may not align directly with the output scores of the cross-encoder.\",\n    \"ColBERTv2 employs in-batch negatives per GPU.\",\n    \"ColBERTv2 applies a cross-entropy loss to the positive score of each query.\",\n    \"The cross-entropy loss in ColBERTv2 compares the positive score against all passages corresponding to other queries in the same batch.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 154,
+    "prompt_eval_count": 160,
+    "total_duration": 7736601986
+  }
+}

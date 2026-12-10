@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**Structural Alternatives (Hierarchical Trees and Knowledge Graphs):**\n\n*   **rag_survey**: This survey highlights several structural indexing methods:\n    *   **Hierarchical Index Structure**: It describes arranging files in parent-child relationships with data summaries at each node to aid swift traversal and determine which chunks to extract [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Indexing Optimization_].\n    *   **Knowledge Graph (KG) Index**: It notes that utilizing KGs to construct hierarchical structures maintains consistency and reduces hallucinations by delineating connections between concepts [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Indexing Optimization_].\n    *   **KGP**: Specifically mentions KGP [91], which proposes building an index between multiple documents using a KG consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity) to address multi-document reasoning [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Indexing Optimization_].\n    *   **GraphRAG**: Describes a method that partitions a graph into a hierarchy of communities and generates summaries in a bottom-up manner, contrasting with approaches that simply use hierarchical indexing for summaries [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **1 Introduction**].\n    *   **Other Systems**: The survey lists systems like **ToC** [57], **SKR** [58], **ITER-RETGEN** [14], **ITRG** [59], **CoQ** [51], **PaperQA** [53], **RoG**",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts discuss papers proposing structural or iterative alternatives to standard flat top-k chunk retrieval.\",\n    \"The rag_survey paper highlights structural indexing methods.\",\n    \"rag_survey describes a Hierarchical Index Structure.\",\n    \"The Hierarchical Index Structure arranges files in parent-child relationships.\",\n    \"The Hierarchical Index Structure includes data summaries at each node.\",\n    \"The Hierarchical Index Structure aids swift traversal.\",\n    \"The Hierarchical Index Structure helps determine which chunks to extract.\",\n    \"rag_survey notes the use of Knowledge Graph (KG) Indexes.\",\n    \"Utilizing KGs to construct hierarchical structures maintains consistency.\",\n    \"Utilizing KGs to construct hierarchical structures reduces hallucinations.\",\n    \"KGs delineate connections between concepts.\",\n    \"rag_survey mentions the KGP system.\",\n    \"KGP proposes building an index between multiple documents using a Knowledge Graph.\",\n    \"The KGP Knowledge Graph consists of nodes representing paragraphs or structures.\",\n    \"The KGP Knowledge Graph consists of edges representing semantic or lexical similarity.\",\n    \"KGP addresses multi-document reasoning.\",\n    \"rag_survey describes the GraphRAG method.\",\n    \"GraphRAG partitions a graph into a hierarchy of communities.\",\n    \"GraphRAG generates summaries in a bottom-up manner.\",\n    \"GraphRAG contrasts with approaches that simply use hierarchical indexing for summaries.\",\n    \"rag_survey lists the ToC system.\",\n    \"rag_survey lists the SKR system.\",\n    \"rag_survey lists the ITER-RETGEN system.\",\n    \"rag_survey lists the ITRG system.\",\n    \"rag_survey lists the CoQ system.\",\n    \"rag_survey lists the PaperQA system.\",\n    \"rag_survey lists the RoG system.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 382,
+    "prompt_eval_count": 422,
+    "total_duration": 5958276035
+  }
+}

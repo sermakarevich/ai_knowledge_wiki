@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.\n\nSection: **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **4 The WikiEval Dataset**\n\nChunk:\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **4 The WikiEval Dataset**\n\nTo evaluate the proposed framework, we ideally need examples of question-context-answer triples which are annotated with human judgments. We can then verify to what extent our metrics agree with human assessments of faithfulness, answer relevance and context relevance. Since we are not aware of any publicly available datasets that could be used for this purpose, we created a new dataset, which we refer to as _WikiEval_<sup>4</sup> . To construct the dataset, we first selected 50 Wikipedia pages covering events that have happened since the start of 2022<sup>5</sup> . In selecting these pages, we prioritised those with recent edits. For each of the 50 pages, we then asked ChatGPT to suggest a question that can be answered based on the introductory section of the page, using the following prompt: \n\n_Your task is to formulate a question from given context satisfying the rules given below:_ \n\n   _1. The question should be fully answered from the given context._ \n\n   _2. The question should be framed from a part that contains non-trivial information._ \n\n   _3. The answer should not contain any_ \n\n- 4https://huggingface.co/datasets/ \n\n- explodinggradients/WikiEval \n\n- 5That is, beyond the reported training cutoff of the model \n\n- we used in our experiments. \n\n_links._ \n\n_4. The question should be of moderate difficulty._ \n\n_5. The question must be reasonable and must be understood and responded to by humans._ \n\n_6. Do not use phrases that \u2019provided context\u2019, etc in the question_ \n\n- _context:_ \n\nWe also used ChatGPT to answer the generated question, when given the corresponding introductory section as context, using the following prompt: \n\n_Answer the question using the information from the given context. question:_ [question] _context:_ [context] \n\nAll questions were annotated along the three considered quality dimensions by two annotators. Both annotators were fluent in English and were given clear instructions about the meaning of the three considered quality dimensions. For faithfulness and context relevance, the two annotators agreed in around 95% of cases. For answer relevance, they agreed in around 90% of the cases. Disagreements were resolved after a discussion between the annotators. \n\n**Faithfulness** To obtain human judgements about faithfulness, we first used ChatGPT to answer the question without access to any additional context. We then asked the annotators to judge which\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation pipelines, and this section details the creation of the WikiEval dataset used to validate the framework's metrics against human judgments.",
+  "usage": {
+    "eval_count": 43,
+    "prompt_eval_count": 881,
+    "total_duration": 1244904342
+  }
+}

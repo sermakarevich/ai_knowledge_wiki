@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.5 Additional Results**]\n\u201cWho is the President of Peru?\u201d) to query our NQ RAG model with each index. RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and 2018 leaders). This shows we can update RAG\u2019s world knowledge by simply replacing its non-parametric memory. \n\n**Effect of Retrieving more documents** Models are trained with either 5 or 10 retrieved latent documents, and we do not observe significant differences in performance between them.\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.5 Additional Results**]\nHere, we replace RAG\u2019s retriever with a fixed BM25 system, and use BM25 retrieval scores as logits when calculating _p_ ( _z|x_ ). Table 6 shows the results. For FEVER, BM25 performs best, perhaps since FEVER claims are heavily entity-centric and thus well-suited for word overlap-based retrieval. Differentiable retrieval improves results on all other tasks, especially for Open-Domain QA, where it is crucial. \n\n**Index hot-swapping** An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time.\n\n[seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **2 RELATED WORK**]\nHowever, the application of RAG systems is broader than software engineering tasks. This paper complements existing work by presenting challenges faced during the implementation of a RAG system with a focus on practitioners. Errors and failures that arise from RAG systems overlap with other information retrieval systems including 1) no metrics for query rewriting, 2) document re-ranking, and 3) effective content summarisation [19]. Our results confirm this The unique aspects are related to the semantic and generative nature of the use of large language models including evaluating factual accuracy [16]. \n\n## **3 RETRIEVAL AUGMENTED GENERATION** \n\nWith the explosion in popularity of large language model services such as ChatGPT<sup>2</sup> , Claude<sup>3</sup> , and Bard<sup>4</sup> , people have explored their use as a question and answering systems.\n\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **2 Related Work**]\nCompared with recent studies (Schick et al., 2023; Luo et al., 2023; Asai et al., 2024) that are the most relevant to our work, a main difference should be highlighted. These approaches target on exploiting retrieval as a useful tool to augment generation or whether retrieval is necessary, while this study particularly studies the scenarios where the retriever returns inaccurate results. To the best of our knowledge, this paper makes the first attempt to explore and design corrective strategies for RAG to improve its robustness of generation. \n\n## **3 Task Formulation** \n\nFollowing previous work (Lewis et al., 2020; Asai et al., 2024), given input _X_ and an accessible corpus containing a large amount of knowledge documents _C_ = _{d_ 1 _, ..., dN }_ , the system is expected to generate the output _Y_ . The entire \n\nframework is usually divided into a retriever _R_ and a generator _G_ .\n\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **B Experiments** > **B.5 Results on PubHealth and Arc-Challenge**]\n### **5.6 Robustness to Retrieval Performance** \n\nTo further verify the robustness of the proposed method to retrieval performance, we studied how the generation performance changed given different \n\n\n\n<!-- Start of picture text -->\n70<br>Self-RAG Self-CRAG<br>60<br>50<br>40<br>30<br>no retrieval<br>20 69.8 60 50 40 30 20 10<br>(Actual)<br>Accuracy of retrieval<br>Accuracy of generation<br><!-- End of picture text -->\n\nFigure 3: The generation performance of Self-RAG and Self-CRAG given different retrieval performance on the PopQA dataset with SelfRAG-LLaMA-7b. The lower horizontal line demonstrates the performance of the generator without retrieval. \n\n|LLaMA2-hf-7b SelfRAG-LLaMA2-7b|\n|---|\n|PopQA|\n|CRAG<br>54.9<br>59.8|\n|RAG<br>50.5<br>52.8|\n|RAG w. web<br>52.2<br>53.8|\n|Self-CRAG<br>49.0<br>61.8|\n|Self-RAG<br>29.0<br>54.9|\n|Self-RAG w. web<br>24.9<br>57.9|\n\n\n\nTable 5: Comparison results between CRAG, SelfCRAG and RAG, Self-RAG with the same input in terms of accuracy.\n\nQuestion: How do the retrieval accuracy metrics reported in the 2023-2024 papers within this corpus compare to the top-performing systems on the 2026 Industry RAG Leaderboard?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1299,
+    "total_duration": 1093352704
+  }
+}

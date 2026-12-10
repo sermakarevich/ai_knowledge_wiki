@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **rag_survey** categorizes retrieval sources into unstructured data (text from corpora like Wikipedia), semi-structured data (PDFs), structured data (Knowledge Graphs), and LLM-generated content [rag_survey \u00a7A. Retrieval Source]. It notes that text is the mainstream source, with a trend toward using LLM-generated content for retrieval [rag_survey \u00a7A. Retrieval Source].\n*   **crag** utilizes two distinct types of external knowledge: \"internal knowledge\" derived from refining retrieved documents into knowledge strips, and \"external knowledge\" obtained via web searches (specifically using the Google Search API and Wikipedia) when initial retrieval is deemed incorrect [crag \u00a7B.3 Implementation Details].\n*   **graphrag** relies on a graph index built from source documents, specifically deriving an entity knowledge graph and pre-generating community summaries for groups of closely related entities [graphrag \u00a7Abstract].\n*   **rag** (the original RAG paper) primarily uses Wikipedia as the retrieval source for tasks like open-domain question answering and fact verification [rag \u00a73.4 Fact Verification].\n\nIn summary, while **rag** and **rag_survey** focus heavily on static text corpora (like Wikipedia) and structured/semi-structured data, **crag** actively incorporates live web search results as a corrective source, and **graphrag** uses a pre-computed entity knowledge graph and community summaries derived from the corpus.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"rag_survey categorizes retrieval sources into unstructured data, semi-structured data, structured data, and LLM-generated content.\",\n    \"rag_survey identifies text from corpora like Wikipedia as an example of unstructured data.\",\n    \"rag_survey identifies PDFs as an example of semi-structured data.\",\n    \"rag_survey identifies Knowledge Graphs as an example of structured data.\",\n    \"rag_survey notes that text is the mainstream retrieval source.\",\n    \"rag_survey notes a trend toward using LLM-generated content for retrieval.\",\n    \"crag utilizes two distinct types of external knowledge.\",\n    \"crag defines internal knowledge as derived from refining retrieved documents into knowledge strips.\",\n    \"crag defines external knowledge as obtained via web searches.\",\n    \"crag uses the Google Search API for web searches.\",\n    \"crag uses Wikipedia for web searches.\",\n    \"crag uses external knowledge when initial retrieval is deemed incorrect.\",\n    \"graphrag relies on a graph index built from source documents.\",\n    \"graphrag derives an entity knowledge graph.\",\n    \"graphrag pre-generates community summaries for groups of closely related entities.\",\n    \"The original RAG paper primarily uses Wikipedia as a retrieval source.\",\n    \"The original RAG paper uses Wikipedia for open-domain question answering.\",\n    \"The original RAG paper uses Wikipedia for fact verification.\",\n    \"rag and rag_survey focus heavily on static text corpora.\",\n    \"rag and rag_survey focus on structured and semi-structured data.\",\n    \"crag actively incorporates live web search results as a corrective source.\",\n    \"graphrag uses a pre-computed entity knowledge graph.\",\n    \"graphrag uses community summaries derived from the corpus.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 374,
+    "prompt_eval_count": 350,
+    "total_duration": 3449456925
+  }
+}

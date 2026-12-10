@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of existing methods that retrieve only short contiguous chunks, which limits holistic understanding of document context [raptor \u00a7Abstract]. It specifically targets \"thematic questions that require integrating knowledge from multiple parts of a text\" and \"complex, multi-step reasoning\" [raptor \u00a71 Introduction]. The model recursively embeds, clusters, and summarizes text chunks to construct a tree, allowing it to integrate information across lengthy documents at different levels of abstraction [raptor \u00a7Abstract].\n*   **GraphRAG**: This paper addresses \"query-focused summarization\" using a graph-based approach, moving from local to global understanding [graphrag \u00a7Title]. It is cited in the context of retrieval-augmented generation and narrative construction [graphrag \u00a7References].\n*   **RAG Survey (referencing specific works)**:\n    *   **IRCoT**: Uses chain-of-thought to guide the retrieval process and refines it with obtained results, addressing recursive retrieval [rag_survey \u00a7B. Recursive Retrieval].\n    *   **ToC**: Creates a clarification tree to optimize ambiguous parts of queries, useful in complex search scenarios where needs are not entirely clear [rag_survey \u00a7B. Recursive Retrieval].\n    *   **Multi-hop retrieval techniques**: The survey notes that recursive retrieval and multi-hop retrieval are utilized together to delve deeper into graph-structured data sources and extract interconnected information [rag_survey \u00a7B. Recursive Retrieval].\n    *   **Self-RAG**: Introduces \"reflection tokens\" to allow the model to introspect its outputs and autonomously decide when to activate retrieval, enhancing\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG but fails to mention 'Lost in the Middle: How Language Models Use Long Contexts', which is explicitly listed in the reference answer as a key paper addressing long contexts and multi-document QA.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 636,
+    "total_duration": 1421532327
+  }
+}

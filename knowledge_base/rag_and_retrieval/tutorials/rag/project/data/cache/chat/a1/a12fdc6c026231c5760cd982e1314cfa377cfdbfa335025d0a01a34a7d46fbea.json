@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems:\n\n**1. [rag_survey]**\n*   **Focus:** This survey comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG. It notes that current research often lacks analysis and summarization of how to evaluate RAG, and this paper aims to fill that gap by compiling and categorizing these elements.\n*   **Methodologies/Scope:**\n    *   It summarizes current assessment methods covering **26 tasks** and nearly **50 datasets**.\n    *   It outlines evaluation objectives, metrics, current evaluation benchmarks, and tools.\n    *   It anticipates future directions for enhancing evaluation methodologies to keep pace with RAG evolution, emphasizing the need for accurate and representative performance assessments.\n    *   It references specific tools and frameworks for evaluation, such as **RAGAS** (Automated evaluation of retrieval augmented generation) and **Ralle** (A framework for developing and evaluating retrieval-augmented large language models) [rag_survey \u00a7REFERENCES].\n\n**2. [seven_failure_points]**\n*   **Focus:** This paper discusses software engineering best practices for RAG systems, specifically highlighting **testing and monitoring** as areas for refinement.\n*   **Methodologies/Scope:**\n    *   It identifies that RAG systems require application-specific questions and answers for testing, which are often unavailable when indexing unstructured documents.\n    *   It suggests using **LLMs for generating questions** from multiple documents to create test data, though it notes that generating realistic, domain-relevant questions remains an open problem.\n    *   It advocates for the use of **quality metrics** to assist engineers in making quality tradeoffs, acknowledging that LLMs introduce latency and cost concerns that change with each release.\n    *   It proposes incorporating ideas",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [rag_survey] comprehensively reviews downstream tasks for RAG.\",\n    \"The paper [rag_survey] comprehensively reviews datasets for RAG.\",\n    \"The paper [rag_survey] comprehensively reviews benchmarks for RAG.\",\n    \"The paper [rag_survey] comprehensively reviews evaluation methods for RAG.\",\n    \"The paper [rag_survey] notes that current research often lacks analysis of how to evaluate RAG.\",\n    \"The paper [rag_survey] notes that current research often lacks summarization of how to evaluate RAG.\",\n    \"The paper [rag_survey] aims to fill the gap in RAG evaluation analysis and summarization.\",\n    \"The paper [rag_survey] compiles and categorizes RAG evaluation elements.\",\n    \"The paper [rag_survey] summarizes assessment methods covering 26 tasks.\",\n    \"The paper [rag_survey] summarizes assessment methods covering nearly 50 datasets.\",\n    \"The paper [rag_survey] outlines evaluation objectives for RAG.\",\n    \"The paper [rag_survey] outlines evaluation metrics for RAG.\",\n    \"The paper [rag_survey] outlines current evaluation benchmarks for RAG.\",\n    \"The paper [rag_survey] outlines tools for RAG evaluation.\",\n    \"The paper [rag_survey] anticipates future directions for enhancing RAG evaluation methodologies.\",\n    \"The paper [rag_survey] emphasizes the need for accurate performance assessments of RAG.\",\n    \"The paper [rag_survey] emphasizes the need for representative performance assessments of RAG.\",\n    \"The paper [rag_survey] references the tool RAGAS.\",\n    \"RAGAS is described as a tool for automated evaluation of retrieval augmented generation.\",\n    \"The paper [rag_survey] references the framework Ralle.\",\n    \"Ralle is described as a framework for developing and evaluating retrieval-augmented large language models.\",\n    \"The paper [seven_failure_points] discusses software engineering best practices for RAG systems.\",\n    \"The paper [seven_failure_points] highlights testing as an area for refinement in RAG systems.\",\n    \"The paper [seven_failure_points] highlights monitoring as an area for refinement in RAG systems.\",\n    \"The paper [seven_failure_points] identifies that RAG systems require application-specific questions and answers for testing.\",\n    \"The paper [seven_failure_points] notes that application-specific questions and answers are often unavailable when indexing unstructured documents.\",\n    \"The paper [seven_failure_points] suggests using LLMs for generating questions from multiple documents to create test data.\",\n    \"The paper [seven_failure_points] notes that generating realistic, domain-relevant questions remains an open problem.\",\n    \"The paper [seven_failure_points] advocates for the use of quality metrics to assist engineers in making quality tradeoffs.\",\n    \"The paper [seven_failure_points] acknowledges that LLMs introduce latency concerns.\",\n    \"The paper [seven_failure_points] acknowledges that LLMs introduce cost concerns.\",\n    \"The paper [seven_failure_points] states that LLM latency and cost concerns change with each release.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 657,
+    "prompt_eval_count": 422,
+    "total_duration": 57773425477
+  }
+}

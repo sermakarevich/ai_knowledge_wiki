@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric memory have so far been only investigated for extractive downstream tasks. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token\n\nSection: **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **F Null Document Probabilities**\n\nChunk:\nRetrieval-Augmented Generation for Knowledge-Intensive NLP Tasks \u2014 **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **F Null Document Probabilities**\n\nWe experimented with adding \"Null document\" mechanism to RAG, similar to REALM [20] in order to model cases where no useful information could be retrieved for a given input. Here, if _k_ documents were retrieved, we would additionally \"retrieve\" an empty document and predict a logit for the null document, before marginalizing over _k_ + 1 predictions. We explored modelling this null document logit by learning (i) a document embedding for the null document, (ii) a static learnt bias term, or (iii) a neural network to predict the logit. We did not find that these improved performance, so in the interests of simplicity, we omit them. For Open MS-MARCO, where useful retrieved documents cannot always be retrieved, we observe that the model learns to always retrieve a particular set of documents for questions that are less likely to benefit from retrieval, suggesting that null document mechanisms may not be necessary for RAG. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This appendix section details the experimental evaluation of a \"Null document\" mechanism in the RAG framework, which allows the model to account for cases where no relevant information is retrieved. The authors tested various methods for modeling this null document logit but found no performance improvements, leading them to omit the mechanism in favor of simplicity.",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 602,
+    "total_duration": 1944141399
+  }
+}

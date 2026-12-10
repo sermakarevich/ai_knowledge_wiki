@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other passages (specifically the CRAG paper, which addresses issues with standard RAG) in the following ways:\n\n**1. Use of Supervision Signals**\n*   **RAG (Passage A):** The RAG model is trained **without supervision on retrieved evidence**. The text states, \"Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" noting that this makes the model applicable to real-world scenarios where such signals are unavailable [rag \u00a73.4 Fact Verification].\n*   **CRAG/Context Selection (Passage B):** The CRAG approach explicitly designs a \"lightweight retrieval evaluator\" to assess the quality and relevance of retrieved documents, triggering actions like \"Correct,\" \"Incorrect,\" or \"Ambiguous\" based on this evaluation [crag \u00a71 Introduction]. This implies a strategy that actively judges and potentially corrects the retrieved context, whereas the base RAG described in Passage A relies on the model's ability to marginalize over documents without explicit external evaluation of their quality during training.\n\n**2. Handling of Irrelevant or Low-Quality Documents**\n*   **RAG (Passage A):** RAG handles the potential for irrelevant documents by **marginalizing across documents** to obtain class probabilities. It also experimented with a \"Null document\" mechanism to model cases where no useful information is retrieved, but found that the model learned to retrieve specific documents for unanswerable questions, making the null mechanism unnecessary [rag \u00a74.4 Fact Verification] [rag \u00a7F Null Document Probabilities].\n*   **CRAG/Context Selection (Passage B):** The CRAG approach argues that standard RAG \"indiscriminately incorporate[s] the retrieved documents, regardless of whether these",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies discussed in the CRAG paper.\",\n    \"The CRAG paper addresses issues with standard RAG.\",\n    \"The RAG model is trained without supervision on retrieved evidence.\",\n    \"The RAG approach does not use supervision on retrieved evidence, unlike most other approaches to FEVER.\",\n    \"The lack of supervision on retrieved evidence makes the RAG model applicable to real-world scenarios where such signals are unavailable.\",\n    \"The CRAG approach designs a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator assesses the quality and relevance of retrieved documents.\",\n    \"The CRAG approach triggers actions like 'Correct,' 'Incorrect,' or 'Ambiguous' based on the evaluation of retrieved documents.\",\n    \"The CRAG approach actively judges and potentially corrects the retrieved context.\",\n    \"The base RAG described in Passage A relies on the model's ability to marginalize over documents.\",\n    \"The base RAG described in Passage A does not use explicit external evaluation of document quality during training.\",\n    \"RAG handles the potential for irrelevant documents by marginalizing across documents to obtain class probabilities.\",\n    \"RAG experimented with a 'Null document' mechanism to model cases where no useful information is retrieved.\",\n    \"The RAG model learned to retrieve specific documents for unanswerable questions.\",\n    \"The RAG model found the null document mechanism unnecessary because it learned to retrieve specific documents for unanswerable questions.\",\n    \"The CRAG approach argues that standard RAG indiscriminately incorporates retrieved documents.\",\n    \"The CRAG approach argues that standard RAG incorporates retrieved documents regardless of their quality.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 366,
+    "prompt_eval_count": 422,
+    "total_duration": 16538984679
+  }
+}

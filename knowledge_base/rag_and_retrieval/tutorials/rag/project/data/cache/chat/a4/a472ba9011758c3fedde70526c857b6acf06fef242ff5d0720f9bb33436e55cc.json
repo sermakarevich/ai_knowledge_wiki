@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the specific title of the generated summary in the example output is **\"Verdant Oasis Plaza and Unity March\"** [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **E System Prompts** > **E.2 Community Summary Generation**].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific title of the generated summary in the example output is \\\"Verdant Oasis Plaza and Unity March\\\".\",\n    \"The title is found in the section \\\"E System Prompts\\\".\",\n    \"The title is found in the subsection \\\"E.2 Community Summary Generation\\\".\",\n    \"The source document is titled \\\"From Local to Global: A GraphRAG Approach to Query-Focused Summarization\\\".\"\n  ]\n}",
+  "usage": {
+    "eval_count": 103,
+    "prompt_eval_count": 106,
+    "total_duration": 11113251906
+  }
+}

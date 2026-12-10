@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: Based on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. GraphRAG**\n*   **Focus:** Evaluating \"global sensemaking\" over an entire corpus, distinct from standard vector RAG benchmarks that focus on explicit fact retrieval [graphrag \u00a72.2].\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** Dynamically generates a set of questions tailored to the specific corpus to evaluate global sensemaking [graphrag \u00a72.2].\n    *   **Question Generation:** Uses LLM methods to generate questions whose answers serve as summaries of the corpus, while avoiding generating questions directly from the corpus itself to ensure fair evaluation [graphrag \u00a72.2].\n    *   **LLM-as-a-Judge:** Uses an LLM to evaluate how well the RAG system answers the generated questions, comparing generations from competing models to quantify relative performance when a gold standard is lacking [graphrag \u00a72.3].\n    *   **Custom Criteria:** Designs specific criteria for evaluation, noting that generic vector RAG criteria like \"context relevance\" or \"faithfulness\" are not relevant to global sensemaking [graphrag \u00a72.3].\n\n**2. Ragas**\n*   **Focus:** Automated assessment of retrieval-augmented generation systems, particularly in settings where reference answers may not be available [ragas \u00a71].\n*   **Methodology:**\n    *   **Automated Framework:** Proposes a framework for automated evaluation to address the limitations of perplexity-based evaluations (which are not predictive of downstream performance and inaccessible for closed models) and short extractive question-answering datasets [ragas \u00a71].\n    *   **Criteria-Based Evaluation:** Utilizes criteria to quantify the quality of generated texts, such as \"fluency,\" \"context\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies Ragas and its methodology but fails to mention the other specific papers cited in the reference answer ('Seven Failure Points' and 'Lost in the Middle'), instead introducing GraphRAG which is not part of the reference context.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 648,
+    "total_duration": 1473649526
+  }
+}

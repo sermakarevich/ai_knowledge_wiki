@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we propose to pivot through Hypothetical Document <u>Embeddings (HyDE). Given a query, HyDE first</u> zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a _hypothetical_ document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar _real_ documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder\u2019s dense bottleneck filtering out the incorrect details. Our experiments show that HyDE significantly outperforms the state-of-the-art unsupervised dense retriever Contriever and shows strong performance comparable to fine-tuned retrievers, acr\n\nSection: **Precise Zero-Shot Dense Retrieval without Relevance Labels** > **4 Experiments** > **4.1 Setup**\n\nChunk:\nPrecise Zero-Shot Dense Retrieval without Relevance Labels (HyDE) \u2014 **Precise Zero-Shot Dense Retrieval without Relevance Labels** > **4 Experiments** > **4.1 Setup**\n\n**Implementation** We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al. (2022)) and Contriever models (Izacard et al., 2021). We \n\nsample from InstructGPT using the OpenAI playground default temperature of 0.7 for open-ended generations. We use the English-only Contriever model for English retrieval tasks and multilingual mContriever for non-English tasks. We conducted retrieval experiments with the Pyserini toolkit (Lin et al., 2021a). \n\n**Datasets** We consider web search query sets TREC DL19 (Craswell et al., 2020a) and DL20 (Craswell et al., 2020b); they are based on the MS-MARCO dataset (Bajaj et al., 2016). We also use a diverse collection of 6 low-resource datasets from the BEIR dataset (Thakur et al., 2021). For non-English retrieval, we consider Swahili, Korean, Japanese, and Bengali from the Mr.Tydi dataset (Zhang et al., 2021). \n\nWe use different instructions for each dataset. They share a similar structure but have different quantifiers to control the exact form of the generated hypothetical documents. These instructions can be found in subsection A.1. \n\n**Compared Systems** Contriever models, Contriever and mContriever, serve as our major baseline. They are trained using unsupervised contrastive learning. HyDE retrievers share the _exact_ same embedding spaces with them. The only difference is how the query vector is built. These comparisons allow us to easily examine the effect of HyDE. The classical heuristic-based lexical retriever BM25 is also included. \n\nSeveral systems that involve fine-tuning on massive _relevance_ data are also included as references. We consider models fine-tuned on MSMARCO and transferred, DPR and ANCE, from the BEIR paper. For multilingual, we include the mDPR model from Mr.Tydi paper and MSMARCO fine-tuned mBERT and XLM-R from the Contriever paper. We also include the state-ofthe-art transfer learning models: Contriever and mContriever fine-tuned on MS-MARCO, denoted Contriever<sup>FT</sup> and mCon\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The HyDE method proposes using a language model to generate hypothetical documents for zero-shot dense retrieval, which are then encoded by an unsupervised model like Contriever. This section details the experimental setup, specifying the use of InstructGPT and Contriever models, the selection of English and multilingual datasets, and the baseline systems used for comparison.",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 925,
+    "total_duration": 1575629964
+  }
+}

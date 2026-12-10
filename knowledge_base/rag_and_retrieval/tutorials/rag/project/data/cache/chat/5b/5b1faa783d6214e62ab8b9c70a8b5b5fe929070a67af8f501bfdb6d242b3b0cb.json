@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI'd be happy to help compare the two evaluation approaches, though I should note that the context doesn't explicitly label passages as \"A\" and \"B.\" Based on the available sources, I'll interpret this as a comparison between the **traditional task-specific metrics approach** and the **LLM-based quality-dimension approach** described in the sources.\n\n**Traditional Task-Specific Approach (likely \"Passage A\"):**\nHistorically, RAG model evaluations have centered on performance in specific downstream tasks using established, task-bound metrics. For example, question answering relies on EM (Exact Match) and F1 scores, fact-checking uses Accuracy, and answer quality is measured with BLEU and ROUGE [1]. A summary table further maps metrics like Recall, Precision, MRR, NDCG, and Hit Rate to specific evaluation aspects such as Context Relevance, Noise Robustness, and Counterfactual Robustness [1]. This approach is inherently tied to a predefined task and its associated scoring function.\n\n**LLM-Based Quality-Dimension Approach (likely \"Passage B\"):**\nThe Ragas framework takes a different tack: rather than binding metrics to a single task, it evaluates generic quality dimensions\u2014Faithfulness, Answer Relevance, and Context Relevance\u2014using LLM-based scoring. Specifically, it compares against baselines like *GPT Score* (where ChatGPT assigns a 0\u201310 score per quality dimension using a descriptive prompt) and *GPT Ranking* (where the LLM selects the preferred answer among candidates) [4]. Ties are broken randomly [4]. This approach is task-agnostic and focuses on intrinsic answer quality rather than surface-level string matching or task-specific accuracy.\n\n**Key Differences:**\n| Aspect | Traditional (A) | LLM-Based (B) |\n|---|---|---|\n| Binding | Tied to a specific task (QA, fact-checking, etc.) | Task-agnostic quality dimensions |\n| Metric type | Deterministic (EM, F1, BLEU, ROUGE, NDCG) | Probabilistic / LLM-judged (0\u201310 scores, pairwise ranking) |\n| Granularity | Measures one aspect (e.g., factual recall) | Evaluates multiple dimensions simultaneously (faithfulness, relevance, context relevance) [4] |\n| Reference | Requires a gold answer or reference set | Can operate with just a context + generated answer [4] |\n\nIn short, the traditional approach asks *\"Did the model produce the exact expected output for this task?\"* while the LLM-based approach asks *\"How well does the generated answer reflect the context and the user's intent across multiple quality axes?\"* [1][4].\n\nIf you had different passages in mind as \"A\" and \"B,\" please let me know and I'll tailor the comparison accordingly.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The context does not explicitly label passages as 'A' and 'B'.\",\n    \"The comparison is interpreted as being between a traditional task-specific metrics approach and an LLM-based quality-dimension approach.\",\n    \"Historically, RAG model evaluations have centered on performance in specific downstream tasks.\",\n    \"Historical RAG evaluations used established, task-bound metrics.\",\n    \"Question answering evaluation relies on Exact Match (EM) scores.\",\n    \"Question answering evaluation relies on F1 scores.\",\n    \"Fact-checking evaluation uses Accuracy.\",\n    \"Answer quality is measured with BLEU.\",\n    \"Answer quality is measured with ROUGE.\",\n    \"A summary table maps metrics to specific evaluation aspects.\",\n    \"Recall is mapped to evaluation aspects such as Context Relevance.\",\n    \"Precision is mapped to evaluation aspects such as Noise Robustness.\",\n    \"MRR is mapped to evaluation aspects such as Counterfactual Robustness.\",\n    \"NDCG is mapped to evaluation aspects such as Context Relevance.\",\n    \"Hit Rate is mapped to evaluation aspects such as Noise Robustness.\",\n    \"The traditional approach is inherently tied to a predefined task.\",\n    \"The traditional approach is tied to an associated scoring function.\",\n    \"The Ragas framework evaluates generic quality dimensions.\",\n    \"The Ragas framework uses LLM-based scoring.\",\n    \"Faithfulness is a quality dimension evaluated by the Ragas framework.\",\n    \"Answer Relevance is a quality dimension evaluated by the Ragas framework.\",\n    \"Context Relevance is a quality dimension evaluated by the Ragas framework.\",\n    \"The Ragas framework compares against baselines like GPT Score.\",\n    \"In GPT Score, ChatGPT assigns a 0\u201310 score per quality dimension.\",\n    \"GPT Score uses a descriptive prompt.\",\n    \"The Ragas framework compares against baselines like GPT Ranking.\",\n    \"In GPT Ranking, the LLM selects the preferred answer among candidates.\",\n    \"Ties in GPT Ranking are broken randomly.\",\n    \"The LLM-based approach is task-agnostic.\",\n    \"The LLM-based approach focuses on intrinsic answer quality.\",\n    \"The LLM-based approach does not focus on surface-level string matching.\",\n    \"The LLM-based approach does not focus on task-specific accuracy.\",\n    \"The traditional approach is tied to specific tasks like QA or fact-checking.\",\n    \"The traditional approach uses deterministic metrics.\",\n    \"EM is a deterministic metric.\",\n    \"F1 is a deterministic metric.\",\n    \"BLEU is a deterministic metric.\",\n    \"ROUGE is a deterministic metric.\",\n    \"NDCG is a deterministic metric.\",\n    \"The LLM-based approach uses probabilistic or LLM-judged metrics.\",\n    \"The LLM-based approach uses 0\u201310 scores.\",\n    \"The LLM-based approach uses pairwise ranking.\",\n    \"The traditional approach measures one aspect at a time.\",\n    \"The LLM-based approach evaluates multiple dimensions simultaneously.\",\n    \"The traditional approach requires a gold answer or reference set.\",\n    \"The LLM-based approach can operate with just a context and a generated answer.\",\n    \"The traditional approach asks if the model produced the exact expected output for a task.\",\n    \"The LLM-based approach asks how well the generated answer reflects the context and user intent across multiple quality axes.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 738,
+    "prompt_eval_count": 632,
+    "total_duration": 12021620322
+  }
+}

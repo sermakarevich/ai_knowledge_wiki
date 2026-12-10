@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: According to the paper, what specific type of human input does Ragas allow users to avoid when evaluating RAG architectures?\n\nPassage:\n# Ragas: Automated Evaluation of Retrieval Augmented Generation\n\n<!-- page 1 -->\n# **Ragas: Automated Evaluation of Retrieval Augmented Generation** \n\n## **Shahul Es**<sup>_\u2020_</sup> **, Jithin James**<sup>_\u2020_</sup> **, Luis Espinosa-Anke**<sup>_\u2217\u2662_</sup> **, Steven Schockaert**<sup>_\u2217_</sup> \n\n> _\u2020_ Exploding Gradients \n\n> _\u2217_ CardiffNLP, Cardiff University, United Kingdom \n\n> _\u2662_ AMPLYFI, United Kingdom \n\nshahules786@gmail.com,jamesjithin97@gmail.com {espinosa-ankel,schockaerts1}@cardiff.ac.uk \n\n## **Abstract** \n\nWe introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs. \n\n## **1 Introduction** \n\nLanguage Models (LMs) capture a vast amount of knowledge about the world, which allows them to answer questions without accessing any external sources. This idea of LMs as repositories of knowledge emerged shortly after the introduction of BERT (Devlin et al., 2019) and became more firmly established with the introduction of ever larger LMs (Roberts et al., 2020). While the most recent Large Language Models (LLMs) capture enough knowledge to rival human performance across a wide variety of question answering benchmarks (Bubeck et al., 2023), the idea of using LLMs as knowledge bases still has two fundamental limitations. First, LLMs are not able to answer questions about events that have happened after they were trained. Second, even the largest models \n\nstruggle to memorise knowledge that is only rarely mentioned in the training corpus (Kandpal et al., 2022; Mallen et al., 2023). The standard solution to these issues is to rely on _Retrieval Augmented Generation (RAG)_ (Lee et al., 2019; Lewis et al., 2020; Guu et al., 2020). Answering a question then essentially involves retrieving relevant passages from a corpus and feeding these passages, along with the original question, to the LM. While initial approaches relied on specialised LMs for retrieval-augmented language modelling (Khandelwal et al., 2020; Borgeaud et al., 2022), recent work has suggested that simply adding retrieved documents to the input of a standard LM can also work well (Khattab et al., 2022; Ram et al., 2023; Shi et al., 2023), thus making it possible to use retrievalaugmented strategies in combination with LLMs that are only available through APIs. \n\nWhile the usefulness of retrieval-augmented strategies is clear, their implementation requires a significant amount of tuning, as the\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ .",
+  "usage": {
+    "eval_count": 33,
+    "prompt_eval_count": 938,
+    "total_duration": 1014707948
+  }
+}

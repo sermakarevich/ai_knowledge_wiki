@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] 12\n<!-- page 13 -->\nPublished as a conference paper at ICLR 2024\n- Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich K\u00a8uttler, Mike Lewis, Wen-tau Yih, Tim Rockt\u00a8aschel, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. _Advances in Neural Information Processing Systems_ , 33:9459\u20139474, 2020. URL https://doi.org/10.48550/arXiv.2005.11401.\n- Jerry Liu. LlamaIndex, 2022. URL https://github.com/jerryjliu/llama_index.\n- Nelson F Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang. Lost in the middle: How language models use long contexts. _arXiv preprint arXiv:2307.03172_ , 2023. URL https://arxiv.org/abs/2307.03172.\n\n[1] ### **3.2 HyDE**\nHyDE circumvents the aforementioned learning problem by performing search in documentonly embedding space that captures documentdocument similarity. This can be easily learned using unsupervised contrastive learning (Izacard et al., 2021; Gao et al., 2021; Gao and Callan, 2022). We set document encoder enc _d_ directly as a contrastive encoder enccon.\nThis function is also denoted as _f_ for simplicity. This unsupervised contrastive encoder will be shared by all incoming document corpus.\nTo build the query vector, we consider in addition an instruction following LM, InstructLM. It takes a query _q_ and a textual instruction INST and follows them to perform the task specified by INST. For simplicity, denote,\nIn this section, we first formally define the problem of (zero-shot) dense retrieval. Then we will introduce how HyDE is designed to solve it.\nNow we can use _g_ to map queries to \"hypothetical\" documents by sampling from _g_ , setting INST\n\n[2] With these ingredients, we propose to pivot through Hypothetical <u>Document Embeddings</u> (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document **is not** real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder's dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding. We use this vector to search against the corpus embeddings. The most similar _real_ documents are retrieved\n\n[3] Formally, _g_ defines a probability distribution based on the chain rule. In this paper, we simply consider the expectation value, assuming the distribution of **v** _qij_ is uni-modal, i.e. the query is not ambiguous. The study of ambiguous queries and diversity is left to future work. We estimate Equation 5 by sampling _N_ documents from _g_ , [ _d_<sup>\u02c6</sup> 1 _, d_<sup>\u02c6</sup> 2 _, ..., d_<sup>\u02c6</sup> _N_ ].\nWe also consider the query as a possible hypothesis,\nInner product is computed between **v** \u02c6 _qij_ and the set of all document vectors _{f_ ( _d_ ) _|d \u2208 Di}_ . The most similar documents are retrieved. Here the encoder function _f_ serves as a lossy compressor that outputs dense vectors, where the extra details are filtered and left out from the vector. It further grounds the hypothetical vector to the actual corpus and the real documents. The full HyDE system is illustrated in Figure 1.\n\n[4] ## 2 RELATED WORK\n**Why Retrieval?** Recent advances in hardware and algorithms have indeed expanded the context lengths that models can handle, leading to questions about the need for retrieval systems (Dai et al., 2019; Dao et al., 2022; Liu et al., 2023). However, as Liu et al. (2023) and Sun et al. (2021) have noted, models tend to underutilize long-range context and see diminishing performance as context length increases, especially when pertinent information is embedded within a lengthy context. Moreover, practically, use of long contexts is expensive and slow. This suggests that selecting the most relevant information for knowledge-intensive tasks is still crucial.\n\nClaims:\n- The HyDE paper states that documents produced by its generative model are not real.\n- The HyDE paper states that generated documents can contain factual errors.\n- The HyDE paper describes generated documents as being like relevant documents.\n- HyDE hypothetical documents are expected to capture relevance by giving an example.\n- HyDE generated documents may contain hallucinated details.\n- In the HyDE design, the unsupervised contrastive encoder acts as a lossy compressor.\n- The lossy compressor filters out hallucinated details from the embedding vector.\n- The lossy compressor preserves the core relevance signal.\n- The HyDE process grounds the hypothetical vector to the actual corpus and real documents.\n- The provided context does not describe a temporal mismatch error type in the Lost in the Middle paper.\n- The provided context contains a bibliographic citation for the Lost in the Middle paper.\n- The provided context mentions that models tend to underutilize long-range context.\n- The provided context mentions that model performance diminishes as context length increases.\n- The provided context notes that performance diminishes especially when pertinent information is embedded within a lengthy context.\n- The phenomenon described in the Lost in the Middle paper is a positional attention degradation.\n- The positional attention degradation is characterized by a U-shaped attention curve.\n- The Lost in the Middle paper is not about temporal inconsistency in a retrieval corpus.\n- The Lost in the Middle paper was authored by Liu et al. in 2023.\n- The Lost in the Middle paper studies how LMs struggle to retrieve relevant information positioned in the middle of a long context window.\n- The Lost in the Middle paper focuses on positional bias.\n- There is no evidence that the Lost in the Middle paper identifies temporal mismatch as a specific retrieval-corpus error type.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The HyDE paper states that documents produced by its generative model are not real.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper states that generated documents can contain factual errors.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper describes generated documents as being like relevant documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HyDE hypothetical documents are expected to capture relevance by giving an example.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HyDE generated documents may contain hallucinated details.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the HyDE design, the unsupervised contrastive encoder acts as a lossy compressor.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The lossy compressor filters out hallucinated details from the embedding vector.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The lossy compressor preserves the core relevance signal.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The HyDE process grounds the hypothetical vector to the actual corpus and real documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context does not describe a temporal mismatch error type in the Lost in the Middle paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context contains a bibliographic citation for the Lost in the Middle paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context mentions that models tend to underutilize long-range context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context mentions that model performance diminishes as context length increases.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context notes that performance diminishes especially when pertinent information is embedded within a lengthy context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The phenomenon described in the Lost in the Middle paper is a positional attention degradation.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The positional attention degradation is characterized by a U-shaped attention curve.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Lost in the Middle paper is not about temporal inconsistency in a retrieval corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Lost in the Middle paper was authored by Liu et al. in 2023.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Lost in the Middle paper studies how LMs struggle to retrieve relevant information positioned in the middle of a long context window.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Lost in the Middle paper focuses on positional bias.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"There is no evidence that the Lost in the Middle paper identifies temporal mismatch as a specific retrieval-corpus error type.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 725,
+    "prompt_eval_count": 1541,
+    "total_duration": 5706116742
+  }
+}

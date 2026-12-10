@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **rag_survey**: This paper discusses utilizing **Knowledge Graphs (KGs)** to construct a hierarchical structure of documents, which helps maintain consistency and reduces hallucinations. It also mentions **KGP**, which proposes building an index between multiple documents using KGs to capture logical relationships between content and structure [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Indexing Optimization_]. Additionally, it notes that **G-Retriever** integrates Graph Neural Networks (GNNs) and LLMs to enhance graph comprehension and employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Retrieval Source_].\n*   **graphrag**: This paper proposes a **GraphRAG** approach that leverages the inherent **modularity** of knowledge graphs to partition them into nested modular communities of closely related nodes, contrasting with approaches that simply use subgraphs or properties directly in prompts [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **2 Background** > **2.2 Using Knowledge Graphs with LLMs and RAG**]. It also describes a **self-reflection** prompt engineering approach used during knowledge graph extraction to address issues where larger chunk sizes result in fewer extracted entities [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **A Entity and Relationship Extraction Approach** > **A.2 Self-Reflection**].\n\nThe paper **seven_failure_points** describes standard top-k retrieval and re-ranking but does not propose a structural alternative like hierarchical trees or knowledge graphs\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the GraphRAG paper (From Local to Global) but fails to mention RAPTOR and Self-RAG, which are explicitly required by the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 55,
+    "prompt_eval_count": 626,
+    "total_duration": 1257528270
+  }
+}

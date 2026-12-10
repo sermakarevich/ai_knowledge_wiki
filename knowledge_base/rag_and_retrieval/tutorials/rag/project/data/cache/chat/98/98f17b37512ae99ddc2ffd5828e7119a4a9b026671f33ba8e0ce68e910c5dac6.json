@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 4.3 EXPERIMENTAL SETTINGS\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 4.3 EXPERIMENTAL SETTINGS\n (Ni et al., 2022) across all baselines for a fair comparison. \n\n> 5https://github.com/princeton-nlp/ALCE \n\n> 6We report numbers using the results reported in the paper as the implementations are not available. \n\n7 \n\n\n\n<!-- page 8 -->\nPreprint. \n\nTable 2: Overall experiment results on six tasks. **Bold** numbers indicate the best performance among non-proprietary models, and **gray-colored** bold text indicates the best proprietary model when they outperforms all non-proprietary models.<sup>_\u2217_</sup> indicates concurrent or recent results reported by concurrent work. \u2013 indicates numbers that are not reported by the original papers or are not applicable. Models are sorted based on scale. FS, em, rg, mau, prec, rec denote FactScore (factuality); str-em, rouge (correctness); MAUVE (fluency); citation precision and recall, respectively. \n\n||Short-f|orm|Close|d-set|Lo|ng-form|genera|tions (wit|h citatio|ns)|\n|---|---|---|---|---|---|---|---|---|---|---|\n|LM|PopQA<br>(acc)|TQA<br>(acc)|Pub<br>(acc)|ARC<br>(acc)|<br>Bio<br>(FS)|<br>(em)|<br>(rg)|<br>ASQA<br>(mau)|<br>(pre)|<br>(rec)|\n|||_L_|_Ms with_|_propriet_|_ary data_||||||\n|Llama2-c13B|20.0|59.3|49.4|38.4|55.9|22.4|29.6|28.6|\u2013|\u2013|\n|Ret-Llama2-c13B|51.8|59.8|52.1|37.9|79.9|32.8|34.8|43.8|19.8|36.1|\n|ChatGPT|29.3|**74.3**|70.1|**75.3**|71.8|35.3|36.2|68.8|\u2013|\u2013|\n|Ret-ChatGPT|50.8|65.7|54.7|**75.3**|\u2013|**40.7**|**39.9**|**\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the experimental setup and presents the overall results of Self-RAG across six diverse tasks, comparing its performance against various baselines and proprietary models. The table specifically highlights metrics for short-form closed-set questions and long-form generations with citations, demonstrating the framework's effectiveness in enhancing factuality and correctness.",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 956,
+    "total_duration": 1762859538
+  }
+}

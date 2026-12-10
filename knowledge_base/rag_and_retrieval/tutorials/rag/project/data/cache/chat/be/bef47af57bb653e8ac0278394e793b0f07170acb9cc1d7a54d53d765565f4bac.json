@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n3|77.8|\n|BM25|7|\u0017|50.0|63.3|74.8|\n|Gold|7|\u0017|42.6|63.1|78.3|\n|Gold|7|\u0013|51.1|69.1|80.8|\n|Gold|31|\u0013|52.1|70.8|82.1|\n|Gold|127|\u0013|55.8|73.0|83.1|\n|G.+BM25<sup>(1)</sup>|31+32|\u0013|65.0|77.3|84.4|\n|G.+BM25<sup>(2)</sup>|31+64|\u0013|64.5|76.4|84.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The provided data compares the performance of BM25 and Gold retrieval methods across various configurations, showing that Gold with 127 parameters achieves scores of 55.8, 73.0, and 83.1, while hybrid methods combining Gold and BM25 (G.+BM25) yield higher results, with the G.+BM25(1) configuration (31+32 parameters) reaching 65.0, 77.3, and 84.4, and G.+BM25(2) (31+64 parameters) achieving 64.5, 76.4, and 84.",
+  "usage": {
+    "eval_count": 144,
+    "prompt_eval_count": 249,
+    "total_duration": 22041385970
+  }
+}

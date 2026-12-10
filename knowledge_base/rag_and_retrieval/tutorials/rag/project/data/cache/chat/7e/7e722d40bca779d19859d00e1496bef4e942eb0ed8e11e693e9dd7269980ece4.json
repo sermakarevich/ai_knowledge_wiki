@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [unknown] Sub question: What is the specific consequence of choosing chunk sizes that are too small in the Index process?\nResponse: The provided information does not contain any details about chunk sizes in an Index process or the consequences of choosing chunk sizes that are too small. The references to \"Index\" in the available material relate to the positional index of documents within a multi-document question-answering evaluation (e.g., \"Index 0\" meaning the answer document is placed at the very start of the context), not to a chunking or indexing pipeline. Therefore, I cannot provide a specific answer to this question based on the available information.\n\n[1] [unknown] Sub question: What is the specific consequence of choosing chunk sizes that are too long in the Index process?\nResponse: The provided information does not contain details about the specific consequences of choosing chunk sizes that are too long in an Index process. The available material focuses on how language models exhibit positional bias (recency bias and U-shaped performance curves) when processing long contexts, and on multi-document question-answering performance based on document position. It does not address chunking strategies or the effects of overly large chunk sizes during an indexing pipeline.\n\n[2] [lost_in_the_middle] ## **G Full Multi-Document Question Answering Results** \n\nThis section tabulates model performance when evaluated on the multi-document QA task with varying numbers of documents (Figure 5). \u201cIndex _n_ \u201d indicates performance when the document with the answer occurs at position _n_ + 1, where lower indices are closer to the start of the input context. For example, index 0 refers to performance when the document with the answer is placed at the very start of the context (i.e., first amongst all documents).\n\n[3] [lost_in_the_middle] We find that the U- shaped performance curve only appears in sufficiently large language models (with or without additional fine-tuning)\u2014the 7B Llama-2 models are solely recency biased, while the 13B and 70B models exhibit a U-shaped performance curve. In addition, we see that the Llama-2 supervised fine-tuning and reinforcement learning from human feedback procedure slightly mitigates the positional bias in smaller models (13B, akin to trends shown when comparing MPT-30B and MPT-30B-Instruct), but minimally affects trends on larger models (70B).\n\n[4] [lost_in_the_middle] For example, GPT-3.5-Turbo (16K) with query-aware contextualization achieves perfect performance when evaluated with 300 key-value pairs. \n\nIn contrast, without query-aware contextualization, the worst-case performance is 45.6% (Figure 7). Despite the significant impact on keyvalue retrieval performance, query-aware contextualization minimally affects performance trends in the multi-document question answering task (Figure 9); it slightly improves performance when the relevant information is located at the very beginning of the input context, but slightly decreases performance in other settings.\n\nClaims:\n- The available information does not address the consequences of choosing chunk sizes that are too small.\n- The available information does not address the consequences of choosing chunk sizes that are too long.\n- The material deals with positional bias in language models.\n- The material mentions recency bias.\n- The material mentions U-shaped performance curves.\n- The material deals with multi-document question-answering performance based on document position.\n- In the material, the term 'Index' refers to the positional placement of documents within a context.\n- In the material, 'Index 0' means the answer document is at the very start.\n- The term 'Index' in the material does not refer to a chunking or indexing pipeline.\n- The specific consequences requested are not present in the source material.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The available information does not address the consequences of choosing chunk sizes that are too small.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available information does not address the consequences of choosing chunk sizes that are too long.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The material deals with positional bias in language models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The material mentions recency bias.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The material mentions U-shaped performance curves.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The material deals with multi-document question-answering performance based on document position.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the material, the term 'Index' refers to the positional placement of documents within a context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the material, 'Index 0' means the answer document is at the very start.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The term 'Index' in the material does not refer to a chunking or indexing pipeline.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific consequences requested are not present in the source material.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 339,
+    "prompt_eval_count": 845,
+    "total_duration": 2952440267
+  }
+}

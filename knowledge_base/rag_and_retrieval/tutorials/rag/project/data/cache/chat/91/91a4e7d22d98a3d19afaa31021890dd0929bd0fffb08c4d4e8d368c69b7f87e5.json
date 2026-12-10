@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: The papers differ notably in the kind of external knowledge source they retrieve from:\n\n**RAG (2005.11401)** retrieves from a **fixed corpus of documents**. In the FEVER task, for example, RAG is supplied only with the claim and retrieves its own evidence from a pre-built collection of Wikipedia articles. The system's retrieval is evaluated against gold evidence annotations drawn from that same fixed set of articles, with the top retrieved document matching a gold article in 71% of cases and a gold article appearing in the top 10 retrieved articles in 90% of cases. The knowledge source is thus a static, bounded document collection.\n\n**CRAG (2401.15884)**, by contrast, turns to **large-scale web searches** as its external knowledge source. It employs a public and accessible commercial web search API to generate URL links for rewritten keyword-based queries. To mitigate the risk of biases or unreliable information that open-web searches might introduce, CRAG preferentially selects **authoritative and regulated web pages such as Wikipedia**. The system then navigates those web pages, transcribes their content, and applies a knowledge refinement method to extract relevant external knowledge. CRAG frames this approach as a response to the limitations of static, limited corpora, which can only return sub-optimal documents in terms of scope and diversity. Rather than relying solely on a fixed knowledge base, CRAG turns to the open web as a complementary source when retrieved results are deemed irrelevant.\n\nIn summary, RAG operates within a **pre-defined, static document corpus**, while CRAG extends beyond any fixed collection by leveraging **live web search** (with a preference for authoritative sources) to access a broader and more dynamic pool of external knowledge.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the difference between static corpora and web search sources (covering the 2401.15884 aspect of the reference), but it completely misses the distinction regarding structured hierarchical or graph-based representations mentioned in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 622,
+    "total_duration": 1514661155
+  }
+}

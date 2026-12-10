@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the excerpt from paper [2309.15217], Ragas allows users to avoid relying on **ground truth human annotations** when evaluating RAG architectures.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The information is sourced from paper 2309.15217.\",\n    \"Ragas is a tool for evaluating RAG architectures.\",\n    \"Ragas allows users to avoid relying on ground truth human annotations.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 76,
+    "total_duration": 1189359779
+  }
+}

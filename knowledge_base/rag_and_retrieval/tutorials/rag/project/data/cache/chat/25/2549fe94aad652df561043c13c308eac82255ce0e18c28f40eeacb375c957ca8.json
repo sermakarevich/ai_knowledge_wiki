@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers in the provided excerpts that specifically address multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures are [rag_survey] and [raptor].\n\n[rag_survey] discusses multi-hop retrieval techniques designed to delve into graph-structured data sources and extract interconnected information. It also highlights the development of RAG methods for super-long contexts to handle integrative or summary questions requiring the reading of large amounts of material. Additionally, it details recursive retrieval involving a structured index to process data hierarchically, including summarizing sections before performing retrieval.\n\n[raptor] explicitly addresses retrieval with recursive summaries, noting that this approach offers significant improvements over traditional retrieval-augmented LMs on tasks involving complex, multi-step reasoning and multi-document contexts.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The papers [rag_survey] and [raptor] address multi-hop or multi-document reasoning.\",\n    \"The papers [rag_survey] and [raptor] address long contexts.\",\n    \"The papers [rag_survey] and [raptor] address global summarization.\",\n    \"The papers [rag_survey] and [raptor] address recursive retrieval structures.\",\n    \"[rag_survey] discusses multi-hop retrieval techniques.\",\n    \"The multi-hop retrieval techniques in [rag_survey] are designed to delve into graph-structured data sources.\",\n    \"The multi-hop retrieval techniques in [rag_survey] extract interconnected information.\",\n    \"[rag_survey] highlights the development of RAG methods for super-long contexts.\",\n    \"The RAG methods for super-long contexts in [rag_survey] handle integrative or summary questions.\",\n    \"The RAG methods for super-long contexts in [rag_survey] require reading large amounts of material.\",\n    \"[rag_survey] details recursive retrieval involving a structured index.\",\n    \"The recursive retrieval in [rag_survey] processes data hierarchically.\",\n    \"The recursive retrieval in [rag_survey] includes summarizing sections before performing retrieval.\",\n    \"[raptor] explicitly addresses retrieval with recursive summaries.\",\n    \"Retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs.\",\n    \"The improvements of retrieval with recursive summaries are observed on tasks involving complex, multi-step reasoning.\",\n    \"The improvements of retrieval with recursive summaries are observed on tasks involving multi-document contexts.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 332,
+    "prompt_eval_count": 192,
+    "total_duration": 8941378389
+  }
+}

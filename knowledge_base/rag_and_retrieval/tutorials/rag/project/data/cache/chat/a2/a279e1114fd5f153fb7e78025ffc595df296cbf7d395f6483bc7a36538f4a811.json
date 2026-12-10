@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **A Task Prompts**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **A Task Prompts**\n: \n\nThe prompts to instruct ChatGPT as the evaluator were illustrated in Table 8, Table 9, and Table 10 respectively. \n\nTable 8: The direct prompt to GPT-3.5 Turbo as the evaluator. \n\nGiven a question, does the following document have exact information to answer the question? Answer yes or no only. \n\nQuestion: [question] Document: [document] \n\nQuestion: In what country is Wilcza Jama, Sok\u00f3\u0142ka County? \n\nDocument: Wilcza Jama is a village in the administrative district of Gmina Sok\u00f3\u0142ka, within Sok\u00f3\u0142ka County, Podlaskie Voivodeship, in north-eastern Poland, close to the border with Belarus. \n\nAnswer: Yes. \n\nQuestion: What sport does 2004 Legg Mason Tennis Classic play? \n\nDocument: The 2004 Legg Mason Tenis Classic was the 36th edition of this tennis tournament and was played on outdoor hard courts. The tournament was part of the International Series of the 2004 ATP Tour. It was held at the William H.G. FitzGerald Tennis Center in Washington, D.C. from August 16 through August 22, 2004. Answer: Yes. \n\nQuestion: Who is the author of Skin? \n\nTable 9: The prompt to GPT-3.5 Turbo with Chain-ofThought as the evaluator. \n\nGiven a question, does the following document have exact information to answer the question? Question: [question] Document: [document] Think Step by step, and answer with yes or no only. \n\nDocument: The Skin We\u2019re In: A Year of Black Resistance and Power is a book by Desmond Cole published by Doubleday Canada in 2020. The Skin We\u2019re In describes the struggle against racism in Canada during the year 2017, chronicling Cole\u2019s role as an anti-racist activist and the impact of systemic racism in Canadian society. Among the events it discusses are the aftermath of the assault of Dafonte Miller in late 2016 and Canada 150. The work argues that Canada is not immune to the anti-Black racism that characterizes American society. Due to an error by the publisher, the initial printing of the book\u2019s cover did not include word Black\u00efn the subtitle.<sup>\u00a8</sup> The mistake was later corrected. The book won the Toronto Book Award for 2020. In 2021, the book was nominated for the Shaughnessy Cohen\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces Corrective Retrieval Augmented Generation (CRAG), a framework designed to enhance the robustness of LLMs by evaluating the quality of retrieved documents and triggering corrective actions when necessary. This section details the specific prompts used to instruct ChatGPT as the lightweight retrieval evaluator, which assesses whether retrieved documents contain exact information to answer a given query.",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 896,
+    "total_duration": 1601496253
+  }
+}

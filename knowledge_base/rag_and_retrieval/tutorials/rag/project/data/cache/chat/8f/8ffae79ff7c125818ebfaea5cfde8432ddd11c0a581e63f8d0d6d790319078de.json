@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach differs from the Dense Passage Retrieval (DPR) approach in the initial processing of text chunks as follows:\n\n*   **GraphRAG:** Uses an LLM to build a graph index in two stages. First, it derives an **entity knowledge graph** from the source documents. Second, it pregenerates **community summaries** for groups of closely related entities [graphrag \u00a7Abstract]. This process involves generating a graph index from the source data and applying graph-based community detection to create a thematic partitioning of the data [graphrag \u00a72.1].\n*   **DPR:** Relies on a bi-encoder architecture where a document encoder produces a **dense representation** of a document, and a query encoder produces a query representation [rag \u00a72.2]. The retrieval process involves calculating the top-k documents with the highest prior probability using Maximum Inner Product Search (MIPS) based on these dense representations [rag \u00a72.2]. The RAPTOR paper notes that standard approaches like DPR predominantly rely on **chunking corpora and encoding with BERT-based retrievers** [raptor \u00a72 Related Work].\n\nIn summary, GraphRAG processes text by extracting entities and building a knowledge graph with community summaries, whereas DPR processes text by encoding chunks into dense vector representations for similarity search.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG uses an LLM to build a graph index.\",\n    \"GraphRAG builds the graph index in two stages.\",\n    \"GraphRAG derives an entity knowledge graph from source documents.\",\n    \"GraphRAG pregenerates community summaries for groups of closely related entities.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning of the data.\",\n    \"DPR relies on a bi-encoder architecture.\",\n    \"DPR uses a document encoder to produce a dense representation of a document.\",\n    \"DPR uses a query encoder to produce a query representation.\",\n    \"DPR retrieval involves calculating the top-k documents with the highest prior probability.\",\n    \"DPR uses Maximum Inner Product Search (MIPS) for retrieval.\",\n    \"DPR retrieval is based on dense representations.\",\n    \"RAPTOR notes that standard approaches like DPR predominantly rely on chunking corpora.\",\n    \"RAPTOR notes that standard approaches like DPR predominantly rely on encoding with BERT-based retrievers.\",\n    \"GraphRAG processes text by extracting entities.\",\n    \"GraphRAG processes text by building a knowledge graph with community summaries.\",\n    \"DPR processes text by encoding chunks into dense vector representations.\",\n    \"DPR uses dense vector representations for similarity search.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 288,
+    "prompt_eval_count": 313,
+    "total_duration": 44117755132
+  }
+}

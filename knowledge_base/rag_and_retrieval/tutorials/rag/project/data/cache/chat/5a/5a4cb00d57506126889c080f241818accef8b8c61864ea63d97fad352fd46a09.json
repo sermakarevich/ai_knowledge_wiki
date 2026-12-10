@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **GraphRAG**: This paper proposes a **graph-based RAG approach** that uses a **knowledge graph** to enable sensemaking over an entire corpus. It constructs a hierarchy of communities of closely related entities and generates community-level summaries in a bottom-up manner. Queries are answered through map-reduce processing of these community summaries, which serves as an alternative to vector RAG that relies on localized record retrieval [graphrag \u00a71 Introduction].\n*   **RAPTOR**: This paper presents a **tree-based retrieval system** that creates a **hierarchical tree structure** using recursive clustering and summarization. It augments LLMs with contextual information at various levels of abstraction, allowing retrieval from both original text and higher-level summaries. This structure balances broader thematic comprehension with granular details, offering an alternative to traditional flat retrieval methods [raptor \u00a75 CONCLUSION] [raptor \u00a73 METHODS].\n\nThe paper **seven_failure_points** discusses failure points in RAG systems and mentions chunking and embeddings as research areas but does not propose a specific structural alternative like a tree or graph in the provided excerpts [seven_failure_points \u00a76.1 Chunking and Embeddings].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG (From Local to Global) but fails to mention Self-RAG, which is explicitly listed in the reference answer as a key paper proposing iterative alternatives.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 503,
+    "total_duration": 1545638865
+  }
+}

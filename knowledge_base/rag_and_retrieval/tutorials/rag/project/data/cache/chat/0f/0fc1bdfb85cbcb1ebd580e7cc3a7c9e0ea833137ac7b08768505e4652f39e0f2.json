@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts from the **HyDE** paper describe the generated documents as \"hypothetical,\" \"unreal,\" and potentially containing \"factual errors\" or \"hallucinated details\" that are filtered out by the encoder's dense bottleneck [hyde \u00a71 Introduction]. However, the provided excerpts do not contain any reference to a paper titled \"Lost in the Middle,\" nor do they mention \"temporal mismatch\" as a specific type of error in a retrieval corpus.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The provided excerpts are from the HyDE paper.\",\n    \"The HyDE paper describes generated documents as hypothetical.\",\n    \"The HyDE paper describes generated documents as unreal.\",\n    \"The HyDE paper states that generated documents may contain factual errors.\",\n    \"The HyDE paper states that generated documents may contain hallucinated details.\",\n    \"The HyDE paper states that factual errors and hallucinated details are filtered out by the encoder's dense bottleneck.\",\n    \"The provided excerpts do not reference a paper titled 'Lost in the Middle'.\",\n    \"The provided excerpts do not mention 'temporal mismatch' as a specific type of error in a retrieval corpus.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 169,
+    "prompt_eval_count": 144,
+    "total_duration": 2990884536
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursively embedding, clustering, and summarizing chunks of text\" to construct a tree structure, addressing the limitation of retrieving only short contiguous chunks and enabling holistic understanding of document context [raptor \u00a7ABSTRACT]. It explicitly targets \"question-answering tasks that involve complex, multi-step reasoning\" and improves performance on benchmarks like QuALITY and NarrativeQA [raptor \u00a7ABSTRACT]. The method is designed to handle \"long documents\" and \"semantic depth and connection\" by building a recursive tree structure that balances broader thematic comprehension with granular details [raptor \u00a71 INTRODUCTION]. It also notes that standard contiguous segmentation may not capture complete semantic depth, which RAPTOR addresses by grouping nodes based on semantic similarity rather than just order [raptor \u00a72 RELATED WORK].\n\n*   **RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**: This survey discusses \"Recursive Retrieval\" as a technique used to improve the depth and relevance of search results by iteratively refining queries [rag_survey \u00a7B. Recursive Retrieval]. It also covers \"Adaptive Retrieval\" methods like Flare and Self-RAG, which refine the RAG framework to determine optimal retrieval moments and content [rag_survey \u00a7C. Adaptive Retrieval]. Additionally, it references datasets and models specifically designed for multi-hop reasoning, such as MuSiQue (multi-hop questions via single-hop question composition) and HotpotQA (multi-hop QA dataset) [rag_survey \u00a7REFERENCES]. It also mentions \"Iterative Retrieval\" approaches that enhance robustness through multiple retrieval iterations [rag_survey \u00a7A. Iterative Retrieval].\n\n*   **Other referenced works\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention the other two specific papers required by the reference answer ('Lost in the Middle' and 'From Local to Global'), instead citing a survey and incomplete references.\"\n}",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 636,
+    "total_duration": 1363494949
+  }
+}

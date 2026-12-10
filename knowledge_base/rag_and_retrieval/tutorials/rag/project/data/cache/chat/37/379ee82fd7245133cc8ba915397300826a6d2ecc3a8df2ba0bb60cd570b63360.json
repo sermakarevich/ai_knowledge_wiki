@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > B ABLATION STUDY ON CLUSTERING MECHANISM IN RAPTOR > B.2 RESULTS & DISCUSSION\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > B ABLATION STUDY ON CLUSTERING MECHANISM IN RAPTOR > B.2 RESULTS & DISCUSSION\n\nThe results of the ablation study are presented in table 9. The results from this ablation study clearly indicate an improvement in accuracy when employing RAPTOR\u2019s clustering mechanism over the recency-based tree approach. This finding substantiates our hypothesis that the clustering strategy in RAPTOR is more effective in capturing homogeneous content for summarization, thereby enhancing the overall retrieval performance. \n\n16 \n\n\n\n<!-- page 17 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 9: Ablation study results comparing RAPTOR with a recency-based tree approach \n\n|**Configuration**|**Accuracy**|\n|---|---|\n|**RAPTOR + SBERT embeddings + UnifiedQA**|**56.6%**|\n|Recency-based tree + SBERT embeddings + UnifiedQA|55.8%|\n\n\n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The RAPTOR model constructs a hierarchical tree of text summaries to improve retrieval-augmented generation, and this section presents an ablation study comparing its clustering mechanism against a recency-based alternative. The results demonstrate that RAPTOR's clustering approach yields higher accuracy on question-answering tasks, validating its effectiveness in capturing homogeneous content for summarization.",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 558,
+    "total_duration": 1400789931
+  }
+}

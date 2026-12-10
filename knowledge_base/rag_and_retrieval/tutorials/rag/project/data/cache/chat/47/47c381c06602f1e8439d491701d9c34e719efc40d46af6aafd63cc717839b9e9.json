@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, I cannot fully answer this question because the RAPTOR excerpts do not contain any information about BEIR benchmark evaluation. The RAPTOR paper's experiments, as shown in the excerpts, focus on **NarrativeQA** (using ROUGE-L, BLEU-1, BLEU-4, and METEOR), **QuALITY** (using Accuracy), and **QASPER** (using F-1 Match) datasets, comparing against BM25, DPR, and SBERT [raptor \u00a74 EXPERIMENTS].\n\nIn contrast, the ColBERTv2 paper explicitly evaluates on **BEIR** as an out-of-domain retrieval benchmark [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality]. Key aspects of ColBERTv2's BEIR evaluation include:\n\n- **Metric:** nDCG@10 [colbertv2 \u00a75.2]\n- **Task categorization:** They divide BEIR datasets into \"search\" (natural queries and questions) and \"semantic relatedness\" (e.g., citation-relatedness and claim verification) tasks [colbertv2 \u00a75.2]\n- **Baselines compared:** ColBERT, DPR-MARCO, ANCE, MoDIR (without distillation), and TAS-B, SPLADEv2, RocketQAv2 (with distillation) [colbertv2 \u00a75.2]\n- **Findings:** ColBERTv2 has an advantage over SPLADEv2 on six benchmarks (largest improvements on NQ, TREC-COVID, and FiQA-2018), while SPLADEv2 leads on five benchmarks (largest gains on Climate-FEVER and HotPotQA) [colbertv2 \u00a75.2]\n- **Additional evaluation:** They also test on a \"Local Eval\" test set of 5,000 queries for MS MARCO, where ColBERTv2 obtains 40.8% MRR@10 [colbertv2 \u00a75.1]\n\nSince the RAPTOR excerpts do not describe any BEIR evaluation, I cannot provide a direct comparison of how the two papers differ in their BEIR evaluation methodology.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided RAPTOR excerpts do not contain information about BEIR benchmark evaluation.\",\n    \"The RAPTOR paper's experiments focus on the NarrativeQA dataset.\",\n    \"The RAPTOR paper's experiments focus on the QuALITY dataset.\",\n    \"The RAPTOR paper's experiments focus on the QASPER dataset.\",\n    \"The RAPTOR paper uses ROUGE-L as a metric for NarrativeQA.\",\n    \"The RAPTOR paper uses BLEU-1 as a metric for NarrativeQA.\",\n    \"The RAPTOR paper uses BLEU-4 as a metric for NarrativeQA.\",\n    \"The RAPTOR paper uses METEOR as a metric for NarrativeQA.\",\n    \"The RAPTOR paper uses Accuracy as a metric for QuALITY.\",\n    \"The RAPTOR paper uses F-1 Match as a metric for QASPER.\",\n    \"The RAPTOR paper compares against BM25.\",\n    \"The RAPTOR paper compares against DPR.\",\n    \"The RAPTOR paper compares against SBERT.\",\n    \"The ColBERTv2 paper evaluates on BEIR as an out-of-domain retrieval benchmark.\",\n    \"ColBERTv2 uses nDCG@10 as the metric for BEIR evaluation.\",\n    \"ColBERTv2 divides BEIR datasets into 'search' and 'semantic relatedness' tasks.\",\n    \"ColBERTv2 categorizes 'search' tasks as involving natural queries and questions.\",\n    \"ColBERTv2 categorizes 'semantic relatedness' tasks as involving citation-relatedness and claim verification.\",\n    \"ColBERTv2 compares against ColBERT as a baseline.\",\n    \"ColBERTv2 compares against DPR-MARCO as a baseline.\",\n    \"ColBERTv2 compares against ANCE as a baseline.\",\n    \"ColBERTv2 compares against MoDIR without distillation as a baseline.\",\n    \"ColBERTv2 compares against TAS-B with distillation as a baseline.\",\n    \"ColBERTv2 compares against SPLADEv2 with distillation as a baseline.\",\n    \"ColBERTv2 compares against RocketQAv2 with distillation as a baseline.\",\n    \"ColBERTv2 has an advantage over SPLADEv2 on six BEIR benchmarks.\",\n    \"ColBERTv2's largest improvements over SPLADEv2 are on NQ, TREC-COVID, and FiQA-2018.\",\n    \"SPLADEv2 leads over ColBERTv2 on five BEIR benchmarks.\",\n    \"SPLADEv2's largest gains over ColBERTv2 are on Climate-FEVER and HotPotQA.\",\n    \"ColBERTv2 tests on a 'Local Eval' test set of 5,000 queries for MS MARCO.\",\n    \"ColBERTv2 obtains 40.8% MRR@10 on the MS MARCO Local Eval test set.\",\n    \"A direct comparison of BEIR evaluation methodology between RAPTOR and ColBERTv2 cannot be provided based on the excerpts.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 648,
+    "prompt_eval_count": 495,
+    "total_duration": 5116795742
+  }
+}

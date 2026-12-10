@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR [63] / Raptor [63]:** This method uses recursive abstractive processing for tree-organized retrieval [rag_survey][graphrag]. It is described as creating increasingly global summaries by using an LLM to create summaries spanning a community hierarchy [graphrag].\n*   **G-Retriever [84]:** This approach integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension and question-answering capabilities, employing the Prize-Collecting Steiner Tree (PCST) optimization for targeted graph retrieval [rag_survey].\n*   **ToC [57]:** Listed in the comparison table with a \"Recursive\" tuning/inference process, utilizing a Search Engine and Wikipedia as sources [rag_survey].\n*   **IRCoT [61]:** Listed in the comparison table with a \"Recursive\" tuning/inference process, utilizing Wikipedia as a source [rag_survey].\n*   **Iter-RETGEN [14]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia as a source [rag_survey].\n*   **ITRG [59]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia as a source [rag_survey].\n*   **ARM-RAG [73]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing a dataset-base source [rag_survey].\n*   **GenRead [13]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing LLMs as a source [rag_survey].\n*   **KALMV [82]:** Listed in the comparison table with an \"Iterative\" inference process for Knowledge Graph (KG) retrieval (Triplet granularity) [rag_survey].\n*   **RoG [83]:** Listed in the comparison table with an \"Iterative\" inference process for Knowledge Graph (KG) retrieval (Triplet granularity) [rag_survey].\n*   **1-PAGER [68]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia and Document granularity [rag_survey].\n*   **DSP [23]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia and Document granularity [rag_survey].\n*   **CoQ [51]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia and Chunk granularity [rag_survey].\n*   **Self-RAG [25]:** Listed in the comparison table with an \"Adaptive\" inference process (a form of self-reflection/selection), utilizing Wikipedia and Chunk granularity [rag_survey].\n*   **SKR [58]:** Listed in the comparison table with an \"Adaptive\" inference process, applying retrieval enhancement selectively by classifying questions as known or unknown [rag_survey].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR uses recursive abstractive processing for tree-organized retrieval.\",\n    \"RAPTOR creates increasingly global summaries using an LLM.\",\n    \"RAPTOR uses summaries spanning a community hierarchy.\",\n    \"G-Retriever integrates Graph Neural Networks (GNNs).\",\n    \"G-Retriever integrates Large Language Models (LLMs).\",\n    \"G-Retriever integrates Retrieval-Augmented Generation (RAG).\",\n    \"G-Retriever enhances graph comprehension capabilities.\",\n    \"G-Retriever enhances question-answering capabilities.\",\n    \"G-Retriever employs the Prize-Collecting Steiner Tree (PCST) optimization.\",\n    \"G-Retriever uses PCST optimization for targeted graph retrieval.\",\n    \"ToC utilizes a Recursive tuning process.\",\n    \"ToC utilizes a Recursive inference process.\",\n    \"ToC utilizes a Search Engine as a source.\",\n    \"ToC utilizes Wikipedia as a source.\",\n    \"IRCoT utilizes a Recursive tuning process.\",\n    \"IRCoT utilizes a Recursive inference process.\",\n    \"IRCoT utilizes Wikipedia as a source.\",\n    \"Iter-RETGEN utilizes an Iterative inference process.\",\n    \"Iter-RETGEN utilizes Wikipedia as a source.\",\n    \"ITRG utilizes an Iterative inference process.\",\n    \"ITRG utilizes Wikipedia as a source.\",\n    \"ARM-RAG utilizes an Iterative inference process.\",\n    \"ARM-RAG utilizes a dataset-base source.\",\n    \"GenRead utilizes an Iterative inference process.\",\n    \"GenRead utilizes LLMs as a source.\",\n    \"KALMV utilizes an Iterative inference process.\",\n    \"KALMV is used for Knowledge Graph (KG) retrieval.\",\n    \"KALMV operates at Triplet granularity.\",\n    \"RoG utilizes an Iterative inference process.\",\n    \"RoG is used for Knowledge Graph (KG) retrieval.\",\n    \"RoG operates at Triplet granularity.\",\n    \"1-PAGER utilizes an Iterative inference process.\",\n    \"1-PAGER utilizes Wikipedia as a source.\",\n    \"1-PAGER operates at Document granularity.\",\n    \"DSP utilizes an Iterative inference process.\",\n    \"DSP utilizes Wikipedia as a source.\",\n    \"DSP operates at Document granularity.\",\n    \"CoQ utilizes an Iterative inference process.\",\n    \"CoQ utilizes Wikipedia as a source.\",\n    \"CoQ operates at Chunk granularity.\",\n    \"Self-RAG utilizes an Adaptive inference process.\",\n    \"Self-RAG utilizes Wikipedia as a source.\",\n    \"Self-RAG operates at Chunk granularity.\",\n    \"SKR utilizes an Adaptive inference process.\",\n    \"SKR applies retrieval enhancement selectively.\",\n    \"SKR classifies questions as known or unknown.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 601,
+    "prompt_eval_count": 670,
+    "total_duration": 10958213321
+  }
+}

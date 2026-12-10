@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4\n he stepped down as CEO when he was replaced in the role by Alison Rose \n\n**Reference [2]** Holdings (from August 2016); and the Council of the University of Buckingham (from July 2017). Rory Tapner Rory Tapner (born 30 September 1959) is a UK businessman ... \n\n**Input** Tell me a bio about G. Venugopa. (bio generation) **Output (ranked 1)** [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [1]** <p>[ **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant] G. Venugopal is a popular playback singer in the Malayalam film industry. [ **<mark>Retrieve</mark>** =Continue] He has sung over 300 songs in Malayalam, Tamil, and Hindi movies.[ **<mark>I</mark> S** **<mark>S</mark> UP** =Partially Supported] [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [2]** <p>G. Venugopal was born on December 10, 1960 in India.[ **<mark>I</mark> S** **<mark>S</mark> UP** =Fully Supported] **Reference [1]** \u2019G. Venugopal G Venugopal (born 10 December 1960) is an Indian playback singer known for his work in Malayalam films. He started his singing career in the film \u201cOdaruthammaava Aalariyaam\u201d (1984). Since then he has sung in more than 300 films; and has over 500 private albums to his credit. The many awards he has won include the coveted Best Playback Singer (Kerala State) which he won thrice, the Film Critics award and the Kerala Kaumudi Gallop Poll award (twice). He won The Kerala State award for Best Playback singer (2004) third time for the song \u201daadedee..aadaadedee\u201d from the film \u201dUllam\u201d.Venugopal\u2019 \n\n**Reference [2]** Kerala State Film Awards: Kerala Film Critics Award Kerala State Government Award (Professional Drama): Asianet Film Awards: Kerala Kaumadi Gallup Poll Award: Academic G. Venugopal G Venugopal (born 10 December 1960) is an Indian playback singer known for his work in Malayalam films. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This appendix section provides a complete list of the instructions and demonstrations used to prompt GPT-4 for generating the reflection tokens in the Self-RAG framework. The specific example illustrates how the model processes a query about G. Venugopal by adaptively deciding to retrieve, assessing the relevance of the passages, and evaluating the support of the generated text.",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 941,
+    "total_duration": 2279975494
+  }
+}

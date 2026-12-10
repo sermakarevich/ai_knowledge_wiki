@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric memory have so far been only investigated for extractive downstream tasks. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token\n\nSection: **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.5 Decoding**\n\nChunk:\nRetrieval-Augmented Generation for Knowledge-Intensive NLP Tasks \u2014 **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.5 Decoding**\n\nAt test time, RAG-Sequence and RAG-Token require different ways to approximate arg max _y p_ ( _y|x_ ). \n\n**RAG-Token** The RAG-Token model can be seen as a standard, autoregressive seq2seq generator with transition probability: _p_<sup>_\u2032_</sup> _\u03b8_<sup>(</sup><sup>_yi|x, y_1:</sup><sup>_i\u2212_1)=\ufffd</sup> _z\u2208_ top- _k_ ( _p_ ( _\u00b7|x_ ))<sup>_p\u03b7_(</sup><sup>_zi|x_)</sup><sup>_p\u03b8_(</sup><sup>_yi|x, zi, y_1:</sup><sup>_i\u2212_1)To</sup> decode, we can plug _p_<sup>_\u2032_</sup> _\u03b8_<sup>(</sup><sup>_yi|x, y_1:</sup><sup>_i\u2212_1) into a standard beam decoder.</sup> \n\n**RAG-Sequence** For RAG-Sequence, the likelihood _p_ ( _y|x_ ) does not break into a conventional pertoken likelihood, hence we cannot solve it with a single beam search. Instead, we run beam search for each document _z_ , scoring each hypothesis using _p\u03b8_ ( _yi|x, z, y_ 1: _i\u2212_ 1). This yields a set of hypotheses _Y_ , some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis _y_ we run an additional forward pass for each document _z_ for which _y_ does not appear in the beam, multiply generator probability with _p\u03b7_ ( _z|x_ ) and then sum the probabilities across beams for the marginals. We refer to this decoding procedure as \u201cThorough Decoding.\u201d For longer output sequences, _|Y |_ can become large, requiring many forward passes. For more efficient decoding, we can make a further approximation that _p\u03b8_ ( _y|x, zi_ ) _\u2248_ 0 where _y_ was not generated during beam search from _x, zi_ . This avoids the need to run additional forward passes once the candidate set _Y_ has been generated. We refer to this decoding procedure as \u201cFast Decoding.\u201d \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces Retrieval-Augmented Generation (RAG) models that combine parametric and non-parametric memory for knowledge-intensive NLP tasks, distinguishing between RAG-Sequence and RAG-Token formulations. This section details the specific decoding procedures required for each formulation, explaining how RAG-Token uses standard beam search while RAG-Sequence employs \"Thorough\" or \"Fast\" decoding to handle per-document likelihoods.",
+  "usage": {
+    "eval_count": 85,
+    "prompt_eval_count": 870,
+    "total_duration": 2823506607
+  }
+}

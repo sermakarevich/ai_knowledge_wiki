@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**Primary Focus Differences:**\n\n- **Answer Relevance (Ragas):** This is a graded quality metric (scored 0\u201310 or via comparative ranking) that evaluates the degree to which a generated answer directly and appropriately addresses the given question. Its primary focus is twofold: it penalizes answers that are *incomplete* (failing to fully address the question) and answers that contain *redundant information*. It explicitly does not assess factuality. In essence, it measures how well the answer matches the scope and intent of the question.\n\n- **Directness (Graph RAG):**",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance is a metric associated with Ragas.\",\n    \"Answer Relevance is a graded quality metric.\",\n    \"Answer Relevance is scored on a scale of 0 to 10.\",\n    \"Answer Relevance can be evaluated via comparative ranking.\",\n    \"Answer Relevance evaluates the degree to which a generated answer addresses the given question.\",\n    \"Answer Relevance penalizes answers that are incomplete.\",\n    \"Answer Relevance penalizes answers that contain redundant information.\",\n    \"Answer Relevance does not assess factuality.\",\n    \"Answer Relevance measures how well the answer matches the scope of the question.\",\n    \"Answer Relevance measures how well the answer matches the intent of the question.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 165,
+    "prompt_eval_count": 163,
+    "total_duration": 7729479224
+  }
+}

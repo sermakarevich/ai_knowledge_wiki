@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'Lost in the Middle: How Language Models Use Long Contexts' (arXiv 2307.03172):\nk Lewis, Aleksandra Piktus, Tim Rockt\u00e4schel, Yuxiang Wu, Alexander H Miller, and Sebastian Riedel. 2020. How context affects language models\u2019 factual predictions. In _Proc. of AKBC_ . \n\n- Michael Poli, Stefano Massaroli, Eric Nguyen, Daniel Y. Fu, Tri Dao, Stephen Baccus, Yoshua Bengio, Stefano Ermon, and Christopher R\u00e9. 2023. Hyena hierarchy: Towards larger convolutional language models. In _Proc. of ICML_ . \n\n- Ofir Press, Noah A. Smith, and Mike Lewis. 2021. Shortformer: Better language modeling using shorter inputs. In _Proc. of ACL_ . \n\n- Ofir Press, Noah A. Smith, and Mike Lewis. 2022. Train short, test long: Attention with linear biases enables input length extrapolation. In _Proc. of ICLR_ . \n\n- Guanghui Qin, Yukun Feng, and Benjamin Van Durme. 2023. The NLP task effectiveness of long-range transformers. In _Proc. of EACL_ . \n\n- Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. 2020. Exploring the limits of transfer learning with a unified text-to-text Transformer. _Journal of Machine Learning Research_ , 21(140):1\u201367. \n\n\n\n<!-- page 13 -->\n- Ori Ram, Yoav Levine, Itay Dalmedigos, Dor Muhlgay, Amnon Shashua, Kevin LeytonBrown, and Yoav Shoham. 2023. Incontext retrieval-augmented language models. ArXiv:2302.00083. \n\n- Ohad Rubin and Jonathan Berant. 2023. Longrange language modeling with self-retrieval. ArXiv:2306.13421. \n\n- Chinnadhurai Sankar, Sandeep Subramanian, Chris Pal, Sarath Chandar, and Yoshua Bengio. 2019. Do neural dialog systems use the conversation history effectively? an empirical study. In _Proc. of ACL_ . \n\n- Timo Schick, Jane Dwivedi-Yu, Roberto Dess\u00ec, Roberta Raileanu, Maria Lomeli, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. 2023. Toolformer: Language models can teach themselves to use tools. \n\n- Uri Shaham, Maor Ivgi, Avia Efrat, Jonathan Berant, and Omer Levy. 2023. ZeroSCROLLS: A zero-shot benchmark for long text understanding. ArXiv:2305.14196. \n\n- Vatsal Sharan, Sham Kakade, Percy Liang, and Gregory Valiant. 2018. Prediction with a short memory. In _Proc. of STOC_ . \n\n- Weijia Shi, Sewon Min, Michihiro Yasunaga, Minjoon Seo, Rich James, Mike Lewis, Luke Zettlemoyer, and Wen tau Yih. 2023. REPLUG: Retrieval-augmented black-box language models. ArXiv:2301.12652. \n\n- Kurt Shuster, Jing Xu, Mojtaba Komeili, Da Ju, Eric Michael Smith, Stephen Roller, Megan Ung, Moya Chen, Kushal Arora, Joshua Lane, Morteza Behrooz, William Ngan, Spencer Poff, Naman Goyal, Arthur Szlam, Y-Lan Boureau, Melanie Kambadur, and Jason Weston. 2022. BlenderBot 3: a deployed conversational agent that continually learns to responsibly engage. ArXiv:2208.03188. \n\n- Simeng Sun, Kalpesh Krishna, Andrew MattarellaMicke, and Mohit Iyyer. 2021. Do long-range language models actually use long-range context? In _Proc. of EMNLP_ . \n\n- Yi Tay, Mostafa Dehghani, Vinh Q. Tran, Xavier Garcia, Jason Wei, Xuezhi Wang, Hyung Won Chung, Siamak Shakeri, Dara Bahri, Tal \n\nSchuster, Huaixiu Steven Zheng, Denny Zhou, Neil Houlsby, and Donald Metzler. 2023. UL2: Unifying language learning paradigms. Ar\n\nPassage B, from 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks' (arXiv 2005.11401):\nOpen-Domain QA Test Scores. For TQA, left column uses the standard test set for OpenDomain QA, right column uses the TQA-Wiki test set. See Appendix D for further details. \n\nTable 2: Generation and classification Test Scores. MS-MARCO SotA is [4], FEVER-3 is [68] and FEVER-2 is [57] *Uses gold context/evidence. Best model without gold access underlined. \n\n|Closed<br>Book|Model<br>T5-11B [52]<br>T5-11B+SSM[52]|NQ<br>34.5<br>36.6|TQA<br>- /50.1<br>- /60.5|WQ<br>37.4<br>44.7|CT<br>-<br>-|Model|Jeop<br>B-1|ardy<br> QB-1|MSM<br>R-L|ARCO <br>B-1|FVR3 <br>Label|FVR2<br>Acc.|\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|Open|REALM [20]|40.4|- / -|40.7|46.8|SotA|-|-|**49.8* **|**49.9***|**76.8**|**92.2***|\n|Book|DPR [26]|41.5|**57.9**/ -|41.1|50.6|BART|15.1|19.7|38.2|41.6|64.0|81.1|\n||RAG-Token|44.1|55.2/66.1|**45.5**|50.0|RAG-Tok.|**17.3**|**22.2**|40.1|41.5|725|895|\n||RAG-Seq.|**44.5**|56.8/**68.0**|45.2|**52.2**|RAG-Seq.|14.7|21.4|40.8|44.2|.|.|\n\n\n\nto more effective marginalization over documents. Furthermore, RAG can generate correct answers even when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such cases for NQ, where an extractive model would score 0%. \n\n#### **4.2 Abstractive Question Answering** \n\nAs shown in Table 2, RAG-Sequence outperforms BART on Open MS-MARCO NLG by 2.6 Bleu points and 2.6 Rouge-L points. RAG approaches state-of-the-art model performance, which is impressive given that (i) those models access gold passages with specific information required to generate the reference answer , (ii) many questions are unanswerable without the gold passages, and (iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers from our models. Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART. Later, we also show that RAG generations are more diverse than BART generations (see \u00a74.5). \n\n#### **4.3 Jeopardy Question Generation** \n\nTable 2 shows that RAG-Token performs better than RAG-Sequence on Jeopardy question generation, with both models outperforming BART on Q-BLEU-1. 4 shows human evaluation results, over 452 pairs of generations from BART and RAG-Token. Evaluators indicated that BART was more factual than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model. Evaluators also find RAG generations to be more specific by a large margin. Table 3 shows typical generations from each model. \n\nJeopardy questions often contain two separate pieces of information, and RAG-Token may perform best because it can generate responses that combine content from several documents. Figure 2 shows an example. When generating \u201cSun\u201d, the posterior is high for document 2 which mentions \u201cThe Sun Also Rises\u201d. Similarly, document 1 dominates the posterior when \u201cA Farewell to Arms\u201d is generated. Intriguingly, aft\n\nWrite ONE question that can only be answered by combining information from BOTH passages (a reader who only saw one of them could not fully answer it). Give a short reference answer, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"In the context of long-context and retrieval-augmented language models, how does the RAG-Sequence model's performance on the Natural Questions (NQ) dataset compare to the T5-11B+SSM baseline, and what specific advantage does RAG claim regarding answers not present in retrieved documents?\",\n  \"answer\": \"RAG-Sequence achieves a score of 44.5 on NQ, outperforming the T5-11B+SSM baseline which scored 36.6. Additionally, RAG claims it can generate correct answers even when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such cases for NQ, whereas an extractive model would score 0%.\",\n  \"quote_a\": \"RAG can generate correct answers even when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such cases for NQ, where an extractive model would score 0%.\",\n  \"quote_b\": \"T5-11B+SSM[52]|NQ<br>34.5<br>36.6\"\n}",
+  "usage": {
+    "eval_count": 250,
+    "prompt_eval_count": 2167,
+    "total_duration": 4261654050
+  }
+}

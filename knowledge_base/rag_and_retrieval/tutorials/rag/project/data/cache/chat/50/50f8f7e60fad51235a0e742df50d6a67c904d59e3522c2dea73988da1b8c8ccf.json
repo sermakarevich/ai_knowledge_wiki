@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers that propose specific methods to improve the retrieval step (or the handling of retrieved documents) rather than just the final generation or evaluation are:\n\n1.  **CRAG (Corrective Retrieval Augmented Generation)**: This paper proposes a method to \"self-correct the results of retriever\" and improve the utilization of documents. It introduces a \"lightweight retrieval evaluator\" to assess the quality of retrieved documents and triggers different knowledge retrieval actions (Correct, Incorrect, Ambiguous). For ambiguous or incorrect cases, it integrates \"large-scale web searches\" as a strategic extension to broaden the spectrum of retrieved information. It also uses a \"decompose-then-recompose algorithm\" to refine retrieved information and eliminate redundant contexts [crag \u00a71 Introduction].\n2.  **Self-RAG (Self-Reflective Retrieval-Augmented Generation)**: This paper introduces a framework that trains a language model to \"adaptively retrieves passages on-demand.\" It uses \"reflection tokens\" to decide whether to retrieve, addressing the issue of \"indiscriminately retrieving and incorporating a fixed number of retrieved passages.\" This method focuses on the decision-making process of when and what to retrieve, rather than just using a fixed retrieval step [self_rag \u00a7Abstract] [self_rag \u00a71 Introduction].\n\n**GraphRAG** also modifies the retrieval/indexing structure by using a knowledge graph and community summaries to handle global questions, which is a different approach to retrieving relevant information compared to standard vector RAG [graphrag \u00a7Abstract] [graphrag \u00a72.2]. However, CRAG and Self-RAG are more explicitly focused on correcting or adapting the retrieval action itself in response to query needs or retrieval quality.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG proposes a method to self-correct the results of a retriever.\",\n    \"CRAG proposes a method to improve the utilization of documents.\",\n    \"CRAG introduces a lightweight retrieval evaluator.\",\n    \"The lightweight retrieval evaluator in CRAG assesses the quality of retrieved documents.\",\n    \"CRAG triggers different knowledge retrieval actions based on evaluation results.\",\n    \"The knowledge retrieval actions in CRAG include Correct, Incorrect, and Ambiguous.\",\n    \"CRAG integrates large-scale web searches for ambiguous or incorrect cases.\",\n    \"The integration of web searches in CRAG is intended to broaden the spectrum of retrieved information.\",\n    \"CRAG uses a decompose-then-recompose algorithm.\",\n    \"The decompose-then-recompose algorithm in CRAG refines retrieved information.\",\n    \"The decompose-then-recompose algorithm in CRAG eliminates redundant contexts.\",\n    \"Self-RAG introduces a framework that trains a language model to adaptively retrieve passages on-demand.\",\n    \"Self-RAG uses reflection tokens to decide whether to retrieve.\",\n    \"Self-RAG addresses the issue of indiscriminately retrieving a fixed number of passages.\",\n    \"Self-RAG focuses on the decision-making process of when and what to retrieve.\",\n    \"GraphRAG modifies the retrieval and indexing structure.\",\n    \"GraphRAG uses a knowledge graph to handle global questions.\",\n    \"GraphRAG uses community summaries to handle global questions.\",\n    \"GraphRAG uses a different approach to retrieving relevant information compared to standard vector RAG.\",\n    \"CRAG is explicitly focused on correcting the retrieval action in response to retrieval quality.\",\n    \"Self-RAG is explicitly focused on adapting the retrieval action in response to query needs.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 377,
+    "prompt_eval_count": 389,
+    "total_duration": 37091545056
+  }
+}

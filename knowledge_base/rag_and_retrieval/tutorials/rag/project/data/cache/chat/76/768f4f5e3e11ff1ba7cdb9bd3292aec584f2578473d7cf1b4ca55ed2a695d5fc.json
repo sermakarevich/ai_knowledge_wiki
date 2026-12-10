@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n Feilden\u2019s occupation? query: Henry Feilden, occupation \n\nquestion: In what city was Billy Carlson born? query: city, Billy Carlson, born \n\nquestion: What is the religion of John Gwynn? query: religion of John Gwynn \n\nquestion: What sport does Kiribati men\u2019s national basketball team play? query: sport, Kiribati men\u2019s national basketball team play \n\nTable 10: The few-shot prompt to GPT-3.5 Turbo as the evaluator. \n\nGiven a question, does the following document have exact information to answer the question? Answer yes or no only. \n\nQuestion: In what city was Abraham Raimbach born? Document: Bancroft was born on November 25, 1839 in New Ipswich, New Hampshire\n\n[excerpt 2]\n In what city was Abraham Raimbach born? Document: Bancroft was born on November 25, 1839 in New Ipswich, New Hampshire to James Bancroft and Sarah Kimball. At an early age he was cared for by Mr. and Mrs. Patch of Ashby, Massachusetts, the neighboring town. While not legally adopted, they named him Cecil Franklin Patch Bancroft, adding Franklin Patch after the son Mr. and Mrs. Patch had who recently died. He attended public schools in Ashby as well as the Appleton Academy in New Ipswich. He entered Dartmouth College in 1856 at the age of sixteen and graduated in 1860 near the top of his class. Bancroft continued his education as he began his career in teaching. He",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The excerpts illustrate few-shot prompts for GPT-3.5 Turbo to evaluate whether a document contains exact information to answer a question, using examples involving Henry Feilden, Billy Carlson, John Gwynn, and the Kiribati men\u2019s national basketball team. A specific evaluation example asks if a document answers where Abraham Raimbach was born; the provided document instead details the life of Bancroft, who was born on November 25, 1839, in New Ipswich, New Hampshire, to James Bancroft and Sarah Kimball, was raised by Mr. and Mrs. Patch in Ashby, Massachusetts, attended Appleton Academy, and graduated from Dartmouth College in 1860.",
+  "usage": {
+    "eval_count": 149,
+    "prompt_eval_count": 388,
+    "total_duration": 23348149466
+  }
+}

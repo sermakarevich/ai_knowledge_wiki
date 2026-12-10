@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER fact verification task differs from the context selection strategies discussed in the Self-RAG excerpt (Passage B) in the following ways:\n\n*   **RAG (Passage A):** The RAG model retrieves its own evidence based solely on the claim. It does not use gold evidence supervision during inference, although the evaluation compares its retrieved documents against gold evidence annotations to measure overlap [rag \u00a74.4]. The text notes that RAG achieves accuracy within 2.7% of a model that *is* supplied with gold evidence, despite RAG retrieving its own evidence [rag \u00a74.4].\n*   **Self-RAG (Passage B):** In contrast to \"common RAG approaches\" (which the text implies includes the standard RAG described in Passage A), Self-RAG retrieves passages \"indiscriminately\" without ensuring complete support from cited sources [self_rag \u00a73]. Self-RAG addresses this by using \"reflection tokens\" to signal the need for retrieval and to confirm the output\u2019s relevance, support, or completeness, thereby enhancing factuality through self-reflection [self_rag \u00a73].\n\nIn summary, the standard RAG approach described in Passage A relies on retrieving top-k documents based on the query without an explicit mechanism to critique or verify the support of those documents during generation, whereas the Self-RAG approach in Passage B incorporates a self-critique mechanism using reflection tokens to ensure the retrieved evidence supports the generated output [rag \u00a74.4] [self_rag \u00a73].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but mischaracterizes Passage B as discussing Self-RAG and reflection tokens, whereas the reference specifies that Passage B discusses reranking and compression strategies for context selection.\"\n}",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 499,
+    "total_duration": 1373648371
+  }
+}

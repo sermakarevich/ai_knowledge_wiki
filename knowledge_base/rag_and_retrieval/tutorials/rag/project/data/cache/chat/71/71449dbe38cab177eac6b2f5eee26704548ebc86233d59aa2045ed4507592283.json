@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: 1 # Retrieval-Augmented Generation for Large Language Models: A Survey Yunfan Gao<sup>a</sup> , Yun Xiong<sup>b</sup> , Xinyu Gao<sup>b</sup> , Kangxiang Jia<sup>b</sup> , Jinliu Pan<sup>b</sup> , Yuxi Bi<sup>c</sup> , Yi Dai<sup>a</sup> , Jiawei Sun<sup>a</sup> , Meng Wang<sup>c</sup> , and Haofen Wang<sup>a,c</sup> > aShanghai Research Institute for Intelligent Autonomous Systems, Tongji University > bShanghai Key Laboratory of Data Science, School of Computer Science, Fudan University > cCollege of Design and Innovation, Tongji University **_Abstract_ \u2014Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domainspecific information. RAG synergistically merges LLMs\u2019 intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive revi\n\nSection: Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Retrieval Source_\n\nChunk:\nRetrieval-Augmented Generation for Large Language Models: A Survey \u2014 Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Retrieval Source_\n20 December, 2018). In addition to encyclopedic data, common unstructured data includes cross-lingual text [19] and domainspecific data (such as medical [67]and legal domains [29]). \n\n_Semi-structured data_ . typically refers to data that contains a combination of text and table information, such as PDF. Handling semi-structured data poses challenges for conventional RAG systems due to two main reasons. Firstly, text splitting processes may inadvertently separate tables, leading to data corruption during retrieval. Secondly, incorporating tables into the data can complicate semantic similarity searches. When dealing with semi-structured data, one approach involves leveraging the code capabilities of LLMs to execute Text-2-SQL queries on tables within databases, such as TableGPT [85]. Alternatively, tables can be transformed into text format for further analysis using text-based methods [75]. However, both of these methods are not optimal solutions, indicating substantial research opportunities in this area. \n\n_Structured data_ , such as knowledge graphs (KGs) [86] , which are typically verified and can provide more precise information. KnowledGPT [15] generates KB search queries and stores knowledge in a personalized base, enhancing the RAG model\u2019s knowledge richness. In response to the limitations of LLMs in understanding and answering questions about textual graphs, G-Retriever [84] integrates Graph Neural Networks \n\n> 4https://hotpotqa.github.io/wiki-readme.html \n\n> 5https://github.com/facebookresearch/DPR \n\n(GNNs), LLMs and RAG, enhancing graph comprehension and question-answering capabilities through soft prompting of the LLM, and employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval. On the contrary, it requires additional effort to build, validate, and maintain structured databases. On the contrary, it requires additional effort to build, validate, and maintain structured databases. \n\n_LLMs-Generated Content._ Addressing the limitations of external auxiliary information in RAG, some research has focused on exploiting LLMs\u2019 internal knowledge. SKR [58] classifies questions as known or unknown, applying retrieval enhancement selectively. GenRead [13] replaces the retriever with an LLM generator, finding that LLM-generated contexts often contain more accurate answers due to better alignment with the pre-training objectives of causal language modeling. Selfmem [17] iteratively creates an unbounded memory pool with a retrieval-enhanced generator, using\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section of the survey categorizes the various types of external knowledge sources utilized in Retrieval-Augmented Generation systems, moving from unstructured to structured data. It specifically examines the challenges and methodologies associated with processing semi-structured formats like PDFs and structured formats such as knowledge graphs, while also exploring the use of LLM-generated content as an alternative retrieval source.",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 945,
+    "total_duration": 2366751759
+  }
+}

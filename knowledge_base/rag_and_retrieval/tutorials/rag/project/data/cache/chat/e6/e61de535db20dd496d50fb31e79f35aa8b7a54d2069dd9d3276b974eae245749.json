@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **3 Methods** > **3.1.2 Text Chunks** _\u2192_ **Entities & Relationships**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **3 Methods** > **3.1.2 Text Chunks** _\u2192_ **Entities & Relationships**\n\nIn this step, the LLM is prompted to extract instances of important _entities_ and the _relationships_ between the entities from a given chunk. Additionally, the LLM generates short descriptions for the entities and relationships. To illustrate, suppose a chunk contained the following text: \n\n4 \n\n\n\n<!-- page 5 -->\nNeoChip\u2019s (NC) shares surged in their first week of trading on the NewTech Exchange. However, market analysts caution that the chipmaker\u2019s public debut may not reflect trends for other technology IPOs. NeoChip, previously a private entity, was acquired by Quantum Systems in 2016. The innovative semiconductor firm specializes in low-power processors for wearables and IoT devices. \n\nThe LLM is prompted such that it extracts the following: \n\n- The entity `NeoChip` , with description \u201cNeoChip is a publicly traded company specializing in low-power processors for wearables and IoT devices.\u201d \n\n- The entity `Quantum Systems` , with description \u201cQuantum Systems is a firm that previously owned NeoChip.\u201d \n\n- A relationship between `NeoChip` and `Quantum Systems` , with description \u201cQuantum Systems owned NeoChip from 2016 until NeoChip became publicly traded.\u201d \n\nThese prompts can be tailored to the domain of the document corpus by choosing domain appropriate few-shot exemplars for in-context learning (Brown et al., 2020). For example, while our default prompt extracts the broad class of \u201cnamed entities\u201d like people, places, and organizations and is generally applicable, domains with specialized knowledge (e.g., science, medicine, law) will benefit from few-shot exemplars specialized to those domains. \n\nThe LLM can also be prompted to extract _claims_ about detected entities. _Claims_ are important factual statements about entities, such as dates, events, and interactions with other entities. As with entities and relationships, in-context learning exemplars can provide domain-specific guidance. Claim descriptions extracted from the example tetx chunk are as follows: \n\n- NeoChip\u2019s shares surged during their first week of trading on the NewTech Exchange. \n\n- NeoChip debuted as a publicly listed company on the NewTech Exchange. \n\n- Quantum Systems acquired NeoChip in 2016 and held ownership until NeoChip went public. \n\nSee Appendix A for prompts and details on our implementation of entity and claim extraction. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the first stage of the GraphRAG indexing process, where an LLM extracts entities, relationships, and claims from individual text chunks to construct an entity knowledge graph. It follows the introduction of the GraphRAG framework as a solution for query-focused summarization over large corpora and precedes the subsequent step of generating community summaries from these extracted entities.",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 911,
+    "total_duration": 3453849202
+  }
+}

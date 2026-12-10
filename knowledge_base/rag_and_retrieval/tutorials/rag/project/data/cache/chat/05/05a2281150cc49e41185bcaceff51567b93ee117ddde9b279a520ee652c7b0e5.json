@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Metric:** Uses **nDCG@10** as the official metric for reporting results [colbertv2 \u00a75.2].\n*   **Task Categorization:** Divides the BEIR tasks into two categories: **\u201csearch\u201d** (natural queries and questions) and **\u201csemantic relatedness\u201d** (e.g., citation-relatedness and claim verification) to reflect the nature of the queries [colbertv2 \u00a75.2].\n*   **Comparison Focus:** Compares ColBERTv2 against a wide range of recent and state-of-the-art retrieval systems, including those with and without distillation (e.g., DPR, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2) [colbertv2 \u00a75.2].\n*   **Context:** The evaluation is part of a broader out-of-domain assessment that also includes Wikipedia Open QA and the new LoTTE benchmark [colbertv2 \u00a71].\n\n**RAPTOR**\n*   **Metric:** The provided excerpts do not explicitly state the specific metric used for the BEIR benchmark in the RAPTOR paper. The excerpts detail results for **QASPER** (F-1 Match), **NarrativeQA** (ROUGE, BLEU-1, BLEU-4, METEOR), and **QuALITY** (Accuracy) [raptor \u00a74 EXPERIMENTS].\n*   **Scope:** The RAPTOR excerpts focus on comparing retrieval methods (SBERT, BM25, DPR) with and without the RAPTOR tree structure on these three specific datasets, rather than detailing a BEIR-specific evaluation protocol or metrics in the provided text [raptor \u00a74 EXPERIM",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 uses nDCG@10 as the official metric for reporting BEIR results.\",\n    \"ColBERTv2 divides BEIR tasks into two categories: 'search' and 'semantic relatedness'.\",\n    \"ColBERTv2 defines 'search' tasks as involving natural queries and questions.\",\n    \"ColBERTv2 defines 'semantic relatedness' tasks as involving citation-relatedness and claim verification.\",\n    \"ColBERTv2 compares its performance against DPR, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2.\",\n    \"ColBERTv2's evaluation includes an out-of-domain assessment on Wikipedia Open QA.\",\n    \"ColBERTv2's evaluation includes an out-of-domain assessment on the LoTTE benchmark.\",\n    \"The provided RAPTOR excerpts do not explicitly state the specific metric used for the BEIR benchmark.\",\n    \"The provided RAPTOR excerpts detail results for the QASPER dataset using the F-1 Match metric.\",\n    \"The provided RAPTOR excerpts detail results for the NarrativeQA dataset using ROUGE, BLEU-1, BLEU-4, and METEOR metrics.\",\n    \"The provided RAPTOR excerpts detail results for the QuALITY dataset using the Accuracy metric.\",\n    \"The provided RAPTOR excerpts focus on comparing retrieval methods with and without the RAPTOR tree structure.\",\n    \"The provided RAPTOR excerpts compare SBERT, BM25, and DPR retrieval methods.\",\n    \"The provided RAPTOR excerpts do not detail a BEIR-specific evaluation protocol or metrics.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 344,
+    "prompt_eval_count": 422,
+    "total_duration": 31251810367
+  }
+}

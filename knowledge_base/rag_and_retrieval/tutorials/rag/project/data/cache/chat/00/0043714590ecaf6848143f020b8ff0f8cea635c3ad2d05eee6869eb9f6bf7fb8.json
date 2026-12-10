@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage from the paper 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (arXiv 2404.16130):\n\n\"\n```\n\n```\nwhere1,5,7,23,2,34,46,and64representtheid(nottheindex)oftherelevantdatarecord.\n```\n\n```\nDonotincludeinformationwherethesupportingevidenceforitisnotprovided.\n```\n\n```\n---Example---\n```\n\n```\nInput:\n```\n\n#### `Entities` \n\n```\nid,entity,description\n5,VERDANTOASISPLAZA,VerdantOasisPlazaisthelocationoftheUnityMarch\n```\n\n```\n6,HARMONYASSEMBLY,HarmonyAssemblyisanorganizationthatisholdingamarchatVerdantOasisPlaza\n```\n\n```\nRelationships\n```\n\n```\nid,source,target,description\n```\n\n```\n37,VERDANTOASISPLAZA,UNITYMARCH,VerdantOasisPlazaisthelocationoftheUnityMarch\n38,VERDANTOASISPLAZA,HARMONYASSEMBLY,HarmonyAssemblyisholdingamarchatVerdantOasisPlaza\n39,VERDANTOASISPLAZA,UNITYMARCH,TheUnityMarchistakingplaceatVerdantOasisPlaza\n40,VERDANTOASISPLAZA,TRIBUNESPOTLIGHT,TribuneSpotlightisreportingontheUnitymarchtakingplaceat\nVerdantOasisPlaza\n```\n\n```\n41,VERDANTOASISPLAZA,BAILEYASADI,BaileyAsadiisspeakingatVerdantOasisPlazaaboutthemarch\n43,HARMONYASSEMBLY,UNITYMARCH,HarmonyAssemblyisorganizingtheUnityMarch\n```\n\n```\nOutput:\n```\n\n22 \n\n\n\n<!-- page 23 -->\n#### _{{_ \n\n`\"title\": \"Verdant Oasis Plaza and Unity March\", \"summary\": \"The community revolves around the Verdant Oasis Plaza, which is the location of the Unity March. The plaza has relationships with the Harmony Assembly, Unity March, and Tribune Spotlight, all of which are associated with the march event.\", \"rating\": 5.0, \"rating` ~~`e`~~ `xplanation\": \"The impact severity rating is moderate due to the potential for unrest or conflict during the Unity March.\", \"findings\": [` _{{_ `\"summary\": \"Verdant Oasis Plaza as the central location\", \"explanation\": \"Verdant Oasis Plaza is the central entity in this community, serving as the location for the Unity March. This plaza is the common link between all other entities, suggesting its significance in the community. The plaza\u2019s association with the march could potentially lead to issues such as public disorder or conflict, depending on the nature of the march and the reactions it provokes. [Data: Entities (5), Relationships (37, 38, 39, 40, 41,+more)]\"` \n\n_}}_ `,` _{{_ \n\n```\n\"summary\":\"HarmonyAssembly\u2019sroleinthecommunity\",\n\"explanation\":\"HarmonyAssemblyisanotherkeyentityinthiscommunity,beingtheorganizerofthe\nmarchatVerdantOasisPlaza.ThenatureofHarmonyAssemblyanditsmarchcouldbeapotentialsourceof\nthreat,dependingontheirobjectivesandthereactionstheyprovoke.TherelationshipbetweenHarmony\nAssemblyandtheplazaiscrucialinunderstandingthedynamicsofthiscommunity.[Data:Entities(6),\nRelationships(38,43)]\"\n```\n\n_}}_ `,` _{{_ `\"summary\": \"Unity March as a significant event\", \"explanation\": \"The Unity March is a significant event taking place at Verdant Oasis Plaza. This event is a key factor in the community\u2019s dynamics and could be a potential source of threat, depending on the nature of the march and the reactions it provokes. The relationship between the march and the plaza is crucial in understandi\n\nWrite ONE factoid question that is answerable using ONLY this passage, and that is specific to this paper (not a generic question about RAG in general). Give a short reference answer, and quote the exact sentence or phrase (<=300 characters, verbatim, no paraphrasing) from the passage above that supports the answer.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote": {
+            "description": "verbatim span (<=300 chars) from the passage that answers the question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"In the provided example output, what is the specific title of the generated summary?\",\n  \"answer\": \"Verdant Oasis Plaza and Unity March\",\n  \"quote\": \"\\\"title\\\": \\\"Verdant Oasis Plaza and Unity March\\\"\"\n}",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 1003,
+    "total_duration": 1635618881
+  }
+}

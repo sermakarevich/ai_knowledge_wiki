@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: Based on the provided excerpts, the two papers differ significantly in their use of the BEIR benchmark:\n\n**ColBERTv2** evaluates extensively on BEIR as part of its out-of-domain retrieval quality assessment (\u00a75.2). Specifically, it:\n- Reports results using the **nDCG@10** metric [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n- Compares against a wide range of systems, including ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2 [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n- Divides the evaluation into **\"search\"** (natural queries and questions) and **\"semantic relatedness\"** (e.g., citation-relatedness, claim verification) task categories [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n- Finds that ColBERTv2 has an advantage on six benchmarks and ties SPLADEv2 on two, with the largest improvements on NQ, TREC-COVID, and FiQA-2018, while SPLADEv2 leads on five benchmarks [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n- Contextualizes BEIR as a heterogeneous suite for \"zero-shot IR\" tasks spanning bio-medical, financial, and scientific domains, while noting that many of its datasets capture broad semantic relatedness rather than natural search [colbertv2 \u00a72.4 Out-of-Domain Evaluation in IR].\n\n**RAPTOR**, in contrast, does **not** evaluate on BEIR in the provided excerpts. Its experimental evaluation focuses on different benchmarks:\n- **NarrativeQA** (reporting ROUGE-L, BLEU-1, BLEU-4, and METEOR) [raptor \u00a74 EXPERIMENTS].\n- **QuALITY** (reporting accuracy on test set and hard subset) [raptor \u00a74 EXPERIMENTS].\n- **QASPER** (reporting F-1 scores) [raptor \u00a74 EXPERIMENTS].\n\nIn summary, ColBERTv2 uses BEIR as a central out-of-domain evaluation benchmark with detailed per-dataset comparisons, while RAPTOR's reported experiments do not include BEIR at all, instead relying on QA-focused datasets (NarrativeQA, QuALITY, QASPER) to demonstrate retrieval quality.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that ColBERTv2 reports quantitative nDCG@10 scores on BEIR while RAPTOR does not report BEIR metrics in the provided context, aligning perfectly with the reference answer's core distinction.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 734,
+    "total_duration": 1350429676
+  }
+}

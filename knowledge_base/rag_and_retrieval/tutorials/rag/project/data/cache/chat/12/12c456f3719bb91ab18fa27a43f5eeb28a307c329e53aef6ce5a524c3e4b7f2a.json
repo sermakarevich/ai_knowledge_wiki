@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [colbertv2] Khattab and Zaharia (2020) for a more detailed treatment of late interaction.\n\nKL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder. We also employ in-batch negatives per GPU, where a cross-entropy loss is applied to the positive score of each query against all passages corresponding to other queries in the same batch. We repeat this procedure once to refresh the index and thus the sampled negatives.\n\nDenoised training with hard negatives has been positioned in recent work as ways to bridge the gap between single-vector and interaction-based models, including late interaction architectures like ColBERT. Our results in \u00a75 reveal that such supervision can improve multi-vector models dramatically, resulting in state-of-the-art retrieval quality.\n\n3.2 Supervision\n\nTraining a neural retriever typically requires positive and negative \n\n[1] [colbertv2] trained with triples as in Khattab et al. (2021b), using this to index the training passages with ColBERTv2 compression.\n\nFor each training query, we retrieve the top- k passages. We feed each of those query\u2013passage pairs into a cross-encoder reranker. We use a 22M-parameter MiniLM (Wang et al., 2020) crossencoder trained with distillation by Thakur et al. (2021).2 This small model has been shown to exhibit very strong performance while being relatively efficient for inference, making it suitable for distillation.\n\nWe then collect w -way tuples consisting of a query, a highly-ranked passage (or labeled positive), and one or more lower-ranked passages. In this work, we use w = 64 passages per example. Like RocketQAv2 (Ren et al., 2021b), we use a\n\n2https://huggingface.co/cross-encoder/ ms-marco-MiniLM-L-6-v2\n\n3.3 Representation\n\nWe hypothesize that the ColBERT vectors cluster into regions that capture highly-specific token semantics. We test this hypothesis in Appendix A, where evidence suggests that vectors corresponding to each \n\n[2] [colbertv2] token are projected to a lower dimension. During offline indexing, every passage d in the corpus is encoded into a set of vectors, and these\n\n\nvectors are stored. At search time, the query q is encoded into a multi-vector representation, and its similarity to a passage d is computed as the summation of query-side \u201cMaxSim\u201d operations, namely, the largest cosine similarity between each query token embedding and all passage token embeddings:\n\nwhere Q is an matrix encoding the query with N vectors and D encodes the passage with M vectors. The intuition of this architecture is to align each query token with the most contextually relevant passage token, quantify these matches, and combine the partial scores across the query. We refer to Khattab and Zaharia (2020) for a more detailed treatment of late interaction.\n\nKL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., \n\n[3] [dpr] signal from the combined (retriever + reader) loss function. This allows us to leverage the HNSW-based FAISS index for efficient low-latency retrieving, without reindexing the passages during model updates. Our loss function largely follows ORQA\u2019s approach, which uses log probabilities of positive passages selected from the retriever model, and correct spans and passages selected from the reader model. Since the passage encoder is fixed, we could use larger amount of retrieved passages when calculating the retriever loss. Specifically, we get top 100 passages for each question in a mini-batch and use the method similar to in-batch negative training: all retrieved passages\u2019 vectors participate in the loss calculation for all questions in a batch. Our training batch size is set to 16, which effectively gives 1,600 passages per question to calculate retriever loss. The reader still uses 24 passages per question, which are selected\n\n\n|Question|Passage received by BM25|Passage retrieved by DPR|\n|---|---|---|\n|What is \n\n[4] [colbertv2] large-scale dataset can propagate the biases of that dataset well beyond its typical reach to new domains and applications.\n\nWhile our contributions have made ColBERT\u2019s late interaction more efficient at storage costs, largescale distillation with hard negatives increases system complexity and accordingly increases training cost, when compared with the straightforward training paradigm of the original ColBERT model. While ColBERTv2 is efficient in terms of latency and storage at inference time, we suspect that under extreme resource constraints, simpler model designs like SPLADEv2 or RocketQAv2 could lend themselves to easier-to-optimize environments. We leave low-level systems optimizations of all systems to future work. Another worthwhile dimension for future exploration of tradeoffs is reranking architectures over various systems with\n\ncross-encoders, which are known to be expensive yet precise due to their highly expressive capacity.\n\nResearch Limitations\n\nWhile we evaluate ColBERTv2 on a wide range of tests, all of our benchmarks are in English and, in line with \n\nClaims:\n- ColBERTv2 uses KL-Divergence loss.\n- ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\n- The use of KL-Divergence loss for distillation in ColBERTv2 is described in section 3.2 of the ColBERTv2 paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ColBERTv2 uses KL-Divergence loss.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The use of KL-Divergence loss for distillation in ColBERTv2 is described in section 3.2 of the ColBERTv2 paper.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 126,
+    "prompt_eval_count": 1251,
+    "total_duration": 1744871003
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: 1 # Retrieval-Augmented Generation for Large Language Models: A Survey Yunfan Gao<sup>a</sup> , Yun Xiong<sup>b</sup> , Xinyu Gao<sup>b</sup> , Kangxiang Jia<sup>b</sup> , Jinliu Pan<sup>b</sup> , Yuxi Bi<sup>c</sup> , Yi Dai<sup>a</sup> , Jiawei Sun<sup>a</sup> , Meng Wang<sup>c</sup> , and Haofen Wang<sup>a,c</sup> > aShanghai Research Institute for Intelligent Autonomous Systems, Tongji University > bShanghai Key Laboratory of Data Science, School of Computer Science, Fudan University > cCollege of Design and Innovation, Tongji University **_Abstract_ \u2014Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domainspecific information. RAG synergistically merges LLMs\u2019 intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive revi\n\nSection: Retrieval-Augmented Generation for Large Language Models: A Survey > _D. Embedding_\n\nChunk:\nRetrieval-Augmented Generation for Large Language Models: A Survey \u2014 Retrieval-Augmented Generation for Large Language Models: A Survey > _D. Embedding_\n\nIn RAG, retrieval is achieved by calculating the similarity (e.g. cosine similarity) between the embeddings of the question and document chunks, where the semantic representation capability of embedding models plays a key role. This mainly includes a sparse encoder (BM25) and a dense retriever (BERT architecture Pre-training language models). Recent research has introduced prominent embedding models such as AngIE, Voyage, BGE,etc [94]\u2013[96], which are benefit from multi-task instruct tuning. Hugging Face\u2019s MTEB leaderboard<sup>7</sup> evaluates embedding models across 8 tasks, covering 58 datasests. Additionally, C-MTEB focuses on Chinese capability, covering 6 tasks and 35 datasets. There is no one-size-fits-all answer to \u201cwhich embedding model to use.\u201d However, some specific models are better suited for particular use cases. \n\n_1) Mix/hybrid Retrieval :_ Sparse and dense embedding approaches capture different relevance features and can benefit from each other by leveraging complementary relevance information. For instance, sparse retrieval models can be used \n\n> 6https://github.com/aurelio-labs/semantic-router \n\n> 7https://huggingface.co/spaces/mteb/leaderboard \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section of the survey details the embedding techniques used within the retrieval component of Retrieval-Augmented Generation systems. It discusses the role of sparse and dense encoders in calculating semantic similarity and highlights recent advancements in embedding models evaluated by benchmarks like MTEB.",
+  "usage": {
+    "eval_count": 52,
+    "prompt_eval_count": 674,
+    "total_duration": 1969913581
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] one can quantify relative performance for a given criterion by prompting the LLM to compare generations from two different competing models (LLM-as-a-judge, (Zheng et al., 2024)). In this work, we design criteria for evaluating RAG-generated answers to global sensemaking questions and evaluate our results using the comparative approach. We also validate results using statistics derived from LLM-extracted statements of verifiable facts, or \u201cclaims.\u201d\n\n3 Methods\n\n3.1 GraphRAG Workflow\n\nFigure 1 illustrates the high-level data flow of the GraphRAG approach and pipeline. In this section, we describe the key design parameters, techniques, and implementation details for each step.\n\n3.1.1 Source Documents \u2192 Text Chunks\n\nTo start, the documents in the corpus are split into text chunks. The LLM extracts information from each chunk for downstream processing. Selecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of \n\n[1] [graphrag] explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose GraphRAG , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of global sensemaking questions over datasets in the 1 million token range, we show that GraphRAG leads to substantial improvements over a conventional RAG baseline for both \n\n[2] [graphrag] December 2023 in a range of categories, including entertainment, business, sports, technology, health, and science (Tang and Yang, 2024). The corpus is divided into 3197 \u00d7 600-token text chunks, with 100-token overlaps between chunks ( \u223c 1.7 million tokens).\n\n4.1.2 Conditions\n\nWe compared six conditions including GraphRAG at four different graph community levels ( C0 , C1 , C2 , C3 ), a text summarization method that applies our map-reduce approach directly to source texts ( TS ), and a vector RAG \u201csemantic search\u201d approach ( SS ):\n\nCO . Uses root-level community summaries (fewest in number) to answer user queries.\n\nC1 . Uses high-level community summaries to answer queries. These are sub-communities of C0, if present, otherwise C0 communities projected downwards.\n\nC2 . Uses intermediate-level community summaries to answer queries. These are subcommunities of C1, if present, otherwise C1 communities projected downwards.\n\nC3 . Uses low-level community summaries (greatest in number) to answer queries. These \n\n[3] [graphrag] collections, there are risks to downstream sensemaking and decision-making tasks if the generated answers do not accurately represent the source data. System use should be accompanied by clear disclosures of AI use and the potential for errors in outputs. Compared to vector RAG, however, GraphRAG shows promise as a way to mitigate these downstream risks for questions of a global nature, which might otherwise be answered by samples of retrieved facts falsely presented as global summaries.\n\n7 Conclusion\n\nWe have presented GraphRAG, a RAG approach that combines knowledge graph generation and query-focused summarization (QFS) to support human sensemaking over entire text corpora. Initial evaluations show substantial improvements over a vector RAG baseline for both the comprehensiveness and diversity of answers, as well as favorable comparisons to a global but graph-free approach using map-reduce source text summarization. For situations requiring many global queries over the same dataset, summaries of root-level communities in the \n\n[4] [rag] RAG can be used for sequence classification tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent.\n\n2.2 Retriever: DPR\n\nThe retrieval component p\u03b7 ( z|x ) is based on DPR [26]. DPR follows a bi-encoder architecture:\n\nwhere d ( z ) is a dense representation of a document produced by a BERTBASE document encoder [8], and q ( x ) a query representation produced by a query encoder , also based on BERTBASE. Calculating top-k( p\u03b7 ( \u00b7|x )), the list of k documents z with highest prior probability p\u03b7 ( z|x ), is a Maximum Inner Product Search (MIPS) problem, which can be approximately solved in sub-linear time [23]. We use a pre-trained bi-encoder from DPR to initialize our retriever and to build the document index. This retriever was trained to retrieve documents which contain answers to TriviaQA [24] questions \n\nClaims:\n- GraphRAG processes source documents by splitting them into text chunks.\n- The evaluation corpus uses 600-token chunks for GraphRAG.\n- The evaluation corpus uses 100-token overlaps for GraphRAG chunks.\n- GraphRAG uses an LLM to extract information from each chunk.\n- GraphRAG derives an entity knowledge graph from the extracted information.\n- The provided excerpts do not detail an initial processing step for text chunks in the DPR approach.\n- The DPR approach utilizes a bi-encoder architecture.\n- The DPR approach uses a BERTBASE document encoder.\n- The BERTBASE document encoder produces a dense representation of a document.\n- The DPR approach uses a query encoder.\n- The query encoder produces a query representation.\n- The DPR approach treats retrieval as a Maximum Inner Product Search (MIPS) problem.\n- The provided excerpts do not explicitly describe DPR's initial chunking process.\n- The provided excerpts do not explicitly describe DPR's extraction process.\n- GraphRAG explicitly involves splitting documents into chunks.\n- GraphRAG uses an LLM to extract entities from chunks.\n- GraphRAG builds a graph index from the extracted entities.\n- The provided text for DPR focuses on using a bi-encoder to generate dense representations.\n- The provided text for DPR does not detail a specific chunking step for initial processing.\n- The provided text for DPR does not detail an LLM-based extraction step for initial processing.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"GraphRAG processes source documents by splitting them into text chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The evaluation corpus uses 600-token chunks for GraphRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The evaluation corpus uses 100-token overlaps for GraphRAG chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG uses an LLM to extract information from each chunk.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG derives an entity knowledge graph from the extracted information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not detail an initial processing step for text chunks in the DPR approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR approach utilizes a bi-encoder architecture.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR approach uses a BERTBASE document encoder.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The BERTBASE document encoder produces a dense representation of a document.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR approach uses a query encoder.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The query encoder produces a query representation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR approach treats retrieval as a Maximum Inner Product Search (MIPS) problem.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not explicitly describe DPR's initial chunking process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not explicitly describe DPR's extraction process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG explicitly involves splitting documents into chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG uses an LLM to extract entities from chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG builds a graph index from the extracted entities.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided text for DPR focuses on using a bi-encoder to generate dense representations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided text for DPR does not detail a specific chunking step for initial processing.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided text for DPR does not detail an LLM-based extraction step for initial processing.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 643,
+    "prompt_eval_count": 1430,
+    "total_duration": 5168595497
+  }
+}

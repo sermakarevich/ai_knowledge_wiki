@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag]\nFor 2-way classification, we compare against Thorne and Vlachos [57], who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between the top _k_ documents retrieved by RAG and gold evidence annotations. We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\n[rag]\n#### **3.4 Fact Verification** \n\nFEVER [56] requires classifying whether a natural language claim is supported or refuted by Wikipedia, or whether there is not enough information to decide. The task requires retrieving evidence from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unverifiable from Wikipedia alone. FEVER is a retrieval problem coupled with an challenging entailment reasoning task. It also provides an appropriate testbed for exploring the RAG models\u2019 ability to handle classification rather than generation. We map FEVER class labels (supports, refutes, or not enough info) to single output tokens and directly train with claim-class pairs. Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren\u2019t available, and models that do not require such supervision will be applicable to a wider range of tasks. We explore two variants: the standard 3-way classification task (supports/refutes/not enough info) and the 2-way (supports/refutes) task studied in Thorne and Vlachos [57]. In both cases we report label accuracy.\n\n[rag]\n### **E Further Details on FEVER** \n\nFor FEVER classification, we follow the practice from [32], and first re-generate the claim, and then classify using the representation of the final hidden state, before finally marginalizing across documents to obtain the class probabilities. The FEVER task traditionally has two sub-tasks. The first is to classify the claim as either \"Supported\", \"Refuted\" or \"Not Enough Info\", which is the task we explore in the main paper. FEVER\u2019s other sub-task involves extracting sentences from Wikipedia as evidence supporting the classification prediction. As FEVER uses a different Wikipedia dump to us, directly tackling this task is not straightforward. We hope to address this in future work.\n\n[rag]\n#### **4.4 Fact Verification** \n\nTable 2 shows our results on FEVER. For 3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does not require. \n\n6 \n\n\n\n<!-- page 7 -->\n\n\n<!-- Start of picture text -->\nDocument 1 : his works are considered classics of American Doc 1<br>literature ... His wartime experiences formed the basis for his novel Doc 2<br>\u201dA Farewell to Arms\u201d  (1929) ... Doc 3<br>Document 2 : ... artists of the 1920s \u201dLost Generation\u201d expatriate Doc 4<br>community. His debut novel,  \u201dThe Sun Also Rises\u201d , was published<br>in 1926. Doc 5<br>BOS \u201d TheSunAlsoR ises \u201d is a novelbythisauthorof \u201d AFarewell toArms\u201d<br><!-- End of picture text -->\n\nFigure 2: RAG-Token document posterior _p_ ( _zi|x, yi, y\u2212i_ ) for each generated token for input \u201cHemingway\" for Jeopardy generation with 5 retrieved documents. The posterior for document 1 is high when generating \u201cA Farewell to Arms\" and for document 2 when generating \u201cThe Sun Also Rises\". \n\nTable 3: Examples from generation tasks. RAG models generate more specific and factually accurate responses. \u2018?\u2019 indicates factually incorrect responses, * indicates partially correct responses.\n\n[rag]\nSee Appendix D for further details. \n\nTable 2: Generation and classification Test Scores. MS-MARCO SotA is [4], FEVER-3 is [68] and FEVER-2 is [57] *Uses gold context/evidence. Best model without gold access underlined. \n\n|Closed<br>Book|Model<br>T5-11B [52]<br>T5-11B+SSM[52]|NQ<br>34.5<br>36.6|TQA<br>- /50.1<br>- /60.5|WQ<br>37.4<br>44.7|CT<br>-<br>-|Model|Jeop<br>B-1|ardy<br> QB-1|MSM<br>R-L|ARCO <br>B-1|FVR3 <br>Label|FVR2<br>Acc.|\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|Open|REALM [20]|40.4|- / -|40.7|46.8|SotA|-|-|**49.8* **|**49.9***|**76.8**|**92.2***|\n|Book|DPR [26]|41.5|**57.9**/ -|41.1|50.6|BART|15.1|19.7|38.2|41.6|64.0|81.1|\n||RAG-Token|44.1|55.2/66.1|**45.5**|50.0|RAG-Tok.|**17.3**|**22.2**|40.1|41.5|725|895|\n||RAG-Seq.|**44.5**|56.8/**68.0**|45.2|**52.2**|RAG-Seq.|14.7|21.4|40.8|44.2|.|.|\n\nQuestion: In the FEVER task analysis, what percentage of cases had the top retrieved document from a gold article?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "71% [rag \u00a73.4]",
+  "usage": {
+    "eval_count": 11,
+    "prompt_eval_count": 1469,
+    "total_duration": 23697026125
+  }
+}

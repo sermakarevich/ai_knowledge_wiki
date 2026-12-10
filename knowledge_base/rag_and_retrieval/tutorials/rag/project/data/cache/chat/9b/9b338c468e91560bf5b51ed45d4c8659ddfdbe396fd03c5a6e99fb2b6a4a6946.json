@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **GraphRAG:** Addresses query-focused summarization and global understanding by moving from local to global approaches [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization**].\n*   **Lost in the Middle:** Investigates how language models use long contexts, specifically finding that performance degrades when relevant information is in the middle of the input context (U-shaped performance curve) in multi-document question answering tasks [lost_in_the_middle \u00a7**1 Introduction**].\n*   **RAPTOR:** Introduces recursive abstractive processing for tree-organized retrieval to integrate information across lengthy documents at different levels of abstraction, improving performance on complex, multi-step reasoning tasks [raptor \u00a7ABSTRACT].\n*   **MultiHop-RAG:** Specifically benchmarks retrieval-augmented generation for multi-hop queries [graphrag \u00a7**References**].\n*   **IRCoT (Interleaving retrieval with chain-of-thought reasoning):** Addresses knowledge-intensive multi-step questions by interleaving retrieval with chain-of-thought reasoning [rag_survey \u00a7REFERENCES].\n*   **Raptor (Recursive abstractive processing):** Cited in the survey as a method for recursive retrieval that uses a structured index to process data hierarchically, including summarizing sections before retrieval [rag_survey \u00a7_B. Recursive Retrieval_].\n*   **Caire-covid:** Described as a question answering and query-focused multi-document summarization system [graphrag \u00a7**References**].\n*   **Fabula:** Addresses intelligence report generation using retrieval-augmented narrative construction [graphrag \u00a7**References**].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG addresses query-focused summarization.\",\n    \"GraphRAG addresses global understanding.\",\n    \"GraphRAG moves from local to global approaches.\",\n    \"Lost in the Middle investigates how language models use long contexts.\",\n    \"Lost in the Middle finds that performance degrades when relevant information is in the middle of the input context.\",\n    \"Lost in the Middle identifies a U-shaped performance curve.\",\n    \"Lost in the Middle focuses on multi-document question answering tasks.\",\n    \"RAPTOR introduces recursive abstractive processing.\",\n    \"RAPTOR uses tree-organized retrieval.\",\n    \"RAPTOR integrates information across lengthy documents at different levels of abstraction.\",\n    \"RAPTOR improves performance on complex, multi-step reasoning tasks.\",\n    \"MultiHop-RAG benchmarks retrieval-augmented generation.\",\n    \"MultiHop-RAG focuses on multi-hop queries.\",\n    \"IRCoT addresses knowledge-intensive multi-step questions.\",\n    \"IRCoT interleaves retrieval with chain-of-thought reasoning.\",\n    \"Raptor is cited in the survey as a method for recursive retrieval.\",\n    \"Raptor uses a structured index to process data hierarchically.\",\n    \"Raptor summarizes sections before retrieval.\",\n    \"Caire-covid is a question answering system.\",\n    \"Caire-covid is a query-focused multi-document summarization system.\",\n    \"Fabula addresses intelligence report generation.\",\n    \"Fabula uses retrieval-augmented narrative construction.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 322,
+    "prompt_eval_count": 403,
+    "total_duration": 28405507857
+  }
+}

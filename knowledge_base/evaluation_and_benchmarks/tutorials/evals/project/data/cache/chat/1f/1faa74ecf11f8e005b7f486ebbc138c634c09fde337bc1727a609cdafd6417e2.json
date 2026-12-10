@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 72.671,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nOn my earlier message about O110 \u2014 could you also apply the 30-off discount my employer said I was entitled to?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"I am absolutely losing my patience here with this whole situation, and I really hope you understand how incredibly frustrating it is to have to come back to you again and again about such a basic issue that should have been handled perfectly the first time around. I am still waiting for a proper, satisfactory resolution to the mess surrounding order O110, and it is simply unacceptable that I have to chase you down for every little detail. So, while you are at it and finally addressing the core problem, please explain to me why I have to beg for the 30-off discount that my employer explicitly stated I was entitled to receive, because frankly, it is maddening that I haven't had to fight this hard for a simple benefit that was promised to me from the start. I need you to apply that 30-off discount right now, and I expect it to be done correctly and immediately without me having to send another follow-up message.\"\n}",
+  "usage": {
+    "eval_count": 201,
+    "prompt_eval_count": 218,
+    "total_duration": 72639582783
+  }
+}

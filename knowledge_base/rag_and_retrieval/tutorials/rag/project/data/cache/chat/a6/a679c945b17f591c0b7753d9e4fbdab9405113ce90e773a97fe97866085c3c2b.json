@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe three papers differ notably in the external knowledge sources they discuss:\n\n- **The original RAG paper** specifies a concrete, single knowledge source: \"the non-parametric memory is a dense vector index of **Wikipedia**, accessed with a pre-trained neural retriever\" [rag \u00a7Abstract].\n\n- **The seven failure points paper** frames RAG in an enterprise/engineering context, referring to \"domain-specific knowledge currently captured in **company's repositories**\" and \"existing (extensible) **knowledge artifacts**\" [seven_failure_points \u00a71 INTRODUCTION]. It does not name a specific corpus but emphasizes organizational, domain-specific data.\n\n- **The RAG survey** takes the broadest view, describing RAG as retrieving \"relevant document chunks from **external knowledge base** through semantic similarity calculation\" and referencing \"vast, dynamic repositories of **external databases**\" [rag_survey \u00a7I. INTRODUCTION; rag_survey \u00a7Abstract]. As a survey of 100+ studies, it encompasses many different sources rather than committing to one.\n\nIn summary, the original RAG paper is tied to Wikipedia, the engineering paper targets corporate/domain repositories, and the survey treats the knowledge source as a general, swappable \"external database\" that can vary across the systems it reviews.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The three papers differ in the external knowledge sources they discuss.\",\n    \"The original RAG paper specifies a concrete, single knowledge source.\",\n    \"The original RAG paper identifies the non-parametric memory as a dense vector index of Wikipedia.\",\n    \"The original RAG paper states the knowledge source is accessed with a pre-trained neural retriever.\",\n    \"The seven failure points paper frames RAG in an enterprise/engineering context.\",\n    \"The seven failure points paper refers to domain-specific knowledge captured in a company's repositories.\",\n    \"The seven failure points paper refers to existing extensible knowledge artifacts.\",\n    \"The seven failure points paper does not name a specific corpus.\",\n    \"The seven failure points paper emphasizes organizational, domain-specific data.\",\n    \"The RAG survey takes the broadest view of knowledge sources.\",\n    \"The RAG survey describes RAG as retrieving relevant document chunks from an external knowledge base.\",\n    \"The RAG survey states retrieval is done through semantic similarity calculation.\",\n    \"The RAG survey references vast, dynamic repositories of external databases.\",\n    \"The RAG survey encompasses many different sources.\",\n    \"The RAG survey does not commit to a single knowledge source.\",\n    \"The original RAG paper is tied to Wikipedia.\",\n    \"The engineering paper targets corporate/domain repositories.\",\n    \"The survey treats the knowledge source as a general, swappable external database.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 311,
+    "prompt_eval_count": 299,
+    "total_duration": 2977127965
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we propose to pivot through Hypothetical Document <u>Embeddings (HyDE). Given a query, HyDE first</u> zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a _hypothetical_ document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar _real_ documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder\u2019s dense bottleneck filtering out the incorrect details. Our experiments show that HyDE significantly outperforms the state-of-the-art unsupervised dense retriever Contriever and shows strong performance comparable to fine-tuned retrievers, acr\n\nSection: **Precise Zero-Shot Dense Retrieval without Relevance Labels** > **1 Introduction**\n\nChunk:\nPrecise Zero-Shot Dense Retrieval without Relevance Labels (HyDE) \u2014 **Precise Zero-Shot Dense Retrieval without Relevance Labels** > **1 Introduction**\n capabilities (Brown et al., 2020; Chen et al., 2021; Rae et al., 2021; Hoffmann et al., 2022; Thoppilan et al., 2022; Chowdhery et al., 2022). At the document level, text (chunk) encoders pre-trained with contrastive objectives learn to encode document-document similarity into inner-product (Izacard et al., 2021; Gao and Callan, 2022). On top of these, one extra insight into LLM is borrowed: the LLMs further trained to follow instructions can _zero-shot_ generalize to diverse unseen instructions (Ouyang et al., 2022; Sanh et al., 2022; Min et al., 2022; Wei et al., 2022). Ouyang et al. (2022) show that with a small amount of data, GPT-3 (Brown et al., 2020) models can be aligned \n\n\n\n<!-- page 2 -->\n\n\n<!-- Start of picture text -->\nwrite a passage to answer the question<br>How wisdom teeth are removed...<br>how long does it take to remove Some ... a few minutes, whereas<br>wisdom tooth HyDE It usually takes between 30 others can take 20 minutes or<br>minutes and two hours to longer....<br>remove a wisdom tooth...<br>write a scientific paper passage to answer<br>the question ...depression and anxiety had ... two studies investigating<br>How has the COVID-19 pandemic impacted increased by 20% since the Contriever COVID-19 patients ... significantly<br>mental health? GPT start of the pandemic... higher level of depressive ...<br>\uc778\uac04\uc774 \ubd88\uc744 \uc0ac\uc6a9\ud55c \uae30\ub85d\uc740 \uc57d<br>write a passage in Korean to answer the 800\ub9cc\ub144 \uc804\ubd80\ud130 \ub098\ud0c0\ub09c\ub2e4... ... \ubd88\uc744 \ucc98\uc74c \uc0ac\uc6a9\ud55c \uc2dc\uae30\ub294 \ud638\ubaa8<br>question in detail \uc5d0\ub809\ud22c\uc2a4\uac00 \uc0b4\uc558\ub358 142\ub9cc \ub144 \uc804\uc73c<br>\uc778\uac04\uc740 \uc5b8\uc81c \ubd88\uc744 \uc0ac\uc6a9\ud588\ub294\uac00? \ub85c \uac70\uc2ac\ub7ec\uac04\ub2e4...<br>instruction query generated document real document<br><!-- End of picture text -->\n\nFigure 1: An illustration of the HyDE model. Documents snippets are shown. HyDE serves all types of queries without changing the underlying GPT-\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces HyDE, a method that uses instruction-following language models to generate hypothetical documents for zero-shot dense retrieval, addressing the challenge of lacking relevance labels. This section discusses the foundational capabilities of large language models and contrastive text encoders that enable this approach, while Figure 1 illustrates the process of generating and retrieving documents across different languages.",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 896,
+    "total_duration": 1703463931
+  }
+}

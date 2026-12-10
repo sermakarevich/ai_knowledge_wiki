@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric memory have so far been only investigated for extractive downstream tasks. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token\n\nSection: **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.5 Additional Results**\n\nChunk:\nRetrieval-Augmented Generation for Knowledge-Intensive NLP Tasks \u2014 **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.5 Additional Results**\n|---|---|---|---|---|\n|BART better<br>RAG better|7.1%<br>**42.7%**|16.8%<br>**37.4%**|Gold<br>BART|89.6%<br>707%|90.0%<br>324%|\n|Both good<br>Bth|11.7%<br>177%|11.8%<br>69%|RAG-Token|.<br>77.8%|.<br>46.8%|\n|o poor|.|.|RAGS|835%|538%|\n|No majority|20.8%|20.1%|-eq.|.|.|\n\n\n\nTable 6: Ablations on the dev set. As FEVER is a classification task, both RAG models are equivalent. \n\n|Model|NQ|TQA<br>Exact|WQ<br>Match|CT|Jeopa<br>B-1|rdy-QGen<br>QB-1|MSM<br>R-L|arco<br>B-1|FVR-3<br>Label A|FVR-2<br>ccuracy|\n|---|---|---|---|---|---|---|---|---|---|---|\n|RAG-Token-BM25|29.7|41.5|32.1|33.1|17.5|22.3|55.5|48.4|**751**|**916**|\n|RAG-Sequence-BM25|31.8|44.1|36.6|33.8|11.1|19.5|56.5|46.9|**.**|**.**|\n|RAG-Token-Frozen|37.8|50.1|37.1|51.1|16.7|21.7|55.9|49.4|729|894|\n|RAG-Sequence-Frozen|41.2|52.1|41.8|52.6|11.8|19.6|56.7|47.3|.|.|\n|RAG-Token|43.5|54.8|**46.5**|51.9|**17.9**|**22.6**|56.2|**49.4**|745|906|\n|RAG-Sequence|**44.0**|\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents ablation studies comparing RAG-Token and RAG-Sequence variants against BART and BM25 baselines across multiple knowledge-intensive tasks. The results demonstrate that RAG models generally outperform parametric-only approaches, with specific performance metrics detailed for datasets like Natural Questions, TriviaQA, and FEVER.",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 961,
+    "total_duration": 2143944835
+  }
+}

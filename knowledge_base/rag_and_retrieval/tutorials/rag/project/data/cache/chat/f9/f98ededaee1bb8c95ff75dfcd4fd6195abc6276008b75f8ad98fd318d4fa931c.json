@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the survey (Passage B) in the following ways:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Evidence:** The RAG model is trained directly with claim-class pairs and does **not** use supervision on retrieved evidence. The text notes that in many real-world applications, retrieval supervision signals are not available, and models that do not require such supervision are applicable to a wider range of tasks [rag \u00a73.4 Fact Verification].\n*   **Self-Retrieval:** The model retrieves its own evidence from Wikipedia and reasons over this evidence to classify the claim as supported, refuted, or not enough info [rag \u00a73.4 Fact Verification].\n*   **Performance:** RAG achieves an accuracy within 2.7% of models that are supplied with gold evidence sentences, despite retrieving its own evidence [rag \u00a74.4 Fact Verification].\n\n**Context Selection Strategies (Passage B):**\n*   **Robustness to Noise:** The survey discusses strategies to handle noise or contradictory information during retrieval, noting that \"Misinformation can be worse than no information at all\" [rag_survey \u00a7B. RAG Robustness].\n*   **Relevance and Integration:** It highlights the importance of evaluating the relevance of documents to the prompt, their position, and the number included in the context. It notes that including irrelevant documents can unexpectedly increase accuracy, underscoring the need for specialized strategies to integrate retrieval with language generation [rag_survey \u00a7B. RAG Robustness].\n*   **Evaluation Metrics:** The survey lists evaluation frameworks (like RGB, RAGAS, and ARES) that specifically target \"Context Relevance,\" \"Faithfulness,\" and \"Counterfactual Robustness\" as key aspects",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies discussed in the survey.\",\n    \"The RAG model is trained directly with claim-class pairs.\",\n    \"The RAG model does not use supervision on retrieved evidence.\",\n    \"Retrieval supervision signals are not available in many real-world applications.\",\n    \"Models that do not require retrieval supervision are applicable to a wider range of tasks.\",\n    \"The RAG model retrieves its own evidence from Wikipedia.\",\n    \"The RAG model reasons over retrieved evidence to classify claims.\",\n    \"The RAG model classifies claims as supported, refuted, or not enough info.\",\n    \"RAG achieves an accuracy within 2.7% of models supplied with gold evidence sentences.\",\n    \"The survey discusses strategies to handle noise or contradictory information during retrieval.\",\n    \"The survey notes that misinformation can be worse than no information at all.\",\n    \"The survey highlights the importance of evaluating the relevance of documents to the prompt.\",\n    \"The survey highlights the importance of evaluating the position of documents in the context.\",\n    \"The survey highlights the importance of evaluating the number of documents included in the context.\",\n    \"Including irrelevant documents can unexpectedly increase accuracy.\",\n    \"Specialized strategies are needed to integrate retrieval with language generation.\",\n    \"The survey lists evaluation frameworks such as RGB, RAGAS, and ARES.\",\n    \"The evaluation frameworks target Context Relevance.\",\n    \"The evaluation frameworks target Faithfulness.\",\n    \"The evaluation frameworks target Counterfactual Robustness.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 343,
+    "prompt_eval_count": 422,
+    "total_duration": 37759834101
+  }
+}

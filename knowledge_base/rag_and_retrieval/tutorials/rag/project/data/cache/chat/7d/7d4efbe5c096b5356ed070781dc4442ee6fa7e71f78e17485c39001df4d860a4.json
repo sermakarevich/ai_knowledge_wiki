@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe three papers differ in their external knowledge sources as follows:\n\n**RAG (Lewis et al., 2020)** retrieves from a **static document index** of raw text. The paper emphasizes that \"a key feature of our memory is that it is comprised of raw text rather distributed representations,\" which makes it \"human-readable\" and \"human-writable, enabling us to dynamically update the model's memory by editing the document index\" [rag \u00a75 Related Work]. The retrieval is end-to-end learned over this fixed corpus.\n\n**CRAG** also begins with a **static, limited corpus** of knowledge documents (C = {d\u2081, \u2026, d_N}) [crag \u00a73 Task Formulation], but distinguishes itself by integrating **large-scale web searches** as a corrective extension when the corpus retrieval is judged inaccurate. The paper notes that \"retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches \u2026 are integrated as a strategic extension of RAG,\" with inputs \"rewritten into queries composed of keywords by ChatGPT\" [crag \u00a74.5 Web Search].\n\n**Lost in the Middle** uses **web-style \"search results\"** as its knowledge source, where the input context contains multiple documents (some relevant, some distractors) presented as if they were search results [lost_in_the_middle \u00a72.1 Experimental Setup]. The task prompt explicitly instructs the model to use \"only the provided search results (some of which might be irrelevant)\" [lost_in_the_middle \u00a72.1 Experimental Setup].\n\nIn summary, RAG relies solely on a fixed raw-text document index; CRAG augments a static corpus with live web search as a corrective fallback; and Lost in the Middle evaluates models against a set of pre-assembled search-result-style documents (including distractors) without any corrective retrieval mechanism.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAG (Lewis et al., 2020) retrieves from a static document index of raw text.\",\n    \"RAG's memory is comprised of raw text rather than distributed representations.\",\n    \"RAG's memory is described as human-readable.\",\n    \"RAG's memory is described as human-writable.\",\n    \"RAG enables dynamic updates to the model's memory by editing the document index.\",\n    \"RAG's retrieval is end-to-end learned over a fixed corpus.\",\n    \"CRAG begins with a static, limited corpus of knowledge documents.\",\n    \"CRAG integrates large-scale web searches as a corrective extension.\",\n    \"CRAG uses web searches when corpus retrieval is judged inaccurate.\",\n    \"CRAG notes that retrieval from static corpora can return sub-optimal documents in terms of scope and diversity.\",\n    \"CRAG describes large-scale web searches as a strategic extension of RAG.\",\n    \"CRAG rewrites inputs into queries composed of keywords using ChatGPT.\",\n    \"Lost in the Middle uses web-style search results as its knowledge source.\",\n    \"Lost in the Middle's input context contains multiple documents.\",\n    \"Lost in the Middle's input context includes both relevant documents and distractors.\",\n    \"Lost in the Middle presents documents as if they were search results.\",\n    \"Lost in the Middle's task prompt instructs the model to use only the provided search results.\",\n    \"Lost in the Middle's task prompt acknowledges that some provided search results might be irrelevant.\",\n    \"RAG relies solely on a fixed raw-text document index.\",\n    \"CRAG augments a static corpus with live web search as a corrective fallback.\",\n    \"Lost in the Middle evaluates models against pre-assembled search-result-style documents.\",\n    \"Lost in the Middle includes distractors in its evaluation documents.\",\n    \"Lost in the Middle does not use a corrective retrieval mechanism.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 415,
+    "prompt_eval_count": 429,
+    "total_duration": 3660164489
+  }
+}

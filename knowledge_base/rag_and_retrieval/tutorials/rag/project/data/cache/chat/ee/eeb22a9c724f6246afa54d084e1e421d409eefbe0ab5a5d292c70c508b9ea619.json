@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe self-correction mechanism in CRAG is characterized as a **lightweight, plug-and-play solution** that incurs only modest computational overhead. Because of its adaptive nature\u2014varying generation strategies based on input\u2014the overhead cannot be expressed as a single fixed value; instead, an estimated range is presented, measured via FLOPs prediction formulas and practical execution time on the PopQA dataset. The mechanism is designed to integrate into various RAG-based frameworks without imposing a significant computational burden while still delivering meaningful performance gains.\n\nIn contrast, RAPTOR's retrieval strategies center on building and querying a **hierarchical tree structure** through recursive clustering and summarization. Its computational demands are tied to constructing this multi-level tree and then performing retrieval across different subsets of layers (leaf nodes, upper summary layers, contiguous layer subsets, or full-tree search). The ablation studies showed that full-tree search, utilizing all layers, outperformed strategies restricted to specific layers, underscoring the value of the complete hierarchical structure. RAPTOR also situates itself among a broader set of retrieval approaches\u2014including Atlas, REALM, RAG, Joint Passage Retrieval, Dense Hierarchical Retrieval, and Hybrid Hierarchical Retrieval\u2014each with its own computational profile.\n\nWhile both systems aim to enhance retrieval-augmented generation, they address the problem from different angles: CRAG focuses on a self-correction loop that evaluates and adjusts retrieval actions (Correct, Incorrect, Ambiguous) with modest overhead, whereas RAPTOR invests in a structural, multi-level retrieval architecture that synthesizes information across varying degrees of abstraction.\n\nRegarding its specific limitation, CRAG explicitly acknowledges that **fine-tuning an external retrieval evaluator is inevitable** within its framework. The system depends on this external evaluator to estimate and trigger its three knowledge retrieval actions. The authors identify this as a clear constraint and note that eliminating the need for such an external evaluator\u2014instead equipping large language models with better built-in retrieval evaluation capabilities\u2014is a direction for future work.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG's self-correction mechanism is characterized as a lightweight solution.\",\n    \"CRAG's self-correction mechanism is characterized as a plug-and-play solution.\",\n    \"CRAG's self-correction mechanism incurs only modest computational overhead.\",\n    \"CRAG's generation strategies vary based on input.\",\n    \"CRAG's computational overhead cannot be expressed as a single fixed value.\",\n    \"An estimated range is presented for CRAG's computational overhead.\",\n    \"CRAG's overhead is measured via FLOPs prediction formulas.\",\n    \"CRAG's overhead is measured via practical execution time on the PopQA dataset.\",\n    \"CRAG is designed to integrate into various RAG-based frameworks.\",\n    \"CRAG does not impose a significant computational burden.\",\n    \"CRAG delivers meaningful performance gains.\",\n    \"RAPTOR's retrieval strategies center on building a hierarchical tree structure.\",\n    \"RAPTOR's retrieval strategies center on querying a hierarchical tree structure.\",\n    \"RAPTOR builds its tree structure through recursive clustering.\",\n    \"RAPTOR builds its tree structure through summarization.\",\n    \"RAPTOR's computational demands are tied to constructing a multi-level tree.\",\n    \"RAPTOR's computational demands are tied to performing retrieval across different subsets of layers.\",\n    \"RAPTOR retrieval can target leaf nodes.\",\n    \"RAPTOR retrieval can target upper summary layers.\",\n    \"RAPTOR retrieval can target contiguous layer subsets.\",\n    \"RAPTOR retrieval can target full-tree search.\",\n    \"Ablation studies showed that full-tree search outperformed strategies restricted to specific layers.\",\n    \"Full-tree search utilizes all layers.\",\n    \"The value of the complete hierarchical structure in RAPTOR is underscored by ablation studies.\",\n    \"RAPTOR is situated among a broader set of retrieval approaches.\",\n    \"Atlas is a retrieval approach compared with RAPTOR.\",\n    \"REALM is a retrieval approach compared with RAPTOR.\",\n    \"RAG is a retrieval approach compared with RAPTOR.\",\n    \"Joint Passage Retrieval is a retrieval approach compared with RAPTOR.\",\n    \"Dense Hierarchical Retrieval is a retrieval approach compared with RAPTOR.\",\n    \"Hybrid Hierarchical Retrieval is a retrieval approach compared with RAPTOR.\",\n    \"Each retrieval approach mentioned has its own computational profile.\",\n    \"Both CRAG and RAPTOR aim to enhance retrieval-augmented generation.\",\n    \"CRAG and RAPTOR address the problem from different angles.\",\n    \"CRAG focuses on a self-correction loop.\",\n    \"CRAG's self-correction loop evaluates retrieval actions.\",\n    \"CRAG's self-correction loop adjusts retrieval actions.\",\n    \"CRAG's retrieval actions include Correct.\",\n    \"CRAG's retrieval actions include Incorrect.\",\n    \"CRAG's retrieval actions include Ambiguous.\",\n    \"RAPTOR invests in a structural, multi-level retrieval architecture.\",\n    \"RAPTOR synthesizes information across varying degrees of abstraction.\",\n    \"CRAG explicitly acknowledges that fine-tuning an external retrieval evaluator is inevitable.\",\n    \"CRAG depends on an external evaluator to estimate retrieval actions.\",\n    \"CRAG depends on an external evaluator to trigger its three knowledge retrieval actions.\",\n    \"The authors identify the need for an external evaluator as a clear constraint of CRAG.\",\n    \"Eliminating the need for an external evaluator is a direction for future work.\",\n    \"Equipping large language models with better built-in retrieval evaluation capabilities is a direction for future work.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 748,
+    "prompt_eval_count": 441,
+    "total_duration": 13795758053
+  }
+}

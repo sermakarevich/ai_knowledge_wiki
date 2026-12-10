@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe Graph RAG and Dense Passage Retrieval (DPR) approaches differ significantly in how they initially process text chunks from source documents, both in their methodology and their underlying goals.\n\n**Processing Method:**\n\nGraph RAG employs an LLM-based extraction pipeline. After splitting documents into text chunks, an LLM performs domain-tailored summarization on each chunk to identify entities and relationships. The prompts used by the LLM are specifically customized to the domain of the dataset. This is a multi-stage, interpretive process where the LLM actively reads and extracts structured information (entities, relationships, and covariates) from the text.\n\nIn contrast, DPR uses a dense encoder, denoted EP(\u00b7), which maps each text passage to a *d*-dimensional real-valued vector in a continuous space. This is a single encoding step that produces a numerical representation of the passage, rather than extracting explicit semantic structures. The goal is to create a vector that can later be compared via dot product similarity to a question vector.\n\n**Chunk Size and Structure:**\n\nGraph RAG treats chunk size as a fundamental design trade-off. Longer chunks reduce the number of LLM calls (lowering cost) but degrade recall of information appearing early in the chunk. Shorter chunks improve recall but increase computational cost. This creates a recall-precision tension that must be carefully managed.\n\nDPR, on the other hand, uses **fixed-length passages** rather than natural paragraphs. The authors specifically note that they experimented with natural paragraphs in preliminary trials but found that fixed-length passages performed better in both retrieval quality and final question-answering accuracy. The ideal passage size depends on both the retriever and the reader.\n\n**Purpose of Initial Processing:**\n\nIn Graph RAG, the initial chunk processing is a means to build a knowledge graph. The extracted entities and relationships feed into community detection (e.g., using the Leiden algorithm), which partitions the graph into communities that are then summarized in parallel. At query time, a final round of query-focused summarization over all community summaries produces a \"global answer.\"\n\nIn DPR, the initial processing is purely for retrieval. The vector index over all passages (which can be very large, such as 21 million passages) enables efficient retrieval of the top *k* most relevant passages (typically 20\u2013100) for a given question. The system then relies on a separate reader component to generate the answer from those retrieved passages.\n\n**Semantic Handling:**\n\nA key qualitative distinction is that DPR captures lexical variations and semantic relationships through its dense vector representations, making it well-suited for cases where the question and relevant passage use different wording to express the same concept. Graph RAG, by contrast, explicitly extracts and structures semantic relationships (entities, edges, covariates) through LLM interpretation, enabling more complex reasoning over the resulting knowledge graph at query time.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Graph RAG and Dense Passage Retrieval (DPR) differ in how they initially process text chunks.\",\n    \"Graph RAG employs an LLM-based extraction pipeline.\",\n    \"Graph RAG splits documents into text chunks before processing.\",\n    \"In Graph RAG, an LLM performs domain-tailored summarization on each text chunk.\",\n    \"Graph RAG uses LLM prompts customized to the domain of the dataset.\",\n    \"Graph RAG extraction is a multi-stage, interpretive process.\",\n    \"Graph RAG extracts entities, relationships, and covariates from text.\",\n    \"DPR uses a dense encoder denoted as EP(\u00b7).\",\n    \"DPR maps each text passage to a d-dimensional real-valued vector.\",\n    \"DPR produces a numerical representation of a passage in a single encoding step.\",\n    \"DPR does not extract explicit semantic structures during initial processing.\",\n    \"DPR vectors are designed to be compared via dot product similarity to a question vector.\",\n    \"Graph RAG treats chunk size as a fundamental design trade-off.\",\n    \"In Graph RAG, longer chunks reduce the number of LLM calls.\",\n    \"In Graph RAG, longer chunks lower computational cost.\",\n    \"In Graph RAG, longer chunks degrade the recall of information appearing early in the chunk.\",\n    \"In Graph RAG, shorter chunks improve recall.\",\n    \"In Graph RAG, shorter chunks increase computational cost.\",\n    \"Graph RAG involves a recall-precision tension related to chunk size.\",\n    \"DPR uses fixed-length passages rather than natural paragraphs.\",\n    \"DPR authors experimented with natural paragraphs in preliminary trials.\",\n    \"DPR authors found that fixed-length passages performed better than natural paragraphs in retrieval quality.\",\n    \"DPR authors found that fixed-length passages performed better than natural paragraphs in question-answering accuracy.\",\n    \"The ideal passage size in DPR depends on both the retriever and the reader.\",\n    \"In Graph RAG, initial chunk processing is used to build a knowledge graph.\",\n    \"Graph RAG extracted entities and relationships feed into community detection.\",\n    \"Graph RAG uses the Leiden algorithm for community detection.\",\n    \"Graph RAG partitions the graph into communities.\",\n    \"Graph RAG summarizes communities in parallel.\",\n    \"At query time, Graph RAG performs query-focused summarization over all community summaries.\",\n    \"Graph RAG produces a 'global answer' from the final summarization.\",\n    \"In DPR, initial processing is purely for retrieval.\",\n    \"DPR uses a vector index over all passages.\",\n    \"DPR vector indexes can contain up to 21 million passages.\",\n    \"DPR retrieves the top k most relevant passages for a given question.\",\n    \"DPR typically retrieves between 20 and 100 passages.\",\n    \"DPR relies on a separate reader component to generate the answer.\",\n    \"DPR captures lexical variations and semantic relationships through dense vector representations.\",\n    \"DPR is well-suited for cases where questions and passages use different wording for the same concept.\",\n    \"Graph RAG explicitly extracts and structures semantic relationships through LLM interpretation.\",\n    \"Graph RAG enables complex reasoning over the resulting knowledge graph at query time.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 710,
+    "prompt_eval_count": 629,
+    "total_duration": 13657386983
+  }
+}

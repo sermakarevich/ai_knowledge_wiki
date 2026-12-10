@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in CRAG (Passage B) in the following ways:\n\n**RAG Approach (Passage A):**\n*   **Indiscriminate Use:** The RAG model retrieves documents and uses them to classify the claim without explicitly filtering for relevance or quality during the retrieval step. It maps FEVER class labels to single output tokens and trains directly with claim-class pairs [rag \u00a73.4 Fact Verification].\n*   **No Supervision on Evidence:** Unlike many other approaches, RAG does not use supervision on the retrieved evidence itself, relying instead on the model's ability to retrieve and reason over the evidence [rag \u00a73.4 Fact Verification].\n*   **Marginalization:** For classification, RAG re-generates the claim, classifies using the final hidden state representation, and then marginalizes across the retrieved documents to obtain class probabilities [rag \u00a7E Further Details on FEVER].\n*   **Retrieval Mechanism:** It uses a dense retriever (initialized with DPR) or, in ablations, a BM25 retriever, but it does not include a mechanism to evaluate the quality of the retrieved documents before generation/classification [rag \u00a74.5 Additional Results].\n\n**CRAG Approach (Passage B):**\n*   **Quality Assessment:** CRAG introduces a lightweight retrieval evaluator to assess the overall quality and relevance of retrieved documents for a specific query [crag \u00a71 Introduction].\n*   **Corrective Actions:** Based on a quantified confidence degree, CRAG triggers different actions: \"Correct,\" \"Incorrect,\" or \"Ambiguous.\" For \"Incorrect\" or \"Ambiguous\" cases, it integrates large-scale web searches to broaden the spectrum of retrieved information, addressing the limitation of static corpora [crag \u00a71 Introduction].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision on evidence in Passage A but fails to mention the specific context selection strategies of reranking and compression discussed in Passage B, instead describing CRAG's corrective actions and web search integration.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 560,
+    "total_duration": 1861607179
+  }
+}

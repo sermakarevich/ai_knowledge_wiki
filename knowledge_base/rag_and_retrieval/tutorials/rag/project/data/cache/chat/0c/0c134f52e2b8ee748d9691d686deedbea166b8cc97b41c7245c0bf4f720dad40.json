@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step (including pre-retrieval optimization, adaptive retrieval triggers, or retrieval robustness) rather than focusing solely on generation or final answer evaluation:\n\n*   **Self-RAG [25]**: Proposes the use of \u201creflection tokens\u201d (specifically \u201cretrieve\u201d and \u201ccritic\u201d tokens) to allow the model to autonomously decide when to activate retrieval and conducts a fragment-level beam search across multiple paragraphs to derive the most coherent sequence during retrieval [rag_survey \u00a712].\n*   **Yoran et al. (2024)**: Designed an NLI (Natural Language Inference) model to identify irrelevant context, thereby improving the robustness of the retrieval process [crag \u00a7Advanced RAG].\n*   **Jiang et al. (2023)**: Actively anticipates future content to decide *when* and *what* to retrieve in long-form generation, optimizing the timing and content of the retrieval step [crag \u00a7Advanced RAG].\n*   **SAIL (Luo et al., 2023)**: Tuned on instructions to insert retrieved documents before instructions, optimizing how retrieval is integrated into the process [crag \u00a7Advanced RAG].\n*   **Toolformer (Schick et al., 2023)**: Pre-trained for calling APIs (such as Wikipedia) to facilitate the retrieval of external knowledge [crag \u00a7Advanced RAG].\n\nAdditionally, the **rag_survey** generally describes pre-retrieval strategies such as enhancing data granularity, optimizing index structures, adding metadata, and query rewriting/expansion as methods to optimize the retrieval stage [rag_survey \u00a7Pre-retrieval process].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer lists papers (Self-RAG, Toolformer, etc.) that are not present in the reference answer, which specifically identifies Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, and From Local to Global as the correct papers proposing retrieval improvements.\"\n}",
+  "usage": {
+    "eval_count": 75,
+    "prompt_eval_count": 632,
+    "total_duration": 1421666527
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2004.04906] Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, w\n\n[1] [2112.01488] Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and d\n\n[2] [2212.10496] While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Ins\n\n[3] [2401.18059] Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel ap\n\n[4] [2404.16130] The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text co\n\n[5] [2401.15884] Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retriev\n\n[6] [2401.05856] Software engineers are increasingly adding semantic search capabilities to applications using a strategy known as Retrieval Augmented Generation (RAG). A RAG system involves finding documents that semantically match a query and then passing the documents to a large language model (LLM) such as ChatG\n\nClaims:\n- Papers [2004.04906], [2112.01488], and [2212.10496] focus on retrieving from general corpora of passages or documents.\n- Paper [2004.04906] discusses selecting candidate contexts from a corpus using sparse or dense representations.\n- Paper [2112.01488] refers to encoding queries and documents for neural information retrieval.\n- Paper [2212.10496] discusses dense retrieval systems generally without specifying a unique domain.\n- Paper [2212.10496] implies standard document retrieval.\n- Papers [2401.18059] and [2404.16130] address the limitation of retrieving only short chunks.\n- Papers [2401.18059] and [2404.16130] focus on retrieving from or understanding entire text collections or overall document context.\n- Paper [2401.18059] notes that existing methods retrieve short contiguous chunks.\n- Paper [2401.18059] states that retrieving short contiguous chunks limits holistic understanding.\n- Paper [2401.18059] introduces an approach to address the limitation of retrieving short contiguous chunks.\n- Paper [2404.16130] states that RAG fails on global questions directed at an entire text collection.\n- Paper [2404.16130] implies the need to retrieve from or process the whole collection rather than just fragments.\n- Paper [2404.16130] specifies that the external knowledge source can be private and/or previously unseen document collections.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Papers [2004.04906], [2112.01488], and [2212.10496] focus on retrieving from general corpora of passages or documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2004.04906] discusses selecting candidate contexts from a corpus using sparse or dense representations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2112.01488] refers to encoding queries and documents for neural information retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2212.10496] discusses dense retrieval systems generally without specifying a unique domain.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2212.10496] implies standard document retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Papers [2401.18059] and [2404.16130] address the limitation of retrieving only short chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Papers [2401.18059] and [2404.16130] focus on retrieving from or understanding entire text collections or overall document context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] notes that existing methods retrieve short contiguous chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] states that retrieving short contiguous chunks limits holistic understanding.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] introduces an approach to address the limitation of retrieving short contiguous chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2404.16130] states that RAG fails on global questions directed at an entire text collection.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2404.16130] implies the need to retrieve from or process the whole collection rather than just fragments.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2404.16130] specifies that the external knowledge source can be private and/or previously unseen document collections.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 624,
+    "prompt_eval_count": 928,
+    "total_duration": 4833785717
+  }
+}

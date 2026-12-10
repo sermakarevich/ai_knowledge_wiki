@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBoth papers in the corpus address methods aimed at improving the retrieval step itself, though they approach it from different angles.\n\n**Paper 2312.10997** (a survey on RAG for LLMs) explicitly outlines strategies for the **pre-retrieval process**, which targets the retrieval step directly:\n\n- **Indexing optimization**: enhancing data granularity, optimizing index structures, adding metadata, alignment optimization, and mixed retrieval.\n- **Query optimization**: query rewriting, query transformation, and query expansion to make the user's original question clearer and more suitable for retrieval.\n\nIt also describes the **post-retrieval process**, which includes **reranking** retrieved chunks (relocating the most relevant content to the edges of the prompt) and **context compression** (selecting essential information and shortening the context). These are implemented in frameworks like LlamaIndex, LangChain, and HayStack.\n\nAdditionally, the paper discusses **Self-RAG**, which introduces \"reflection tokens\" (\"retrieve\" and \"critic\") that allow the model to autonomously decide *when* to activate retrieval, effectively improving the retrieval decision process without relying on external classifiers or NLI models.\n\n**Paper 2401.15884** (Corrective RAG) focuses specifically on the scenario where **the retriever returns inaccurate or irrelevant results**, and proposes corrective strategies to improve retrieval robustness. It highlights several related approaches:\n\n- **SelfRAG** (Asai et al., 2024): selectively retrieves knowledge using a critic model to decide whether retrieval is necessary.\n- **Yoran et al. (2024)**: uses an NLI model to identify irrelevant retrieved context, improving retrieval quality.\n- **SAIL** (Luo et al., 2023): tunes the model on instructions to properly insert retrieved documents.\n- **Toolformer** (Schick et al., 2023): pre-trains the model for calling external APIs (e.g., Wikipedia) as a retrieval mechanism.\n- **Jiang et al. (2023)**: actively anticipates future content to decide *when* and *what* to retrieve in long-form generation.\n\nThe paper itself distinguishes its contribution by targeting the case where retrieval fails, designing corrective strategies to improve the robustness of the retrieval step rather than merely augmenting generation.\n\nIn summary, **2312.10997** provides a structured taxonomy of retrieval-improvement techniques (query optimization, indexing, reranking, selective retrieval), while **2401.15884** focuses on corrective and robustness-oriented methods for when the retrieval step produces poor results. Both go beyond merely improving the final generated answer and instead target the retrieval pipeline itself.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Both papers in the corpus address methods aimed at improving the retrieval step.\",\n    \"The two papers approach the retrieval step from different angles.\",\n    \"Paper 2312.10997 is a survey on RAG for LLMs.\",\n    \"Paper 2312.10997 outlines strategies for the pre-retrieval process.\",\n    \"The pre-retrieval process targets the retrieval step directly.\",\n    \"Indexing optimization is a strategy for the pre-retrieval process.\",\n    \"Indexing optimization includes enhancing data granularity.\",\n    \"Indexing optimization includes optimizing index structures.\",\n    \"Indexing optimization includes adding metadata.\",\n    \"Indexing optimization includes alignment optimization.\",\n    \"Indexing optimization includes mixed retrieval.\",\n    \"Query optimization is a strategy for the pre-retrieval process.\",\n    \"Query optimization includes query rewriting.\",\n    \"Query optimization includes query transformation.\",\n    \"Query optimization includes query expansion.\",\n    \"Query optimization aims to make the user's original question clearer and more suitable for retrieval.\",\n    \"Paper 2312.10997 describes the post-retrieval process.\",\n    \"The post-retrieval process includes reranking retrieved chunks.\",\n    \"Reranking involves relocating the most relevant content to the edges of the prompt.\",\n    \"The post-retrieval process includes context compression.\",\n    \"Context compression involves selecting essential information and shortening the context.\",\n    \"Reranking and context compression are implemented in frameworks like LlamaIndex, LangChain, and HayStack.\",\n    \"Paper 2312.10997 discusses Self-RAG.\",\n    \"Self-RAG introduces reflection tokens.\",\n    \"The reflection tokens include 'retrieve' and 'critic'.\",\n    \"Reflection tokens allow the model to autonomously decide when to activate retrieval.\",\n    \"Self-RAG improves the retrieval decision process without relying on external classifiers or NLI models.\",\n    \"Paper 2401.15884 is titled Corrective RAG.\",\n    \"Paper 2401.15884 focuses on the scenario where the retriever returns inaccurate or irrelevant results.\",\n    \"Paper 2401.15884 proposes corrective strategies to improve retrieval robustness.\",\n    \"Paper 2401.15884 highlights the approach SelfRAG by Asai et al. (2024).\",\n    \"SelfRAG selectively retrieves knowledge using a critic model.\",\n    \"The critic model in SelfRAG decides whether retrieval is necessary.\",\n    \"Paper 2401.15884 highlights the approach by Yoran et al. (2024).\",\n    \"Yoran et al. (2024) uses an NLI model to identify irrelevant retrieved context.\",\n    \"Yoran et al. (2024) aims to improve retrieval quality.\",\n    \"Paper 2401.15884 highlights the approach SAIL by Luo et al. (2023).\",\n    \"SAIL tunes the model on instructions to properly insert retrieved documents.\",\n    \"Paper 2401.15884 highlights the approach Toolformer by Schick et al. (2023).\",\n    \"Toolformer pre-trains the model for calling external APIs.\",\n    \"Toolformer uses external APIs such as Wikipedia as a retrieval mechanism.\",\n    \"Paper 2401.15884 highlights the approach by Jiang et al. (2023).\",\n    \"Jiang et al. (2023) actively anticipates future content.\",\n    \"Jiang et al. (2023) uses anticipation to decide when and what to retrieve in long-form generation.\",\n    \"Paper 2401.15884 distinguishes its contribution by targeting the case where retrieval fails.\",\n    \"Paper 2401.15884 designs corrective strategies to improve the robustness of the retrieval step.\",\n    \"Paper 2401.15884 does not merely augment generation.\",\n    \"Paper 2312.10997 provides a structured taxonomy of retrieval-improvement techniques.\",\n    \"The taxonomy in Paper 2312.10997 includes query optimization, indexing, reranking, and selective retrieval.\",\n    \"Paper 2401.15884 focuses on corrective and robustness-oriented methods for when the retrieval step produces poor results.\",\n    \"Both papers target the retrieval pipeline itself rather than merely improving the final generated answer.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 1026,
+    "prompt_eval_count": 623,
+    "total_duration": 15170100498
+  }
+}

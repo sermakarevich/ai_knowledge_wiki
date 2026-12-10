@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [hyde] trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM.\n\nIn our experiments, we show HyDE using InstructGPT (Ouyang et al., 2022) and Contriever (Izacard et al., 2021) as backbone models significantly outperforms the previous state-of-the-art Contrieveronly zero-shot no-relevance system on 11 queries\n\nsets, covering tasks like Web Search, Question Answering, Fact Verification and languages like Swahili, Korean, Japanese.\n\n2 Related Works\n\nDense Retrieval (Lee et al., 2019; Karpukhin et al., 2020) has been extensively studied after the emergence of pre-trained Transformer language models (Devlin et al., 2019). Researchers studied the metric learning problems, such as training loss (Karpukhin et al., 2020) and negative sampling (Xiong et al., 2021; Qu et al., 2021), and also introduced distillation (Qu et al., 2021; Lin et al., 2021b; Hofst\u00e4tter et al., 2021). Later works studied the second stage pre-training of language model \n\n[1] [lost_in_the_middle] Armand Joulin, and Edouard Grave. 2021. Unsupervised dense information retrieval with contrastive learning. ArXiv:2112.09118.\n\nGautier Izacard and Edouard Grave. 2021. Leveraging passage retrieval with generative models\n\n\n\nfor open domain question answering. In Proc. of EACL .\n\nNikhil Kandpal, Haikang Deng, Adam Roberts, Eric Wallace, and Colin Raffel. 2022. Large language models struggle to learn long-tail knowledge. ArXiv:2211.08411.\n\nUrvashi Khandelwal, He He, Peng Qi, and Dan Jurafsky. 2018. Sharp nearby, fuzzy far away: How neural language models use context. In Proc. of ACL .\n\nKalpesh Krishna, Yapei Chang, John Wieting, and Mohit Iyyer. 2022. RankGen: Improving text generation with large ranking models. In Proc. of EMNLP .\n\nTom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin, Kenton Lee, Kristina Toutanova, Llion Jones, Matthew Kelcey, Ming-Wei Chang, Andrew M. Dai, Jakob Uszkoreit, Quoc Le, and Slav Petrov. 2019. Natural Questions: A benchmark for question answering research. Transactions of the \n\n[2] [self_rag] Chang. Retrieval augmented language model pre-training. In International Conference on Machine Learning , 2020. URL https://dl.acm.org/doi/pdf/10.5555/3524938.3525306.\n\nGautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. Unsupervised dense information retrieval with contrastive learning. Transactions on Machine Learning Research , 2022a. URL https://openreview.net/ forum?id=jKN1pXi7b0.\n\nGautier Izacard, Patrick Lewis, Maria Lomeli, Lucas Hosseini, Fabio Petroni, Timo Schick, Jane Dwivedi-Yu, Armand Joulin, Sebastian Riedel, and Edouard Grave. Few-shot learning with retrieval augmented language models. arXiv preprint arXiv:2208.03299 , 2022b. URL https: //arxiv.org/abs/2208.03299.\n\nZhengbao Jiang, Frank F Xu, Luyu Gao, Zhiqing Sun, Qian Liu, Jane Dwivedi-Yu, Yiming Yang, Jamie Callan, and Graham Neubig. Active retrieval augmented generation. arXiv preprint arXiv:2305.06983 , 2023. URL https://arxiv.org/abs/2305.06983.\n\nMandar Joshi, Eunsol Choi, Daniel Weld, and Luke Zettlemoyer. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , 2017. \n\n[3] [seven_failure_points] of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering . 269\u2013280.\n\n[7] Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Mingwei Chang. 2020. Retrieval augmented language model pre-training. In International conference on machine learning . PMLR, 3929\u20133938.\n\n[8] Sebastian Hofst\u00e4tter, Jiecao Chen, Karthik Raman, and Hamed Zamani. 2023. Fidlight: Efficient and effective retrieval-augmented text generation. In Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval . 1437\u20131447.\n\n[9] Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering. arXiv preprint\n\n\narXiv:2007.01282 (2020).\n\n[10] Anastasia Krithara, Anastasios Nentidis, Konstantinos Bougiatiotis, and Georgios Paliouras. 2023. BioASQ-QA: A manually curated corpus for biomedical question answering. Scientific Data 10 (2023), 170. Citation Key: 422.\n\n[11] Simon Lermen, Charlie Rogers-Smith, and Jeffrey Ladish. 2023. LoRA Fine-tuning Efficiently Undoes Safety Training in Llama 2-Chat 70B. arXiv:2310.20624 [cs.LG]\n\n[12] Patrick \n\n[4] [hyde] 142\ub9cc \ub144 \uc804\uc73c\uc778\uac04\uc740 \uc5b8\uc81c \ubd88\uc744 \uc0ac\uc6a9\ud588\ub294\uac00? \ub85c \uac70\uc2ac\ub7ec\uac04\ub2e4...instruction query generated document real document\n\nFigure 1: An illustration of the HyDE model. Documents snippets are shown. HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models.\n\nto human intent to follow instructions.\n\nWith these ingredients, we propose to pivot through Hypothetical Document Embeddings (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document is not real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an \n\nClaims:\n- The HyDE paper describes the contrastive encoder as performing a document-document similarity task.\n- In the second step of the HyDE process, an unsupervised contrastive encoder is used.\n- The unsupervised contrastive encoder encodes the hypothetical document generated by the LLM into an embedding.\n- The embedding of the hypothetical document is used to facilitate retrieval.\n- A 2020 paper by Gautier Izacard and Edouard Grave is cited in the references.\n- The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\n- The arXiv identifier for the cited 2020 paper is 2007.01282.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The HyDE paper describes the contrastive encoder as performing a document-document similarity task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the second step of the HyDE process, an unsupervised contrastive encoder is used.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The unsupervised contrastive encoder encodes the hypothetical document generated by the LLM into an embedding.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The embedding of the hypothetical document is used to facilitate retrieval.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"A 2020 paper by Gautier Izacard and Edouard Grave is cited in the references.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The arXiv identifier for the cited 2020 paper is 2007.01282.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 287,
+    "prompt_eval_count": 1899,
+    "total_duration": 3006618367
+  }
+}

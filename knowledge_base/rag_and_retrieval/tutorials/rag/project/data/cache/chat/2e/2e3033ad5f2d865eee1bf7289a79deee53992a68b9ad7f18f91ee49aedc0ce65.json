@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag] We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\n[1] [rag] 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\nClaims:\n- The top retrieved document was from a gold article in 71% of cases.\n- This statistic is cited from section 4.4 of the RAG paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\"results\": [{\"claim\": \"The top retrieved document was from a gold article in 71% of cases.\", \"supported\": true}, {\"claim\": \"This statistic is cited from section 4.4 of the RAG paper.\", \"supported\": false}]}",
+  "usage": {
+    "eval_count": 57,
+    "prompt_eval_count": 164,
+    "total_duration": 931173245
+  }
+}

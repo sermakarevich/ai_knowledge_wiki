@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the corpus, several papers and method families propose structural or iterative alternatives to the standard flat top-k chunk retrieval paradigm:\n\n## Knowledge-Graph\u2013Based Structural Retrieval\n\n- **KGP [91]** is highlighted as a prominent example. It builds a Knowledge Graph index across multiple documents, where **nodes** represent paragraphs or structural units (pages, tables) and **edges** encode semantic/lexical similarity or structural relationships. This effectively turns retrieval into a graph-traversal problem, capturing hierarchical and relational structure that flat chunk retrieval misses [1].\n\n- More broadly, the corpus notes that on a Knowledge Graph, retrieval granularity can be set at the level of **Entity, Triplet, or sub-Graph**, which are all structurally richer than a flat chunk [1]. The retrieval source has also expanded from plain text to include semi-structured (PDF) and structured (KG) data [1].\n\n## Proposition / Hierarchy-Based Granularity\n\n- **DenseX [30]** proposes using **propositions** as retrieval units\u2014defined as atomic, self-contained factual expressions. This is a finer-grained structural alternative to arbitrary chunk splitting, aiming to improve retrieval precision and relevance [1].\n\n- The corpus also lists a continuum of retrieval granularities (Token \u2192 Phrase \u2192 Sentence \u2192 Proposition \u2192 Chunks \u2192 Document), and notes that granularity can be adapted to the downstream task (e.g., **Item IDs** in recommendation tasks [40], **Sentence pairs** [38]) [1].\n\n## Iterative / Self-Reflective Retrieval Loops\n\nThe corpus (Fig. 5) describes three retrieval-augmentation processes beyond a single flat top-k pass [1]:\n\n1. **Iterative retrieval** \u2013 alternates between retrieval and generation steps, so that each generation cycle can request richer, more targeted context from the knowledge base (a self-reflective loop).\n2. **Recursive retrieval** \u2013 decomposes a complex query into sub-problems, solving each through successive retrieval-and-generation cycles, thereby refining the answer progressively.\n3. **Adaptive retrieval** \u2013 lets the system (often via LLM-generated special tokens) autonomously decide *whether* to retrieve and *when to stop*, rather than always performing a fixed top-k lookup.\n\nA concrete method, **CoG [29]**, is listed in the corpus's summary table as using an **iterative** retrieval process with phrase-level granularity over text sources such as Wikipedia [1].\n\n## Standard Pipeline (for contrast)\n\nSource [2] (Figure 1) outlines the conventional indexing \u2192 query pipeline (Chunker \u2192 Database; Query Rewriter \u2192 Retriever \u2192 Reranker \u2192 Consolidator \u2192 Reader) and marks common failure points, but it describes the *flat* top-k paradigm rather than proposing a structural alternative [2].\n\n---\n\n**In short:** Within the provided corpus, **KGP [91]** (KG/hierarchical index), **DenseX [30]** (proposition-level units), and the **iterative / recursive / adaptive retrieval** paradigms (with **CoG [29]** as a concrete iterative example) are the papers and approaches that move beyond standard flat top-k chunk retrieval [1][2]. If you need a deeper dive into any of these methods, let me know.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model fails to identify any of the specific papers listed in the reference answer (RAPTOR, From Local to Global, Self-RAG) and instead cites different papers (KGP, DenseX, CoG) that are not part of the expected correct set.\"\n}",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 929,
+    "total_duration": 1446311202
+  }
+}

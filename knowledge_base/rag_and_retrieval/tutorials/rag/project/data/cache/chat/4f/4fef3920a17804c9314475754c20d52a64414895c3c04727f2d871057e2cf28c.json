@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: According to the Ragas paper, what specific limitation is associated with using ChatGPT to evaluate a particular aspect of an answer by providing a score between 0 and 100?\n\nPassage:\n score for each questiondocument pair individually. We also tried to prompt ChatGPT to identify the retrieval relevance for comparison, but it underperforms as elaborated in Section 5.5. Based on these calculated relevance scores, a final judgment is made as to whether the retrieval is correct or not associated with the action trigger. In our proposed framework, the retrieval quality is evaluated at a relatively low cost without the need to have access to large and expensive LLMs. Compared with the critic model of Self-RAG (Asai et al., 2024) that instructiontuned LLaMA-2 (7B), the evaluator designed in CRAG demonstrates the advantages of being quite lightweight (0.77B). \n\n2https://huggingface.co/datasets/akariasai/PopQA \n\n\n\n<!-- page 5 -->\n|**Algorithm 1:**CRAG Inference|\n|---|\n|**Require :**_E_ (Retrieval Evaluator),_W_ (Query Rewriter),_G_(Generator)|\n|**Input**<br>**:**_x_(Input question),_D_ =_{d_1_, d_2_, ..., dk}_(Retrieved documents)<br>**Output :**_y_(Generated response)|\n|**1** _scorei_=_E_ evaluates the relevance of each pair (_x_,_di_),_di \u2208D_|\n|**2 Confidence**= Calculate and give a final judgment based on {_score_1_, score_2_, ...scorek_}<br>// **Confidence** has 3 optional values: [CORRECT], [INCORRECT] or [AMBIGUOUS]<br>**3 if**_Confidence ==_[CORRECT]**then**|\n|**4**<br>Internal_Knowledge = Knowledge_Refine(_x_,_D_)<br>**5**<br>_k_= Internal_Knowledge|\n|**6 else if**_Confidence ==_[INCORRECT]**then**|\n|**7**<br>External_Knowledge = Web_Search(_W_ Rewrites_x_for searching)|\n|**8**<br>_k_= External_Knowledge<br>**9 else if**_Confidence ==_[AMBIGUOUS]**then**|\n|**10**<br>Internal_Knowledge = Knowledge_Refine(_x_,_D_)|\n|**11**<br>External_Knowledge = Web_Search(_W_ Rewrites_x_for searching)|\n|**12**<br>_k_= Internal_Knowledge + External_Knowledge<br>**13 end**|\n|**14** _G_predicts_y_given_x_and_k_|\n\n\n\n### **4.3 Action Trigger** \n\nTo correct the irrelevant documents and refine the target documents as needed, actions should be executed discriminately. Based on the aforementioned confidence score for each retrieved document, three types of actions are designed and triggered accordingly where the upper and lower thresholds are set. If the confidence score is higher than the upper threshold, the retrieved document is identified as Correct, while identified as Incorrect if below the lower threshold. Otherwise, a more soft and intermediate action, i.e., Ambiguous is executed. Each retrieved document is conducted individually and integrated eventually. \n\n**Correct** Here, a retrieval is assumed Correct when the confidence score of _at least one retrieved document_ is higher than the upper threshold. If so, it means that there are relevant documents in the retrieved results, and the knowledge from the retrieval results is supposed to be more reliable and accurate. However, even if a relevant document can be found, there is inevitably some noisy knowledge strips in this document. To extract the most critical knowledge strips within this document, a knowledge refinement method is further designed which will be elaborated in Section 4.4. \n\n**Incorrect** Besides, a retrieval is assumed Incorrect when the confidence scores of _all retrieved documents\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 932,
+    "total_duration": 846726706
+  }
+}

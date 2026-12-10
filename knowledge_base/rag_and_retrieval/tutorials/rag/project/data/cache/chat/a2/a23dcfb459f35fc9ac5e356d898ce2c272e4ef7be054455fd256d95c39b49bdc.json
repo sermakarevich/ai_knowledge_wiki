@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers and methods specifically address multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper addresses recursive retrieval structures and global summarization. It proposes \"retrieval with recursive summaries\" to improve performance on tasks involving \"complex, multi-step reasoning\" and \"multi-hop question answering\" [raptor \u00a7Abstract, \u00a71].\n*   **IRCoT [61]**: This method uses chain-of-thought to guide the retrieval process and refines the reasoning with retrieval results, addressing the integration of reasoning and retrieval [rag_survey \u00a7Recursive Retrieval].\n*   **ToC [57]**: This approach creates a \"clarification tree\" to systematically optimize ambiguous parts of a query, which is useful for complex search scenarios and specialized information [rag_survey \u00a7Recursive Retrieval].\n*   **Flare [24] and Self-RAG [25]**: These are cited as examples of adaptive retrieval methods where LLMs actively determine the optimal moments and content for retrieval, enhancing efficiency and relevance [rag_survey \u00a7C. Adaptive Retrieval].\n*   **Graph-Toolformer [109]**: This model divides its retrieval process into distinct steps where LLMs proactively use retrievers and apply Self-Ask techniques to initiate search queries [rag_survey \u00a7C. Adaptive Retrieval].\n*   **HotpotQA [118]**: Cited as a dataset for \"diverse, explainable multi-hop question answering\" [rag_survey \u00a7References].\n*   **MuSiQue [120]**: Cited as a dataset for \"Multihop questions via single-hop question composition\" [rag_survey \u00a7References].\n*   **Eli5 [121]**: Cited in the context of \"",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR addresses recursive retrieval structures.\",\n    \"RAPTOR addresses global summarization.\",\n    \"RAPTOR proposes retrieval with recursive summaries.\",\n    \"RAPTOR aims to improve performance on tasks involving complex, multi-step reasoning.\",\n    \"RAPTOR aims to improve performance on multi-hop question answering.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT refines reasoning with retrieval results.\",\n    \"IRCoT addresses the integration of reasoning and retrieval.\",\n    \"ToC creates a clarification tree.\",\n    \"ToC systematically optimizes ambiguous parts of a query.\",\n    \"ToC is useful for complex search scenarios.\",\n    \"ToC is useful for specialized information.\",\n    \"Flare is an adaptive retrieval method.\",\n    \"Self-RAG is an adaptive retrieval method.\",\n    \"Flare and Self-RAG allow LLMs to determine optimal moments for retrieval.\",\n    \"Flare and Self-RAG allow LLMs to determine optimal content for retrieval.\",\n    \"Flare and Self-RAG enhance efficiency and relevance.\",\n    \"Graph-Toolformer divides its retrieval process into distinct steps.\",\n    \"Graph-Toolformer uses LLMs to proactively use retrievers.\",\n    \"Graph-Toolformer applies Self-Ask techniques to initiate search queries.\",\n    \"HotpotQA is a dataset for diverse, explainable multi-hop question answering.\",\n    \"MuSiQue is a dataset for multihop questions via single-hop question composition.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 334,
+    "prompt_eval_count": 422,
+    "total_duration": 8873904681
+  }
+}

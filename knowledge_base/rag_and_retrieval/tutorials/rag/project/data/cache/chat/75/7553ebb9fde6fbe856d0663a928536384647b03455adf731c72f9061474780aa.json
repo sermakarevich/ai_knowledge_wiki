@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] each other, enhancing a model\u2019s capabilities at different levels. In some instances, their combined use may lead to optimal performance. The optimization process involving RAG and FT may require multiple iterations to achieve satisfactory results.\n\nIII. RETRIEVAL\n\nIn the context of RAG, it is crucial to efficiently retrieve relevant documents from the data source. There are several key issues involved, such as the retrieval source, retrieval granularity, pre-processing of the retrieval, and selection of the corresponding embedding model.\n\nA. Retrieval Source\n\nRAG relies on external knowledge to enhance LLMs, while the type of retrieval source and the granularity of retrieval units both affect the final generation results.\n\n1) Data Structure: Initially, text is s the mainstream source of retrieval. Subsequently, the retrieval source expanded to include semi-structured data (PDF) and structured data (Knowledge Graph, KG) for enhancement. In addition to retrieving from original external sources, there is also a growing trend in recent researches towards \n\n[1] [rag_survey] to accommodate diverse scenarios.\n\nMetadata Router/ Filter . The first step involves extracting keywords (entity) from the query, followed by filtering based on the keywords and metadata within the chunks to narrow down the search scope.\n\nSemantic Router is another method of routing involves leveraging the semantic information of the query. Specific apprach see Semantic Router6 . Certainly, a hybrid routing approach can also be employed, combining both semantic and metadata-based methods for enhanced query routing.\n\nto provide initial search results for training dense retrieval models. Additionally, pre-training language models (PLMs) can be utilized to learn term weights to enhance sparse retrieval. Specifically, it also demonstrates that sparse retrieval models can enhance the zero-shot retrieval capability of dense retrieval models and assist dense retrievers in handling queries containing rare entities, thereby improving robustness.\n\n2) Fine-tuning Embedding Model: In instances where the context significantly deviates from pre-training corpus, particularly within highly specialized disciplines such as \n\n[2] [graphrag] as a multi-media model). The query and retrieved records populate a prompt template, which is then passed to the LLM (Ram et al., 2023). RAG is ideal when the total number of records in a data source is too large to include in a single prompt to the LLM, i.e. the amount of text in the data source exceeds the LLM\u2019s context window.\n\nIn canonical RAG approaches, the retrieval process returns a set number of records that are semantically similar to the query and the generated answer uses only the information in those retrieved records. A common approach to conventional RAG is to use text embeddings, retrieving records closest to the query in vector space where closeness corresponds to semantic similarity (Gao et al., 2023). While some RAG approaches may use alternative retrieval mechanisms, we collectively refer to the family of conventional approaches as vector RAG . GraphRAG contrasts with vector \n\n[3] [graphrag] one can quantify relative performance for a given criterion by prompting the LLM to compare generations from two different competing models (LLM-as-a-judge, (Zheng et al., 2024)). In this work, we design criteria for evaluating RAG-generated answers to global sensemaking questions and evaluate our results using the comparative approach. We also validate results using statistics derived from LLM-extracted statements of verifiable facts, or \u201cclaims.\u201d\n\n3 Methods\n\n3.1 GraphRAG Workflow\n\nFigure 1 illustrates the high-level data flow of the GraphRAG approach and pipeline. In this section, we describe the key design parameters, techniques, and implementation details for each step.\n\n3.1.1 Source Documents \u2192 Text Chunks\n\nTo start, the documents in the corpus are split into text chunks. The LLM extracts information from each chunk for downstream processing. Selecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of \n\n[4] [graphrag] (Gao et al., 2023). While some RAG approaches may use alternative retrieval mechanisms, we collectively refer to the family of conventional approaches as vector RAG . GraphRAG contrasts with vector RAG in its ability to answer queries that require global sensemaking over the entire data corpus.\n\n2\n\n\nGraphRAG builds upon prior work on advanced RAG strategies. GraphRAG leverages summaries over large sections of the data source as a form of \u201dself-memory\u201d (described in Cheng et al. 2024), which are later used to answer queries as in Mao et al. 2020). These summaries are generated in parallel and iteratively aggregated into global summaries, similar to prior techniques (Feng et al., 2023; Gao et al., 2023; Khattab et al., 2022; Shao et al., 2023; Su et al., 2020; Trivedi et al., 2022; Wang et al., 2024). In particular, GraphRAG is similar to other approaches that use hierarchical indexing to create summaries (similar to Kim \n\nClaims:\n- GraphRAG splits source documents into text chunks.\n- GraphRAG uses 600-token chunks.\n- GraphRAG uses 100-token overlaps between chunks.\n- GraphRAG uses an LLM to extract information from text chunks.\n- GraphRAG derives an entity knowledge graph from text chunks.\n- GraphRAG pre-generates community summaries for groups of closely related entities.\n- GraphRAG involves detecting entities and relationships.\n- GraphRAG summarizes entities and relationships into a hierarchical graph index.\n- DPR uses a bi-encoder architecture.\n- DPR uses a document encoder based on BERT-base.\n- DPR produces a dense representation of a document.\n- DPR calculates the Maximum Inner Product Search (MIPS) between query and document representations.\n- DPR retrieves the top-k documents with the highest prior probability.\n- DPR does not extract entities according to the provided excerpts.\n- DPR does not build a knowledge graph according to the provided excerpts.\n- DPR encodes documents into dense vectors for similarity search.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"GraphRAG splits source documents into text chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG uses 600-token chunks.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG uses 100-token overlaps between chunks.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG uses an LLM to extract information from text chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG derives an entity knowledge graph from text chunks.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG pre-generates community summaries for groups of closely related entities.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG involves detecting entities and relationships.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG summarizes entities and relationships into a hierarchical graph index.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR uses a bi-encoder architecture.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR uses a document encoder based on BERT-base.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR produces a dense representation of a document.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR calculates the Maximum Inner Product Search (MIPS) between query and document representations.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR retrieves the top-k documents with the highest prior probability.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR does not extract entities according to the provided excerpts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR does not build a knowledge graph according to the provided excerpts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR encodes documents into dense vectors for similarity search.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 499,
+    "prompt_eval_count": 1355,
+    "total_duration": 4178042859
+  }
+}

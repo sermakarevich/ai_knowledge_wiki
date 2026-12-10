@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\nReference answer: Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\nModel's answer: Based on the provided excerpts, the Graph RAG approach differs from the Dense Passage Retrieval (DPR) approach in the initial processing of text chunks as follows:\n\n**Graph RAG** uses an LLM to build a graph index in two stages. First, it derives an **entity knowledge graph** from the source documents. Second, it pregenerates **community summaries** for all groups of closely related entities [graphrag \u00a7Abstract].\n\n**Dense Passage Retrieval (DPR)** is described in the context of the RAG model's retriever initialization. The excerpts state that the RAG retriever is initialized using DPR\u2019s retriever, which uses **retrieval supervision on Natural Questions and TriviaQA** [rag \u00a74.1]. Additionally, the survey notes that for open-domain question-answering tasks, primary retrieval sources include the **DPR** version of Wikipedia Dump, implying a focus on indexing text chunks (paragraphs) for retrieval based on supervision signals, rather than the entity-graph and community-summary construction used by Graph RAG [rag_survey \u00a7A. Retrieval Source].\n\nIn summary, Graph RAG processes documents by extracting entities and creating hierarchical community summaries, whereas DPR (as referenced in the RAG context) relies on a retriever initialized with supervised retrieval data to index and retrieve text chunks [graphrag \u00a7Abstract; rag \u00a74.1; rag_survey \u00a7A. Retrieval Source].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Graph RAG extracts entities to build a graph, but it incorrectly characterizes DPR's initial processing as relying on supervised retrieval data for initialization rather than using the chunks directly as positive/negative examples for training a similarity-based retrieval model as specified in the reference.\"\n}",
+  "usage": {
+    "eval_count": 76,
+    "prompt_eval_count": 484,
+    "total_duration": 50328097750
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## HyDE's Generated Documents vs. Temporal Mismatch in the Retrieval Corpus\n\n**How HyDE describes its generated documents:**\n\nThe HyDE paper explicitly characterizes the hypothetical documents as *not real* and acknowledges they \"can contain factual errors but [are] like a relevant document\" [1]. The generative model is instructed to \"write a document that answers the question,\" producing a document that captures *relevance* by example rather than truthfulness [1]. Crucially, the system is designed to tolerate these errors: the contrastive encoder's dense bottleneck acts as a \"lossy compressor, where the extra (hallucinated) details are filtered out from the embedding\" [1]. In other words, the factual inaccuracies are an *expected, inherent property* of the generation step, and the architecture is built to strip them away during the embedding process.\n\n**The temporal mismatch in the retrieval corpus:**\n\nThe context describes a different kind of error\u2014one that resides in the *corpus itself* rather than in a generated artifact. Using a Wikipedia dump from late 2018 against NaturalQuestions annotations introduces \"a small amount of temporal mismatch\" [3]. The concrete example given is the query \"what nfl team does robert griffin iii play for,\" where the annotated answer is \"currently a free agent,\" yet the corpus still lists him as playing for the \"Baltimore Ravens\" because he was released from the team after the dump's timestamp but before the annotation process [3].\n\n**The key contrast:**\n\n- **HyDE's errors are generative and intentional-by-design.** The hypothetical document is *meant* to be imperfect; its purpose is to capture relevance signals, not to be factually accurate. The system anticipates and compensates for these errors through the lossy compression of the encoder [1].\n- **The temporal mismatch is a corpus-side, data-quality problem.** The documents in the retrieval corpus are *real* documents, but they contain *stale* factual information relative to the ground-truth annotations. Unlike HyDE's hallucinated content, this error is not something the retrieval system is designed to filter out\u2014it is an irreducible mismatch between the corpus snapshot and the question's intended answer [3].\n\nIn short, HyDE embraces imperfection in its *input* (the hypothetical document) and builds a mechanism to discard it, whereas the temporal mismatch is an imperfection in the *corpus* that no amount of clever query encoding can resolve, since the correct answer simply does not exist in the indexed documents at the time of search [3].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper characterizes hypothetical documents as not real.\",\n    \"The HyDE paper acknowledges that hypothetical documents can contain factual errors.\",\n    \"The HyDE paper states that hypothetical documents are like a relevant document.\",\n    \"The HyDE generative model is instructed to write a document that answers the question.\",\n    \"HyDE hypothetical documents capture relevance by example rather than truthfulness.\",\n    \"The HyDE system is designed to tolerate factual errors in generated documents.\",\n    \"The contrastive encoder's dense bottleneck acts as a lossy compressor in HyDE.\",\n    \"The lossy compressor filters out extra hallucinated details from the embedding.\",\n    \"Factual inaccuracies are an expected, inherent property of the HyDE generation step.\",\n    \"The HyDE architecture is built to strip factual inaccuracies away during the embedding process.\",\n    \"The temporal mismatch error resides in the retrieval corpus itself.\",\n    \"The temporal mismatch error does not reside in a generated artifact.\",\n    \"The context describes using a Wikipedia dump from late 2018 against NaturalQuestions annotations.\",\n    \"Using a late 2018 Wikipedia dump against NaturalQuestions annotations introduces a small amount of temporal mismatch.\",\n    \"The query 'what nfl team does robert griffin iii play for' is given as a concrete example of temporal mismatch.\",\n    \"The annotated answer for the Robert Griffin III query is 'currently a free agent'.\",\n    \"The corpus lists Robert Griffin III as playing for the Baltimore Ravens.\",\n    \"Robert Griffin III was released from the Baltimore Ravens after the Wikipedia dump's timestamp.\",\n    \"Robert Griffin III was released from the Baltimore Ravens before the annotation process.\",\n    \"HyDE's errors are generative.\",\n    \"HyDE's errors are intentional-by-design.\",\n    \"The HyDE hypothetical document is meant to be imperfect.\",\n    \"The purpose of the HyDE hypothetical document is to capture relevance signals.\",\n    \"The purpose of the HyDE hypothetical document is not to be factually accurate.\",\n    \"The HyDE system anticipates errors in hypothetical documents.\",\n    \"The HyDE system compensates for errors through the lossy compression of the encoder.\",\n    \"The temporal mismatch is a corpus-side data-quality problem.\",\n    \"The documents in the retrieval corpus are real documents.\",\n    \"The documents in the retrieval corpus contain stale factual information relative to ground-truth annotations.\",\n    \"The temporal mismatch error is not something the retrieval system is designed to filter out.\",\n    \"The temporal mismatch is an irreducible mismatch between the corpus snapshot and the question's intended answer.\",\n    \"HyDE embraces imperfection in its input.\",\n    \"HyDE builds a mechanism to discard imperfection in its input.\",\n    \"The temporal mismatch is an imperfection in the corpus.\",\n    \"The temporal mismatch cannot be resolved by clever query encoding.\",\n    \"The correct answer for the temporal mismatch example does not exist in the indexed documents at the time of search.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 641,
+    "prompt_eval_count": 568,
+    "total_duration": 11334242214
+  }
+}

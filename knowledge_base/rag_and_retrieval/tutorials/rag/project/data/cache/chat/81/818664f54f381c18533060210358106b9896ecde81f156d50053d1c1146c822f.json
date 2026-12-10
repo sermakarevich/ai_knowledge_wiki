@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in Self-RAG (Passage B) primarily in their reliance on supervision signals and the granularity of relevance assessment:\n\n1.  **Supervision on Retrieved Evidence:** The RAG approach for FEVER explicitly states that, unlike most other approaches, it does **not** use supervision on retrieved evidence. It relies on the model retrieving its own evidence without such training signals, arguing that this allows the model to be applicable to a wider range of real-world tasks where retrieval supervision is unavailable [rag]. In contrast, the Self-RAG framework incorporates critique tokens to evaluate the **relevance** of retrieved passages (labeled `Is_Rel`) and determines whether retrieval is necessary based on the predicted utility, suggesting a mechanism for adaptive selection rather than indiscriminate incorporation [self_rag].\n\n2.  **Mechanism of Integration:** The RAG approach for FEVER maps class labels to single output tokens and trains with claim-class pairs, marginalizing across documents to obtain class probabilities [rag]. It retrieves documents and uses the representation of the final hidden state for classification [rag]. Self-RAG, however, processes multiple passages in parallel and uses reflection tokens to enforce soft or hard constraints over the generated output, specifically checking if the evidence is **relevant** and if the output is **supported** by the passage [self_rag].\n\n3.  **Handling Irrelevance:** The RAG excerpt for FEVER does not explicitly detail a mechanism for rejecting irrelevant evidence during the classification step itself, other than the general retrieval process. Self-RAG explicitly includes a step where the model predicts if evidence is `Irrelevant`, which indicates that the following answers may not be factually grounded, allowing it to distinguish between useful and non-useful retrieved information [self_rag].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but incorrectly characterizes Passage B's strategies as 'Self-RAG' with critique tokens, whereas the reference specifies 'reranking and compression' to reduce noise, which the model fails to mention.\"\n}",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 552,
+    "total_duration": 1335546699
+  }
+}

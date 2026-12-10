@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] The \u201cglobal answer\u201d to a given query is produced using a final round of query-focused summarization over all community summaries reporting relevance to that query. \n\ngenerated texts such as \u201cfluency\u201d (Wang et al., 2023a) Some of these criteria are generic to vector RAG systems and not relevant to global sensemaking, such as \u201ccontext relevance\u201d, \u201cfaithfulness\u201d, and \u201canswer relevance\u201d (RAGAS, Es et al. 2023). Lacking a gold standard for evaluation, one can quantify relative performance for a given criterion by prompting the LLM to compare generations from two different competing models (LLM-as-a-judge, (Zheng et al., 2024)). In this work, we design criteria for evaluating RAG-generated answers to global sensemaking questions and evaluate our results using the comparative approach.\n\n[1] [rag_survey] The main downstream tasks of RAG and their corresponding datasets are summarized in Table II. \n\n## _B. Evaluation Target_ \n\nHistorically, RAG models assessments have centered on their execution in specific downstream tasks. These evaluations employ established metrics suitable to the tasks at hand. For instance, question answering evaluations might rely on EM and F1 scores [7], [45], [59], [72], whereas fact-checking tasks often hinge on Accuracy as the primary metric [4], [14], [42].\n\n[2] [ragas] For faithfulness, the Ragas prediction are in general highly accurate. For answer relevance, the agreement is lower, but this is largely due to the fact that the differences between the two candidate answers are often very subtle. We found context relevance to be the hardest quality dimension to evaluate. In particular, we observed that ChatGPT often struggles with the task of selecting the sentences from the context that are crucial, especially for longer contexts. \n\n## **6 Conclusions** \n\nWe have highlighted the need for automated reference-free evaluation of RAG systems.\n\n[3] [ragas] ## **6 Conclusions** \n\nWe have highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused).\n\n[4] [rag_survey] These quality scores evaluate the efficiency of the RAG model from different perspectives in the process of information retrieval and generation [164]\u2013[166]. \n\n_Context Relevance_ evaluates the precision and specificity of the retrieved context, ensuring relevance and minimizing processing costs associated with extraneous content. \n\n_Answer Faithfulness_ ensures that the generated answers remain true to the retrieved context, maintaining consistency and avoiding contradictions. \n\n_Answer Relevance_ requires that the generated answers are directly pertinent to the posed questions, effectively addressing the core inquiry. \n\n_2) Required Abilities:_ RAG evaluation also encompasses four abilities indicative of its adaptability and efficiency: noise robustness, negative rejection, information integration, and counterfactual robustness [167], [168].\n\nClaims:\n- The provided documents do not contain an answer to the question.\n- The provided excerpts define 'Answer Relevance' in the context of the Ragas paper.\n- The provided excerpts define 'Answer Relevance' in the context of the RAG survey.\n- The excerpts from the GraphRAG paper do not mention a metric called 'Directness'.\n- The excerpts from the GraphRAG paper do not report specific performance findings for vector RAG on a metric called 'Directness'.\n- The GraphRAG excerpt discusses 'global answer' production.\n- The GraphRAG excerpt discusses general evaluation criteria.\n- The GraphRAG excerpt mentions 'fluency' as an evaluation criterion.\n- The GraphRAG excerpt mentions 'context relevance' as an evaluation criterion.\n- The GraphRAG excerpt mentions 'faithfulness' as an evaluation criterion.\n- The GraphRAG excerpt mentions 'answer relevance' as an evaluation criterion.\n- The GraphRAG excerpt does not provide the specific comparison requested.\n- The GraphRAG excerpt does not provide the specific data point requested.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain an answer to the question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts define 'Answer Relevance' in the context of the Ragas paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts define 'Answer Relevance' in the context of the RAG survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts from the GraphRAG paper do not mention a metric called 'Directness'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts from the GraphRAG paper do not report specific performance findings for vector RAG on a metric called 'Directness'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt discusses 'global answer' production.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt discusses general evaluation criteria.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt mentions 'fluency' as an evaluation criterion.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt mentions 'context relevance' as an evaluation criterion.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt mentions 'faithfulness' as an evaluation criterion.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt mentions 'answer relevance' as an evaluation criterion.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt does not provide the specific comparison requested.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt does not provide the specific data point requested.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 450,
+    "prompt_eval_count": 941,
+    "total_duration": 3758472356
+  }
+}

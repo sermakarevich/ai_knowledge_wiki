@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Two papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning:\n\n**1. \"Lost in the Middle: How Language Models Use Long Contexts\" (2307.03172)**\n\nThis paper directly tackles the problem of how language models handle long, multi-document contexts. It demonstrates that even when the relevant document can be identified with simple heuristics (e.g., lexical overlap with the query), models still struggle to reason over their entire input context. Key findings include:\n\n- Performance degrades significantly when the answer-containing document is placed in the middle of the context, regardless of the total number of documents.\n- Experiments with random Wikipedia documents as distractors show that performance degradation is not solely due to an inability to identify relevant documents.\n- Full multi-document QA results across models (Claude-1.3, GPT-3.5-Turbo, MPT-30B-Instruct, LongChat-13B) reveal a consistent \"U-shaped\" performance curve, where models perform best when the answer document is at the beginning or end of the context and worst when it is in the middle.\n\n**2. \"Retrieval-Augmented Generation for Large Language Models: A Survey\" (2312.10997)**\n\nThis survey addresses recursive retrieval and multi-hop retrieval as structured approaches to complex reasoning over large bodies of information:\n\n- **Recursive retrieval** involves iteratively refining search queries based on prior results, using a feedback loop to converge on the most pertinent information. It includes hierarchical processing (e.g., summarizing sections of a document before performing retrieval, then refining with a secondary retrieval within the document).\n- **Multi-hop retrieval** is designed to delve deeper into graph-structured data sources, extracting interconnected information across multiple hops.\n- The paper also discusses the **RAG vs. Long Context** trade-off, noting that while LLMs can now handle contexts exceeding 200,000 tokens, RAG remains irreplaceable for operational efficiency (chunked retrieval vs. loading all context at once), observability of the retrieval and reasoning process, and the ability to address complex integrative or summary questions requiring reading large amounts of material.\n\nTogether, these two papers cover complementary aspects of the problem: 2307.03172 identifies the fundamental limitation of current models in processing long multi-document contexts, while 2312.10997 surveys the architectural strategies (recursive and multi-hop retrieval) designed to mitigate those limitations.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies 'Lost in the Middle' but misses the other two specific papers mentioned in the reference ('RAPTOR' and 'From Local to Global'), instead citing a survey paper not listed in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 781,
+    "total_duration": 1389395808
+  }
+}

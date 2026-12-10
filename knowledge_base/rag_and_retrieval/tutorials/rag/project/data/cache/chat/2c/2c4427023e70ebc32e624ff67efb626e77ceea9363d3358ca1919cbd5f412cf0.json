@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. Ragas [ragas]**\n*   **Focus:** This paper introduces **Ragas** (Retrieval Augmented Generation Assessment), a framework for the **reference-free evaluation** of RAG pipelines. It addresses the challenge that standard evaluations (like perplexity or short extractive QA) are not always predictive of downstream performance or accessible for closed models.\n*   **Methodology:**\n    *   It proposes a **suite of metrics** to evaluate different dimensions of RAG performance without relying on ground truth human annotations.\n    *   The metrics assess:\n        *   The ability of the retrieval system to identify relevant and focused context passages.\n        *   The ability of the LLM to exploit such passages in a faithful way.\n        *   The quality of the generation itself.\n    *   It provides integration with **llama-index** and **Langchain** to enable developers to incorporate these automated assessments into their standard workflows.\n\n**2. RAG Survey [rag_survey]**\n*   **Focus:** This survey comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG, noting that current research often lacks systematic analysis of evaluation.\n*   **Methodology:**\n    *   It summarizes **26 tasks** and nearly **50 datasets** used for evaluation.\n    *   It outlines evaluation objectives and metrics.\n    *   It identifies and categorizes prominent **benchmarks** such as **RGB**, **RECALL**, and **CRUD**, which focus on appraising the essential abilities of RAG models.\n    *   It highlights state-of-the-art **automated tools** like **RAGAS**, **ARES**, and **TruLens**, which employ LLM",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas is a framework for the reference-free evaluation of RAG pipelines.\",\n    \"Ragas addresses the challenge that standard evaluations are not always predictive of downstream performance.\",\n    \"Ragas addresses the challenge that standard evaluations are not always accessible for closed models.\",\n    \"Ragas proposes a suite of metrics to evaluate RAG performance without relying on ground truth human annotations.\",\n    \"Ragas metrics assess the ability of the retrieval system to identify relevant and focused context passages.\",\n    \"Ragas metrics assess the ability of the LLM to exploit context passages in a faithful way.\",\n    \"Ragas metrics assess the quality of the generation itself.\",\n    \"Ragas provides integration with llama-index.\",\n    \"Ragas provides integration with Langchain.\",\n    \"The RAG Survey comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG.\",\n    \"The RAG Survey notes that current research often lacks systematic analysis of evaluation.\",\n    \"The RAG Survey summarizes 26 tasks used for evaluation.\",\n    \"The RAG Survey summarizes nearly 50 datasets used for evaluation.\",\n    \"The RAG Survey outlines evaluation objectives and metrics.\",\n    \"The RAG Survey identifies and categorizes prominent benchmarks such as RGB, RECALL, and CRUD.\",\n    \"The benchmarks RGB, RECALL, and CRUD focus on appraising the essential abilities of RAG models.\",\n    \"The RAG Survey highlights state-of-the-art automated tools like RAGAS, ARES, and TruLens.\",\n    \"The automated tools RAGAS, ARES, and TruLens employ LLMs.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 356,
+    "prompt_eval_count": 422,
+    "total_duration": 3035852083
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two approaches differ fundamentally in how they handle retrieved evidence:\n\n**RAG on FEVER (Passage A):** The RAG paper explicitly states that \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence\" [rag \u00a73.4 Fact Verification]. The model simply retrieves documents and uses them as context for classification, mapping FEVER labels (supports/refutes/not enough info) to single output tokens and training with claim-class pairs. There is no mechanism to evaluate, filter, or correct the quality of the retrieved documents\u2014they are incorporated as-is into the generation/classification process. The rationale given is practical: \"retrieval supervision signals aren't available\" in many real-world settings [rag \u00a73.4 Fact Verification].\n\n**CRAG (Passage B):** In contrast, CRAG is specifically designed to address the problem that \"most conventional RAG approaches indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not\" [crag \u00a71 Introduction]. It introduces a lightweight retrieval evaluator that assesses the \"overall quality of retrieved documents for a query\" and quantifies a confidence degree to trigger corrective actions of {Correct, Incorrect, Ambiguous} [crag \u00a71 Introduction]. When retrieval is judged incorrect or ambiguous, CRAG integrates large-scale web searches as a \"strategic extension\" to broaden the retrieved information [crag \u00a71 Introduction]. Additionally, a \"decompose-then-recompose algorithm\" is applied to \"optimize the extraction of key insights and minimize the inclusion of non-essential elements\" [crag \u00a71 Introduction].\n\n**Summary of the key difference:** RAG for FEVER uses retrieved evidence passively and without any quality assessment or filtering, while CRAG actively evaluates, corrects, and refines retrieved documents before they inform generation\u2014treating poor retrieval as a failure mode to be detected and remediated rather than simply accepting whatever the retriever returns.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two approaches differ fundamentally in how they handle retrieved evidence.\",\n    \"The RAG paper states that it does not use supervision on retrieved evidence for FEVER.\",\n    \"The RAG model retrieves documents and uses them as context for classification.\",\n    \"The RAG model maps FEVER labels to single output tokens.\",\n    \"The RAG model is trained with claim-class pairs.\",\n    \"The RAG model has no mechanism to evaluate the quality of retrieved documents.\",\n    \"The RAG model has no mechanism to filter the quality of retrieved documents.\",\n    \"The RAG model has no mechanism to correct the quality of retrieved documents.\",\n    \"The RAG model incorporates retrieved documents as-is into the generation or classification process.\",\n    \"The rationale for the RAG approach is that retrieval supervision signals are not available in many real-world settings.\",\n    \"CRAG is designed to address the problem of indiscriminately incorporating retrieved documents.\",\n    \"Conventional RAG approaches often incorporate retrieved documents regardless of relevance.\",\n    \"CRAG introduces a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator assesses the overall quality of retrieved documents for a query.\",\n    \"The CRAG retrieval evaluator quantifies a confidence degree.\",\n    \"The confidence degree in CRAG triggers corrective actions.\",\n    \"The corrective actions in CRAG include Correct, Incorrect, and Ambiguous.\",\n    \"CRAG integrates large-scale web searches when retrieval is judged incorrect or ambiguous.\",\n    \"Large-scale web searches in CRAG serve as a strategic extension to broaden retrieved information.\",\n    \"CRAG applies a decompose-then-recompose algorithm.\",\n    \"The decompose-then-recompose algorithm optimizes the extraction of key insights.\",\n    \"The decompose-then-recompose algorithm minimizes the inclusion of non-essential elements.\",\n    \"RAG for FEVER uses retrieved evidence passively.\",\n    \"RAG for FEVER does not perform quality assessment on retrieved evidence.\",\n    \"RAG for FEVER does not perform filtering on retrieved evidence.\",\n    \"CRAG actively evaluates retrieved documents before they inform generation.\",\n    \"CRAG actively corrects retrieved documents before they inform generation.\",\n    \"CRAG actively refines retrieved documents before they inform generation.\",\n    \"CRAG treats poor retrieval as a failure mode to be detected and remediated.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 507,
+    "prompt_eval_count": 433,
+    "total_duration": 4218391349
+  }
+}

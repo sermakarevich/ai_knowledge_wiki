@@ -1,0 +1,2362 @@
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8] torch._dynamo hit config.recompile_limit (8)
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]    function: 'forward' (/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py:432)
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]    last reason: 12/7: cache_params.layers[9].device is None                    # if self.device is None:  # transformers/cache_utils.py:1012 in lazy_initialization
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8] User stack trace:
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 469, in forward
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]     mixed_qkv = cache_params.update_conv_state(
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 1409, in update_conv_state
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]     conv_states = self.layers[layer_idx].update_conv_state(conv_states, state_idx, **kwargs)
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 1051, in update_conv_state
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]     self.lazy_initialization(conv_states=conv_states, state_idx=state_idx, conv_kernel_size=conv_kernel_size)
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 1012, in lazy_initialization
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]     if self.device is None:
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W0830 10:24:13.864000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+step      0/11444  loss 10.5324  lr 2.00e-06  grad_norm 1.08  19,628 tok/s  peak
+12.00 GB  eta 1273.6 min
+  eval step 0: val_loss 10.5315  ppl 37478.70
+W0830 10:24:30.872000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [9/8] torch._dynamo hit config.recompile_limit (8)
+W0830 10:24:30.872000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [9/8]    function: '__call__' (/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py:79)
+W0830 10:24:30.872000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [9/8]    last reason: 9/0: kwargs['attention_mask'] is None                         # return super().__call__(*args, **kwargs)  # transformers/modeling_layers.py:114 in __call__
+W0830 10:24:30.872000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [9/8] User stack trace:
+W0830 10:24:30.872000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [9/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 114, in __call__
+W0830 10:24:30.872000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [9/8]     return super().__call__(*args, **kwargs)
+W0830 10:24:30.872000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [9/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W0830 10:24:30.872000 195308 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [9/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+step     10/11444  loss 10.4974  lr 2.20e-05  grad_norm 1.05  103,065 tok/s  
+peak 12.84 GB  eta 242.3 min
+step     20/11444  loss 10.2773  lr 4.20e-05  grad_norm 1.34  103,030 tok/s  
+peak 12.84 GB  eta 242.2 min
+step     30/11444  loss 9.6213  lr 6.20e-05  grad_norm 1.80  103,050 tok/s  peak
+12.84 GB  eta 241.9 min
+step     40/11444  loss 8.9214  lr 8.20e-05  grad_norm 1.62  103,012 tok/s  peak
+12.84 GB  eta 241.8 min
+step     50/11444  loss 8.4548  lr 1.02e-04  grad_norm 1.25  103,037 tok/s  peak
+12.84 GB  eta 241.5 min
+step     60/11444  loss 7.9411  lr 1.22e-04  grad_norm 0.81  102,988 tok/s  peak
+12.84 GB  eta 241.5 min
+step     70/11444  loss 7.5009  lr 1.42e-04  grad_norm 0.51  103,022 tok/s  peak
+12.84 GB  eta 241.2 min
+step     80/11444  loss 7.2274  lr 1.62e-04  grad_norm 0.34  103,002 tok/s  peak
+12.84 GB  eta 241.0 min
+step     90/11444  loss 7.0275  lr 1.82e-04  grad_norm 0.70  102,923 tok/s  peak
+12.84 GB  eta 241.0 min
+step    100/11444  loss 6.8460  lr 2.02e-04  grad_norm 0.49  102,794 tok/s  peak
+12.84 GB  eta 241.1 min
+step    110/11444  loss 6.7348  lr 2.22e-04  grad_norm 0.63  102,720 tok/s  peak
+12.84 GB  eta 241.0 min
+step    120/11444  loss 6.4977  lr 2.42e-04  grad_norm 0.41  102,689 tok/s  peak
+12.84 GB  eta 240.9 min
+step    130/11444  loss 6.3771  lr 2.62e-04  grad_norm 0.56  102,730 tok/s  peak
+12.84 GB  eta 240.6 min
+step    140/11444  loss 6.3118  lr 2.82e-04  grad_norm 0.52  102,772 tok/s  peak
+12.84 GB  eta 240.3 min
+step    150/11444  loss 6.1759  lr 3.02e-04  grad_norm 0.62  102,690 tok/s  peak
+12.84 GB  eta 240.2 min
+step    160/11444  loss 6.1546  lr 3.22e-04  grad_norm 0.55  102,701 tok/s  peak
+12.84 GB  eta 240.0 min
+step    170/11444  loss 5.9940  lr 3.42e-04  grad_norm 0.55  102,795 tok/s  peak
+12.84 GB  eta 239.6 min
+step    180/11444  loss 5.9356  lr 3.62e-04  grad_norm 0.48  102,719 tok/s  peak
+12.84 GB  eta 239.5 min
+step    190/11444  loss 5.8907  lr 3.82e-04  grad_norm 0.60  102,662 tok/s  peak
+12.84 GB  eta 239.5 min
+step    200/11444  loss 5.6865  lr 4.02e-04  grad_norm 0.46  102,717 tok/s  peak
+12.84 GB  eta 239.1 min
+step    210/11444  loss 5.7858  lr 4.22e-04  grad_norm 0.50  102,586 tok/s  peak
+12.84 GB  eta 239.2 min
+step    220/11444  loss 5.6478  lr 4.42e-04  grad_norm 0.50  102,696 tok/s  peak
+12.84 GB  eta 238.7 min
+step    230/11444  loss 5.5570  lr 4.62e-04  grad_norm 0.48  102,657 tok/s  peak
+12.84 GB  eta 238.6 min
+step    240/11444  loss 5.5621  lr 4.82e-04  grad_norm 0.47  102,650 tok/s  peak
+12.84 GB  eta 238.4 min
+step    250/11444  loss 5.4833  lr 5.02e-04  grad_norm 0.67  102,702 tok/s  peak
+12.84 GB  eta 238.1 min
+step    260/11444  loss 5.4100  lr 5.22e-04  grad_norm 0.50  102,474 tok/s  peak
+12.84 GB  eta 238.4 min
+step    270/11444  loss 5.3776  lr 5.42e-04  grad_norm 0.52  102,542 tok/s  peak
+12.84 GB  eta 238.0 min
+step    280/11444  loss 5.3528  lr 5.62e-04  grad_norm 0.48  102,541 tok/s  peak
+12.84 GB  eta 237.8 min
+step    290/11444  loss 5.3190  lr 5.82e-04  grad_norm 0.45  102,491 tok/s  peak
+12.84 GB  eta 237.7 min
+step    300/11444  loss 5.2434  lr 6.00e-04  grad_norm 0.42  102,567 tok/s  peak
+12.84 GB  eta 237.3 min
+step    310/11444  loss 5.2415  lr 6.00e-04  grad_norm 0.50  102,493 tok/s  peak
+12.84 GB  eta 237.3 min
+step    320/11444  loss 5.1345  lr 6.00e-04  grad_norm 0.46  102,533 tok/s  peak
+12.84 GB  eta 237.0 min
+step    330/11444  loss 5.1085  lr 6.00e-04  grad_norm 0.53  102,620 tok/s  peak
+12.84 GB  eta 236.6 min
+step    340/11444  loss 5.0734  lr 6.00e-04  grad_norm 0.52  102,616 tok/s  peak
+12.84 GB  eta 236.4 min
+step    350/11444  loss 5.0585  lr 6.00e-04  grad_norm 0.46  102,529 tok/s  peak
+12.84 GB  eta 236.4 min
+step    360/11444  loss 4.9908  lr 6.00e-04  grad_norm 0.44  102,518 tok/s  peak
+12.84 GB  eta 236.2 min
+step    370/11444  loss 4.9935  lr 6.00e-04  grad_norm 0.45  102,578 tok/s  peak
+12.84 GB  eta 235.8 min
+step    380/11444  loss 4.9050  lr 6.00e-04  grad_norm 0.46  102,490 tok/s  peak
+12.84 GB  eta 235.8 min
+step    390/11444  loss 4.9376  lr 6.00e-04  grad_norm 0.40  102,629 tok/s  peak
+12.84 GB  eta 235.3 min
+step    400/11444  loss 4.8620  lr 6.00e-04  grad_norm 0.39  102,545 tok/s  peak
+12.84 GB  eta 235.3 min
+step    410/11444  loss 4.8711  lr 6.00e-04  grad_norm 0.46  102,507 tok/s  peak
+12.84 GB  eta 235.1 min
+step    420/11444  loss 4.8374  lr 6.00e-04  grad_norm 0.45  102,625 tok/s  peak
+12.84 GB  eta 234.6 min
+step    430/11444  loss 4.8184  lr 6.00e-04  grad_norm 0.38  102,498 tok/s  peak
+12.84 GB  eta 234.7 min
+step    440/11444  loss 4.7083  lr 6.00e-04  grad_norm 0.45  102,579 tok/s  peak
+12.84 GB  eta 234.3 min
+step    450/11444  loss 4.7318  lr 6.00e-04  grad_norm 0.40  102,406 tok/s  peak
+12.84 GB  eta 234.5 min
+step    460/11444  loss 4.7238  lr 6.00e-04  grad_norm 0.39  102,546 tok/s  peak
+12.84 GB  eta 234.0 min
+step    470/11444  loss 4.6880  lr 6.00e-04  grad_norm 0.45  102,486 tok/s  peak
+12.84 GB  eta 233.9 min
+step    480/11444  loss 4.7098  lr 6.00e-04  grad_norm 0.43  102,578 tok/s  peak
+12.84 GB  eta 233.5 min
+step    490/11444  loss 4.6453  lr 6.00e-04  grad_norm 0.38  102,467 tok/s  peak
+12.84 GB  eta 233.5 min
+step    500/11444  loss 4.6883  lr 6.00e-04  grad_norm 0.43  102,440 tok/s  peak
+12.84 GB  eta 233.4 min
+  eval step 500: val_loss 4.5618  ppl 95.76
+step    510/11444  loss 4.6304  lr 6.00e-04  grad_norm 0.36  107,887 tok/s  peak
+12.84 GB  eta 221.4 min
+step    520/11444  loss 4.6607  lr 5.99e-04  grad_norm 0.47  107,857 tok/s  peak
+12.84 GB  eta 221.2 min
+step    530/11444  loss 4.6243  lr 5.99e-04  grad_norm 0.37  107,901 tok/s  peak
+12.84 GB  eta 220.9 min
+step    540/11444  loss 4.5884  lr 5.99e-04  grad_norm 0.44  107,899 tok/s  peak
+12.84 GB  eta 220.7 min
+step    550/11444  loss 4.5385  lr 5.99e-04  grad_norm 0.48  107,923 tok/s  peak
+12.84 GB  eta 220.5 min
+step    560/11444  loss 4.5530  lr 5.99e-04  grad_norm 0.38  107,904 tok/s  peak
+12.84 GB  eta 220.3 min
+step    570/11444  loss 4.5845  lr 5.99e-04  grad_norm 0.42  107,910 tok/s  peak
+12.84 GB  eta 220.1 min
+step    580/11444  loss 4.5411  lr 5.99e-04  grad_norm 0.40  107,856 tok/s  peak
+12.84 GB  eta 220.0 min
+step    590/11444  loss 4.4873  lr 5.99e-04  grad_norm 0.38  107,921 tok/s  peak
+12.84 GB  eta 219.7 min
+step    600/11444  loss 4.4542  lr 5.99e-04  grad_norm 0.40  107,908 tok/s  peak
+12.84 GB  eta 219.5 min
+step    610/11444  loss 4.5034  lr 5.99e-04  grad_norm 0.41  107,875 tok/s  peak
+12.84 GB  eta 219.4 min
+step    620/11444  loss 4.4695  lr 5.99e-04  grad_norm 0.39  107,922 tok/s  peak
+12.84 GB  eta 219.1 min
+step    630/11444  loss 4.4454  lr 5.99e-04  grad_norm 0.38  107,894 tok/s  peak
+12.84 GB  eta 218.9 min
+step    640/11444  loss 4.3976  lr 5.99e-04  grad_norm 0.37  107,865 tok/s  peak
+12.84 GB  eta 218.8 min
+step    650/11444  loss 4.4180  lr 5.99e-04  grad_norm 0.40  107,895 tok/s  peak
+12.84 GB  eta 218.5 min
+step    660/11444  loss 4.3950  lr 5.99e-04  grad_norm 0.39  107,907 tok/s  peak
+12.84 GB  eta 218.3 min
+step    670/11444  loss 4.4011  lr 5.99e-04  grad_norm 0.37  107,896 tok/s  peak
+12.84 GB  eta 218.1 min
+step    680/11444  loss 4.3203  lr 5.98e-04  grad_norm 0.37  107,926 tok/s  peak
+12.84 GB  eta 217.9 min
+step    690/11444  loss 4.3053  lr 5.98e-04  grad_norm 0.36  107,896 tok/s  peak
+12.84 GB  eta 217.7 min
+step    700/11444  loss 4.3795  lr 5.98e-04  grad_norm 0.39  107,788 tok/s  peak
+12.84 GB  eta 217.7 min
+step    710/11444  loss 4.2927  lr 5.98e-04  grad_norm 0.36  107,814 tok/s  peak
+12.84 GB  eta 217.5 min
+step    720/11444  loss 4.2536  lr 5.98e-04  grad_norm 0.36  107,929 tok/s  peak
+12.84 GB  eta 217.0 min
+step    730/11444  loss 4.2247  lr 5.98e-04  grad_norm 0.37  107,884 tok/s  peak
+12.84 GB  eta 216.9 min
+step    740/11444  loss 4.2179  lr 5.98e-04  grad_norm 0.35  107,847 tok/s  peak
+12.84 GB  eta 216.8 min
+step    750/11444  loss 4.2449  lr 5.98e-04  grad_norm 0.34  107,914 tok/s  peak
+12.84 GB  eta 216.5 min
+step    760/11444  loss 4.2267  lr 5.98e-04  grad_norm 0.33  107,901 tok/s  peak
+12.84 GB  eta 216.3 min
+step    770/11444  loss 4.2136  lr 5.98e-04  grad_norm 0.36  107,894 tok/s  peak
+12.84 GB  eta 216.1 min
+step    780/11444  loss 4.2391  lr 5.98e-04  grad_norm 0.33  107,938 tok/s  peak
+12.84 GB  eta 215.8 min
+step    790/11444  loss 4.2140  lr 5.97e-04  grad_norm 0.34  107,927 tok/s  peak
+12.84 GB  eta 215.6 min
+step    800/11444  loss 4.1922  lr 5.97e-04  grad_norm 0.33  107,923 tok/s  peak
+12.84 GB  eta 215.4 min
+step    810/11444  loss 4.1755  lr 5.97e-04  grad_norm 0.33  107,898 tok/s  peak
+12.84 GB  eta 215.3 min
+step    820/11444  loss 4.1846  lr 5.97e-04  grad_norm 0.35  107,927 tok/s  peak
+12.84 GB  eta 215.0 min
+step    830/11444  loss 4.1417  lr 5.97e-04  grad_norm 0.32  107,921 tok/s  peak
+12.84 GB  eta 214.8 min
+step    840/11444  loss 4.0512  lr 5.97e-04  grad_norm 0.34  107,910 tok/s  peak
+12.84 GB  eta 214.6 min
+step    850/11444  loss 4.0844  lr 5.97e-04  grad_norm 0.33  107,911 tok/s  peak
+12.84 GB  eta 214.4 min
+step    860/11444  loss 4.0828  lr 5.97e-04  grad_norm 0.35  107,878 tok/s  peak
+12.84 GB  eta 214.3 min
+step    870/11444  loss 4.0712  lr 5.97e-04  grad_norm 0.33  107,969 tok/s  peak
+12.84 GB  eta 213.9 min
+step    880/11444  loss 4.0808  lr 5.96e-04  grad_norm 0.34  108,003 tok/s  peak
+12.84 GB  eta 213.7 min
+step    890/11444  loss 4.0930  lr 5.96e-04  grad_norm 0.31  107,900 tok/s  peak
+12.84 GB  eta 213.7 min
+step    900/11444  loss 4.0501  lr 5.96e-04  grad_norm 0.34  107,920 tok/s  peak
+12.84 GB  eta 213.4 min
+step    910/11444  loss 4.0844  lr 5.96e-04  grad_norm 0.35  107,885 tok/s  peak
+12.84 GB  eta 213.3 min
+step    920/11444  loss 3.9992  lr 5.96e-04  grad_norm 0.32  107,945 tok/s  peak
+12.84 GB  eta 213.0 min
+step    930/11444  loss 4.0815  lr 5.96e-04  grad_norm 0.34  107,913 tok/s  peak
+12.84 GB  eta 212.8 min
+step    940/11444  loss 4.0283  lr 5.96e-04  grad_norm 0.34  107,883 tok/s  peak
+12.84 GB  eta 212.7 min
+step    950/11444  loss 4.0538  lr 5.95e-04  grad_norm 0.31  107,918 tok/s  peak
+12.84 GB  eta 212.4 min
+step    960/11444  loss 3.9990  lr 5.95e-04  grad_norm 0.33  107,890 tok/s  peak
+12.84 GB  eta 212.3 min
+step    970/11444  loss 3.9616  lr 5.95e-04  grad_norm 0.31  107,898 tok/s  peak
+12.84 GB  eta 212.0 min
+step    980/11444  loss 3.9754  lr 5.95e-04  grad_norm 0.32  107,848 tok/s  peak
+12.84 GB  eta 211.9 min
+step    990/11444  loss 4.0808  lr 5.95e-04  grad_norm 0.32  107,819 tok/s  peak
+12.84 GB  eta 211.8 min
+step   1000/11444  loss 3.9649  lr 5.95e-04  grad_norm 0.33  107,818 tok/s  peak
+12.84 GB  eta 211.6 min
+  eval step 1000: val_loss 3.9177  ppl 50.28
+step   1010/11444  loss 4.0297  lr 5.95e-04  grad_norm 0.30  107,902 tok/s  peak
+12.84 GB  eta 211.2 min
+step   1020/11444  loss 4.0555  lr 5.94e-04  grad_norm 0.31  107,858 tok/s  peak
+12.84 GB  eta 211.1 min
+step   1030/11444  loss 3.9463  lr 5.94e-04  grad_norm 0.30  107,912 tok/s  peak
+12.84 GB  eta 210.8 min
+step   1040/11444  loss 3.9458  lr 5.94e-04  grad_norm 0.31  107,917 tok/s  peak
+12.84 GB  eta 210.6 min
+step   1050/11444  loss 4.0021  lr 5.94e-04  grad_norm 0.33  107,896 tok/s  peak
+12.84 GB  eta 210.4 min
+step   1060/11444  loss 3.9792  lr 5.94e-04  grad_norm 0.30  107,929 tok/s  peak
+12.84 GB  eta 210.2 min
+step   1070/11444  loss 3.9679  lr 5.94e-04  grad_norm 0.33  107,904 tok/s  peak
+12.84 GB  eta 210.0 min
+step   1080/11444  loss 3.9536  lr 5.93e-04  grad_norm 0.30  107,887 tok/s  peak
+12.84 GB  eta 209.8 min
+step   1090/11444  loss 3.9108  lr 5.93e-04  grad_norm 0.29  107,924 tok/s  peak
+12.84 GB  eta 209.6 min
+step   1100/11444  loss 3.9961  lr 5.93e-04  grad_norm 0.30  107,881 tok/s  peak
+12.84 GB  eta 209.4 min
+step   1110/11444  loss 3.9937  lr 5.93e-04  grad_norm 0.31  107,899 tok/s  peak
+12.84 GB  eta 209.2 min
+step   1120/11444  loss 3.9682  lr 5.93e-04  grad_norm 0.32  107,907 tok/s  peak
+12.84 GB  eta 209.0 min
+step   1130/11444  loss 3.8836  lr 5.93e-04  grad_norm 0.30  107,825 tok/s  peak
+12.84 GB  eta 208.9 min
+step   1140/11444  loss 3.8969  lr 5.92e-04  grad_norm 0.31  107,874 tok/s  peak
+12.84 GB  eta 208.6 min
+step   1150/11444  loss 3.8817  lr 5.92e-04  grad_norm 0.30  107,845 tok/s  peak
+12.84 GB  eta 208.5 min
+step   1160/11444  loss 3.9340  lr 5.92e-04  grad_norm 0.30  107,867 tok/s  peak
+12.84 GB  eta 208.3 min
+step   1170/11444  loss 3.8679  lr 5.92e-04  grad_norm 0.29  107,949 tok/s  peak
+12.84 GB  eta 207.9 min
+step   1180/11444  loss 3.8998  lr 5.92e-04  grad_norm 0.31  107,898 tok/s  peak
+12.84 GB  eta 207.8 min
+step   1190/11444  loss 3.8809  lr 5.92e-04  grad_norm 0.30  107,880 tok/s  peak
+12.84 GB  eta 207.6 min
+step   1200/11444  loss 3.9434  lr 5.91e-04  grad_norm 0.29  107,845 tok/s  peak
+12.84 GB  eta 207.5 min
+step   1210/11444  loss 3.8484  lr 5.91e-04  grad_norm 0.28  107,928 tok/s  peak
+12.84 GB  eta 207.1 min
+step   1220/11444  loss 3.8468  lr 5.91e-04  grad_norm 0.30  107,870 tok/s  peak
+12.84 GB  eta 207.0 min
+step   1230/11444  loss 3.8862  lr 5.91e-04  grad_norm 0.30  107,905 tok/s  peak
+12.84 GB  eta 206.8 min
+step   1240/11444  loss 3.8804  lr 5.91e-04  grad_norm 0.30  107,927 tok/s  peak
+12.84 GB  eta 206.5 min
+step   1250/11444  loss 3.8424  lr 5.90e-04  grad_norm 0.31  107,892 tok/s  peak
+12.84 GB  eta 206.4 min
+step   1260/11444  loss 3.8690  lr 5.90e-04  grad_norm 0.29  107,900 tok/s  peak
+12.84 GB  eta 206.2 min
+step   1270/11444  loss 3.8464  lr 5.90e-04  grad_norm 0.29  107,912 tok/s  peak
+12.84 GB  eta 205.9 min
+step   1280/11444  loss 3.8718  lr 5.90e-04  grad_norm 0.30  107,884 tok/s  peak
+12.84 GB  eta 205.8 min
+step   1290/11444  loss 3.8571  lr 5.90e-04  grad_norm 0.29  107,919 tok/s  peak
+12.84 GB  eta 205.5 min
+step   1300/11444  loss 3.8252  lr 5.89e-04  grad_norm 0.29  107,960 tok/s  peak
+12.84 GB  eta 205.2 min
+step   1310/11444  loss 3.8088  lr 5.89e-04  grad_norm 0.31  107,910 tok/s  peak
+12.84 GB  eta 205.1 min
+step   1320/11444  loss 3.8764  lr 5.89e-04  grad_norm 0.30  107,918 tok/s  peak
+12.84 GB  eta 204.9 min
+step   1330/11444  loss 3.8656  lr 5.89e-04  grad_norm 0.29  107,880 tok/s  peak
+12.84 GB  eta 204.8 min
+step   1340/11444  loss 3.7983  lr 5.88e-04  grad_norm 0.28  107,870 tok/s  peak
+12.84 GB  eta 204.6 min
+step   1350/11444  loss 3.8284  lr 5.88e-04  grad_norm 0.28  107,921 tok/s  peak
+12.84 GB  eta 204.3 min
+step   1360/11444  loss 3.8235  lr 5.88e-04  grad_norm 0.31  107,815 tok/s  peak
+12.84 GB  eta 204.3 min
+step   1370/11444  loss 3.7572  lr 5.88e-04  grad_norm 0.29  107,891 tok/s  peak
+12.84 GB  eta 204.0 min
+step   1380/11444  loss 3.8158  lr 5.88e-04  grad_norm 0.30  107,868 tok/s  peak
+12.84 GB  eta 203.8 min
+step   1390/11444  loss 3.8163  lr 5.87e-04  grad_norm 0.29  107,881 tok/s  peak
+12.84 GB  eta 203.6 min
+step   1400/11444  loss 3.8493  lr 5.87e-04  grad_norm 0.29  107,947 tok/s  peak
+12.84 GB  eta 203.2 min
+step   1410/11444  loss 3.7867  lr 5.87e-04  grad_norm 0.31  107,880 tok/s  peak
+12.84 GB  eta 203.2 min
+step   1420/11444  loss 3.7681  lr 5.87e-04  grad_norm 0.27  107,914 tok/s  peak
+12.84 GB  eta 202.9 min
+step   1430/11444  loss 3.8612  lr 5.86e-04  grad_norm 0.29  107,928 tok/s  peak
+12.84 GB  eta 202.7 min
+step   1440/11444  loss 3.7542  lr 5.86e-04  grad_norm 0.29  107,910 tok/s  peak
+12.84 GB  eta 202.5 min
+step   1450/11444  loss 3.8805  lr 5.86e-04  grad_norm 0.29  107,891 tok/s  peak
+12.84 GB  eta 202.3 min
+step   1460/11444  loss 3.7411  lr 5.86e-04  grad_norm 0.28  107,863 tok/s  peak
+12.84 GB  eta 202.2 min
+step   1470/11444  loss 3.7994  lr 5.85e-04  grad_norm 0.28  107,863 tok/s  peak
+12.84 GB  eta 202.0 min
+step   1480/11444  loss 3.8126  lr 5.85e-04  grad_norm 0.29  107,911 tok/s  peak
+12.84 GB  eta 201.7 min
+step   1490/11444  loss 3.8081  lr 5.85e-04  grad_norm 0.27  107,867 tok/s  peak
+12.84 GB  eta 201.6 min
+step   1500/11444  loss 3.7699  lr 5.85e-04  grad_norm 0.28  107,956 tok/s  peak
+12.84 GB  eta 201.2 min
+  eval step 1500: val_loss 3.7118  ppl 40.93
+step   1510/11444  loss 3.7722  lr 5.84e-04  grad_norm 0.29  107,891 tok/s  peak
+12.84 GB  eta 201.1 min
+step   1520/11444  loss 3.8280  lr 5.84e-04  grad_norm 0.29  107,941 tok/s  peak
+12.84 GB  eta 200.8 min
+step   1530/11444  loss 3.7819  lr 5.84e-04  grad_norm 0.28  107,942 tok/s  peak
+12.84 GB  eta 200.6 min
+step   1540/11444  loss 3.7388  lr 5.84e-04  grad_norm 0.29  107,883 tok/s  peak
+12.84 GB  eta 200.5 min
+step   1550/11444  loss 3.7659  lr 5.83e-04  grad_norm 0.27  107,920 tok/s  peak
+12.84 GB  eta 200.3 min
+step   1560/11444  loss 3.8131  lr 5.83e-04  grad_norm 0.28  107,907 tok/s  peak
+12.84 GB  eta 200.1 min
+step   1570/11444  loss 3.7650  lr 5.83e-04  grad_norm 0.28  107,860 tok/s  peak
+12.84 GB  eta 200.0 min
+step   1580/11444  loss 3.7192  lr 5.83e-04  grad_norm 0.28  107,920 tok/s  peak
+12.84 GB  eta 199.6 min
+step   1590/11444  loss 3.7328  lr 5.82e-04  grad_norm 0.28  107,912 tok/s  peak
+12.84 GB  eta 199.5 min
+step   1600/11444  loss 3.7239  lr 5.82e-04  grad_norm 0.27  107,963 tok/s  peak
+12.84 GB  eta 199.2 min
+step   1610/11444  loss 3.8159  lr 5.82e-04  grad_norm 0.29  107,904 tok/s  peak
+12.84 GB  eta 199.1 min
+step   1620/11444  loss 3.7372  lr 5.82e-04  grad_norm 0.27  107,862 tok/s  peak
+12.84 GB  eta 198.9 min
+step   1630/11444  loss 3.7156  lr 5.81e-04  grad_norm 0.28  107,948 tok/s  peak
+12.84 GB  eta 198.6 min
+step   1640/11444  loss 3.7560  lr 5.81e-04  grad_norm 0.26  107,900 tok/s  peak
+12.84 GB  eta 198.5 min
+step   1650/11444  loss 3.7186  lr 5.81e-04  grad_norm 0.27  107,912 tok/s  peak
+12.84 GB  eta 198.2 min
+step   1660/11444  loss 3.7884  lr 5.80e-04  grad_norm 0.27  107,943 tok/s  peak
+12.84 GB  eta 198.0 min
+step   1670/11444  loss 3.8132  lr 5.80e-04  grad_norm 0.26  107,889 tok/s  peak
+12.84 GB  eta 197.9 min
+step   1680/11444  loss 3.6939  lr 5.80e-04  grad_norm 0.27  107,928 tok/s  peak
+12.84 GB  eta 197.6 min
+step   1690/11444  loss 3.6610  lr 5.80e-04  grad_norm 0.26  107,911 tok/s  peak
+12.84 GB  eta 197.4 min
+step   1700/11444  loss 3.7278  lr 5.79e-04  grad_norm 0.26  107,900 tok/s  peak
+12.84 GB  eta 197.3 min
+step   1710/11444  loss 3.7641  lr 5.79e-04  grad_norm 0.28  107,903 tok/s  peak
+12.84 GB  eta 197.0 min
+step   1720/11444  loss 3.7449  lr 5.79e-04  grad_norm 0.29  107,968 tok/s  peak
+12.84 GB  eta 196.7 min
+step   1730/11444  loss 3.6827  lr 5.78e-04  grad_norm 0.30  107,890 tok/s  peak
+12.84 GB  eta 196.7 min
+step   1740/11444  loss 3.7635  lr 5.78e-04  grad_norm 0.28  107,873 tok/s  peak
+12.84 GB  eta 196.5 min
+step   1750/11444  loss 3.7029  lr 5.78e-04  grad_norm 0.27  107,951 tok/s  peak
+12.84 GB  eta 196.2 min
+step   1760/11444  loss 3.7174  lr 5.77e-04  grad_norm 0.27  107,873 tok/s  peak
+12.84 GB  eta 196.1 min
+step   1770/11444  loss 3.7250  lr 5.77e-04  grad_norm 0.28  107,866 tok/s  peak
+12.84 GB  eta 195.9 min
+step   1780/11444  loss 3.6670  lr 5.77e-04  grad_norm 0.27  107,853 tok/s  peak
+12.84 GB  eta 195.7 min
+step   1790/11444  loss 3.6672  lr 5.77e-04  grad_norm 0.27  107,907 tok/s  peak
+12.84 GB  eta 195.4 min
+step   1800/11444  loss 3.7546  lr 5.76e-04  grad_norm 0.27  107,952 tok/s  peak
+12.84 GB  eta 195.1 min
+step   1810/11444  loss 3.7067  lr 5.76e-04  grad_norm 0.28  107,872 tok/s  peak
+12.84 GB  eta 195.1 min
+step   1820/11444  loss 3.6715  lr 5.76e-04  grad_norm 0.26  107,924 tok/s  peak
+12.84 GB  eta 194.8 min
+step   1830/11444  loss 3.6733  lr 5.75e-04  grad_norm 0.26  107,875 tok/s  peak
+12.84 GB  eta 194.7 min
+step   1840/11444  loss 3.6971  lr 5.75e-04  grad_norm 0.26  107,907 tok/s  peak
+12.84 GB  eta 194.4 min
+step   1850/11444  loss 3.7251  lr 5.75e-04  grad_norm 0.26  107,911 tok/s  peak
+12.84 GB  eta 194.2 min
+step   1860/11444  loss 3.7505  lr 5.74e-04  grad_norm 0.27  107,884 tok/s  peak
+12.84 GB  eta 194.0 min
+step   1870/11444  loss 3.7196  lr 5.74e-04  grad_norm 0.27  107,932 tok/s  peak
+12.84 GB  eta 193.8 min
+step   1880/11444  loss 3.6633  lr 5.74e-04  grad_norm 0.27  107,923 tok/s  peak
+12.84 GB  eta 193.6 min
+step   1890/11444  loss 3.6655  lr 5.73e-04  grad_norm 0.27  107,936 tok/s  peak
+12.84 GB  eta 193.3 min
+step   1900/11444  loss 3.6669  lr 5.73e-04  grad_norm 0.26  107,905 tok/s  peak
+12.84 GB  eta 193.2 min
+step   1910/11444  loss 3.6510  lr 5.73e-04  grad_norm 0.26  107,939 tok/s  peak
+12.84 GB  eta 192.9 min
+step   1920/11444  loss 3.7255  lr 5.72e-04  grad_norm 0.27  107,947 tok/s  peak
+12.84 GB  eta 192.7 min
+step   1930/11444  loss 3.6656  lr 5.72e-04  grad_norm 0.27  107,918 tok/s  peak
+12.84 GB  eta 192.6 min
+step   1940/11444  loss 3.6511  lr 5.72e-04  grad_norm 0.27  107,901 tok/s  peak
+12.84 GB  eta 192.4 min
+step   1950/11444  loss 3.6755  lr 5.71e-04  grad_norm 0.28  107,874 tok/s  peak
+12.84 GB  eta 192.2 min
+step   1960/11444  loss 3.6627  lr 5.71e-04  grad_norm 0.27  107,747 tok/s  peak
+12.84 GB  eta 192.3 min
+step   1970/11444  loss 3.6806  lr 5.71e-04  grad_norm 0.25  107,905 tok/s  peak
+12.84 GB  eta 191.8 min
+step   1980/11444  loss 3.6725  lr 5.70e-04  grad_norm 0.26  107,932 tok/s  peak
+12.84 GB  eta 191.5 min
+step   1990/11444  loss 3.6304  lr 5.70e-04  grad_norm 0.26  107,840 tok/s  peak
+12.84 GB  eta 191.5 min
+step   2000/11444  loss 3.7080  lr 5.70e-04  grad_norm 0.27  107,905 tok/s  peak
+12.84 GB  eta 191.2 min
+  eval step 2000: val_loss 3.5998  ppl 36.59
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.61it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.61it/s]
+step   2010/11444  loss 3.5840  lr 5.69e-04  grad_norm 0.26  102,455 tok/s  peak
+12.84 GB  eta 201.1 min
+step   2020/11444  loss 3.7231  lr 5.69e-04  grad_norm 0.27  102,619 tok/s  peak
+12.84 GB  eta 200.6 min
+step   2030/11444  loss 3.7145  lr 5.69e-04  grad_norm 0.28  102,466 tok/s  peak
+12.84 GB  eta 200.7 min
+step   2040/11444  loss 3.6513  lr 5.68e-04  grad_norm 0.27  102,646 tok/s  peak
+12.84 GB  eta 200.1 min
+step   2050/11444  loss 3.6532  lr 5.68e-04  grad_norm 0.25  102,463 tok/s  peak
+12.84 GB  eta 200.3 min
+step   2060/11444  loss 3.6754  lr 5.67e-04  grad_norm 0.25  102,489 tok/s  peak
+12.84 GB  eta 200.0 min
+step   2070/11444  loss 3.5538  lr 5.67e-04  grad_norm 0.27  102,510 tok/s  peak
+12.84 GB  eta 199.7 min
+step   2080/11444  loss 3.6235  lr 5.67e-04  grad_norm 0.27  102,623 tok/s  peak
+12.84 GB  eta 199.3 min
+step   2090/11444  loss 3.6494  lr 5.66e-04  grad_norm 0.25  102,493 tok/s  peak
+12.84 GB  eta 199.4 min
+step   2100/11444  loss 3.6365  lr 5.66e-04  grad_norm 0.26  102,617 tok/s  peak
+12.84 GB  eta 198.9 min
+step   2110/11444  loss 3.5946  lr 5.66e-04  grad_norm 0.25  102,502 tok/s  peak
+12.84 GB  eta 198.9 min
+step   2120/11444  loss 3.6687  lr 5.65e-04  grad_norm 0.27  102,568 tok/s  peak
+12.84 GB  eta 198.6 min
+step   2130/11444  loss 3.6167  lr 5.65e-04  grad_norm 0.26  102,485 tok/s  peak
+12.84 GB  eta 198.5 min
+step   2140/11444  loss 3.6076  lr 5.64e-04  grad_norm 0.27  102,584 tok/s  peak
+12.84 GB  eta 198.1 min
+step   2150/11444  loss 3.6669  lr 5.64e-04  grad_norm 0.27  102,485 tok/s  peak
+12.84 GB  eta 198.1 min
+step   2160/11444  loss 3.6103  lr 5.64e-04  grad_norm 0.27  102,494 tok/s  peak
+12.84 GB  eta 197.9 min
+step   2170/11444  loss 3.5747  lr 5.63e-04  grad_norm 0.28  102,467 tok/s  peak
+12.84 GB  eta 197.7 min
+step   2180/11444  loss 3.6382  lr 5.63e-04  grad_norm 0.25  102,521 tok/s  peak
+12.84 GB  eta 197.4 min
+step   2190/11444  loss 3.6040  lr 5.63e-04  grad_norm 0.27  102,500 tok/s  peak
+12.84 GB  eta 197.2 min
+step   2200/11444  loss 3.5732  lr 5.62e-04  grad_norm 0.27  102,450 tok/s  peak
+12.84 GB  eta 197.1 min
+step   2210/11444  loss 3.6360  lr 5.62e-04  grad_norm 0.26  102,614 tok/s  peak
+12.84 GB  eta 196.6 min
+step   2220/11444  loss 3.5927  lr 5.61e-04  grad_norm 0.26  102,473 tok/s  peak
+12.84 GB  eta 196.6 min
+step   2230/11444  loss 3.6415  lr 5.61e-04  grad_norm 0.26  102,591 tok/s  peak
+12.84 GB  eta 196.2 min
+step   2240/11444  loss 3.5961  lr 5.61e-04  grad_norm 0.25  102,485 tok/s  peak
+12.84 GB  eta 196.2 min
+step   2250/11444  loss 3.6377  lr 5.60e-04  grad_norm 0.25  102,423 tok/s  peak
+12.84 GB  eta 196.1 min
+step   2260/11444  loss 3.5674  lr 5.60e-04  grad_norm 0.25  102,458 tok/s  peak
+12.84 GB  eta 195.8 min
+step   2270/11444  loss 3.6557  lr 5.59e-04  grad_norm 0.26  102,514 tok/s  peak
+12.84 GB  eta 195.5 min
+step   2280/11444  loss 3.6625  lr 5.59e-04  grad_norm 0.25  102,589 tok/s  peak
+12.84 GB  eta 195.1 min
+step   2290/11444  loss 3.6774  lr 5.59e-04  grad_norm 0.26  102,490 tok/s  peak
+12.84 GB  eta 195.1 min
+step   2300/11444  loss 3.6634  lr 5.58e-04  grad_norm 0.25  102,633 tok/s  peak
+12.84 GB  eta 194.6 min
+step   2310/11444  loss 3.6147  lr 5.58e-04  grad_norm 0.26  102,451 tok/s  peak
+12.84 GB  eta 194.7 min
+step   2320/11444  loss 3.6346  lr 5.57e-04  grad_norm 0.25  102,637 tok/s  peak
+12.84 GB  eta 194.2 min
+step   2330/11444  loss 3.5446  lr 5.57e-04  grad_norm 0.26  102,430 tok/s  peak
+12.84 GB  eta 194.4 min
+step   2340/11444  loss 3.5849  lr 5.57e-04  grad_norm 0.25  102,498 tok/s  peak
+12.84 GB  eta 194.0 min
+step   2350/11444  loss 3.6130  lr 5.56e-04  grad_norm 0.26  102,472 tok/s  peak
+12.84 GB  eta 193.8 min
+step   2360/11444  loss 3.6167  lr 5.56e-04  grad_norm 0.26  102,533 tok/s  peak
+12.84 GB  eta 193.5 min
+step   2370/11444  loss 3.5528  lr 5.55e-04  grad_norm 0.26  102,493 tok/s  peak
+12.84 GB  eta 193.4 min
+step   2380/11444  loss 3.5663  lr 5.55e-04  grad_norm 0.25  102,467 tok/s  peak
+12.84 GB  eta 193.2 min
+step   2390/11444  loss 3.6081  lr 5.54e-04  grad_norm 0.26  102,582 tok/s  peak
+12.84 GB  eta 192.8 min
+step   2400/11444  loss 3.5325  lr 5.54e-04  grad_norm 0.25  102,429 tok/s  peak
+12.84 GB  eta 192.9 min
+step   2410/11444  loss 3.6210  lr 5.54e-04  grad_norm 0.25  102,593 tok/s  peak
+12.84 GB  eta 192.3 min
+step   2420/11444  loss 3.5649  lr 5.53e-04  grad_norm 0.26  102,479 tok/s  peak
+12.84 GB  eta 192.3 min
+step   2430/11444  loss 3.6139  lr 5.53e-04  grad_norm 0.25  102,433 tok/s  peak
+12.84 GB  eta 192.2 min
+step   2440/11444  loss 3.5756  lr 5.52e-04  grad_norm 0.25  102,475 tok/s  peak
+12.84 GB  eta 191.9 min
+step   2450/11444  loss 3.6126  lr 5.52e-04  grad_norm 0.25  102,578 tok/s  peak
+12.84 GB  eta 191.5 min
+step   2460/11444  loss 3.6034  lr 5.51e-04  grad_norm 0.26  102,445 tok/s  peak
+12.84 GB  eta 191.6 min
+step   2470/11444  loss 3.5099  lr 5.51e-04  grad_norm 0.25  102,548 tok/s  peak
+12.84 GB  eta 191.1 min
+step   2480/11444  loss 3.5702  lr 5.51e-04  grad_norm 0.25  102,379 tok/s  peak
+12.84 GB  eta 191.2 min
+step   2490/11444  loss 3.6195  lr 5.50e-04  grad_norm 0.26  102,685 tok/s  peak
+12.84 GB  eta 190.5 min
+step   2500/11444  loss 3.5784  lr 5.50e-04  grad_norm 0.25  102,660 tok/s  peak
+12.84 GB  eta 190.3 min
+  eval step 2500: val_loss 3.5028  ppl 33.21
+step   2510/11444  loss 3.6386  lr 5.49e-04  grad_norm 0.25  108,013 tok/s  peak
+12.84 GB  eta 180.7 min
+step   2520/11444  loss 3.5440  lr 5.49e-04  grad_norm 0.25  107,946 tok/s  peak
+12.84 GB  eta 180.6 min
+step   2530/11444  loss 3.6077  lr 5.48e-04  grad_norm 0.25  107,909 tok/s  peak
+12.84 GB  eta 180.4 min
+step   2540/11444  loss 3.5351  lr 5.48e-04  grad_norm 0.27  107,887 tok/s  peak
+12.84 GB  eta 180.3 min
+step   2550/11444  loss 3.5861  lr 5.47e-04  grad_norm 0.25  107,948 tok/s  peak
+12.84 GB  eta 180.0 min
+step   2560/11444  loss 3.5466  lr 5.47e-04  grad_norm 0.26  108,007 tok/s  peak
+12.84 GB  eta 179.7 min
+step   2570/11444  loss 3.5995  lr 5.47e-04  grad_norm 0.26  107,984 tok/s  peak
+12.84 GB  eta 179.5 min
+step   2580/11444  loss 3.6385  lr 5.46e-04  grad_norm 0.26  107,937 tok/s  peak
+12.84 GB  eta 179.4 min
+step   2590/11444  loss 3.5980  lr 5.46e-04  grad_norm 0.26  107,999 tok/s  peak
+12.84 GB  eta 179.1 min
+step   2600/11444  loss 3.5843  lr 5.45e-04  grad_norm 0.24  108,002 tok/s  peak
+12.84 GB  eta 178.9 min
+step   2610/11444  loss 3.5179  lr 5.45e-04  grad_norm 0.25  107,999 tok/s  peak
+12.84 GB  eta 178.7 min
+step   2620/11444  loss 3.5285  lr 5.44e-04  grad_norm 0.28  107,984 tok/s  peak
+12.84 GB  eta 178.5 min
+step   2630/11444  loss 3.5760  lr 5.44e-04  grad_norm 0.26  108,030 tok/s  peak
+12.84 GB  eta 178.2 min
+step   2640/11444  loss 3.4623  lr 5.43e-04  grad_norm 0.25  107,970 tok/s  peak
+12.84 GB  eta 178.1 min
+step   2650/11444  loss 3.5010  lr 5.43e-04  grad_norm 0.26  107,876 tok/s  peak
+12.84 GB  eta 178.1 min
+step   2660/11444  loss 3.5529  lr 5.42e-04  grad_norm 0.25  107,815 tok/s  peak
+12.84 GB  eta 178.0 min
+step   2670/11444  loss 3.6057  lr 5.42e-04  grad_norm 0.25  107,915 tok/s  peak
+12.84 GB  eta 177.6 min
+step   2680/11444  loss 3.5910  lr 5.41e-04  grad_norm 0.27  107,817 tok/s  peak
+12.84 GB  eta 177.6 min
+step   2690/11444  loss 3.6225  lr 5.41e-04  grad_norm 0.26  107,911 tok/s  peak
+12.84 GB  eta 177.2 min
+step   2700/11444  loss 3.5433  lr 5.41e-04  grad_norm 0.26  107,864 tok/s  peak
+12.84 GB  eta 177.1 min
+step   2710/11444  loss 3.5879  lr 5.40e-04  grad_norm 0.25  107,898 tok/s  peak
+12.84 GB  eta 176.8 min
+step   2720/11444  loss 3.5748  lr 5.40e-04  grad_norm 0.25  107,928 tok/s  peak
+12.84 GB  eta 176.6 min
+step   2730/11444  loss 3.5777  lr 5.39e-04  grad_norm 0.25  107,863 tok/s  peak
+12.84 GB  eta 176.5 min
+step   2740/11444  loss 3.5891  lr 5.39e-04  grad_norm 0.24  107,925 tok/s  peak
+12.84 GB  eta 176.2 min
+step   2750/11444  loss 3.5440  lr 5.38e-04  grad_norm 0.24  107,913 tok/s  peak
+12.84 GB  eta 176.0 min
+step   2760/11444  loss 3.5361  lr 5.38e-04  grad_norm 0.25  107,886 tok/s  peak
+12.84 GB  eta 175.8 min
+step   2770/11444  loss 3.6231  lr 5.37e-04  grad_norm 0.26  107,878 tok/s  peak
+12.84 GB  eta 175.6 min
+step   2780/11444  loss 3.5173  lr 5.37e-04  grad_norm 0.26  107,783 tok/s  peak
+12.84 GB  eta 175.6 min
+step   2790/11444  loss 3.5167  lr 5.36e-04  grad_norm 0.26  107,886 tok/s  peak
+12.84 GB  eta 175.2 min
+step   2800/11444  loss 3.5415  lr 5.36e-04  grad_norm 0.24  107,862 tok/s  peak
+12.84 GB  eta 175.0 min
+step   2810/11444  loss 3.5082  lr 5.35e-04  grad_norm 0.25  107,905 tok/s  peak
+12.84 GB  eta 174.8 min
+step   2820/11444  loss 3.4827  lr 5.35e-04  grad_norm 0.25  107,864 tok/s  peak
+12.84 GB  eta 174.6 min
+step   2830/11444  loss 3.5771  lr 5.34e-04  grad_norm 0.25  107,880 tok/s  peak
+12.84 GB  eta 174.4 min
+step   2840/11444  loss 3.5268  lr 5.34e-04  grad_norm 0.24  107,842 tok/s  peak
+12.84 GB  eta 174.3 min
+step   2850/11444  loss 3.5463  lr 5.33e-04  grad_norm 0.24  107,898 tok/s  peak
+12.84 GB  eta 174.0 min
+step   2860/11444  loss 3.5569  lr 5.33e-04  grad_norm 0.25  107,840 tok/s  peak
+12.84 GB  eta 173.9 min
+step   2870/11444  loss 3.5164  lr 5.32e-04  grad_norm 0.36  107,866 tok/s  peak
+12.84 GB  eta 173.6 min
+step   2880/11444  loss 3.5848  lr 5.32e-04  grad_norm 0.24  107,878 tok/s  peak
+12.84 GB  eta 173.4 min
+step   2890/11444  loss 3.5077  lr 5.31e-04  grad_norm 0.25  107,849 tok/s  peak
+12.84 GB  eta 173.2 min
+step   2900/11444  loss 3.5699  lr 5.31e-04  grad_norm 0.25  107,878 tok/s  peak
+12.84 GB  eta 173.0 min
+step   2910/11444  loss 3.5118  lr 5.30e-04  grad_norm 0.25  107,773 tok/s  peak
+12.84 GB  eta 173.0 min
+step   2920/11444  loss 3.5845  lr 5.30e-04  grad_norm 0.25  107,901 tok/s  peak
+12.84 GB  eta 172.6 min
+step   2930/11444  loss 3.5420  lr 5.29e-04  grad_norm 0.25  107,851 tok/s  peak
+12.84 GB  eta 172.4 min
+step   2940/11444  loss 3.4946  lr 5.29e-04  grad_norm 0.24  107,802 tok/s  peak
+12.84 GB  eta 172.3 min
+step   2950/11444  loss 3.5618  lr 5.28e-04  grad_norm 0.26  107,844 tok/s  peak
+12.84 GB  eta 172.0 min
+step   2960/11444  loss 3.5378  lr 5.28e-04  grad_norm 0.24  107,849 tok/s  peak
+12.84 GB  eta 171.8 min
+step   2970/11444  loss 3.4798  lr 5.27e-04  grad_norm 0.25  107,883 tok/s  peak
+12.84 GB  eta 171.6 min
+step   2980/11444  loss 3.5194  lr 5.27e-04  grad_norm 0.25  107,893 tok/s  peak
+12.84 GB  eta 171.4 min
+step   2990/11444  loss 3.5860  lr 5.26e-04  grad_norm 0.26  107,865 tok/s  peak
+12.84 GB  eta 171.2 min
+step   3000/11444  loss 3.5415  lr 5.25e-04  grad_norm 0.26  107,880 tok/s  peak
+12.84 GB  eta 171.0 min
+  eval step 3000: val_loss 3.4534  ppl 31.61
+step   3010/11444  loss 3.5415  lr 5.25e-04  grad_norm 0.25  107,871 tok/s  peak
+12.84 GB  eta 170.8 min
+step   3020/11444  loss 3.5402  lr 5.24e-04  grad_norm 0.24  107,908 tok/s  peak
+12.84 GB  eta 170.5 min
+step   3030/11444  loss 3.5264  lr 5.24e-04  grad_norm 0.24  107,880 tok/s  peak
+12.84 GB  eta 170.4 min
+step   3040/11444  loss 3.5264  lr 5.23e-04  grad_norm 0.26  107,877 tok/s  peak
+12.84 GB  eta 170.2 min
+step   3050/11444  loss 3.4887  lr 5.23e-04  grad_norm 0.25  107,851 tok/s  peak
+12.84 GB  eta 170.0 min
+step   3060/11444  loss 3.5690  lr 5.22e-04  grad_norm 0.25  107,854 tok/s  peak
+12.84 GB  eta 169.8 min
+step   3070/11444  loss 3.5027  lr 5.22e-04  grad_norm 0.24  107,846 tok/s  peak
+12.84 GB  eta 169.6 min
+step   3080/11444  loss 3.5123  lr 5.21e-04  grad_norm 0.27  107,818 tok/s  peak
+12.84 GB  eta 169.4 min
+step   3090/11444  loss 3.5785  lr 5.21e-04  grad_norm 0.26  107,878 tok/s  peak
+12.84 GB  eta 169.1 min
+step   3100/11444  loss 3.4985  lr 5.20e-04  grad_norm 0.26  107,818 tok/s  peak
+12.84 GB  eta 169.0 min
+step   3110/11444  loss 3.4971  lr 5.20e-04  grad_norm 0.24  107,929 tok/s  peak
+12.84 GB  eta 168.7 min
+step   3120/11444  loss 3.4160  lr 5.19e-04  grad_norm 0.25  107,860 tok/s  peak
+12.84 GB  eta 168.6 min
+step   3130/11444  loss 3.5193  lr 5.19e-04  grad_norm 0.24  107,886 tok/s  peak
+12.84 GB  eta 168.3 min
+step   3140/11444  loss 3.5121  lr 5.18e-04  grad_norm 0.25  107,815 tok/s  peak
+12.84 GB  eta 168.2 min
+step   3150/11444  loss 3.4801  lr 5.17e-04  grad_norm 0.25  107,713 tok/s  peak
+12.84 GB  eta 168.2 min
+step   3160/11444  loss 3.5495  lr 5.17e-04  grad_norm 0.24  107,805 tok/s  peak
+12.84 GB  eta 167.8 min
+step   3170/11444  loss 3.4995  lr 5.16e-04  grad_norm 0.25  107,842 tok/s  peak
+12.84 GB  eta 167.6 min
+step   3180/11444  loss 3.5205  lr 5.16e-04  grad_norm 0.24  107,867 tok/s  peak
+12.84 GB  eta 167.3 min
+step   3190/11444  loss 3.5029  lr 5.15e-04  grad_norm 0.27  107,876 tok/s  peak
+12.84 GB  eta 167.1 min
+step   3200/11444  loss 3.5241  lr 5.15e-04  grad_norm 0.24  107,842 tok/s  peak
+12.84 GB  eta 167.0 min
+step   3210/11444  loss 3.5010  lr 5.14e-04  grad_norm 0.24  107,873 tok/s  peak
+12.84 GB  eta 166.7 min
+step   3220/11444  loss 3.4780  lr 5.14e-04  grad_norm 0.24  107,895 tok/s  peak
+12.84 GB  eta 166.5 min
+step   3230/11444  loss 3.5594  lr 5.13e-04  grad_norm 0.25  107,876 tok/s  peak
+12.84 GB  eta 166.3 min
+step   3240/11444  loss 3.5479  lr 5.12e-04  grad_norm 0.25  107,892 tok/s  peak
+12.84 GB  eta 166.1 min
+step   3250/11444  loss 3.4754  lr 5.12e-04  grad_norm 0.24  107,852 tok/s  peak
+12.84 GB  eta 165.9 min
+step   3260/11444  loss 3.4494  lr 5.11e-04  grad_norm 0.27  107,874 tok/s  peak
+12.84 GB  eta 165.7 min
+step   3270/11444  loss 3.5023  lr 5.11e-04  grad_norm 0.24  107,871 tok/s  peak
+12.84 GB  eta 165.5 min
+step   3280/11444  loss 3.4604  lr 5.10e-04  grad_norm 0.25  107,848 tok/s  peak
+12.84 GB  eta 165.3 min
+step   3290/11444  loss 3.4144  lr 5.10e-04  grad_norm 0.25  107,891 tok/s  peak
+12.84 GB  eta 165.1 min
+step   3300/11444  loss 3.5542  lr 5.09e-04  grad_norm 0.24  107,838 tok/s  peak
+12.84 GB  eta 165.0 min
+step   3310/11444  loss 3.5071  lr 5.08e-04  grad_norm 0.25  107,898 tok/s  peak
+12.84 GB  eta 164.7 min
+step   3320/11444  loss 3.4866  lr 5.08e-04  grad_norm 0.25  107,832 tok/s  peak
+12.84 GB  eta 164.6 min
+step   3330/11444  loss 3.5315  lr 5.07e-04  grad_norm 0.25  107,726 tok/s  peak
+12.84 GB  eta 164.5 min
+step   3340/11444  loss 3.4562  lr 5.07e-04  grad_norm 0.25  107,812 tok/s  peak
+12.84 GB  eta 164.2 min
+step   3350/11444  loss 3.5476  lr 5.06e-04  grad_norm 0.25  107,891 tok/s  peak
+12.84 GB  eta 163.9 min
+step   3360/11444  loss 3.4881  lr 5.06e-04  grad_norm 0.25  107,890 tok/s  peak
+12.84 GB  eta 163.7 min
+step   3370/11444  loss 3.4704  lr 5.05e-04  grad_norm 0.25  107,888 tok/s  peak
+12.84 GB  eta 163.5 min
+step   3380/11444  loss 3.4482  lr 5.04e-04  grad_norm 0.25  107,867 tok/s  peak
+12.84 GB  eta 163.3 min
+step   3390/11444  loss 3.4990  lr 5.04e-04  grad_norm 0.25  107,865 tok/s  peak
+12.84 GB  eta 163.1 min
+step   3400/11444  loss 3.5282  lr 5.03e-04  grad_norm 0.26  107,858 tok/s  peak
+12.84 GB  eta 162.9 min
+step   3410/11444  loss 3.4494  lr 5.03e-04  grad_norm 0.24  107,906 tok/s  peak
+12.84 GB  eta 162.6 min
+step   3420/11444  loss 3.4724  lr 5.02e-04  grad_norm 0.24  107,846 tok/s  peak
+12.84 GB  eta 162.5 min
+step   3430/11444  loss 3.4907  lr 5.02e-04  grad_norm 0.25  107,874 tok/s  peak
+12.84 GB  eta 162.3 min
+step   3440/11444  loss 3.5828  lr 5.01e-04  grad_norm 0.27  107,851 tok/s  peak
+12.84 GB  eta 162.1 min
+step   3450/11444  loss 3.5107  lr 5.00e-04  grad_norm 0.25  107,905 tok/s  peak
+12.84 GB  eta 161.8 min
+step   3460/11444  loss 3.5551  lr 5.00e-04  grad_norm 0.25  107,914 tok/s  peak
+12.84 GB  eta 161.6 min
+step   3470/11444  loss 3.4408  lr 4.99e-04  grad_norm 0.25  107,869 tok/s  peak
+12.84 GB  eta 161.5 min
+step   3480/11444  loss 3.4641  lr 4.99e-04  grad_norm 0.24  107,898 tok/s  peak
+12.84 GB  eta 161.2 min
+step   3490/11444  loss 3.3991  lr 4.98e-04  grad_norm 0.25  107,899 tok/s  peak
+12.84 GB  eta 161.0 min
+step   3500/11444  loss 3.4563  lr 4.97e-04  grad_norm 0.24  107,844 tok/s  peak
+12.84 GB  eta 160.9 min
+  eval step 3500: val_loss 3.4074  ppl 30.19
+step   3510/11444  loss 3.5123  lr 4.97e-04  grad_norm 0.25  107,888 tok/s  peak
+12.84 GB  eta 160.6 min
+step   3520/11444  loss 3.5032  lr 4.96e-04  grad_norm 0.24  107,905 tok/s  peak
+12.84 GB  eta 160.4 min
+step   3530/11444  loss 3.4428  lr 4.96e-04  grad_norm 0.24  107,821 tok/s  peak
+12.84 GB  eta 160.3 min
+step   3540/11444  loss 3.4359  lr 4.95e-04  grad_norm 0.25  107,913 tok/s  peak
+12.84 GB  eta 160.0 min
+step   3550/11444  loss 3.4316  lr 4.94e-04  grad_norm 0.24  107,884 tok/s  peak
+12.84 GB  eta 159.8 min
+step   3560/11444  loss 3.4645  lr 4.94e-04  grad_norm 0.24  107,884 tok/s  peak
+12.84 GB  eta 159.6 min
+step   3570/11444  loss 3.4602  lr 4.93e-04  grad_norm 0.23  107,856 tok/s  peak
+12.84 GB  eta 159.5 min
+step   3580/11444  loss 3.5122  lr 4.93e-04  grad_norm 0.24  107,886 tok/s  peak
+12.84 GB  eta 159.2 min
+step   3590/11444  loss 3.4499  lr 4.92e-04  grad_norm 0.24  107,875 tok/s  peak
+12.84 GB  eta 159.0 min
+step   3600/11444  loss 3.4405  lr 4.91e-04  grad_norm 0.25  107,946 tok/s  peak
+12.84 GB  eta 158.7 min
+step   3610/11444  loss 3.4778  lr 4.91e-04  grad_norm 0.24  107,916 tok/s  peak
+12.84 GB  eta 158.6 min
+step   3620/11444  loss 3.4588  lr 4.90e-04  grad_norm 0.25  107,887 tok/s  peak
+12.84 GB  eta 158.4 min
+step   3630/11444  loss 3.4086  lr 4.90e-04  grad_norm 0.24  107,849 tok/s  peak
+12.84 GB  eta 158.3 min
+step   3640/11444  loss 3.4954  lr 4.89e-04  grad_norm 0.25  107,893 tok/s  peak
+12.84 GB  eta 158.0 min
+step   3650/11444  loss 3.4792  lr 4.88e-04  grad_norm 0.24  107,897 tok/s  peak
+12.84 GB  eta 157.8 min
+step   3660/11444  loss 3.4233  lr 4.88e-04  grad_norm 0.25  107,938 tok/s  peak
+12.84 GB  eta 157.5 min
+step   3670/11444  loss 3.4649  lr 4.87e-04  grad_norm 0.25  107,849 tok/s  peak
+12.84 GB  eta 157.4 min
+step   3680/11444  loss 3.3854  lr 4.86e-04  grad_norm 0.23  107,902 tok/s  peak
+12.84 GB  eta 157.2 min
+step   3690/11444  loss 3.4951  lr 4.86e-04  grad_norm 0.24  107,846 tok/s  peak
+12.84 GB  eta 157.0 min
+step   3700/11444  loss 3.5008  lr 4.85e-04  grad_norm 0.25  107,903 tok/s  peak
+12.84 GB  eta 156.8 min
+step   3710/11444  loss 3.4563  lr 4.85e-04  grad_norm 0.25  107,876 tok/s  peak
+12.84 GB  eta 156.6 min
+step   3720/11444  loss 3.4417  lr 4.84e-04  grad_norm 0.24  107,952 tok/s  peak
+12.84 GB  eta 156.3 min
+step   3730/11444  loss 3.4340  lr 4.83e-04  grad_norm 0.24  107,881 tok/s  peak
+12.84 GB  eta 156.2 min
+step   3740/11444  loss 3.4264  lr 4.83e-04  grad_norm 0.24  107,915 tok/s  peak
+12.84 GB  eta 155.9 min
+step   3750/11444  loss 3.4681  lr 4.82e-04  grad_norm 0.24  107,818 tok/s  peak
+12.84 GB  eta 155.9 min
+step   3760/11444  loss 3.4879  lr 4.81e-04  grad_norm 0.25  107,886 tok/s  peak
+12.84 GB  eta 155.6 min
+step   3770/11444  loss 3.4695  lr 4.81e-04  grad_norm 0.24  107,852 tok/s  peak
+12.84 GB  eta 155.4 min
+step   3780/11444  loss 3.4032  lr 4.80e-04  grad_norm 0.24  107,935 tok/s  peak
+12.84 GB  eta 155.1 min
+step   3790/11444  loss 3.4015  lr 4.80e-04  grad_norm 0.24  107,891 tok/s  peak
+12.84 GB  eta 155.0 min
+step   3800/11444  loss 3.4240  lr 4.79e-04  grad_norm 0.25  107,906 tok/s  peak
+12.84 GB  eta 154.7 min
+step   3810/11444  loss 3.4519  lr 4.78e-04  grad_norm 0.24  107,873 tok/s  peak
+12.84 GB  eta 154.6 min
+step   3820/11444  loss 3.4299  lr 4.78e-04  grad_norm 0.24  107,905 tok/s  peak
+12.84 GB  eta 154.3 min
+step   3830/11444  loss 3.4449  lr 4.77e-04  grad_norm 0.25  107,898 tok/s  peak
+12.84 GB  eta 154.1 min
+step   3840/11444  loss 3.4297  lr 4.76e-04  grad_norm 0.25  107,893 tok/s  peak
+12.84 GB  eta 153.9 min
+step   3850/11444  loss 3.4620  lr 4.76e-04  grad_norm 0.25  107,902 tok/s  peak
+12.84 GB  eta 153.7 min
+step   3860/11444  loss 3.4377  lr 4.75e-04  grad_norm 0.24  107,854 tok/s  peak
+12.84 GB  eta 153.6 min
+step   3870/11444  loss 3.4418  lr 4.74e-04  grad_norm 0.24  107,919 tok/s  peak
+12.84 GB  eta 153.3 min
+step   3880/11444  loss 3.4665  lr 4.74e-04  grad_norm 0.24  107,874 tok/s  peak
+12.84 GB  eta 153.2 min
+step   3890/11444  loss 3.4509  lr 4.73e-04  grad_norm 0.25  107,871 tok/s  peak
+12.84 GB  eta 153.0 min
+step   3900/11444  loss 3.4142  lr 4.72e-04  grad_norm 0.24  107,854 tok/s  peak
+12.84 GB  eta 152.8 min
+step   3910/11444  loss 3.4378  lr 4.72e-04  grad_norm 0.25  107,864 tok/s  peak
+12.84 GB  eta 152.6 min
+step   3920/11444  loss 3.4339  lr 4.71e-04  grad_norm 0.26  107,829 tok/s  peak
+12.84 GB  eta 152.4 min
+step   3930/11444  loss 3.4567  lr 4.71e-04  grad_norm 0.26  107,889 tok/s  peak
+12.84 GB  eta 152.1 min
+step   3940/11444  loss 3.4423  lr 4.70e-04  grad_norm 0.24  107,899 tok/s  peak
+12.84 GB  eta 151.9 min
+step   3950/11444  loss 3.4555  lr 4.69e-04  grad_norm 0.24  107,876 tok/s  peak
+12.84 GB  eta 151.7 min
+step   3960/11444  loss 3.4599  lr 4.69e-04  grad_norm 0.24  107,830 tok/s  peak
+12.84 GB  eta 151.6 min
+step   3970/11444  loss 3.4474  lr 4.68e-04  grad_norm 0.23  107,893 tok/s  peak
+12.84 GB  eta 151.3 min
+step   3980/11444  loss 3.4499  lr 4.67e-04  grad_norm 0.25  107,892 tok/s  peak
+12.84 GB  eta 151.1 min
+step   3990/11444  loss 3.4061  lr 4.67e-04  grad_norm 0.24  107,860 tok/s  peak
+12.84 GB  eta 150.9 min
+step   4000/11444  loss 3.4364  lr 4.66e-04  grad_norm 0.24  107,876 tok/s  peak
+12.84 GB  eta 150.7 min
+  eval step 4000: val_loss 3.3770  ppl 29.28
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.86it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.85it/s]
+step   4010/11444  loss 3.3585  lr 4.65e-04  grad_norm 0.25  102,610 tok/s  peak
+12.84 GB  eta 158.2 min
+step   4020/11444  loss 3.4795  lr 4.65e-04  grad_norm 0.23  102,448 tok/s  peak
+12.84 GB  eta 158.3 min
+step   4030/11444  loss 3.3929  lr 4.64e-04  grad_norm 0.24  102,441 tok/s  peak
+12.84 GB  eta 158.1 min
+step   4040/11444  loss 3.3774  lr 4.63e-04  grad_norm 0.25  102,443 tok/s  peak
+12.84 GB  eta 157.9 min
+step   4050/11444  loss 3.4152  lr 4.63e-04  grad_norm 0.24  102,430 tok/s  peak
+12.84 GB  eta 157.7 min
+step   4060/11444  loss 3.4065  lr 4.62e-04  grad_norm 0.23  102,476 tok/s  peak
+12.84 GB  eta 157.4 min
+step   4070/11444  loss 3.4551  lr 4.61e-04  grad_norm 0.24  102,434 tok/s  peak
+12.84 GB  eta 157.2 min
+step   4080/11444  loss 3.3513  lr 4.61e-04  grad_norm 0.24  102,418 tok/s  peak
+12.84 GB  eta 157.1 min
+step   4090/11444  loss 3.3735  lr 4.60e-04  grad_norm 0.24  102,358 tok/s  peak
+12.84 GB  eta 156.9 min
+step   4100/11444  loss 3.5007  lr 4.59e-04  grad_norm 0.25  102,423 tok/s  peak
+12.84 GB  eta 156.6 min
+step   4110/11444  loss 3.4936  lr 4.59e-04  grad_norm 0.25  102,425 tok/s  peak
+12.84 GB  eta 156.4 min
+step   4120/11444  loss 3.4299  lr 4.58e-04  grad_norm 0.24  102,519 tok/s  peak
+12.84 GB  eta 156.0 min
+step   4130/11444  loss 3.4148  lr 4.57e-04  grad_norm 0.24  102,455 tok/s  peak
+12.84 GB  eta 155.9 min
+step   4140/11444  loss 3.4030  lr 4.57e-04  grad_norm 0.24  102,503 tok/s  peak
+12.84 GB  eta 155.6 min
+step   4150/11444  loss 3.3804  lr 4.56e-04  grad_norm 0.25  102,552 tok/s  peak
+12.84 GB  eta 155.4 min
+step   4160/11444  loss 3.4652  lr 4.55e-04  grad_norm 0.24  102,450 tok/s  peak
+12.84 GB  eta 155.3 min
+step   4170/11444  loss 3.4953  lr 4.55e-04  grad_norm 0.24  102,439 tok/s  peak
+12.84 GB  eta 155.1 min
+step   4180/11444  loss 3.4429  lr 4.54e-04  grad_norm 0.24  102,449 tok/s  peak
+12.84 GB  eta 154.9 min
+step   4190/11444  loss 3.4453  lr 4.53e-04  grad_norm 0.25  102,510 tok/s  peak
+12.84 GB  eta 154.6 min
+step   4200/11444  loss 3.3887  lr 4.53e-04  grad_norm 0.24  102,451 tok/s  peak
+12.84 GB  eta 154.4 min
+step   4210/11444  loss 3.3979  lr 4.52e-04  grad_norm 0.25  102,439 tok/s  peak
+12.84 GB  eta 154.2 min
+step   4220/11444  loss 3.3982  lr 4.51e-04  grad_norm 0.25  102,453 tok/s  peak
+12.84 GB  eta 154.0 min
+step   4230/11444  loss 3.4535  lr 4.51e-04  grad_norm 0.25  102,443 tok/s  peak
+12.84 GB  eta 153.8 min
+step   4240/11444  loss 3.4040  lr 4.50e-04  grad_norm 0.24  102,450 tok/s  peak
+12.84 GB  eta 153.6 min
+step   4250/11444  loss 3.4185  lr 4.49e-04  grad_norm 0.23  102,451 tok/s  peak
+12.84 GB  eta 153.4 min
+step   4260/11444  loss 3.4401  lr 4.49e-04  grad_norm 0.25  102,435 tok/s  peak
+12.84 GB  eta 153.2 min
+step   4270/11444  loss 3.4707  lr 4.48e-04  grad_norm 0.23  102,419 tok/s  peak
+12.84 GB  eta 153.0 min
+step   4280/11444  loss 3.4175  lr 4.47e-04  grad_norm 0.25  102,497 tok/s  peak
+12.84 GB  eta 152.7 min
+step   4290/11444  loss 3.3937  lr 4.46e-04  grad_norm 0.25  102,438 tok/s  peak
+12.84 GB  eta 152.5 min
+step   4300/11444  loss 3.3656  lr 4.46e-04  grad_norm 0.24  102,483 tok/s  peak
+12.84 GB  eta 152.3 min
+step   4310/11444  loss 3.3952  lr 4.45e-04  grad_norm 0.24  102,472 tok/s  peak
+12.84 GB  eta 152.1 min
+step   4320/11444  loss 3.4278  lr 4.44e-04  grad_norm 0.25  102,505 tok/s  peak
+12.84 GB  eta 151.8 min
+step   4330/11444  loss 3.4057  lr 4.44e-04  grad_norm 0.24  102,460 tok/s  peak
+12.84 GB  eta 151.7 min
+step   4340/11444  loss 3.4323  lr 4.43e-04  grad_norm 0.24  102,442 tok/s  peak
+12.84 GB  eta 151.5 min
+step   4350/11444  loss 3.4436  lr 4.42e-04  grad_norm 0.24  102,467 tok/s  peak
+12.84 GB  eta 151.2 min
+step   4360/11444  loss 3.4531  lr 4.42e-04  grad_norm 0.24  102,472 tok/s  peak
+12.84 GB  eta 151.0 min
+step   4370/11444  loss 3.4188  lr 4.41e-04  grad_norm 0.24  102,408 tok/s  peak
+12.84 GB  eta 150.9 min
+step   4380/11444  loss 3.3910  lr 4.40e-04  grad_norm 0.24  102,442 tok/s  peak
+12.84 GB  eta 150.6 min
+step   4390/11444  loss 3.4612  lr 4.40e-04  grad_norm 0.25  102,451 tok/s  peak
+12.84 GB  eta 150.4 min
+step   4400/11444  loss 3.3972  lr 4.39e-04  grad_norm 0.24  102,462 tok/s  peak
+12.84 GB  eta 150.2 min
+step   4410/11444  loss 3.4113  lr 4.38e-04  grad_norm 0.25  102,441 tok/s  peak
+12.84 GB  eta 150.0 min
+step   4420/11444  loss 3.4486  lr 4.37e-04  grad_norm 0.23  102,446 tok/s  peak
+12.84 GB  eta 149.8 min
+step   4430/11444  loss 3.4047  lr 4.37e-04  grad_norm 0.25  102,449 tok/s  peak
+12.84 GB  eta 149.5 min
+step   4440/11444  loss 3.3624  lr 4.36e-04  grad_norm 0.24  102,477 tok/s  peak
+12.84 GB  eta 149.3 min
+step   4450/11444  loss 3.4473  lr 4.35e-04  grad_norm 0.24  102,437 tok/s  peak
+12.84 GB  eta 149.1 min
+step   4460/11444  loss 3.4191  lr 4.35e-04  grad_norm 0.24  102,402 tok/s  peak
+12.84 GB  eta 149.0 min
+step   4470/11444  loss 3.2834  lr 4.34e-04  grad_norm 0.23  102,464 tok/s  peak
+12.84 GB  eta 148.7 min
+step   4480/11444  loss 3.4556  lr 4.33e-04  grad_norm 0.24  102,446 tok/s  peak
+12.84 GB  eta 148.5 min
+step   4490/11444  loss 3.3092  lr 4.33e-04  grad_norm 0.26  102,423 tok/s  peak
+12.84 GB  eta 148.3 min
+step   4500/11444  loss 3.3849  lr 4.32e-04  grad_norm 0.24  102,446 tok/s  peak
+12.84 GB  eta 148.1 min
+  eval step 4500: val_loss 3.3486  ppl 28.46
+step   4510/11444  loss 3.4513  lr 4.31e-04  grad_norm 0.24  107,832 tok/s  peak
+12.84 GB  eta 140.5 min
+step   4520/11444  loss 3.3755  lr 4.30e-04  grad_norm 0.24  107,799 tok/s  peak
+12.84 GB  eta 140.3 min
+step   4530/11444  loss 3.3880  lr 4.30e-04  grad_norm 0.25  107,887 tok/s  peak
+12.84 GB  eta 140.0 min
+step   4540/11444  loss 3.4252  lr 4.29e-04  grad_norm 0.24  107,888 tok/s  peak
+12.84 GB  eta 139.8 min
+step   4550/11444  loss 3.4528  lr 4.28e-04  grad_norm 0.24  107,888 tok/s  peak
+12.84 GB  eta 139.6 min
+step   4560/11444  loss 3.4179  lr 4.28e-04  grad_norm 0.24  107,833 tok/s  peak
+12.84 GB  eta 139.4 min
+step   4570/11444  loss 3.3752  lr 4.27e-04  grad_norm 0.26  107,818 tok/s  peak
+12.84 GB  eta 139.3 min
+step   4580/11444  loss 3.3074  lr 4.26e-04  grad_norm 0.24  107,878 tok/s  peak
+12.84 GB  eta 139.0 min
+step   4590/11444  loss 3.3827  lr 4.25e-04  grad_norm 0.24  107,840 tok/s  peak
+12.84 GB  eta 138.8 min
+step   4600/11444  loss 3.3890  lr 4.25e-04  grad_norm 0.23  107,859 tok/s  peak
+12.84 GB  eta 138.6 min
+step   4610/11444  loss 3.4372  lr 4.24e-04  grad_norm 0.25  107,822 tok/s  peak
+12.84 GB  eta 138.4 min
+step   4620/11444  loss 3.4744  lr 4.23e-04  grad_norm 0.24  107,836 tok/s  peak
+12.84 GB  eta 138.2 min
+step   4630/11444  loss 3.3574  lr 4.23e-04  grad_norm 0.23  107,851 tok/s  peak
+12.84 GB  eta 138.0 min
+step   4640/11444  loss 3.4097  lr 4.22e-04  grad_norm 0.24  107,869 tok/s  peak
+12.84 GB  eta 137.8 min
+step   4650/11444  loss 3.4129  lr 4.21e-04  grad_norm 0.24  107,858 tok/s  peak
+12.84 GB  eta 137.6 min
+step   4660/11444  loss 3.3864  lr 4.20e-04  grad_norm 0.25  107,899 tok/s  peak
+12.84 GB  eta 137.3 min
+step   4670/11444  loss 3.4011  lr 4.20e-04  grad_norm 0.24  107,824 tok/s  peak
+12.84 GB  eta 137.2 min
+step   4680/11444  loss 3.4003  lr 4.19e-04  grad_norm 0.25  107,874 tok/s  peak
+12.84 GB  eta 137.0 min
+step   4690/11444  loss 3.3875  lr 4.18e-04  grad_norm 0.24  107,854 tok/s  peak
+12.84 GB  eta 136.8 min
+step   4700/11444  loss 3.3905  lr 4.18e-04  grad_norm 0.24  107,852 tok/s  peak
+12.84 GB  eta 136.6 min
+step   4710/11444  loss 3.4053  lr 4.17e-04  grad_norm 0.24  107,866 tok/s  peak
+12.84 GB  eta 136.4 min
+step   4720/11444  loss 3.4456  lr 4.16e-04  grad_norm 0.24  107,787 tok/s  peak
+12.84 GB  eta 136.3 min
+step   4730/11444  loss 3.3130  lr 4.15e-04  grad_norm 0.23  107,836 tok/s  peak
+12.84 GB  eta 136.0 min
+step   4740/11444  loss 3.4311  lr 4.15e-04  grad_norm 0.26  107,773 tok/s  peak
+12.84 GB  eta 135.9 min
+step   4750/11444  loss 3.3700  lr 4.14e-04  grad_norm 0.25  107,862 tok/s  peak
+12.84 GB  eta 135.6 min
+step   4760/11444  loss 3.3971  lr 4.13e-04  grad_norm 0.25  107,876 tok/s  peak
+12.84 GB  eta 135.3 min
+step   4770/11444  loss 3.3914  lr 4.13e-04  grad_norm 0.24  107,820 tok/s  peak
+12.84 GB  eta 135.2 min
+step   4780/11444  loss 3.2957  lr 4.12e-04  grad_norm 0.24  107,911 tok/s  peak
+12.84 GB  eta 134.9 min
+step   4790/11444  loss 3.3302  lr 4.11e-04  grad_norm 0.24  107,857 tok/s  peak
+12.84 GB  eta 134.8 min
+step   4800/11444  loss 3.3678  lr 4.10e-04  grad_norm 0.24  107,860 tok/s  peak
+12.84 GB  eta 134.5 min
+step   4810/11444  loss 3.4060  lr 4.10e-04  grad_norm 0.24  107,849 tok/s  peak
+12.84 GB  eta 134.4 min
+step   4820/11444  loss 3.3215  lr 4.09e-04  grad_norm 0.24  107,891 tok/s  peak
+12.84 GB  eta 134.1 min
+step   4830/11444  loss 3.4326  lr 4.08e-04  grad_norm 0.24  107,870 tok/s  peak
+12.84 GB  eta 133.9 min
+step   4840/11444  loss 3.4179  lr 4.07e-04  grad_norm 0.24  107,830 tok/s  peak
+12.84 GB  eta 133.8 min
+step   4850/11444  loss 3.4054  lr 4.07e-04  grad_norm 0.23  107,885 tok/s  peak
+12.84 GB  eta 133.5 min
+step   4860/11444  loss 3.3445  lr 4.06e-04  grad_norm 0.23  107,846 tok/s  peak
+12.84 GB  eta 133.3 min
+step   4870/11444  loss 3.3807  lr 4.05e-04  grad_norm 0.24  107,890 tok/s  peak
+12.84 GB  eta 133.1 min
+step   4880/11444  loss 3.3762  lr 4.05e-04  grad_norm 0.24  107,858 tok/s  peak
+12.84 GB  eta 132.9 min
+step   4890/11444  loss 3.4307  lr 4.04e-04  grad_norm 0.24  107,856 tok/s  peak
+12.84 GB  eta 132.7 min
+step   4900/11444  loss 3.4246  lr 4.03e-04  grad_norm 0.24  107,838 tok/s  peak
+12.84 GB  eta 132.5 min
+step   4910/11444  loss 3.3715  lr 4.02e-04  grad_norm 0.24  107,772 tok/s  peak
+12.84 GB  eta 132.4 min
+step   4920/11444  loss 3.3911  lr 4.02e-04  grad_norm 0.23  107,815 tok/s  peak
+12.84 GB  eta 132.2 min
+step   4930/11444  loss 3.3708  lr 4.01e-04  grad_norm 0.24  107,826 tok/s  peak
+12.84 GB  eta 132.0 min
+step   4940/11444  loss 3.3147  lr 4.00e-04  grad_norm 0.25  107,833 tok/s  peak
+12.84 GB  eta 131.7 min
+step   4950/11444  loss 3.3716  lr 3.99e-04  grad_norm 0.25  107,808 tok/s  peak
+12.84 GB  eta 131.6 min
+step   4960/11444  loss 3.3704  lr 3.99e-04  grad_norm 0.24  107,879 tok/s  peak
+12.84 GB  eta 131.3 min
+step   4970/11444  loss 3.3259  lr 3.98e-04  grad_norm 0.24  107,889 tok/s  peak
+12.84 GB  eta 131.1 min
+step   4980/11444  loss 3.4109  lr 3.97e-04  grad_norm 0.25  107,870 tok/s  peak
+12.84 GB  eta 130.9 min
+step   4990/11444  loss 3.3588  lr 3.96e-04  grad_norm 0.24  107,867 tok/s  peak
+12.84 GB  eta 130.7 min
+step   5000/11444  loss 3.4315  lr 3.96e-04  grad_norm 0.25  107,846 tok/s  peak
+12.84 GB  eta 130.5 min
+  eval step 5000: val_loss 3.3189  ppl 27.63
+step   5010/11444  loss 3.3850  lr 3.95e-04  grad_norm 0.24  107,847 tok/s  peak
+12.84 GB  eta 130.3 min
+step   5020/11444  loss 3.3784  lr 3.94e-04  grad_norm 0.24  107,895 tok/s  peak
+12.84 GB  eta 130.0 min
+step   5030/11444  loss 3.3226  lr 3.93e-04  grad_norm 0.24  107,759 tok/s  peak
+12.84 GB  eta 130.0 min
+step   5040/11444  loss 3.3097  lr 3.93e-04  grad_norm 0.23  107,850 tok/s  peak
+12.84 GB  eta 129.7 min
+step   5050/11444  loss 3.3700  lr 3.92e-04  grad_norm 0.25  107,877 tok/s  peak
+12.84 GB  eta 129.5 min
+step   5060/11444  loss 3.3066  lr 3.91e-04  grad_norm 0.24  107,873 tok/s  peak
+12.84 GB  eta 129.3 min
+step   5070/11444  loss 3.3582  lr 3.91e-04  grad_norm 0.24  107,904 tok/s  peak
+12.84 GB  eta 129.0 min
+step   5080/11444  loss 3.3464  lr 3.90e-04  grad_norm 0.24  107,902 tok/s  peak
+12.84 GB  eta 128.8 min
+step   5090/11444  loss 3.3614  lr 3.89e-04  grad_norm 0.23  107,891 tok/s  peak
+12.84 GB  eta 128.6 min
+step   5100/11444  loss 3.3473  lr 3.88e-04  grad_norm 0.25  107,827 tok/s  peak
+12.84 GB  eta 128.5 min
+step   5110/11444  loss 3.3522  lr 3.88e-04  grad_norm 0.24  107,922 tok/s  peak
+12.84 GB  eta 128.2 min
+step   5120/11444  loss 3.3041  lr 3.87e-04  grad_norm 0.24  107,890 tok/s  peak
+12.84 GB  eta 128.0 min
+step   5130/11444  loss 3.3340  lr 3.86e-04  grad_norm 0.25  107,850 tok/s  peak
+12.84 GB  eta 127.9 min
+step   5140/11444  loss 3.3453  lr 3.85e-04  grad_norm 0.24  107,900 tok/s  peak
+12.84 GB  eta 127.6 min
+step   5150/11444  loss 3.3999  lr 3.85e-04  grad_norm 0.24  107,834 tok/s  peak
+12.84 GB  eta 127.5 min
+step   5160/11444  loss 3.4090  lr 3.84e-04  grad_norm 0.25  107,875 tok/s  peak
+12.84 GB  eta 127.2 min
+step   5170/11444  loss 3.3186  lr 3.83e-04  grad_norm 0.24  107,891 tok/s  peak
+12.84 GB  eta 127.0 min
+step   5180/11444  loss 3.4084  lr 3.82e-04  grad_norm 0.24  107,887 tok/s  peak
+12.84 GB  eta 126.8 min
+step   5190/11444  loss 3.3812  lr 3.82e-04  grad_norm 0.25  107,878 tok/s  peak
+12.84 GB  eta 126.6 min
+step   5200/11444  loss 3.3754  lr 3.81e-04  grad_norm 0.24  107,856 tok/s  peak
+12.84 GB  eta 126.4 min
+step   5210/11444  loss 3.3728  lr 3.80e-04  grad_norm 0.24  107,896 tok/s  peak
+12.84 GB  eta 126.2 min
+step   5220/11444  loss 3.3112  lr 3.79e-04  grad_norm 0.24  107,893 tok/s  peak
+12.84 GB  eta 126.0 min
+step   5230/11444  loss 3.3346  lr 3.79e-04  grad_norm 0.24  107,887 tok/s  peak
+12.84 GB  eta 125.8 min
+step   5240/11444  loss 3.3352  lr 3.78e-04  grad_norm 0.24  107,822 tok/s  peak
+12.84 GB  eta 125.7 min
+step   5250/11444  loss 3.3906  lr 3.77e-04  grad_norm 0.24  107,869 tok/s  peak
+12.84 GB  eta 125.4 min
+step   5260/11444  loss 3.3200  lr 3.76e-04  grad_norm 0.25  107,870 tok/s  peak
+12.84 GB  eta 125.2 min
+step   5270/11444  loss 3.2833  lr 3.76e-04  grad_norm 0.24  107,870 tok/s  peak
+12.84 GB  eta 125.0 min
+step   5280/11444  loss 3.3673  lr 3.75e-04  grad_norm 0.24  107,947 tok/s  peak
+12.84 GB  eta 124.7 min
+step   5290/11444  loss 3.3773  lr 3.74e-04  grad_norm 0.24  107,829 tok/s  peak
+12.84 GB  eta 124.7 min
+step   5300/11444  loss 3.3204  lr 3.73e-04  grad_norm 0.25  107,871 tok/s  peak
+12.84 GB  eta 124.4 min
+step   5310/11444  loss 3.4619  lr 3.73e-04  grad_norm 0.25  107,903 tok/s  peak
+12.84 GB  eta 124.2 min
+step   5320/11444  loss 3.3273  lr 3.72e-04  grad_norm 0.25  107,779 tok/s  peak
+12.84 GB  eta 124.1 min
+step   5330/11444  loss 3.3373  lr 3.71e-04  grad_norm 0.24  107,921 tok/s  peak
+12.84 GB  eta 123.7 min
+step   5340/11444  loss 3.4172  lr 3.70e-04  grad_norm 0.24  107,866 tok/s  peak
+12.84 GB  eta 123.6 min
+step   5350/11444  loss 3.4238  lr 3.70e-04  grad_norm 0.25  107,921 tok/s  peak
+12.84 GB  eta 123.3 min
+step   5360/11444  loss 3.3821  lr 3.69e-04  grad_norm 0.24  107,832 tok/s  peak
+12.84 GB  eta 123.2 min
+step   5370/11444  loss 3.3072  lr 3.68e-04  grad_norm 0.24  107,895 tok/s  peak
+12.84 GB  eta 123.0 min
+step   5380/11444  loss 3.3736  lr 3.67e-04  grad_norm 0.25  107,870 tok/s  peak
+12.84 GB  eta 122.8 min
+step   5390/11444  loss 3.3866  lr 3.67e-04  grad_norm 0.24  107,901 tok/s  peak
+12.84 GB  eta 122.5 min
+step   5400/11444  loss 3.3142  lr 3.66e-04  grad_norm 0.26  107,899 tok/s  peak
+12.84 GB  eta 122.3 min
+step   5410/11444  loss 3.3167  lr 3.65e-04  grad_norm 0.24  107,874 tok/s  peak
+12.84 GB  eta 122.2 min
+step   5420/11444  loss 3.3029  lr 3.64e-04  grad_norm 0.24  107,872 tok/s  peak
+12.84 GB  eta 122.0 min
+step   5430/11444  loss 3.3395  lr 3.64e-04  grad_norm 0.24  107,803 tok/s  peak
+12.84 GB  eta 121.8 min
+step   5440/11444  loss 3.3656  lr 3.63e-04  grad_norm 0.25  107,829 tok/s  peak
+12.84 GB  eta 121.6 min
+step   5450/11444  loss 3.3147  lr 3.62e-04  grad_norm 0.26  107,899 tok/s  peak
+12.84 GB  eta 121.3 min
+step   5460/11444  loss 3.3118  lr 3.61e-04  grad_norm 0.24  107,874 tok/s  peak
+12.84 GB  eta 121.2 min
+step   5470/11444  loss 3.3631  lr 3.61e-04  grad_norm 0.25  107,875 tok/s  peak
+12.84 GB  eta 121.0 min
+step   5480/11444  loss 3.3954  lr 3.60e-04  grad_norm 0.27  107,876 tok/s  peak
+12.84 GB  eta 120.8 min
+step   5490/11444  loss 3.3207  lr 3.59e-04  grad_norm 0.24  107,875 tok/s  peak
+12.84 GB  eta 120.6 min
+step   5500/11444  loss 3.4196  lr 3.58e-04  grad_norm 0.24  107,885 tok/s  peak
+12.84 GB  eta 120.3 min
+  eval step 5500: val_loss 3.2941  ppl 26.95
+step   5510/11444  loss 3.3989  lr 3.58e-04  grad_norm 0.24  107,885 tok/s  peak
+12.84 GB  eta 120.1 min
+step   5520/11444  loss 3.3180  lr 3.57e-04  grad_norm 0.25  107,800 tok/s  peak
+12.84 GB  eta 120.0 min
+step   5530/11444  loss 3.2792  lr 3.56e-04  grad_norm 0.25  107,870 tok/s  peak
+12.84 GB  eta 119.7 min
+step   5540/11444  loss 3.3823  lr 3.55e-04  grad_norm 0.25  107,847 tok/s  peak
+12.84 GB  eta 119.6 min
+step   5550/11444  loss 3.3257  lr 3.54e-04  grad_norm 0.25  107,917 tok/s  peak
+12.84 GB  eta 119.3 min
+step   5560/11444  loss 3.3408  lr 3.54e-04  grad_norm 0.24  107,775 tok/s  peak
+12.84 GB  eta 119.2 min
+step   5570/11444  loss 3.3993  lr 3.53e-04  grad_norm 0.24  107,889 tok/s  peak
+12.84 GB  eta 118.9 min
+step   5580/11444  loss 3.2957  lr 3.52e-04  grad_norm 0.24  107,894 tok/s  peak
+12.84 GB  eta 118.7 min
+step   5590/11444  loss 3.3427  lr 3.51e-04  grad_norm 0.23  107,893 tok/s  peak
+12.84 GB  eta 118.5 min
+step   5600/11444  loss 3.2697  lr 3.51e-04  grad_norm 0.25  107,908 tok/s  peak
+12.84 GB  eta 118.3 min
+step   5610/11444  loss 3.3898  lr 3.50e-04  grad_norm 0.25  107,884 tok/s  peak
+12.84 GB  eta 118.1 min
+step   5620/11444  loss 3.2811  lr 3.49e-04  grad_norm 0.25  107,871 tok/s  peak
+12.84 GB  eta 117.9 min
+step   5630/11444  loss 3.3252  lr 3.48e-04  grad_norm 0.24  107,901 tok/s  peak
+12.84 GB  eta 117.7 min
+step   5640/11444  loss 3.3478  lr 3.48e-04  grad_norm 0.24  107,848 tok/s  peak
+12.84 GB  eta 117.5 min
+step   5650/11444  loss 3.3648  lr 3.47e-04  grad_norm 0.24  107,853 tok/s  peak
+12.84 GB  eta 117.3 min
+step   5660/11444  loss 3.2612  lr 3.46e-04  grad_norm 0.24  107,868 tok/s  peak
+12.84 GB  eta 117.1 min
+step   5670/11444  loss 3.3433  lr 3.45e-04  grad_norm 0.24  107,863 tok/s  peak
+12.84 GB  eta 116.9 min
+step   5680/11444  loss 3.3313  lr 3.45e-04  grad_norm 0.25  107,864 tok/s  peak
+12.84 GB  eta 116.7 min
+step   5690/11444  loss 3.3335  lr 3.44e-04  grad_norm 0.24  107,873 tok/s  peak
+12.84 GB  eta 116.5 min
+step   5700/11444  loss 3.3995  lr 3.43e-04  grad_norm 0.25  107,874 tok/s  peak
+12.84 GB  eta 116.3 min
+step   5710/11444  loss 3.3458  lr 3.42e-04  grad_norm 0.25  107,837 tok/s  peak
+12.84 GB  eta 116.1 min
+step   5720/11444  loss 3.3309  lr 3.42e-04  grad_norm 0.24  107,835 tok/s  peak
+12.84 GB  eta 115.9 min
+step   5730/11444  loss 3.3649  lr 3.41e-04  grad_norm 0.25  107,881 tok/s  peak
+12.84 GB  eta 115.7 min
+step   5740/11444  loss 3.3368  lr 3.40e-04  grad_norm 0.24  107,831 tok/s  peak
+12.84 GB  eta 115.5 min
+step   5750/11444  loss 3.4146  lr 3.39e-04  grad_norm 0.24  107,849 tok/s  peak
+12.84 GB  eta 115.3 min
+step   5760/11444  loss 3.2479  lr 3.39e-04  grad_norm 0.24  107,853 tok/s  peak
+12.84 GB  eta 115.1 min
+step   5770/11444  loss 3.3523  lr 3.38e-04  grad_norm 0.24  107,900 tok/s  peak
+12.84 GB  eta 114.9 min
+step   5780/11444  loss 3.3397  lr 3.37e-04  grad_norm 0.24  107,887 tok/s  peak
+12.84 GB  eta 114.7 min
+step   5790/11444  loss 3.3531  lr 3.36e-04  grad_norm 0.24  107,858 tok/s  peak
+12.84 GB  eta 114.5 min
+step   5800/11444  loss 3.3395  lr 3.35e-04  grad_norm 0.25  107,890 tok/s  peak
+12.84 GB  eta 114.3 min
+step   5810/11444  loss 3.3282  lr 3.35e-04  grad_norm 0.25  107,756 tok/s  peak
+12.84 GB  eta 114.2 min
+step   5820/11444  loss 3.3984  lr 3.34e-04  grad_norm 0.25  107,874 tok/s  peak
+12.84 GB  eta 113.9 min
+step   5830/11444  loss 3.3234  lr 3.33e-04  grad_norm 0.24  107,947 tok/s  peak
+12.84 GB  eta 113.6 min
+step   5840/11444  loss 3.3584  lr 3.32e-04  grad_norm 0.24  107,890 tok/s  peak
+12.84 GB  eta 113.4 min
+step   5850/11444  loss 3.2853  lr 3.32e-04  grad_norm 0.25  107,868 tok/s  peak
+12.84 GB  eta 113.3 min
+step   5860/11444  loss 3.3401  lr 3.31e-04  grad_norm 0.25  107,861 tok/s  peak
+12.84 GB  eta 113.1 min
+step   5870/11444  loss 3.3373  lr 3.30e-04  grad_norm 0.25  107,895 tok/s  peak
+12.84 GB  eta 112.8 min
+step   5880/11444  loss 3.2776  lr 3.29e-04  grad_norm 0.24  107,893 tok/s  peak
+12.84 GB  eta 112.6 min
+step   5890/11444  loss 3.3440  lr 3.29e-04  grad_norm 0.24  107,863 tok/s  peak
+12.84 GB  eta 112.5 min
+step   5900/11444  loss 3.2955  lr 3.28e-04  grad_norm 0.25  107,867 tok/s  peak
+12.84 GB  eta 112.3 min
+step   5910/11444  loss 3.3449  lr 3.27e-04  grad_norm 0.25  107,749 tok/s  peak
+12.84 GB  eta 112.2 min
+step   5920/11444  loss 3.3458  lr 3.26e-04  grad_norm 0.24  107,907 tok/s  peak
+12.84 GB  eta 111.8 min
+step   5930/11444  loss 3.2804  lr 3.26e-04  grad_norm 0.24  107,864 tok/s  peak
+12.84 GB  eta 111.7 min
+step   5940/11444  loss 3.2995  lr 3.25e-04  grad_norm 0.25  107,886 tok/s  peak
+12.84 GB  eta 111.4 min
+step   5950/11444  loss 3.3099  lr 3.24e-04  grad_norm 0.25  107,910 tok/s  peak
+12.84 GB  eta 111.2 min
+step   5960/11444  loss 3.3575  lr 3.23e-04  grad_norm 0.25  107,857 tok/s  peak
+12.84 GB  eta 111.1 min
+step   5970/11444  loss 3.3716  lr 3.23e-04  grad_norm 0.24  107,893 tok/s  peak
+12.84 GB  eta 110.8 min
+step   5980/11444  loss 3.3306  lr 3.22e-04  grad_norm 0.25  107,871 tok/s  peak
+12.84 GB  eta 110.6 min
+step   5990/11444  loss 3.3483  lr 3.21e-04  grad_norm 0.24  107,869 tok/s  peak
+12.84 GB  eta 110.4 min
+step   6000/11444  loss 3.2988  lr 3.20e-04  grad_norm 0.24  107,916 tok/s  peak
+12.84 GB  eta 110.2 min
+  eval step 6000: val_loss 3.2690  ppl 26.28
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.87it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.87it/s]
+step   6010/11444  loss 3.3078  lr 3.19e-04  grad_norm 0.24  102,480 tok/s  peak
+12.84 GB  eta 115.8 min
+step   6020/11444  loss 3.3611  lr 3.19e-04  grad_norm 0.25  102,472 tok/s  peak
+12.84 GB  eta 115.6 min
+step   6030/11444  loss 3.2505  lr 3.18e-04  grad_norm 0.26  102,426 tok/s  peak
+12.84 GB  eta 115.4 min
+step   6040/11444  loss 3.2653  lr 3.17e-04  grad_norm 0.24  102,487 tok/s  peak
+12.84 GB  eta 115.2 min
+step   6050/11444  loss 3.3581  lr 3.16e-04  grad_norm 0.25  102,494 tok/s  peak
+12.84 GB  eta 114.9 min
+step   6060/11444  loss 3.3404  lr 3.16e-04  grad_norm 0.25  102,493 tok/s  peak
+12.84 GB  eta 114.7 min
+step   6070/11444  loss 3.3146  lr 3.15e-04  grad_norm 0.25  102,582 tok/s  peak
+12.84 GB  eta 114.4 min
+step   6080/11444  loss 3.2977  lr 3.14e-04  grad_norm 0.24  102,352 tok/s  peak
+12.84 GB  eta 114.5 min
+step   6090/11444  loss 3.3000  lr 3.13e-04  grad_norm 0.26  102,540 tok/s  peak
+12.84 GB  eta 114.0 min
+step   6100/11444  loss 3.3765  lr 3.13e-04  grad_norm 0.24  102,447 tok/s  peak
+12.84 GB  eta 113.9 min
+step   6110/11444  loss 3.3129  lr 3.12e-04  grad_norm 0.24  102,436 tok/s  peak
+12.84 GB  eta 113.7 min
+step   6120/11444  loss 3.3325  lr 3.11e-04  grad_norm 0.24  102,388 tok/s  peak
+12.84 GB  eta 113.6 min
+step   6130/11444  loss 3.4140  lr 3.10e-04  grad_norm 0.25  102,462 tok/s  peak
+12.84 GB  eta 113.3 min
+step   6140/11444  loss 3.3120  lr 3.10e-04  grad_norm 0.24  102,416 tok/s  peak
+12.84 GB  eta 113.1 min
+step   6150/11444  loss 3.3242  lr 3.09e-04  grad_norm 0.24  102,423 tok/s  peak
+12.84 GB  eta 112.9 min
+step   6160/11444  loss 3.3395  lr 3.08e-04  grad_norm 0.24  102,378 tok/s  peak
+12.84 GB  eta 112.7 min
+step   6170/11444  loss 3.3243  lr 3.07e-04  grad_norm 0.24  102,575 tok/s  peak
+12.84 GB  eta 112.3 min
+step   6180/11444  loss 3.3282  lr 3.07e-04  grad_norm 0.24  102,475 tok/s  peak
+12.84 GB  eta 112.2 min
+step   6190/11444  loss 3.2438  lr 3.06e-04  grad_norm 0.24  102,455 tok/s  peak
+12.84 GB  eta 112.0 min
+step   6200/11444  loss 3.3372  lr 3.05e-04  grad_norm 0.24  102,462 tok/s  peak
+12.84 GB  eta 111.8 min
+step   6210/11444  loss 3.2725  lr 3.04e-04  grad_norm 0.24  102,461 tok/s  peak
+12.84 GB  eta 111.6 min
+step   6220/11444  loss 3.2697  lr 3.04e-04  grad_norm 0.24  102,463 tok/s  peak
+12.84 GB  eta 111.4 min
+step   6230/11444  loss 3.2977  lr 3.03e-04  grad_norm 0.24  102,486 tok/s  peak
+12.84 GB  eta 111.1 min
+step   6240/11444  loss 3.3679  lr 3.02e-04  grad_norm 0.25  102,464 tok/s  peak
+12.84 GB  eta 110.9 min
+step   6250/11444  loss 3.3011  lr 3.01e-04  grad_norm 0.24  102,459 tok/s  peak
+12.84 GB  eta 110.7 min
+step   6260/11444  loss 3.2653  lr 3.01e-04  grad_norm 0.25  102,528 tok/s  peak
+12.84 GB  eta 110.4 min
+step   6270/11444  loss 3.3530  lr 3.00e-04  grad_norm 0.25  102,459 tok/s  peak
+12.84 GB  eta 110.3 min
+step   6280/11444  loss 3.2877  lr 2.99e-04  grad_norm 0.24  102,388 tok/s  peak
+12.84 GB  eta 110.2 min
+step   6290/11444  loss 3.3583  lr 2.98e-04  grad_norm 0.24  102,478 tok/s  peak
+12.84 GB  eta 109.8 min
+step   6300/11444  loss 3.3197  lr 2.98e-04  grad_norm 0.25  102,432 tok/s  peak
+12.84 GB  eta 109.7 min
+step   6310/11444  loss 3.2771  lr 2.97e-04  grad_norm 0.23  102,409 tok/s  peak
+12.84 GB  eta 109.5 min
+step   6320/11444  loss 3.3502  lr 2.96e-04  grad_norm 0.24  102,444 tok/s  peak
+12.84 GB  eta 109.2 min
+step   6330/11444  loss 3.2436  lr 2.95e-04  grad_norm 0.25  102,494 tok/s  peak
+12.84 GB  eta 109.0 min
+step   6340/11444  loss 3.2526  lr 2.94e-04  grad_norm 0.24  102,311 tok/s  peak
+12.84 GB  eta 109.0 min
+step   6350/11444  loss 3.3605  lr 2.94e-04  grad_norm 0.24  102,555 tok/s  peak
+12.84 GB  eta 108.5 min
+step   6360/11444  loss 3.2577  lr 2.93e-04  grad_norm 0.24  102,511 tok/s  peak
+12.84 GB  eta 108.3 min
+step   6370/11444  loss 3.3434  lr 2.92e-04  grad_norm 0.25  102,585 tok/s  peak
+12.84 GB  eta 108.0 min
+step   6380/11444  loss 3.3038  lr 2.91e-04  grad_norm 0.25  102,462 tok/s  peak
+12.84 GB  eta 107.9 min
+step   6390/11444  loss 3.2506  lr 2.91e-04  grad_norm 0.25  102,464 tok/s  peak
+12.84 GB  eta 107.7 min
+step   6400/11444  loss 3.2865  lr 2.90e-04  grad_norm 0.24  102,579 tok/s  peak
+12.84 GB  eta 107.4 min
+step   6410/11444  loss 3.2640  lr 2.89e-04  grad_norm 0.24  102,450 tok/s  peak
+12.84 GB  eta 107.3 min
+step   6420/11444  loss 3.2465  lr 2.88e-04  grad_norm 0.25  102,494 tok/s  peak
+12.84 GB  eta 107.1 min
+step   6430/11444  loss 3.2793  lr 2.88e-04  grad_norm 0.24  102,467 tok/s  peak
+12.84 GB  eta 106.9 min
+step   6440/11444  loss 3.3268  lr 2.87e-04  grad_norm 0.24  102,454 tok/s  peak
+12.84 GB  eta 106.7 min
+step   6450/11444  loss 3.3005  lr 2.86e-04  grad_norm 0.24  102,363 tok/s  peak
+12.84 GB  eta 106.6 min
+step   6460/11444  loss 3.3252  lr 2.85e-04  grad_norm 0.24  102,450 tok/s  peak
+12.84 GB  eta 106.3 min
+step   6470/11444  loss 3.2479  lr 2.85e-04  grad_norm 0.24  102,475 tok/s  peak
+12.84 GB  eta 106.0 min
+step   6480/11444  loss 3.3030  lr 2.84e-04  grad_norm 0.24  102,445 tok/s  peak
+12.84 GB  eta 105.8 min
+step   6490/11444  loss 3.3159  lr 2.83e-04  grad_norm 0.24  102,481 tok/s  peak
+12.84 GB  eta 105.6 min
+step   6500/11444  loss 3.3130  lr 2.82e-04  grad_norm 0.25  102,506 tok/s  peak
+12.84 GB  eta 105.3 min
+  eval step 6500: val_loss 3.2362  ppl 25.44
+step   6510/11444  loss 3.3116  lr 2.82e-04  grad_norm 0.25  107,755 tok/s  peak
+12.84 GB  eta 100.0 min
+step   6520/11444  loss 3.2697  lr 2.81e-04  grad_norm 0.25  107,902 tok/s  peak
+12.84 GB  eta 99.7 min
+step   6530/11444  loss 3.2795  lr 2.80e-04  grad_norm 0.24  107,865 tok/s  peak
+12.84 GB  eta 99.5 min
+step   6540/11444  loss 3.2221  lr 2.79e-04  grad_norm 0.24  107,855 tok/s  peak
+12.84 GB  eta 99.3 min
+step   6550/11444  loss 3.2879  lr 2.79e-04  grad_norm 0.24  107,839 tok/s  peak
+12.84 GB  eta 99.1 min
+step   6560/11444  loss 3.2236  lr 2.78e-04  grad_norm 0.25  107,876 tok/s  peak
+12.84 GB  eta 98.9 min
+step   6570/11444  loss 3.3059  lr 2.77e-04  grad_norm 0.24  107,882 tok/s  peak
+12.84 GB  eta 98.7 min
+step   6580/11444  loss 3.2980  lr 2.76e-04  grad_norm 0.25  107,840 tok/s  peak
+12.84 GB  eta 98.5 min
+step   6590/11444  loss 3.2036  lr 2.76e-04  grad_norm 0.23  107,847 tok/s  peak
+12.84 GB  eta 98.3 min
+step   6600/11444  loss 3.2205  lr 2.75e-04  grad_norm 0.24  107,841 tok/s  peak
+12.84 GB  eta 98.1 min
+step   6610/11444  loss 3.2584  lr 2.74e-04  grad_norm 0.24  107,864 tok/s  peak
+12.84 GB  eta 97.9 min
+step   6620/11444  loss 3.2713  lr 2.73e-04  grad_norm 0.25  107,886 tok/s  peak
+12.84 GB  eta 97.7 min
+step   6630/11444  loss 3.2641  lr 2.73e-04  grad_norm 0.25  107,838 tok/s  peak
+12.84 GB  eta 97.5 min
+step   6640/11444  loss 3.2114  lr 2.72e-04  grad_norm 0.24  107,881 tok/s  peak
+12.84 GB  eta 97.3 min
+step   6650/11444  loss 3.2509  lr 2.71e-04  grad_norm 0.25  107,841 tok/s  peak
+12.84 GB  eta 97.1 min
+step   6660/11444  loss 3.2078  lr 2.71e-04  grad_norm 0.24  107,868 tok/s  peak
+12.84 GB  eta 96.9 min
+step   6670/11444  loss 3.2214  lr 2.70e-04  grad_norm 0.24  107,899 tok/s  peak
+12.84 GB  eta 96.6 min
+step   6680/11444  loss 3.3226  lr 2.69e-04  grad_norm 0.24  107,838 tok/s  peak
+12.84 GB  eta 96.5 min
+step   6690/11444  loss 3.3354  lr 2.68e-04  grad_norm 0.25  107,833 tok/s  peak
+12.84 GB  eta 96.3 min
+step   6700/11444  loss 3.2857  lr 2.68e-04  grad_norm 0.24  107,890 tok/s  peak
+12.84 GB  eta 96.0 min
+step   6710/11444  loss 3.3154  lr 2.67e-04  grad_norm 0.24  107,855 tok/s  peak
+12.84 GB  eta 95.9 min
+step   6720/11444  loss 3.3210  lr 2.66e-04  grad_norm 0.25  107,906 tok/s  peak
+12.84 GB  eta 95.6 min
+step   6730/11444  loss 3.3113  lr 2.65e-04  grad_norm 0.24  107,915 tok/s  peak
+12.84 GB  eta 95.4 min
+step   6740/11444  loss 3.3308  lr 2.65e-04  grad_norm 0.25  107,896 tok/s  peak
+12.84 GB  eta 95.2 min
+step   6750/11444  loss 3.2050  lr 2.64e-04  grad_norm 0.24  107,854 tok/s  peak
+12.84 GB  eta 95.1 min
+step   6760/11444  loss 3.2258  lr 2.63e-04  grad_norm 0.24  107,859 tok/s  peak
+12.84 GB  eta 94.8 min
+step   6770/11444  loss 3.2461  lr 2.62e-04  grad_norm 0.24  107,832 tok/s  peak
+12.84 GB  eta 94.7 min
+step   6780/11444  loss 3.3075  lr 2.62e-04  grad_norm 0.23  107,910 tok/s  peak
+12.84 GB  eta 94.4 min
+step   6790/11444  loss 3.2470  lr 2.61e-04  grad_norm 0.24  107,882 tok/s  peak
+12.84 GB  eta 94.2 min
+step   6800/11444  loss 3.2421  lr 2.60e-04  grad_norm 0.25  107,881 tok/s  peak
+12.84 GB  eta 94.0 min
+step   6810/11444  loss 3.3184  lr 2.59e-04  grad_norm 0.24  107,855 tok/s  peak
+12.84 GB  eta 93.8 min
+step   6820/11444  loss 3.2579  lr 2.59e-04  grad_norm 0.26  107,851 tok/s  peak
+12.84 GB  eta 93.6 min
+step   6830/11444  loss 3.2363  lr 2.58e-04  grad_norm 0.25  107,841 tok/s  peak
+12.84 GB  eta 93.4 min
+step   6840/11444  loss 3.2548  lr 2.57e-04  grad_norm 0.24  107,913 tok/s  peak
+12.84 GB  eta 93.2 min
+step   6850/11444  loss 3.3096  lr 2.56e-04  grad_norm 0.24  107,867 tok/s  peak
+12.84 GB  eta 93.0 min
+step   6860/11444  loss 3.2957  lr 2.56e-04  grad_norm 0.24  107,853 tok/s  peak
+12.84 GB  eta 92.8 min
+step   6870/11444  loss 3.2555  lr 2.55e-04  grad_norm 0.24  107,903 tok/s  peak
+12.84 GB  eta 92.6 min
+step   6880/11444  loss 3.2969  lr 2.54e-04  grad_norm 0.24  107,874 tok/s  peak
+12.84 GB  eta 92.4 min
+step   6890/11444  loss 3.3160  lr 2.54e-04  grad_norm 0.25  107,876 tok/s  peak
+12.84 GB  eta 92.2 min
+step   6900/11444  loss 3.2653  lr 2.53e-04  grad_norm 0.24  107,889 tok/s  peak
+12.84 GB  eta 92.0 min
+step   6910/11444  loss 3.2493  lr 2.52e-04  grad_norm 0.24  107,863 tok/s  peak
+12.84 GB  eta 91.8 min
+step   6920/11444  loss 3.2012  lr 2.51e-04  grad_norm 0.25  107,884 tok/s  peak
+12.84 GB  eta 91.6 min
+step   6930/11444  loss 3.2942  lr 2.51e-04  grad_norm 0.25  107,878 tok/s  peak
+12.84 GB  eta 91.4 min
+step   6940/11444  loss 3.3080  lr 2.50e-04  grad_norm 0.24  107,894 tok/s  peak
+12.84 GB  eta 91.2 min
+step   6950/11444  loss 3.2775  lr 2.49e-04  grad_norm 0.25  107,879 tok/s  peak
+12.84 GB  eta 91.0 min
+step   6960/11444  loss 3.2982  lr 2.48e-04  grad_norm 0.24  107,849 tok/s  peak
+12.84 GB  eta 90.8 min
+step   6970/11444  loss 3.2110  lr 2.48e-04  grad_norm 0.24  107,907 tok/s  peak
+12.84 GB  eta 90.6 min
+step   6980/11444  loss 3.2660  lr 2.47e-04  grad_norm 0.25  107,914 tok/s  peak
+12.84 GB  eta 90.3 min
+step   6990/11444  loss 3.2768  lr 2.46e-04  grad_norm 0.25  107,821 tok/s  peak
+12.84 GB  eta 90.2 min
+step   7000/11444  loss 3.2613  lr 2.46e-04  grad_norm 0.25  107,855 tok/s  peak
+12.84 GB  eta 90.0 min
+  eval step 7000: val_loss 3.2281  ppl 25.23
+step   7010/11444  loss 3.2832  lr 2.45e-04  grad_norm 0.25  107,919 tok/s  peak
+12.84 GB  eta 89.7 min
+step   7020/11444  loss 3.2475  lr 2.44e-04  grad_norm 0.24  107,889 tok/s  peak
+12.84 GB  eta 89.6 min
+step   7030/11444  loss 3.2527  lr 2.43e-04  grad_norm 0.24  107,924 tok/s  peak
+12.84 GB  eta 89.3 min
+step   7040/11444  loss 3.2871  lr 2.43e-04  grad_norm 0.24  107,894 tok/s  peak
+12.84 GB  eta 89.1 min
+step   7050/11444  loss 3.2572  lr 2.42e-04  grad_norm 0.24  107,841 tok/s  peak
+12.84 GB  eta 89.0 min
+step   7060/11444  loss 3.2565  lr 2.41e-04  grad_norm 0.25  107,901 tok/s  peak
+12.84 GB  eta 88.7 min
+step   7070/11444  loss 3.2450  lr 2.41e-04  grad_norm 0.25  107,835 tok/s  peak
+12.84 GB  eta 88.6 min
+step   7080/11444  loss 3.2362  lr 2.40e-04  grad_norm 0.25  107,842 tok/s  peak
+12.84 GB  eta 88.4 min
+step   7090/11444  loss 3.2676  lr 2.39e-04  grad_norm 0.24  107,869 tok/s  peak
+12.84 GB  eta 88.2 min
+step   7100/11444  loss 3.2310  lr 2.38e-04  grad_norm 0.24  107,887 tok/s  peak
+12.84 GB  eta 87.9 min
+step   7110/11444  loss 3.2158  lr 2.38e-04  grad_norm 0.24  107,853 tok/s  peak
+12.84 GB  eta 87.8 min
+step   7120/11444  loss 3.1813  lr 2.37e-04  grad_norm 0.25  107,895 tok/s  peak
+12.84 GB  eta 87.5 min
+step   7130/11444  loss 3.2750  lr 2.36e-04  grad_norm 0.24  107,876 tok/s  peak
+12.84 GB  eta 87.3 min
+step   7140/11444  loss 3.2574  lr 2.36e-04  grad_norm 0.24  107,928 tok/s  peak
+12.84 GB  eta 87.1 min
+step   7150/11444  loss 3.2883  lr 2.35e-04  grad_norm 0.24  107,826 tok/s  peak
+12.84 GB  eta 87.0 min
+step   7160/11444  loss 3.3074  lr 2.34e-04  grad_norm 0.24  107,908 tok/s  peak
+12.84 GB  eta 86.7 min
+step   7170/11444  loss 3.2551  lr 2.33e-04  grad_norm 0.24  107,899 tok/s  peak
+12.84 GB  eta 86.5 min
+step   7180/11444  loss 3.2589  lr 2.33e-04  grad_norm 0.24  107,945 tok/s  peak
+12.84 GB  eta 86.3 min
+step   7190/11444  loss 3.2563  lr 2.32e-04  grad_norm 0.25  107,926 tok/s  peak
+12.84 GB  eta 86.1 min
+step   7200/11444  loss 3.2620  lr 2.31e-04  grad_norm 0.25  107,879 tok/s  peak
+12.84 GB  eta 85.9 min
+step   7210/11444  loss 3.2346  lr 2.31e-04  grad_norm 0.24  107,913 tok/s  peak
+12.84 GB  eta 85.7 min
+step   7220/11444  loss 3.3091  lr 2.30e-04  grad_norm 0.25  107,906 tok/s  peak
+12.84 GB  eta 85.5 min
+step   7230/11444  loss 3.2461  lr 2.29e-04  grad_norm 0.24  107,930 tok/s  peak
+12.84 GB  eta 85.3 min
+step   7240/11444  loss 3.1933  lr 2.28e-04  grad_norm 0.25  107,810 tok/s  peak
+12.84 GB  eta 85.2 min
+step   7250/11444  loss 3.2629  lr 2.28e-04  grad_norm 0.25  107,800 tok/s  peak
+12.84 GB  eta 85.0 min
+step   7260/11444  loss 3.2555  lr 2.27e-04  grad_norm 0.25  107,897 tok/s  peak
+12.84 GB  eta 84.7 min
+step   7270/11444  loss 3.3164  lr 2.26e-04  grad_norm 0.25  107,871 tok/s  peak
+12.84 GB  eta 84.5 min
+step   7280/11444  loss 3.2875  lr 2.26e-04  grad_norm 0.24  107,911 tok/s  peak
+12.84 GB  eta 84.3 min
+step   7290/11444  loss 3.2191  lr 2.25e-04  grad_norm 0.24  107,885 tok/s  peak
+12.84 GB  eta 84.1 min
+step   7300/11444  loss 3.2773  lr 2.24e-04  grad_norm 0.25  107,845 tok/s  peak
+12.84 GB  eta 83.9 min
+step   7310/11444  loss 3.2304  lr 2.24e-04  grad_norm 0.25  107,938 tok/s  peak
+12.84 GB  eta 83.6 min
+step   7320/11444  loss 3.3235  lr 2.23e-04  grad_norm 0.25  107,931 tok/s  peak
+12.84 GB  eta 83.5 min
+step   7330/11444  loss 3.3210  lr 2.22e-04  grad_norm 0.24  107,816 tok/s  peak
+12.84 GB  eta 83.3 min
+step   7340/11444  loss 3.2759  lr 2.21e-04  grad_norm 0.25  107,934 tok/s  peak
+12.84 GB  eta 83.0 min
+step   7350/11444  loss 3.2609  lr 2.21e-04  grad_norm 0.25  107,932 tok/s  peak
+12.84 GB  eta 82.8 min
+step   7360/11444  loss 3.2519  lr 2.20e-04  grad_norm 0.26  107,854 tok/s  peak
+12.84 GB  eta 82.7 min
+step   7370/11444  loss 3.3110  lr 2.19e-04  grad_norm 0.25  107,854 tok/s  peak
+12.84 GB  eta 82.5 min
+step   7380/11444  loss 3.3265  lr 2.19e-04  grad_norm 0.25  107,917 tok/s  peak
+12.84 GB  eta 82.2 min
+step   7390/11444  loss 3.2235  lr 2.18e-04  grad_norm 0.25  107,878 tok/s  peak
+12.84 GB  eta 82.1 min
+step   7400/11444  loss 3.2879  lr 2.17e-04  grad_norm 0.25  107,886 tok/s  peak
+12.84 GB  eta 81.9 min
+step   7410/11444  loss 3.2697  lr 2.17e-04  grad_norm 0.25  107,783 tok/s  peak
+12.84 GB  eta 81.7 min
+step   7420/11444  loss 3.2032  lr 2.16e-04  grad_norm 0.24  107,870 tok/s  peak
+12.84 GB  eta 81.5 min
+step   7430/11444  loss 3.2817  lr 2.15e-04  grad_norm 0.24  107,920 tok/s  peak
+12.84 GB  eta 81.2 min
+step   7440/11444  loss 3.3019  lr 2.14e-04  grad_norm 0.24  107,902 tok/s  peak
+12.84 GB  eta 81.0 min
+step   7450/11444  loss 3.2445  lr 2.14e-04  grad_norm 0.25  107,858 tok/s  peak
+12.84 GB  eta 80.9 min
+step   7460/11444  loss 3.2533  lr 2.13e-04  grad_norm 0.24  107,897 tok/s  peak
+12.84 GB  eta 80.6 min
+step   7470/11444  loss 3.2516  lr 2.12e-04  grad_norm 0.25  107,893 tok/s  peak
+12.84 GB  eta 80.4 min
+step   7480/11444  loss 3.3340  lr 2.12e-04  grad_norm 0.24  107,890 tok/s  peak
+12.84 GB  eta 80.2 min
+step   7490/11444  loss 3.2735  lr 2.11e-04  grad_norm 0.25  107,813 tok/s  peak
+12.84 GB  eta 80.1 min
+step   7500/11444  loss 3.2783  lr 2.10e-04  grad_norm 0.24  107,925 tok/s  peak
+12.84 GB  eta 79.8 min
+  eval step 7500: val_loss 3.2019  ppl 24.58
+step   7510/11444  loss 3.2076  lr 2.10e-04  grad_norm 0.25  107,885 tok/s  peak
+12.84 GB  eta 79.6 min
+step   7520/11444  loss 3.2144  lr 2.09e-04  grad_norm 0.24  107,897 tok/s  peak
+12.84 GB  eta 79.4 min
+step   7530/11444  loss 3.2419  lr 2.08e-04  grad_norm 0.26  107,887 tok/s  peak
+12.84 GB  eta 79.2 min
+step   7540/11444  loss 3.2755  lr 2.08e-04  grad_norm 0.25  107,894 tok/s  peak
+12.84 GB  eta 79.0 min
+step   7550/11444  loss 3.2434  lr 2.07e-04  grad_norm 0.24  107,915 tok/s  peak
+12.84 GB  eta 78.8 min
+step   7560/11444  loss 3.2182  lr 2.06e-04  grad_norm 0.24  107,891 tok/s  peak
+12.84 GB  eta 78.6 min
+step   7570/11444  loss 3.2873  lr 2.06e-04  grad_norm 0.25  107,882 tok/s  peak
+12.84 GB  eta 78.4 min
+step   7580/11444  loss 3.2687  lr 2.05e-04  grad_norm 0.24  107,865 tok/s  peak
+12.84 GB  eta 78.2 min
+step   7590/11444  loss 3.2129  lr 2.04e-04  grad_norm 0.24  107,909 tok/s  peak
+12.84 GB  eta 78.0 min
+step   7600/11444  loss 3.2734  lr 2.04e-04  grad_norm 0.24  107,892 tok/s  peak
+12.84 GB  eta 77.8 min
+step   7610/11444  loss 3.2613  lr 2.03e-04  grad_norm 0.24  107,869 tok/s  peak
+12.84 GB  eta 77.6 min
+step   7620/11444  loss 3.2687  lr 2.02e-04  grad_norm 0.25  107,848 tok/s  peak
+12.84 GB  eta 77.4 min
+step   7630/11444  loss 3.2214  lr 2.02e-04  grad_norm 0.24  107,862 tok/s  peak
+12.84 GB  eta 77.2 min
+step   7640/11444  loss 3.3697  lr 2.01e-04  grad_norm 0.25  107,759 tok/s  peak
+12.84 GB  eta 77.1 min
+step   7650/11444  loss 3.2180  lr 2.00e-04  grad_norm 0.24  107,860 tok/s  peak
+12.84 GB  eta 76.8 min
+step   7660/11444  loss 3.1654  lr 2.00e-04  grad_norm 0.24  107,794 tok/s  peak
+12.84 GB  eta 76.7 min
+step   7670/11444  loss 3.2530  lr 1.99e-04  grad_norm 0.24  107,908 tok/s  peak
+12.84 GB  eta 76.4 min
+step   7680/11444  loss 3.2366  lr 1.98e-04  grad_norm 0.25  107,857 tok/s  peak
+12.84 GB  eta 76.2 min
+step   7690/11444  loss 3.2753  lr 1.98e-04  grad_norm 0.25  107,903 tok/s  peak
+12.84 GB  eta 76.0 min
+step   7700/11444  loss 3.2213  lr 1.97e-04  grad_norm 0.25  107,884 tok/s  peak
+12.84 GB  eta 75.8 min
+step   7710/11444  loss 3.3014  lr 1.96e-04  grad_norm 0.24  107,810 tok/s  peak
+12.84 GB  eta 75.6 min
+step   7720/11444  loss 3.2471  lr 1.96e-04  grad_norm 0.24  107,876 tok/s  peak
+12.84 GB  eta 75.4 min
+step   7730/11444  loss 3.2573  lr 1.95e-04  grad_norm 0.24  107,880 tok/s  peak
+12.84 GB  eta 75.2 min
+step   7740/11444  loss 3.1888  lr 1.94e-04  grad_norm 0.24  107,847 tok/s  peak
+12.84 GB  eta 75.0 min
+step   7750/11444  loss 3.2796  lr 1.94e-04  grad_norm 0.24  107,910 tok/s  peak
+12.84 GB  eta 74.8 min
+step   7760/11444  loss 3.2482  lr 1.93e-04  grad_norm 0.24  107,919 tok/s  peak
+12.84 GB  eta 74.6 min
+step   7770/11444  loss 3.2708  lr 1.92e-04  grad_norm 0.25  107,926 tok/s  peak
+12.84 GB  eta 74.3 min
+step   7780/11444  loss 3.2573  lr 1.92e-04  grad_norm 0.24  107,901 tok/s  peak
+12.84 GB  eta 74.2 min
+step   7790/11444  loss 3.2951  lr 1.91e-04  grad_norm 0.24  107,910 tok/s  peak
+12.84 GB  eta 74.0 min
+step   7800/11444  loss 3.2740  lr 1.90e-04  grad_norm 0.24  107,907 tok/s  peak
+12.84 GB  eta 73.8 min
+step   7810/11444  loss 3.2376  lr 1.90e-04  grad_norm 0.25  107,875 tok/s  peak
+12.84 GB  eta 73.6 min
+step   7820/11444  loss 3.3214  lr 1.89e-04  grad_norm 0.25  107,905 tok/s  peak
+12.84 GB  eta 73.3 min
+step   7830/11444  loss 3.3149  lr 1.88e-04  grad_norm 0.24  107,928 tok/s  peak
+12.84 GB  eta 73.1 min
+step   7840/11444  loss 3.2711  lr 1.88e-04  grad_norm 0.24  107,734 tok/s  peak
+12.84 GB  eta 73.1 min
+step   7850/11444  loss 3.3033  lr 1.87e-04  grad_norm 0.25  107,817 tok/s  peak
+12.84 GB  eta 72.8 min
+step   7860/11444  loss 3.2258  lr 1.86e-04  grad_norm 0.24  107,891 tok/s  peak
+12.84 GB  eta 72.5 min
+step   7870/11444  loss 3.2525  lr 1.86e-04  grad_norm 0.25  107,882 tok/s  peak
+12.84 GB  eta 72.4 min
+step   7880/11444  loss 3.2538  lr 1.85e-04  grad_norm 0.24  107,853 tok/s  peak
+12.84 GB  eta 72.2 min
+step   7890/11444  loss 3.2232  lr 1.85e-04  grad_norm 0.24  107,935 tok/s  peak
+12.84 GB  eta 71.9 min
+step   7900/11444  loss 3.2532  lr 1.84e-04  grad_norm 0.24  107,901 tok/s  peak
+12.84 GB  eta 71.7 min
+step   7910/11444  loss 3.2748  lr 1.83e-04  grad_norm 0.24  107,849 tok/s  peak
+12.84 GB  eta 71.6 min
+step   7920/11444  loss 3.1849  lr 1.83e-04  grad_norm 0.25  107,983 tok/s  peak
+12.84 GB  eta 71.3 min
+step   7930/11444  loss 3.2444  lr 1.82e-04  grad_norm 0.25  107,955 tok/s  peak
+12.84 GB  eta 71.1 min
+step   7940/11444  loss 3.2455  lr 1.81e-04  grad_norm 0.24  107,915 tok/s  peak
+12.84 GB  eta 70.9 min
+step   7950/11444  loss 3.2317  lr 1.81e-04  grad_norm 0.24  107,963 tok/s  peak
+12.84 GB  eta 70.7 min
+step   7960/11444  loss 3.2508  lr 1.80e-04  grad_norm 0.24  107,969 tok/s  peak
+12.84 GB  eta 70.5 min
+step   7970/11444  loss 3.2605  lr 1.79e-04  grad_norm 0.25  107,965 tok/s  peak
+12.84 GB  eta 70.3 min
+step   7980/11444  loss 3.2866  lr 1.79e-04  grad_norm 0.25  107,797 tok/s  peak
+12.84 GB  eta 70.2 min
+step   7990/11444  loss 3.1860  lr 1.78e-04  grad_norm 0.24  107,994 tok/s  peak
+12.84 GB  eta 69.8 min
+step   8000/11444  loss 3.2724  lr 1.78e-04  grad_norm 0.25  107,961 tok/s  peak
+12.84 GB  eta 69.7 min
+  eval step 8000: val_loss 3.1991  ppl 24.51
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.74it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.74it/s]
+step   8010/11444  loss 3.2894  lr 1.77e-04  grad_norm 0.24  102,625 tok/s  peak
+12.84 GB  eta 73.1 min
+step   8020/11444  loss 3.2222  lr 1.76e-04  grad_norm 0.25  102,430 tok/s  peak
+12.84 GB  eta 73.0 min
+step   8030/11444  loss 3.2931  lr 1.76e-04  grad_norm 0.25  102,405 tok/s  peak
+12.84 GB  eta 72.8 min
+step   8040/11444  loss 3.2355  lr 1.75e-04  grad_norm 0.25  102,481 tok/s  peak
+12.84 GB  eta 72.5 min
+step   8050/11444  loss 3.2378  lr 1.74e-04  grad_norm 0.24  102,447 tok/s  peak
+12.84 GB  eta 72.4 min
+step   8060/11444  loss 3.2824  lr 1.74e-04  grad_norm 0.25  102,426 tok/s  peak
+12.84 GB  eta 72.2 min
+step   8070/11444  loss 3.2976  lr 1.73e-04  grad_norm 0.25  102,437 tok/s  peak
+12.84 GB  eta 71.9 min
+step   8080/11444  loss 3.2904  lr 1.73e-04  grad_norm 0.24  102,470 tok/s  peak
+12.84 GB  eta 71.7 min
+step   8090/11444  loss 3.2457  lr 1.72e-04  grad_norm 0.25  102,575 tok/s  peak
+12.84 GB  eta 71.4 min
+step   8100/11444  loss 3.2209  lr 1.71e-04  grad_norm 0.25  102,461 tok/s  peak
+12.84 GB  eta 71.3 min
+step   8110/11444  loss 3.2611  lr 1.71e-04  grad_norm 0.24  102,478 tok/s  peak
+12.84 GB  eta 71.0 min
+step   8120/11444  loss 3.2261  lr 1.70e-04  grad_norm 0.25  102,502 tok/s  peak
+12.84 GB  eta 70.8 min
+step   8130/11444  loss 3.2325  lr 1.70e-04  grad_norm 0.25  102,459 tok/s  peak
+12.84 GB  eta 70.6 min
+step   8140/11444  loss 3.1932  lr 1.69e-04  grad_norm 0.24  102,462 tok/s  peak
+12.84 GB  eta 70.4 min
+step   8150/11444  loss 3.2589  lr 1.68e-04  grad_norm 0.24  102,434 tok/s  peak
+12.84 GB  eta 70.2 min
+step   8160/11444  loss 3.2467  lr 1.68e-04  grad_norm 0.25  102,459 tok/s  peak
+12.84 GB  eta 70.0 min
+step   8170/11444  loss 3.3101  lr 1.67e-04  grad_norm 0.24  102,517 tok/s  peak
+12.84 GB  eta 69.7 min
+step   8180/11444  loss 3.2750  lr 1.66e-04  grad_norm 0.25  102,601 tok/s  peak
+12.84 GB  eta 69.5 min
+step   8190/11444  loss 3.2035  lr 1.66e-04  grad_norm 0.24  102,466 tok/s  peak
+12.84 GB  eta 69.4 min
+step   8200/11444  loss 3.1954  lr 1.65e-04  grad_norm 0.24  102,414 tok/s  peak
+12.84 GB  eta 69.2 min
+step   8210/11444  loss 3.3028  lr 1.65e-04  grad_norm 0.27  102,351 tok/s  peak
+12.84 GB  eta 69.0 min
+step   8220/11444  loss 3.2308  lr 1.64e-04  grad_norm 0.25  102,457 tok/s  peak
+12.84 GB  eta 68.7 min
+step   8230/11444  loss 3.2371  lr 1.63e-04  grad_norm 0.25  102,434 tok/s  peak
+12.84 GB  eta 68.5 min
+step   8240/11444  loss 3.2446  lr 1.63e-04  grad_norm 0.24  102,481 tok/s  peak
+12.84 GB  eta 68.3 min
+step   8250/11444  loss 3.2666  lr 1.62e-04  grad_norm 0.25  102,471 tok/s  peak
+12.84 GB  eta 68.1 min
+step   8260/11444  loss 3.2980  lr 1.62e-04  grad_norm 0.24  102,521 tok/s  peak
+12.84 GB  eta 67.8 min
+step   8270/11444  loss 3.1907  lr 1.61e-04  grad_norm 0.24  102,430 tok/s  peak
+12.84 GB  eta 67.7 min
+step   8280/11444  loss 3.1974  lr 1.60e-04  grad_norm 0.24  102,467 tok/s  peak
+12.84 GB  eta 67.4 min
+step   8290/11444  loss 3.2773  lr 1.60e-04  grad_norm 0.24  102,420 tok/s  peak
+12.84 GB  eta 67.3 min
+step   8300/11444  loss 3.2839  lr 1.59e-04  grad_norm 0.25  102,428 tok/s  peak
+12.84 GB  eta 67.0 min
+step   8310/11444  loss 3.2292  lr 1.59e-04  grad_norm 0.24  102,455 tok/s  peak
+12.84 GB  eta 66.8 min
+step   8320/11444  loss 3.1986  lr 1.58e-04  grad_norm 0.25  102,481 tok/s  peak
+12.84 GB  eta 66.6 min
+step   8330/11444  loss 3.2693  lr 1.58e-04  grad_norm 0.25  102,546 tok/s  peak
+12.84 GB  eta 66.3 min
+step   8340/11444  loss 3.2067  lr 1.57e-04  grad_norm 0.24  102,458 tok/s  peak
+12.84 GB  eta 66.2 min
+step   8350/11444  loss 3.1912  lr 1.56e-04  grad_norm 0.24  102,433 tok/s  peak
+12.84 GB  eta 66.0 min
+step   8360/11444  loss 3.1981  lr 1.56e-04  grad_norm 0.25  91,636 tok/s  peak 
+12.84 GB  eta 73.5 min
+step   8370/11444  loss 3.1775  lr 1.55e-04  grad_norm 0.25  102,436 tok/s  peak
+12.84 GB  eta 65.5 min
+step   8380/11444  loss 3.2719  lr 1.55e-04  grad_norm 0.25  102,375 tok/s  peak
+12.84 GB  eta 65.4 min
+step   8390/11444  loss 3.2183  lr 1.54e-04  grad_norm 0.24  102,441 tok/s  peak
+12.84 GB  eta 65.1 min
+step   8400/11444  loss 3.2942  lr 1.53e-04  grad_norm 0.25  102,461 tok/s  peak
+12.84 GB  eta 64.9 min
+step   8410/11444  loss 3.1933  lr 1.53e-04  grad_norm 0.24  102,423 tok/s  peak
+12.84 GB  eta 64.7 min
+step   8420/11444  loss 3.1914  lr 1.52e-04  grad_norm 0.25  102,446 tok/s  peak
+12.84 GB  eta 64.5 min
+step   8430/11444  loss 3.2065  lr 1.52e-04  grad_norm 0.24  102,448 tok/s  peak
+12.84 GB  eta 64.2 min
+step   8440/11444  loss 3.2391  lr 1.51e-04  grad_norm 0.25  102,427 tok/s  peak
+12.84 GB  eta 64.0 min
+step   8450/11444  loss 3.2063  lr 1.51e-04  grad_norm 0.25  102,458 tok/s  peak
+12.84 GB  eta 63.8 min
+step   8460/11444  loss 3.2248  lr 1.50e-04  grad_norm 0.24  102,452 tok/s  peak
+12.84 GB  eta 63.6 min
+step   8470/11444  loss 3.1623  lr 1.49e-04  grad_norm 0.24  102,402 tok/s  peak
+12.84 GB  eta 63.4 min
+step   8480/11444  loss 3.2346  lr 1.49e-04  grad_norm 0.24  102,473 tok/s  peak
+12.84 GB  eta 63.2 min
+step   8490/11444  loss 3.1817  lr 1.48e-04  grad_norm 0.25  102,426 tok/s  peak
+12.84 GB  eta 63.0 min
+step   8500/11444  loss 3.2267  lr 1.48e-04  grad_norm 0.25  102,433 tok/s  peak
+12.84 GB  eta 62.8 min
+  eval step 8500: val_loss 3.1793  ppl 24.03
+step   8510/11444  loss 3.2103  lr 1.47e-04  grad_norm 0.24  107,864 tok/s  peak
+12.84 GB  eta 59.4 min
+step   8520/11444  loss 3.2314  lr 1.47e-04  grad_norm 0.25  107,918 tok/s  peak
+12.84 GB  eta 59.2 min
+step   8530/11444  loss 3.2478  lr 1.46e-04  grad_norm 0.25  107,884 tok/s  peak
+12.84 GB  eta 59.0 min
+step   8540/11444  loss 3.2544  lr 1.46e-04  grad_norm 0.24  107,883 tok/s  peak
+12.84 GB  eta 58.8 min
+step   8550/11444  loss 3.1698  lr 1.45e-04  grad_norm 0.24  107,905 tok/s  peak
+12.84 GB  eta 58.6 min
+step   8560/11444  loss 3.2240  lr 1.44e-04  grad_norm 0.25  107,919 tok/s  peak
+12.84 GB  eta 58.4 min
+step   8570/11444  loss 3.1737  lr 1.44e-04  grad_norm 0.25  107,883 tok/s  peak
+12.84 GB  eta 58.2 min
+step   8580/11444  loss 3.2289  lr 1.43e-04  grad_norm 0.24  107,800 tok/s  peak
+12.84 GB  eta 58.0 min
+step   8590/11444  loss 3.2873  lr 1.43e-04  grad_norm 0.24  107,932 tok/s  peak
+12.84 GB  eta 57.7 min
+step   8600/11444  loss 3.1963  lr 1.42e-04  grad_norm 0.24  107,913 tok/s  peak
+12.84 GB  eta 57.6 min
+step   8610/11444  loss 3.2855  lr 1.42e-04  grad_norm 0.24  107,904 tok/s  peak
+12.84 GB  eta 57.4 min
+step   8620/11444  loss 3.2361  lr 1.41e-04  grad_norm 0.25  107,835 tok/s  peak
+12.84 GB  eta 57.2 min
+step   8630/11444  loss 3.1913  lr 1.41e-04  grad_norm 0.25  107,847 tok/s  peak
+12.84 GB  eta 57.0 min
+step   8640/11444  loss 3.1958  lr 1.40e-04  grad_norm 0.25  107,872 tok/s  peak
+12.84 GB  eta 56.8 min
+step   8650/11444  loss 3.1684  lr 1.40e-04  grad_norm 0.25  107,931 tok/s  peak
+12.84 GB  eta 56.5 min
+step   8660/11444  loss 3.2215  lr 1.39e-04  grad_norm 0.24  107,922 tok/s  peak
+12.84 GB  eta 56.3 min
+step   8670/11444  loss 3.2017  lr 1.38e-04  grad_norm 0.24  107,809 tok/s  peak
+12.84 GB  eta 56.2 min
+step   8680/11444  loss 3.2129  lr 1.38e-04  grad_norm 0.24  107,711 tok/s  peak
+12.84 GB  eta 56.0 min
+step   8690/11444  loss 3.2374  lr 1.37e-04  grad_norm 0.24  107,913 tok/s  peak
+12.84 GB  eta 55.7 min
+step   8700/11444  loss 3.2385  lr 1.37e-04  grad_norm 0.25  107,939 tok/s  peak
+12.84 GB  eta 55.5 min
+step   8710/11444  loss 3.2748  lr 1.36e-04  grad_norm 0.26  107,864 tok/s  peak
+12.84 GB  eta 55.4 min
+step   8720/11444  loss 3.1977  lr 1.36e-04  grad_norm 0.25  107,884 tok/s  peak
+12.84 GB  eta 55.1 min
+step   8730/11444  loss 3.1695  lr 1.35e-04  grad_norm 0.25  107,879 tok/s  peak
+12.84 GB  eta 54.9 min
+step   8740/11444  loss 3.2038  lr 1.35e-04  grad_norm 0.24  107,913 tok/s  peak
+12.84 GB  eta 54.7 min
+step   8750/11444  loss 3.2447  lr 1.34e-04  grad_norm 0.25  107,884 tok/s  peak
+12.84 GB  eta 54.5 min
+step   8760/11444  loss 3.2200  lr 1.34e-04  grad_norm 0.25  107,874 tok/s  peak
+12.84 GB  eta 54.3 min
+step   8770/11444  loss 3.2609  lr 1.33e-04  grad_norm 0.25  107,889 tok/s  peak
+12.84 GB  eta 54.1 min
+step   8780/11444  loss 3.2331  lr 1.33e-04  grad_norm 0.24  107,892 tok/s  peak
+12.84 GB  eta 53.9 min
+step   8790/11444  loss 3.2197  lr 1.32e-04  grad_norm 0.25  107,889 tok/s  peak
+12.84 GB  eta 53.7 min
+step   8800/11444  loss 3.1988  lr 1.32e-04  grad_norm 0.25  107,927 tok/s  peak
+12.84 GB  eta 53.5 min
+step   8810/11444  loss 3.2495  lr 1.31e-04  grad_norm 0.24  107,842 tok/s  peak
+12.84 GB  eta 53.3 min
+step   8820/11444  loss 3.2331  lr 1.31e-04  grad_norm 0.25  107,875 tok/s  peak
+12.84 GB  eta 53.1 min
+step   8830/11444  loss 3.1835  lr 1.30e-04  grad_norm 0.25  107,901 tok/s  peak
+12.84 GB  eta 52.9 min
+step   8840/11444  loss 3.1985  lr 1.30e-04  grad_norm 0.24  107,864 tok/s  peak
+12.84 GB  eta 52.7 min
+step   8850/11444  loss 3.1924  lr 1.29e-04  grad_norm 0.24  107,852 tok/s  peak
+12.84 GB  eta 52.5 min
+step   8860/11444  loss 3.2368  lr 1.29e-04  grad_norm 0.24  107,882 tok/s  peak
+12.84 GB  eta 52.3 min
+step   8870/11444  loss 3.2407  lr 1.28e-04  grad_norm 0.24  107,906 tok/s  peak
+12.84 GB  eta 52.1 min
+step   8880/11444  loss 3.2278  lr 1.28e-04  grad_norm 0.25  107,816 tok/s  peak
+12.84 GB  eta 51.9 min
+step   8890/11444  loss 3.2299  lr 1.27e-04  grad_norm 0.24  107,871 tok/s  peak
+12.84 GB  eta 51.7 min
+step   8900/11444  loss 3.2073  lr 1.27e-04  grad_norm 0.24  107,915 tok/s  peak
+12.84 GB  eta 51.5 min
+step   8910/11444  loss 3.2856  lr 1.26e-04  grad_norm 0.25  107,906 tok/s  peak
+12.84 GB  eta 51.3 min
+step   8920/11444  loss 3.1878  lr 1.26e-04  grad_norm 0.24  107,888 tok/s  peak
+12.84 GB  eta 51.1 min
+step   8930/11444  loss 3.2360  lr 1.25e-04  grad_norm 0.24  107,816 tok/s  peak
+12.84 GB  eta 50.9 min
+step   8940/11444  loss 3.2681  lr 1.25e-04  grad_norm 0.24  107,934 tok/s  peak
+12.84 GB  eta 50.7 min
+step   8950/11444  loss 3.2085  lr 1.24e-04  grad_norm 0.25  107,899 tok/s  peak
+12.84 GB  eta 50.5 min
+step   8960/11444  loss 3.1938  lr 1.24e-04  grad_norm 0.25  107,899 tok/s  peak
+12.84 GB  eta 50.3 min
+step   8970/11444  loss 3.2124  lr 1.23e-04  grad_norm 0.24  107,805 tok/s  peak
+12.84 GB  eta 50.1 min
+step   8980/11444  loss 3.1862  lr 1.23e-04  grad_norm 0.25  107,862 tok/s  peak
+12.84 GB  eta 49.9 min
+step   8990/11444  loss 3.2437  lr 1.22e-04  grad_norm 0.25  107,947 tok/s  peak
+12.84 GB  eta 49.6 min
+step   9000/11444  loss 3.1726  lr 1.22e-04  grad_norm 0.24  107,860 tok/s  peak
+12.84 GB  eta 49.5 min
+  eval step 9000: val_loss 3.1633  ppl 23.65
+step   9010/11444  loss 3.1845  lr 1.21e-04  grad_norm 0.24  107,873 tok/s  peak
+12.84 GB  eta 49.3 min
+step   9020/11444  loss 3.1453  lr 1.21e-04  grad_norm 0.26  107,888 tok/s  peak
+12.84 GB  eta 49.1 min
+step   9030/11444  loss 3.2192  lr 1.20e-04  grad_norm 0.25  107,855 tok/s  peak
+12.84 GB  eta 48.9 min
+step   9040/11444  loss 3.1447  lr 1.20e-04  grad_norm 0.25  107,785 tok/s  peak
+12.84 GB  eta 48.7 min
+step   9050/11444  loss 3.2317  lr 1.19e-04  grad_norm 0.25  107,943 tok/s  peak
+12.84 GB  eta 48.4 min
+step   9060/11444  loss 3.1901  lr 1.19e-04  grad_norm 0.24  107,907 tok/s  peak
+12.84 GB  eta 48.2 min
+step   9070/11444  loss 3.1926  lr 1.18e-04  grad_norm 0.24  107,870 tok/s  peak
+12.84 GB  eta 48.1 min
+step   9080/11444  loss 3.2724  lr 1.18e-04  grad_norm 0.25  107,943 tok/s  peak
+12.84 GB  eta 47.8 min
+step   9090/11444  loss 3.1749  lr 1.17e-04  grad_norm 0.24  107,911 tok/s  peak
+12.84 GB  eta 47.6 min
+step   9100/11444  loss 3.2234  lr 1.17e-04  grad_norm 0.25  107,929 tok/s  peak
+12.84 GB  eta 47.4 min
+step   9110/11444  loss 3.2139  lr 1.16e-04  grad_norm 0.26  107,892 tok/s  peak
+12.84 GB  eta 47.2 min
+step   9120/11444  loss 3.2372  lr 1.16e-04  grad_norm 0.25  107,919 tok/s  peak
+12.84 GB  eta 47.0 min
+step   9130/11444  loss 3.2519  lr 1.15e-04  grad_norm 0.25  107,883 tok/s  peak
+12.84 GB  eta 46.8 min
+step   9140/11444  loss 3.2876  lr 1.15e-04  grad_norm 0.25  107,884 tok/s  peak
+12.84 GB  eta 46.6 min
+step   9150/11444  loss 3.1651  lr 1.15e-04  grad_norm 0.25  107,894 tok/s  peak
+12.84 GB  eta 46.4 min
+step   9160/11444  loss 3.2053  lr 1.14e-04  grad_norm 0.24  107,905 tok/s  peak
+12.84 GB  eta 46.2 min
+step   9170/11444  loss 3.2324  lr 1.14e-04  grad_norm 0.25  107,774 tok/s  peak
+12.84 GB  eta 46.1 min
+step   9180/11444  loss 3.2295  lr 1.13e-04  grad_norm 0.25  107,893 tok/s  peak
+12.84 GB  eta 45.8 min
+step   9190/11444  loss 3.1512  lr 1.13e-04  grad_norm 0.25  107,846 tok/s  peak
+12.84 GB  eta 45.6 min
+step   9200/11444  loss 3.2759  lr 1.12e-04  grad_norm 0.25  107,811 tok/s  peak
+12.84 GB  eta 45.4 min
+step   9210/11444  loss 3.1996  lr 1.12e-04  grad_norm 0.25  107,950 tok/s  peak
+12.84 GB  eta 45.2 min
+step   9220/11444  loss 3.2170  lr 1.11e-04  grad_norm 0.24  107,921 tok/s  peak
+12.84 GB  eta 45.0 min
+step   9230/11444  loss 3.2146  lr 1.11e-04  grad_norm 0.24  107,889 tok/s  peak
+12.84 GB  eta 44.8 min
+step   9240/11444  loss 3.2018  lr 1.10e-04  grad_norm 0.25  107,869 tok/s  peak
+12.84 GB  eta 44.6 min
+step   9250/11444  loss 3.2721  lr 1.10e-04  grad_norm 0.25  107,898 tok/s  peak
+12.84 GB  eta 44.4 min
+step   9260/11444  loss 3.1862  lr 1.10e-04  grad_norm 0.25  107,948 tok/s  peak
+12.84 GB  eta 44.2 min
+step   9270/11444  loss 3.1948  lr 1.09e-04  grad_norm 0.24  107,971 tok/s  peak
+12.84 GB  eta 44.0 min
+step   9280/11444  loss 3.1795  lr 1.09e-04  grad_norm 0.26  107,940 tok/s  peak
+12.84 GB  eta 43.8 min
+step   9290/11444  loss 3.1499  lr 1.08e-04  grad_norm 0.25  107,986 tok/s  peak
+12.84 GB  eta 43.6 min
+step   9300/11444  loss 3.2446  lr 1.08e-04  grad_norm 0.25  107,956 tok/s  peak
+12.84 GB  eta 43.4 min
+step   9310/11444  loss 3.2318  lr 1.07e-04  grad_norm 0.25  107,981 tok/s  peak
+12.84 GB  eta 43.2 min
+step   9320/11444  loss 3.2504  lr 1.07e-04  grad_norm 0.25  107,961 tok/s  peak
+12.84 GB  eta 43.0 min
+step   9330/11444  loss 3.2444  lr 1.07e-04  grad_norm 0.25  107,992 tok/s  peak
+12.84 GB  eta 42.7 min
+step   9340/11444  loss 3.1756  lr 1.06e-04  grad_norm 0.25  107,950 tok/s  peak
+12.84 GB  eta 42.6 min
+step   9350/11444  loss 3.2410  lr 1.06e-04  grad_norm 0.24  107,941 tok/s  peak
+12.84 GB  eta 42.4 min
+step   9360/11444  loss 3.2701  lr 1.05e-04  grad_norm 0.25  107,902 tok/s  peak
+12.84 GB  eta 42.2 min
+step   9370/11444  loss 3.2546  lr 1.05e-04  grad_norm 0.25  107,977 tok/s  peak
+12.84 GB  eta 41.9 min
+step   9380/11444  loss 3.2106  lr 1.04e-04  grad_norm 0.24  107,914 tok/s  peak
+12.84 GB  eta 41.8 min
+step   9390/11444  loss 3.2046  lr 1.04e-04  grad_norm 0.24  107,952 tok/s  peak
+12.84 GB  eta 41.5 min
+step   9400/11444  loss 3.1504  lr 1.04e-04  grad_norm 0.24  107,936 tok/s  peak
+12.84 GB  eta 41.3 min
+step   9410/11444  loss 3.3045  lr 1.03e-04  grad_norm 0.25  107,994 tok/s  peak
+12.84 GB  eta 41.1 min
+step   9420/11444  loss 3.1905  lr 1.03e-04  grad_norm 0.25  107,962 tok/s  peak
+12.84 GB  eta 40.9 min
+step   9430/11444  loss 3.2380  lr 1.02e-04  grad_norm 0.25  107,946 tok/s  peak
+12.84 GB  eta 40.7 min
+step   9440/11444  loss 3.1765  lr 1.02e-04  grad_norm 0.25  107,992 tok/s  peak
+12.84 GB  eta 40.5 min
+step   9450/11444  loss 3.2178  lr 1.02e-04  grad_norm 0.25  107,973 tok/s  peak
+12.84 GB  eta 40.3 min
+step   9460/11444  loss 3.2740  lr 1.01e-04  grad_norm 0.25  108,013 tok/s  peak
+12.84 GB  eta 40.1 min
+step   9470/11444  loss 3.2016  lr 1.01e-04  grad_norm 0.25  108,001 tok/s  peak
+12.84 GB  eta 39.9 min
+step   9480/11444  loss 3.2354  lr 1.00e-04  grad_norm 0.25  107,941 tok/s  peak
+12.84 GB  eta 39.7 min
+step   9490/11444  loss 3.1603  lr 9.99e-05  grad_norm 0.24  107,892 tok/s  peak
+12.84 GB  eta 39.5 min
+step   9500/11444  loss 3.2271  lr 9.95e-05  grad_norm 0.25  107,873 tok/s  peak
+12.84 GB  eta 39.3 min
+  eval step 9500: val_loss 3.1663  ppl 23.72
+step   9510/11444  loss 3.1840  lr 9.91e-05  grad_norm 0.24  107,841 tok/s  peak
+12.84 GB  eta 39.2 min
+step   9520/11444  loss 3.1619  lr 9.88e-05  grad_norm 0.25  107,814 tok/s  peak
+12.84 GB  eta 39.0 min
+step   9530/11444  loss 3.1723  lr 9.84e-05  grad_norm 0.24  107,860 tok/s  peak
+12.84 GB  eta 38.7 min
+step   9540/11444  loss 3.2337  lr 9.80e-05  grad_norm 0.24  107,845 tok/s  peak
+12.84 GB  eta 38.5 min
+step   9550/11444  loss 3.2043  lr 9.76e-05  grad_norm 0.25  107,829 tok/s  peak
+12.84 GB  eta 38.4 min
+step   9560/11444  loss 3.2264  lr 9.72e-05  grad_norm 0.24  107,857 tok/s  peak
+12.84 GB  eta 38.1 min
+step   9570/11444  loss 3.2186  lr 9.68e-05  grad_norm 0.24  107,809 tok/s  peak
+12.84 GB  eta 38.0 min
+step   9580/11444  loss 3.2175  lr 9.64e-05  grad_norm 0.24  107,848 tok/s  peak
+12.84 GB  eta 37.7 min
+step   9590/11444  loss 3.2752  lr 9.60e-05  grad_norm 0.24  107,866 tok/s  peak
+12.84 GB  eta 37.5 min
+step   9600/11444  loss 3.1499  lr 9.57e-05  grad_norm 0.25  107,869 tok/s  peak
+12.84 GB  eta 37.3 min
+step   9610/11444  loss 3.2029  lr 9.53e-05  grad_norm 0.25  107,808 tok/s  peak
+12.84 GB  eta 37.1 min
+step   9620/11444  loss 3.2795  lr 9.49e-05  grad_norm 0.25  107,871 tok/s  peak
+12.84 GB  eta 36.9 min
+step   9630/11444  loss 3.2245  lr 9.45e-05  grad_norm 0.24  107,807 tok/s  peak
+12.84 GB  eta 36.7 min
+step   9640/11444  loss 3.1801  lr 9.42e-05  grad_norm 0.25  107,827 tok/s  peak
+12.84 GB  eta 36.5 min
+step   9650/11444  loss 3.2054  lr 9.38e-05  grad_norm 0.24  107,844 tok/s  peak
+12.84 GB  eta 36.3 min
+step   9660/11444  loss 3.2977  lr 9.34e-05  grad_norm 0.25  107,844 tok/s  peak
+12.84 GB  eta 36.1 min
+step   9670/11444  loss 3.2421  lr 9.31e-05  grad_norm 0.25  107,888 tok/s  peak
+12.84 GB  eta 35.9 min
+step   9680/11444  loss 3.2209  lr 9.27e-05  grad_norm 0.24  107,854 tok/s  peak
+12.84 GB  eta 35.7 min
+step   9690/11444  loss 3.2077  lr 9.23e-05  grad_norm 0.25  107,858 tok/s  peak
+12.84 GB  eta 35.5 min
+step   9700/11444  loss 3.1940  lr 9.20e-05  grad_norm 0.25  107,844 tok/s  peak
+12.84 GB  eta 35.3 min
+step   9710/11444  loss 3.2320  lr 9.16e-05  grad_norm 0.25  107,883 tok/s  peak
+12.84 GB  eta 35.1 min
+step   9720/11444  loss 3.2756  lr 9.13e-05  grad_norm 0.25  107,842 tok/s  peak
+12.84 GB  eta 34.9 min
+step   9730/11444  loss 3.1669  lr 9.09e-05  grad_norm 0.24  107,737 tok/s  peak
+12.84 GB  eta 34.7 min
+step   9740/11444  loss 3.1945  lr 9.06e-05  grad_norm 0.25  107,883 tok/s  peak
+12.84 GB  eta 34.5 min
+step   9750/11444  loss 3.1760  lr 9.02e-05  grad_norm 0.24  107,877 tok/s  peak
+12.84 GB  eta 34.3 min
+step   9760/11444  loss 3.3076  lr 8.99e-05  grad_norm 0.25  107,853 tok/s  peak
+12.84 GB  eta 34.1 min
+step   9770/11444  loss 3.2110  lr 8.95e-05  grad_norm 0.25  107,903 tok/s  peak
+12.84 GB  eta 33.9 min
+step   9780/11444  loss 3.2077  lr 8.92e-05  grad_norm 0.24  107,916 tok/s  peak
+12.84 GB  eta 33.7 min
+step   9790/11444  loss 3.2560  lr 8.88e-05  grad_norm 0.25  107,837 tok/s  peak
+12.84 GB  eta 33.5 min
+step   9800/11444  loss 3.1917  lr 8.85e-05  grad_norm 0.24  107,846 tok/s  peak
+12.84 GB  eta 33.3 min
+step   9810/11444  loss 3.1382  lr 8.81e-05  grad_norm 0.25  107,860 tok/s  peak
+12.84 GB  eta 33.1 min
+step   9820/11444  loss 3.1492  lr 8.78e-05  grad_norm 0.24  107,846 tok/s  peak
+12.84 GB  eta 32.9 min
+step   9830/11444  loss 3.2022  lr 8.75e-05  grad_norm 0.25  107,877 tok/s  peak
+12.84 GB  eta 32.7 min
+step   9840/11444  loss 3.2159  lr 8.71e-05  grad_norm 0.25  107,925 tok/s  peak
+12.84 GB  eta 32.4 min
+step   9850/11444  loss 3.2340  lr 8.68e-05  grad_norm 0.25  107,879 tok/s  peak
+12.84 GB  eta 32.3 min
+step   9860/11444  loss 3.2172  lr 8.65e-05  grad_norm 0.24  107,841 tok/s  peak
+12.84 GB  eta 32.1 min
+step   9870/11444  loss 3.2240  lr 8.61e-05  grad_norm 0.24  107,817 tok/s  peak
+12.84 GB  eta 31.9 min
+step   9880/11444  loss 3.2173  lr 8.58e-05  grad_norm 0.24  107,809 tok/s  peak
+12.84 GB  eta 31.7 min
+step   9890/11444  loss 3.1810  lr 8.55e-05  grad_norm 0.24  107,741 tok/s  peak
+12.84 GB  eta 31.5 min
+step   9900/11444  loss 3.2212  lr 8.52e-05  grad_norm 0.24  107,776 tok/s  peak
+12.84 GB  eta 31.3 min
+step   9910/11444  loss 3.1962  lr 8.49e-05  grad_norm 0.25  107,853 tok/s  peak
+12.84 GB  eta 31.1 min
+step   9920/11444  loss 3.2279  lr 8.45e-05  grad_norm 0.25  107,886 tok/s  peak
+12.84 GB  eta 30.8 min
+step   9930/11444  loss 3.1612  lr 8.42e-05  grad_norm 0.24  107,749 tok/s  peak
+12.84 GB  eta 30.7 min
+step   9940/11444  loss 3.2196  lr 8.39e-05  grad_norm 0.24  107,872 tok/s  peak
+12.84 GB  eta 30.4 min
+step   9950/11444  loss 3.2017  lr 8.36e-05  grad_norm 0.24  107,869 tok/s  peak
+12.84 GB  eta 30.2 min
+step   9960/11444  loss 3.2311  lr 8.33e-05  grad_norm 0.25  107,855 tok/s  peak
+12.84 GB  eta 30.0 min
+step   9970/11444  loss 3.2395  lr 8.30e-05  grad_norm 0.24  107,870 tok/s  peak
+12.84 GB  eta 29.8 min
+step   9980/11444  loss 3.2434  lr 8.27e-05  grad_norm 0.24  107,858 tok/s  peak
+12.84 GB  eta 29.6 min
+step   9990/11444  loss 3.1954  lr 8.24e-05  grad_norm 0.24  107,842 tok/s  peak
+12.84 GB  eta 29.4 min
+step  10000/11444  loss 3.2346  lr 8.21e-05  grad_norm 0.25  107,847 tok/s  peak
+12.84 GB  eta 29.2 min
+  eval step 10000: val_loss 3.1668  ppl 23.73
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.93it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.93it/s]
+step  10010/11444  loss 3.2245  lr 8.18e-05  grad_norm 0.25  102,543 tok/s  peak
+12.84 GB  eta 30.5 min
+step  10020/11444  loss 3.1374  lr 8.15e-05  grad_norm 0.24  102,440 tok/s  peak
+12.84 GB  eta 30.3 min
+step  10030/11444  loss 3.1625  lr 8.12e-05  grad_norm 0.26  102,446 tok/s  peak
+12.84 GB  eta 30.1 min
+step  10040/11444  loss 3.2116  lr 8.09e-05  grad_norm 0.24  102,446 tok/s  peak
+12.84 GB  eta 29.9 min
+step  10050/11444  loss 3.2556  lr 8.06e-05  grad_norm 0.25  102,447 tok/s  peak
+12.84 GB  eta 29.7 min
+step  10060/11444  loss 3.2110  lr 8.03e-05  grad_norm 0.25  102,490 tok/s  peak
+12.84 GB  eta 29.5 min
+step  10070/11444  loss 3.2342  lr 8.00e-05  grad_norm 0.25  102,454 tok/s  peak
+12.84 GB  eta 29.3 min
+step  10080/11444  loss 3.2814  lr 7.97e-05  grad_norm 0.25  102,452 tok/s  peak
+12.84 GB  eta 29.1 min
+step  10090/11444  loss 3.2010  lr 7.94e-05  grad_norm 0.25  102,436 tok/s  peak
+12.84 GB  eta 28.9 min
+step  10100/11444  loss 3.1763  lr 7.91e-05  grad_norm 0.24  102,524 tok/s  peak
+12.84 GB  eta 28.6 min
+step  10110/11444  loss 3.1662  lr 7.89e-05  grad_norm 0.24  102,441 tok/s  peak
+12.84 GB  eta 28.4 min
+step  10120/11444  loss 3.1856  lr 7.86e-05  grad_norm 0.24  102,417 tok/s  peak
+12.84 GB  eta 28.2 min
+step  10130/11444  loss 3.2380  lr 7.83e-05  grad_norm 0.24  102,408 tok/s  peak
+12.84 GB  eta 28.0 min
+step  10140/11444  loss 3.1980  lr 7.80e-05  grad_norm 0.24  102,458 tok/s  peak
+12.84 GB  eta 27.8 min
+step  10150/11444  loss 3.2042  lr 7.78e-05  grad_norm 0.24  102,457 tok/s  peak
+12.84 GB  eta 27.6 min
+step  10160/11444  loss 3.1950  lr 7.75e-05  grad_norm 0.24  102,470 tok/s  peak
+12.84 GB  eta 27.4 min
+step  10170/11444  loss 3.2225  lr 7.72e-05  grad_norm 0.24  102,478 tok/s  peak
+12.84 GB  eta 27.1 min
+step  10180/11444  loss 3.2049  lr 7.70e-05  grad_norm 0.25  102,431 tok/s  peak
+12.84 GB  eta 26.9 min
+step  10190/11444  loss 3.2109  lr 7.67e-05  grad_norm 0.25  102,442 tok/s  peak
+12.84 GB  eta 26.7 min
+step  10200/11444  loss 3.1757  lr 7.64e-05  grad_norm 0.24  102,366 tok/s  peak
+12.84 GB  eta 26.5 min
+step  10210/11444  loss 3.2306  lr 7.62e-05  grad_norm 0.24  102,458 tok/s  peak
+12.84 GB  eta 26.3 min
+step  10220/11444  loss 3.2170  lr 7.59e-05  grad_norm 0.25  102,505 tok/s  peak
+12.84 GB  eta 26.1 min
+step  10230/11444  loss 3.2718  lr 7.57e-05  grad_norm 0.25  102,418 tok/s  peak
+12.84 GB  eta 25.9 min
+step  10240/11444  loss 3.2043  lr 7.54e-05  grad_norm 0.25  102,459 tok/s  peak
+12.84 GB  eta 25.6 min
+step  10250/11444  loss 3.2308  lr 7.52e-05  grad_norm 0.25  102,443 tok/s  peak
+12.84 GB  eta 25.4 min
+step  10260/11444  loss 3.2250  lr 7.49e-05  grad_norm 0.24  102,445 tok/s  peak
+12.84 GB  eta 25.2 min
+step  10270/11444  loss 3.2209  lr 7.47e-05  grad_norm 0.25  102,464 tok/s  peak
+12.84 GB  eta 25.0 min
+step  10280/11444  loss 3.1764  lr 7.44e-05  grad_norm 0.25  102,416 tok/s  peak
+12.84 GB  eta 24.8 min
+step  10290/11444  loss 3.2000  lr 7.42e-05  grad_norm 0.25  102,474 tok/s  peak
+12.84 GB  eta 24.6 min
+step  10300/11444  loss 3.1809  lr 7.39e-05  grad_norm 0.25  102,459 tok/s  peak
+12.84 GB  eta 24.4 min
+step  10310/11444  loss 3.2448  lr 7.37e-05  grad_norm 0.24  102,499 tok/s  peak
+12.84 GB  eta 24.1 min
+step  10320/11444  loss 3.1643  lr 7.34e-05  grad_norm 0.25  102,442 tok/s  peak
+12.84 GB  eta 23.9 min
+step  10330/11444  loss 3.1797  lr 7.32e-05  grad_norm 0.25  102,444 tok/s  peak
+12.84 GB  eta 23.7 min
+step  10340/11444  loss 3.2107  lr 7.30e-05  grad_norm 0.24  102,454 tok/s  peak
+12.84 GB  eta 23.5 min
+step  10350/11444  loss 3.2213  lr 7.27e-05  grad_norm 0.24  102,472 tok/s  peak
+12.84 GB  eta 23.3 min
+step  10360/11444  loss 3.1247  lr 7.25e-05  grad_norm 0.25  102,363 tok/s  peak
+12.84 GB  eta 23.1 min
+step  10370/11444  loss 3.1489  lr 7.23e-05  grad_norm 0.25  102,383 tok/s  peak
+12.84 GB  eta 22.9 min
+step  10380/11444  loss 3.1706  lr 7.21e-05  grad_norm 0.24  102,465 tok/s  peak
+12.84 GB  eta 22.7 min
+step  10390/11444  loss 3.1758  lr 7.18e-05  grad_norm 0.24  102,479 tok/s  peak
+12.84 GB  eta 22.4 min
+step  10400/11444  loss 3.2524  lr 7.16e-05  grad_norm 0.25  102,401 tok/s  peak
+12.84 GB  eta 22.3 min
+step  10410/11444  loss 3.2125  lr 7.14e-05  grad_norm 0.25  102,463 tok/s  peak
+12.84 GB  eta 22.0 min
+step  10420/11444  loss 3.2164  lr 7.12e-05  grad_norm 0.25  102,459 tok/s  peak
+12.84 GB  eta 21.8 min
+step  10430/11444  loss 3.2862  lr 7.10e-05  grad_norm 0.25  102,457 tok/s  peak
+12.84 GB  eta 21.6 min
+step  10440/11444  loss 3.2354  lr 7.07e-05  grad_norm 0.25  102,453 tok/s  peak
+12.84 GB  eta 21.4 min
+step  10450/11444  loss 3.2090  lr 7.05e-05  grad_norm 0.24  102,399 tok/s  peak
+12.84 GB  eta 21.2 min
+step  10460/11444  loss 3.2121  lr 7.03e-05  grad_norm 0.25  102,490 tok/s  peak
+12.84 GB  eta 21.0 min
+step  10470/11444  loss 3.1915  lr 7.01e-05  grad_norm 0.25  102,446 tok/s  peak
+12.84 GB  eta 20.7 min
+step  10480/11444  loss 3.1898  lr 6.99e-05  grad_norm 0.25  102,450 tok/s  peak
+12.84 GB  eta 20.5 min
+step  10490/11444  loss 3.2362  lr 6.97e-05  grad_norm 0.25  102,461 tok/s  peak
+12.84 GB  eta 20.3 min
+step  10500/11444  loss 3.2415  lr 6.95e-05  grad_norm 0.24  102,456 tok/s  peak
+12.84 GB  eta 20.1 min
+  eval step 10500: val_loss 3.1442  ppl 23.20
+step  10510/11444  loss 3.1720  lr 6.93e-05  grad_norm 0.24  107,881 tok/s  peak
+12.84 GB  eta 18.9 min
+step  10520/11444  loss 3.1930  lr 6.91e-05  grad_norm 0.25  107,871 tok/s  peak
+12.84 GB  eta 18.7 min
+step  10530/11444  loss 3.2149  lr 6.89e-05  grad_norm 0.25  107,839 tok/s  peak
+12.84 GB  eta 18.5 min
+step  10540/11444  loss 3.2424  lr 6.87e-05  grad_norm 0.24  107,883 tok/s  peak
+12.84 GB  eta 18.3 min
+step  10550/11444  loss 3.2139  lr 6.85e-05  grad_norm 0.24  107,858 tok/s  peak
+12.84 GB  eta 18.1 min
+step  10560/11444  loss 3.1823  lr 6.83e-05  grad_norm 0.25  107,836 tok/s  peak
+12.84 GB  eta 17.9 min
+step  10570/11444  loss 3.1744  lr 6.82e-05  grad_norm 0.24  107,796 tok/s  peak
+12.84 GB  eta 17.7 min
+step  10580/11444  loss 3.2193  lr 6.80e-05  grad_norm 0.24  107,889 tok/s  peak
+12.84 GB  eta 17.5 min
+step  10590/11444  loss 3.2354  lr 6.78e-05  grad_norm 0.25  107,873 tok/s  peak
+12.84 GB  eta 17.3 min
+step  10600/11444  loss 3.2101  lr 6.76e-05  grad_norm 0.24  107,821 tok/s  peak
+12.84 GB  eta 17.1 min
+step  10610/11444  loss 3.1512  lr 6.74e-05  grad_norm 0.25  107,824 tok/s  peak
+12.84 GB  eta 16.9 min
+step  10620/11444  loss 3.2483  lr 6.73e-05  grad_norm 0.24  107,826 tok/s  peak
+12.84 GB  eta 16.7 min
+step  10630/11444  loss 3.2375  lr 6.71e-05  grad_norm 0.24  107,845 tok/s  peak
+12.84 GB  eta 16.5 min
+step  10640/11444  loss 3.2817  lr 6.69e-05  grad_norm 0.25  107,826 tok/s  peak
+12.84 GB  eta 16.3 min
+step  10650/11444  loss 3.2369  lr 6.67e-05  grad_norm 0.24  107,822 tok/s  peak
+12.84 GB  eta 16.1 min
+step  10660/11444  loss 3.1347  lr 6.66e-05  grad_norm 0.24  107,772 tok/s  peak
+12.84 GB  eta 15.9 min
+step  10670/11444  loss 3.2651  lr 6.64e-05  grad_norm 0.24  107,816 tok/s  peak
+12.84 GB  eta 15.7 min
+step  10680/11444  loss 3.2154  lr 6.62e-05  grad_norm 0.24  107,859 tok/s  peak
+12.84 GB  eta 15.5 min
+step  10690/11444  loss 3.2071  lr 6.61e-05  grad_norm 0.24  107,860 tok/s  peak
+12.84 GB  eta 15.3 min
+step  10700/11444  loss 3.1728  lr 6.59e-05  grad_norm 0.25  107,889 tok/s  peak
+12.84 GB  eta 15.0 min
+step  10710/11444  loss 3.2650  lr 6.58e-05  grad_norm 0.25  107,863 tok/s  peak
+12.84 GB  eta 14.8 min
+step  10720/11444  loss 3.2274  lr 6.56e-05  grad_norm 0.25  107,833 tok/s  peak
+12.84 GB  eta 14.6 min
+step  10730/11444  loss 3.2061  lr 6.55e-05  grad_norm 0.24  107,843 tok/s  peak
+12.84 GB  eta 14.4 min
+step  10740/11444  loss 3.2253  lr 6.53e-05  grad_norm 0.25  107,851 tok/s  peak
+12.84 GB  eta 14.2 min
+step  10750/11444  loss 3.2076  lr 6.52e-05  grad_norm 0.25  107,908 tok/s  peak
+12.84 GB  eta 14.0 min
+step  10760/11444  loss 3.1651  lr 6.50e-05  grad_norm 0.25  107,793 tok/s  peak
+12.84 GB  eta 13.8 min
+step  10770/11444  loss 3.2801  lr 6.49e-05  grad_norm 0.25  107,876 tok/s  peak
+12.84 GB  eta 13.6 min
+step  10780/11444  loss 3.1506  lr 6.47e-05  grad_norm 0.24  107,819 tok/s  peak
+12.84 GB  eta 13.4 min
+step  10790/11444  loss 3.2904  lr 6.46e-05  grad_norm 0.25  107,832 tok/s  peak
+12.84 GB  eta 13.2 min
+step  10800/11444  loss 3.2153  lr 6.44e-05  grad_norm 0.24  107,796 tok/s  peak
+12.84 GB  eta 13.0 min
+step  10810/11444  loss 3.1635  lr 6.43e-05  grad_norm 0.24  107,906 tok/s  peak
+12.84 GB  eta 12.8 min
+step  10820/11444  loss 3.1050  lr 6.42e-05  grad_norm 0.25  107,850 tok/s  peak
+12.84 GB  eta 12.6 min
+step  10830/11444  loss 3.2476  lr 6.40e-05  grad_norm 0.25  107,880 tok/s  peak
+12.84 GB  eta 12.4 min
+step  10840/11444  loss 3.2178  lr 6.39e-05  grad_norm 0.25  107,808 tok/s  peak
+12.84 GB  eta 12.2 min
+step  10850/11444  loss 3.2181  lr 6.38e-05  grad_norm 0.25  107,781 tok/s  peak
+12.84 GB  eta 12.0 min
+step  10860/11444  loss 3.2259  lr 6.37e-05  grad_norm 0.25  107,895 tok/s  peak
+12.84 GB  eta 11.8 min
+step  10870/11444  loss 3.1587  lr 6.35e-05  grad_norm 0.25  107,900 tok/s  peak
+12.84 GB  eta 11.6 min
+step  10880/11444  loss 3.2007  lr 6.34e-05  grad_norm 0.25  107,887 tok/s  peak
+12.84 GB  eta 11.4 min
+step  10890/11444  loss 3.2628  lr 6.33e-05  grad_norm 0.24  107,875 tok/s  peak
+12.84 GB  eta 11.2 min
+step  10900/11444  loss 3.2344  lr 6.32e-05  grad_norm 0.24  107,754 tok/s  peak
+12.84 GB  eta 11.0 min
+step  10910/11444  loss 3.1782  lr 6.31e-05  grad_norm 0.25  107,798 tok/s  peak
+12.84 GB  eta 10.8 min
+step  10920/11444  loss 3.2086  lr 6.29e-05  grad_norm 0.25  107,892 tok/s  peak
+12.84 GB  eta 10.6 min
+step  10930/11444  loss 3.1838  lr 6.28e-05  grad_norm 0.24  107,863 tok/s  peak
+12.84 GB  eta 10.4 min
+step  10940/11444  loss 3.1936  lr 6.27e-05  grad_norm 0.24  107,832 tok/s  peak
+12.84 GB  eta 10.2 min
+step  10950/11444  loss 3.1842  lr 6.26e-05  grad_norm 0.25  107,777 tok/s  peak
+12.84 GB  eta 10.0 min
+step  10960/11444  loss 3.2327  lr 6.25e-05  grad_norm 0.25  107,830 tok/s  peak
+12.84 GB  eta 9.8 min
+step  10970/11444  loss 3.2821  lr 6.24e-05  grad_norm 0.25  107,839 tok/s  peak
+12.84 GB  eta 9.6 min
+step  10980/11444  loss 3.2359  lr 6.23e-05  grad_norm 0.25  107,854 tok/s  peak
+12.84 GB  eta 9.4 min
+step  10990/11444  loss 3.2128  lr 6.22e-05  grad_norm 0.25  107,862 tok/s  peak
+12.84 GB  eta 9.2 min
+step  11000/11444  loss 3.2411  lr 6.21e-05  grad_norm 0.25  107,887 tok/s  peak
+12.84 GB  eta 9.0 min
+  eval step 11000: val_loss 3.1505  ppl 23.35
+step  11010/11444  loss 3.2549  lr 6.20e-05  grad_norm 0.24  107,836 tok/s  peak
+12.84 GB  eta 8.8 min
+step  11020/11444  loss 3.2308  lr 6.19e-05  grad_norm 0.25  107,887 tok/s  peak
+12.84 GB  eta 8.6 min
+step  11030/11444  loss 3.2484  lr 6.18e-05  grad_norm 0.25  107,829 tok/s  peak
+12.84 GB  eta 8.4 min
+step  11040/11444  loss 3.2067  lr 6.17e-05  grad_norm 0.25  107,843 tok/s  peak
+12.84 GB  eta 8.2 min
+step  11050/11444  loss 3.2380  lr 6.17e-05  grad_norm 0.26  107,865 tok/s  peak
+12.84 GB  eta 8.0 min
+step  11060/11444  loss 3.1914  lr 6.16e-05  grad_norm 0.25  107,877 tok/s  peak
+12.84 GB  eta 7.8 min
+step  11070/11444  loss 3.1982  lr 6.15e-05  grad_norm 0.25  107,917 tok/s  peak
+12.84 GB  eta 7.6 min
+step  11080/11444  loss 3.2503  lr 6.14e-05  grad_norm 0.25  107,834 tok/s  peak
+12.84 GB  eta 7.4 min
+step  11090/11444  loss 3.2259  lr 6.13e-05  grad_norm 0.24  107,780 tok/s  peak
+12.84 GB  eta 7.2 min
+step  11100/11444  loss 3.1490  lr 6.13e-05  grad_norm 0.24  107,810 tok/s  peak
+12.84 GB  eta 7.0 min
+step  11110/11444  loss 3.1904  lr 6.12e-05  grad_norm 0.25  107,836 tok/s  peak
+12.84 GB  eta 6.7 min
+step  11120/11444  loss 3.2101  lr 6.11e-05  grad_norm 0.25  107,820 tok/s  peak
+12.84 GB  eta 6.5 min
+step  11130/11444  loss 3.1948  lr 6.11e-05  grad_norm 0.25  107,789 tok/s  peak
+12.84 GB  eta 6.3 min
+step  11140/11444  loss 3.2653  lr 6.10e-05  grad_norm 0.24  107,744 tok/s  peak
+12.84 GB  eta 6.1 min
+step  11150/11444  loss 3.1660  lr 6.09e-05  grad_norm 0.24  107,830 tok/s  peak
+12.84 GB  eta 5.9 min
+step  11160/11444  loss 3.2341  lr 6.09e-05  grad_norm 0.25  107,809 tok/s  peak
+12.84 GB  eta 5.7 min
+step  11170/11444  loss 3.2477  lr 6.08e-05  grad_norm 0.24  107,821 tok/s  peak
+12.84 GB  eta 5.5 min
+step  11180/11444  loss 3.1799  lr 6.07e-05  grad_norm 0.25  107,834 tok/s  peak
+12.84 GB  eta 5.3 min
+step  11190/11444  loss 3.1912  lr 6.07e-05  grad_norm 0.25  107,833 tok/s  peak
+12.84 GB  eta 5.1 min
+step  11200/11444  loss 3.2758  lr 6.06e-05  grad_norm 0.25  107,872 tok/s  peak
+12.84 GB  eta 4.9 min
+step  11210/11444  loss 3.1297  lr 6.06e-05  grad_norm 0.25  107,875 tok/s  peak
+12.84 GB  eta 4.7 min
+step  11220/11444  loss 3.2116  lr 6.05e-05  grad_norm 0.25  107,839 tok/s  peak
+12.84 GB  eta 4.5 min
+step  11230/11444  loss 3.1111  lr 6.05e-05  grad_norm 0.24  107,799 tok/s  peak
+12.84 GB  eta 4.3 min
+step  11240/11444  loss 3.2976  lr 6.04e-05  grad_norm 0.25  107,886 tok/s  peak
+12.84 GB  eta 4.1 min
+step  11250/11444  loss 3.1918  lr 6.04e-05  grad_norm 0.24  107,873 tok/s  peak
+12.84 GB  eta 3.9 min
+step  11260/11444  loss 3.2515  lr 6.04e-05  grad_norm 0.25  107,808 tok/s  peak
+12.84 GB  eta 3.7 min
+step  11270/11444  loss 3.2624  lr 6.03e-05  grad_norm 0.24  107,867 tok/s  peak
+12.84 GB  eta 3.5 min
+step  11280/11444  loss 3.1646  lr 6.03e-05  grad_norm 0.25  107,849 tok/s  peak
+12.84 GB  eta 3.3 min
+step  11290/11444  loss 3.1413  lr 6.03e-05  grad_norm 0.24  107,834 tok/s  peak
+12.84 GB  eta 3.1 min
+step  11300/11444  loss 3.1413  lr 6.02e-05  grad_norm 0.25  107,842 tok/s  peak
+12.84 GB  eta 2.9 min
+step  11310/11444  loss 3.1766  lr 6.02e-05  grad_norm 0.24  107,867 tok/s  peak
+12.84 GB  eta 2.7 min
+step  11320/11444  loss 3.1685  lr 6.02e-05  grad_norm 0.24  107,862 tok/s  peak
+12.84 GB  eta 2.5 min
+step  11330/11444  loss 3.2365  lr 6.01e-05  grad_norm 0.24  107,847 tok/s  peak
+12.84 GB  eta 2.3 min
+step  11340/11444  loss 3.1867  lr 6.01e-05  grad_norm 0.25  107,799 tok/s  peak
+12.84 GB  eta 2.1 min
+step  11350/11444  loss 3.1857  lr 6.01e-05  grad_norm 0.24  107,913 tok/s  peak
+12.84 GB  eta 1.9 min
+step  11360/11444  loss 3.2477  lr 6.01e-05  grad_norm 0.25  107,810 tok/s  peak
+12.84 GB  eta 1.7 min
+step  11370/11444  loss 3.1657  lr 6.01e-05  grad_norm 0.25  107,816 tok/s  peak
+12.84 GB  eta 1.5 min
+step  11380/11444  loss 3.2654  lr 6.00e-05  grad_norm 0.25  107,853 tok/s  peak
+12.84 GB  eta 1.3 min
+step  11390/11444  loss 3.2462  lr 6.00e-05  grad_norm 0.25  107,788 tok/s  peak
+12.84 GB  eta 1.1 min
+step  11400/11444  loss 3.1935  lr 6.00e-05  grad_norm 0.25  107,878 tok/s  peak
+12.84 GB  eta 0.9 min
+step  11410/11444  loss 3.1763  lr 6.00e-05  grad_norm 0.25  107,867 tok/s  peak
+12.84 GB  eta 0.7 min
+step  11420/11444  loss 3.1444  lr 6.00e-05  grad_norm 0.24  107,837 tok/s  peak
+12.84 GB  eta 0.5 min
+step  11430/11444  loss 3.1891  lr 6.00e-05  grad_norm 0.24  107,849 tok/s  peak
+12.84 GB  eta 0.3 min
+step  11440/11444  loss 3.2146  lr 6.00e-05  grad_norm 0.25  107,834 tok/s  peak
+12.84 GB  eta 0.1 min
+step  11443/11444  loss 3.1409  lr 6.00e-05  grad_norm 0.24  107,786 tok/s  peak
+12.84 GB  eta 0.0 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.88it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.87it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.78it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.77it/s]
+wrote runs/pretrain_110m_fineweb/metrics.json

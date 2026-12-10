@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the Graph RAG approach splits source documents into text chunks (specifically 600-token chunks with 100-token overlaps in the tested configuration) and uses an LLM to extract entities, relationships, and claims from these chunks to build a graph index [2404.16130]. In contrast, the DPR approach processes passages (using a 100-token length for the reader) and employs a dense vector space model to encode these passages into vector representations for similarity retrieval, rather than using an LLM to extract structured graph entities from the initial chunks [2004.04906].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Graph RAG splits source documents into text chunks.\",\n    \"The tested Graph RAG configuration uses 600-token chunks.\",\n    \"The tested Graph RAG configuration uses 100-token overlaps.\",\n    \"Graph RAG uses an LLM to extract entities from text chunks.\",\n    \"Graph RAG uses an LLM to extract relationships from text chunks.\",\n    \"Graph RAG uses an LLM to extract claims from text chunks.\",\n    \"Graph RAG builds a graph index from extracted entities, relationships, and claims.\",\n    \"DPR processes passages.\",\n    \"The DPR reader uses a 100-token length for passages.\",\n    \"DPR employs a dense vector space model.\",\n    \"DPR encodes passages into vector representations.\",\n    \"DPR uses vector representations for similarity retrieval.\",\n    \"DPR does not use an LLM to extract structured graph entities from initial chunks.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 211,
+    "prompt_eval_count": 175,
+    "total_duration": 9356139288
+  }
+}

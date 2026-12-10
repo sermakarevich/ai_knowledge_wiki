@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **6 Related Work** > **6.3 The Serial-Position Effect**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **6 Related Work** > **6.3 The Serial-Position Effect**\n\nThe U-shaped curve we observe in this work has a connection in psychology known as the _serialposition effect_ (Ebbinghaus, 1913; Murdock Jr, 1962), that states that in free-association recall of elements from a list, humans tend to best remember the first and last elements of the list. The serial-position effect plays a role in understanding how humans develop short- and long-term mem- \n\n\n\n<!-- page 11 -->\nory. Observing a serial-position-like effect in language models is perhaps surprising, since the selfattention mechanisms underlying Transformer language models is technically equally capable of retrieving any token from their contexts. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper investigates how language models utilize long input contexts, finding that performance degrades significantly when relevant information is located in the middle of the context. This section connects that observed U-shaped performance curve to the psychological serial-position effect, noting the surprising similarity to human memory patterns despite the theoretical capabilities of Transformer self-attention.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 464,
+    "total_duration": 1443032596
+  }
+}

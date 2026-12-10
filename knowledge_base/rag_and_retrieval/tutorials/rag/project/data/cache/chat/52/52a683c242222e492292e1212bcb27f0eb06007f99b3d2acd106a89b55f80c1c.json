@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES]\nVlachos, C. Christodoulopoulos, and A. Mittal, \u201cFever: a large-scale dataset for fact extraction and verification,\u201d _arXiv preprint arXiv:1803.05355_ , 2018. \n\n- [150] N. Kotonya and F.\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **References**]\n2018. FEVER: a large-scale dataset for fact extraction and VERification. In _Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers)_ , pages 809\u2013819, New Orleans, Louisiana. Association for Computational Linguistics. \n\n\n\n<!-- page 14 -->\n- Ellen Voorhees, Tasmeer Alam, Steven Bedrick, Dina Demner-Fushman, William R Hersh, Kyle Lo, Kirk Roberts, Ian Soboroff, and Lucy Lu Wang.\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **Podcast transcripts**]\nBolded values represent the highest score in each column. \n\n|**Condition**|**Average N**|**umber of Claims**|\n|---|---|---|\n||**News Articles**|**Podcast Transcripts**|\n|C0|**34.18**|32.21|\n|C1|32.50|32.20|\n|C2|31.62|**32.46**|\n|C3|33.14|32.28|\n|TS|32.89|31.39|\n|SS|25.23|26.50|\n\n\n\n### **5.2 Experiment 2** \n\nTable 3 shows the results for the average number of extracted claims (i.e., the claim-based measure of comprehensiveness) per condition. For both the News and Podcast datasets, all global search conditions ( **C0-C3** ) and source text summarization ( **TS** ) had greater comprehensiveness than vector RAG ( **SS** ). The differences were statistically significant (p _<_ .05) in all cases. These findings align with the LLM-based win rates from Experiment 1.\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **I Number of instances per dataset**]\n### **E Further Details on FEVER** \n\nFor FEVER classification, we follow the practice from [32], and first re-generate the claim, and then classify using the representation of the final hidden state, before finally marginalizing across documents to obtain the class probabilities. The FEVER task traditionally has two sub-tasks. The first is to classify the claim as either \"Supported\", \"Refuted\" or \"Not Enough Info\", which is the task we explore in the main paper. FEVER\u2019s other sub-task involves extracting sentences from Wikipedia as evidence supporting the classification prediction. As FEVER uses a different Wikipedia dump to us, directly tackling this task is not straightforward.\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **References**]\nFEVER: a large-scale dataset for fact extraction and VERification. In _Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers)_ , pages 809\u2013819, New Orleans, Louisiana, June 2018. Association for Computational Linguistics. doi: 10.18653/v1/N18-1074. URL `https://www.aclweb.org/anthology/N18-1074` .\n\nQuestion: In the FEVER task analysis, what percentage of cases had the top retrieved document from a gold article?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 969,
+    "total_duration": 854709551
+  }
+}

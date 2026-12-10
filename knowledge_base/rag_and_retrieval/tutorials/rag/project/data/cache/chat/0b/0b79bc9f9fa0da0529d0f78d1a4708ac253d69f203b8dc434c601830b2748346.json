@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers differ in their external knowledge sources as follows:\n\n*   **CRAG** integrates **large-scale web searches** using a commercial web search API to generate URL links. It specifically prefers **authoritative and regulated web pages like Wikipedia** to mitigate biases and unreliable information, treating this as a strategic extension of RAG when static corpora are insufficient [crag \u00a74.5].\n*   **RAG** retrieves from a **static and limited corpus**, specifically referencing **Wikipedia** dumps for tasks like FEVER and TriviaQA [rag \u00a7E; rag \u00a7H]. The RAG paper notes that it uses a different Wikipedia dump than the FEVER task traditionally does, and its retrieval is constrained to this pre-defined corpus rather than live web searches [rag \u00a7E].\n\nIn summary, CRAG actively seeks **dynamic, large-scale web search results** (with a preference for Wikipedia) when its internal knowledge is inadequate, while RAG relies on **retrieval from a fixed, static Wikipedia-based corpus** [crag \u00a74.5; rag \u00a7E].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG integrates large-scale web searches.\",\n    \"CRAG uses a commercial web search API to generate URL links.\",\n    \"CRAG prefers authoritative and regulated web pages.\",\n    \"CRAG specifically prefers Wikipedia.\",\n    \"CRAG's preference for authoritative pages is intended to mitigate biases.\",\n    \"CRAG's preference for authoritative pages is intended to mitigate unreliable information.\",\n    \"CRAG treats web search as a strategic extension of RAG.\",\n    \"CRAG uses web search when static corpora are insufficient.\",\n    \"RAG retrieves from a static corpus.\",\n    \"RAG retrieves from a limited corpus.\",\n    \"RAG references Wikipedia dumps for the FEVER task.\",\n    \"RAG references Wikipedia dumps for the TriviaQA task.\",\n    \"The RAG paper notes it uses a different Wikipedia dump than the FEVER task traditionally does.\",\n    \"RAG's retrieval is constrained to a pre-defined corpus.\",\n    \"RAG's retrieval is not based on live web searches.\",\n    \"CRAG actively seeks dynamic web search results when internal knowledge is inadequate.\",\n    \"CRAG has a preference for Wikipedia within its web search results.\",\n    \"RAG relies on retrieval from a fixed corpus.\",\n    \"RAG's corpus is Wikipedia-based.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 285,
+    "prompt_eval_count": 259,
+    "total_duration": 2636586092
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided material does not contain any information about Perplexity AI's proprietary algorithms or internal data pipelines for ranking search results. The paper discusses a web search component within the CRAG (Corrective Retrieval Augmented Generation) framework, but it does not identify or describe the internal workings of any specific commercial product by name.\n\nWhat the paper does describe regarding its web search approach is the following:\n\n- **Query rewriting:** Inputs are rewritten into keyword-based queries using ChatGPT to mimic typical search engine usage.\n- **Search API usage:** A \"public and accessible commercial web search API\" is used to generate a series of URL links for each query. The specific provider of this API is not named in the text.\n- **Source preference:** To mitigate biases or unreliable information that large-scale web searches might introduce, the system prefers authoritative and regulated web pages such as Wikipedia.\n- **Knowledge refinement:** The system navigates the returned web pages, transcribes their content, and applies the same knowledge refinement method described in an earlier section (Section 4.4) to extract relevant external knowledge.\n\nThe paper frames this web search integration as a \"strategic extension of RAG,\" motivated by the observation that retrieval from static, limited corpora can only return sub-optimal documents in terms of scope and diversity. The system is designed to recognize when its existing knowledge corpus is insufficient and to seek complementary external knowledge rather than fabricating answers (hallucination).\n\nHowever, no details about Perplexity AI's proprietary ranking algorithms, internal data pipelines, or any comparison between such a product's methods and the open-source CRAG approach are present in the provided material.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided material does not contain information about Perplexity AI's proprietary algorithms.\",\n    \"The provided material does not contain information about Perplexity AI's internal data pipelines for ranking search results.\",\n    \"The paper discusses a web search component within the CRAG framework.\",\n    \"CRAG stands for Corrective Retrieval Augmented Generation.\",\n    \"The paper does not identify or describe the internal workings of any specific commercial product by name.\",\n    \"The paper describes a query rewriting process.\",\n    \"Inputs are rewritten into keyword-based queries using ChatGPT.\",\n    \"The query rewriting process is designed to mimic typical search engine usage.\",\n    \"The system uses a public and accessible commercial web search API.\",\n    \"The web search API generates a series of URL links for each query.\",\n    \"The specific provider of the web search API is not named in the text.\",\n    \"The system prefers authoritative and regulated web pages to mitigate biases.\",\n    \"Wikipedia is cited as an example of an authoritative and regulated web page.\",\n    \"The system navigates the returned web pages.\",\n    \"The system transcribes the content of the returned web pages.\",\n    \"The system applies a knowledge refinement method described in Section 4.4.\",\n    \"The knowledge refinement method is used to extract relevant external knowledge.\",\n    \"The paper frames the web search integration as a strategic extension of RAG.\",\n    \"The web search integration is motivated by the observation that retrieval from static, limited corpora can return sub-optimal documents.\",\n    \"Sub-optimal documents are defined in terms of scope and diversity.\",\n    \"The system is designed to recognize when its existing knowledge corpus is insufficient.\",\n    \"The system seeks complementary external knowledge when the corpus is insufficient.\",\n    \"The system is designed to avoid fabricating answers, also known as hallucination.\",\n    \"The provided material does not contain details about Perplexity AI's proprietary ranking algorithms.\",\n    \"The provided material does not contain details about Perplexity AI's internal data pipelines.\",\n    \"The provided material does not contain a comparison between Perplexity AI's methods and the open-source CRAG approach.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 471,
+    "prompt_eval_count": 377,
+    "total_duration": 10165760536
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in Passage B (DPR) in the following ways regarding the use of retrieved evidence:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Evidence:** RAG explicitly states that it does **not** use supervision on retrieved evidence during training. The text notes, \"Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" arguing that this makes the model applicable to a wider range of tasks where retrieval supervision signals are unavailable [rag \u00a73.4 Fact Verification].\n*   **Direct Classification:** RAG maps FEVER class labels (supports, refutes, not enough info) to single output tokens and trains directly with claim-class pairs, retrieving its own evidence without relying on gold evidence annotations for training [rag \u00a73.4 Fact Verification].\n*   **Evaluation of Retrieval:** While RAG does not use gold evidence for training, it analyzes retrieval quality by calculating the overlap between its top retrieved documents and gold evidence annotations, finding that the top retrieved document is from a gold article in 71% of cases [rag \u00a74.4 Fact Verification].\n\n**DPR Approach (Passage B):**\n*   **Supervised Retrieval Training:** The DPR approach treats retrieval as a metric learning problem where the goal is to learn an embedding function such that relevant question-passage pairs have higher similarity than irrelevant ones [dpr \u00a73.2 Training].\n*   **Use of Positive and Negative Examples:** DPR explicitly uses positive passages (relevant) and negative passages (irrelevant) to optimize the loss function. It selects negatives from random passages, BM25 results, or \"gold\" passages paired with other questions [dpr \u00a73.2 Training].\n*   **In-Batch Neg\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Passage A (RAG) does not use supervision on retrieved evidence, but it incorrectly characterizes Passage B (DPR) as using supervised retrieval training with positive/negative examples, whereas the reference answer states Passage B discusses reranking and compression strategies to refine selected documents.\"\n}",
+  "usage": {
+    "eval_count": 79,
+    "prompt_eval_count": 560,
+    "total_duration": 1424785839
+  }
+}

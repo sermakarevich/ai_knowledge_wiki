@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval** > **5.2 Ablation Study on Model Training**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval** > **5.2 Ablation Study on Model Training**\n passages are used as negative passages for all questions in the same batch. We find that adding a single BM25 negative passage improves the result substantially while adding two does not help further. \n\n**Impact of gold passages** We use passages that match the gold contexts in the original datasets (when available) as positive examples (Section 4.2). \n\n|**Type**|**#N**|**IB**|**Top-5**|**Top-20**|**Top-100**|\n|---|---|---|---|---|---|\n|Random|7|\u0017|47.0|64.3|77.8|\n|BM25|7|\u0017|50.0|63.3|74.8|\n|Gold|7|\u0017|42.6|63.1|78.3|\n|Gold|7|\u0013|51.1|69.1|80.8|\n|Gold|31|\u0013|52.1|70.8|82.1|\n|Gold|127|\u0013|55.8|73.0|83.1|\n|G.+BM25<sup>(1)</sup>|31+32|\u0013|65.0|77.3|84.4|\n|G.+BM25<sup>(2)</sup>|31+64|\u0013|64.5|76.4|84.0|\n|G.+BM25<sup>(1)</sup>|127+128|\u0013|**65.8**|**78.0**|**84.9**|\n\n\n\nTable 3: Comparison of different training schemes, measured as top- _k_ retrieval accuracy on Natural Questions (development set). #N: number of negative examples, IB: in-batch training. G.+BM25<sup>(1)</sup> and G.+BM25<sup>(2)</sup> denote in-batch training with 1 or 2 additional BM25 negatives, which serve as negative passages for all questions in the batch. \n\nOur experiments on Natural Questions show that switching to distantly-supervised passages (using the highest-ranked BM25 passage that contains the answer), has only a small impact: 1 point lower top- _k_ accuracy for retrieval. Appendix A contains more details. \n\n**Similarity and loss** Besides dot product, cosine and Euclidean L2 distance are also commonly used as decomposable similarity functions. We test these alternatives and find that L2 performs comparable to\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents an ablation study examining how different training configurations, such as the number of negative examples and the use of in-batch negatives, affect the performance of the dense passage retriever. The results demonstrate that incorporating a single BM25 negative passage significantly improves top-k retrieval accuracy on the Natural Questions dataset compared to using random or gold negatives alone.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 887,
+    "total_duration": 2353772525
+  }
+}

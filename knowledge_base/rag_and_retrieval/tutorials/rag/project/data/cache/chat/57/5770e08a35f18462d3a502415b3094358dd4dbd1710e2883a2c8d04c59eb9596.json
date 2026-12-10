@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two approaches to evaluation metrics differ fundamentally in their design philosophy, scope, and methodology.\n\n**The Ragas approach** introduces purpose-built, automated metrics specifically designed for RAG systems\u2014namely faithfulness, answer relevance, and context relevance. Its evaluation methodology is built around **pairwise comparison**: each instance requires the model to compare two answers or two context fragments, and the metric's success is measured by how often the model's preference aligns with human annotators (reported as accuracy). To validate these new metrics, Ragas benchmarks them against two LLM-based baselines: a \"GPT Score\" method (where ChatGPT assigns a 0\u201310 score per quality dimension using a definitional prompt) and a \"GPT Ranking\" method (where ChatGPT directly selects the preferred answer or context). The emphasis is on creating a standardized, automated framework that captures RAG-specific qualities without relying on task-specific ground-truth labels.\n\n**The survey approach**, by contrast, catalogs and organizes **traditional, task-specific metrics** that have been borrowed from other domains\u2014such as EM and F1 for question answering, BLEU and ROUGE for answer quality, and Hit Rate, MRR, and NDCG for retrieval quality. It explicitly acknowledges that these are \"traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\" The survey further notes a \"notable paucity of research dedicated to evaluating the distinct characteristics of RAG models\" and recognizes that custom metrics tailored to RAG have been developed in some studies but are not yet consolidated into a unified framework.\n\nIn summary, the key differences are:\n\n1. **Novelty vs. curation**: One approach proposes new metrics designed from the ground up for RAG, while the other surveys and organizes pre-existing metrics from adjacent fields.\n2. **Evaluation paradigm**: The Ragas approach relies on pairwise comparison validated against human judgment, whereas the surveyed metrics typically compare a single output against a reference or ground truth (e.g., BLEU, EM, F1).\n3. **Scope of applicability**: The traditional metrics are tied to specific downstream tasks (QA, fact-checking, translation), while the Ragas metrics target RAG-specific dimensions (faithfulness to context, relevance of the answer to the question, relevance of the retrieved context) in a task-agnostic manner.\n4. **Maturity**: The survey itself concedes that the traditional metrics it catalogs are not yet a mature or standardized solution for RAG evaluation, which is precisely the gap the Ragas approach seeks to fill.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two approaches to evaluation metrics differ in design philosophy, scope, and methodology.\",\n    \"The Ragas approach introduces purpose-built, automated metrics for RAG systems.\",\n    \"The Ragas metrics include faithfulness, answer relevance, and context relevance.\",\n    \"The Ragas evaluation methodology is built around pairwise comparison.\",\n    \"In the Ragas approach, each instance requires the model to compare two answers or two context fragments.\",\n    \"The success of Ragas metrics is measured by how often the model's preference aligns with human annotators.\",\n    \"Ragas reports metric success as accuracy.\",\n    \"Ragas benchmarks its metrics against two LLM-based baselines.\",\n    \"One Ragas baseline is a 'GPT Score' method.\",\n    \"The 'GPT Score' method uses ChatGPT to assign a 0\u201310 score per quality dimension.\",\n    \"The 'GPT Score' method uses a definitional prompt.\",\n    \"The other Ragas baseline is a 'GPT Ranking' method.\",\n    \"The 'GPT Ranking' method uses ChatGPT to directly select the preferred answer or context.\",\n    \"The Ragas approach emphasizes creating a standardized, automated framework.\",\n    \"The Ragas approach aims to capture RAG-specific qualities without relying on task-specific ground-truth labels.\",\n    \"The survey approach catalogs and organizes traditional, task-specific metrics.\",\n    \"The survey approach includes metrics borrowed from other domains.\",\n    \"EM and F1 are cited as metrics for question answering in the survey.\",\n    \"BLEU and ROUGE are cited as metrics for answer quality in the survey.\",\n    \"Hit Rate, MRR, and NDCG are cited as metrics for retrieval quality in the survey.\",\n    \"The survey acknowledges that the traditional measures do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\",\n    \"The survey notes a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.\",\n    \"The survey recognizes that custom metrics tailored to RAG have been developed in some studies.\",\n    \"The survey states that custom RAG metrics are not yet consolidated into a unified framework.\",\n    \"The Ragas approach proposes new metrics designed from the ground up for RAG.\",\n    \"The survey approach organizes pre-existing metrics from adjacent fields.\",\n    \"The Ragas approach relies on pairwise comparison validated against human judgment.\",\n    \"The surveyed metrics typically compare a single output against a reference or ground truth.\",\n    \"Traditional metrics are tied to specific downstream tasks such as QA, fact-checking, and translation.\",\n    \"Ragas metrics target RAG-specific dimensions in a task-agnostic manner.\",\n    \"The survey concedes that the traditional metrics it catalogs are not yet a mature or standardized solution for RAG evaluation.\",\n    \"The Ragas approach seeks to fill the gap left by the lack of mature standardized solutions for RAG evaluation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 635,
+    "prompt_eval_count": 574,
+    "total_duration": 10896603077
+  }
+}

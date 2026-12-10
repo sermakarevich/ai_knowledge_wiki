@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (CRAG)**\nCRAG employs different metrics depending on the specific task and dataset:\n*   **Accuracy** is used for **PopQA** (short-form generation), **PubHealth** (true-or-false questions), and **Arc-Challenge** (multiple-choice questions).\n*   **FactScore** is used for **Biography** (long-form generation).\nThe authors note that these metrics are consistent with previous studies to ensure comparability, as they utilize the same retrieval results [crag \u00a75.1].\n\n**Passage B (DPR)**\nDPR primarily uses **Exact Match (EM) Accuracy** as the evaluation metric for end-to-end Question Answering tasks across datasets such as Natural Questions (NQ), TriviaQA, WebQuestions (WQ), and TREC [dpr \u00a76.2]. The results are reported as EM scores to compare the performance of the retriever and reader pipeline against baselines like BM25 and ORQA [dpr \u00a76.2].\n\n*(Note: The excerpts also include ColBERTv2, which uses the **success@5 (S@5)** metric to evaluate retrieval quality by checking if an accepted or upvoted answer is found in the top-5 hits [colbertv2 \u00a74].)*",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG employs different metrics depending on the specific task and dataset.\",\n    \"CRAG uses Accuracy for the PopQA dataset.\",\n    \"PopQA involves short-form generation.\",\n    \"CRAG uses Accuracy for the PubHealth dataset.\",\n    \"PubHealth involves true-or-false questions.\",\n    \"CRAG uses Accuracy for the Arc-Challenge dataset.\",\n    \"Arc-Challenge involves multiple-choice questions.\",\n    \"CRAG uses FactScore for the Biography dataset.\",\n    \"Biography involves long-form generation.\",\n    \"CRAG authors note that their metrics are consistent with previous studies to ensure comparability.\",\n    \"CRAG utilizes the same retrieval results as previous studies.\",\n    \"DPR primarily uses Exact Match (EM) Accuracy as the evaluation metric.\",\n    \"DPR uses EM Accuracy for end-to-end Question Answering tasks.\",\n    \"DPR evaluates performance on the Natural Questions (NQ) dataset.\",\n    \"DPR evaluates performance on the TriviaQA dataset.\",\n    \"DPR evaluates performance on the WebQuestions (WQ) dataset.\",\n    \"DPR evaluates performance on the TREC dataset.\",\n    \"DPR reports results as EM scores.\",\n    \"DPR compares the performance of the retriever and reader pipeline against baselines.\",\n    \"BM25 is a baseline used in DPR comparisons.\",\n    \"ORQA is a baseline used in DPR comparisons.\",\n    \"ColBERTv2 uses the success@5 (S@5) metric.\",\n    \"ColBERTv2 uses S@5 to evaluate retrieval quality.\",\n    \"ColBERTv2 checks if an accepted or upvoted answer is found in the top-5 hits.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 371,
+    "prompt_eval_count": 324,
+    "total_duration": 28718405704
+  }
+}

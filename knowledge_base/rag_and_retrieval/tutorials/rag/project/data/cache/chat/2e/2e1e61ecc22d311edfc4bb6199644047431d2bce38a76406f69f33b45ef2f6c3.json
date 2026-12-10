@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, **Advanced RAG** [rag_survey] and **CRAG** [crag] propose specific methods to improve the retrieval step.\n\n**Advanced RAG** employs \"pre-retrieval and post-retrieval strategies\" to enhance retrieval quality, including \"fine-grained segmentation,\" \"sliding window approach,\" \"incorporation of metadata,\" and query optimization techniques like \"query rewriting, query transformation, and query expansion\" [rag_survey]. Additionally, the text describes advanced retrieval paradigms such as **Iterative Retrieval** (alternating between retrieval and generation), **Recursive Retrieval** (refining queries based on previous results), and **Adaptive Retrieval** (autonomously determining when to retrieve) [rag_survey].\n\n**CRAG** proposes a \"lightweight retrieval evaluator\" to assess the quality of retrieved documents and triggers specific retrieval actions: if the retrieval is \"Incorrect,\" it resorts to \"web searches\" as a complementary knowledge source, and if \"Correct,\" it refines documents using a \"decompose-then-recompose algorithm\" [crag].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model identifies papers (Advanced RAG, CRAG) that are not in the reference answer and fails to mention any of the specific papers listed in the reference (DPR, ColBERTv2, HyDE, RAPTOR, From Local to Global).\"\n}",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 499,
+    "total_duration": 1297567363
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] as Information Extraction (IE), dialogue generation, code search, etc. The main downstream tasks of RAG and their corresponding datasets are summarized in Table II.\n\nB. Evaluation Target\n\nHistorically, RAG models assessments have centered on their execution in specific downstream tasks. These evaluations employ established metrics suitable to the tasks at hand. For instance, question answering evaluations might rely on EM and F1 scores [7], [45], [59], [72], whereas fact-checking tasks often hinge on Accuracy as the primary metric [4], [14], [42]. BLEU and ROUGE metrics are also commonly used to evaluate answer quality [26], [32], [52], [78]. Tools like RALLE, designed for the automatic evaluation of RAG applications, similarly base their assessments on these taskspecific metrics [160]. Despite this, there is a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.The main evaluation objectives include:\n\nRetrieval Quality . Evaluating the retrieval quality is crucial for determining the effectiveness of \n\n[1] [rag] variant of BLEU with a higher weight for matching entities and has higher correlation with human judgment for question generation than standard metrics. We also perform two human evaluations, one to assess generation factuality, and one for specificity. We define factuality as whether a statement can be corroborated by trusted external sources, and specificity as high mutual dependence between the input and output [33]. We follow best practice and use pairwise comparative evaluation [34]. Evaluators are shown an answer and two generated questions, one from BART and one from RAG. They are then asked to pick one of four options\u2014quuestion A is better, question B is better, both are good, or neither is good.\n\n3.4 Fact Verification\n\nFEVER [56] requires classifying whether a natural language claim is supported or refuted by Wikipedia, or whether there is not enough information to decide. The task requires retrieving evidence from Wikipedia relating to the claim \n\n[2] [self_rag] evaluations, where we provide instructions describing tasks without few-shot demonstrations (Wei et al., 2022; Sanh et al., 2022). Details of our experiments\u2019 settings, including test-time instructions, are available in the Appendix Section B.1.\n\nClosed-set tasks include two datasets, i.e., a fact verification dataset about public health ( PubHealth ; Zhang et al. 2023) and a multiple-choice reasoning dataset created from scientific exams ( ARC-\n\n6\n\n\nPreprint.\n\nChallenge ; Clark et al. 2018). We use accuracy as an evaluation metric and report on the test set. We aggregate the answer probabilities of target classes for both of these datasets (Appendix Section B.2).\n\nShort-form generations tasks include two open-domain question answering (QA) datasets, PopQA (Mallen et al., 2023) and TriviaQA-unfiltered (Joshi et al., 2017), where systems need to answer arbitrary questions about factual knowledge. For PopQA, we use the long-tail subset, consisting of 1,399 rare entity queries whose monthly Wikipedia page views are less than 100. As \n\n[3] [self_rag] model or solely depending on relevance scores.\n\nEffects of inference-time customization. One key benefit of our proposed framework is that it enables us to control how much each critique type affects the final generation sampling. We analyze the effects of different parameter weights on the top of our 7B model during inference time on ASQA, where multiple evaluation aspects are considered. Figure 3b shows the effects of changing the weighting term for I S S UP , which criticizes how supported the output is by the text passage. As the figure shows, increasing the weight leads to positive effects on the models\u2019 citation precision since this puts more emphasis on whether model generation is supported by the evidence. On the\n\n9\n\n\nPreprint.\n\n\n5550 73 Pop Bio.604572 S & P 92.5 70.040I S R EL 95.0 90.035 71 40 I S S UP 90.0 85.00 50 100 150 0 100 0 100Num of training (k) \n\n[4] [rag_survey] both parameterized\n\n\n15\n\nTABLE IV\n\nSUMMARY OF EVALUATION FRAMEWORKS\n\n|Evaluation Framework|Evaluation Targets|Evaluation Aspects|Quantitative Metrics|\n|---|---|---|---|\n|RGB\u2020|Retrieval QualityGeneration Quality|Noise RobustnessNegative RejectionInformation IntegrationCounterfactual Robustness|AccuracyEMAccuracyAccuracy|\n|RECALL\u2020|Generation Quality|Counterfactual Robustness|R-Rate (Reappearance Rate)|\n|RAGAS\u2021|Retrieval QualityGeneration Quality|Context RelevanceFaithfulnessAnswer Relevance|Cosine Similarity|\n|ARES\u2021|Retrieval QualityGeneration Quality|Context RelevanceFaithfulnessAnswer Relevance|AccuracyAccuracyAccuracy|\n|TruLens\u2021|Retrieval QualityGeneration Quality|Context RelevanceFaithfulnessAnswer Relevance|*|\n|||Creative Generation|BLEU|\n|CRUD\u2020|Retrieval QualityGeneration Quality|Knowledge-intensive QAError Correction|ROUGE-LBertScore|\n|||Summarization|RAGQuestEval|\n\n\u2020 represents a benchmark, and \u2021 represents a tool. * denotes customized quantitative metrics, which deviate from traditional metrics. Readers are encouraged to consult pertinent literature for the specific quantification formulas associated with these metrics, as required.\n\nand non-parameterized advantages are areas ripe for exploration [27]. Another trend is to introduce SLMs with specific functionalities into RAG and fine-tuned by the results of RAG system. For example, CRAG [67] trains a lightweight retrieval evaluator to assess the overall quality of the retrieved documents for a query and triggers different knowledge retrieval actions based on confidence levels.\n\nD. Scaling laws of RAG\n\nEnd-to-end RAG models and pre-trained models based on RAG are still one of the focuses \n\nClaims:\n- The answer states that it cannot be answered from the provided documents.\n- The provided excerpts do not contain distinct 'Passage A' and 'Passage B' labels.\n- The provided excerpts do not present two specific, contrasting approaches to evaluation metrics.\n- The provided excerpts do not structure information into two specific passages for comparative analysis.\n- The excerpts mention the metric EM.\n- The excerpts mention the metric F1.\n- The excerpts mention the metric Accuracy.\n- The excerpts mention the metric BLEU.\n- The excerpts mention the metric ROUGE.\n- The excerpts mention the framework RAGAS.\n- The excerpts mention the framework ARES.\n- The excerpts mention the framework RGB.\n- The metrics and frameworks are mentioned in the source [rag_survey].\n- The metrics and frameworks are mentioned in the source [rag].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The answer states that it cannot be answered from the provided documents.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain distinct 'Passage A' and 'Passage B' labels.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not present two specific, contrasting approaches to evaluation metrics.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts do not structure information into two specific passages for comparative analysis.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention the metric EM.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention the metric F1.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention the metric Accuracy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention the metric BLEU.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention the metric ROUGE.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention the framework RAGAS.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention the framework ARES.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention the framework RGB.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The metrics and frameworks are mentioned in the source [rag_survey].\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The metrics and frameworks are mentioned in the source [rag].\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 417,
+    "prompt_eval_count": 1552,
+    "total_duration": 3704305382
+  }
+}

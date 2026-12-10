@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the **CRAG** paper is the one that proposes a specific method to improve the retrieval step itself.\n\n**CRAG (Corrective Retrieval-Augmented Generation)** [crag \u00a71 Introduction] explicitly targets the retrieval stage with several concrete mechanisms:\n\n- A **lightweight retrieval evaluator** that assesses the overall quality of retrieved documents for a given query, quantifying a confidence degree to trigger different retrieval actions: {Correct, Incorrect, Ambiguous}.\n- **Large-scale web search integration** as a corrective action when the initial retrieval is judged \"Incorrect\" or \"Ambiguous,\" broadening the spectrum of retrieved information beyond a static corpus.\n- A **decompose-then-recompose algorithm** that refines retrieved documents by eliminating redundant, non-essential context, thereby improving the quality of what is actually passed to the generation stage.\n\nThe paper states its focus directly: \"this paper particularly studies the scenarios where the retriever returns inaccurate results\" and aims to \"self-correct the results of retriever and improve the utilization of documents for augmenting generation\" [crag \u00a71 Introduction].\n\nBy contrast, the **rag_survey** paper is a survey that *categorizes and reviews* retrieval-optimization techniques (e.g., query rewriting, query expansion, reranking, context compression) [rag_survey \u00a7I. INTRODUCTION; rag_survey \u00a7B. Advanced RAG], but it does not itself propose a new retrieval-improvement method. It organizes existing work across the three paradigms (Naive, Advanced, Modular RAG) and discusses pre-retrieval and post-retrieval optimization as a taxonomy rather than a contribution.\n\nTherefore, among the provided excerpts, **CRAG** is the paper that proposes a specific, novel method aimed at improving the retrieval step itself.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer is incorrect because it identifies a paper (CRAG) that is not in the reference list and fails to mention any of the specific papers (DPR, ColBERTv2, HyDE, RAPTOR, From Local to Global) that the reference answer identifies as proposing retrieval improvements.\"\n}",
+  "usage": {
+    "eval_count": 79,
+    "prompt_eval_count": 648,
+    "total_duration": 1513992643
+  }
+}

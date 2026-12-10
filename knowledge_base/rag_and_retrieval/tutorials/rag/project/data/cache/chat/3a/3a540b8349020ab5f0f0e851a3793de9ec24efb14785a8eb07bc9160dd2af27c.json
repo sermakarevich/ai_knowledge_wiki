@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers and systems specifically address multi-hop reasoning, multi-document reasoning, or recursive retrieval structures:\n\n**Multi-Hop and Multi-Document Reasoning**\n*   **HotpotQA:** Described as a dataset for \"diverse, explainable multi-hop question answering\" [rag_survey \u00a7REFERENCES].\n*   **MuSiQue:** A dataset for \"Multihop questions via single-hop question composition\" [rag_survey \u00a7REFERENCES].\n*   **MultiHop-RAG:** A benchmark for \"retrieval-augmented generation for multi-hop queries\" [graphrag \u00a7References].\n*   **KGP:** Proposed a method for building an index between multiple documents using a Knowledge Graph (KG) to address \"knowledge retrieval and reasoning problems in a multi-document environment\" [rag_survey \u00a7B. Indexing Optimization].\n*   **CAIRE-COVID:** A system for \"question answering and query-focused multi-document summarization\" [graphrag \u00a7References].\n*   **Knowledge Graph Prompting:** A method for \"multi-document question answering\" [graphrag \u00a7References].\n\n**Recursive Retrieval and Global Summarization**\n*   **RAPTOR:** Described as \"Recursive abstractive processing for tree-organized retrieval\" [graphrag \u00a7References].\n*   **GraphRAG:** An approach to \"Query-Focused Summarization\" that utilizes graph structures to move from local to global understanding [graphrag \u00a7References].\n*   **IRCoT:** Uses chain-of-thought to guide the retrieval process, refining the CoT with obtained results, which is categorized under recursive retrieval techniques [rag_survey \u00a7B. Recursive Retrieval].\n*   **ToC:** Creates a \"clarification tree\" to systematically optimize ambiguous parts of a query, a technique noted for its recursive nature in complex search scenarios [\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG but fails to mention 'Lost in the Middle' (2307.03172), which is explicitly listed in the reference answer as a key paper addressing multi-document reasoning challenges.\"\n}",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 636,
+    "total_duration": 23262821947
+  }
+}

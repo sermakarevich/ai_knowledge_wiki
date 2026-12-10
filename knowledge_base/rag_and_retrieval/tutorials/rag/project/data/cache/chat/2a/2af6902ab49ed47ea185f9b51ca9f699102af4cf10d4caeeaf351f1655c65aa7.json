@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents. The excerpts discuss the FEVER task in terms of classification accuracy (3-way and 2-way), comparisons between BM25 and dense retrieval, and ablation results (Table 6), but none of them report a specific percentage of cases where the top retrieved document came from a gold article.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The excerpts discuss the FEVER task.\",\n    \"The excerpts discuss classification accuracy.\",\n    \"The excerpts mention 3-way classification accuracy.\",\n    \"The excerpts mention 2-way classification accuracy.\",\n    \"The excerpts include comparisons between BM25 and dense retrieval.\",\n    \"The excerpts include ablation results.\",\n    \"The ablation results are located in Table 6.\",\n    \"None of the excerpts report a specific percentage of cases where the top retrieved document came from a gold article.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 135,
+    "prompt_eval_count": 106,
+    "total_duration": 1577504241
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **G Statistical Analysis**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **G Statistical Analysis**\n|52.24|47.76|-1.97|0.389|58.64|41.36|-3.68|**0.002**|\n||C0|TS|50.24|49.76|-0.11|1|46.88|53.12|-1.38|0.676|\n||C1|TS|50.48|49.52|-0.12|1|54.64|45.36|-1.88|0.298|\n||C2|TS|57.12|42.88|-2.84|**0.036**|55.76|44.24|-2.16|0.184|\n||C3|TS|54.32|45.68|-2.39|0.1|60.16|39.84|-4.07|**_<_0.001**|\n||C0|SS|76.56|23.44|-7.12|**_<_0.001**|62.08|37.92|-3.57|**0.003**|\n||C1|SS|75.44|24.56|-7.33|**_<_0.001**|64.96|35.04|-4.92|**_<_0.001**|\n||C2|SS|80.56|19.44|-8.21|**_<_0.001**|70.56|29.44|-6.29|**_<_0.001**|\n|**Diversity**|C3|SS|80.8|19.2|-8.3|**_<_0.001**|69.12|30.88|-5.53|**_<_0.001**|\n||TS<br>|SS<br>|82.08<br>|17.92<br>|-8.43<br>|**_<_0.001**<br>|67.2<br>|32.8<br>|-4.85<br>|**_<_0.001**<br>|\n||C0|C1|49.76|50.24|-0.13|1|39.68|60.32|-3.61|**0.003**|\n||C0|C2|46.32|53.68|-1.5|0.669|40.96|59.04|-3.14|**0\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This statistical analysis table presents the results of a paired comparison between the GraphRAG approach and a baseline method, evaluating performance metrics such as diversity across different community levels (C0-C3) and summarization strategies (TS, SS). The data highlights significant differences in model outputs, with p-values indicating statistical significance for various configurations, supporting the paper's claim that GraphRAG effectively handles global questions over large text corpora.",
+  "usage": {
+    "eval_count": 86,
+    "prompt_eval_count": 1054,
+    "total_duration": 2474135272
+  }
+}

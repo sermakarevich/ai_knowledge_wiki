@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step:\n\n1.  **Advanced RAG (described in the survey)**: This approach introduces improvements to overcome Naive RAG limitations by employing **pre-retrieval and post-retrieval strategies**. It refines indexing techniques using a **sliding window approach**, **fine-grained segmentation**, and the incorporation of **metadata** to tackle indexing issues and streamline the retrieval process [rag_survey \u00a7B. Advanced RAG].\n\n2.  **CRAG (Corrective Retrieval Augmented Generation)**: This paper proposes a **lightweight retrieval evaluator** (initialized with T5-large) to estimate the relevance score of retrieved documents. Based on this score, it triggers corrective actions (Correct, Incorrect, Ambiguous). For \"Incorrect\" or \"Ambiguous\" cases, it integrates **large-scale web searches** as a strategic extension to broaden the spectrum of retrieved information, thereby correcting the results of the initial retriever [crag \u00a71 Introduction], [crag \u00a74.2 Retrieval Evaluator].\n\n3.  **Self-RAG**: This method introduces **\"reflection tokens\"** (specifically \"retrieve\" and \"critic\" tokens) that allow the model to autonomously decide **when to activate retrieval**. It also uses critic scores to update subdivision scores during the retrieval process, streamlining the decision-making for engaging retrieval mechanisms [rag_survey \u00a7C. Adaptive Retrieval].\n\n4.  **RAG (Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks)**: The original RAG paper proposes learning a **retrieval module** to augment pre-trained generative language models. It unifies previous successes in incorporating retrieval into individual tasks, showing that a single retrieval-based architecture can achieve strong performance across several tasks by learning latent retrieval [rag \u00a75 Related Work], [",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Advanced RAG introduces improvements to overcome Naive RAG limitations.\",\n    \"Advanced RAG employs pre-retrieval strategies.\",\n    \"Advanced RAG employs post-retrieval strategies.\",\n    \"Advanced RAG refines indexing techniques using a sliding window approach.\",\n    \"Advanced RAG refines indexing techniques using fine-grained segmentation.\",\n    \"Advanced RAG incorporates metadata to tackle indexing issues.\",\n    \"Advanced RAG streamlines the retrieval process.\",\n    \"CRAG proposes a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator is initialized with T5-large.\",\n    \"The CRAG retrieval evaluator estimates the relevance score of retrieved documents.\",\n    \"CRAG triggers corrective actions based on the relevance score.\",\n    \"CRAG corrective actions include Correct, Incorrect, and Ambiguous states.\",\n    \"CRAG integrates large-scale web searches for Incorrect or Ambiguous cases.\",\n    \"CRAG uses large-scale web searches to broaden the spectrum of retrieved information.\",\n    \"CRAG corrects the results of the initial retriever.\",\n    \"Self-RAG introduces reflection tokens.\",\n    \"Self-RAG reflection tokens include retrieve and critic tokens.\",\n    \"Self-RAG reflection tokens allow the model to autonomously decide when to activate retrieval.\",\n    \"Self-RAG uses critic scores to update subdivision scores during the retrieval process.\",\n    \"Self-RAG streamlines the decision-making for engaging retrieval mechanisms.\",\n    \"The original RAG paper proposes learning a retrieval module.\",\n    \"The original RAG paper proposes augmenting pre-trained generative language models with a retrieval module.\",\n    \"The original RAG paper unifies previous successes in incorporating retrieval into individual tasks.\",\n    \"The original RAG paper shows that a single retrieval-based architecture can achieve strong performance across several tasks.\",\n    \"The original RAG paper achieves performance by learning latent retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 406,
+    "prompt_eval_count": 422,
+    "total_duration": 3465392993
+  }
+}

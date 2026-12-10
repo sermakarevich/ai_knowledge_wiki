@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\n\nPassage:\n. We prompt GPT-4 with a type-specific instruction (\u201cGiven an instruction, make a judgment on whether finding some external documents from the web helps to generate a better response.\u201d) followed by few-shot demonstrations _I_ the original task input _x_ and output _y_ to predict an appropriate reflection token as text: _p_ ( _r|I, x, y_ ). Manual assessment reveals that GPT-4 reflection token predictions show high agreement with human evaluations. We collect 4k-20k supervised training data for each type and combine them to form training data for _C_ . Appendix Section D shows the full list of instructions, and A.1 contains more details and our analysis. \n\n**Critic learning.** After we collect training data _Dcritic_ , we initialize _C_ with a pre-trained LM and train it on _Dcritic_ using a standard conditional language modeling objective, maximizing likelihood: \n\n\n\nThough the initial model can be any pre-trained LM, we use the same one as the generator LM (i.e., Llama 2-7B; Touvron et al. 2023) for _C_ initialization. The critic achieves a higher than 90% agreement with GPT-4-based predictions on most reflection token categories (Appendix Table 5). \n\n### 3.2.2 TRAINING THE GENERATOR MODEL \n\n**Data collection for generator.** Given an input-output pair ( _x, y_ ), we augment the original output _y_ using the retrieval and critic models to create supervised data that precisely mimics the SELFRAG inference-time process (Section 3.1). For each segment _yt \u2208 y_ , we run _C_ to assess whether additional passages could help to enhance generation. If retrieval is required, the retrieval special token **<mark>Retrieve</mark>** =Yes is added, and _R_ retrieves the top _K_ passages, **D** . For each passage, _C_ further evaluates whether the passage is relevant and predicts **<mark>I</mark> S** **<mark>R</mark> EL** . If a passage is relevant, _C_ further evaluates whether the passage supports the model generation and predicts **<mark>I</mark> S** **<mark>S</mark> UP** . Critique tokens **<mark>I</mark> S** **<mark>R</mark> EL** and **<mark>I</mark> S** **<mark>S</mark> UP** are appended after the retrieved passage or generations. At the end of the output, _y_ (or _yT_ ), _C_ predicts the overall utility token **<mark>I</mark> S** **<mark>U</mark> SE** , and an augmented output with reflection tokens and the original input pair is added to _Dgen_ . See the example training data in Figure 2. \n\n**Generator learning.** We train the generator model _M_ by training on the curated corpus augmented with reflection tokens _Dgen_ using the standard next token objective: \n\n\n\nUnlike _C_ training (Eq. 1), _M_ learns to predict the target output as well as the reflection tokens. During training, we mask out the retrieved text chunks (surrounded by <p> and </p> in Figure 2) for loss calculation and expand the original vocabulary _V_ with a set of reflection tokens _{_ **<mark>Critique</mark>** _,_ **<mark>Retrieve</mark>** _}_ . \n\n**Connections to prior work on learning with critique.** Recent work incorporates additional critique (feedback) during training, e.g., RLHF (Ouyang et al. 2022) via PPO. While PPO relies on \n\n5 \n\n\n\n<!-- page 6 -->\nPreprint. \n\nseparate reward models during training\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 907,
+    "total_duration": 859055506
+  }
+}

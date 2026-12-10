@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers that propose or describe specific methods to improve the **retrieval step itself** are:\n\n1. **rag (Lewis et al.)** \u2013 This paper proposes a learned retrieval module that is optimized jointly with generation. It explicitly discusses using \"a latent variable approach\" to optimize the retrieval module, and notes that \"a single retrieval-based architecture can be fine-tuned for strong performance on a variety of tasks.\" The retrieval component is a core architectural contribution, not merely a fixed front-end. [rag \u00a7Learned Retrieval]\n\n2. **rag_survey** \u2013 As a survey, it *describes* (rather than originally proposes) the retrieval-improvement strategies of Advanced RAG, including \"a sliding window approach, fine-grained segmentation, and the incorporation of metadata\" for indexing, as well as \"pre-retrieval and post-retrieval strategies\" and \"several optimization methods to streamline the retrieval process.\" [rag_survey \u00a7B. Advanced RAG]\n\nThe other two papers focus on different aspects:\n\n- **crag** focuses on *corrective strategies after retrieval has already occurred* (evaluating retrieved documents and triggering {Correct, Incorrect, Ambiguous} actions), not on improving the retrieval mechanism itself. [crag \u00a74.1 Overview of Model Inference]\n- **ragas** is dedicated to *automated evaluation* of RAG systems, not to improving retrieval. [ragas \u00a71 Introduction]\n\nSo the paper that most directly **proposes** a specific method to improve the retrieval step is **rag** (Lewis et al.), while **rag_survey** catalogs retrieval-improvement techniques from the broader literature.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper 'rag' by Lewis et al. proposes a learned retrieval module.\",\n    \"The learned retrieval module in 'rag' is optimized jointly with generation.\",\n    \"The 'rag' paper discusses using a latent variable approach to optimize the retrieval module.\",\n    \"The 'rag' paper notes that a single retrieval-based architecture can be fine-tuned for strong performance on a variety of tasks.\",\n    \"In the 'rag' paper, the retrieval component is a core architectural contribution.\",\n    \"In the 'rag' paper, the retrieval component is not merely a fixed front-end.\",\n    \"The 'rag_survey' paper describes retrieval-improvement strategies of Advanced RAG.\",\n    \"The 'rag_survey' paper describes a sliding window approach for indexing.\",\n    \"The 'rag_survey' paper describes fine-grained segmentation for indexing.\",\n    \"The 'rag_survey' paper describes the incorporation of metadata for indexing.\",\n    \"The 'rag_survey' paper describes pre-retrieval strategies.\",\n    \"The 'rag_survey' paper describes post-retrieval strategies.\",\n    \"The 'rag_survey' paper describes several optimization methods to streamline the retrieval process.\",\n    \"The 'crag' paper focuses on corrective strategies after retrieval has already occurred.\",\n    \"The 'crag' paper involves evaluating retrieved documents.\",\n    \"The 'crag' paper involves triggering Correct, Incorrect, or Ambiguous actions.\",\n    \"The 'crag' paper does not focus on improving the retrieval mechanism itself.\",\n    \"The 'ragas' paper is dedicated to automated evaluation of RAG systems.\",\n    \"The 'ragas' paper does not focus on improving retrieval.\",\n    \"The 'rag' paper by Lewis et al. most directly proposes a specific method to improve the retrieval step.\",\n    \"The 'rag_survey' paper catalogs retrieval-improvement techniques from the broader literature.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 412,
+    "prompt_eval_count": 386,
+    "total_duration": 3519747415
+  }
+}

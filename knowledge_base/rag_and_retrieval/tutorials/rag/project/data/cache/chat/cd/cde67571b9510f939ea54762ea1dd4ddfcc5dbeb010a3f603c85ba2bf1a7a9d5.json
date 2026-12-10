@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nRagas allows users to avoid relying on **ground truth human annotations** (or reference answers). The framework is designed for reference-free evaluation, meaning it can assess RAG architectures without needing human-provided ground truth data.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas allows users to avoid relying on ground truth human annotations.\",\n    \"Ragas allows users to avoid relying on reference answers.\",\n    \"Ragas is designed for reference-free evaluation.\",\n    \"Ragas can assess RAG architectures.\",\n    \"Ragas can assess RAG architectures without needing human-provided ground truth data.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 85,
+    "prompt_eval_count": 82,
+    "total_duration": 1407634775
+  }
+}

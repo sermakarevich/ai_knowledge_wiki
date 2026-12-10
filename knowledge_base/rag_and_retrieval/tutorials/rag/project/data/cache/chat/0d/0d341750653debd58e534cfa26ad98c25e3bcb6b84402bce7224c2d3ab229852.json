@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which specific retrieval system, fine-tuned on MS-MARCO, was used in the case study with Open-Domain QA?\nReference answer: Contriever\nModel's answer: Based on the available information, the retrieval systems explicitly described as **fine-tuned on MS-MARCO** in the context of RAG and Open-Domain QA evaluation are **Contriever^FT** and **mContriever^FT**. These are characterized as state-of-the-art transfer learning models that have gone through a retrieval-specific pre-training pipeline and multiple rounds of fine-tuning on MS-MARCO, serving as empirical upper bounds in experimental comparisons for zero-shot dense retrieval and RAG evaluation.\n\nIt is worth noting, however, that the context does not explicitly frame these as being used in a single, dedicated \"case study with Open-Domain QA.\" The more commonly referenced retrieval system in the Open-Domain QA discussion is **DPR (Dense Passage Retrieval)**, which was used in the RAG paper's open-domain QA experiments. However, DPR's retriever was supervised on **Natural Questions and TriviaQA**, not MS-MARCO.\n\nIn summary, if the question specifically requires a retrieval system that was both fine-tuned on MS-MARCO *and* used in an Open-Domain QA context, the best-supported answer from the available material is **Contriever^FT** (or its multilingual variant, **mContriever^FT**), though the context does not isolate a single system as the sole subject of a dedicated Open-Domain QA case study.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies Contriever (specifically Contriever^FT) as the retrieval system fine-tuned on MS-MARCO, which matches the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 412,
+    "total_duration": 1019846899
+  }
+}

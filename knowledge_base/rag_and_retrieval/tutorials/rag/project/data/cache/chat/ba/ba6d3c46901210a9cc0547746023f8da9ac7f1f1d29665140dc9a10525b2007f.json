@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [ragas] Another approach directly asks ChatGPT to evaluate a particular aspect of the given answer by providing a score between 0 and 100, or by providing a rating on a 5-star scale (Wang et al., 2023a). Remarkably, strong results can be obtained in this way, although it comes with the limitation of being sensitive to the design of the prompt.\n\n[1] [ragas] We found context relevance to be the hardest quality dimension to evaluate. In particular, we observed that ChatGPT often struggles with the task of selecting the sentences from the context that are crucial, especially for longer contexts.\n\n[2] [ragas] For the first method, shown as _GPT Score_ , we ask ChatGPT to assign a score between 0 and 10 for the three quality dimensions.\n\nClaims:\n- The Ragas paper discusses limitations of using ChatGPT for evaluation.\n- One specific limitation is that ChatGPT is sensitive to the design of the prompt.\n- This limitation is associated with evaluating a particular aspect of an answer.\n- The evaluation method involves providing a score between 0 and 100.\n- This information is cited in Section 2 (Related Work) of the Ragas paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The Ragas paper discusses limitations of using ChatGPT for evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One specific limitation is that ChatGPT is sensitive to the design of the prompt.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This limitation is associated with evaluating a particular aspect of an answer.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The evaluation method involves providing a score between 0 and 100.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This information is cited in Section 2 (Related Work) of the Ragas paper.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 181,
+    "prompt_eval_count": 313,
+    "total_duration": 1716476244
+  }
+}

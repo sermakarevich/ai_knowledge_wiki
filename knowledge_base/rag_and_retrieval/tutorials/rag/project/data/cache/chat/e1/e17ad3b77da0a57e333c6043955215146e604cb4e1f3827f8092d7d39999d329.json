@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**HyDE's description of its generated documents:**\n\nThe HyDE paper explicitly characterizes the documents produced by its generative model as hypothetical and factually unreliable. It states: \"the generated document **is not** real, can contain factual errors but is like a relevant document\" [hyde \u00a71 Introduction]. More formally, in the methodology section it reiterates: \"The generated document _is not_ real, can and is likely to be ungrounded factually (Brown et al., 2020; Thoppilan et al., 2022). We _only_ require it to capture relevance pattern.\" [hyde \u00a73.2 HyDE]. The paper further notes that the contrastive encoder serves as a \"lossy compressor, where the extra (hallucinated) details are filtered out from the embedding\" [hyde \u00a71 Introduction]. So the acknowledged error type is **factual ungrounding/hallucination** in the content of the hypothetical document.\n\n**Regarding \"temporal mismatch\" in the Lost in the Middle paper:**\n\nI cannot answer this part from the provided documents. The excerpts from the \"Lost in the Middle\" paper discuss position-based performance degradation (primacy/recency bias, U-shaped curves) and the general failure of models to robustly access information in the middle of long contexts [lost_in_the_middle \u00a71 Introduction; lost_in_the_middle \u00a7G.3]. However, the provided excerpts do not mention a \"temporal mismatch\" as a specific type of error in that paper's retrieval corpus. Therefore, I cannot draw the requested contrast based on the documents supplied.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper explicitly characterizes the documents produced by its generative model as hypothetical.\",\n    \"The HyDE paper explicitly characterizes the documents produced by its generative model as factually unreliable.\",\n    \"The HyDE paper states that the generated document is not real.\",\n    \"The HyDE paper states that the generated document can contain factual errors.\",\n    \"The HyDE paper states that the generated document is like a relevant document.\",\n    \"The HyDE paper states that the generated document is likely to be ungrounded factually.\",\n    \"The HyDE paper states that the generated document is only required to capture relevance patterns.\",\n    \"The HyDE paper describes the contrastive encoder as a lossy compressor.\",\n    \"The HyDE paper states that extra hallucinated details are filtered out from the embedding.\",\n    \"The HyDE paper acknowledges factual ungrounding or hallucination as the error type in the hypothetical document.\",\n    \"The provided excerpts from the 'Lost in the Middle' paper discuss position-based performance degradation.\",\n    \"The provided excerpts from the 'Lost in the Middle' paper discuss primacy and recency bias.\",\n    \"The provided excerpts from the 'Lost in the Middle' paper discuss U-shaped curves.\",\n    \"The provided excerpts from the 'Lost in the Middle' paper discuss the failure of models to robustly access information in the middle of long contexts.\",\n    \"The provided excerpts from the 'Lost in the Middle' paper do not mention 'temporal mismatch' as a specific type of error.\",\n    \"The provided excerpts from the 'Lost in the Middle' paper do not mention 'temporal mismatch' in its retrieval corpus.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 366,
+    "prompt_eval_count": 373,
+    "total_duration": 3213153525
+  }
+}

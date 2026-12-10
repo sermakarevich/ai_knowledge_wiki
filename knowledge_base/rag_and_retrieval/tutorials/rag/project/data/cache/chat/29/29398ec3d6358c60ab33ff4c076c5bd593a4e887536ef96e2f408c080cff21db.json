@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Software engineers are increasingly adding semantic search capabilities to applications using a strategy known as Retrieval Augmented Generation (RAG). A RAG system involves finding documents that semantically match a query and then passing the documents to a large language model (LLM) such as ChatGPT to extract the right answer using an LLM. RAG systems aim to: a) reduce the problem of hallucinated responses from LLMs, b) link sources/references to generated responses, and c) remove the need for annotating documents with meta-data. However, RAG systems suffer from limitations inherent to information retrieval systems and from reliance on LLMs. In this paper, we present an experience report on the failure points of RAG systems from three case studies from separate domains: research, education, and biomedical. We share the lessons learned and present 7 failure points to consider when designing a RAG system. The two key takeaways arising from our work are: 1) validation of a RAG system is only feasible during operation, and 2) the robustness of a RAG system evolves rather than designed in at the start. We conclude with a list of potential research directions on RAG systems for the so\n\nSection: **Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **6.2 RAG vs Finetuning**\n\nChunk:\nSeven Failure Points When Engineering a Retrieval Augmented Generation System \u2014 **Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **6.2 RAG vs Finetuning**\n|FP2-7|RAG systems require continuous calibration.|RAG systems receive unknown input at runtime<br>requiring constant monitoring.|AI Tutor, BioASQ|\n|FP1, FP2|Implement a RAG pipeline for configuration.|A RAG system requires calibrating chunk size,<br>embedding strategy, chunking strategy, retrieval<br>strategy, consolidation strategy, context size, and<br>prompts.|Cognitive Reviewer,<br>AI Tutor, BioASQ|\n|FP2, FP4|RAG pipelines created by assembling bespoke solu-<br>tions are suboptima.|End-to-end training enhances domain adaptation<br>in RAG systems [18].|BioASQ, AI Tutor|\n|FP2-7|Testing performance characteristics are only possi-<br>ble at runtime.|Offline evaluation techniques such as G-Evals [14]<br>look promising but are premised on having access<br>to labelledquestion and answerpairs.|Cognitive Reviewer,<br>AI Tutor|\n\n\n\n**Table 2: The lessons learned from the three case studies with key takeaways for future RAG implementations** \n\nsort out the security/privacy (who can access what). Furthermore, as the foundation model itself evolves or you get new data to add to the model, you will need to run finetuning again. On the other side, RAG systems seem to offer a pragmatic solution allowing you to chunk your data as needed and only use relevant chunks into the context to ask the LLM to generate an answer from the included context. This facilitates continuously updating the knowledge with new documents and also gives the control over what chunks the user is able to access. However, optimal strategies for chunk embedding, retrieval, and contextual fusion remain active research. Further work should systematically compare finetuning and RAG paradigms across factors including accuracy, latency, operating costs, and robustness. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section compares the trade-offs between Retrieval Augmented Generation and finetuning, highlighting that RAG offers a pragmatic approach for continuous knowledge updates and access control despite unresolved challenges in optimal retrieval strategies. It follows a table summarizing lessons learned from three case studies, which identified that RAG systems require continuous calibration and that performance testing is only feasible at runtime.",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 795,
+    "total_duration": 2282110916
+  }
+}

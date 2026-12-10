@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, I can address part of your question but not all of it.\n\n**Regarding the RAPTOR comparison:** I cannot answer this from the provided documents. The excerpts contain no mention of RAPTOR or its retrieval strategies. The computational overhead discussion in CRAG (\u00a75.8) only compares RAG, CRAG, Self-RAG, and Self-CRAG, reporting FLOPs per token (e.g., RAG: 26.5 TFLOPs, CRAG: 27.2 TFLOPs) and execution time per instance (e.g., RAG: 0.363s, CRAG: 0.512s), concluding that \"the self-correction mechanism incurs only modest computational overhead while significantly enhancing performance, thereby validating its lightweight nature\" [crag \u00a75.8]. No comparison to RAPTOR is made.\n\n**Regarding the limitation of the external evaluator:** CRAG explicitly acknowledges in its Conclusion & Limitation section that \"fine-tuning an external retrieval evaluator is inevitable\" and states that \"How to eliminate this external evaluator and equip LLMs with better retrieval evaluation capabilities will be our future work\" [crag \u00a76 Conclusion & Limitation]. The paper notes that while CRAG is plug-and-play and can be coupled with various RAG-based approaches, the necessity of a separately fine-tuned retrieval evaluator (a 0.77B model, as noted in \u00a74.2) remains a constraint [crag \u00a74.2].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts do not contain any mention of RAPTOR.\",\n    \"The provided excerpts do not contain any mention of RAPTOR's retrieval strategies.\",\n    \"Section 5.8 of the CRAG paper discusses computational overhead.\",\n    \"The computational overhead discussion in CRAG \u00a75.8 compares RAG, CRAG, Self-RAG, and Self-CRAG.\",\n    \"The computational overhead discussion in CRAG \u00a75.8 reports FLOPs per token.\",\n    \"RAG requires 26.5 TFLOPs per token according to CRAG \u00a75.8.\",\n    \"CRAG requires 27.2 TFLOPs per token according to CRAG \u00a75.8.\",\n    \"The computational overhead discussion in CRAG \u00a75.8 reports execution time per instance.\",\n    \"RAG has an execution time of 0.363 seconds per instance according to CRAG \u00a75.8.\",\n    \"CRAG has an execution time of 0.512 seconds per instance according to CRAG \u00a75.8.\",\n    \"CRAG \u00a75.8 concludes that the self-correction mechanism incurs only modest computational overhead.\",\n    \"CRAG \u00a75.8 concludes that the self-correction mechanism significantly enhances performance.\",\n    \"CRAG \u00a75.8 concludes that the self-correction mechanism validates its lightweight nature.\",\n    \"No comparison to RAPTOR is made in the provided excerpts.\",\n    \"CRAG acknowledges in its Conclusion & Limitation section that fine-tuning an external retrieval evaluator is inevitable.\",\n    \"CRAG states that eliminating the external evaluator and equipping LLMs with better retrieval evaluation capabilities will be future work.\",\n    \"CRAG is described as plug-and-play.\",\n    \"CRAG can be coupled with various RAG-based approaches.\",\n    \"CRAG requires a separately fine-tuned retrieval evaluator.\",\n    \"The retrieval evaluator used in CRAG is a 0.77B model.\",\n    \"The size of the retrieval evaluator is noted in CRAG \u00a74.2.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 451,
+    "prompt_eval_count": 353,
+    "total_duration": 3812365640
+  }
+}

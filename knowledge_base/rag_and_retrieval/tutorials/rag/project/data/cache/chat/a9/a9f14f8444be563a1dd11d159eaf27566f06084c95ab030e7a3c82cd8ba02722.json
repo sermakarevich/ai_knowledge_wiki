@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the two papers differ significantly in their use of the BEIR benchmark:\n\n**ColBERTv2** explicitly evaluates on BEIR as a central out-of-domain retrieval benchmark. The paper reports results using the **nDCG@10** metric, compares a wide range of systems (ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2), and divides the BEIR datasets into two categories: **\"search\"** (natural queries and questions) and **\"semantic relatedness\"** (e.g., citation-relatedness and claim verification) tasks. The paper notes that ColBERTv2 has an advantage over SPLADEv2 on six benchmarks (with largest improvements on NQ, TREC-COVID, and FiQA-2018), while SPLADEv2 leads on five (with largest gains on Climate-FEVER and HotPotQA) [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n\n**RAPTOR**, in contrast, does **not** evaluate on BEIR in the provided excerpts. Instead, its evaluation focuses on:\n- **QASPER** (F-1 scores) with controlled comparisons against BM25, DPR, and SBERT [raptor \u00a74 EXPERIMENTS]\n- **QuALITY** (Accuracy) [raptor \u00a74 EXPERIMENTS]\n- **NarrativeQA** (ROUGE-L, BLEU-1, BLEU-4, METEOR) [raptor \u00a74 EXPERIMENTS]\n\nIn summary, ColBERTv2 treats BEIR as a primary zero-shot/out-of-domain evaluation benchmark with detailed per-dataset breakdowns, while the RAPTOR paper (as reflected in these excerpts) evaluates on different QA and retrieval benchmarks (QASPER, QuALITY, NarrativeQA) and does not report BEIR results.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 explicitly evaluates on the BEIR benchmark.\",\n    \"ColBERTv2 treats BEIR as a central out-of-domain retrieval benchmark.\",\n    \"The ColBERTv2 paper reports results using the nDCG@10 metric.\",\n    \"The ColBERTv2 paper compares a wide range of systems including ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2.\",\n    \"The ColBERTv2 paper divides BEIR datasets into two categories: 'search' and 'semantic relatedness'.\",\n    \"The 'search' category in ColBERTv2 includes natural queries and questions.\",\n    \"The 'semantic relatedness' category in ColBERTv2 includes citation-relatedness and claim verification tasks.\",\n    \"ColBERTv2 has an advantage over SPLADEv2 on six benchmarks.\",\n    \"ColBERTv2's largest improvements over SPLADEv2 are on NQ, TREC-COVID, and FiQA-2018.\",\n    \"SPLADEv2 leads over ColBERTv2 on five benchmarks.\",\n    \"SPLADEv2's largest gains over ColBERTv2 are on Climate-FEVER and HotPotQA.\",\n    \"The RAPTOR paper does not evaluate on the BEIR benchmark in the provided excerpts.\",\n    \"RAPTOR's evaluation focuses on the QASPER benchmark.\",\n    \"RAPTOR reports F-1 scores for QASPER.\",\n    \"RAPTOR performs controlled comparisons against BM25, DPR, and SBERT on QASPER.\",\n    \"RAPTOR's evaluation focuses on the QuALITY benchmark.\",\n    \"RAPTOR reports Accuracy for QuALITY.\",\n    \"RAPTOR's evaluation focuses on the NarrativeQA benchmark.\",\n    \"RAPTOR reports ROUGE-L, BLEU-1, BLEU-4, and METEOR scores for NarrativeQA.\",\n    \"ColBERTv2 treats BEIR as a primary zero-shot/out-of-domain evaluation benchmark.\",\n    \"ColBERTv2 provides detailed per-dataset breakdowns for BEIR.\",\n    \"The RAPTOR paper evaluates on QASPER, QuALITY, and NarrativeQA.\",\n    \"The RAPTOR paper does not report BEIR results in the provided excerpts.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 501,
+    "prompt_eval_count": 432,
+    "total_duration": 4132871657
+  }
+}

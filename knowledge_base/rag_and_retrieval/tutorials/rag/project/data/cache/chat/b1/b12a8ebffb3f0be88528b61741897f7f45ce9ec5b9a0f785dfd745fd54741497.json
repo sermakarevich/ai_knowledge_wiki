@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursively embedding, clustering, and summarizing chunks of text\" to construct a tree structure, addressing the limitation of retrieving only short contiguous chunks and enabling holistic understanding of document context [raptor \u00a7ABSTRACT]. It explicitly targets \"question-answering tasks that involve complex, multi-step reasoning\" and improves performance on benchmarks like QuALITY and NarrativeQA [raptor \u00a7ABSTRACT]. The method is designed to handle \"long documents\" and \"semantic depth and connection\" by building a recursive tree structure that balances broader thematic comprehension with granular details [raptor \u00a71 INTRODUCTION]. It also notes that standard contiguous segmentation may not capture complete semantic depth, which RAPTOR addresses by grouping nodes based on semantic similarity rather than just order [raptor \u00a72 RELATED WORK].\n\n*   **RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**: This survey discusses \"Recursive Retrieval\" as a technique used to improve the depth and relevance of search results by iteratively refining queries [rag_survey \u00a7B. Recursive Retrieval]. It also covers \"Adaptive Retrieval\" methods like Flare and Self-RAG, which refine the RAG framework to determine optimal retrieval moments and content [rag_survey \u00a7C. Adaptive Retrieval]. Additionally, it references datasets and models specifically designed for multi-hop reasoning, such as MuSiQue (multi-hop questions via single-hop question composition) and HotpotQA (multi-hop QA dataset) [rag_survey \u00a7REFERENCES]. It also mentions \"Iterative Retrieval\" approaches that enhance robustness through multiple retrieval iterations [rag_survey \u00a7A. Iterative Retrieval].\n\n*   **Other referenced works",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursively embedding, clustering, and summarizing chunks of text.\",\n    \"RAPTOR constructs a tree structure to address the limitation of retrieving only short contiguous chunks.\",\n    \"RAPTOR enables holistic understanding of document context.\",\n    \"RAPTOR targets question-answering tasks that involve complex, multi-step reasoning.\",\n    \"RAPTOR improves performance on the QuALITY benchmark.\",\n    \"RAPTOR improves performance on the NarrativeQA benchmark.\",\n    \"RAPTOR is designed to handle long documents.\",\n    \"RAPTOR addresses semantic depth and connection by building a recursive tree structure.\",\n    \"RAPTOR balances broader thematic comprehension with granular details.\",\n    \"RAPTOR notes that standard contiguous segmentation may not capture complete semantic depth.\",\n    \"RAPTOR groups nodes based on semantic similarity rather than just order.\",\n    \"The RAG Survey discusses Recursive Retrieval as a technique to improve the depth and relevance of search results.\",\n    \"Recursive Retrieval improves search results by iteratively refining queries.\",\n    \"The RAG Survey covers Adaptive Retrieval methods.\",\n    \"Flare is an Adaptive Retrieval method.\",\n    \"Self-RAG is an Adaptive Retrieval method.\",\n    \"Adaptive Retrieval methods refine the RAG framework to determine optimal retrieval moments and content.\",\n    \"The RAG Survey references datasets and models designed for multi-hop reasoning.\",\n    \"MuSiQue is a dataset for multi-hop questions via single-hop question composition.\",\n    \"HotpotQA is a multi-hop QA dataset.\",\n    \"The RAG Survey mentions Iterative Retrieval approaches.\",\n    \"Iterative Retrieval approaches enhance robustness through multiple retrieval iterations.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 366,
+    "prompt_eval_count": 422,
+    "total_duration": 3149583297
+  }
+}

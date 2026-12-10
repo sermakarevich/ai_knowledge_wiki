@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address challenges related to multi-hop reasoning, multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**1. RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval)**\n*   **Focus:** Addresses the limitation of retrieving only short contiguous chunks by constructing a recursive tree structure that balances broader thematic comprehension with granular details. It specifically targets thematic questions requiring integrating knowledge from multiple parts of a text (e.g., NarrativeQA) and multi-step reasoning (e.g., QuALITY).\n*   **Key Details:** Uses recursive embedding, clustering, and summarization to build a tree. It outperforms baselines on multi-hop and long-context tasks like QuALITY and NarrativeQA.\n*   **Citation:** [raptor \u00a7Abstract], [raptor \u00a73 METHODS], [raptor \u00a74 EXPERIMENTS]\n\n**2. GraphRAG (From Local to Global: A GraphRAG Approach to Query-Focused Summarization)**\n*   **Focus:** Addresses query-focused summarization and global understanding by leveraging knowledge graphs. It is designed to handle complex queries that require integrating information across documents, moving beyond local retrieval to global summarization.\n*   **Key Details:** Uses entity and relationship extraction to build a knowledge graph, enabling the system to answer questions that require a holistic view of the corpus rather than just local chunks.\n*   **Citation:** [graphrag \u00a7Title], [graphrag \u00a7A Entity and Relationship Extraction Approach]\n\n**3. IRCoT (Interleaving Retrieval with Chain-of-Thought Reasoning)**\n*   **Focus:** Specifically designed for \"knowledge-intensive multi-step questions.\" It uses chain-of-thought to guide the retrieval process, refining the reasoning with obtained retrieval results to handle complex, multi-step logic.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG but fails to mention 'Lost in the Middle: How Language Models Use Long Contexts', which is explicitly listed in the reference answer as a key paper addressing long context challenges.\"\n}",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 635,
+    "total_duration": 1588421298
+  }
+}

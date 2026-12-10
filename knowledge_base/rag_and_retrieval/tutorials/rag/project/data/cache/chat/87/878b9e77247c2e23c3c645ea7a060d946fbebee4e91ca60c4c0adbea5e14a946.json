@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n*   **ColBERTv2:** The paper explicitly evaluates performance on the **BEIR** benchmark. It reports results using the **nDCG@10** metric and compares its model against various state-of-the-art systems (such as DPR, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2). The evaluation is divided into \"search\" tasks (natural queries/questions) and \"semantic relatedness\" tasks (e.g., citation-relatedness, claim verification) [colbertv2 \u00a75.2].\n*   **RAPTOR:** The provided excerpts **do not mention** the BEIR benchmark. Instead, the RAPTOR paper evaluates its performance on the **NarrativeQA**, **QuALITY**, and **QASPER** datasets. It reports metrics such as **ROUGE-L**, **BLEU-1**, **BLEU-4**, **METEOR**, **Accuracy**, and **F-1 Match** [raptor \u00a74 EXPERIMENTS].\n\nTherefore, the ColBERTv2 paper includes a specific evaluation on BEIR with nDCG@10, while the provided RAPTOR excerpts focus on different datasets (NarrativeQA, QuALITY, QASPER) and different metrics (ROUGE, BLEU, METEOR, F-1, Accuracy).",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The ColBERTv2 paper explicitly evaluates performance on the BEIR benchmark.\",\n    \"The ColBERTv2 paper reports results using the nDCG@10 metric.\",\n    \"The ColBERTv2 paper compares its model against DPR.\",\n    \"The ColBERTv2 paper compares its model against ANCE.\",\n    \"The ColBERTv2 paper compares its model against MoDIR.\",\n    \"The ColBERTv2 paper compares its model against TAS-B.\",\n    \"The ColBERTv2 paper compares its model against SPLADEv2.\",\n    \"The ColBERTv2 paper compares its model against RocketQAv2.\",\n    \"The ColBERTv2 evaluation is divided into 'search' tasks and 'semantic relatedness' tasks.\",\n    \"The 'search' tasks in ColBERTv2 involve natural queries or questions.\",\n    \"The 'semantic relatedness' tasks in ColBERTv2 include citation-relatedness and claim verification.\",\n    \"The provided RAPTOR excerpts do not mention the BEIR benchmark.\",\n    \"The RAPTOR paper evaluates performance on the NarrativeQA dataset.\",\n    \"The RAPTOR paper evaluates performance on the QuALITY dataset.\",\n    \"The RAPTOR paper evaluates performance on the QASPER dataset.\",\n    \"The RAPTOR paper reports the ROUGE-L metric.\",\n    \"The RAPTOR paper reports the BLEU-1 metric.\",\n    \"The RAPTOR paper reports the BLEU-4 metric.\",\n    \"The RAPTOR paper reports the METEOR metric.\",\n    \"The RAPTOR paper reports the Accuracy metric.\",\n    \"The RAPTOR paper reports the F-1 Match metric.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 365,
+    "prompt_eval_count": 340,
+    "total_duration": 3144316175
+  }
+}

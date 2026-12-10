@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n|-|-|-|\n|ANCE|33.0|-|95.9|-|-|-|\n|LTRe|34.1|-|96.2|-|-|-|\n|ColBERT|36.0|82.9|96.8|36.7|-|-|\n|Mo|dels with D|istillatio|n or Sp|ecial Pretra|ining||\n|TAS-B|34.7|-|97.8|-|-|-|\n|SPLADEv2|36.8|-|97.9|37.9|84.9|98.0|\n|PAIR|37.9|86.4|98.2|-|-|-|\n|coCondenser|38.2|-|**98.4**|-|-\n\n[excerpt 2]\n be made public to aid reproducibility. \n\n\n\n<!-- page 8 -->\n|Corpus|Mode|ls with|out Dis|tillation|Mode|ls with|Distil|lation|\n|---|---|---|---|---|---|---|---|---|\n||**ColBERT**|**DPR-M**|**ANCE**|**MoDIR**|**TAS-B**|**RocketQAv2**|**SPLADEv2**|**ColBERTv2**|\n||BEI|R Sear|ch Task|s (nDCG|@10)||||\n|**DBPedia**|39.2|23.6|28.1|28.4|38.4|35.6|43\n\n[excerpt 3]\n.6**|83.5|74.9|83.8|85.2|\n|**SCIDOCS**|14.5|10.8|12.2|12.4|14.9|13.1|**15.8**|15.4|\n|**SciFact**|67.1|47.8|50.7|50.2|64.3|56.8|**69.3**|**69.3**|\n\n\n\n(a) \n\n|Corpus|**ColBERT**|**BM25**|**ANCE**|**RocketQAv2**|**SPLADEv2**|**ColBERTv2**|\n|---|---|---|---|---|---|\n\n[excerpt 4]\nAv2**|**SPLADEv2**|**ColBERTv2**|\n|---|---|---|---|---|---|---|\n|OOD Wi|kipedia|Open|QA (S|uccess|@5)||\n|**NQ**-dev|65.7|44.6|-|-|65.6|**68.9**|\n|**TQ**-dev|72.6|67.6|-|-|74.7|**76.7**|\n|**SQuAD**-dev|60.0|50.6|-|-|60.4|**65.0**|\n|LoTTE Se|arch T|est Qu|eries (|Succes|s@5",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The excerpts present performance metrics for various information retrieval models, including ANCE, ColBERT, SPLADEv2, TAS-B, PAIR, coCondenser, DPR-M, MoDIR, RocketQAv2, and ColBERTv2, across multiple benchmarks. On BEIR Search Tasks (nDCG@10), SPLADEv2 achieved 43.6 on DBPedia, while ColBERTv2 and SPLADEv2 both scored 69.3 on SciFact, and ColBERTv2 led with 15.4 on SCIDOCS. In OOD Wikipedia Open QA (Success@5), ColBERTv2 achieved the highest scores of 68.9 on NQ-dev, 76.7 on TQ-dev, and 65.0 on SQuAD-dev, outperforming models like BM25, ANCE, and SPLADEv2. The text also notes that code will be made public to aid reproducibility.",
+  "usage": {
+    "eval_count": 206,
+    "prompt_eval_count": 761,
+    "total_duration": 2504817891
+  }
+}

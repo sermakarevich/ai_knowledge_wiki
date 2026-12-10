@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to handling document segmentation and context in retrieval differ between the ColBERTv2 paper and the RAG survey?\nReference answer: The ColBERTv2 paper focuses on late interaction retrieval using token-level representations and references methods like COIL for exact lexical matching, whereas the RAG survey discusses chunking strategies (fixed tokens, recursive splits) and metadata attachments to optimize indexing and retrieval granularity for LLMs.\nModel's answer: Based on the available information, I can describe the RAG survey's approach to document segmentation and context handling, but I do not have information about the ColBERTv2 paper in the sources provided to me, so I cannot make a direct comparison.\n\n**The RAG survey's approach to segmentation and context:**\n\nThe survey outlines several strategies for handling document segmentation and context in retrieval:\n\n- **Chunking Strategy:** Documents are typically split into fixed-size token chunks (e.g., 100, 256, 512 tokens). The survey notes the trade-off: larger chunks capture more context but introduce more noise and higher processing costs, while smaller chunks reduce noise but may fail to convey full semantic meaning. To address sentence truncation, the survey discusses recursive splits, sliding window methods, and the **Small2Big** approach, where individual sentences serve as the retrieval unit but surrounding sentences are provided as broader context to the LLM.\n\n- **Context Curation:** The survey emphasizes that simply concatenating many retrieved documents is counterproductive, as excessive context introduces noise and triggers the \"Lost in the middle\" problem. It recommends **reranking** (using rule-based metrics or model-based approaches like BERT-series models, Cohere rerank, or GPT) to reorder and filter chunks, as well as **context compression** techniques such as LLMLingua (using small language models to remove unimportant tokens), PRCA (training an information extractor), and RECOMP (training an information condenser via contrastive learning).\n\n- **Metadata and Structural Indexing:** Chunks can be enriched with metadata (page numbers, timestamps, author, category) to enable filtered and time-aware retrieval. The survey also describes **Reverse HyDE**, where an LLM generates hypothetical questions from a document to bridge the semantic gap between queries and answers. Additionally, hierarchical index structures are proposed to expedite retrieval.\n\n- **Long Context Considerations:** The survey acknowledges that modern LLMs can handle contexts exceeding 200,000 tokens, but argues RAG remains valuable because chunked retrieval improves inference speed, enables traceability of sources, and makes the reasoning process observable\u2014unlike a \"black box\" long-context generation.\n\nWithout the ColBERTv2 paper in the available sources, I'm unable to contrast its specific segmentation or context-handling methodology against the survey's framework. If you can provide the relevant ColBERTv2 material, I'd be happy to draw a more precise comparison.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly details the RAG survey's approach to segmentation and context but fails to provide the specific details about ColBERTv2 (late interaction, token-level representations, COIL) required by the reference answer, explicitly stating it lacks the source material.\"\n}",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 692,
+    "total_duration": 1426076279
+  }
+}

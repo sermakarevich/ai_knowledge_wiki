@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address challenges related to multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**1. RAPTOR**\n*   **Recursive Retrieval Structures & Global Summarization:** RAPTOR explicitly addresses the issue of semantic depth and connection in reading by building a **recursive tree structure** that balances broader thematic comprehension with granular details [raptor \u00a73 METHODS]. It uses recursive clustering and summarization to construct a multi-layered tree representation of documents, allowing for retrieval augmentation at different scales [raptor \u00a71 INTRODUCTION].\n*   **Long Contexts:** The paper argues that models tend to underutilize long-range context and suffer from diminishing performance as context length increases, particularly when pertinent information is embedded within lengthy contexts [raptor \u00a72 RELATED WORK]. RAPTOR is designed to handle collections of long documents by selecting the most relevant information rather than relying solely on long contexts [raptor \u00a72 RELATED WORK].\n\n**2. GraphRAG**\n*   **Global Summarization:** The paper is titled \"From Local to Global: A GraphRAG Approach to **Query-Focused Summarization**,\" indicating a focus on summarizing information across a broader scope than local chunks [graphrag \u00a7Title].\n*   **Multi-hop/Multi-document Reasoning:** The references section includes citations for \"MultiHop-RAG: Benchmarking retrieval-augmented generation for **multi-hop queries**\" and \"Knowledge graph prompting for **multi-document question answering**,\" suggesting the work engages with these specific reasoning challenges [graphrag \u00a7References].\n\n**3. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n*   **Long Contexts & Multi-hop Reasoning:** The survey discusses the trade-offs between RAG and long-context LLMs, noting that",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR addresses challenges related to multi-hop or multi-document reasoning.\",\n    \"RAPTOR addresses challenges related to long contexts.\",\n    \"RAPTOR addresses challenges related to global summarization.\",\n    \"RAPTOR addresses challenges related to recursive retrieval structures.\",\n    \"RAPTOR builds a recursive tree structure.\",\n    \"RAPTOR's tree structure balances broader thematic comprehension with granular details.\",\n    \"RAPTOR uses recursive clustering to construct a multi-layered tree representation of documents.\",\n    \"RAPTOR uses recursive summarization to construct a multi-layered tree representation of documents.\",\n    \"RAPTOR allows for retrieval augmentation at different scales.\",\n    \"RAPTOR argues that models tend to underutilize long-range context.\",\n    \"RAPTOR argues that model performance diminishes as context length increases.\",\n    \"RAPTOR is designed to handle collections of long documents.\",\n    \"RAPTOR selects the most relevant information rather than relying solely on long contexts.\",\n    \"GraphRAG addresses challenges related to global summarization.\",\n    \"GraphRAG addresses challenges related to multi-hop or multi-document reasoning.\",\n    \"The title of the GraphRAG paper is 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization'.\",\n    \"GraphRAG focuses on summarizing information across a broader scope than local chunks.\",\n    \"The GraphRAG references section includes a citation for 'MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries'.\",\n    \"The GraphRAG references section includes a citation for 'Knowledge graph prompting for multi-document question answering'.\",\n    \"The RAG Survey addresses challenges related to long contexts.\",\n    \"The RAG Survey addresses challenges related to multi-hop reasoning.\",\n    \"The RAG Survey discusses the trade-offs between RAG and long-context LLMs.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 400,
+    "prompt_eval_count": 422,
+    "total_duration": 34851338482
+  }
+}

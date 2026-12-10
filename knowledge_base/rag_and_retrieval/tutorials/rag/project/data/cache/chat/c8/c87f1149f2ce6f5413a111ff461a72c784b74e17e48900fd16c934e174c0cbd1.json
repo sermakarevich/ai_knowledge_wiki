@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\n\nPassage:\n input queries clearly triggered Correct or Incorrect. From these results, it can be seen that there was a performance drop no matter which action was removed, illustrating that each action contributed to improving the robustness of generation. To further illustrate the study, experiments are also conducted by triggering only one action once, and the results shown in the appendix also prove the consistency. \n\n\n\n<!-- page 9 -->\n||Accuracy|\n|---|---|\n|Our Retrieval Evaluator(T5-based)|84.3|\n|ChatGPT|58.0|\n|ChatGPT-CoT|62.4|\n|ChatGPT-few-shot|64.7|\n\n\n\nTable 4: Evaluation of our retrieval evaluator and ChatGPT for the retrieval results on the PopQA dataset. \n\n**The impact of each knowledge utilization operation.** Table 3 illustrated how the performance changed if a key knowledge utilization operation was ablated. Evaluations on the PopQA dataset in terms of accuracy were conducted by individually removing the knowledge utilization operations of document refinement, search query rewriting, and external knowledge selection. Removing document refinement denoted that the original retrieved documents were directly fed to the following generator, as in most existing works. Additionally, removing search query rewriting denoted that questions were not rewritten into queries consisting of keywords during knowledge searching. Eventually, removing knowledge selection denoted that all searched content of web pages was all regarded as the external knowledge without selection. These results help derive the findings that the performance of the final system degraded no matter which knowledge utilization operation was removed, revealing that each knowledge utilization operation contributed to improving the utilization of knowledge. \n\n### **5.5 Accuracy of the Retrieval Evaluator** \n\nThe quality of the retrieval evaluator significantly determined the performance of the entire system. Given the document retrieval results, we assessed whether the retrieval evaluator can accurately determine the overall quality of these results. The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4. The prompts of _ChatGPT_ , _ChatGPT-CoT_ , and _ChatGPT-few-shot_ used in our experiments can be referred to in Appendix A. Results reveal that the lightweight T5-based retrieval evaluator significantly outperformed the competitive ChatGPT in all settings. \n\n### **5.6 Robustness to Retrieval Performance** \n\nTo further verify the robustness of the proposed method to retrieval performance, we studied how the generation performance changed given different \n\n\n\n<!-- Start of picture text -->\n70<br>Self-RAG Self-CRAG<br>60<br>50<br>40<br>30<br>no retrieval<br>20 69.8 60 50 40 30 20 10<br>(Actual)<br>Accuracy of retrieval<br>Accuracy of generation<br><!-- End of picture text -->\n\nFigure 3: The generation performance of Self-RAG and Self-CRAG given different retrieval performance on the PopQA dataset with SelfRAG-LLaMA-7b. The lower horizontal line demonstrates the performance of the generator without retrieval. \n\n|LLaMA2-hf-7b SelfRAG-LLaMA2-7b|\n|---|\n|PopQA|\n|CRAG<br>54.9<br>59.8|\n|RAG<br>50.5<br>52.8|\n|RAG w. web<br>52.2<br>53.8|\n|Self-CRAG<br>49.0<br>61.8|\n|Self-RAG<br>29.0<br>54.9|\n|Self-RAG w. web<br>24.9<br>57.9|\n\n\n\nTable 5: Comparison results between CRAG, SelfCRAG and RAG, Self-RAG with the same input in terms of accuracy. \n\nretrieval performance. A part of accurate retrieval results were deliberately removed at random to\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Removing document refinement denoted that the original retrieved documents were directly fed to the following generator, as in most existing works. Additionally, removing search query rewriting denoted that questions were not rewritten into queries consisting of keywords during knowledge searching. Eventually, removing knowledge selection denoted that all searched content of web pages was all regarded as the external knowledge without selection.",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 949,
+    "total_duration": 1268207607
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2004.04906] Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, w\n\n[1] [2112.01488] Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and d\n\n[2] [2212.10496] While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Ins\n\n[3] [2401.18059] Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel ap\n\n[4] [2404.16130] The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text co\n\nClaims:\n- Paper [2004.04906] proposes implementing retrieval using dense representations alone.\n- Paper [2004.04906] moves away from traditional sparse vector space models like TF-IDF or BM25.\n- Paper [2112.01488] discusses late interaction models.\n- Paper [2112.01488] describes models that produce multi-vector representations at the token granularity.\n- Paper [2112.01488] presents its approach as an advancement over single-vector representations in neural information retrieval.\n- Paper [2212.10496] addresses the difficulty of creating effective fully zero-shot dense retrieval systems when no relevance labels are available.\n- Paper [2212.10496] focuses on the encoding of relevance for retrieval.\n- Paper [2401.18059] focuses on retrieving short contiguous chunks versus holistic document context.\n- Paper [2401.18059] emphasizes the limitation of existing methods.\n- Paper [2401.18059] introduces a novel approach to how context is handled.\n- Paper [2401.18059] is less clearly defined as only improving the retrieval step compared to the first three papers.\n- Paper [2404.16130] states that RAG fails on global questions.\n- Paper [2404.16130] focuses on the failure mode of the overall RAG pipeline.\n- Paper [2404.16130] does not propose a specific new retrieval algorithm in the provided snippet.\n- Papers [2004.04906], [2112.01488], and [2212.10496] are the papers most clearly proposing specific methods to improve the retrieval step.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Paper [2004.04906] proposes implementing retrieval using dense representations alone.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2004.04906] moves away from traditional sparse vector space models like TF-IDF or BM25.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2112.01488] discusses late interaction models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2112.01488] describes models that produce multi-vector representations at the token granularity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2112.01488] presents its approach as an advancement over single-vector representations in neural information retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2212.10496] addresses the difficulty of creating effective fully zero-shot dense retrieval systems when no relevance labels are available.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2212.10496] focuses on the encoding of relevance for retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] focuses on retrieving short contiguous chunks versus holistic document context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] emphasizes the limitation of existing methods.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] introduces a novel approach to how context is handled.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] is less clearly defined as only improving the retrieval step compared to the first three papers.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Paper [2404.16130] states that RAG fails on global questions.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2404.16130] focuses on the failure mode of the overall RAG pipeline.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2404.16130] does not propose a specific new retrieval algorithm in the provided snippet.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Papers [2004.04906], [2112.01488], and [2212.10496] are the papers most clearly proposing specific methods to improve the retrieval step.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 682,
+    "prompt_eval_count": 810,
+    "total_duration": 5157990485
+  }
+}

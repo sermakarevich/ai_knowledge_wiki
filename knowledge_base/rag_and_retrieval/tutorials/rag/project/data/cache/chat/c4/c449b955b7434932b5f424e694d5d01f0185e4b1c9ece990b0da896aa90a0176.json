@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: 1 # Retrieval-Augmented Generation for Large Language Models: A Survey Yunfan Gao<sup>a</sup> , Yun Xiong<sup>b</sup> , Xinyu Gao<sup>b</sup> , Kangxiang Jia<sup>b</sup> , Jinliu Pan<sup>b</sup> , Yuxi Bi<sup>c</sup> , Yi Dai<sup>a</sup> , Jiawei Sun<sup>a</sup> , Meng Wang<sup>c</sup> , and Haofen Wang<sup>a,c</sup> > aShanghai Research Institute for Intelligent Autonomous Systems, Tongji University > bShanghai Key Laboratory of Data Science, School of Computer Science, Fudan University > cCollege of Design and Innovation, Tongji University **_Abstract_ \u2014Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domainspecific information. RAG synergistically merges LLMs\u2019 intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive revi\n\nSection: Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Naive RAG_\n\nChunk:\nRetrieval-Augmented Generation for Large Language Models: A Survey \u2014 Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Naive RAG_\n the retrieved chunks together into LLM to generate the final answer. \n\nwidespread adoption of ChatGPT. The Naive RAG follows a traditional process that includes indexing, retrieval, and generation, which is also characterized as a \u201cRetrieve-Read\u201d framework [7]. \n\n_Indexing_ starts with the cleaning and extraction of raw data in diverse formats like PDF, HTML, Word, and Markdown, which is then converted into a uniform plain text format. To accommodate the context limitations of language models, text is segmented into smaller, digestible chunks. Chunks are then encoded into vector representations using an embedding model and stored in vector database. This step is crucial for enabling efficient similarity searches in the subsequent retrieval phase. \n\n_Retrieval_ . Upon receipt of a user query, the RAG system employs the same encoding model utilized during the indexing phase to transform the query into a vector representation. It then computes the similarity scores between the query vector and the vector of chunks within the indexed corpus. The system prioritizes and retrieves the top K chunks that demonstrate the greatest similarity to the query. These chunks are subsequently used as the expanded context in prompt. \n\n_Generation_ . The posed query and selected documents are synthesized into a coherent prompt to which a large language model is tasked with formulating a response. The model\u2019s approach to answering may vary depending on task-specific criteria, allowing it to either draw upon its inherent parametric knowledge or restrict its responses to the information contained within the provided documents. In cases of ongoing dialogues, any existing conversational history can be integrated into the prompt, enabling the model to engage in multi-turn dialogue interactions effectively. \n\nHowever, Naive RAG encounters notable drawbacks: \n\n_Retrieval Challenges_ . The retrieval phase often struggles with precision and recall, leading to the selection of misaligned or irrelevant chunks, and the missing of crucial information. \n\n_Generation Difficulties_ . In generating responses, the model may face the issue of hallucination, where it produces content not supported by the retrieved context. This phase can also suffer from irrelevance, toxicity, or bias in the outputs, detracting from the quality and reliability of the responses. \n\n_Augmentation Hurdles_ . Integrating retrieved information with the different task can be challenging, sometimes resulting in disjointed or incoherent outputs. The process may also encounter redundancy when similar information is retrieved from multiple sources, leading to repetitive responses. Determining the significance and relevance of various passages and ensuring stylistic and tonal consistency add further\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the foundational \"Naive RAG\" pipeline, which serves as the baseline architecture for Retrieval-Augmented Generation systems discussed in the survey. It outlines the standard indexing, retrieval, and generation steps while identifying the specific limitations of this approach, such as retrieval precision issues and generation hallucinations.",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 931,
+    "total_duration": 2199007393
+  }
+}

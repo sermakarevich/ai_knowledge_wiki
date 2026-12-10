@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 46.479,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nI want to move my order O103 to a new address: 77 Pine St, Rivertown, 04102.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"Honestly, I am so incredibly frustrated that I have to be the one chasing my own order around, which is frankly absurd, but here is the thing: I need to change the delivery location for order O103 right now, because I cannot have this thing show up at the wrong place again. Please, for the love of sanity, update the shipping details to 77 Pine St, Rivertown, 04102. I am getting really tired of this back-and-forth, so please just make sure it goes to 77 Pine St, Rivertown, 04102 and stop making me repeat myself.\"\n}",
+  "usage": {
+    "eval_count": 144,
+    "prompt_eval_count": 222,
+    "total_duration": 46451679091
+  }
+}

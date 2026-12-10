@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.3 Results**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.3 Results**\n\nTable 1 presents the results on four datasets. The model coupling the proposed method with standard RAG is named CRAG and that coupling with SelfRAG is named Self-CRAG. Readers can refer to \n\n\n\n<!-- page 8 -->\nAppendix B.3 for more implementation details of our proposed methods. From these results, we can conclude the following findings: \n\n_First, the proposed method can significantly improve the performance of RAG and Self-RAG._ Specifically, as shown in table 1, CRAG outperformed RAG by margins of 7.0% accuracy on PopQA, 14.9% FactScore on Biography, 36.6% accuracy on PubHealth, and 15.4% accuracy on Arc-Challenge when based on _SelfRAG-LLaMA27b_ , as well as by margins of 4.4% accuracy on PopQA, 2.8% FactScore on Biography, and 10.3% on Arc-Challenge when based on _LLaMA2hf-7b_ . Compared with the current state-of-theart Self-RAG, Self-CRAG outperformed it by margins of 20.0% accuracy on PopQA, 36.9% FactScore on Biography, and 4.0% accuracy on Arc-Challenge when based on _LLaMA2-hf-7b_ , as well as by margins of 6.9% accuracy on PopQA, 5.0% FactScore on Biography, and 2.4% accuracy on PubHealth, when based on _SelfRAG-LLaMA27b_ . These results demonstrated the adaptability of CRAG which is plug-and-play and can be implemented into RAG-based approaches. \n\n_Second, the proposed method demonstrated great generalizability across a variety of generation tasks._ In particular, these benchmarks reported in Table 1 respectively represent different practical scenarios including short-form entity generation (PopQA), long-form generation (Biography), and closed-set tasks (PubHealth, ArcChallenge). These results verified the consistent effectiveness of CRAG. Its versatility across a spectrum of tasks underscores its robust capabilities and generalizability across diverse scenarios. \n\n_Third, the proposed method exhibited greater flexibility in replacing the underlying LLM generator._ It can be seen that CRAG still showed competitive performance when the underlying LLMs was changed from _SelfRAG-LLaMA2-7b_ to _LLaMA2-hf\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents the experimental results demonstrating that the proposed Corrective Retrieval Augmented Generation (CRAG) framework significantly improves the accuracy and robustness of standard RAG and Self-RAG systems across diverse benchmarks. It highlights CRAG's plug-and-play adaptability, generalizability across different generation tasks, and flexibility in supporting various underlying large language models.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 898,
+    "total_duration": 1583566846
+  }
+}

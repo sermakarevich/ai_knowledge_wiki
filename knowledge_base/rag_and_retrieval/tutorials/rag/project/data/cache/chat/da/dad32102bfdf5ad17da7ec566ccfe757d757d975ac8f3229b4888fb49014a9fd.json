@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the papers that propose specific methods to improve the retrieval step (or the handling of retrieved documents) rather than just the final generation or evaluation are:\n\n1.  **CRAG (Corrective Retrieval Augmented Generation)**: This paper proposes a method to \"self-correct the results of retriever\" and improve the utilization of documents. It introduces a \"lightweight retrieval evaluator\" to assess the quality of retrieved documents and triggers different knowledge retrieval actions (Correct, Incorrect, Ambiguous). For ambiguous or incorrect cases, it integrates \"large-scale web searches\" as a strategic extension to broaden the spectrum of retrieved information. It also uses a \"decompose-then-recompose algorithm\" to refine retrieved information and eliminate redundant contexts [crag \u00a71 Introduction].\n2.  **Self-RAG (Self-Reflective Retrieval-Augmented Generation)**: This paper introduces a framework that trains a language model to \"adaptively retrieves passages on-demand.\" It uses \"reflection tokens\" to decide whether to retrieve, addressing the issue of \"indiscriminately retrieving and incorporating a fixed number of retrieved passages.\" This method focuses on the decision-making process of when and what to retrieve, rather than just using a fixed retrieval step [self_rag \u00a7Abstract] [self_rag \u00a71 Introduction].\n\n**GraphRAG** also modifies the retrieval/indexing structure by using a knowledge graph and community summaries to handle global questions, which is a different approach to retrieving relevant information compared to standard vector RAG [graphrag \u00a7Abstract] [graphrag \u00a72.2]. However, CRAG and Self-RAG are more explicitly focused on correcting or adapting the retrieval action itself in response to query needs or retrieval quality.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer lists papers (CRAG, Self-RAG, GraphRAG) that are not present in the reference answer, which specifically identifies Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, and From Local to Global as the correct papers proposing retrieval improvements.\"\n}",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 623,
+    "total_duration": 38408487122
+  }
+}

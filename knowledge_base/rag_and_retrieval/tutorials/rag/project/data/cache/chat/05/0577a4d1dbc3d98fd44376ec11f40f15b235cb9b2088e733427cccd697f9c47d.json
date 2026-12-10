@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (Self-RAG)**\nThe excerpt for Self-RAG does not explicitly detail a specific set of external evaluation metrics (such as accuracy or F1) for the final model performance. Instead, it focuses on **internal consistency and agreement metrics** during the training and validation of the Critic model. Specifically, it states that the Critic model achieves \"higher than 90% agreement with GPT-4-based predictions on most reflection token categories\" [self_rag \u00a73.2.1]. The evaluation is framed around the quality of the reflection tokens (e.g., `IS_REL`, `IS_SUP`) and their alignment with GPT-4 judgments, rather than standard downstream task metrics.\n\n**Passage B (CRAG)**\nThe excerpt for CRAG explicitly lists standard **task-specific performance metrics** used to evaluate the final generation quality across different datasets. These include:\n*   **Accuracy** for PopQA, PubHealth, and Arc-Challenge.\n*   **FactScore** for the Biography dataset [crag \u00a75.1].\n\n**Summary of Difference**\nPassage A (Self-RAG) emphasizes **agreement with a reference model (GPT-4)** for internal critique tokens as a proxy for quality, whereas Passage B (CRAG) employs **standard quantitative benchmarks** (Accuracy and FactScore) to measure the correctness and factualness of the generated answers on specific QA tasks.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The excerpt for Self-RAG does not explicitly detail a specific set of external evaluation metrics for final model performance.\",\n    \"The Self-RAG excerpt focuses on internal consistency and agreement metrics during the training and validation of the Critic model.\",\n    \"The Self-RAG Critic model achieves higher than 90% agreement with GPT-4-based predictions on most reflection token categories.\",\n    \"Self-RAG evaluation is framed around the quality of reflection tokens and their alignment with GPT-4 judgments.\",\n    \"Self-RAG evaluation does not rely on standard downstream task metrics.\",\n    \"The excerpt for CRAG explicitly lists standard task-specific performance metrics used to evaluate final generation quality.\",\n    \"CRAG uses Accuracy as a metric for the PopQA dataset.\",\n    \"CRAG uses Accuracy as a metric for the PubHealth dataset.\",\n    \"CRAG uses Accuracy as a metric for the Arc-Challenge dataset.\",\n    \"CRAG uses FactScore as a metric for the Biography dataset.\",\n    \"Passage A (Self-RAG) emphasizes agreement with a reference model (GPT-4) for internal critique tokens as a proxy for quality.\",\n    \"Passage B (CRAG) employs standard quantitative benchmarks to measure the correctness and factualness of generated answers.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 281,
+    "prompt_eval_count": 349,
+    "total_duration": 69693208364
+  }
+}

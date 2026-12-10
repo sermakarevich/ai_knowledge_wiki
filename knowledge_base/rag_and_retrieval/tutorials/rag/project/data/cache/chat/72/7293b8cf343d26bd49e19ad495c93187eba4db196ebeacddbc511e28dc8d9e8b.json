@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided materials do not contain any information about a system called the \"Retriever-Generator Alignment Network\" (RGAN) or its specific architectural modifications for improving context utilization in long-form generation.\n\nThe closest related work mentioned is **RA-DIT**, which aligns the scoring functions between a Retriever and a Generator using KL divergence. Additionally, the survey discusses several adapter-based approaches for coordinating retrieval and generation, including:\n\n- **UPRISE**, which trains a lightweight prompt retriever to automatically retrieve suitable prompts from a pre-built pool for zero-shot tasks.\n- **AAR (Augmentation-Adapted Retriever)**, a universal adapter designed to accommodate multiple downstream tasks.\n- **PRCA**, which adds a pluggable reward-driven contextual adapter to enhance performance on specific tasks.\n- **BGM**, which keeps the retriever and LLM fixed and trains a bridge Seq2Seq model in between to transform retrieved information into a format the LLM can work with effectively, enabling reranking, dynamic passage selection, and more advanced strategies.\n- **PKG**, which integrates knowledge into white-box models via directive fine-tuning, substituting the retriever module to generate relevant documents according to a query.\n\nHowever, none of these are identified as \"RGAN,\" and no specific architectural modifications under that name are described in the available information. If RGAN is a distinct system, its details are not covered in the sources provided here.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided materials do not contain information about a system called the Retriever-Generator Alignment Network (RGAN).\",\n    \"The provided materials do not contain information about RGAN's specific architectural modifications for improving context utilization in long-form generation.\",\n    \"RA-DIT is mentioned as the closest related work to RGAN.\",\n    \"RA-DIT aligns the scoring functions between a Retriever and a Generator.\",\n    \"RA-DIT uses KL divergence to align scoring functions.\",\n    \"The survey discusses adapter-based approaches for coordinating retrieval and generation.\",\n    \"UPRISE is an adapter-based approach mentioned in the survey.\",\n    \"UPRISE trains a lightweight prompt retriever.\",\n    \"UPRISE automatically retrieves suitable prompts from a pre-built pool.\",\n    \"UPRISE is designed for zero-shot tasks.\",\n    \"AAR stands for Augmentation-Adapted Retriever.\",\n    \"AAR is a universal adapter.\",\n    \"AAR is designed to accommodate multiple downstream tasks.\",\n    \"PRCA is an adapter-based approach mentioned in the survey.\",\n    \"PRCA adds a pluggable reward-driven contextual adapter.\",\n    \"PRCA is intended to enhance performance on specific tasks.\",\n    \"BGM is an adapter-based approach mentioned in the survey.\",\n    \"BGM keeps the retriever and LLM fixed.\",\n    \"BGM trains a bridge Seq2Seq model between the retriever and LLM.\",\n    \"The BGM bridge model transforms retrieved information into a format the LLM can work with effectively.\",\n    \"BGM enables reranking.\",\n    \"BGM enables dynamic passage selection.\",\n    \"BGM enables more advanced strategies.\",\n    \"PKG is an adapter-based approach mentioned in the survey.\",\n    \"PKG integrates knowledge into white-box models via directive fine-tuning.\",\n    \"PKG substitutes the retriever module to generate relevant documents according to a query.\",\n    \"None of the mentioned systems are identified as RGAN.\",\n    \"No specific architectural modifications under the name RGAN are described in the available information.\",\n    \"If RGAN is a distinct system, its details are not covered in the sources provided.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 476,
+    "prompt_eval_count": 336,
+    "total_duration": 9624567616
+  }
+}

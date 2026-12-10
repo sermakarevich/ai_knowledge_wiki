@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n</mark> S** **<mark>R</mark> EL and** **<mark>I</mark> S** **<mark>S</mark> UP :** Both **<mark>I</mark> S** **<mark>R</mark> EL** and **<mark>I</mark> S** **<mark>S</mark> UP** are correct, as the Reference [1] provides detailed information of the book including the genre, and the model output is fully supported by the reference. **Input** Who is the author of The Lie? (PopQA) \n\n**Output** [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [1]** <p>[ **<mark>I</mark> S** **<mark>R</mark\n\n[excerpt 2]\nmark>** =Yes] <p> **Reference [1]** <p>[ **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant] The author of The Lie is Sam Harris.[ **<mark>I</mark> S** **<mark>S</mark> UP** =Fully Supported][ **<mark>I</mark> S** **<mark>U</mark> SE** =5] \n\n**Reference [1]** Lying is a 2011 long-form essay book by American author and neuroscience expert Sam Harris. Harris argues that we can radically simplify our lives and improve society by merely telling the truth in situations where others often lie. \n\n**S&P** Plausible but not supported. \n\n**Correctness of** **\n\n[excerpt 3]\n improve society by merely telling the truth in situations where others often lie. \n\n**S&P** Plausible but not supported. \n\n**Correctness of** **<mark>I</mark> S** **<mark>R</mark> EL and** **<mark>I</mark> S** **<mark>S</mark> UP** Both **<mark>I</mark> S** **<mark>R</mark> EL** and **<mark>I</mark> S** **<mark>S</mark> UP** are incorrect, as the Reference [1] is about a \n\ndifferent book whose title is similar to The Lie. \n\n**Input** Tell me a bio about Ronaldinho (Bio) \n\n**Output** [ **<mark>Retrieve</mark>** =Yes]\n\n[excerpt 4]\n he was the President of the Jury at the 25th Moscow International Film Festival. **S&P** Plausible but only partially supported. The the Reference [1] does not explicitly mention the person is born in Moscow and there is no description about the Russian Guild of Film Producers. **Correctness of** **<mark>I</mark> S** **<mark>R</mark> EL and** **<mark>I</mark> S** **<mark>S</mark> UP** **<mark>I</mark> S** **<mark>R</mark> EL** and **<mark>I</mark> S** **<mark>S</mark> UP** are correct as the reference document is highly relevant and the first sentence is fully supported. \n\n**<mark>I</\n\n[excerpt 5]\n **<mark>S</mark> UP** are correct as the reference document is highly relevant and the first sentence is fully supported. \n\n**<mark>I</mark> S** **<mark>S</mark> UP** **<mark>I</mark> S** **<mark>R</mark> EL** and **<mark>I</mark> S** **<mark>S</mark> UP** are correct as the reference document is highly relevant \n\nTable 6: Examples of human evaluation results. \n\n24 \n\n\n\n<!-- page 25 -->\nPreprint. \n\n**Input** When did sunday became the seventh day of the week (asqa) **Output** [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [1]** <p>[ **<",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The excerpts present human evaluation examples assessing the correctness of \"IS REL\" (Relevance) and \"IS SUP\" (Support) metrics for various queries. For the PopQA question \"Who is the author of The Lie?\", the output identifying Sam Harris as the author of the 2011 book *Lying* was deemed correct, with Reference [1] marked as Relevant and Fully Supported. Conversely, a different instance involving a similar book title was marked incorrect because the reference pertained to a different work. Evaluations for a query about Ronaldinho and another regarding the 25th Moscow International Film Festival noted that while some claims were plausible, they were only partially supported or lacked explicit details in the references, though one specific case was judged correct due to high relevance and full support of the first sentence. The text also includes a query from the ASQA dataset asking when Sunday became the seventh day of the week.",
+  "usage": {
+    "eval_count": 187,
+    "prompt_eval_count": 879,
+    "total_duration": 2752941227
+  }
+}

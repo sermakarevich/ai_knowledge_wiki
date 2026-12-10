@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Metric:** The paper explicitly states it reports results using the **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Task Categorization:** The evaluation divides the BEIR datasets into two categories: **\u201csearch\u201d** (natural queries and questions) and **\u201csemantic relatedness\u201d** (e.g., citation-relatedness and claim verification) to reflect the nature of the queries [colbertv2 \u00a75.2].\n*   **Comparison Focus:** It compares ColBERTv2 against a wide range of baselines, including single-vector models (DPR, ANCE, MoDIR) and distillation-based models (TAS-B, SPLADEv2, RocketQAv2), noting that ColBERTv2 generally outperforms or ties with the strongest baselines like SPLADEv2 [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Metric:** The provided excerpts do not specify the exact metric used for the BEIR benchmark in the RAPTOR paper. The excerpts detail results for **QASPER**, **NarrativeQA**, and **QuALITY** using metrics such as **F-1 Match**, **ROUGE**, **BLEU-1**, **BLEU-4**, **METEOR**, and **accuracy** [raptor \u00a74].\n*   **Context:** The RAPTOR excerpts focus on comparing RAPTOR with BM25 and DPR on these specific datasets (QASPER, NarrativeQA, QuALITY) rather than detailing a BEIR-specific evaluation protocol or metrics in the provided text [raptor \u00a74].\n\n**Conclusion:**\nThe ColBERTv2 paper explicitly details its use of",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\",\n    \"The ColBERTv2 paper reports results using the nDCG@10 metric.\",\n    \"The ColBERTv2 paper divides BEIR datasets into two categories: 'search' and 'semantic relatedness'.\",\n    \"The 'search' category in ColBERTv2 includes natural queries and questions.\",\n    \"The 'semantic relatedness' category in ColBERTv2 includes citation-relatedness and claim verification.\",\n    \"ColBERTv2 is compared against single-vector models including DPR, ANCE, and MoDIR.\",\n    \"ColBERTv2 is compared against distillation-based models including TAS-B, SPLADEv2, and RocketQAv2.\",\n    \"ColBERTv2 generally outperforms or ties with the strongest baselines like SPLADEv2.\",\n    \"The provided RAPTOR excerpts do not specify the exact metric used for the BEIR benchmark.\",\n    \"The RAPTOR excerpts detail results for the QASPER dataset.\",\n    \"The RAPTOR excerpts detail results for the NarrativeQA dataset.\",\n    \"The RAPTOR excerpts detail results for the QuALITY dataset.\",\n    \"Metrics used in the RAPTOR excerpts include F-1 Match.\",\n    \"Metrics used in the RAPTOR excerpts include ROUGE.\",\n    \"Metrics used in the RAPTOR excerpts include BLEU-1.\",\n    \"Metrics used in the RAPTOR excerpts include BLEU-4.\",\n    \"Metrics used in the RAPTOR excerpts include METEOR.\",\n    \"Metrics used in the RAPTOR excerpts include accuracy.\",\n    \"The RAPTOR excerpts focus on comparing RAPTOR with BM25 and DPR.\",\n    \"The RAPTOR excerpts do not detail a BEIR-specific evaluation protocol or metrics.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 400,
+    "prompt_eval_count": 422,
+    "total_duration": 6216897236
+  }
+}

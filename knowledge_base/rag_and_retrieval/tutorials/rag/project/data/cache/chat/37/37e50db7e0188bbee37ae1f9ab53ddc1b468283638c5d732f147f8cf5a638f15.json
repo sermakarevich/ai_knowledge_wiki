@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, I cannot answer the part of the question regarding the computational overhead of RAPTOR, as RAPTOR is not mentioned in the documents.\n\nHowever, regarding the computational overhead of CRAG and its limitation:\n\n*   **Computational Overhead:** The self-correction mechanism in CRAG increases the computational overhead compared to standard RAG. Specifically, CRAG requires **27.2 TFLOPs per token** and **0.512 seconds** executing time per instance, whereas standard RAG requires **26.5 TFLOPs per token** and **0.363 seconds** [crag \u00a75.7].\n*   **Limitation:** CRAG acknowledges that **fine-tuning an external retrieval evaluator is inevitable** to improve the RAG framework from a corrective perspective, and eliminating this external evaluator to equip LLMs with better retrieval evaluation capabilities is identified as future work [crag \u00a76].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR is not mentioned in the provided documents.\",\n    \"The self-correction mechanism in CRAG increases computational overhead compared to standard RAG.\",\n    \"CRAG requires 27.2 TFLOPs per token.\",\n    \"CRAG requires 0.512 seconds executing time per instance.\",\n    \"Standard RAG requires 26.5 TFLOPs per token.\",\n    \"Standard RAG requires 0.363 seconds executing time per instance.\",\n    \"CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable to improve the RAG framework from a corrective perspective.\",\n    \"Eliminating the external evaluator to equip LLMs with better retrieval evaluation capabilities is identified as future work in CRAG.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 172,
+    "prompt_eval_count": 233,
+    "total_duration": 1763078599
+  }
+}

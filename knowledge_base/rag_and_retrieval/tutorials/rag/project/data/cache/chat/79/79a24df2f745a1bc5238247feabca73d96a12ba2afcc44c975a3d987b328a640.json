@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step:\n\n*   **Advanced RAG (as described in the survey):** This approach refines indexing techniques using a sliding window approach, fine-grained segmentation, and the incorporation of metadata to tackle indexing issues and streamline the retrieval process [rag_survey \u00a7B. Advanced RAG].\n*   **CRAG (Corrective Retrieval Augmented Generation):** This paper proposes a lightweight retrieval evaluator to estimate the relevance score of retrieved documents and triggers corrective actions (Correct, Incorrect, Ambiguous). For \"Incorrect\" or \"Ambiguous\" cases, it integrates large-scale web searches to broaden the spectrum of retrieved information, thereby improving the retrieval process itself [crag \u00a71 Introduction], [crag \u00a74.1 Overview of Model Inference].\n*   **SelfRAG:** This method is proposed to selectively retrieve knowledge and uses a critic model to decide whether to retrieve, which is a strategy applied to the retrieval decision process [crag \u00a72 Related Work].\n*   **Jiang et al. (2023):** This work actively anticipates future content to decide when and what to retrieve in long-form generation, optimizing the timing and selection of the retrieval step [crag \u00a72 Related Work].\n*   **Yoran et al. (2024):** This study designs an NLI model to identify irrelevant context, which serves to improve the robustness of the retrieval/utilization process [crag \u00a72 Related Work].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Advanced RAG refines indexing techniques using a sliding window approach.\",\n    \"Advanced RAG uses fine-grained segmentation to refine indexing techniques.\",\n    \"Advanced RAG incorporates metadata to refine indexing techniques.\",\n    \"Advanced RAG aims to tackle indexing issues.\",\n    \"Advanced RAG aims to streamline the retrieval process.\",\n    \"CRAG proposes a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator estimates the relevance score of retrieved documents.\",\n    \"CRAG triggers corrective actions based on the relevance score.\",\n    \"CRAG corrective actions include Correct, Incorrect, and Ambiguous states.\",\n    \"CRAG integrates large-scale web searches for Incorrect cases.\",\n    \"CRAG integrates large-scale web searches for Ambiguous cases.\",\n    \"CRAG uses web searches to broaden the spectrum of retrieved information.\",\n    \"CRAG aims to improve the retrieval process itself.\",\n    \"SelfRAG is proposed to selectively retrieve knowledge.\",\n    \"SelfRAG uses a critic model to decide whether to retrieve.\",\n    \"SelfRAG applies a strategy to the retrieval decision process.\",\n    \"Jiang et al. (2023) actively anticipates future content.\",\n    \"Jiang et al. (2023) uses anticipation to decide when to retrieve in long-form generation.\",\n    \"Jiang et al. (2023) uses anticipation to decide what to retrieve in long-form generation.\",\n    \"Jiang et al. (2023) optimizes the timing of the retrieval step.\",\n    \"Jiang et al. (2023) optimizes the selection of the retrieval step.\",\n    \"Yoran et al. (2024) designs an NLI model.\",\n    \"The NLI model by Yoran et al. (2024) identifies irrelevant context.\",\n    \"The NLI model by Yoran et al. (2024) serves to improve the robustness of the retrieval/utilization process.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 436,
+    "prompt_eval_count": 348,
+    "total_duration": 3609140717
+  }
+}

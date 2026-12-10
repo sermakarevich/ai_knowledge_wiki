@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction' (arXiv 2112.01488):\nre exact apple-to-apple comparisons across families of models, since each of them calls for different sophisticated tuning strategies. We thus primarily used results and models from the rich recent literature on these problems, with models like RocketQAv2 and SPLADEv2. \n\nOn the representational side, we focus on reducing the storage cost using residual compression, achieving strong gains in reducing footprint while largely preserving quality. Nonetheless, we have not exhausted the space of more sophisticated optimizations possible, and we would expect more sophisticated forms of residual compression and composing our approach with dropping tokens (Zhou and Devlin, 2021) to open up possibilities for further reductions in space footprint. \n\n\n\n<!-- page 11 -->\n## **References** \n\nStack Exchange Data Dump. \n\n- Liefu Ai, Junqing Yu, Zebin Wu, Yunfeng He, and Tao Guan. 2017. Optimized Residual Vector Quantization for Efficient Approximate Nearest Neighbor Search. _Multimedia Systems_ , 23(2):169\u2013181. \n\n- S\u00f6ren Auer, Christian Bizer, Georgi Kobilarov, Jens Lehmann, Richard Cyganiak, and Zachary Ives. 2007. DBpedia: A Nucleus for a Web of Open Data. In _The semantic web_ , pages 722\u2013735. Springer. \n\n- Christopher F Barnes, Syed A Rizvi, and Nasser M Nasrabadi. 1996. Advances in Residual Vector Quantization: A Review. _IEEE transactions on image processing_ , 5(2):226\u2013262. \n\n- Alexander Bondarenko, Maik Fr\u00f6be, Meriem Beloucif, Lukas Gienapp, Yamen Ajjour, Alexander Panchenko, Chris Biemann, Benno Stein, Henning Wachsmuth, Martin Potthast, et al. 2020. Overview of touch\u00e9 2020: Argument Retrieval. In _International Conference of the Cross-Language Evaluation Forum for European Languages_ , pages 384\u2013 395. Springer. \n\n- Sebastian Borgeaud, Arthur Mensch, Jordan Hoffmann, Trevor Cai, Eliza Rutherford, Katie Millican, George van den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan Clark, et al. 2021. Improving language models by retrieving from trillions of tokens. _arXiv preprint arXiv:2112.04426_ . \n\n- Vera Boteva, Demian Gholipour, Artem Sokolov, and Stefan Riezler. 2016. A Full-text Learning to Rank Dataset for Medical Information Retrieval. In _European Conference on Information Retrieval_ , pages 716\u2013722. Springer. \n\n- Chia-Yu Chen, Jungwook Choi, Daniel Brand, Ankur Agrawal, Wei Zhang, and Kailash Gopalakrishnan. 2018. Adacomp : Adaptive residual gradient compression for data-parallel distributed training. In _Proceedings of the Thirty-Second AAAI Conference on Artificial Intelligence, (AAAI-18), the 30th innovative Applications of Artificial Intelligence (IAAI18), and the 8th AAAI Symposium on Educational Advances in Artificial Intelligence (EAAI-18), New Orleans, Louisiana, USA, February 2-7, 2018_ , pages 2827\u20132835. AAAI Press. \n\n- Arman Cohan, Sergey Feldman, Iz Beltagy, Doug Downey, and Daniel Weld. 2020. SPECTER: Document-level representation learning using citation-informed transformers. In _Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics_ , pages 227\n\nPassage B, from 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (arXiv 2309.15217):\nles will tend to be semantically similar, whereas this is less likely to be the case for hallucinated answers. \n\n**Automated evaluation of text generation systems** LLMs have also been leveraged to automatically evaluate other aspects of generated text fragments, beyond factuality. For instance, GPTScore (Fu et al., 2023) uses a prompt that specifies the considered aspect (e.g. fluency) and then scores passages based on the average probability of the generated tokens, according to a given autoregressive LM. This idea of using prompts was previously also considered by Yuan et al. (2021), although they used a smaller fine-tuned LM (i.e. BART) and did not observe a clear benefit from using prompts. Another approach directly asks ChatGPT to evaluate a particular aspect of the given answer by providing a score between 0 and 100, or by providing a rating on a 5-star scale (Wang et al., 2023a). Remarkably, strong results can be obtained in this way, although it comes with the limitation of being sensitive to the design of the prompt. Rather than scoring individual answers, some authors have also focused on using an LLM to select the best answer among a number of candidates (Wang et al., 2023b), typically to compare the performance of different LLMs. However, care is needed with this approach, as the order in which the answers is presented can influence the result (Wang et al., 2023b). \n\nIn terms of how ground truth answers or, more generally, generations, have been typically used in the literature, most approaches have relied on the availability of one or more reference answers. For instance, BERTScore (Zhang et al., 2020) and MoverScore (Zhao et al., 2019) use contextualised embeddings, produced by a pre-trained BERT model, to compare the similarity between the generated answer and the reference answers. BARTScore (Yuan et al., 2021) similarly uses reference answers to compute aspects such as precision (estimated as the probability of generating the generated answer given the reference) and recall (estimated as the probability of generating the reference given the generated answer). \n\n## **3 Evaluation Strategies** \n\nWe consider a standard RAG setting, where given a question _q_ , the system first retrieves some context _c_ ( _q_ ) and then uses the retrieved context to generate an answer _as_ ( _q_ ). When building a RAG system, \n\n\n\n<!-- page 3 -->\nwe usually do not have access to human-annotated datasets or reference answers. We therefore focus on metrics that are fully self-contained and reference-free. We focus in particular three quality aspects, which we argue are of central importance. First, **Faithfulness** refers to the idea that the answer should be grounded in the given context. This is important to avoid hallucinations, and to ensure that the retrieved context can act as a justification for the generated answer. Indeed, RAG systems are often used in applications where the factual consistency of the generated text w.r.t. the grounded sources is highly important, e.g. in domains such as law, where information is constantly evolving. Second, **Answer Relevance** refers to the idea that the generated answer should address the actual question that was provided. Finally, **Context Relevance** refers to the idea that\n\nWrite ONE comparative question of the form 'how does <aspect> in paper A differ from <aspect> in paper B', where the aspect is something both passages actually describe (e.g. a method, a metric, a design choice). Give a short reference answer contrasting the two, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\",\n  \"answer\": \"Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\",\n  \"quote_a\": \"We thus primarily used results and models from the rich recent literature on these problems, with models like RocketQAv2 and SPLADEv2.\",\n  \"quote_b\": \"We therefore focus on metrics that are fully self-contained and reference-free. We focus in particular three quality aspects, which we argue are of central importance.\"\n}",
+  "usage": {
+    "eval_count": 154,
+    "prompt_eval_count": 1739,
+    "total_duration": 3272011841
+  }
+}

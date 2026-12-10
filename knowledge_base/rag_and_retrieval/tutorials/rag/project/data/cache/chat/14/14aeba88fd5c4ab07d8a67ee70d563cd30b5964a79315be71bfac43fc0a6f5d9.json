@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **3 Experiments** > **3.4 Fact Verification**]\n from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unverifiable from Wikipedia alone. FEVER is a retrieval problem coupled with an challenging entailment reasoning task. It also provides an appropriate testbed for exploring the RAG models\u2019 ability to handle classification rather than generation. We map FEVER class labels (supports, refutes, or not enough info) to single output tokens and directly train with claim-class pairs. Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren\u2019t available, and models that do not require such supervision will be applicable to a wider range of tasks. We explore two variants: the standard 3-way classification task (\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **3 Experiments** > **3.4 Fact Verification**]\n, and models that do not require such supervision will be applicable to a wider range of tasks. We explore two variants: the standard 3-way classification task (supports/refutes/not enough info) and the 2-way (supports/refutes) task studied in Thorne and Vlachos [57]. In both cases we report label accuracy. \n\n### **4 Results** \n\n#### **4.1 Open-domain Question Answering** \n\nTable 1 shows results for RAG along with state-of-the-art models. On all four open-domain QA tasks, RAG sets a new state of the art (only on the T5-comparable split for TQA). RAG combines the generation flexibility of the \u201cclosed-book\u201d (parametric only) approaches and the performance of \"open-book\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.1 Open-domain Question Answering**]\n>Book|Model<br>T5-11B [52]<br>T5-11B+SSM[52]|NQ<br>34.5<br>36.6|TQA<br>- /50.1<br>- /60.5|WQ<br>37.4<br>44.7|CT<br>-<br>-|Model|Jeop<br>B-1|ardy<br> QB-1|MSM<br>R-L|ARCO <br>B-1|FVR3 <br>Label|FVR2<br>Acc.|\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|Open|REALM [20]|40.4|- / -\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.2 Abstractive Question Answering**]\nanswerable without the gold passages, and (iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers from our models. Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART. Later, we also show that RAG generations are more diverse than BART generations (see \u00a74.5). \n\n#### **4.3 Jeopardy Question Generation** \n\nTable 2 shows that RAG-Token performs better than RAG-Sequence on Jeopardy question generation, with both models outperforming BART on Q-BLEU-1. 4 shows human evaluation results, over 452 pairs of generations from BART and RAG-Token. Evaluators indicated that BART was more\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.3 Jeopardy Question Generation**]\n, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model. Evaluators also find RAG generations to be more specific by a large margin. Table 3 shows typical generations from each model. \n\nJeopardy questions often contain two separate pieces of information, and RAG-Token may perform best because it can generate responses that combine content from several documents. Figure 2 shows an example. When generating \u201cSun\u201d, the posterior is high for document 2 which mentions \u201cThe Sun Also Rises\u201d. Similarly, document 1 dominates the posterior when \u201cA Farewell to Arms\u201d is generated. Intriguingly, after the first token of each book is generated, the\n\nQuestion: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1096,
+    "total_duration": 878466780
+  }
+}

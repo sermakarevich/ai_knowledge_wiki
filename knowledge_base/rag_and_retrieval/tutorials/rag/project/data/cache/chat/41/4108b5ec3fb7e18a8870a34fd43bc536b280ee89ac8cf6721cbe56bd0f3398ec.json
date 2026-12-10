@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.2 Baselines**]\n** We evaluated the standard RAG (Lewis et al., 2020) where an LM generates output given the query prepended with the top retrieved documents using the same retriever as in our system. Here we adopted several public instruction-tuned LLMs, including LLaMA27B, 13B (Touvron et al., 2023b), Alpaca-7B,13B (Dubois et al., 2023), as well as LLaMA2-7B instruction-tuned in Self-RAG (Asai et al., 2024). \n\n**Advanced RAG.** (1) SAIL (Luo et al., 2023) that instruction-tuned an LM on the Alpaca instructiontuning data with top\n\n[rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES]\n Mishkin, C. Zhang, S. Agarwal, K. Slama, A. Ray _et al._ , \u201cTraining language models to follow instructions with human feedback,\u201d _Advances in neural information processing systems_ , vol. 35, pp. 27 730\u201327 744, 2022. \n\n- [7] X. Ma, Y. Gong, P. He, H. Zhao, and N. Duan, \u201cQuery rewriting for retrieval-augmented large language models,\u201d _arXiv preprint arXiv:2305.14283_ , 2023. \n\n- [8] I. ILIN, \u201cAdvanced rag techniques: an illustrated overview,\u201d https://pub.towardsai.net/ advanced-rag-techniques\n\n[rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES]\n10] H. S. Zheng, S. Mishra, X. Chen, H.-T. Cheng, E. H. Chi, Q. V. Le, and D. Zhou, \u201cTake a step back: Evoking reasoning via abstraction in large language models,\u201d _arXiv preprint arXiv:2310.06117_ , 2023. \n\n- [11] L. Gao, X. Ma, J. Lin, and J. Callan, \u201cPrecise zero-shot dense retrieval without relevance labels,\u201d _arXiv preprint arXiv:2212.10496_ , 2022. \n\n- [12] V. Blagojevi, \u201cEnhancing rag pipelines in haystack: Introducing diversityranker and lost\n\n[rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES]\nch, J. Hoffmann, T. Cai, E. Rutherford, K. Millican, G. B. Van Den Driessche, J.-B. Lespiau, B. Damoc, A. Clark _et al._ , \u201cImproving language models by retrieving from trillions of tokens,\u201d in _International conference on machine learning_ . PMLR, 2022, pp. 2206\u20132240. \n\n- [6] L. Ouyang, J. Wu, X. Jiang, D. Almeida, C. Wainwright, P. Mishkin, C. Zhang, S. Agarwal, K. Slama, A. Ray _et al._ , \u201cTraining language models to follow\n\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **4 CRAG** > **4.3 Action Trigger**]\n. Since the retrieval evaluator is not confident in its judgment, both types of processed knowledge in Correct and Incorrect are combined to complement each other. Implementing such a moderating and soft strategy can significantly contribute to strengthening the robustness and resilience of the system, fostering a more adaptable framework for optimal performance. \n\n**Discussion** Preliminary experiments of employing only the Correct and Incorrect actions show that the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator. The reason might be the distinct knowledge switch for all input cases, regardless of the level of confidence in their judgment. The design of the Ambiguous action \n\n\n\n<!-- page 6 -->\nsignificantly helps to mitigate the dependence on the accuracy of the retrieval evaluator. \n\n### **4.4 Knowledge Refinement** \n\nGiven a retrieved relevant document\n\nQuestion: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1072,
+    "total_duration": 1015185388
+  }
+}

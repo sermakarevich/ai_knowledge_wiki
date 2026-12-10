@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG survey passage (Passage A) takes a comprehensive, multi-dimensional approach to evaluation metrics, presenting a framework that maps numerous traditional metrics (Accuracy, EM, Recall, Precision, BLEU, ROUGE, Cosine Similarity, MRR, NDCG, etc.) across seven distinct evaluation aspects (Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, Counterfactual Robustness). It explicitly acknowledges that these metrics are 'traditional measures' that 'do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects,' and notes that custom metrics tailored to RAG have also been developed. In contrast, the specific paper passages (Passage B, e.g., CRAG, DPR, ColBERTv2) adopt a focused, task-specific approach, employing one or two well-established metrics (accuracy, FactScore, Exact Match, S@5) that are standard in their respective domains. These papers use their metrics primarily for direct quantitative comparison against baselines, emphasizing comparability with prior work rather than covering multiple evaluation dimensions. In summary, Passage A is descriptive and framework-oriented (broad coverage, multiple aspects, acknowledges immaturity), while Passage B is prescriptive and benchmark-oriented (narrow focus, single task, established metrics for direct comparison).",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A is a RAG survey passage.\",\n    \"Passage A takes a comprehensive approach to evaluation metrics.\",\n    \"Passage A takes a multi-dimensional approach to evaluation metrics.\",\n    \"Passage A presents a framework for evaluation metrics.\",\n    \"The framework in Passage A maps traditional metrics across seven distinct evaluation aspects.\",\n    \"Accuracy is a traditional metric mentioned in Passage A.\",\n    \"EM is a traditional metric mentioned in Passage A.\",\n    \"Recall is a traditional metric mentioned in Passage A.\",\n    \"Precision is a traditional metric mentioned in Passage A.\",\n    \"BLEU is a traditional metric mentioned in Passage A.\",\n    \"ROUGE is a traditional metric mentioned in Passage A.\",\n    \"Cosine Similarity is a traditional metric mentioned in Passage A.\",\n    \"MRR is a traditional metric mentioned in Passage A.\",\n    \"NDCG is a traditional metric mentioned in Passage A.\",\n    \"Context Relevance is one of the seven evaluation aspects in Passage A.\",\n    \"Faithfulness is one of the seven evaluation aspects in Passage A.\",\n    \"Answer Relevance is one of the seven evaluation aspects in Passage A.\",\n    \"Noise Robustness is one of the seven evaluation aspects in Passage A.\",\n    \"Negative Rejection is one of the seven evaluation aspects in Passage A.\",\n    \"Information Integration is one of the seven evaluation aspects in Passage A.\",\n    \"Counterfactual Robustness is one of the seven evaluation aspects in Passage A.\",\n    \"Passage A acknowledges that the mentioned metrics are traditional measures.\",\n    \"Passage A states that these metrics do not yet represent a mature approach for quantifying RAG evaluation aspects.\",\n    \"Passage A states that these metrics do not yet represent a standardized approach for quantifying RAG evaluation aspects.\",\n    \"Passage A notes that custom metrics tailored to RAG have been developed.\",\n    \"Passage B consists of specific paper passages.\",\n    \"CRAG is an example of a paper in Passage B.\",\n    \"DPR is an example of a paper in Passage B.\",\n    \"ColBERTv2 is an example of a paper in Passage B.\",\n    \"Passage B adopts a focused approach to evaluation metrics.\",\n    \"Passage B adopts a task-specific approach to evaluation metrics.\",\n    \"Passage B employs one or two well-established metrics.\",\n    \"Accuracy is a metric used in Passage B.\",\n    \"FactScore is a metric used in Passage B.\",\n    \"Exact Match is a metric used in Passage B.\",\n    \"S@5 is a metric used in Passage B.\",\n    \"The metrics in Passage B are standard in their respective domains.\",\n    \"Passage B uses metrics primarily for direct quantitative comparison against baselines.\",\n    \"Passage B emphasizes comparability with prior work.\",\n    \"Passage B does not cover multiple evaluation dimensions.\",\n    \"Passage A is descriptive.\",\n    \"Passage A is framework-oriented.\",\n    \"Passage A has broad coverage.\",\n    \"Passage A covers multiple aspects.\",\n    \"Passage A acknowledges the immaturity of the evaluation approach.\",\n    \"Passage B is prescriptive.\",\n    \"Passage B is benchmark-oriented.\",\n    \"Passage B has a narrow focus.\",\n    \"Passage B focuses on a single task.\",\n    \"Passage B uses established metrics for direct comparison.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 738,
+    "prompt_eval_count": 309,
+    "total_duration": 11558469506
+  }
+}

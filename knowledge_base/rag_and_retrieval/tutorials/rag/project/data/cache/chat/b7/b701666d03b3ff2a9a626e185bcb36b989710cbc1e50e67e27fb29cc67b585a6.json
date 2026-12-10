@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.1 Overview**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.1 Overview**\n (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS] token as the output, so _d_ = 768. \n\n**Inference** During inference time, we apply the passage encoder _EP_ to all the passages and index them using FAISS (Johnson et al., 2017) offline. FAISS is an extremely efficient, open-source library for similarity search and clustering of dense vectors, which can easily be applied to billions of vectors. Given a question _q_ at run-time, we derive its embedding _vq_ = _EQ_ ( _q_ ) and retrieve the top _k_ passages with embeddings closest to _vq_ . \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces a dense passage retrieval framework that uses dual-encoder models to outperform traditional sparse methods like BM25 in open-domain question answering. This section details the specific implementation of the passage encoder, which utilizes BERT networks to generate 768-dimensional embeddings for efficient similarity search.",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 474,
+    "total_duration": 1739190278
+  }
+}

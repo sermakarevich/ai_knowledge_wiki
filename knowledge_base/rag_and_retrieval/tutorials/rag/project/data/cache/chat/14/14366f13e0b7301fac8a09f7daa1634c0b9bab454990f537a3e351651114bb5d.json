@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.2 Retriever: DPR**]\n _document encoder_ [8], and **q** ( _x_ ) a query representation produced by a _query encoder_ , also based on BERTBASE. Calculating top-k( _p\u03b7_ ( _\u00b7|x_ )), the list of _k_ documents _z_ with highest prior probability _p\u03b7_ ( _z|x_ ), is a Maximum Inner Product Search (MIPS) problem, which can be approximately solved in sub-linear time [23]. We use a pre-trained bi-encoder from DPR to initialize our retriever and to build the document index. This retriever was trained to retrieve documents which contain answers to TriviaQA [24] questions and Natural Questions [29]. We refer to the document index as the _non-parametric memory_\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.4 Training**]\n BERT _d_ during training is costly as it requires the document index to be periodically updated as REALM does during pre-training [20]. We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERT _q_ and the BART generator. \n\n#### **2.5 Decoding** \n\nAt test time, RAG-Sequence and RAG-Token require different ways to approximate arg max _y p_ ( _y|x_ ). \n\n**RAG-Token** The RAG-Token model can be seen as a standard, autoregressive seq2seq generator with transition probability: _p_<sup>_\u2032_</sup> _\u03b8_<sup>(</sup><sup>_yi|x,\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.5 Decoding**]\n set of hypotheses _Y_ , some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis _y_ we run an additional forward pass for each document _z_ for which _y_ does not appear in the beam, multiply generator probability with _p\u03b7_ ( _z|x_ ) and then sum the probabilities across beams for the marginals. We refer to this decoding procedure as \u201cThorough Decoding.\u201d For longer output sequences, _|Y |_ can become large, requiring many forward passes. For more efficient decoding, we can make a further approximation that _p\u03b8_ ( _y|x, zi_ ) _\u2248_ 0 where _y_ was not generated during beam search from _x, zi_ . This avoids\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.2 Abstractive Question Answering**]\nanswerable without the gold passages, and (iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers from our models. Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART. Later, we also show that RAG generations are more diverse than BART generations (see \u00a74.5). \n\n#### **4.3 Jeopardy Question Generation** \n\nTable 2 shows that RAG-Token performs better than RAG-Sequence on Jeopardy question generation, with both models outperforming BART on Q-BLEU-1. 4 shows human evaluation results, over 452 pairs of generations from BART and RAG-Token. Evaluators indicated that BART was more\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.3 Jeopardy Question Generation**]\n, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model. Evaluators also find RAG generations to be more specific by a large margin. Table 3 shows typical generations from each model. \n\nJeopardy questions often contain two separate pieces of information, and RAG-Token may perform best because it can generate responses that combine content from several documents. Figure 2 shows an example. When generating \u201cSun\u201d, the posterior is high for document 2 which mentions \u201cThe Sun Also Rises\u201d. Similarly, document 1 dominates the posterior when \u201cA Farewell to Arms\u201d is generated. Intriguingly, after the first token of each book is generated, the\n\nQuestion: In the provided example output, what is the specific title of the generated summary?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1066,
+    "total_duration": 794924845
+  }
+}

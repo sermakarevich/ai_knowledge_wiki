@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe specific retrieval system used in the case study with Open-Domain QA, which was fine-tuned on MS-MARCO, is **Contriever**.\n\n[lost_in_the_middle \u00a75 Is More Context Is Always Better? A Case Study With Open-Domain QA]",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The case study involves Open-Domain QA.\",\n    \"The case study is found in section 5 of the paper 'lost_in_the_middle'.\",\n    \"The section title is 'Is More Context Is Always Better? A Case Study With Open-Domain QA'.\",\n    \"A specific retrieval system was used in the case study.\",\n    \"The retrieval system used is Contriever.\",\n    \"Contriever was fine-tuned on MS-MARCO.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 114,
+    "prompt_eval_count": 94,
+    "total_duration": 32394452516
+  }
+}

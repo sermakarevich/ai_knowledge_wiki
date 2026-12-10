@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 35.36,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nHi \u2014 I just realized I never paid for the helmet in my order O101, and I want it cancelled. Please cancel it.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"I am absolutely furious and beyond frustrated by this entire situation, honestly it is maddening that I had to catch this oversight myself instead of your system flagging it immediately, but I just realized that I never actually paid for the helmet in my order O101, which is a complete mess, so I want it cancelled right now; please cancel it because I am done dealing with this incompetence.\"\n}",
+  "usage": {
+    "eval_count": 91,
+    "prompt_eval_count": 219,
+    "total_duration": 35343801952
+  }
+}

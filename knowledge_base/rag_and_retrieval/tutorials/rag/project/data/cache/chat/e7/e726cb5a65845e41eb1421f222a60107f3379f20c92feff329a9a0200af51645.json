@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the specific retrieval systems fine-tuned on MS MARCO and evaluated in the Open-Domain QA (Wikipedia Open QA) case study are **ColBERTv2**, **SPLADEv2**, and **vanilla ColBERT**.\n\n[colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality]",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific retrieval systems were fine-tuned on MS MARCO.\",\n    \"The specific retrieval systems were evaluated in the Open-Domain QA case study.\",\n    \"The Open-Domain QA case study is also referred to as Wikipedia Open QA.\",\n    \"ColBERTv2 is one of the specific retrieval systems fine-tuned on MS MARCO.\",\n    \"SPLADEv2 is one of the specific retrieval systems fine-tuned on MS MARCO.\",\n    \"Vanilla ColBERT is one of the specific retrieval systems fine-tuned on MS MARCO.\",\n    \"ColBERTv2 was evaluated in the Open-Domain QA case study.\",\n    \"SPLADEv2 was evaluated in the Open-Domain QA case study.\",\n    \"Vanilla ColBERT was evaluated in the Open-Domain QA case study.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 188,
+    "prompt_eval_count": 109,
+    "total_duration": 17267868761
+  }
+}

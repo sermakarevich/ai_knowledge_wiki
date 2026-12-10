@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.2 Models**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.2 Models**\n\nWe analyze several state-of-the-art open and closed language models. We use greedy decoding when generating outputs and leave exploration of other decoding methods to future work. We use a standard set of prompts for each model (Figure 2). \n\n**Open models.** We experiment with MPT-30BInstruct, which has a maximum context length of 8192 tokens. The model was initially pre-trained on 1 trillion tokens using 2048-token sequences, followed by an additional sequence length adaptation pre-training phase on 50 billion tokens using 8192-token sequences. MPT-30B-Instruct uses ALiBi (Press et al., 2022) to represent positional information. We also evaluate LongChat-13B (16K) (Li et al., 2023), which extends the LLaMA-13B (Touvron et al., 2023a) context window from 2048 to 16384 tokens by using condensed rotary positional embeddings before fine-tuning with 16384-token sequences. \n\n**Closed models.** We use the OpenAI API to experiment with GPT-3.5-Turbo and GPT-3.5-Turbo \n\n\n\n<!-- page 5 -->\n\n\n<!-- Start of picture text -->\n10 Total Retrieved Documents (~2K tokens) 20 Total Retrieved Documents (~4K tokens) 30 Total Retrieved Documents (~6K tokens)<br>75 75 75<br>70 70 70<br>65 65 65<br>60 60 60<br>55 55 55<br>50 50 50<br>1st 5th 10th 1st 5th 10th 15th 20th 1st 5th 10th 15th 20th 25th 30th<br>Position of Document with the Answer Position of Document with the Answer Position of Document with the Answer<br>claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k<br>Accuracy Accuracy Accuracy<br><!-- End of picture text -->\n\nFigure 5: The effect of changing the position of relevant information (document containing the answer) on multidocument question answering performance. Lower positions are closer to the start of the input context. Performance is highest when relevant information occurs at the\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the specific open and closed-source language models evaluated in the multi-document question answering experiments, including MPT-30B-Instruct, LongChat-13B, and GPT-3.5-Turbo variants. It outlines the decoding strategies and prompt structures used for these models, which are subsequently tested to determine how the position of relevant information within long contexts affects performance.",
+  "usage": {
+    "eval_count": 81,
+    "prompt_eval_count": 907,
+    "total_duration": 1681617700
+  }
+}

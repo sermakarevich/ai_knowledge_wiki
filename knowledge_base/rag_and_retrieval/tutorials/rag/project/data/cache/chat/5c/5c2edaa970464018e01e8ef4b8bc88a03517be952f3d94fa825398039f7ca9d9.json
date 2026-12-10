@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 5.1 MAIN RESULTS\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 5.1 MAIN RESULTS\nHealth<br>PQA Med AS 70.5 1.00 1.0<br>(acc) (acc) (em) 0.99<br>0.5<br>SELF-RAG (50k) 45.5 73.5 32.1 70.0 0.99<br>Training 0.98 0.0<br>No Retriever  R 43.6 67.8 31.0 1 2 0.0 0.2 0.4 0.6<br>PopQA<br>No Critic  C 42.6 72.0 18.1 1.0 1.00<br>95<br>Test 0.8 0.75<br>No retrieval 24.7 73.0 \u2013 90 0.50<br>Hard constraints 28.3 72.6 \u2013 0.6<br>Retrieve top1Remove I S S UP 41.844.1 73.273.1 28.630.6 Weight for IsSupport1 2 0.0 Retrieval Threshold0.2 0.4 0.6 0.25<br>(a) Ablation (b) Customization (c) Retrieval<br>Precision Accuracy Frequency<br>Mauve Accuracy Frequency<br><!-- End of picture text -->\n\nFigure 3: **Analysis on SELF-RAG:** (a) **Ablation studies** for key components of SELF-RAG training and inference based on our 7B model. (b) **Effects of soft weights** on ASQA citation precision and Mauve (fluency). (c) **Retrieval frequency** and _normalized_ accuracy on PubHealth and PopQA. \n\nprecisely grounded yet shorter outputs. Llama2-FT7B, which is the baseline LM trained on the same instruction-output pairs as SELF-RAG without retrieval or self-reflection and is retrieval-augmented at test time only, lags behind SELF-RAG. This result indicates SELF-RAG gains are not solely from training data and demonstrate the effectiveness of SELF-RAG framework. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces Self-Reflective Retrieval-Augmented Generation (SELF-RAG), a framework that trains a single language model to adaptively retrieve passages and critique its own outputs using special reflection tokens. This section presents the main experimental results, including ablation studies and customization analyses, demonstrating that SELF-RAG significantly outperforms baselines like Llama2-FT7B in both factuality and fluency.",
+  "usage": {
+    "eval_count": 84,
+    "prompt_eval_count": 886,
+    "total_duration": 1678535267
+  }
+}

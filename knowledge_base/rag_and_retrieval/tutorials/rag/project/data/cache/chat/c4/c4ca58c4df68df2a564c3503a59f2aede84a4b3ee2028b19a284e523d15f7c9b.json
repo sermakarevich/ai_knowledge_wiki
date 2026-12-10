@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n1.  **rag_survey** proposes using **Knowledge Graphs (KGs)** to construct a hierarchical structure of documents. This approach delineates connections between concepts and entities to reduce illusions and enhance retrieval accuracy. Specifically, it cites **KGP [91]**, which builds an index between multiple documents using a KG consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity) to address retrieval and reasoning in multi-document environments [rag_survey \u00a7B. Indexing Optimization]. Additionally, it mentions **G-Retriever [84]**, which integrates Graph Neural Networks (GNNs) and employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval [rag_survey \u00a7A. Retrieval Source].\n\n2.  **graphrag** proposes a **self-reflective loop** (iterative self-reflection) as an alternative to single-pass extraction from fixed chunks. This method involves prompting the LLM to evaluate its output for completeness and \"glean\" missed entities, allowing for the use of larger chunk sizes without a drop in quality. This is described as a multi-stage process where the LLM assesses whether entities were missed and iterates up to a specified maximum number of times [graphrag \u00a7A.2 Self-Reflection].\n\n3.  **rag_survey** also notes that **SKR [58]** classifies questions as known or unknown to apply retrieval enhancement selectively, and **Selfmem [17]** iteratively creates an unbounded memory pool with a retrieval-enhanced generator, representing iterative alternatives to static retrieval [rag_survey \u00a7A. Retrieval Source].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"rag_survey proposes using Knowledge Graphs to construct a hierarchical structure of documents.\",\n    \"The Knowledge Graph approach in rag_survey delineates connections between concepts and entities.\",\n    \"The Knowledge Graph approach in rag_survey aims to reduce illusions.\",\n    \"The Knowledge Graph approach in rag_survey aims to enhance retrieval accuracy.\",\n    \"rag_survey cites KGP [91].\",\n    \"KGP [91] builds an index between multiple documents using a Knowledge Graph.\",\n    \"The Knowledge Graph in KGP [91] consists of nodes representing paragraphs or structures.\",\n    \"The Knowledge Graph in KGP [91] consists of edges representing semantic or lexical similarity.\",\n    \"KGP [91] addresses retrieval in multi-document environments.\",\n    \"KGP [91] addresses reasoning in multi-document environments.\",\n    \"rag_survey mentions G-Retriever [84].\",\n    \"G-Retriever [84] integrates Graph Neural Networks.\",\n    \"G-Retriever [84] employs the Prize-Collecting Steiner Tree optimization problem.\",\n    \"G-Retriever [84] uses the Prize-Collecting Steiner Tree optimization for targeted graph retrieval.\",\n    \"graphrag proposes a self-reflective loop as an alternative to single-pass extraction.\",\n    \"The self-reflective loop in graphrag is an iterative self-reflection process.\",\n    \"The self-reflective loop in graphrag involves prompting the LLM to evaluate its output for completeness.\",\n    \"The self-reflective loop in graphrag involves prompting the LLM to glean missed entities.\",\n    \"The self-reflective loop in graphrag allows for the use of larger chunk sizes.\",\n    \"The self-reflective loop in graphrag maintains quality when using larger chunk sizes.\",\n    \"The self-reflective loop in graphrag is a multi-stage process.\",\n    \"In the self-reflective loop, the LLM assesses whether entities were missed.\",\n    \"The self-reflective loop iterates up to a specified maximum number of times.\",\n    \"rag_survey notes that SKR [58] classifies questions as known or unknown.\",\n    \"SKR [58] applies retrieval enhancement selectively based on question classification.\",\n    \"rag_survey notes that Selfmem [17] iteratively creates an unbounded memory pool.\",\n    \"Selfmem [17] uses a retrieval-enhanced generator.\",\n    \"Selfmem [17] represents an iterative alternative to static retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 548,
+    "prompt_eval_count": 395,
+    "total_duration": 4570685525
+  }
+}

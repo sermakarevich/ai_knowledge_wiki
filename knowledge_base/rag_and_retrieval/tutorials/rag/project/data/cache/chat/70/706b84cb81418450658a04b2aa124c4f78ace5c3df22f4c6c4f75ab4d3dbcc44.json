@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\nal, sparse vectors (with weighting). Conversely, the _dense_ , latent semantic encoding is _complementary_ to sparse representations by design. For example, synonyms or paraphrases that consist of completely different tokens may still be mapped to vectors close to each other. Consider the question _\u201cWho is the bad guy in lord of the rings?\u201d_ , which can be answered from the context _\u201cSala Baker is best known for portraying the villain Sauron in the Lord of the Rings trilogy.\u201d_ A term-based system would have difficulty retrieving such a context, while a dense retrieval system would be able to better match _\u201cbad guy\u201d_ with _\u201cvillain\u201d_ and fetch the correct context. Dense encodings are also _learnable_ by adjusting the embedding functions,\n\n[excerpt 2]\n the bad guy in lord of the rings?\u201d_ , which can be answered from the context _\u201cSala Baker is best known for portraying the villain Sauron in the Lord of the Rings trilogy.\u201d_ A term-based system would have difficulty retrieving such a context, while a dense retrieval system would be able to better match _\u201cbad guy\u201d_ with _\u201cvillain\u201d_ and fetch the correct context. Dense encodings are also _learnable_ by adjusting the embedding functions, which provides additional flexibility to have a task-specific representation. With special in-memory data structures and indexing schemes, retrieval can be done efficiently using maximum inner product search (MIPS) algorithms (e.g., Shrivastava and Li (2014); Guo et al. (2016)). \n\n",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Dense, latent semantic encodings complement sparse representations by mapping synonyms like \u201cbad guy\u201d and \u201cvillain\u201d to close vectors, enabling better retrieval of contexts such as \u201cSala Baker is best known for portraying the villain Sauron in the Lord of the Rings trilogy\u201d where term-based systems fail. These learnable encodings offer task-specific flexibility and allow for efficient retrieval using maximum inner product search (MIPS) algorithms, as cited in works by Shrivastava and Li (2014) and Guo et al. (2016).",
+  "usage": {
+    "eval_count": 118,
+    "prompt_eval_count": 380,
+    "total_duration": 22164663968
+  }
+}

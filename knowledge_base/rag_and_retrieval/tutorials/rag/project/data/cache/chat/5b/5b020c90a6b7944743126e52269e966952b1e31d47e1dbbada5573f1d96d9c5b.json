@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (arXiv 2309.15217):\nnswer relevance, we used the following prompt: \n\n_Answer Relevancy measures the degree to which a response directly addresses and is appropriate for a given question. It penalizes the present of redundant information or incomplete answers given a question. Given an question and answer, rank each answer based on Answer Relevancy._ \n\n_question_ : [question] \n\n_answer 1_ : [answer 1] _answer 2_ : [answer 2] \n\nThe results in Table 1 show that our proposed metrics are much closer aligned with the human judgements than the predictions from the two baselines. For faithfulness, the Ragas prediction are in general highly accurate. For answer relevance, the agreement is lower, but this is largely due to the fact that the differences between the two candidate answers are often very subtle. We found context relevance to be the hardest quality dimension to evaluate. In particular, we observed that ChatGPT often struggles with the task of selecting the sentences from the context that are crucial, especially for longer contexts. \n\n## **6 Conclusions** \n\nWe have highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused). To support the development of such a framework, we have introduced _WikiEval_ , a dataset which human judgements of these three different aspects. Finally, we have also described Ragas, our implementation of the three considered quality aspects. This framework is easy to use and can provide deverlopers of RAG systems with valuable insights, even in the absence of any ground truth. Our evaluation on WikiEval has shown that the predictions from Ragas are closely aligned with human predictions, especially for faithfulness and answer relevance. \n\n\n\n<!-- page 6 -->\n## **References** \n\n- Amos Azaria and Tom M. Mitchell. 2023. The internal state of an LLM knows when its lying. _CoRR_ , abs/2304.13734. \n\n- Sebastian Borgeaud, Arthur Mensch, Jordan Hoffmann, Trevor Cai, Eliza Rutherford, Katie Millican, George van den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan Clark, Diego de Las Casas, Aurelia Guy, Jacob Menick, Roman Ring, Tom Hennigan, Saffron Huang, Loren Maggiore, Chris Jones, Albin Cassirer, Andy Brock, Michela Paganini, Geoffrey Irving, Oriol Vinyals, Simon Osindero, Karen Simonyan, Jack W. Rae, Erich Elsen, and Laurent Sifre. 2022. Improving language models by retrieving from trillions of tokens. In _International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA_ , volume 162 of _Proceedings of Machine Learning Research_ , pages 2206\u20132240. PMLR. \n\n- S\u00e9bastien Bubeck, Varun Chandrasekaran, Ronen Eldan, Johannes Gehrke, Eric Horvitz, Ece Kamar, Peter Lee, Yin Tat Lee, Yuanzhi Li, Scott Lundberg, et al. 2023. Sparks of artificial general intelligence: Early experiments with gpt-4. _arXiv preprint arXiv:2303.12712_ . \n\n- Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of deep bidirectional transformers for language understanding. In\n\nPassage B, from 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (arXiv 2404.16130):\nmprehensiveness win rates between 7283% (p _<_ .001) for Podcast transcripts and 72-80% (p _<_ .001) for News articles, while diversity win rates ranged from 75-82% (p _<_ .001) and 62-71% (p _<_ .01) respectively. Our use of directness as a validity test confirmed that vector RAG produces the most direct responses across all comparisons. \n\n**Empowerment** . Empowerment comparisons showed mixed results for both global approaches versus vector RAG ( **SS** ) and GraphRAG approaches versus source text summarization ( **TS** ). Using an LLM to analyze LLM reasoning for this measure indicated that the ability to provide specific exam- \n\n9 \n\n\n\n<!-- page 10 -->\n### **Podcast transcripts** \n\n\n\n<!-- Start of picture text -->\nSS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3<br>SS 50 17 28 25 22 21 SS 50 18 23 25 19 19 SS 50 42 57 52 49 51 SS 50 56 65 60 60 60<br>TS 83 50 50 48 43 44 TS 82 50 50 50 43 46 TS 58 50 59 55 52 51 TS 44 50 55 52 51 52<br>C0 72 50 50 53 50 49 C0 77 50 50 50 46 44 C0 43 41 50 49 47 48 C0 35 45 50 47 48 48<br>C1 75 52 47 50 52 50 C1 75 50 50 50 44 45 C1 48 45 51 50 49 50 C1 40 48 53 50 50 50<br>C2 78 57 50 48 50 52 C2 81 57 54 56 50 48 C2 51 48 53 51 50 51 C2 40 49 52 50 50 50<br>C3 79 56 51 50 48 50 C3 81 54 56 55 52 50 C3 49 49 52 50 49 50 C3 40 48 52 50 50 50<br>Comprehensiveness Diversity Empowerment Directness<br>News articles<br>SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3<br>SS 50 20 28 25 21 21 SS 50 33 38 35 29 31 SS 50 47 57 49 50 50 SS 50 54 59 55 55 54<br>TS 80 50 44 41 38 36 TS 67 50 53 45 44 40 TS 53 50 58 50 50 48 TS 46 50 55 53 52 52<br>C0 72 56 50 52 54 52 C0 62 47 50 40 41 41 C0 43 42 50 42 45 44 C0 41 45 50 48 48 47<br>C1 75 59 48 50 58 55 C1 65 55 60 50 50 50 C1 51 50 58 50 52 51 C1 45 47 52 50 49 49<br>C2 79 62 46 42 50 59 C2 71 56 59 50 50 51 C2 50 50 55 48 50 50 C2 45 48 52 51 50 49<br>C3 79 64 48 45 41 50 C3 69 60 59 50 49 50 C3 50 52 56 49 50 50 C3 46 48 53 51 51 50<br>Comprehensiveness Diversity Empowerment Directness<br><!-- End of picture text -->\n\nFigure 2: Head-to-head win rate percentages of (row condition) over (column condition) across two datasets, four metrics, and 125 questions per comparison (each repeated five times and averaged). The overall winner per dataset and metric is shown in bold. Self-win rates were not computed but are shown as the expected 50% for reference. All Graph RAG conditions outperformed na\u00a8\u0131ve RAG on comprehensiveness and diversity. Conditions C1-C3 also showed slight improvements in answer comprehensiveness and diversity over TS (global text summarization without a graph index). \n\nTable 2: Number of context units (community summaries for **C0-C3** and text chunks for **TS** ), corresponding token counts, and percentage of the maximum token count. Map-reduce summarization of source texts is the most resource-intensive approach requiring the highest\n\nWrite ONE question that can only be answered by combining information from BOTH passages (a reader who only saw one of them could not fully answer it). Give a short reference answer, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How do the evaluation metrics 'Answer Relevance' (defined in the Ragas paper) and 'Directness' (used in the Graph RAG paper) differ in their primary focus, and what did the Graph RAG study find regarding the performance of vector RAG on the Directness metric?\",\n  \"answer\": \"Answer Relevance measures if a response directly addresses a question and penalizes redundancy, while Directness is used as a validity test for response style. The Graph RAG study found that vector RAG produced the most direct responses across all comparisons.\",\n  \"quote_a\": \"Answer Relevancy measures the degree to which a response directly addresses and is appropriate for a given question. It penalizes the present of redundant information or incomplete answers given a question.\",\n  \"quote_b\": \"Our use of directness as a validity test confirmed that vector RAG produces the most direct responses across all comparisons.\"\n}",
+  "usage": {
+    "eval_count": 196,
+    "prompt_eval_count": 2427,
+    "total_duration": 3891091280
+  }
+}

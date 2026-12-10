@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage from the paper 'Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection' (arXiv 2310.11511):\n\n*|**Res**|**ults**|**20**|\n||C.1|Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . . .<br>20|\n||C.2|Human Evaluation Examples . . . . . . . . . . . . . . . . . . . . .|. . . . . . . .<br>21|\n||C.3|Qualitative Examples . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . . .<br>21|\n|**D **|**Full**|**List of Instructions and Demonstrations for GPT-4**|**21**|\n\n\n\n16 \n\n\n\n<!-- page 17 -->\nPreprint. \n\n## A SELF-RAG DETAILS \n\n### A.1 REFLECTION TOKENS. \n\n**Definitions of reflection tokens.** Below, we provide a detailed definition of reflection type and output tokens. The first three aspects will be provided at each segment level, while the final aspect is only given at each output level. \n\n- **Retrieval-on-demand** ( **<mark>Retrieve</mark>** ): Given an input and previous-step generation (if applicable), an LM determines whether the continuation requires factual grounding. No indicates retrieval is unnecessary as the sequence does not require factual grounding or may not be enhanced by knowledge retrieval, Yes indicates retrieval is necessary. We additionally have continue to use evidence, which indicates that a model can continue to use the evidence retrieved previously. For instance, a passage may contain rich factual information, and thus SELF-RAG generates multiple segments based on the passage. \n\n- **Relevant** ( **<mark>I</mark> S** **<mark>R</mark> EL** ): Retrieved knowledge may not be always relevant to the input. This aspect indicates whether the evidence provides useful information (Relevant) or not (Irrelevant). \n\n- **Supported** ( **<mark>I</mark> S** **<mark>S</mark> UP** ): Attribution is the concept of whether the output is fully supported by certain evidence (Menick et al., 2022; Bohnet et al., 2022). This aspect judges how much information in the output is entailed by the evidence. We evaluate attributions in three scale, Fully supported, Partially supported, and No support / Contradictory, following Yue et al. (2023); Nakano et al. (2021). \n\n- **Useful** ( **<mark>I</mark> S** **<mark>U</mark> SE** ): Following the definitions from Liu et al. (2023a), we define the perceived utility as whether the response is a helpful and informative answer to the query, independently from whether it is in fact factual or not. This can be also viewed as plausibility in Menick et al. (2022). For usefulness, we use a five-scale evaluation (1 is the lowest and 5 is the highest). \n\n**Details of GPT-4-based data collections.** We use the instruction and demonstration pairs to prompt GPT-4, listed in Section D. Following an official recommendation, we separate instructions and outputs with \u201c##\u201d. We use the temperature 1 and set the maximum output token counts to be 200. We discard instances where GPT-4 does not follow the designated output formats or output sequences that do not match our expected category names. As a result, we collected 1,2594 for **<mark>Retrieve</mark>** , 11,181 for **<mark>I</mark> S** **<mark>S</mark> UP** , 19,317 for relevance, 3,831 for u\n\nWrite ONE factoid question that is answerable using ONLY this passage, and that is specific to this paper (not a generic question about RAG in general). Give a short reference answer, and quote the exact sentence or phrase (<=300 characters, verbatim, no paraphrasing) from the passage above that supports the answer.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote": {
+            "description": "verbatim span (<=300 chars) from the passage that answers the question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How many instances were collected for the 'IS SUP' reflection token in the GPT-4-based data collection?\",\n  \"answer\": \"11,181\",\n  \"quote\": \"As a result, we collected 1,2594 for Retrieve , 11,181 for IS SUP , 19,317 for relevance, 3,831 for u\"\n}",
+  "usage": {
+    "eval_count": 98,
+    "prompt_eval_count": 974,
+    "total_duration": 2107580287
+  }
+}

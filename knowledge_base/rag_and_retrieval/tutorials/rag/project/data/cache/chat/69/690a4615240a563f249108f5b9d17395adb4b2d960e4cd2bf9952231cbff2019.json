@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\n\nPassage:\n of summary detail and scope for general sensemaking questions (evaluated in section 4). \n\nFor a given community level, the global answer to any user query is generated as follows: \n\n- _Prepare community summaries_ . Community summaries are randomly shuffled and divided into chunks of pre-specified token size. This ensures relevant information is distributed across chunks, rather than concentrated (and potentially lost) in a single context window. \n\n- _Map community answers_ . Intermediate answers are generated in parallel. The LLM is also asked to generate a score between 0-100 indicating how helpful the generated answer is in answering the target question. Answers with score 0 are filtered out. \n\n- _Reduce to global answer_ . Intermediate community answers are sorted in descending order of helpfulness score and iteratively added into a new context window until the token limit is reached. This final context is used to generate the global answer returned to the user. \n\n### **3.2 Global Sensemaking Question Generation** \n\nTo evaluate the effectiveness of RAG systems for global sensemaking tasks, we use an LLM to generate a set of corpus-specific questions designed to asses high-level understanding of a given corpus, without requiring retrieval of specific low-level facts. Instead, given a high-level description of a corpus and its purposes, the LLM is prompted to generate personas of hypothetical users of the RAG system. For each hypothetical user, the LLM is then prompted to specify tasks that this user would use the RAG system to complete. Finally, for each combination of user and task, the LLM is prompted to generate questions that require understanding of the entire corpus. Algorithm 1 describes the approach. \n\n6 \n\n\n\n<!-- page 7 -->\n### **Algorithm 1: Prompting Procedure for Question Generation** \n\n- 1: **Input:** Description of a corpus, number of users _K_ , number of tasks per user _N_ , number of questions per (user, task) combination _M_ . \n\n- 2: **Output:** A set of _K \u2217 N \u2217 M_ high-level questions requiring global understanding of the corpus. \n\n- 3: **procedure** GENERATEQUESTIONS \n\n- 4: Based on the corpus description, prompt the LLM to: \n\n   1. Describe personas of _K_ potential users of the dataset. \n\n   2. For each user, identify _N_ tasks relevant to the user. \n\n   3. Specific to each user & task pair, generate _M_ high-level questions that: \n\n      - Require understanding of the entire corpus. \n\n      - Do not require retrieval of specific low-level facts. \n\n- 5: Collect the generated questions to produce _K \u2217 N \u2217 M_ test questions for the dataset. 6: **end procedure** \n\nFor our evaluation, we set _K_ = _M_ = _N_ = 5 for a total of 125 test questions per dataset. Table 1 shows example questions for each of the two evaluation datasets. \n\n### **3.3 Criteria for Evaluating Global Sensemaking** \n\nGiven the lack of gold standard answers to our activity-based sensemaking questions, we adopt the head-to-head comparison approach using an LLM evaluator that judges relative performance according to specific criteria. We designed three target criteria capturing qualities that are desirable for global sensemaking activities. \n\nAppendix F shows the prompts for our head-to-head measures computed using an LLM evaluator, summarized as: \n\n- _Comprehensiveness_ . How much detail does the answer provide to cover all aspects and details of the question? \n\n- _Diversity_ . How varied and rich is the answer in providing different perspectives and insights on the question? \n\n- _Empowerment_ . How well does the answer help the reader understand and make informed judgments about the topic? \n\nTable 1: Examples of potential users, tasks, and\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "To evaluate the effectiveness of RAG systems for global sensemaking tasks, we use an LLM to generate a set of corpus-specific questions designed to asses high-level understanding of a given corpus, without requiring retrieval of specific low-level facts.\nGiven the lack of gold standard answers to our activity-based sensemaking questions, we adopt the head-to-head comparison approach using an LLM evaluator that judges relative performance according to specific criteria.\n_Comprehensiveness_ . How much detail does the answer provide to cover all aspects and details of the question?\n_Diversity_ . How varied and rich is the answer in providing different perspectives and insights on the question?\n_Empowerment_ . How well does the answer help the reader understand and make informed judgments about the topic?",
+  "usage": {
+    "eval_count": 156,
+    "prompt_eval_count": 912,
+    "total_duration": 1869478425
+  }
+}

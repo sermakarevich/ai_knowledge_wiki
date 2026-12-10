@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG approach described in Passage A differs from the Self-RAG strategy in Passage B primarily in how they handle the evaluation and selection of retrieved evidence. In Passage A, the RAG model for the FEVER task explicitly **does not use supervision on retrieved evidence** during training; instead, it trains on claim-class pairs to handle classification without relying on labeled evidence signals. In contrast, the Self-RAG approach in Passage B actively **generates critique tokens** (such as **ISREL** for relevance and **ISSUP** for support) to evaluate retrieved passages. These self-generated critiques are used to rank and select the most relevant and supported context, effectively using the model's own assessment of evidence quality to guide generation.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes a RAG approach for the FEVER task.\",\n    \"Passage B describes the Self-RAG strategy.\",\n    \"The RAG approach in Passage A differs from the Self-RAG strategy in Passage B in how they handle the evaluation and selection of retrieved evidence.\",\n    \"The RAG model in Passage A does not use supervision on retrieved evidence during training.\",\n    \"The RAG model in Passage A trains on claim-class pairs.\",\n    \"The RAG model in Passage A handles classification without relying on labeled evidence signals.\",\n    \"The Self-RAG approach in Passage B generates critique tokens to evaluate retrieved passages.\",\n    \"ISREL is a critique token used in the Self-RAG approach for relevance.\",\n    \"ISSUP is a critique token used in the Self-RAG approach for support.\",\n    \"The Self-RAG approach uses self-generated critiques to rank and select the most relevant and supported context.\",\n    \"The Self-RAG approach uses the model's own assessment of evidence quality to guide generation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 231,
+    "prompt_eval_count": 184,
+    "total_duration": 2553472252
+  }
+}

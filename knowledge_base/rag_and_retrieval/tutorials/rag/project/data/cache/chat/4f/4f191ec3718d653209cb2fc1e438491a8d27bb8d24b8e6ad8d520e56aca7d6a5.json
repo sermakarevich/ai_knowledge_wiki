@@ -1,0 +1,53 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Here is a list of papers with their abstracts:\n- 2005.11401 (Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks): Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for \n- 2004.04906 (Dense Passage Retrieval for Open-Domain Question Answering): Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder fr\n- 2112.01488 (ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction): Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been show\n- 2212.10496 (Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)): While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we propose to pivot through Hypothetical Document <u>Embeddings (HyDE). Given a query, HyDE fi\n- 2307.03172 (Lost in the Middle: How Language Models Use Long Contexts): While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing\n- 2309.15217 (Ragas: Automated Evaluation of Retrieval Augmented Generation): We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and te\n- 2310.11511 (Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection): Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed numb\n- 2312.10997 (Retrieval-Augmented Generation for Large Language Models: A Survey): 1 # Retrieval-Augmented Generation for Large Language Models: A Survey Yunfan Gao<sup>a</sup> , Yun Xiong<sup>b</sup> , Xinyu Gao<sup>b</sup> , Kangxiang Jia<sup>b</sup> , Jinliu Pan<sup>b</sup> , Yuxi Bi<sup>c</sup> , Yi Dai<sup>a</sup> , Jiawei Sun<sup>a</sup> , Meng Wang<sup>c</sup> , and Haofen Wang<sup>a,c</sup> > aShanghai Research Institute for Intelligent Autonomous Systems, Tongji Univers\n- 2401.05856 (Seven Failure Points When Engineering a Retrieval Augmented Generation System): Software engineers are increasingly adding semantic search capabilities to applications using a strategy known as Retrieval Augmented Generation (RAG). A RAG system involves finding documents that semantically match a query and then passing the documents to a large language model (LLM) such as ChatGPT to extract the right answer using an LLM. RAG systems aim to: a) reduce the problem of hallucinat\n- 2401.15884 (Corrective Retrieval Augmented Generation (CRAG)): Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we \n- 2401.18059 (RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval): Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree wit\n- 2404.16130 (From Local to Global: A Graph RAG Approach to Query-Focused Summarization): The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused su\n\nWrite ONE 'global' question about the corpus as a whole \u2014 e.g. 'which papers address <topic>' or 'what are the common themes across papers about <X>'. Give a short reference answer, and list the arXiv ids of the papers the answer relies on.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "papers": {
+            "description": "arXiv ids of the papers the answer relies on",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "papers"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"Which papers in the corpus propose methods to improve the retrieval component of RAG systems, and what are their primary strategies?\",\n  \"answer\": \"Several papers focus on improving retrieval: 2004.04906 uses dense dual-encoder embeddings; 2112.01488 employs lightweight late interaction (ColBERTv2); 2212.10496 uses hypothetical document embeddings (HyDE) for zero-shot retrieval; 2401.18059 (RAPTOR) recursively clusters and summarizes text into a tree structure; and 2404.16130 uses a graph-based approach for query-focused summarization.\",\n  \"papers\": [\n    \"2004.04906\",\n    \"2112.01488\",\n    \"2212.10496\",\n    \"2401.18059\",\n    \"2404.16130\"\n  ]\n}",
+  "usage": {
+    "eval_count": 238,
+    "prompt_eval_count": 1394,
+    "total_duration": 4040209237
+  }
+}

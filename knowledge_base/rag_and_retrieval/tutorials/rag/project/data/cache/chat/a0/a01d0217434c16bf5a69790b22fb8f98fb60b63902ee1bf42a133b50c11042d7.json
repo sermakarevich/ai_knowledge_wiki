@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**Hierarchical Trees and Recursive Structures**\n*   **RAPTOR [63]**: Listed in Table I with a \"Recursive\" retrieval process, suggesting a hierarchical or recursive approach to retrieval [rag_survey \u00a7Table I].\n*   **ToC [57]**: Listed in Table I with a \"Recursive\" retrieval process [rag_survey \u00a7Table I].\n*   **IRCoT [61]**: Listed in Table I with a \"Recursive\" retrieval process [rag_survey \u00a7Table I].\n*   **KGP [91]**: Proposed a method of building an index between multiple documents using a Knowledge Graph (KG) that captures the logical relationship between document content and structure, effectively addressing knowledge retrieval and reasoning [rag_survey \u00a7Knowledge Graph index].\n\n**Knowledge Graphs (Structural/Graph-based)**\n*   **G-Retriever [84]**: Integrates Graph Neural Networks (GNNs), LLMs, and RAG, employing the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval [rag_survey \u00a7Structured data].\n*   **KnowledGPT [15]**: Generates KB search queries and stores knowledge in a personalized base, utilizing Knowledge Graphs (KG) as the retrieval data type [rag_survey \u00a7Structured data; Table I].\n*   **RoG [83]**: Uses Knowledge Graphs (KG) with a \"Triplet\" retrieval granularity and an \"Iterative\" retrieval process [rag_survey \u00a7Table I].\n*   **KALMV [82]**: Uses Knowledge Graphs (KG) with a \"Triplet\" retrieval granularity and an \"Iterative\" retrieval process [rag_survey \u00a7Table I].\n*   **",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR is listed in Table I with a Recursive retrieval process.\",\n    \"ToC is listed in Table I with a Recursive retrieval process.\",\n    \"IRCoT is listed in Table I with a Recursive retrieval process.\",\n    \"KGP proposed a method of building an index between multiple documents using a Knowledge Graph.\",\n    \"The KGP Knowledge Graph captures the logical relationship between document content and structure.\",\n    \"G-Retriever integrates Graph Neural Networks (GNNs), LLMs, and RAG.\",\n    \"G-Retriever employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval.\",\n    \"KnowledGPT generates KB search queries.\",\n    \"KnowledGPT stores knowledge in a personalized base.\",\n    \"KnowledGPT utilizes Knowledge Graphs as the retrieval data type.\",\n    \"RoG uses Knowledge Graphs with a Triplet retrieval granularity.\",\n    \"RoG uses an Iterative retrieval process.\",\n    \"KALMV uses Knowledge Graphs with a Triplet retrieval granularity.\",\n    \"KALMV uses an Iterative retrieval process.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 252,
+    "prompt_eval_count": 422,
+    "total_duration": 8469137323
+  }
+}

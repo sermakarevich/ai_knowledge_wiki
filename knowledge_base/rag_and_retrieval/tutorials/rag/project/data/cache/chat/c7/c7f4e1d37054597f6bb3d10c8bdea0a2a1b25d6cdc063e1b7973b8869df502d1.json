@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nIn 71% of cases, the top retrieved document was from a gold article [rag \u00a74.4].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"In 71% of cases, the top retrieved document was from a gold article.\",\n    \"This statistic is cited from section 4.4 of the RAG paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 62,
+    "total_duration": 6946209247
+  }
+}

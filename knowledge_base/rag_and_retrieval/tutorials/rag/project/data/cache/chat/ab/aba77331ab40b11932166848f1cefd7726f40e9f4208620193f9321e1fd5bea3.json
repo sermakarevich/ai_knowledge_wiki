@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] vector RAG** . As shown in Figure 2 and Table 6, global approaches significantly outperformed conventional vector RAG ( **SS** ) in both comprehensiveness and diversity criteria across datasets. Specifically, global approaches achieved comprehensiveness win rates between 7283% (p _<_ .001) for Podcast transcripts and 72-80% (p _<_ .001) for News articles, while diversity win rates ranged from 75-82% (p _<_ .001) and 62-71% (p _<_ .01) respectively. Our use of directness as a validity test confirmed that vector RAG produces the most direct responses across all comparisons. \n\n**Empowerment** . Empowerment comparisons showed mixed results for both global approaches versus vector RAG ( **SS** ) and GraphRAG approaches versus source text summarization ( **TS** ). Using an LLM to analyze LLM reasoning for this measure indicated that the ability to provide specific exam- \n\n9 \n\n\n\n<!-- page 10 -->\n### **Podcast transcripts** \n\n\n\n<!-- Start of picture text -->\nSS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3<br>SS 50 17 28 25 22 21 SS 50 18 23 25 19 19 SS 50 42 57 52 49 51 SS 50 56 65 60 60 60<br>TS 83 50 50 48 43 44 TS 82 50 50 50 43 46 TS 58 50 59 55 52 51 TS 44 50 55 52 51 52<br>C0 72 50 50 53 50 49 C0 77 50 50 50 46 44 C0 43 41 50 49 47 48 C0 35 45 50 47 48 48<br>C1 75 52 47 50 52 50 C1 75 50 50 50 44 45 C1 48 45 51 50 49 50 C1 40 48 53 50 50 50<br>C2 78 57 50 48 50 52 C2 81 57 54 56 50 48 C2 51 48 53 51 50 51 C2 40 49 52 50 50 50<br>C3 79 56 51 50 48 50 C3 81 54 56 55 52 50 C3 49 49 52 50 49 50 C3 40 48 52 50 50 50<br>Comprehensiveness Diversity Empowerment Directness<br>News articles<br>SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3 SS TS C0 C1 C2 C3<br>SS 50 20 28 25 21 21 SS 50 33 38 35 29 31 SS 50 47 57 49 50 50 SS 50 54 59 55 55 54<br>TS 80 50 44 41 38 36 TS 67 50 53 45 44 40 TS 53 50 58 50 50 48 TS 46 50 55 53 52 52<br>C0 72 56 50 52 54 52 C0 62 47 50 40 41 41 C0 43 42 50 42 45 44 C0 41 45 50 48 48 47<br>C1 75 59 48 50 58 55 C1 65 55 60 50 50 50 C1 51 50 58 50 52 51 C1 45 47 52 50 49 49<br>C2 79 62 46 42 50 59 C2 71 56 59 50 50 51 C2 50 50 55 48 50 50 C2 45 48 52 51 50 49<br>C3 79 64 48 45 41 50 C3 69 60 59 50 49 50 C3 50 52 56 49 50 50 C3 46 48 53 51 51 50<br>Comprehensiveness Diversity Empowerment Directness<br><!-- End of picture text -->\n\nFigure 2: Head-to-head win rate percentages of (row condition) over (column condition) across two datasets, four metrics, and 125 questions per comparison (each repeated five times and averaged).\n\n[1] [graphrag] 2019). Specifically, GraphRAG recursively creates increasingly global summaries by using the LLM to create summaries spanning this community hierarchy. \n\n### **2.3 Adaptive benchmarking for RAG Evaluation** \n\nMany benchmark datasets for open-domain question answering exist, including HotPotQA (Yang et al., 2018), MultiHop-RAG (Tang and Yang, 2024), and MT-Bench (Zheng et al., 2024). However, these benchmarks are oriented towards vector RAG performance, i.e., they evaluate performance on explicit fact retrieval. In this work, we propose an approach for generating a set of questions for evaluating global sensemaking over the entirety of the corpus. Our approach is related to LLM methods that use a corpus to generate questions whose answers would be summaries of the corpus, such as in Xu and Lapata (2021). However, in order to produce a fair evaluation, our method avoids generating the questions directly from the corpus itself (as an alternative implementation, one can use a subset of the corpus held out from subsequent graph extraction and answer evaluation steps).\n\n[2] [graphrag] System use should be accompanied by clear disclosures of AI use and the potential for errors in outputs. Compared to vector RAG, however, GraphRAG shows promise as a way to mitigate these downstream risks for questions of a global nature, which might otherwise be answered by samples of retrieved facts falsely presented as global summaries. \n\n## **7 Conclusion** \n\nWe have presented GraphRAG, a RAG approach that combines knowledge graph generation and query-focused summarization (QFS) to support human sensemaking over entire text corpora. Initial evaluations show substantial improvements over a vector RAG baseline for both the comprehensiveness and diversity of answers, as well as favorable comparisons to a global but graph-free approach using map-reduce source text summarization. For situations requiring many global queries over the same dataset, summaries of root-level communities in the entity-based graph index provide a data index that is both superior to vector RAG and achieves competitive performance to other global methods at a fraction of the token cost. \n\n## **Acknowledgements** \n\nWe would also like to thank the following people who contributed to the work: Alonso Guevara Fern\u00b4andez, Amber Hoak, Andr\u00b4es Morales Esquivel, Ben Cutler, Billie Rinaldi, Chris Sanchez, Chris Trevino, Christine Caggiano, David Tittsworth, Dayenne de Souza, Douglas Orbaker, Ed Clark, Gabriel Nieves-Ponce, Gaudy Blanco Meneses, Kate Lytvynets, Katy Smith, M\u00b4onica Carvajal, Nathan Evans, Richard Ortega, Rodrigo Racanicci, Sarah Smith, and Shane Solomon. \n\n## **References** \n\n- Achiam, J., Adler, S., Agarwal, S., Ahmad, L., Akkaya, I., Aleman, F.\n\n[3] [graphrag] This graph index spans nodes (e.g., entities), edges (e.g., relationships), and covariates (e.g., claims) that have been detected, extracted, and summarized by LLM prompts tailored to the domain of the dataset. Community detection (e.g., Leiden, Traag et al., 2019) is used to partition the graph index into groups of elements (nodes, edges, covariates) that the LLM can summarize in parallel at both indexing time and query time. The \u201cglobal answer\u201d to a given query is produced using a final round of query-focused summarization over all community summaries reporting relevance to that query. \n\ngenerated texts such as \u201cfluency\u201d (Wang et al., 2023a) Some of these criteria are generic to vector RAG systems and not relevant to global sensemaking, such as \u201ccontext relevance\u201d, \u201cfaithfulness\u201d, and \u201canswer relevance\u201d (RAGAS, Es et al. 2023). Lacking a gold standard for evaluation, one can quantify relative performance for a given criterion by prompting the LLM to compare generations from two different competing models (LLM-as-a-judge, (Zheng et al., 2024)). In this work, we design criteria for evaluating RAG-generated answers to global sensemaking questions and evaluate our results using the comparative approach.\n\n[4] [graphrag] In canonical RAG approaches, the retrieval process returns a set number of records that are semantically similar to the query and the generated answer uses only the information in those retrieved records. A common approach to conventional RAG is to use text embeddings, retrieving records closest to the query in vector space where closeness corresponds to semantic similarity (Gao et al., 2023). While some RAG approaches may use alternative retrieval mechanisms, we collectively refer to the family of conventional approaches as _vector RAG_ . GraphRAG contrasts with vector RAG in its ability to answer queries that require global sensemaking over the entire data corpus. \n\n2 \n\n\n\n<!-- page 3 -->\nGraphRAG builds upon prior work on advanced RAG strategies. GraphRAG leverages summaries over large sections of the data source as a form of \u201dself-memory\u201d (described in Cheng et al. 2024), which are later used to answer queries as in Mao et al.\n\nClaims:\n- Answer Relevance is a criterion generic to vector RAG systems.\n- Answer Relevance is not relevant to global sensemaking.\n- Answer Relevance is associated with evaluating explicit fact retrieval performance.\n- Directness was used as a validity test in the GraphRAG study.\n- The validity test confirmed that vector RAG produces the most direct responses across all comparisons.\n- Directness serves as a baseline metric to ensure comparisons of global sensemaking metrics are not confounded by the inherent directness of vector RAG answers.\n- The GraphRAG study found that vector RAG produced the most direct responses across all comparisons.\n- The use of directness as a validity test confirmed that vector RAG outperformed other approaches in the directness metric.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Answer Relevance is a criterion generic to vector RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevance is not relevant to global sensemaking.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevance is associated with evaluating explicit fact retrieval performance.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Directness was used as a validity test in the GraphRAG study.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The validity test confirmed that vector RAG produces the most direct responses across all comparisons.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Directness serves as a baseline metric to ensure comparisons of global sensemaking metrics are not confounded by the inherent directness of vector RAG answers.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The GraphRAG study found that vector RAG produced the most direct responses across all comparisons.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The use of directness as a validity test confirmed that vector RAG outperformed other approaches in the directness metric.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 299,
+    "prompt_eval_count": 2680,
+    "total_duration": 3780077587
+  }
+}

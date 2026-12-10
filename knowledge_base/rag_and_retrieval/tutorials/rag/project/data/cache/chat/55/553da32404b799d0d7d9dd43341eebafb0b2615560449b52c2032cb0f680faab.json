@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other passages in the following ways regarding the use of retrieved evidence:\n\n1.  **Lack of Supervision on Evidence:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** during training. The text notes that \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" arguing that this makes the model applicable to a wider range of tasks where retrieval supervision signals are not available [rag \u00a73.4 Fact Verification].\n2.  **Retrieval Mechanism:** RAG uses a **learned dense retriever** to find relevant documents. The text highlights that while a word-overlap-based BM25 retriever performed best on FEVER (likely due to the entity-centric nature of the claims), differentiable (learned) retrieval improved results on other tasks [rag \u00a74.5 Additional Results].\n3.  **Evidence Quality/Relevance:** The RAG paper analyzes the quality of retrieved evidence by calculating the overlap between top retrieved documents and gold evidence annotations, finding that a gold article is present in the top 10 retrieved articles in **90% of cases** [rag \u00a74.4 Fact Verification].\n4.  **Contrast with Other Strategies:**\n    *   **SELF-RAG:** Unlike RAG's reliance on a fixed retrieval step followed by generation, SELF-RAG uses **reflection tokens** (such as `IS_REL=Irrelevant`) to critique the relevance of retrieved passages. If passages are not relevant, SELF-RAG indicates that the answer may not be factually grounded, whereas other models continue to generate plausible answers [self_rag \u00a7C.1 ANALYSIS].\n    *   **Ragas:** The Ragas framework focuses on evaluating **Fa",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from other context selection strategies regarding the use of retrieved evidence.\",\n    \"The RAG approach does not use supervision on retrieved evidence during training.\",\n    \"The RAG approach argues that not using supervision on retrieved evidence makes the model applicable to a wider range of tasks.\",\n    \"The RAG approach argues that not using supervision on retrieved evidence is beneficial when retrieval supervision signals are not available.\",\n    \"RAG uses a learned dense retriever to find relevant documents.\",\n    \"A word-overlap-based BM25 retriever performed best on the FEVER task.\",\n    \"The superior performance of BM25 on FEVER is likely due to the entity-centric nature of the claims.\",\n    \"Differentiable learned retrieval improved results on tasks other than FEVER.\",\n    \"The RAG paper analyzes the quality of retrieved evidence by calculating the overlap between top retrieved documents and gold evidence annotations.\",\n    \"A gold article is present in the top 10 retrieved articles in 90% of cases in the RAG analysis.\",\n    \"RAG relies on a fixed retrieval step followed by generation.\",\n    \"SELF-RAG uses reflection tokens to critique the relevance of retrieved passages.\",\n    \"SELF-RAG uses reflection tokens such as IS_REL=Irrelevant.\",\n    \"If passages are not relevant, SELF-RAG indicates that the answer may not be factually grounded.\",\n    \"Other models continue to generate plausible answers even when passages are not relevant.\",\n    \"The Ragas framework focuses on evaluating Faithfulness.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 341,
+    "prompt_eval_count": 422,
+    "total_duration": 36243199185
+  }
+}

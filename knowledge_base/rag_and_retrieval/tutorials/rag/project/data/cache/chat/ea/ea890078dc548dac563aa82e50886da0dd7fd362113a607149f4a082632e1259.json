@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\niden community detection using the graspologic library (Chung et al., 2019). The prompts used to generate the graph index and global answers can be found in Appendix E, while the prompts used to evaluate LLM responses against our criteria can be found in Appendix F. A full statistical analysis of the results presented in the next section can be found in Appendix G. \n\n### **4.2 Experiment 2** \n\nTo validate the comprehensiveness and diversity results from Experiment 1, we implemented claimbased measures of these qualities. We use the definition of a factual claim from Ni et al. (2024), which is \u201ca statement that explicitly presents some verifiable facts.\u201d For example, the sentence \u201cCalifornia and New York implemented incentives for renewable energy adoption, highlighting the broader importance of\n\n[excerpt 2]\n the results presented in the next section can be found in Appendix G. \n\n### **4.2 Experiment 2** \n\nTo validate the comprehensiveness and diversity results from Experiment 1, we implemented claimbased measures of these qualities. We use the definition of a factual claim from Ni et al. (2024), which is \u201ca statement that explicitly presents some verifiable facts.\u201d For example, the sentence \u201cCalifornia and New York implemented incentives for renewable energy adoption, highlighting the broader importance of sustainability in policy decisions\u201d contains two factual claims: (1) California implemented incentives for renewable energy adoption, and (2) New York implemented incentives for renewable energy adoption. \n\nTo extract factual claims, we used **Claimify** (Metropolitansky and Larson, 2025), an\n\n[excerpt 3]\n incentives for renewable energy adoption. \n\nTo extract factual claims, we used **Claimify** (Metropolitansky and Larson, 2025), an LLM-based method that identifies sentences in an answer containing at least one factual claim, then decomposes these sentences into simple, self-contained factual claims. We applied Claimify to the answers generated under the conditions from Experiment 1. After removing duplicate claims from each answer, we extracted 47,075 unique claims, with an average of 31 claims per answer. \n\nWe defined two metrics, with higher values indicating better performance: \n\n1. **Comprehensiveness** : Measured as the average number of claims extracted from the answers generated under each condition. \n\n2. **Diversity** : Measured by clustering the claims for",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "In Experiment 2, the authors validated the comprehensiveness and diversity results from Experiment 1 using claim-based measures, defining a factual claim per Ni et al. (2024) as a statement presenting verifiable facts. They employed **Claimify** (Metropolitansky and Larson, 2025), an LLM-based method, to extract and decompose claims from Experiment 1 answers, yielding 47,075 unique claims with an average of 31 per answer. The study defined two metrics where higher values indicate better performance: **Comprehensiveness**, measured as the average number of extracted claims per condition, and **Diversity**, measured by clustering the claims.",
+  "usage": {
+    "eval_count": 146,
+    "prompt_eval_count": 556,
+    "total_duration": 23143596427
+  }
+}

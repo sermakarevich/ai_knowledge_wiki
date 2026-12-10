@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the available information, the following papers propose specific methods to improve the retrieval step itself:\n\n**2005.11401** (\"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\")\n- Learns a dense retrieval module trained jointly with a generative language model, rather than relying on fixed or heuristic retrieval.\n- Compares learned dense retrieval to BM25 and analyzes the \"retrieval collapse\" failure mode.\n- Demonstrates index hot-swapping as an advantage of the non-parametric retrieval component.\n\n**2212.10496** (\"Precise Zero-Shot Dense Retrieval without Relevance Labels\")\n- Proposes methods specifically aimed at enhancing dense retrieval performance, rather than evaluating or improving the generation of final answers.\n\n**2312.10997** (a survey on RAG for LLMs)\n- Devotes a dedicated section to **Indexing Optimization**, including:\n  - Chunking strategies (recursive splits, sliding window methods, the Small2Big approach).\n  - Metadata attachments and **Reverse HyDE** (generating hypothetical questions from documents to reduce the semantic gap).\n  - Structural (hierarchical) indexing to expedite retrieval.\n\n**2401.05856** (on engineering a RAG system)\n- Describes the **Query Process** at run time, including:\n  - Using an LLM to generalize the user's query before computing an embedding.\n  - **Re-ranking** retrieved documents to push the most relevant chunk toward the top.\n  - A **Consolidator** stage to process chunks around token and rate limits.\n\n---\n\nIn contrast, the following papers are confirmed to focus on other aspects of the RAG pipeline:\n\n- **2309.15217** (\"Ragas\") focuses on **automated evaluation** of RAG systems (faithfulness, answer relevance, context relevance), not on improving retrieval.\n- **2401.15884** (CRAG) focuses on **post-retrieval evaluation and correction** (assessing retrieved document quality and triggering corrective actions like web search), treating the retrieval step as a given rather than improving the retrieval mechanism itself.\n\nFor the remaining papers (2004.04906, 2112.01488, 2307.03172, 2310.11511, 2401.18059, 2404.16130), there is insufficient information to determine whether they target the retrieval step.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Paper 2005.11401 is titled 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'.\",\n    \"Paper 2005.11401 proposes learning a dense retrieval module trained jointly with a generative language model.\",\n    \"Paper 2005.11401 does not rely on fixed or heuristic retrieval.\",\n    \"Paper 2005.11401 compares learned dense retrieval to BM25.\",\n    \"Paper 2005.11401 analyzes the 'retrieval collapse' failure mode.\",\n    \"Paper 2005.11401 demonstrates index hot-swapping as an advantage of the non-parametric retrieval component.\",\n    \"Paper 2212.10496 is titled 'Precise Zero-Shot Dense Retrieval without Relevance Labels'.\",\n    \"Paper 2212.10496 proposes methods aimed at enhancing dense retrieval performance.\",\n    \"Paper 2212.10496 does not focus on evaluating or improving the generation of final answers.\",\n    \"Paper 2312.10997 is a survey on RAG for LLMs.\",\n    \"Paper 2312.10997 devotes a dedicated section to Indexing Optimization.\",\n    \"Paper 2312.10997 discusses chunking strategies including recursive splits, sliding window methods, and the Small2Big approach.\",\n    \"Paper 2312.10997 discusses metadata attachments.\",\n    \"Paper 2312.10997 discusses Reverse HyDE, which generates hypothetical questions from documents to reduce the semantic gap.\",\n    \"Paper 2312.10997 discusses structural hierarchical indexing to expedite retrieval.\",\n    \"Paper 2401.05856 focuses on engineering a RAG system.\",\n    \"Paper 2401.05856 describes the Query Process at run time.\",\n    \"Paper 2401.05856 describes using an LLM to generalize the user's query before computing an embedding.\",\n    \"Paper 2401.05856 describes re-ranking retrieved documents to push the most relevant chunk toward the top.\",\n    \"Paper 2401.05856 describes a Consolidator stage to process chunks around token and rate limits.\",\n    \"Paper 2309.15217 is titled 'Ragas'.\",\n    \"Paper 2309.15217 focuses on automated evaluation of RAG systems.\",\n    \"Paper 2309.15217 evaluates faithfulness, answer relevance, and context relevance.\",\n    \"Paper 2309.15217 does not focus on improving retrieval.\",\n    \"Paper 2401.15884 is associated with CRAG.\",\n    \"Paper 2401.15884 focuses on post-retrieval evaluation and correction.\",\n    \"Paper 2401.15884 assesses retrieved document quality.\",\n    \"Paper 2401.15884 triggers corrective actions like web search.\",\n    \"Paper 2401.15884 treats the retrieval step as a given rather than improving the retrieval mechanism itself.\",\n    \"There is insufficient information to determine if paper 2004.04906 targets the retrieval step.\",\n    \"There is insufficient information to determine if paper 2112.01488 targets the retrieval step.\",\n    \"There is insufficient information to determine if paper 2307.03172 targets the retrieval step.\",\n    \"There is insufficient information to determine if paper 2310.11511 targets the retrieval step.\",\n    \"There is insufficient information to determine if paper 2401.18059 targets the retrieval step.\",\n    \"There is insufficient information to determine if paper 2404.16130 targets the retrieval step.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 937,
+    "prompt_eval_count": 609,
+    "total_duration": 15152522784
+  }
+}

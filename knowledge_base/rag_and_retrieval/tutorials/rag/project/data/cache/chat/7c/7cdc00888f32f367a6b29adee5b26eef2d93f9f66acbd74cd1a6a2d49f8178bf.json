@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (GraphRAG)**\nThe GraphRAG paper defines specific metrics for query-focused summarization, including **Comprehensiveness** (measured as the average number of claims extracted from answers) and **Directness** (evaluating how specifically and clearly the answer addresses the question, serving as a control criterion for concision) [graphrag \u00a74.2] [graphrag \u00a73.3]. The evaluation method involves using an LLM to compare answers from competing systems based on these criteria, running multiple replicates to account for stochasticity, and determining a winner or tie [graphrag \u00a73.3].\n\n**Passage B (DPR)**\nThe DPR paper focuses on **end-to-end QA results**, specifically reporting an **exact match score** (39.8 on NQ dev) to evaluate the performance of the joint training scheme for the retriever and reader [dpr \u00a7D].\n\n*(Note: The provided excerpts do not explicitly label which text is \"Passage A\" or \"Passage B,\" but the GraphRAG excerpt contains detailed metric definitions and LLM-based comparison methods, while the DPR excerpt contains specific exact match scores for QA tasks.)*",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The GraphRAG paper defines specific metrics for query-focused summarization.\",\n    \"One metric defined in the GraphRAG paper is Comprehensiveness.\",\n    \"Comprehensiveness is measured as the average number of claims extracted from answers.\",\n    \"Another metric defined in the GraphRAG paper is Directness.\",\n    \"Directness evaluates how specifically and clearly the answer addresses the question.\",\n    \"Directness serves as a control criterion for concision.\",\n    \"The GraphRAG evaluation method involves using an LLM to compare answers from competing systems.\",\n    \"The GraphRAG evaluation compares answers based on the defined criteria.\",\n    \"The GraphRAG evaluation runs multiple replicates to account for stochasticity.\",\n    \"The GraphRAG evaluation determines a winner or tie.\",\n    \"The DPR paper focuses on end-to-end QA results.\",\n    \"The DPR paper reports an exact match score to evaluate performance.\",\n    \"The exact match score reported by the DPR paper is 39.8 on the NQ dev set.\",\n    \"The exact match score evaluates the performance of the joint training scheme for the retriever and reader.\",\n    \"The provided excerpts do not explicitly label which text is Passage A or Passage B.\",\n    \"The GraphRAG excerpt contains detailed metric definitions.\",\n    \"The GraphRAG excerpt contains LLM-based comparison methods.\",\n    \"The DPR excerpt contains specific exact match scores for QA tasks.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 320,
+    "prompt_eval_count": 301,
+    "total_duration": 2880021803
+  }
+}

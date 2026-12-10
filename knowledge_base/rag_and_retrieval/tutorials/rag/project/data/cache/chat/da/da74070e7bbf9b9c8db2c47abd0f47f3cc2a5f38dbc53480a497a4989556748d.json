@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Metric:** Uses **nDCG@10** as the official metric for BEIR evaluation [colbertv2 \u00a75.2].\n*   **Task Categorization:** Divides the BEIR tasks into two categories: **\u201csearch\u201d** (natural queries and questions) and **\u201csemantic relatedness\u201d** (e.g., citation-relatedness and claim verification) to reflect the nature of the queries [colbertv2 \u00a75.2].\n*   **Comparison:** Compares against models with and without distillation, specifically noting that term-level interaction models (ColBERTv2 and SPLADEv2) are generally the strongest [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Metric:** The provided excerpts do not explicitly state the primary metric used for the BEIR benchmark in the RAPTOR paper. The excerpts focus on **Accuracy** for the QuALITY dataset and **F-1 scores** for the QASPER dataset [raptor \u00a74]. While Table 2 mentions QuALITY and QASPER, it does not provide specific BEIR metrics or results in the text provided.\n*   **Context:** The RAPTOR excerpts discuss improvements over DPR and BM25 on QuALITY and QASPER, but do not detail a specific BEIR evaluation protocol or metric distinct from general retrieval improvements [raptor \u00a74].\n\n**Conclusion:** The ColBERTv2 paper explicitly details its use of nDCG@10 and a specific categorization of BEIR tasks into \"search\" vs. \"semantic relatedness.\" The provided RAPTOR excerpts do not contain specific information regarding its BEIR evaluation metrics or protocol, focusing instead on QuALITY",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 uses nDCG@10 as the official metric for BEIR evaluation.\",\n    \"ColBERTv2 divides BEIR tasks into two categories: 'search' and 'semantic relatedness'.\",\n    \"ColBERTv2 categorizes 'search' tasks as involving natural queries and questions.\",\n    \"ColBERTv2 categorizes 'semantic relatedness' tasks as involving citation-relatedness and claim verification.\",\n    \"ColBERTv2 compares its performance against models with and without distillation.\",\n    \"ColBERTv2 notes that term-level interaction models are generally the strongest.\",\n    \"ColBERTv2 identifies SPLADEv2 as a term-level interaction model.\",\n    \"The provided RAPTOR excerpts do not explicitly state the primary metric used for the BEIR benchmark.\",\n    \"The RAPTOR excerpts focus on Accuracy for the QuALITY dataset.\",\n    \"The RAPTOR excerpts focus on F-1 scores for the QASPER dataset.\",\n    \"RAPTOR Table 2 mentions QuALITY and QASPER.\",\n    \"The provided RAPTOR text does not provide specific BEIR metrics or results.\",\n    \"RAPTOR excerpts discuss improvements over DPR on QuALITY and QASPER.\",\n    \"RAPTOR excerpts discuss improvements over BM25 on QuALITY and QASPER.\",\n    \"The provided RAPTOR excerpts do not detail a specific BEIR evaluation protocol.\",\n    \"The ColBERTv2 paper explicitly details its use of nDCG@10.\",\n    \"The ColBERTv2 paper explicitly details a categorization of BEIR tasks into 'search' vs. 'semantic relatedness'.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 363,
+    "prompt_eval_count": 422,
+    "total_duration": 3244671191
+  }
+}

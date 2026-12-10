@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR** proposes a **hierarchical tree** structure. It recursively embeds, clusters, and summarizes text chunks to construct a tree from the bottom up, allowing retrieval at different levels of abstraction rather than just retrieving short contiguous chunks [raptor \u00a7ABSTRACT].\n*   **GraphRAG** proposes a **knowledge graph** approach. It constructs a knowledge graph where nodes are entities and edges are relationships, then partitions the graph into a hierarchy of communities to generate summaries for global sensemaking, addressing the limitations of vector RAG for queries requiring global understanding [graphrag \u00a71 Introduction].\n*   **SELF-RAG** proposes an **iterative, self-reflective** approach. It trains a language model to retrieve on-demand and use \"reflection tokens\" to self-evaluate generation quality and relevance, allowing for controlled generation and filtering of irrelevant passages without relying on external models at inference [self_rag \u00a72 RELATED WORK].\n*   **rag_survey** describes **hierarchical index structures** and **knowledge graph indexes** as methods to enhance retrieval by establishing parent-child relationships or delineating connections between concepts, which aids in swift traversal and reduces hallucinations compared to flat retrieval [rag_survey \u00a7B. Indexing Optimization].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a hierarchical tree structure.\",\n    \"RAPTOR recursively embeds text chunks.\",\n    \"RAPTOR clusters text chunks.\",\n    \"RAPTOR summarizes text chunks.\",\n    \"RAPTOR constructs a tree from the bottom up.\",\n    \"RAPTOR allows retrieval at different levels of abstraction.\",\n    \"RAPTOR does not just retrieve short contiguous chunks.\",\n    \"GraphRAG proposes a knowledge graph approach.\",\n    \"GraphRAG constructs a knowledge graph where nodes are entities.\",\n    \"GraphRAG constructs a knowledge graph where edges are relationships.\",\n    \"GraphRAG partitions the graph into a hierarchy of communities.\",\n    \"GraphRAG generates summaries for global sensemaking.\",\n    \"GraphRAG addresses the limitations of vector RAG for queries requiring global understanding.\",\n    \"SELF-RAG proposes an iterative, self-reflective approach.\",\n    \"SELF-RAG trains a language model to retrieve on-demand.\",\n    \"SELF-RAG uses reflection tokens to self-evaluate generation quality.\",\n    \"SELF-RAG uses reflection tokens to self-evaluate relevance.\",\n    \"SELF-RAG allows for controlled generation.\",\n    \"SELF-RAG allows for filtering of irrelevant passages.\",\n    \"SELF-RAG does not rely on external models at inference.\",\n    \"rag_survey describes hierarchical index structures as methods to enhance retrieval.\",\n    \"rag_survey describes knowledge graph indexes as methods to enhance retrieval.\",\n    \"Hierarchical index structures establish parent-child relationships.\",\n    \"Knowledge graph indexes delineate connections between concepts.\",\n    \"Hierarchical index structures aid in swift traversal.\",\n    \"Knowledge graph indexes aid in swift traversal.\",\n    \"Hierarchical index structures reduce hallucinations compared to flat retrieval.\",\n    \"Knowledge graph indexes reduce hallucinations compared to flat retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 388,
+    "prompt_eval_count": 313,
+    "total_duration": 5856431339
+  }
+}

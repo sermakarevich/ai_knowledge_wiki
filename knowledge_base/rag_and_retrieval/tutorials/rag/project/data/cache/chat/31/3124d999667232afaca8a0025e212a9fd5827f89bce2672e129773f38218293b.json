@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the evaluation metrics 'Answer Relevance' (defined in the Ragas paper) and 'Directness' (used in the Graph RAG paper) differ in their primary focus, and what did the Graph RAG study find regarding the performance of vector RAG on the Directness metric?\nReference answer: Answer Relevance measures if a response directly addresses a question and penalizes redundancy, while Directness is used as a validity test for response style. The Graph RAG study found that vector RAG produced the most direct responses across all comparisons.\nModel's answer: ## Differences in Primary Focus: Answer Relevance vs. Directness\n\n**Answer Relevance (Ragas paper)** focuses on evaluating whether a generated answer is *appropriate and directly responsive* to the given question. Its core concern is alignment between the answer and the question, specifically penalizing two failure modes: **incomplete answers** (where the response fails to fully address the question) and **redundant information** (where the response includes unnecessary or extraneous content). Notably, this metric explicitly does **not** take factuality into account. It is computed by prompting an LLM to generate multiple questions that could have produced the given answer, then measuring the cosine similarity (via text-embedding-ada-002 embeddings) between those generated questions and the original question.\n\n**Directness (Graph RAG paper)** is defined by the question: *\"How specifically and clearly does the answer address the question?\"* Its primary focus is the **concision** of an answer in a generic sense applicable to any LLM-generated summarization. A direct answer should be clear and concise without irrelevant or unnecessary information. Structurally, Directness serves a distinct role in the Graph RAG evaluation framework: it functions as a **\"control criterion\"** \u2014 a reference point against which the soundness of results for the other criteria (comprehensiveness, diversity, and empowerment) can be judged. The authors explicitly note that directness is in tension with comprehensiveness and diversity, meaning a highly comprehensive or diverse answer may necessarily be less direct.\n\n### Key Distinction\n\nWhile both metrics concern how well an answer addresses a question, they differ in emphasis and role:\n\n- **Answer Relevance** is a standalone quality metric that checks for completeness and absence of redundancy, computed through an embedding-similarity method, and deliberately excludes factuality from its assessment.\n- **Directness** is a concision-focused criterion that operates as a structural balancing check within a multi-criteria evaluation framework, explicitly positioned in opposition to comprehensiveness and diversity. It is less about a specific computational formula and more about a qualitative judgment of how specifically and clearly the answer addresses the question.\n\n## Graph RAG Study Findings on Vector RAG and Directness\n\nThe Graph RAG study found that **vector RAG (referred to as SS) produced the most direct responses across all comparisons**. The researchers used directness as a validity test, and the results confirmed that vector RAG outperformed the Graph RAG approaches on this metric. This stands in contrast to the comprehensiveness and diversity metrics, where all Graph RAG conditions outperformed na\u00efve vector RAG. In other words, while the Graph RAG approach generated more comprehensive and diverse answers, vector RAG remained the most direct in its responses.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies the primary focus of both metrics (Answer Relevance penalizing redundancy vs. Directness as a concision/validity check) and accurately reports the Graph RAG finding that vector RAG produced the most direct responses.\"\n}",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 773,
+    "total_duration": 1347301096
+  }
+}

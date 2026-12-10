@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information?** > **4.2 Effect of Query-Aware Contextualization**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information?** > **4.2 Effect of Query-Aware Contextualization**\n-1.3 gpt-3.5-turbo-16k-0613<br>claude-1.3-100k mpt-30b-instruct<br>gpt-3.5-turbo-0613 longchat-13b-16k<br>Accuracy<br><!-- End of picture text -->\n\nFigure 9: Query-aware contextualization (placing the query before _and_ after the documents) does not substantially improve robustness of language models to changing the position of relevant information in multidocument QA; performance slightly increases when relevant information occurs at the very beginning, but otherwise slightly decreases. \n\nof the prompt and decoder-only models can only attend to prior tokens at each timestep. In contrast, encoder-decoder models (which seem more robust to changes in the position of relevant information; \u00a74.1) use a bidirectional encoder to contextualize input contexts\u2014can we use this observation to improve decoder-only models by placing the query before _and_ after the data, enabling query-aware contextualization of documents (or key-value pairs)? \n\nWe find that query-aware contextualization dramatically improves performance on the key-value retrieval task\u2014all models achieve near-perfect per- \n\nformance on the 75, 140, and 300 key-value pair settings. For example, GPT-3.5-Turbo (16K) with query-aware contextualization achieves perfect performance when evaluated with 300 key-value pairs. \n\nIn contrast, without query-aware contextualization, the worst-case performance is 45.6% (Figure 7). Despite the significant impact on keyvalue retrieval performance, query-aware contextualization minimally affects performance trends in the multi-document question answering task (Figure 9); it slightly improves performance when the relevant information is located at the very beginning of the input context, but slightly decreases performance in other settings. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper investigates why language models struggle to utilize relevant information located in the middle of long input contexts, a phenomenon known as the \"lost in the middle\" effect. This section specifically examines whether placing the query both before and after the context, a technique called query-aware contextualization, can mitigate these positional biases in decoder-only models.",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 757,
+    "total_duration": 1566605496
+  }
+}

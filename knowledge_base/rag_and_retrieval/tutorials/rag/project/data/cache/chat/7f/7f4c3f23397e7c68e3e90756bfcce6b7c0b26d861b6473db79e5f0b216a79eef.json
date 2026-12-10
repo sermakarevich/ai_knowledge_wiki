@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer the question briefly from your own knowledge. If you do not know or are not sure, say so plainly.",
+          "role": "system"
+        },
+        {
+          "content": "What specific loss function does ColBERTv2 use to distill cross-encoder scores into the ColBERT architecture?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "ColBERTv2 uses a **soft cross-entropy** loss function (specifically, a variant of the **ListNet** or **RankNet** style loss, often referred to as **soft cross-entropy** in the context of distillation) to distill cross-encoder scores.\n\nMore precisely, it minimizes the **Kullback-Leibler (KL) divergence** between the probability distribution produced by the cross-encoder (the teacher) and the probability distribution produced by the ColBERT model (the student) over the candidate documents. This is equivalent to minimizing the **soft cross-entropy** loss.\n\nThe cross-encoder provides a ranking score for each document in a candidate set, which is converted into a probability distribution (e.g., via softmax). The ColBERT model is then trained to match this distribution.",
+  "usage": {
+    "eval_count": 170,
+    "prompt_eval_count": 63,
+    "total_duration": 2130746882
+  }
+}

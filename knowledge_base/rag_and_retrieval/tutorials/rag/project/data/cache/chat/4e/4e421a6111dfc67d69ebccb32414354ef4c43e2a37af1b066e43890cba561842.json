@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursively embedding, clustering, and summarizing chunks of text\" to construct a tree structure [raptor \u00a7I ANALYSIS OF DIFFERENT LAYERS ON RAPTOR\u2019S PERFORMANCE]. It is designed to integrate information across lengthy documents at different levels of abstraction and achieves state-of-the-art results on question-answering tasks involving complex, multi-step reasoning [raptor \u00a7I ANALYSIS OF DIFFERENT LAYERS ON RAPTOR\u2019S PERFORMANCE]. The authors hypothesize that upper nodes in the tree play a crucial role in handling thematic or multi-hop queries requiring a broader understanding of the text [raptor \u00a74 EXPERIMENTS].\n*   **MultiHop-RAG**: This paper is cited as a benchmark for \"retrieval-augmented generation for multi-hop queries\" [graphrag \u00a7References].\n*   **HotpotQA**: This dataset is described as being for \"diverse, explainable multi-hop question answering\" [rag_survey \u00a7REFERENCES].\n*   **MuSiQue**: This paper focuses on \"Multihop questions via single-hop question composition\" [rag_survey \u00a7REFERENCES].\n*   **CAIRE-COVID**: This system is described as a \"question answering and query-focused multi-document summarization system\" [graphrag \u00a7References].\n*   **GraphRAG**: This paper addresses \"Query-Focused Summarization\" using a graph-based approach, which is relevant to global summarization and multi-document reasoning [graphrag \u00a7References].\n*   **IRCoT**: This method uses chain-of-thought to guide the retrieval process and refines it with obtained results, addressing iterative retrieval [rag_survey \u00a7\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG but fails to mention 'Lost in the Middle', which is explicitly listed in the reference answer as a key paper addressing long context challenges.\"\n}",
+  "usage": {
+    "eval_count": 57,
+    "prompt_eval_count": 636,
+    "total_duration": 1291535192
+  }
+}

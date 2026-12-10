@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Software engineers are increasingly adding semantic search capabilities to applications using a strategy known as Retrieval Augmented Generation (RAG). A RAG system involves finding documents that semantically match a query and then passing the documents to a large language model (LLM) such as ChatGPT to extract the right answer using an LLM. RAG systems aim to: a) reduce the problem of hallucinated responses from LLMs, b) link sources/references to generated responses, and c) remove the need for annotating documents with meta-data. However, RAG systems suffer from limitations inherent to information retrieval systems and from reliance on LLMs. In this paper, we present an experience report on the failure points of RAG systems from three case studies from separate domains: research, education, and biomedical. We share the lessons learned and present 7 failure points to consider when designing a RAG system. The two key takeaways arising from our work are: 1) validation of a RAG system is only feasible during operation, and 2) the robustness of a RAG system evolves rather than designed in at the start. We conclude with a list of potential research directions on RAG systems for the so\n\nSection: **Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **6.2 RAG vs Finetuning**\n\nChunk:\nSeven Failure Points When Engineering a Retrieval Augmented Generation System \u2014 **Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **6.2 RAG vs Finetuning**\n\nLLMs are great world models due to the amount of training data, and finetuning tasks applied on the model before it\u2019s released. However, these models are general-purpose models (may not know the very specifics of your domain) and also not up to date (there is a cutoff date on their knowledge). Fine-tuning and RAG offer two potential customisation pathways, each with distinct tradeoffs. Finetuning requires curating internal datasets to adapt and train the LLM on. However, all your data are baked into the model and you need to \n\n\n\n<!-- page 5 -->\nSeven Failure Points When Engineering a Retrieval Augmented Generation System \n\nCAIN 2024, April 2024, Lisbon, Portugal \n\n|**FP**|**Lesson**|**Description**|**Case Studie**s|\n|---|---|---|---|\n|FP4|Larger context get better results (Context refers to a<br>particular setting or situation in which the content<br>occurs)|A larger context enabled more accurate responses<br>(8K vs 4K). Contrary to prior work with GPT-3.5 [13]|AI Tutor|\n|FP1|Semantic caching drives cost and latency down|RAG systems struggle with concurrent users due to<br>rate limits and the cost of LLMs. Prepopulate the<br>semantic cache with frequently asked questions [1].|AI Tutor|\n|FP5-7|Jailbreaks bypass the RAG system and hit the safety<br>training.|Research suggests fine-tuning LLMs reverses safety<br>training [11], test all fine-tuned LLMs for RAG sys-<br>tem.|AI Tutor|\n|FP2, FP4|Adding meta-data improves retrieval.|Adding the file name and chunk number into the<br>retrieved context helped the reader extract the re-<br>quired information. Useful for chat dialogue.|AI Tutor|\n|FP2, FP4-7|Open source embedding models perform better for<br>small text.|Opensource sentence embedding models performed<br>as well as closed source alternatives on small text.|BioASQ, AI Tutor|\n|FP2-7|RAG systems require continuous calibration.|RAG systems receive unknown input at runtime<br>requiring constant monitoring.|AI Tutor, BioASQ|\n|FP1, FP2|Implement a RAG pipeline for configuration.|A RAG system requires calibrating chunk size,<br>embedding strategy\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section compares the tradeoffs between fine-tuning and Retrieval Augmented Generation (RAG) as strategies for customizing large language models for specific domains. It highlights that while fine-tuning bakes data into the model, RAG offers a distinct pathway for adaptation, setting the stage for a detailed table of failure points and lessons learned from case studies in AI tutoring and biomedical research.",
+  "usage": {
+    "eval_count": 79,
+    "prompt_eval_count": 923,
+    "total_duration": 2242637053
+  }
+}

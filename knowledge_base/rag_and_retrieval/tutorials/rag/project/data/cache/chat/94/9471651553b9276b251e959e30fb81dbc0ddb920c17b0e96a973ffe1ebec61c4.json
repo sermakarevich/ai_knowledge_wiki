@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS > 4.1 CONTRIBUTION OF THE TREE STRUCTURE\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS > 4.1 CONTRIBUTION OF THE TREE STRUCTURE\n0)|39_._5|35_._3|\n|DPR and DeBERTaV3-large (Pang et al.,2022)|55_._4|46_._1|\n|CoLISA (DeBERTaV3-large) (Dong et al.,2023a)|62_._3|54_._7|\n|**RAPTOR + GPT-4**|**82.6**|**76.2**|\n\n\n\nTable 8: Performance of RAPTOR when querying different tree layers for Story 1 from the QuALITY dataset. Columns represent different starting points (highest layer) and rows represent different numbers of layers queried. \n\n|**Layers Queried / Start Layer**|**Layer 0 (Leaf Nodes)**|**Layer 1**|**Layer 2**|\n|---|---|---|---|\n|1 layer|57.9|57.8|57.9|\n|2 layers|-|52.6|63.15|\n|3 layers|-|-|**73.68**|\n\n\n\nWe validated this hypothesis both quantitatively and qualitatively. We present qualitative analysis in appendix G. To quantitatively understand the contribution of the upper-level nodes, we used stories from the QuALITY dataset. The RAPTOR tree is built for each of these stories, as described in Section 3. However, during retrieval, we limit the search to different subsets of layers. For example, we exclusively retrieve from the leaf nodes and each upper layer, as well as from different contiguous subsets of the layers. We show findings specific to one story in Table 8, revealing that a full-tree search, utilizing all layers, outperformed retrieval strategies that focused only on specific layers. \n\nThese findings highlight the importance of the full tree structure in RAPTOR. By providing both the original text and higher-level summaries for retrieval, RAPTOR can effectively handle a wider range of questions, from higher-order thematic queries to detail-oriented questions. Detailed results for additional stories and an ablation study on layer contributions can be found in Appendix I. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents quantitative ablation results demonstrating that RAPTOR's full tree structure, which integrates leaf nodes with higher-level summaries, outperforms retrieval strategies limited to specific layers. The data specifically examines performance on the QuALITY dataset to validate the contribution of multi-layer abstraction to complex question-answering tasks.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 819,
+    "total_duration": 1702858649
+  }
+}

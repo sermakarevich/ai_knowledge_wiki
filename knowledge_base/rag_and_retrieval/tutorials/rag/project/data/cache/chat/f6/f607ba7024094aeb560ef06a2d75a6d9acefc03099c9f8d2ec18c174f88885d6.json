@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.1 TRAINING THE CRITIC MODEL\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.1 TRAINING THE CRITIC MODEL\n\n**Data collection for critic model.** Manual annotation of reflection tokens for each segment is expensive (Wu et al., 2023). A state-of-the-art LLM like GPT-4 (OpenAI, 2023) can be effectively \n\n> 4We follow Liu et al. (2023a) in using a \u201cperceived\u201d utility value that is independent of retrieved passages. \n\n4 \n\n\n\n<!-- page 5 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\nInput:  Write an essay of your best summer vacation Input:  How did US states get their names?<br>Output:  My best summer vacation was a magical escape  Output:  1 of 50 states names come from persons. For instance, Louisiana was named in honor<br>to the coastal town of Santorini. The azure waters,  of King Louis XIV of France and Georgia was named after King George II.<br>charming white-washed building are unforgettable.<br>Critic LM Retriever<br>Augmented Output:                      No Retrieval My best summer  Augmented Output:                 Retrieve <p>Of the fifty states, eleven are named after an individual person</p>.<br>vacation was a magical escape to the coastal town of  Relevant             11 of 50 states\u2019 names come from person.  Supported Retrieve <p>LOUISIANA: Named in<br>Santorini.                     The azure waters, charming white-No Retrieval honor of Louis XIV of France.</p>.   Relevant For instance, Louisiana was named after King Louis XIV, and<br>washed building are unforgettable experience . Util: 5 Georgia was named after King George II.  Partially Util: 5<br><!-- End of picture text -->\n\nFigure 2: SELF-RAG training examples. The left example does not require retrieval while the right one requires retrieval; thus, passages are inserted. More examples are in Appendix Table 4. \n\nused to generate such feedback (Liu et al., 2023b). However, depending on such proprietary LMs can raise API costs and diminish reproducibility (Chen et al., 2023). We create supervised data by prompting GPT-4 to generate reflection tokens and then distill their knowledge into an in-house _C_ . For each group of reflection tokens, we randomly sample instances from the original training data: _{X_<sup>_sample_</sup> _, Y_<sup>_sample_</sup> _} \u223c\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces Self-RAG, a framework that trains a single language model to adaptively retrieve passages and self-reflect on its own generations using special reflection tokens. This section details the training process for the critic model, explaining how supervised data is created by prompting GPT-4 to generate reflection tokens, which are then distilled into an in-house model to avoid reliance on proprietary APIs.",
+  "usage": {
+    "eval_count": 78,
+    "prompt_eval_count": 973,
+    "total_duration": 1545208484
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[dpr]\n9|84.4|82.3|**94.1**|78.6|\n\n\n\nTable 2: Top-20 & Top-100 retrieval accuracy on test sets, measured as the percentage of top 20/100 retrieved passages that contain the answer.\n\n[dpr]\nwith 3-5 points loss from the best performing fine-tuned model in top-20 retrieval accuracy (69.\n\n[crag]\n5 Accuracy of the Retrieval Evaluator** \n\nThe quality of the retrieval evaluator significantly determined the performance of the entire system.\n\n[rag]\nAs shown in Table 6, learned retrieval improves results for all tasks. \n\nWe compare RAG\u2019s dense retriever to a word overlap-based BM25 retriever [53]. Here, we replace RAG\u2019s retriever with a fixed BM25 system, and use BM25 retrieval scores as logits when calculating _p_ ( _z|x_ ). Table 6 shows the results. For FEVER, BM25 performs best, perhaps since FEVER claims are heavily entity-centric and thus well-suited for word overlap-based retrieval. Differentiable retrieval improves results on all other tasks, especially for Open-Domain QA, where it is crucial. \n\n**Index hot-swapping** An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time. Parametric-only models like T5 or BART need further training to update their behavior as the world changes. To demonstrate, we build an index using the DrQA [5] Wikipedia dump from December 2016 and compare outputs from RAG using this index to the newer index from our main results (December 2018). We prepare a list of 82 world leaders who had changed \n\n7 \n\n\n\n<!-- page 8 -->\nTable 4: Human assessments for the Jeopardy Table 5: Ratio of distinct to total tri-grams for Question Generation Task. generation tasks. \n\n||Factuality|Specificity||MSMARCO|Jeopardy QGen|\n|---|---|---|---|---|---|\n|BART better<br>RAG better|7.1%<br>**42.7%**|16.8%<br>**37.4%**|Gold<br>BART|89.6%<br>707%|90.0%<br>324%|\n|Both good<br>Bth|11.7%<br>177%|11.8%<br>69%|RAG-Token|.<br>77.8%|.<br>46.8%|\n|o poor|.|.|RAGS|835%|538%|\n|No majority|20.8%|20.1%|-eq.|.|.|\n\n[dpr]\nTable 2: Top-20 & Top-100 retrieval accuracy on test sets,\n\nQuestion: How do the retrieval accuracy metrics reported in the 2023-2024 papers within this corpus compare to the top-performing systems on the 2026 Industry RAG Leaderboard?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 747,
+    "total_duration": 870351220
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\nReference answer: Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\nModel's answer: Based on the provided excerpts, the GraphRAG approach differs from the Dense Passage Retrieval (DPR) approach in the initial processing of text chunks as follows:\n\n*   **GraphRAG:** Uses an LLM to build a graph index in two stages. First, it derives an **entity knowledge graph** from the source documents. Second, it pregenerates **community summaries** for groups of closely related entities [graphrag \u00a7Abstract]. This process involves generating a graph index from the source data and applying graph-based community detection to create a thematic partitioning of the data [graphrag \u00a72.1].\n*   **DPR:** The excerpts describe DPR as a bi-encoder architecture that calculates the top-k documents with the highest prior probability using a Maximum Inner Product Search (MIPS) problem [rag \u00a72.2]. In the context of RAPTOR (which compares against DPR), DPR is described as a method that retrieves information, but unlike RAPTOR\u2019s tree-based retrieval which chooses nodes from different layers, DPR is implied to rely on standard chunking and encoding approaches that may not capture the complete semantic depth or hierarchical structure as effectively for thematic, multi-hop questions [raptor \u00a73 Methods]. The RAPTOR paper notes that standard retrieval components (like DPR) predominantly rely on chunking corpora and encoding with BERT-based retrievers, which may lack important context compared to recursive summarization or tree-based structures [raptor \u00a72 Related Work].\n\nIn summary, GraphRAG initially processes text by extracting entities and building a knowledge graph with community summaries, whereas DPR (as a baseline retrieval method) relies on encoding chunks (typically via BERT-based bi-encoders) to find semantically similar records without the explicit graph-based entity extraction and community summarization steps described for GraphRAG.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Graph RAG extracts entities to build a graph, but it fails to mention that DPR uses the chunks directly as positive/negative examples for training a retrieval model based on similarity functions, instead describing DPR's inference mechanism and comparing it to RAPTOR.\"\n}",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 558,
+    "total_duration": 14725062819
+  }
+}

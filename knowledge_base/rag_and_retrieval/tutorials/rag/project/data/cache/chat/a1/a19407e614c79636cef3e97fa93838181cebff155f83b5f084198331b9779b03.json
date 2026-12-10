@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: ## Papers Proposing Structural or Iterative Alternatives to Flat Top-K Chunk Retrieval\n\n### Hierarchical Tree Structures\n\n- **RAPTOR** itself proposes a tree-organized retrieval architecture built on recursive abstractive summarization, where text is clustered into a tree and summaries are stored at internal nodes, enabling retrieval at multiple levels of granularity [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 2 RELATED WORK].\n\n- **Dense Hierarchical Retrieval (DHR)** and **Hybrid Hierarchical Retrieval (HHR)** (Liu et al., 2021; Arivazhagan et al., 2023) are cited as combining document- and passage-level retrievals to improve accuracy over flat chunk retrieval [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 2 RELATED WORK].\n\n- **LlamaIndex** (Liu, 2022) is noted for summarizing adjacent text chunks while \"retaining intermediate nodes thus storing varying levels of detail,\" a hierarchical alternative to flat chunking [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 2 RELATED WORK].\n\n- **Wu et al. (2021)** employ recursive-abstractive summarization with task decomposition, summarizing smaller chunks and integrating them into larger-section summaries [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 2 RELATED WORK].\n\n- The **RAG Survey** describes a \"Hierarchical index structure\" in which \"files are arranged in parent-child relationships, with chunks linked to them. Data summaries are stored at each node, aiding in the swift traversal of data\" [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > B. Indexing Optimization].\n\n### Knowledge Graph\u2013Based Indexing\n\n- **GraphRAG** (\"From Local to Global: A GraphRAG Approach to Query-Focused Summarization\") proposes a graph-based retrieval and summarization pipeline, as indicated by its title and its references to knowledge-graph construction (Kim et al., 2016) and LangChain graph structures [graphrag \u00a7From Local to Global: A GraphRAG Approach to Query-Focused Summarization > References].\n\n- The **RAG Survey** discusses a \"Knowledge Graph index\" that \"delineates the connections between different concepts and entities,\" and specifically cites **KGP [91]**, which \"proposed a method of building an index between multiple documents using KG\" with nodes representing paragraphs/structures and edges indicating semantic or structural relationships [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > B. Indexing Optimization].\n\n### Iterative / Multi-Step Retrieval Loops\n\n- The **RAG Survey** notes that \"recursive splits and sliding window methods\" enable \"layered retrieval by merging globally related information across multiple retrieval processes [89],\" an iterative alternative to a single flat top-k pass [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > A. Retrieval Source].\n\n- **RAPTOR's** recursive summarization and tree traversal inherently form an iterative, multi-level retrieval loop rather than a one-shot flat search [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 2 RELATED WORK].\n\n- The **RAG Survey** also describes **Multi-Query** expansion, where a single query is decomposed into multiple parallel queries to enrich retrieval context, functioning as a lightweight iterative refinement [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > C. Query Optimization].\n\nIn summary, the corpus identifies **RAPTOR**, **GraphRAG**, **DHR/HHR**, **LlamaIndex**, **Wu et al. (2021)**, **KGP**, and the general **RAG Survey** taxonomy as the works that explicitly propose hierarchical, graph-based, or iterative alternatives to standard flat top-k chunk retrieval.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG but fails to mention Self-RAG, which is explicitly listed in the reference answer as a key paper proposing iterative/self-reflective alternatives.\"\n}",
+  "usage": {
+    "eval_count": 58,
+    "prompt_eval_count": 1128,
+    "total_duration": 1413261557
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach and the Dense Passage Retrieval (DPR) approach differ in their initial processing of text chunks as follows:\n\n**GraphRAG**\n*   **Chunking:** Source documents are split into text chunks, with the chunk size being a fundamental design decision that balances cost (fewer LLM calls) against recall of information appearing early in the chunk [graphrag \u00a73.1.1].\n*   **Extraction:** The LLM is prompted to extract instances of important **entities** and the **relationships** between them from each chunk, along with generating short descriptions for these entities and relationships [graphrag \u00a73.1.2].\n*   **Goal:** This process builds a **knowledge graph** index (nodes for entities, edges for relationships) rather than just retrieving raw text segments [graphrag \u00a7Abstract; graphrag \u00a73.1.2].\n\n**Dense Passage Retrieval (DPR)**\n*   **Chunking/Segmentation:** DPR relies on standard approaches of **chunking corpora** and encoding them with BERT-based retrievers [raptor \u00a72 Related Work].\n*   **Retrieval Mechanism:** It uses dense vector embeddings to retrieve passages that are semantically similar to the query, typically returning a set number of records (passages) that fit into the context window [rag_survey \u00a7C. Query Optimization; dpr \u00a74 Experimental Setup].\n*   **Goal:** The focus is on retrieving specific, relevant **passages** or records based on semantic similarity to the query, rather than extracting structured entities and relationships to form a graph [rag_survey \u00a7C. Query Optimization; dpr \u00a75 Experiments].\n\nIn summary, GraphRAG processes chunks to extract structured **entities and relationships** to build a graph index, whereas DPR processes chunks (passages",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG splits source documents into text chunks.\",\n    \"In GraphRAG, chunk size is a fundamental design decision.\",\n    \"GraphRAG chunk size balances cost against recall of information.\",\n    \"Fewer LLM calls reduce cost in GraphRAG.\",\n    \"GraphRAG uses an LLM to extract instances of important entities from text chunks.\",\n    \"GraphRAG uses an LLM to extract relationships between entities from text chunks.\",\n    \"GraphRAG generates short descriptions for extracted entities.\",\n    \"GraphRAG generates short descriptions for extracted relationships.\",\n    \"GraphRAG builds a knowledge graph index.\",\n    \"In the GraphRAG knowledge graph, nodes represent entities.\",\n    \"In the GraphRAG knowledge graph, edges represent relationships.\",\n    \"GraphRAG does not just retrieve raw text segments.\",\n    \"DPR relies on standard approaches of chunking corpora.\",\n    \"DPR encodes chunks with BERT-based retrievers.\",\n    \"DPR uses dense vector embeddings for retrieval.\",\n    \"DPR retrieves passages semantically similar to the query.\",\n    \"DPR typically returns a set number of records.\",\n    \"DPR returns records that fit into the context window.\",\n    \"DPR focuses on retrieving specific, relevant passages.\",\n    \"DPR focuses on retrieving records based on semantic similarity to the query.\",\n    \"DPR does not extract structured entities and relationships to form a graph.\",\n    \"GraphRAG processes chunks to extract structured entities and relationships.\",\n    \"GraphRAG uses extracted entities and relationships to build a graph index.\",\n    \"DPR processes chunks as passages.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 365,
+    "prompt_eval_count": 422,
+    "total_duration": 28735770939
+  }
+}

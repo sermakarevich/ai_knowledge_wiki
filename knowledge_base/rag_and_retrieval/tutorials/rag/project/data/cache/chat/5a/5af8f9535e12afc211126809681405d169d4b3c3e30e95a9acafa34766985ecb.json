@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: ## Papers Focusing on Evaluating/Benchmarking RAG Systems\n\n### 1. **rag_survey** \u2013 *Retrieval-Augmented Generation for Large Language Models: A Survey*\n\nThis survey dedicates an entire chapter (Section VI: \"Task and Evaluation\") to RAG assessment. Its specific methodologies include:\n\n- **Evaluation Aspects (Section C):** It organizes evaluation into seven dimensions\u2014Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness\u2014and maps traditional metrics (Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, ROUGE/ROUGE-L) to each aspect in Table III [rag_survey \u00a7C. Evaluation Aspects].\n\n- **Evaluation Benchmarks and Tools (Section D):** It identifies prominent benchmarks such as **RGB, RECALL, and CRUD** [167]\u2013[169] that \"focus on appraising the essential abilities of RAG models,\" and state-of-the-art automated tools like **RAGAS [164], ARES [165], and TruLens** that \"employ LLMs to adjudicate the quality scores\" [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\n- **Evaluation Targets (Section B):** It notes that QA evaluations rely on EM and F1 scores, fact-checking on Accuracy, and answer quality on BLEU/ROUGE, and references tools like **RALLE** for automatic evaluation [rag_survey \u00a7B. Evaluation Target].\n\n- The authors explicitly caution that these metrics \"are traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects,\" and acknowledge that \"custom metrics tailored to the nuances of RAG models\u2026have also been developed in some evaluation studies\" [rag_survey \u00a7C. Evaluation Aspects].\n\n### 2. **seven_failure_points** \u2013 *Seven Failure Points When Engineering a Retrieval Augmented Generation System*\n\nThis paper approaches evaluation from a **software-engineering perspective**, particularly in Section 6.3 (\"Testing and Monitoring RAG systems\"):\n\n- It highlights that \"software engineering best practices are still emerging for RAG systems\" and that \"software testing and test case generation are one of the areas for refinement\" [seven_failure_points \u00a76.3].\n- It notes that \"RAG systems require questions and answers that are application specific, often unavailable when indexing unstructured documents,\" and points to emerging work on \"using LLMs for generating questions from multiple documents [4]\" [seven_failure_points \u00a76.3].\n- It identifies **G-Evals [14]** as a promising offline evaluation technique, while noting it is \"premised on having access to labelled question and answer pairs\" [seven_failure_points \u00a76.2, Table 2].\n- It proposes incorporating \"ideas from self-adaptive systems to support monitoring and adapting RAG systems\" [seven_failure_points \u00a76.3].\n- It emphasizes that \"testing performance characteristics are only possible at runtime\" and that LLM-based systems introduce \"latency concerns\" and shifting \"performance characteristics\u2026with each new release\" [seven_failure_points \u00a76.3].\n\n### Summary\n\nThe **rag_survey** paper provides the most comprehensive catalog of evaluation methodologies (metrics, benchmarks, and automated LLM-as-judge tools), while the **seven_failure_points** paper focuses on the practical software-engineering challenges of testing, monitoring, and generating test data for RAG systems in production. Neither paper proposes a single novel evaluation methodology; rather, the survey synthesizes existing approaches and the engineering paper identifies gaps and open problems in applying them.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies 'Seven Failure Points' but fails to mention the primary paper 'Ragas' (2309.15217) as a distinct entry, instead only citing it as a tool within a survey, thus missing the specific contribution highlighted in the reference.\"\n}",
+  "usage": {
+    "eval_count": 78,
+    "prompt_eval_count": 1036,
+    "total_duration": 1700292831
+  }
+}

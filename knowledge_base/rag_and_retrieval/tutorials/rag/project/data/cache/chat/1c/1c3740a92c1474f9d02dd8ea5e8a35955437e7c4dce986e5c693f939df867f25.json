@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **1 Introduction**]\n1) This paper studies the scenarios where the retriever returns inaccurate results and, to the best of our knowledge, makes the first attempt to design corrective strategies for RAG to improve its robustness. 2) A plug-and-play method named CRAG is proposed to improve the ability of automatic self-correction and efficient utilization of retrieved documents.\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **2 Background** > **2.2 Using Knowledge Graphs with LLMs and RAG**]\nOther techniques (Wang et al., 2023b) use the knowledge graph to enhance retrieval, where at query time an LLM-based agent dynamically traverses a graph with nodes representing document elements (e.g., passages, tables) and edges encoding lexical and semantical similarity or structural relationships.\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.2 Out-of-Domain Retrieval Quality**]\nWe introduced ColBERTv2, a retriever that advances the quality and space efficiency of multivector representations. We hypothesized that cluster centroids capture context-aware semantics of the token-level representations and proposed a residual representation that leverages these patterns to dramatically reduce the footprint of multi-vector systems _off-the-shelf_ . We then explored improved supervision for multi-vector retrieval and found that their quality improves considerably upon distillation from a cross-encoder system.\n\n[rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _C. Query Optimization_]\n_Query Rewrite_ .The original queries are not always optimal for LLM retrieval, especially in real-world scenarios. Therefore, we can prompt LLM to rewrite the queries. In addition to using LLM for query rewriting, specialized smaller language models, such as RRR (Rewrite-retrieve-read) [7]. The implementation of the query rewrite method in the Taobao, known as BEQUE [9] has notably enhanced recall effectiveness for long-tail queries, resulting in a rise in GMV. \nAnother query transformation method is to use prompt engineering to let LLM generate a query based on the original query for subsequent retrieval. HyDE [11] construct hypothetical documents (assumed answers to the original query). It focuses on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. Using the Step-back Prompting method [10], the original query is abstracted to generate a high-level concept question (step-back question). In the RAG system, both the step-back question and the original query are used for retrieval, and both the results are utilized\n\nQuestion: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step:\n\n*   **ColBERTv2**: This paper proposes a retriever that advances the quality and space efficiency of multivector representations. It introduces a residual representation to reduce the footprint of multi-vector systems and explores improved supervision for multi-vector retrieval through distillation from a cross-encoder system [colbertv2 \u00a75.2].\n*   **GraphRAG**: This paper describes techniques that use knowledge graphs to enhance retrieval, where an LLM-based agent dynamically traverses a graph with nodes representing document elements and edges encoding similarity or structural relationships [graphrag \u00a72.2].\n*   **RAG Survey**: This survey outlines query optimization methods that directly impact the retrieval step, such as query rewriting (using LLMs or specialized models like RRR), HyDE (constructing hypothetical documents to focus on answer-to-answer embedding similarity), and Step-back Prompting (abstracting the query to a high-level concept for retrieval) [rag_survey \u00a7C].\n\nThe paper **CRAG** focuses on corrective strategies for RAG when the retriever returns inaccurate results, but the excerpt describes it as a method to improve \"automatic self-correction and efficient utilization of retrieved documents\" rather than explicitly detailing a new mechanism for the retrieval process itself [crag \u00a71].",
+  "usage": {
+    "eval_count": 277,
+    "prompt_eval_count": 667,
+    "total_duration": 3142978852
+  }
+}

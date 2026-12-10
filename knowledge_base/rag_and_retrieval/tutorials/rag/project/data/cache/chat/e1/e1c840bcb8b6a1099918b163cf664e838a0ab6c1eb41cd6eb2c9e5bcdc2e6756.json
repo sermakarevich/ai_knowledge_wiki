@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which specific retrieval system, fine-tuned on MS-MARCO, was used in the case study with Open-Domain QA?\nReference answer: Contriever\nModel's answer: Based on the provided excerpts, the specific retrieval system fine-tuned on MS-MARCO (referred to as MS MARCO Passage Ranking) and evaluated in the context of Open-Domain QA (specifically Wikipedia Open QA) is **ColBERTv2**.\n\nThe excerpts state that \"ColBERTv2... When trained on MS MARCO Passage Ranking... we evaluate the MS MARCO-trained ColBERTv2... on retrieval for open-domain question answering\" [colbertv2 \u00a71 Introduction] and [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality]. Additionally, **DPR** is mentioned as a baseline in the RAG paper's results table for Open-Domain QA, and the DPR paper itself describes its training on question-passage pairs, though the ColBERTv2 paper explicitly links its MS-MARCO training to the Open-Domain QA evaluation in the context of the case study/evaluation described [rag \u00a74.1 Open-domain Question Answering] [dpr \u00a71 Introduction]. However, ColBERTv2 is the one explicitly described as being \"trained on MS MARCO Passage Ranking\" and then evaluated on \"Wikipedia Open QA\" in the provided text [colbertv2 \u00a71 Introduction] [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n\nAnswer: **ColBERTv2** [colbertv2 \u00a71 Introduction] [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality]\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model answered ColBERTv2, which contradicts the reference answer of Contriever.\"\n}",
+  "usage": {
+    "eval_count": 37,
+    "prompt_eval_count": 433,
+    "total_duration": 978235055
+  }
+}

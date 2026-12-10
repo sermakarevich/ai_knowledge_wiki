@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **D Joint Training of Retriever and Reader**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **D Joint Training of Retriever and Reader**\n\nWe fix the passage encoder in our joint-training scheme while allowing only the question encoder to receive backpropagation signal from the combined (retriever + reader) loss function. This allows us to leverage the HNSW-based FAISS index for efficient low-latency retrieving, without reindexing the passages during model updates. Our loss function largely follows ORQA\u2019s approach, which uses log probabilities of positive passages selected from the retriever model, and correct spans and passages selected from the reader model. Since the passage encoder is fixed, we could use larger amount of retrieved passages when calculating the retriever loss. Specifically, we get top 100 passages for each question in a mini-batch and use the method similar to in-batch negative training: all retrieved passages\u2019 vectors participate in the loss calculation for _all_ questions in a batch. Our training batch size is set to 16, which effectively gives 1,600 passages per question to calculate retriever loss. The reader still uses 24 passages per question, which are selected \n\n\n\n<!-- page 13 -->\n|**Question**|**Passage received by BM25**|**Passage retrieved by DPR**|\n|---|---|---|\n|What is the body of water<br>between England and Ireland?|Title:British Cycling<br>...**England** is not recognised as a region by the UCI, and<br>there is no English cycling team outside the Commonwealth<br>Games. For those occasions, British Cycling selects and sup-<br>ports the **England** team. Cycling is represented on the Isle<br>of Man by the Isle of Man Cycling Association. Cycling in<br>Northern **Ireland** is organised under Cycling Ulster, part of<br>the all-Ireland governing**body**Cycling**Ireland**. Until 2006,<br>a rival governing**body**existed, . . .|Title: Irish Sea<br>. . . Annual traffic between Great Britain and**Ireland**amounts<br>to over 12 million passengers and of traded goods. **The Irish**<br>**Sea** is connected to the North Atlantic at both its northern<br>and southern ends. To the north, the connection is through<br>the North Channel between Scotland and Northern **Ireland**<br>and the Malin Sea. The southern end is linked to the Atlantic<br>through the St George\u2019s Channel between Ireland and Pem-<br>brokeshire, and the Celtic Sea.\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section describes the joint training methodology for the Dense Passage Retrieval (DPR) model, specifically detailing how the passage encoder is frozen to maintain a static FAISS index while the question encoder is updated using a combined retriever and reader loss. The accompanying table illustrates the practical advantage of this dense retrieval approach by contrasting a relevant passage retrieved by DPR against an irrelevant one returned by the BM25 baseline for the same query.",
+  "usage": {
+    "eval_count": 86,
+    "prompt_eval_count": 822,
+    "total_duration": 2236034281
+  }
+}

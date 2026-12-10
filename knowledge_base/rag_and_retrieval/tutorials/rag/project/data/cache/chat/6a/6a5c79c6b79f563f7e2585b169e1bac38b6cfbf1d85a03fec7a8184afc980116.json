@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: 1 # Retrieval-Augmented Generation for Large Language Models: A Survey Yunfan Gao<sup>a</sup> , Yun Xiong<sup>b</sup> , Xinyu Gao<sup>b</sup> , Kangxiang Jia<sup>b</sup> , Jinliu Pan<sup>b</sup> , Yuxi Bi<sup>c</sup> , Yi Dai<sup>a</sup> , Jiawei Sun<sup>a</sup> , Meng Wang<sup>c</sup> , and Haofen Wang<sup>a,c</sup> > aShanghai Research Institute for Intelligent Autonomous Systems, Tongji University > bShanghai Key Laboratory of Data Science, School of Computer Science, Fudan University > cCollege of Design and Innovation, Tongji University **_Abstract_ \u2014Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domainspecific information. RAG synergistically merges LLMs\u2019 intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive revi\n\nSection: Retrieval-Augmented Generation for Large Language Models: A Survey > IV. GENERATION\n\nChunk:\nRetrieval-Augmented Generation for Large Language Models: A Survey \u2014 Retrieval-Augmented Generation for Large Language Models: A Survey > IV. GENERATION\n\nAfter retrieval, it is not a good practice to directly input all the retrieved information to the LLM for answering questions. Following will introduce adjustments from two perspectives: adjusting the retrieved content and adjusting the LLM. \n\nIn this paradigm, SLMs serve as filters, while LLMs function as reordering agents. The research shows that instructing LLMs to rearrange challenging samples identified by SLMs leads to significant improvements in various Information Extraction (IE) tasks. Another straightforward and effective approach involves having the LLM evaluate the retrieved content before generating the final answer. This allows the LLM to filter out documents with poor relevance through LLM critique. For instance, in Chatlaw [104], the LLM is prompted to self-suggestion on the referenced legal provisions to assess their relevance. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section of the survey discusses the generation phase of Retrieval-Augmented Generation, specifically focusing on methods to adjust retrieved content before it is processed by the LLM. It highlights strategies where smaller language models act as filters and larger models serve as reordering agents or evaluators to improve the relevance of the input.",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 576,
+    "total_duration": 1937856377
+  }
+}

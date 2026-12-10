@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [crag] The findings indicate that the self-correction mechanism incurs only modest computational overhead while significantly enhancing performance, thereby validating its lightweight nature. While we primarily proposed to improve the RAG framework from a corrective perspective and CRAG can be seamlessly coupled with various RAG-based approaches, fine-tuning an external retrieval evaluator is inevitable. How to eliminate this external evaluator and equip LLMs with better retrieval evaluation capabilities will be our future work.\n\n[1] [crag] Table 6: computational overhead assessment of RAG, CRAG, Self-CRAG, and Self-RAG about FLOPs per token on GPUs and executing time per instance. The upper bound of Self-CRAG is lower because only three passages are provided as input (correct, incorrect and ambiguous content). All the data in the table only represents a rough estimate of the generation phase, the retrieval and data-processing stages are not included.\nTo illustrate that our self-correction mechanism serves as a lightweight, plug-and-play solution for various RAG-based frameworks, we measured the computational overhead. FLOPs prediction formulas in Narayanan et al. (2021) were employed, with the results presented in Table 6 which shows the predicted FLOPs per token on GPUs. Due to the adaptive nature of Self-RAG, which varies its generation strategies based on input, the computational overhead cannot be precisely determined. Therefore, we present an estimated range instead. Additionally, we conducted the experiments on PopQA to assess the average execution time per instance in practice, as detailed in Table\n\nClaims:\n- The provided documents do not contain information about RAPTOR.\n- The provided documents do not contain information about RAPTOR's retrieval strategies.\n- The provided documents do not provide a comparison between CRAG's overhead and RAPTOR's.\n- The provided excerpts discuss the computational overhead of CRAG.\n- The provided excerpts discuss the computational overhead of Self-CRAG.\n- The provided excerpts discuss the computational overhead of Self-RAG.\n- The provided excerpts mention a limitation regarding the external evaluator.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain information about RAPTOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided documents do not contain information about RAPTOR's retrieval strategies.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided documents do not provide a comparison between CRAG's overhead and RAPTOR's.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts discuss the computational overhead of CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts discuss the computational overhead of Self-CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts discuss the computational overhead of Self-RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts mention a limitation regarding the external evaluator.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 229,
+    "prompt_eval_count": 468,
+    "total_duration": 2030902307
+  }
+}

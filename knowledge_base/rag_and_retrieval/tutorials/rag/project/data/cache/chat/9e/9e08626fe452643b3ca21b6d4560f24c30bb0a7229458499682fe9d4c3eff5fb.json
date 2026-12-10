@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **G Parameters**]\n trainable parameters. The T5 model with the closest number of parameters to our models is T5-large (770M parameters), which achieves a score of 28.9 EM on Natural Questions [52], substantially below the 44.5 that RAG-Sequence achieves, indicating that hybrid parametric/nonparametric models require far fewer trainable parameters for strong open-domain QA performance. The non-parametric memory index does not consist of trainable parameters, but does consists of 21M 728 dimensional vectors, consisting of 15.3B values. These can be easily be stored at 8-bit floating point precision to manage memory and disk footprints. \n\n### **H Retrieval Collapse** \n\nIn preliminary experiments, we observed that for some tasks such as story generation [11], the retrieval component\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **G Parameters**]\n/nonparametric models require far fewer trainable parameters for strong open-domain QA performance. The non-parametric memory index does not consist of trainable parameters, but does consists of 21M 728 dimensional vectors, consisting of 15.3B values. These can be easily be stored at 8-bit floating point precision to manage memory and disk footprints. \n\n### **H Retrieval Collapse** \n\nIn preliminary experiments, we observed that for some tasks such as story generation [11], the retrieval component would \u201ccollapse\u201d and learn to retrieve the same documents regardless of the input. In these cases, once retrieval had collapsed, the generator would learn to ignore the documents, and the RAG model would perform equivalently to BART. The collapse could be due to a less-explicit requirement for factual\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **H Retrieval Collapse**]\n learn to ignore the documents, and the RAG model would perform equivalently to BART. The collapse could be due to a less-explicit requirement for factual knowledge in some tasks, or the longer target sequences, which could result in less informative gradients for the retriever. Perez et al. [46] also found spurious retrieval results when optimizing a retrieval component in order to improve performance on downstream tasks. \n\n### **I Number of instances per dataset** \n\nThe number of training, development and test datapoints in each of our datasets is shown in Table 7. \n\n19 \n\n\n\n\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **4 CRAG** > **4.3 Action Trigger**]\n it means that there are relevant documents in the retrieved results, and the knowledge from the retrieval results is supposed to be more reliable and accurate. However, even if a relevant document can be found, there is inevitably some noisy knowledge strips in this document. To extract the most critical knowledge strips within this document, a knowledge refinement method is further designed which will be elaborated in Section 4.4. \n\n**Incorrect** Besides, a retrieval is assumed Incorrect when the confidence scores of _all retrieved documents_ are below the lower threshold. This indicates that all retrieved documents are \n\nconsidered irrelevant, which are unhelpful for generation. Once the knowledge from the retrieval results is judged to be inaccurate, it is unwise to still get stuck in it, which is likely to result in fabricated facts.\n\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **4 CRAG** > **4.3 Action Trigger**]\n the knowledge from the retrieval results is judged to be inaccurate, it is unwise to still get stuck in it, which is likely to result in fabricated facts. Therefore, we need to seek new sources of knowledge for correction. Here, web search is introduced to search from the Internet as elaborated in Section 4.5. This corrective action helps overcome the embarrassing challenge where no reliable knowledge can be referred to. \n\n**Ambiguous** Except for the above two situations, the remaining will be assigned to an intermediate action of Ambiguous. This generally occurs when the accuracy of the retrieval is hard to distinguish and the evaluator gives an intermediate score. Since the retrieval evaluator is not confident in its judgment, both types of processed knowledge in Correct and Incorrect are combined to complement each other. Implementing such a\n\nQuestion: Which specific retrieval system, fine-tuned on MS-MARCO, was used in the case study with Open-Domain QA?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1059,
+    "total_duration": 945224452
+  }
+}

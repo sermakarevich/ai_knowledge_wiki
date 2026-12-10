@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage from the paper 'Retrieval-Augmented Generation for Large Language Models: A Survey' (arXiv 2312.10997):\n\no sub-problems, then continuously solving complex problems through retrieval and generation. (Right) Adaptive retrieval focuses on enabling the RAG system to autonomously determine whether external knowledge retrieval is necessary and when to stop retrieval and generation, often utilizing LLM-generated special tokens for control. \n\nbase for LLMs. This approach has been shown to enhance the robustness of subsequent answer generation by offering additional contextual references through multiple retrieval iterations. However, it may be affected by semantic discontinuity and the accumulation of irrelevant information. ITERRETGEN [14] employs a synergistic approach that leverages \u201cretrieval-enhanced generation\u201d alongside \u201cgenerationenhanced retrieval\u201d for tasks that necessitate the reproduction of specific information. The model harnesses the content required to address the input task as a contextual basis for retrieving pertinent knowledge, which in turn facilitates the generation of improved responses in subsequent iterations. \n\n## _B. Recursive Retrieval_ \n\nRecursive retrieval is often used in information retrieval and NLP to improve the depth and relevance of search results. The process involves iteratively refining search queries based on the results obtained from previous searches. Recursive Retrieval aims to enhance the search experience by gradually converging on the most pertinent information through a feedback loop. IRCoT [61] uses chain-of-thought to guide the retrieval process and refines the CoT with the obtained retrieval results. ToC [57] creates a clarification tree that systematically optimizes the ambiguous parts in the Query. It can be particularly useful in complex search scenarios where the user\u2019s needs are not entirely clear from the outset or where the information sought is highly specialized or nuanced. The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. \n\nTo address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive \n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106]. \n\n## _C. Adaptive Retrieval_ \n\nAdaptive retrieval methods, exemplified by Flare [24] and Self-RAG [25], refine the RAG framework by enabling LLMs to actively determine the optimal moments and content for retrieval, thus enhancing the efficiency and relevance of the information sourced. \n\nThese methods are part of a broader trend wherein LLMs employ active judgment in their operations, as seen in model agents like AutoGPT\n\nWrite ONE factoid question that is answerable using ONLY this passage, and that is specific to this paper (not a generic question about RAG in general). Give a short reference answer, and quote the exact sentence or phrase (<=300 characters, verbatim, no paraphrasing) from the passage above that supports the answer.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote": {
+            "description": "verbatim span (<=300 chars) from the passage that answers the question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"According to the survey, what specific mechanism does the ITERRETGEN model use to leverage content required to address an input task as a contextual basis for retrieving pertinent knowledge?\",\n  \"answer\": \"It employs a synergistic approach that leverages 'retrieval-enhanced generation' alongside 'generation-enhanced retrieval'.\",\n  \"quote\": \"ITERRETGEN [14] employs a synergistic approach that leverages \u201cretrieval-enhanced generation\u201d alongside \u201cgenerationenhanced retrieval\u201d for tasks that necessitate the reproduction of specific information.\"\n}",
+  "usage": {
+    "eval_count": 121,
+    "prompt_eval_count": 701,
+    "total_duration": 2175212208
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **RAG** retrieves from a static, external knowledge corpus, specifically citing **Wikipedia** as the source of factual knowledge [rag \u00a7Broader Impact].\n*   **CRAG** integrates **large-scale web searches** as a strategic extension when the existing knowledge corpus is deemed insufficient or irrelevant, using rewritten keyword queries to mimic search engine usage [crag \u00a74.5 Web Search].\n*   **RAPTOR** retrieves from a tree-organized structure of text, where the context is derived from the retrieved information itself (e.g., leaf nodes and abstracts), though the specific underlying corpus is not explicitly named in the excerpt beyond the example of the Cinderella story [raptor \u00a7G QUALITATIVE ANALYSIS].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the difference between flat text (RAG) and hierarchical structures (RAPTOR), but it misses the specific distinction regarding hallucination correction (CRAG) and fails to mention the graph-based representations cited in the reference.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 427,
+    "total_duration": 1433986948
+  }
+}

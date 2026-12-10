@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Role of BEIR:** BEIR is used as a primary **out-of-domain** (zero-shot) evaluation benchmark to test generalization capabilities outside the training domain (MS MARCO) [colbertv2 \u00a75.2].\n*   **Metrics:** The paper reports results using the **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Comparison:** ColBERTv2 is compared against a wide range of recent and state-of-the-art retrieval systems, including single-vector models (DPR, ANCE, MoDIR) and other late-interaction or distillation-based models (ColBERT, TAS-B, SPLADEv2, RocketQAv2) [colbertv2 \u00a75.2].\n*   **Task Categorization:** The evaluation divides tasks into \u201csearch\u201d (natural queries/questions) and \u201csemantic relatedness\u201d (e.g., citation-relatedness, claim verification) to reflect the nature of the queries [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Role of BEIR:** The provided excerpts **do not mention** the BEIR benchmark. Instead, RAPTOR evaluates its performance on the **QuALITY**, **QASPER**, and **NarrativeQA** datasets [raptor \u00a76].\n*   **Focus:** The RAPTOR excerpts focus on the contribution of the tree structure and layer ablation using the QuALITY dataset, rather than broad out-of-domain retrieval benchmarks like BEIR [raptor \u00a74.1].\n\nTherefore, the ColBERTv2 paper explicitly uses BEIR for zero-shot out-of-domain evaluation with nDCG@10, while the",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 uses BEIR as a primary out-of-domain evaluation benchmark.\",\n    \"ColBERTv2 uses BEIR to test generalization capabilities outside the MS MARCO training domain.\",\n    \"ColBERTv2 reports results using the nDCG@10 metric.\",\n    \"ColBERTv2 is compared against single-vector models including DPR, ANCE, and MoDIR.\",\n    \"ColBERTv2 is compared against late-interaction or distillation-based models including ColBERT, TAS-B, SPLADEv2, and RocketQAv2.\",\n    \"ColBERTv2 categorizes evaluation tasks into 'search' and 'semantic relatedness'.\",\n    \"The provided RAPTOR excerpts do not mention the BEIR benchmark.\",\n    \"RAPTOR evaluates its performance on the QuALITY dataset.\",\n    \"RAPTOR evaluates its performance on the QASPER dataset.\",\n    \"RAPTOR evaluates its performance on the NarrativeQA dataset.\",\n    \"The RAPTOR excerpts focus on the contribution of the tree structure.\",\n    \"The RAPTOR excerpts focus on layer ablation using the QuALITY dataset.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 250,
+    "prompt_eval_count": 422,
+    "total_duration": 43266233815
+  }
+}

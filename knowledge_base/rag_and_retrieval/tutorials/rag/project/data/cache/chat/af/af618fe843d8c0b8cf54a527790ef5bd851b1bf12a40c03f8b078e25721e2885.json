@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**The Role of the Contrastive Encoder in HyDE's Architecture**\n\nIn the HyDE paper, the contrastive encoder is described as one of two central components that form the backbone of the system, the other being the generative LLM. Its specific role is to leverage **document-document similarity** that is encoded in the inner-product during contrastive training. This represents a key architectural distinction from traditional retrieval approaches: with HyDE's factorization, the query-document similarity score is no longer explicitly modeled or computed. Instead, the retrieval task is recast into two natural language understanding (NLU) and natural language generation (NLG) tasks.\n\nSeveral important characteristics of the contrastive encoder in HyDE are highlighted:\n\n- **It remains intact and untrained.** No model is trained in the HyDE pipeline\u2014both the generative model and the contrastive encoder are used as-is. Supervision signals were only involved in the instruction learning of the backbone LLM, not in the encoder itself.\n- **Contriever** is used as the contrastive encoder backbone in the authors' experiments.\n- **Multilingual limitations** are noted: the small-sized contrastive encoder tends to get saturated as the number of languages scales, posing an additional challenge for HyDE in multilingual retrieval. While HyDE can still improve upon the mContriever model, performance margins exist compared to a fine-tuned version (mContriever^FT^), which the authors hypothesize is due to under-training of non-English languages in both the pre-training and instruction learning stages.\n\nIn essence, the contrastive encoder serves as the retrieval mechanism operating on document-document similarity, while the generative LLM handles the query-side transformation\u2014effectively decoupling the retrieval process from explicit query-document matching.\n\n**The Cited 2020 Paper by Izacard and Grave**\n\nThe specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval paper as related work on leveraging passage retrieval with generative models is **\"Leveraging passage retrieval with generative models for open domain question answering\"** (ArXiv: abs/2007.01282).",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The contrastive encoder is one of two central components in HyDE's architecture.\",\n    \"The generative LLM is the other central component in HyDE's architecture.\",\n    \"The contrastive encoder leverages document-document similarity.\",\n    \"Document-document similarity is encoded in the inner-product during contrastive training.\",\n    \"HyDE's factorization does not explicitly model or compute query-document similarity scores.\",\n    \"HyDE recasts the retrieval task into natural language understanding (NLU) tasks.\",\n    \"HyDE recasts the retrieval task into natural language generation (NLG) tasks.\",\n    \"The contrastive encoder remains intact and untrained in the HyDE pipeline.\",\n    \"The generative model is used as-is in the HyDE pipeline.\",\n    \"Supervision signals were involved in the instruction learning of the backbone LLM.\",\n    \"Supervision signals were not involved in the training of the contrastive encoder.\",\n    \"Contriever is used as the contrastive encoder backbone in the authors' experiments.\",\n    \"Small-sized contrastive encoders tend to get saturated as the number of languages scales.\",\n    \"HyDE can improve upon the mContriever model.\",\n    \"Performance margins exist between HyDE and the fine-tuned mContriever^FT^ model.\",\n    \"The authors hypothesize that performance gaps are due to under-training of non-English languages.\",\n    \"The under-training of non-English languages occurs in both pre-training and instruction learning stages.\",\n    \"The contrastive encoder serves as the retrieval mechanism operating on document-document similarity.\",\n    \"The generative LLM handles the query-side transformation.\",\n    \"The retrieval process is decoupled from explicit query-document matching.\",\n    \"The 2020 paper by Izacard and Grave is cited in the references of the Dense Passage Retrieval paper.\",\n    \"The 2020 paper by Izacard and Grave is related work on leveraging passage retrieval with generative models.\",\n    \"The title of the 2020 paper is 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The ArXiv identifier for the 2020 paper is abs/2007.01282.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 499,
+    "prompt_eval_count": 499,
+    "total_duration": 11961090746
+  }
+}

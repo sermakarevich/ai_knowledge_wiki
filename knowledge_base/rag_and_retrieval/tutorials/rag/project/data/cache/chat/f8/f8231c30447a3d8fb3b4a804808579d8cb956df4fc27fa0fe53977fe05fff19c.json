@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address challenges related to multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of retrieving only short contiguous chunks, which limits holistic understanding of document context [raptor \u00a7Abstract]. It constructs a tree with differing levels of summarization to integrate information across lengthy documents at different levels of abstraction [raptor \u00a7Abstract]. The paper demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning, such as the QuALITY and NarrativeQA benchmarks, which require integrating knowledge from multiple parts of a text [raptor \u00a7Abstract]. It specifically notes that upper nodes in the tree structure play a crucial role in handling thematic or multi-hop queries requiring a broader understanding of the text [raptor \u00a74.1].\n*   **GraphRAG**: This paper addresses \"query-focused summarization\" using a graph-based approach, moving from local to global perspectives [graphrag \u00a7Title]. It is cited in the context of retrieval-augmented generation for multi-hop queries [graphrag \u00a7References].\n*   **MultiHop-RAG**: This paper is explicitly titled \"Benchmarking retrieval-augmented generation for multi-hop queries,\" indicating a direct focus on this challenge [graphrag \u00a7References].\n*   **KGP**: This paper proposes a method of building an index between multiple documents using a Knowledge Graph (KG) to address knowledge retrieval and reasoning problems in a multi-document environment [rag_survey \u00a7B. Indexing Optimization].\n*   **IRCoT**: This paper uses chain-of-thought to guide the retrieval process and refines the CoT with obtained retrieval results, a technique often associated with multi-step or multi-hop reasoning in retrieval [",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursive abstractive processing for tree-organized retrieval.\",\n    \"RAPTOR addresses the limitation of retrieving only short contiguous chunks.\",\n    \"RAPTOR constructs a tree with differing levels of summarization.\",\n    \"RAPTOR integrates information across lengthy documents at different levels of abstraction.\",\n    \"RAPTOR demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n    \"RAPTOR was evaluated on the QuALITY benchmark.\",\n    \"RAPTOR was evaluated on the NarrativeQA benchmark.\",\n    \"The QuALITY and NarrativeQA benchmarks require integrating knowledge from multiple parts of a text.\",\n    \"Upper nodes in the RAPTOR tree structure play a crucial role in handling thematic or multi-hop queries.\",\n    \"GraphRAG addresses query-focused summarization using a graph-based approach.\",\n    \"GraphRAG moves from local to global perspectives.\",\n    \"GraphRAG is cited in the context of retrieval-augmented generation for multi-hop queries.\",\n    \"MultiHop-RAG is titled 'Benchmarking retrieval-augmented generation for multi-hop queries'.\",\n    \"MultiHop-RAG has a direct focus on multi-hop queries.\",\n    \"KGP proposes a method of building an index between multiple documents using a Knowledge Graph.\",\n    \"KGP addresses knowledge retrieval and reasoning problems in a multi-document environment.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT refines the chain-of-thought with obtained retrieval results.\",\n    \"IRCoT is a technique often associated with multi-step or multi-hop reasoning in retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 359,
+    "prompt_eval_count": 422,
+    "total_duration": 166639151501
+  }
+}

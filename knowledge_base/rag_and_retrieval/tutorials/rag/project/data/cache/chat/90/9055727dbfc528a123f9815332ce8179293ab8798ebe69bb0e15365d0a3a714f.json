@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided text does not contain information regarding the specific proprietary algorithms or internal data pipelines used by Perplexity AI to rank its search results.\n\nThe text mentions Perplexity AI only in the context of baselines for evaluation. Specifically, it is described as an \"InstructGPT-based production search system\" that uses \"private data\" for training. It is compared against open-source methods such as:\n*   **Standard RAG:** Where an LM generates output given the query prepended with top retrieved documents.\n*   **Self-RAG:** Which uses reflection tokens labeled by GPT-4 to tune the LM.\n*   **CRAG (Corrective RAG):** A proposed method that improves upon RAG and Self-RAG.\n\nHowever, the text does not provide technical details on Perplexity's internal ranking mechanisms or data pipelines, nor does it offer a detailed technical comparison of these internal workings against the open-source architectures described. It treats Perplexity as a black-box baseline for performance comparison.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided text does not contain information regarding the specific proprietary algorithms used by Perplexity AI to rank its search results.\",\n    \"The provided text does not contain information regarding the internal data pipelines used by Perplexity AI to rank its search results.\",\n    \"The text mentions Perplexity AI in the context of baselines for evaluation.\",\n    \"The text describes Perplexity AI as an InstructGPT-based production search system.\",\n    \"The text states that Perplexity AI uses private data for training.\",\n    \"The text compares Perplexity AI against open-source methods.\",\n    \"The text lists Standard RAG as one of the open-source methods compared against Perplexity AI.\",\n    \"In Standard RAG, an LM generates output given the query prepended with top retrieved documents.\",\n    \"The text lists Self-RAG as one of the open-source methods compared against Perplexity AI.\",\n    \"Self-RAG uses reflection tokens labeled by GPT-4 to tune the LM.\",\n    \"The text lists CRAG (Corrective RAG) as one of the open-source methods compared against Perplexity AI.\",\n    \"CRAG is described as a proposed method that improves upon RAG and Self-RAG.\",\n    \"The text does not provide technical details on Perplexity's internal ranking mechanisms.\",\n    \"The text does not provide technical details on Perplexity's internal data pipelines.\",\n    \"The text does not offer a detailed technical comparison of Perplexity's internal workings against the open-source architectures described.\",\n    \"The text treats Perplexity as a black-box baseline for performance comparison.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 358,
+    "prompt_eval_count": 246,
+    "total_duration": 5423104756
+  }
+}

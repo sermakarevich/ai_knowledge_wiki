@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two papers differ fundamentally in their approach to BEIR benchmark evaluation:\n\n**RAPTOR:** The RAPTOR paper does not include any evaluation on the BEIR benchmark. Its retrieval performance assessments are conducted on the **QuALITY**, **QASPER**, and **NarrativeQA** datasets, with comparisons made against retrieval methods such as SBERT, BM25, and DPR, as well as state-of-the-art systems like CoLT5 XL and LongT5 XL. No BEIR results are reported.\n\n**ColBERTv2:** In contrast, the ColBERTv2 paper dedicates a specific section (Section 5.2) to evaluating out-of-domain retrieval quality on the BEIR benchmark. Key aspects of this evaluation include:\n\n- **Comparisons:** ColBERTv2 is benchmarked against a broad set of systems, both with and without distillation from cross-encoders (e.g., ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2).\n- **Task categorization:** Results are split into \"Search\" tasks (natural queries and questions) and \"Semantic relatedness\" tasks (e.g., citation relatedness, claim verification).\n- **Metric:** Performance is reported using the official **nDCG@10** metric.\n- **Key findings:** ColBERTv2 achieves the best pooled BEIR score (63.4) among the compared systems, outperforming even distillation-based models like TAS-B on most datasets.\n- **Data sourcing:** Some results are tested directly by the authors, while others are copied from prior publications (Thakur et al., 2021; Xin et al., 2021; Formal et al., 2021a).\n\nIn summary, the primary difference is that RAPTOR does not evaluate on BEIR at all, relying instead on other multi-hop and long-document QA benchmarks, whereas ColBERTv2 provides a comprehensive, multi-dataset BEIR evaluation with detailed comparisons across a wide range of retrieval architectures.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAPTOR paper does not include any evaluation on the BEIR benchmark.\",\n    \"RAPTOR's retrieval performance assessments are conducted on the QuALITY dataset.\",\n    \"RAPTOR's retrieval performance assessments are conducted on the QASPER dataset.\",\n    \"RAPTOR's retrieval performance assessments are conducted on the NarrativeQA dataset.\",\n    \"RAPTOR comparisons include the SBERT retrieval method.\",\n    \"RAPTOR comparisons include the BM25 retrieval method.\",\n    \"RAPTOR comparisons include the DPR retrieval method.\",\n    \"RAPTOR comparisons include the CoLT5 XL system.\",\n    \"RAPTOR comparisons include the LongT5 XL system.\",\n    \"The ColBERTv2 paper dedicates Section 5.2 to evaluating out-of-domain retrieval quality on the BEIR benchmark.\",\n    \"ColBERTv2 is benchmarked against ColBERT.\",\n    \"ColBERTv2 is benchmarked against DPR-MARCO.\",\n    \"ColBERTv2 is benchmarked against ANCE.\",\n    \"ColBERTv2 is benchmarked against MoDIR.\",\n    \"ColBERTv2 is benchmarked against TAS-B.\",\n    \"ColBERTv2 is benchmarked against SPLADEv2.\",\n    \"ColBERTv2 is benchmarked against RocketQAv2.\",\n    \"ColBERTv2 evaluation results are split into 'Search' tasks.\",\n    \"ColBERTv2 evaluation results are split into 'Semantic relatedness' tasks.\",\n    \"ColBERTv2 performance is reported using the nDCG@10 metric.\",\n    \"ColBERTv2 achieves a pooled BEIR score of 63.4.\",\n    \"ColBERTv2 achieves the best pooled BEIR score among the compared systems.\",\n    \"ColBERTv2 outperforms TAS-B on most datasets.\",\n    \"Some ColBERTv2 results are tested directly by the authors.\",\n    \"Some ColBERTv2 results are copied from Thakur et al., 2021.\",\n    \"Some ColBERTv2 results are copied from Xin et al., 2021.\",\n    \"Some ColBERTv2 results are copied from Formal et al., 2021a.\",\n    \"RAPTOR relies on multi-hop and long-document QA benchmarks for evaluation.\",\n    \"ColBERTv2 provides a multi-dataset BEIR evaluation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 513,
+    "prompt_eval_count": 469,
+    "total_duration": 11727339379
+  }
+}

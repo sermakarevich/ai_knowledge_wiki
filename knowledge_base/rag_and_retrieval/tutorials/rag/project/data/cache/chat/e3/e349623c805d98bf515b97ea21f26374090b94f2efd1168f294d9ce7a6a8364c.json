@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n_ as _s_<sup>_G_</sup> _t_<sup>, and we compute a segment score as follows:</sup> \n\n\n\n\n\nwhere _s_<sup>_G_</sup> _t_<sup>=</sup> <u>\ufffd</u> _NGi_ =1 _<u>pt</u>_ <u>(</u><sup>_p_</sup> _r_ \u02c6<sup>_t_</sup> <u>)</u><sup>(</sup><sup>_ri_)stands for the generation probability of the most desirable reflection token</sup> _r_ \u02c6 (e.g., **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant) for the\n\n[excerpt 2]\n =1 _<u>pt</u>_ <u>(</u><sup>_p_</sup> _r_ \u02c6<sup>_t_</sup> <u>)</u><sup>(</sup><sup>_ri_)stands for the generation probability of the most desirable reflection token</sup> _r_ \u02c6 (e.g., **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant) for the critique token type _G_ with _N_<sup>_G_</sup> distinct tokens (that represent different possible values for _G_ ). The weights _w_<sup>_G_</sup> in Eq. 4 are hyperparameters that can be adjusted at inference time to enable customized\n\n[excerpt 3]\nsup>\ufffd</sup> _t\u2208{_ FULLY _,_ PARTIALLY _,_ NO _}_<sup>_p_(</sup> **<mark>I</mark> S** **<mark>S</mark> UP** = _t_ ). For **<mark>I</mark> S** **<mark>U</mark> SE** where we have a five-scale score, we compute the weighted sum of the scores. We assigns weighted scores of _w_ = _{\u2212_ 1 _, \u2212_ 0 _._ 5 _,_ 0 _,_ 0 _._ 5 _,_ 1 _}_ to the tokens **<mark>I</mark> S** **<mark>U</mark> SE** = _{_ 1\n\n[excerpt 4]\nmark> S** **<mark>U</mark> SE** where we have a five-scale score, we compute the weighted sum of the scores. We assigns weighted scores of _w_ = _{\u2212_ 1 _, \u2212_ 0 _._ 5 _,_ 0 _,_ 0 _._ 5 _,_ 1 _}_ to the tokens **<mark>I</mark> S** **<mark>U</mark> SE** = _{_ 1 _,_ 2 _,_ 3 _,_ 4 _,_ 5 _}_ , and compute the final scores as follows: \n\n\n\nwhere _S_ =<sup>\ufffd</sup> _t\u2208{_ 1 _,_ 2 _,_ 3 _,_ 4 _,",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The segment score is computed using the generation probability of the most desirable reflection token $\\hat{r}$ for a critique token type $G$ with $N_G$ distinct tokens, where weights $w_G$ are adjustable hyperparameters for customization at inference time. For the **IS SUP** token, the score is derived from probabilities over the set {FULLY, PARTIALLY, NO}, while for the five-scale **IS USE** token (values 1\u20135), a weighted sum is calculated by assigning specific weights $w = \\{-1, -0.5, 0, 0.5, 1\\}$ to the respective tokens.",
+  "usage": {
+    "eval_count": 135,
+    "prompt_eval_count": 709,
+    "total_duration": 23027702402
+  }
+}

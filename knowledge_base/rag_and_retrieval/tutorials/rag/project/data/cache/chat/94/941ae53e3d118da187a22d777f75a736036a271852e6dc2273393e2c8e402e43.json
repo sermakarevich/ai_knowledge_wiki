@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n*   **ColBERTv2:** The paper explicitly states that it evaluates ColBERTv2 on \"13 diverse retrieval and semantic-similarity tasks from BEIR\" as part of its out-of-domain benchmarks [colbertv2 \u00a71 Introduction]. It reports that ColBERTv2 achieves the highest quality on 22 of 28 out-of-domain tests, which include these BEIR tasks [colbertv2 \u00a71 Introduction]. The paper notes that ColBERTv2 outperforms baselines like SPLADEv2 and RocketQAv2 on these benchmarks, with specific mentions of performance on tasks like TREC-COVID (which is in BEIR) [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n*   **RAPTOR:** The provided excerpts for RAPTOR do **not** mention the BEIR benchmark. Instead, the RAPTOR paper reports performance on the **QuALITY**, **QASPER**, and **NarrativeQA** datasets [raptor \u00a74 EXPERIMENTS; raptor \u00a76 REPRODUCIBILITY STATEMENT].\n\nTherefore, the ColBERTv2 paper includes BEIR in its evaluation suite, while the provided RAPTOR excerpts do not report results on BEIR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\",\n    \"The ColBERTv2 paper evaluates ColBERTv2 on 13 diverse retrieval and semantic-similarity tasks from BEIR.\",\n    \"The ColBERTv2 paper includes BEIR tasks as part of its out-of-domain benchmarks.\",\n    \"The ColBERTv2 paper reports that ColBERTv2 achieves the highest quality on 22 of 28 out-of-domain tests.\",\n    \"The 28 out-of-domain tests reported by ColBERTv2 include BEIR tasks.\",\n    \"The ColBERTv2 paper states that ColBERTv2 outperforms baselines like SPLADEv2 and RocketQAv2 on BEIR benchmarks.\",\n    \"The ColBERTv2 paper mentions performance on the TREC-COVID task.\",\n    \"TREC-COVID is included in the BEIR benchmark.\",\n    \"The provided excerpts for the RAPTOR paper do not mention the BEIR benchmark.\",\n    \"The RAPTOR paper reports performance on the QuALITY dataset.\",\n    \"The RAPTOR paper reports performance on the QASPER dataset.\",\n    \"The RAPTOR paper reports performance on the NarrativeQA dataset.\",\n    \"The ColBERTv2 paper includes BEIR in its evaluation suite.\",\n    \"The provided RAPTOR excerpts do not report results on BEIR.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 314,
+    "prompt_eval_count": 321,
+    "total_duration": 2954915831
+  }
+}

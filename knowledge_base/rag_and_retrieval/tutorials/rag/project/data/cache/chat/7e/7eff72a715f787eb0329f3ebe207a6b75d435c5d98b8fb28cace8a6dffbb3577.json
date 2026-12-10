@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.\n\nSection: **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **1 Introduction**\n\nChunk:\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **1 Introduction**\n terms of the language modelling task itself, i.e. by measuring perplexity on some reference corpus. However, such evaluations are not always predictive of downstream performance (Wang et al., 2023c). Moreover, this evaluation strategy relies on the LM probabilities, which are not accessible for some closed models (e.g. ChatGPT and GPT-4). Question answering is another common evaluation task, but usually only datasets with short extractive answers are considered, which may not be representative of how the system will be used. \n\nTo address these issues, in this paper we present Ragas<sup>1</sup> , a framework for the automated assessment \n\n> 1Ragas is available at https://github.com/ explodinggradients/ragas. \n\n\n\n<!-- page 2 -->\nof retrieval augmented generation systems. We focus on settings where reference answers may not be available, and where we want to estimate different proxies for correctness, in addition to the usefulness of the retrieved passages. The Ragas framework provides an integration with both llama-index and Langchain, the most widely used frameworks for building RAG solutions, thus enabling developers to easily integrate Ragas into their standard workflow. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines, addressing the challenges of assessing retrieval and generation quality without ground truth annotations. This section of the introduction highlights the limitations of traditional evaluation methods, such as perplexity and extractive question answering, which are often inaccessible for closed models or unrepresentative of real-world usage.",
+  "usage": {
+    "eval_count": 78,
+    "prompt_eval_count": 600,
+    "total_duration": 1523478507
+  }
+}

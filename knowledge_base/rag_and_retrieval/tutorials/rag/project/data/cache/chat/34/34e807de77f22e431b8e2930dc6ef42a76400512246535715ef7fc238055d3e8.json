@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [hyde] , Jonathan Chang, Mike Tian-Jian Jiang, Han Wang, Matteo Manica, Sheng Shen, Zheng Xin Yong, Harshit Pandey, Rachel Bawden, Thomas Wang, Trishala Neeraj, Jos Rozen, Abheesht Sharma, Andrea Santilli, Thibault F\u00e9vry, Jason Alan Fries, Ryan Teehan, Teven Le Scao, Stella Biderman, Leo Gao, Thomas Wolf, and Alexander M. Rush. 2022. Multitask prompted training enables zero-shot task generalization. In _The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022_ . OpenReview.net. \n\n- Yi Tay, Vinh Q\n\n[1] [hyde]  Thibault F\u00e9vry, Jason Alan Fries, Ryan Teehan, Teven Le Scao, Stella Biderman, Leo Gao, Thomas Wolf, and Alexander M. Rush. 2022. Multitask prompted training enables zero-shot task generalization. In _The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022_ . OpenReview.net. \n\n- Yi Tay, Vinh Q. Tran, Mostafa Dehghani, Jianmo Ni, Dara Bahri, Harsh Mehta, Zhen Qin, Kai Hui, Zhe Zhao, Jai Prakash Gupta, Tal Schuster, William W. Cohen, and Donald Metzler. 2022\n\n[2] [hyde]  Rusch, Marc Pickett, Kathleen S. Meier-Hellstern, Meredith Ringel Morris, Tulsee Doshi, Renelito Delos Santos, Toju Duke, Johnny Soraker, Ben Zevenbergen, Vinodkumar Prabhakaran, Mark Diaz, Ben Hutchinson, Kristen Olson, Alejandra Molina, Erin Hoffman-John, Josh Lee, Lora Aroyo, Ravi Rajakumar, Alena Butryna, Matthew Lamm, Viktoriya Kuzmina, Joe Fenton, Aaron Cohen, Rachel Bernstein, Ray Kurzweil, Blaise Aguera-Arcas, Claire Cui, Marian Croak, Ed H. Chi, and Quoc Le. 2022. Lamda: Language models\n\n[3] [ragas]  the agreement between the metrics proposed in Section 3 and the human assessments from the proposed WikiEval dataset. Each WikiEval instance requires the model to compare two answers or two context fragments. We count how often the answer/context preferred by the model (i.e. with highest estimated faithfulness, answer relevance, or context relevance) coincides with the answer/context preferred by the human annotators. We report the results in terms of accuracy (i.e. the fraction of instances on which the model agrees with the annotators). \n\nTo put the results in context, we compare our proposed metrics (shown as _Ragas_ in Table 1) with two baseline methods. For the first method, shown as _GPT Score_ , we ask ChatGPT to assign a score between 0 and\n\n[4] [ragas]  highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused). To support the development of such a framework, we have introduced _WikiEval_ , a dataset which human judgements of these three different aspects. Finally, we have also described Ragas, our implementation of the three considered quality aspects. This framework is easy to use and can provide deverlopers of RAG systems with valuable insights, even in the absence of any ground truth. Our evaluation on WikiEval has shown that the predictions from Ragas are\n\nClaims:\n- The paper Ragas: Automated Evaluation of Retrieval Augmented Generation focuses on evaluating RAG systems.\n- The Ragas framework assesses three quality aspects.\n- One quality aspect assessed by Ragas is Faithfulness.\n- Faithfulness is defined as whether the answer is grounded in the retrieved context.\n- One quality aspect assessed by Ragas is Answer Relevance.\n- Answer Relevance is defined as whether the answer addresses the question.\n- One quality aspect assessed by Ragas is Context Relevance.\n- Context Relevance is defined as whether the retrieved context is sufficiently focused.\n- The authors of Ragas introduced a dataset called WikiEval.\n- The WikiEval dataset contains human judgments of Faithfulness, Answer Relevance, and Context Relevance.\n- The WikiEval dataset supports the development of the evaluation framework.\n- The Ragas methodology involves comparing the model's preferred answer or context fragment against human annotator preferences.\n- The model's preference is based on the highest estimated faithfulness, answer relevance, or context relevance.\n- The results of the agreement measurement are reported as accuracy.\n- Accuracy is defined as the fraction of instances where the model agrees with the annotators.\n- The Ragas evaluation compares proposed metrics against baseline methods.\n- One baseline method used in the comparison is GPT Score.\n- In the GPT Score baseline, ChatGPT assigns a score between 0 and a value cut off in the excerpt.\n- Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE) is listed in the references section of the Ragas paper.\n- The provided text does not contain details about the HyDE methodology for evaluating or benchmarking RAG systems.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The paper Ragas: Automated Evaluation of Retrieval Augmented Generation focuses on evaluating RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Ragas framework assesses three quality aspects.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One quality aspect assessed by Ragas is Faithfulness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Faithfulness is defined as whether the answer is grounded in the retrieved context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One quality aspect assessed by Ragas is Answer Relevance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevance is defined as whether the answer addresses the question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One quality aspect assessed by Ragas is Context Relevance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Context Relevance is defined as whether the retrieved context is sufficiently focused.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The authors of Ragas introduced a dataset called WikiEval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The WikiEval dataset contains human judgments of Faithfulness, Answer Relevance, and Context Relevance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The WikiEval dataset supports the development of the evaluation framework.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Ragas methodology involves comparing the model's preferred answer or context fragment against human annotator preferences.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The model's preference is based on the highest estimated faithfulness, answer relevance, or context relevance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The results of the agreement measurement are reported as accuracy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Accuracy is defined as the fraction of instances where the model agrees with the annotators.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Ragas evaluation compares proposed metrics against baseline methods.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One baseline method used in the comparison is GPT Score.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the GPT Score baseline, ChatGPT assigns a score between 0 and a value cut off in the excerpt.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE) is listed in the references section of the Ragas paper.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided text does not contain details about the HyDE methodology for evaluating or benchmarking RAG systems.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 690,
+    "prompt_eval_count": 1252,
+    "total_duration": 5404612485
+  }
+}

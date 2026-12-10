@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided materials do not contain any information about Perplexity AI, its proprietary algorithms, or its internal data pipelines for ranking search results. None of the referenced papers discuss Perplexity AI as a system or product.\n\nWhat the papers do describe are open-source or research-oriented RAG approaches:\n\n- **CRAG (Corrective Retrieval Augmented Generation)** trains a lightweight retrieval evaluator to assess the overall quality of retrieved documents for a given query and triggers different knowledge retrieval actions based on confidence levels. When retrieved results are deemed irrelevant, the system rewrites inputs into keyword-based queries using ChatGPT, then uses a commercial web search API to generate URL links. It prefers authoritative sources like Wikipedia to mitigate biases or unreliable information, transcribes web page content, and applies a knowledge refinement method to derive relevant external knowledge.\n\n- The **RAG survey** notes that CRAG's approach of using a confidence-based retrieval evaluator and triggering different actions is one trend in the field, alongside the introduction of small language models with specific functionalities into RAG pipelines.\n\n- The **failure-points paper** highlights fundamental challenges in RAG systems, including hallucinations (where the LLM produces a response that looks right but is incorrect), and discusses evaluation methods like OpenEvals, noting that automated evaluation can be more pessimistic than human raters in domain-specific settings.\n\nHowever, no details about Perplexity AI's proprietary ranking algorithms, internal data pipelines, or any comparison between Perplexity AI and these open-source methods are present in the available information. To answer that specific question, one would need access to Perplexity AI's own technical documentation or publications, which are not included here.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided materials do not contain information about Perplexity AI.\",\n    \"The provided materials do not contain information about Perplexity AI's proprietary algorithms.\",\n    \"The provided materials do not contain information about Perplexity AI's internal data pipelines for ranking search results.\",\n    \"None of the referenced papers discuss Perplexity AI as a system.\",\n    \"None of the referenced papers discuss Perplexity AI as a product.\",\n    \"The papers describe open-source or research-oriented RAG approaches.\",\n    \"CRAG stands for Corrective Retrieval Augmented Generation.\",\n    \"CRAG trains a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator assesses the overall quality of retrieved documents for a given query.\",\n    \"CRAG triggers different knowledge retrieval actions based on confidence levels.\",\n    \"When CRAG deems retrieved results irrelevant, it rewrites inputs into keyword-based queries.\",\n    \"CRAG uses ChatGPT to rewrite inputs into keyword-based queries.\",\n    \"CRAG uses a commercial web search API to generate URL links.\",\n    \"CRAG prefers authoritative sources like Wikipedia.\",\n    \"CRAG prefers authoritative sources to mitigate biases or unreliable information.\",\n    \"CRAG transcribes web page content.\",\n    \"CRAG applies a knowledge refinement method to derive relevant external knowledge.\",\n    \"The RAG survey notes that CRAG uses a confidence-based retrieval evaluator.\",\n    \"The RAG survey notes that CRAG triggers different actions based on confidence.\",\n    \"The RAG survey identifies CRAG's approach as one trend in the field.\",\n    \"The RAG survey notes the introduction of small language models with specific functionalities into RAG pipelines as a trend.\",\n    \"The failure-points paper highlights fundamental challenges in RAG systems.\",\n    \"The failure-points paper highlights hallucinations as a challenge in RAG systems.\",\n    \"Hallucinations occur when an LLM produces a response that looks right but is incorrect.\",\n    \"The failure-points paper discusses evaluation methods like OpenEvals.\",\n    \"The failure-points paper notes that automated evaluation can be more pessimistic than human raters in domain-specific settings.\",\n    \"The available information does not contain details about Perplexity AI's proprietary ranking algorithms.\",\n    \"The available information does not contain details about Perplexity AI's internal data pipelines.\",\n    \"The available information does not contain a comparison between Perplexity AI and the described open-source methods.\",\n    \"Answering questions about Perplexity AI's specific details would require access to Perplexity AI's own technical documentation or publications.\",\n    \"Perplexity AI's own technical documentation or publications are not included in the provided materials.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 577,
+    "prompt_eval_count": 379,
+    "total_duration": 12150522677
+  }
+}

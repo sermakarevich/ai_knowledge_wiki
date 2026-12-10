@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the Ragas paper, the specific limitation associated with using ChatGPT to evaluate a particular aspect of an answer by providing a score (such as between 0 and 100) is that it is **sensitive to the design of the prompt** [ragas \u00a72 Related Work].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The Ragas paper discusses limitations of using ChatGPT for evaluation.\",\n    \"One specific limitation is that ChatGPT is sensitive to the design of the prompt.\",\n    \"This limitation applies when ChatGPT is used to evaluate a particular aspect of an answer by providing a score.\",\n    \"The limitation is cited in section 2 (Related Work) of the Ragas paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 96,
+    "prompt_eval_count": 100,
+    "total_duration": 1974049496
+  }
+}

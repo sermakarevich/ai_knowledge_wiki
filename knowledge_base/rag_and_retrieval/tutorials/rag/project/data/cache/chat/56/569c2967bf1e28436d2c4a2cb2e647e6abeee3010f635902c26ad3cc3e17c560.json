@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'Dense Passage Retrieval for Open-Domain Question Answering' (arXiv 2004.04906):\n1|84.1|80.0|\n|Sil|DPR|78.4|79.4|73.2|79.8|63.2|85.4|**85.0**|81.4|89.1|77.2|\n|nge|BM25 + DPR|76.6|79.8|71.0|85.2|**71.5**|83.8|84.5|80.5|92.7|**81.3**|\n|Mli|DPR|**79.4**|78.8|**75.0**|**89.1**|51.6|**86.0**|84.7|**82.9**|93.9|67.6|\n|ut|BM25 + DPR|78.0|**79.9**|74.7|88.5|66.2|83.9|84.4|82.3|**94.1**|78.6|\n\n\n\nTable 2: Top-20 & Top-100 retrieval accuracy on test sets, measured as the percentage of top 20/100 retrieved passages that contain the answer. _Single_ and _Multi_ denote that our Dense Passage Retriever (DPR) was trained using individial or combined training datasets (all the datasets excluding SQuAD). See text for more details. \n\ntraditional retrieval methods, the effects of different training schemes and the run-time efficiency. \n\nThe DPR model used in our main experiments is trained using the in-batch negative setting (Section 3.2) with a batch size of 128 and one additional BM25 negative passage per question. We trained the question and passage encoders for up to 40 epochs for large datasets (NQ, TriviaQA, SQuAD) and 100 epochs for small datasets (TREC, WQ), with a learning rate of 10<sup>_\u2212_5</sup> using Adam, linear scheduling with warm-up and dropout rate 0 _._ 1. \n\nWhile it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. To this end, we train a _multi_ - dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup> In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup> and BM25+DPR, using a linear combination of their scores as the new ranking function. Specifically, we obtain two initial sets of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25( _q_ , _p_ ) + _\u03bb \u00b7_ sim( _q, p_ ) as the ranking function. We used _\u03bb_ = 1 _._ 1 based on the retrieval accuracy in the development set. \n\n### **5.1 Main Results** \n\nTable 2 compares different passage retrieval systems on five QA datasets, using the top- _k_ accuracy ( _k \u2208{_ 20 _,_ 100 _}_ ). With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when _k_ is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions). When training with mul- \n\n> 8SQuAD is limited to a small set of Wikipedia documents and thus introduces unwanted bias. We will discuss this issue more in Section 5.1. \n\n> 9Lucene implementation. BM25 parameters _b_ = 0 _._ 4 (document length normalization) and _k_ 1 = 0 _._ 9 (term frequency scaling) are tuned using development sets. \n\n\n\n<!-- Start of picture text -->\n90<br>80<br>70<br>BM25<br>60<br># Train: 1k<br># Train: 10k<br>50 # Train: 20k<br># Train: 40k<br># Train: all (59k)<br>40<br>20 40 60 80 100<br>k: # of retrieved passages<br>Top-k accuracy (%)<br><!-- End of picture text -->\n\nFigure 1: Retriever top- _k_ accuracy with different numbers of training examples used in our dense passage retriever vs BM25. The results are measured on the development set of Natural Questions. Our DPR trained using 1,000 e\n\nPassage B, from 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (arXiv 2401.05856):\ncharacteristic has previously been studied for machine learning systems [5, 6] but the required adaptations (if any) have yet to be applied to LLM based systems such as RAGs. Another idea is to incorporate ideas from self-adaptive systems to support monitoring and adapting RAG systems, preliminary work has started for other machine learning applications [2]. \n\n## **7 CONCLUSION** \n\nRAG systems are a new information retrieval that leverages LLMs. Software engineers increasingly interact with RAG systems a) through implementing semantic search, or b) through new codedependent tasks. This paper presented the lessons learned from 3 case studies including an empirical investigation involving 15,000 documents and 1000 questions. Our findings provide a guide to practitioners by presenting the challenges faced when implementing RAG systems. We also included future research directions for RAG systems related to 1) chunking and embeddings, 2) RAG vs Finetuning, and 3) Testing and Monitoring. Large language models are going to continue to obtain new capabilities of interest to engineers and researchers. This paper presents the first investigation into RAG systems from a software engineering perspective. \n\n## **ACKNOWLEDGMENTS** \n\nTo Amanda Edgar, Rajesh Vasa, Kon Mouzakis, Matteo Vergani, Trish McCluskey, Kathryn Perus, Tara Draper, Joan Sutherland and Ruary Ross for their support and involvement in making the AI Tutor project possible. \n\n\n\n<!-- page 6 -->\nCAIN 2024, April 2024, Lisbon, Portugal \n\nScott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek \n\n## **REFERENCES** \n\n- [1] Fu Bang. 2023. GPTCache: An Open-Source Semantic Cache for LLM Applications Enabling Faster Answers and Cost Savings. In _3rd Workshop for Natural Language Processing Open Source Software_ . \n\n- [2] Maria Casimiro, Paolo Romano, David Garlan, Gabriel Moreno, Eunsuk Kang, and Mark Klein. 2022. _Self-adaptive Machine Learning Systems: Research Challenges and Opportunities_ . 133\u2013155. https://doi.org/10.1007/978-3-031-15116-3_7 \n\n- [3] Jiawei Chen, Hongyu Lin, Xianpei Han, and Le Sun. 2023. Benchmarking Large Language Models in Retrieval-Augmented Generation. _arXiv preprint arXiv:2309.01431_ (2023). \n\n- [4] Mingda Chen, Xilun Chen, and Wen-tau Yih. 2023. Efficient Open Domain Multi-Hop Question Answering with Few-Shot Data Synthesis. _arXiv preprint arXiv:2305.13691_ (2023). \n\n- [5] Alex Cummaudo, Scott Barnett, Rajesh Vasa, and John Grundy. 2020. Threshy: Supporting safe usage of intelligent web services. In _Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering_ . 1645\u20131649. \n\n- [6] Alex Cummaudo, Scott Barnett, Rajesh Vasa, John Grundy, and Mohamed Abdelrazek. 2020. Beware the evolving \u2018intelligent\u2019web service! An integration architecture tactic to guard AI-first components. In _Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering_ . 269\u2013280. \n\n- [7] Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Mingwei Chang. 2020. Retrieval augmented language model pre-training. In _International conference on machine learning_ . PMLR, 3929\u20133938. \n\n- [8] Sebastian Hofst\u00e4tter, Jiecao Chen, Karthik Raman, and Hamed Zamani. 2023. Fidlight: Efficient and effective retrieval-augmented text generation. In _Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval_ . 1437\u20131447. \n\n- [9] Gautier I\n\nWrite ONE question that can only be answered by combining information from BOTH passages (a reader who only saw one of them could not fully answer it). Give a short reference answer, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How does the training data composition of the multi-dataset Dense Passage Retriever (DPR) described in the 2020 paper differ from the empirical investigation scope described in the 2024 RAG engineering paper?\",\n  \"answer\": \"The 2020 paper's multi-dataset DPR was trained on combined data from all datasets excluding SQuAD (specifically NQ, TriviaQA, TREC, WQ), whereas the 2024 paper's empirical investigation involved a specific set of 15,000 documents and 1,000 questions.\",\n  \"quote_a\": \"we train a _multi_ - dataset encoder by combining training data from all datasets excluding SQuAD\",\n  \"quote_b\": \"an empirical investigation involving 15,000 documents and 1000 questions\"\n}",
+  "usage": {
+    "eval_count": 192,
+    "prompt_eval_count": 2177,
+    "total_duration": 3624454204
+  }
+}

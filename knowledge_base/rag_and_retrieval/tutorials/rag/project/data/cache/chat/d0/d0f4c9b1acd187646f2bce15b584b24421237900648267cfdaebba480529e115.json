@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the retrieval accuracy metrics reported in the 2023-2024 papers within this corpus compare to the top-performing systems on the 2026 Industry RAG Leaderboard?\n\nPassage:\n than the \u201csearch\u201d queries, while the search queries may exhibit more natural patterns. Table 3 compares a random samples of search and forum queries. It can be seen that search queries tend to be brief, knowledge-based questions with direct answers, whereas forum queries tend to reflect more openended questions. Both query sets target topics that exceed the scope of a general-purpose knowledge repository such as Wikipedia. \n\nFor search as well as forum queries, the resulting evaluation set consists of a query and a target set of StackExchange answer posts (in particular, the answer posts from the target StackExchange page). Similar to evaluation in the Open-QA literature (Karpukhin et al., 2020; Khattab et al., \n\n\n\n<!-- page 7 -->\n**Q:** _what is xerror in rpart?_ **Q:** _is sub question one word?_ **Q:** _how to open a garage door without making noise?_ **Q:** _is docx and dotx the same?_ **Q:** _are upvotes and downvotes anonymous?_ **Q:** _what is the difference between descriptive essay and narrative essay?_ **Q:** _how to change default user profile in chrome?_ **Q:** _does autohotkey need to be installed?_ **Q:** _how do you tag someone on facebook with a youtube video?_ **Q:** _has mjolnir ever been broken?_ **Q:** _Snoopy can balance on an edge atop his doghouse. Is any reason given for this?_ **Q:** _How many Ents were at the Entmoot?_ **Q:** _What does a hexagonal sun tell us about the camera lens/sensor?_ **Q:** _Should I simply ignore it if authors assume that Im male in their response to my review of their article?_ **Q:** _Why is the 2s orbital lower in energy than the 2p orbital when the electrons in 2s are usually farther from the nucleus?_ **Q:** _Are there reasons to use colour filters with digital cameras?_ **Q:** _How does the current know how much to flow, before having seen the resistor?_ **Q:** _What is the difference between Fact and Truth?_ **Q:** _hAs a DM, how can I handle my Druid spying on everything with Wild shape as a spider?_ **Q:** _What does 1x1 convolution mean in a neural network?_ \n\nTable 3: Comparison of a random sample of search queries (top) vs. forum queries (bottom). \n\n2021b), we evaluate retrieval quality by computing the success@5 (S@5) metric. Specifically, we award a point to the system for each query where it finds an accepted or upvoted (score _\u2265_ 1) answer from the target page in the top-5 hits. \n\nAppendix D reports on the breakdown of constituent communities per topic, the construction procedure of LoTTE as well as licensing considerations, and relevant statistics. Figures 5 and 6 quantitatively compare the search and forum queries. \n\n## **5 Evaluation** \n\nWe now evaluate ColBERTv2 on passage retrieval tasks, testing its quality within the training domain (\u00a75.1) as well as outside the training domain in zero-shot settings (\u00a75.2). Unless otherwise stated, we compress ColBERTv2 embeddings to _b_ = 2 bits per dimension in our evaluation. \n\n### **5.1 In-Domain Retrieval Quality** \n\nSimilar to related work, we train for IR tasks on MS MARCO Passage Ranking (Nguyen et al., 2016). Within the training domain, our development-set results are shown in Table 4, comparing ColBERTv2 with vanilla ColBERT as well as state-of-the-art single-vector systems. \n\nWhile ColBERT outperforms\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 935,
+    "total_duration": 866735239
+  }
+}

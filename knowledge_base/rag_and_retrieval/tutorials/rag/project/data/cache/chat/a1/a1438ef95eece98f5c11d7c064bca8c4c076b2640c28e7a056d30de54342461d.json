@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe specific architectural modifications of a system called the \"Retriever-Generator Alignment Network\" (RGAN) are not described in the available reference material. No source in the provided documentation identifies or details a model or architecture by that name, nor does it outline design changes specifically attributed to RGAN for long-form generation.\n\nWhat the available material does cover are several related concepts that touch on the themes of your question:\n\n**Retriever\u2013Generator Alignment Strategies:**\n- **KL-divergence-based alignment (RA-DIT):** The scoring functions of the retriever and generator are brought into agreement through a divergence-based optimization objective, rather than treating the two modules as fully independent.\n- **Adapter-based approaches (AAR, PRCA):** External adapters are introduced to aid alignment without requiring full fine-tuning of either component.\n- **Bridge models (BGM):** Both the retriever and the LLM are kept fixed while a Seq2Seq model trained in between transforms retrieved information into a format the LLM can effectively consume.\n- **Prompt retrieval (UPRISE):** A lightweight prompt retriever selects suitable prompts from a pre-built pool for zero-shot tasks.\n\n**Context-Utilization Findings for Long-Form Tasks:**\n- Research on query-focused summarization (GraphRAG) identified the well-known \"lost in the middle\" phenomenon in large-context models (e.g., gpt-4-turbo with 128k tokens).\n- Testing across context window sizes of 8k, 16k, 32k, and 64k tokens showed that the **smallest window (8k)** was universally superior for comprehensiveness (58.1% average win rate) while performing comparably on diversity and empowerment. A fixed 8k-token context window was adopted for all query-time LLM use.\n\n**Long-Context Architectural Variants (not attributed to RGAN):**\n- Recurrence-based attention modifications (Dai et al., 2019)\n- Factorized attention approximations (Beltagy et al., 2020; Zaheer et al., 2020)\n- Low-rank approximations (Wang et al., 2020; Peng et al., 2021)\n- IO-aware CUDA kernels for faster exact attention (Dao et al., 2022)\n- Architectures replacing attention with convolution and/or linear RNNs: RWKV (Peng, 2023), S4 (Gu et al., 2022), Hyena (Poli et al., 2023)\n\nIf RGAN is a specific system you are researching, I would need additional source material that explicitly describes its architecture to provide an accurate and detailed answer about its particular modifications.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific architectural modifications of a system called the 'Retriever-Generator Alignment Network' (RGAN) are not described in the available reference material.\",\n    \"No source in the provided documentation identifies a model or architecture by the name RGAN.\",\n    \"The provided documentation does not outline design changes specifically attributed to RGAN for long-form generation.\",\n    \"The available material covers retriever-generator alignment strategies.\",\n    \"RA-DIT uses KL-divergence-based alignment.\",\n    \"RA-DIT brings the scoring functions of the retriever and generator into agreement through a divergence-based optimization objective.\",\n    \"RA-DIT does not treat the retriever and generator modules as fully independent.\",\n    \"AAR and PRCA are adapter-based approaches for alignment.\",\n    \"AAR and PRCA introduce external adapters to aid alignment.\",\n    \"AAR and PRCA do not require full fine-tuning of either the retriever or the generator component.\",\n    \"BGM is a bridge model approach.\",\n    \"In BGM, both the retriever and the LLM are kept fixed.\",\n    \"In BGM, a Seq2Seq model trained in between transforms retrieved information into a format the LLM can effectively consume.\",\n    \"UPRISE is a prompt retrieval approach.\",\n    \"UPRISE uses a lightweight prompt retriever.\",\n    \"UPRISE selects suitable prompts from a pre-built pool for zero-shot tasks.\",\n    \"Research on query-focused summarization using GraphRAG identified the 'lost in the middle' phenomenon in large-context models.\",\n    \"The 'lost in the middle' phenomenon was observed in models such as gpt-4-turbo with 128k tokens.\",\n    \"Testing across context window sizes of 8k, 16k, 32k, and 64k tokens was conducted.\",\n    \"The 8k token context window was universally superior for comprehensiveness in the testing.\",\n    \"The 8k token context window achieved a 58.1% average win rate for comprehensiveness.\",\n    \"The 8k token context window performed comparably to larger windows on diversity and empowerment.\",\n    \"A fixed 8k-token context window was adopted for all query-time LLM use.\",\n    \"Long-context architectural variants are not attributed to RGAN in the provided material.\",\n    \"Dai et al. (2019) proposed recurrence-based attention modifications.\",\n    \"Beltagy et al. (2020) proposed factorized attention approximations.\",\n    \"Zaheer et al. (2020) proposed factorized attention approximations.\",\n    \"Wang et al. (2020) proposed low-rank approximations.\",\n    \"Peng et al. (2021) proposed low-rank approximations.\",\n    \"Dao et al. (2022) proposed IO-aware CUDA kernels for faster exact attention.\",\n    \"RWKV (Peng, 2023) is an architecture replacing attention with convolution and/or linear RNNs.\",\n    \"S4 (Gu et al., 2022) is an architecture replacing attention with convolution and/or linear RNNs.\",\n    \"Hyena (Poli et al., 2023) is an architecture replacing attention with convolution and/or linear RNNs.\",\n    \"Additional source material explicitly describing RGAN's architecture is needed to provide an accurate answer about its particular modifications.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 756,
+    "prompt_eval_count": 625,
+    "total_duration": 13616431611
+  }
+}

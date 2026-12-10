@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)' (arXiv 2212.10496):\nt_||||\n|BM25|38.9|28.5|21.2|**41.8**|\n|mContriever|38.3|22.3|19.5|35.3|\n|HyDE|**41.7**|**30.6**|**30.7**|41.3|\n|_w/ relevance jud_|_gement_||||\n|mDPR|7.3|21.9|18.1|25.8|\n|mBERT|37.4|28.1|27.1|35.1|\n|XLM-R|35.1|32.2|24.8|41.7|\n|mContriever<sup>FT</sup>|**51.2**|**34.2**|**32.4**|**42.3**|\n\n\n\nTable 3: MRR@100 on Mr.Tydi. Best performing w/o relevance and overall system(s) are marked **bold** . \n\nunder-specification of the instruction; more elaborative instructions may help. \n\n|Model|DL19|DL20|\n|---|---|---|\n|Contriever<br>|44.5|42.1|\n|Contriever<sup>FT</sup>|62.1|63.2|\n|HyDE|||\n|w/ Contriever|||\n|w/ Flan-T5 (11b)|48.9|52.9|\n|w/ Cohere (52b)|53.8|53.8|\n|w/ GPT (175b)|**61.3**|**57.9**|\n|w/ Contriever<sup>FT</sup>|||\n|w/ Flan-T5 (11b)|60.2|62.1|\n|w/ Cohere (52b)|61.4|63.1|\n|w/ GPT (175b)|**67.4**|**63.5**|\n\n\n\nTable 4: NDCG@10 on TREC DL19/20. Effect of changing different instruction LMs and using finetuned encoder. Best w/o relevance and overall models are marked **bold** . \n\n### **4.4 Multilingual Retrieval** \n\nMultilingual setup poses several additional challenges to HyDE. The small-sized contrastive encoder gets saturated as the number of languages scales (Conneau et al., 2020; Izacard et al., 2021). Meanwhile, our generative LLM faces an opposite issue: with languages of not as high resource as English or French, the high capacity LLM can get under-trained (Hoffmann et al., 2022). \n\nNevertheless, in Table 3, we still find HyDE able to improve the mContriever model. It can outperform non-Contriever models fine-tuned on and transferred from MS-MARCO. On the other hand, we do observe some margins between HyDE and fine-tuned mContriever<sup>FT</sup> . Since HyDE and mContriever<sup>FT</sup> use similar contrastive encoders, we hypothesize this is because the non-English languages we considered are under-trained in both pre-training and instruction learning stages. \n\n## **5 Analysis** \n\nThe generative LLM and contrastive encoder make up the backbone of HyDE. In this section, we study the effect of changing their realizations. In particular, we consider smaller language models (LM) and fine-tuned encoders. We conduct our studies on TREC DL19/20. \n\nmodels bring improvement to the unsupervised Contriever, with larger models bringing larger improvements. At the time when this paper is written, the Cohere model is still experimental without much detail disclosed. We can only tentatively hypothesize that training techniques may have also played some role in the performance difference. \n\n### **5.2 HyDE with Fine-tuned Encoder** \n\nTo begin with, HyDE with fine-tuned encoder is _not_ the intended usage: HyDE is more powerful and irreplaceable when few relevance labels are present. Here we are interested to find out if and how HyDE embedding can affect fine-tuned encoders. In Table 4, we see that less powerful instruction LMs can negatively impact the overall performan\n\nPassage B, from 'Corrective Retrieval Augmented Generation (CRAG)' (arXiv 2401.15884):\n d1 d2<br>Retrieval Ask : If retrieved  Knowledge Refinement<br>Evaluator documents are<br>correct to  x ? d1 strip1 strip1<br>strip2 kin<br>d2 Decompose \u2026 Filter stripk Recompose<br>stripk<br>Correct<br>Knowledge<br>Correction<br>Knowledge Searching<br>Ambiguous<br>k1<br>x q: Death of a Batman;  k2 kex<br>screenwriter; Wikipedia \u2026<br>Incorrect Rewrite Web Select<br>Search kn<br>Correct Ambiguous Incorrect<br>x + kin x + kin + kex x + kex<br>Generation<br>Generator<br><!-- End of picture text -->\n\nFigure 2: An overview of the proposed CRAG at inference. A retrieval evaluator is constructed to evaluate the relevance of the retrieved documents to the input, and estimate a confidence degree based on which different knowledge retrieval actions of {Correct, Incorrect, Ambiguous} can be triggered. \n\nOur objective is to correct the retrieved documents if they are irrelevant. Specifically, T5-large (Raffel et al., 2020) is adopted for initializing the retrieval evaluator and fine-tuned. Its parameter size is much smaller than the most current LLMs (Touvron et al., 2023a,b; Chowdhery et al., 2023; Anil et al., 2023; Brown et al., 2020; Ouyang et al., 2022; OpenAI, 2023). To ensure all experimental results were comparable with Self-RAG (Asai et al., 2024), the same retrieval results through Contriever (Izacard et al., 2022) provided by Self-RAG were also adopted in our experiments. The relevance signals for fine-tuning the evaluator can be collected from the existing datasets. For example, PopQA (Mallen et al., 2023) provides the golden subject wiki title from wikipedia for each question. We can use that to track a not 100% relevant but rather high-quality passage. We utilized that as the relevance signals for fine-tuning the retrieval evaluator.<sup>2</sup> On the other hand, the negative samples for fine-tuning were all randomly sampled from the retrieval results, which are rather similar to the input query but \n\nnot relevant. More details about this fine-tuning step can be referred to in Appendix B.3. For every question, there are generally 10 documents retrieved. The question is concatenated with each single document as the input, and the evaluator predicts the relevance score for each questiondocument pair individually. We also tried to prompt ChatGPT to identify the retrieval relevance for comparison, but it underperforms as elaborated in Section 5.5. Based on these calculated relevance scores, a final judgment is made as to whether the retrieval is correct or not associated with the action trigger. In our proposed framework, the retrieval quality is evaluated at a relatively low cost without the need to have access to large and expensive LLMs. Compared with the critic model of Self-RAG (Asai et al., 2024) that instructiontuned LLaMA-2 (7B), the evaluator designed in CRAG demonstrates the advantages of being quite lightweight (0.77B). \n\n2https://huggingface.co/datasets/akariasai/PopQA \n\n\n\n<!-- page 5 -->\n|**Algorithm 1:**CRAG Inference|\n|---|\n|**Require :**_E_ (Retrieval Evaluator),_W_ (Query Rewriter),_G_(Generator)|\n|**Input**<br>**:**_x_(Input question),_D_ =_{d_1_, d_2_, ..., dk}_(Retrieved documents)<br>**Output :**_y_(Generated response)|\n|**1** _score\n\nWrite ONE comparative question of the form 'how does <aspect> in paper A differ from <aspect> in paper B', where the aspect is something both passages actually describe (e.g. a method, a metric, a design choice). Give a short reference answer contrasting the two, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How does the mechanism for evaluating retrieval relevance in HyDE differ from the mechanism in CRAG?\",\n  \"answer\": \"HyDE does not explicitly evaluate the relevance of retrieved documents; instead, it relies on a generative LLM to create hypothetical documents that are then used to embed the query for retrieval. In contrast, CRAG employs a dedicated, lightweight retrieval evaluator (initialized with T5-large) that explicitly scores the relevance of retrieved documents to the input query to trigger corrective actions.\",\n  \"quote_a\": \"The generative LLM and contrastive encoder make up the backbone of HyDE. In this section, we study the effect of changing their realizations.\",\n  \"quote_b\": \"A retrieval evaluator is constructed to evaluate the relevance of the retrieved documents to the input, and estimate a confidence degree based on which different knowledge retrieval actions of {Correct, Incorrect, Ambiguous} can be triggered.\"\n}",
+  "usage": {
+    "eval_count": 195,
+    "prompt_eval_count": 1981,
+    "total_duration": 3695879481
+  }
+}

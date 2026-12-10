@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe ColBERTv2 paper explicitly evaluates its model on the BEIR benchmark, reporting nDCG@10 scores across various \"search\" and \"semantic relatedness\" tasks and comparing against other state-of-the-art retrievers. In contrast, the provided text for the RAPTOR paper does not mention or report results on the BEIR benchmark; instead, it focuses its evaluation on specific question-answering datasets such as QASPER, NarrativeQA, and QuALITY, using metrics like F-1, ROUGE, and Accuracy.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The ColBERTv2 paper explicitly evaluates its model on the BEIR benchmark.\",\n    \"The ColBERTv2 paper reports nDCG@10 scores.\",\n    \"The ColBERTv2 paper reports scores across various search tasks.\",\n    \"The ColBERTv2 paper reports scores across various semantic relatedness tasks.\",\n    \"The ColBERTv2 paper compares its model against other state-of-the-art retrievers.\",\n    \"The provided text for the RAPTOR paper does not mention the BEIR benchmark.\",\n    \"The provided text for the RAPTOR paper does not report results on the BEIR benchmark.\",\n    \"The RAPTOR paper focuses its evaluation on specific question-answering datasets.\",\n    \"The RAPTOR paper evaluates on the QASPER dataset.\",\n    \"The RAPTOR paper evaluates on the NarrativeQA dataset.\",\n    \"The RAPTOR paper evaluates on the QuALITY dataset.\",\n    \"The RAPTOR paper uses the F-1 metric.\",\n    \"The RAPTOR paper uses the ROUGE metric.\",\n    \"The RAPTOR paper uses the Accuracy metric.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 247,
+    "prompt_eval_count": 149,
+    "total_duration": 7889546711
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] ) Chunking Strategy:_ The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256, 512) [88]. Larger chunks can capture more context, but they also generate more noise, requiring longer processing time and higher costs. While smaller chunks may not fully convey the necessary context, they do have less noise. However, chunks leads to truncation within sentences, prompting the optimization of a recursive splits and sliding window methods, enabling layered retrieval by merging globally related information across multiple retrieval processes [89]. Nevertheless, these approaches still cannot strike a balance between semantic completeness and context length. Therefore, methods like Small2Big have been proposed, where sentences (small) are used as the retrieval unit, and the preceding and following sentences are\n\n[1] [rag_survey]  Utilize KG in constructing the hierarchical structure of documents contributes to maintaining consistency. It delineates the connections between different concepts and entities, markedly reducing the potential for illusions. Another advantage is the transformation of the information retrieval process into instructions that LLM can comprehend, thereby enhancing the accuracy of knowledge retrieval and enabling LLM to generate contextually coherent responses, thus improving the overall efficiency of the RAG system. To capture the logical relationship between document content and structure, KGP [91] proposed a method of building an index between multiple documents using KG. This KG consists of nodes (representing paragraphs or structures in the documents, such as pages and tables) and edges (indicating semantic/lexical similarity between paragraphs or relationships within the document structure), effectively addressing knowledge retrieval and reasoning problems in a multi-document environment\n\n[2] [rag_survey]  tables) and edges (indicating semantic/lexical similarity between paragraphs or relationships within the document structure), effectively addressing knowledge retrieval and reasoning problems in a multi-document environment. \n\n## _C. Query Optimization_ \n\nOne of the primary challenges with Naive RAG is its direct reliance on the user\u2019s original query as the basis for retrieval. Formulating a precise and clear question is difficult, and imprudent queries result in subpar retrieval effectiveness. Sometimes, the question itself is complex, and the language is not well-organized. Another difficulty lies in language complexity ambiguity. Language models often struggle when dealing with specialized vocabulary or ambiguous abbreviations with multiple meanings. For instance, they may not discern whether \u201cLLM\u201d refers to _large language model_ or a _Master of Laws_ in a legal\n\n[3] [rag_survey]  natural language format. This approach aims to enhance retrieval precision and relevance. On the Knowledge Graph (KG), retrieval granularity includes Entity, Triplet, and sub-Graph. The granularity of retrieval can also be adapted to downstream tasks, such as retrieving Item IDs [40]in recommendation tasks and Sentence pairs [38]. Detailed information is illustrated in Table I. \n\n## _B. Indexing Optimization_ \n\nIn the Indexing phase, documents will be processed, segmented, and transformed into Embeddings to be stored in a vector database. The quality of index construction determines whether the correct context can be obtained in the retrieval phase. \n\n_1) Chunking Strategy:_ The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256,\n\n[4] [rag_survey]  information such as page number, file name, author,category timestamp. Subsequently, retrieval can be filtered based on this metadata, limiting the scope of the retrieval. Assigning different weights to document timestamps during retrieval can achieve time-aware RAG, ensuring the freshness of knowledge and avoiding outdated information. \n\nIn addition to extracting metadata from the original documents, metadata can also be artificially constructed. For example, adding summaries of paragraph, as well as introducing hypothetical questions. This method is also known as Reverse HyDE. Specifically, using LLM to generate questions that can be answered by the document, then calculating the similarity between the original question and the hypothetical question during retrieval to reduce the semantic gap between the question and the answer. \n\n_3) Structural Index:_ One effective method for enhancing information retrieval is to\n\nClaims:\n- Paper [88] proposed splitting documents into chunks based on a fixed number of tokens.\n- Paper [88] is cited in section B (Indexing Optimization) of rag_survey.\n- Paper [89] proposed recursive splits and sliding window methods.\n- Paper [89] proposed methods to enable layered retrieval by merging globally related information.\n- Paper [89] is cited in section B (Indexing Optimization) of rag_survey.\n- Small2Big proposed using sentences as the retrieval unit.\n- Small2Big proposed including preceding and following sentences to balance semantic completeness and context length.\n- Small2Big is cited in section B (Indexing Optimization) of rag_survey.\n- KGP [91] proposed building an index between multiple documents using a Knowledge Graph.\n- The KGP [91] Knowledge Graph consists of nodes representing paragraphs or structures.\n- The KGP [91] Knowledge Graph consists of edges representing semantic or lexical similarity.\n- KGP [91] aims to address knowledge retrieval and reasoning in multi-document environments.\n- KGP [91] is cited in section B (Indexing Optimization) of rag_survey.\n- Reverse HyDE proposed artificially constructing metadata using an LLM.\n- Reverse HyDE uses an LLM to generate hypothetical questions that can be answered by the document.\n- Reverse HyDE calculates similarity between original and hypothetical questions to reduce the semantic gap.\n- Reverse HyDE is cited in section B (Indexing Optimization) of rag_survey.\n- The excerpts mention metadata extraction as a general strategy to filter and limit the scope of retrieval.\n- The excerpts mention time-aware RAG as a general strategy to filter and limit the scope of retrieval.\n- Time-aware RAG involves assigning weights to timestamps.\n- Specific paper citations for metadata extraction and time-aware RAG are not provided in the text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Paper [88] proposed splitting documents into chunks based on a fixed number of tokens.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [88] is cited in section B (Indexing Optimization) of rag_survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [89] proposed recursive splits and sliding window methods.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [89] proposed methods to enable layered retrieval by merging globally related information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [89] is cited in section B (Indexing Optimization) of rag_survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Small2Big proposed using sentences as the retrieval unit.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Small2Big proposed including preceding and following sentences to balance semantic completeness and context length.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Small2Big is cited in section B (Indexing Optimization) of rag_survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP [91] proposed building an index between multiple documents using a Knowledge Graph.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The KGP [91] Knowledge Graph consists of nodes representing paragraphs or structures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The KGP [91] Knowledge Graph consists of edges representing semantic or lexical similarity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP [91] aims to address knowledge retrieval and reasoning in multi-document environments.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP [91] is cited in section B (Indexing Optimization) of rag_survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Reverse HyDE proposed artificially constructing metadata using an LLM.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Reverse HyDE uses an LLM to generate hypothetical questions that can be answered by the document.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Reverse HyDE calculates similarity between original and hypothetical questions to reduce the semantic gap.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Reverse HyDE is cited in section B (Indexing Optimization) of rag_survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention metadata extraction as a general strategy to filter and limit the scope of retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention time-aware RAG as a general strategy to filter and limit the scope of retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Time-aware RAG involves assigning weights to timestamps.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Specific paper citations for metadata extraction and time-aware RAG are not provided in the text.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 743,
+    "prompt_eval_count": 1295,
+    "total_duration": 5769679058
+  }
+}

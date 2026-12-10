@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nIn the provided example output, the specific title of the generated summary is **\"Verdant Oasis Plaza and Unity March\"** [graphrag \u00a7E.2 Community Summary Generation].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided example output contains a generated summary.\",\n    \"The specific title of the generated summary is \\\"Verdant Oasis Plaza and Unity March\\\".\",\n    \"The information is sourced from graphrag section E.2.\",\n    \"Section E.2 of graphrag is titled Community Summary Generation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 78,
+    "prompt_eval_count": 73,
+    "total_duration": 1115253970
+  }
+}

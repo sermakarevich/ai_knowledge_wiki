@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n. \n\n17 \n\n\n\n<!-- page 18 -->\nPublished as a conference paper at ICLR 2024 \n\n### **Example:** \n\n_Text of the child nodes:_ \n\n\u201dAnd you will come with me to my people? We may live here among them, and you will be a great warrior\u2013oh, when Jor dies you may even be chief, for there is none so mighty as my warrior...\u201dBut your father will not permit it\u2013Jor, my father, High Chief of the Galus, will not permit it, for like me you are cos-ata-lo. Oh, CoTan, if we but could!... Bradley noticed that she spoke in English\u2013broken English like Co-Tan\u2019s but equally appealing. \n\n_Summary found in the parent of that node:_\n\n[excerpt 2]\n... Bradley noticed that she spoke in English\u2013broken English like Co-Tan\u2019s but equally appealing. \n\n_Summary found in the parent of that node:_ \n\nThe protagonist, Bradley, is being asked by Co-Tan to stay with her people and become a great warrior, but he refuses and must return to his own country. Tom Billings of Santa Monica arrives and tells them he came to search for a man named Bowen J. Tyler, Jr. Ajor, Co-Tan\u2019s sister, is excited about the possibility of going to Tom\u2019s country to see strange and wonderful things... \n\nThe hallucination here is that the summary states that Jr. Ajor and Co-Tan are sisters, but does not explicitly mention or imply this. \n\nUpon reviewing all parent nodes, we found that",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "In an ICLR 2024 conference paper example, a text excerpt features Bradley and Co-Tan, where Co-Tan speaks in broken English and invites Bradley to stay with her people as a warrior, while her father, Jor, the High Chief of the Galus, forbids it due to their shared \"cos-ata-lo\" status. The associated parent node summary incorrectly hallucinates that Ajor is Co-Tan\u2019s sister, a relationship not explicitly stated in the text, and also mentions Tom Billings of Santa Monica searching for Bowen J. Tyler, Jr.",
+  "usage": {
+    "eval_count": 120,
+    "prompt_eval_count": 381,
+    "total_duration": 1890994120
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **A Ambiguity in Multi-Document QA Distractor Documents**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **A Ambiguity in Multi-Document QA Distractor Documents**\n\nFollowing past work on NaturalQuestions-Open (Izacard et al., 2021; Izacard and Grave, 2021, _inter alia_ ), we use a Wikipedia dump from late 2018 as our retrieval corpus. However, this standard Wikipedia dump has a small amount of temporal mismatch with the NaturalQuestions annotations. \n\nFor example, consider the question \u201cwhat nfl team does robert griffin iii play for\u201d. The NaturalQuestions annotated answer is \u201ccurrently a free agent\u201d. However, the Wikipedia retrieval corpus contains the information that he plays for the \u201cBaltimore Ravens\u201d, since he was released from the team between the Wikipedia dump\u2019s timestamp and the NaturalQuestions annotation process. \n\nWe use the ambiguity annotations of Min et al. (2020) to create a subset unambiguous questions. Experiments on this unambiguous subset of the data show similar results and conclusions as the experiments on the full questions collection (Figure 12). \n\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents<br>(~4K tokens, unambiguous questions)<br>75<br>70<br>65<br>60<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>claude-1.3 gpt-3.5-turbo-16k-0613<br>claude-1.3-100k mpt-30b-instruct<br>gpt-3.5-turbo-0613 longchat-13b-16k<br>Accuracy<br><!-- End of picture text -->\n\nFigure 12: Language model performance on a unambiguous subset of questions. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper investigates how language models struggle to retrieve relevant information from the middle of long contexts, using multi-document question answering as a primary evaluation task. This appendix section addresses potential data quality issues in the NaturalQuestions-Open dataset, specifically temporal mismatches between the Wikipedia corpus and question annotations. It demonstrates that the observed performance degradation persists even when restricting the analysis to a subset of unambiguous questions.",
+  "usage": {
+    "eval_count": 79,
+    "prompt_eval_count": 691,
+    "total_duration": 1617441292
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\nReference answer: Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\nModel's answer: The Graph RAG and Dense Passage Retrieval (DPR) approaches differ significantly in how they initially process text chunks from source documents, both in their methodology and their underlying goals.\n\n**Processing Method:**\n\nGraph RAG employs an LLM-based extraction pipeline. After splitting documents into text chunks, an LLM performs domain-tailored summarization on each chunk to identify entities and relationships. The prompts used by the LLM are specifically customized to the domain of the dataset. This is a multi-stage, interpretive process where the LLM actively reads and extracts structured information (entities, relationships, and covariates) from the text.\n\nIn contrast, DPR uses a dense encoder, denoted EP(\u00b7), which maps each text passage to a *d*-dimensional real-valued vector in a continuous space. This is a single encoding step that produces a numerical representation of the passage, rather than extracting explicit semantic structures. The goal is to create a vector that can later be compared via dot product similarity to a question vector.\n\n**Chunk Size and Structure:**\n\nGraph RAG treats chunk size as a fundamental design trade-off. Longer chunks reduce the number of LLM calls (lowering cost) but degrade recall of information appearing early in the chunk. Shorter chunks improve recall but increase computational cost. This creates a recall-precision tension that must be carefully managed.\n\nDPR, on the other hand, uses **fixed-length passages** rather than natural paragraphs. The authors specifically note that they experimented with natural paragraphs in preliminary trials but found that fixed-length passages performed better in both retrieval quality and final question-answering accuracy. The ideal passage size depends on both the retriever and the reader.\n\n**Purpose of Initial Processing:**\n\nIn Graph RAG, the initial chunk processing is a means to build a knowledge graph. The extracted entities and relationships feed into community detection (e.g., using the Leiden algorithm), which partitions the graph into communities that are then summarized in parallel. At query time, a final round of query-focused summarization over all community summaries produces a \"global answer.\"\n\nIn DPR, the initial processing is purely for retrieval. The vector index over all passages (which can be very large, such as 21 million passages) enables efficient retrieval of the top *k* most relevant passages (typically 20\u2013100) for a given question. The system then relies on a separate reader component to generate the answer from those retrieved passages.\n\n**Semantic Handling:**\n\nA key qualitative distinction is that DPR captures lexical variations and semantic relationships through its dense vector representations, making it well-suited for cases where the question and relevant passage use different wording to express the same concept. Graph RAG, by contrast, explicitly extracts and structures semantic relationships (entities, edges, covariates) through LLM interpretation, enabling more complex reasoning over the resulting knowledge graph at query time.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Graph RAG uses an LLM to extract entities and relationships from chunks to build a knowledge graph, while DPR encodes chunks into vectors for similarity-based retrieval, fully covering the key differences described in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 782,
+    "total_duration": 1371767676
+  }
+}

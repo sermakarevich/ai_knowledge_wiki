@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag] For 2-way classification, we compare against Thorne and Vlachos [57], who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between the top _k_ documents retrieved by RAG and gold evidence annotations. We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\n[1] [rag] See Appendix D for further details. \n\nTable 2: Generation and classification Test Scores. MS-MARCO SotA is [4], FEVER-3 is [68] and FEVER-2 is [57] *Uses gold context/evidence. Best model without gold access underlined. \n\n|Closed<br>Book|Model<br>T5-11B [52]<br>T5-11B+SSM[52]|NQ<br>34.5<br>36.6|TQA<br>- /50.1<br>- /60.5|WQ<br>37.4<br>44.7|CT<br>-<br>-|Model|Jeop<br>B-1|ardy<br> QB-1|MSM<br>R-L|ARCO <br>B-1|FVR3 <br>Label|FVR2<br>Acc.|\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|Open|REALM [20]|40.4|- / -|40.7|46.8|SotA|-|-|**49.8* **|**49.9***|**76.8**|**92.2***|\n|Book|DPR [26]|41.5|**57.9**/ -|41.1|50.6|BART|15.1|19.7|38.2|41.6|64.0|81.1|\n||RAG-Token|44.1|55.2/66.1|**45.5**|50.0|RAG-Tok.|**17.3**|**22.2**|40.1|41.5|725|895|\n||RAG-Seq.|**44.5**|56.8/**68.0**|45.2|**52.2**|RAG-Seq.|14.7|21.4|40.8|44.2|.|.|\n\n[2] [rag] #### **4.4 Fact Verification** \n\nTable 2 shows our results on FEVER. For 3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does not require. \n\n6 \n\n\n\n<!-- page 7 -->\n\n\n<!-- Start of picture text -->\nDocument 1 : his works are considered classics of American Doc 1<br>literature ... His wartime experiences formed the basis for his novel Doc 2<br>\u201dA Farewell to Arms\u201d  (1929) ... Doc 3<br>Document 2 : ... artists of the 1920s \u201dLost Generation\u201d expatriate Doc 4<br>community. His debut novel,  \u201dThe Sun Also Rises\u201d , was published<br>in 1926. Doc 5<br>BOS \u201d TheSunAlsoR ises \u201d is a novelbythisauthorof \u201d AFarewell toArms\u201d<br><!-- End of picture text -->\n\nFigure 2: RAG-Token document posterior _p_ ( _zi|x, yi, y\u2212i_ ) for each generated token for input \u201cHemingway\" for Jeopardy generation with 5 retrieved documents. The posterior for document 1 is high when generating \u201cA Farewell to Arms\" and for document 2 when generating \u201cThe Sun Also Rises\". \n\nTable 3: Examples from generation tasks. RAG models generate more specific and factually accurate responses. \u2018?\u2019 indicates factually incorrect responses, * indicates partially correct responses.\n\n[3] [dpr] ## **C Qualitative Analysis** \n\nAlthough DPR performs better than BM25 in general, the retrieved passages of these two retrievers actually differ qualitatively. Methods like BM25 are sensitive to highly selective keywords and phrases, but cannot capture lexical variations or semantic relationships well. In contrast, DPR excels at semantic representation, but might lack sufficient capacity to represent salient phrases which appear rarely. Table 7 illustrates this phenomenon with two examples. In the first example, the top scoring passage from BM25 is irrelevant, even though keywords such as _England_ and _Ireland_ appear multiple times. In comparison, DPR is able to return \n\n||**Top-1**|**Top-5**|**Top-20**|**Top-100**|\n|---|---|---|---|---|\n|Gold|44.9|66.8|78.1|85.0|\n|Dist. Sup.|43.9|65.3|77.1|84.4|\n\n\n\nTable 5: Retrieval accuracy on the development set of Natural Questions, trained on passages that match the gold context (Gold) or the top BM25 passage that contains the answer (Dist. Sup.). \n\n|**Sim **|**Loss**||**Retrieva**|**l Accur**|**acy**|\n|---|---|---|---|---|---|\n|||Top-1|Top-5|Top-20|Top-100|\n|DP|NLL|**44.9**|**66.8**|**78.1**|**85.0**|\n||Triplet|41.6|65.0|77.2|84.5|\n|L2|NLL|43.5|64.7|76.1|83.1|\n||Triplet|42.2|66.0|**78.1**|84.9|\n\n[4] [rag] #### **4.1 Open-domain Question Answering** \n\nTable 1 shows results for RAG along with state-of-the-art models. On all four open-domain QA tasks, RAG sets a new state of the art (only on the T5-comparable split for TQA). RAG combines the generation flexibility of the \u201cclosed-book\u201d (parametric only) approaches and the performance of \"open-book\" retrieval-based approaches. Unlike REALM and T5+SSM, RAG enjoys strong results without expensive, specialized \u201csalient span masking\u201d pre-training [20]. It is worth noting that RAG\u2019s retriever is initialized using DPR\u2019s retriever, which uses retrieval supervision on Natural Questions and TriviaQA. RAG compares favourably to the DPR QA system, which uses a BERT-based \u201ccrossencoder\u201d to re-rank documents, along with an extractive reader. RAG demonstrates that neither a re-ranker nor extractive reader is necessary for state-of-the-art performance. \n\nThere are several advantages to generating answers even when it is possible to extract them. Documents with clues about the answer but do not contain the answer verbatim can still contribute towards a correct answer being generated, which is not possible with standard extractive approaches, leading \n\n5 \n\n\n\n<!-- page 6 -->\nTable 1: Open-Domain QA Test Scores. For TQA, left column uses the standard test set for OpenDomain QA, right column uses the TQA-Wiki test set. See Appendix D for further details. \n\nTable 2: Generation and classification Test Scores. MS-MARCO SotA is [4], FEVER-3 is [68] and FEVER-2 is [57] *Uses gold context/evidence. Best model without gold access underlined.\n\nClaims:\n- The top retrieved document is from a gold article in 71% of cases.\n- This statistic is cited in section 4.4 of the RAG paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The top retrieved document is from a gold article in 71% of cases.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This statistic is cited in section 4.4 of the RAG paper.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 82,
+    "prompt_eval_count": 1885,
+    "total_duration": 1648607906
+  }
+}

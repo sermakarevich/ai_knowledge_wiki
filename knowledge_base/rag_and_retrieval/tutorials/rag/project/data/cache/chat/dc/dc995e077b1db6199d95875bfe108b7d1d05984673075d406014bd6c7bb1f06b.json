@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag]  its own evidence. We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between the top _k_ documents retrieved by RAG and gold evidence annotations. We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases. \n\n#### **4.5 Additional Results** \n\n**Generation Diversity** Section 4.3 shows that RAG models are more factual and specific than BART for Jeopardy question generation. Following recent work on diversity-promoting decoding [33, 59, 39], we also investigate generation diversity by calculating the ratio of distinct ngrams to total ngrams generated\n\n[1] [rag] Table 6 presents ablation results on the dev set, noting that RAG models are equivalent for the FEVER classification task. Performance metrics across datasets NQ, TQA, WQ, CT, Jeopardy, MS MARCO, and FEVER show that the RAG-Sequence model achieves the highest scores on NQ (44.0), TQA (55.8), WQ (44.9), CT (53.4), and MS MARCO (57.2), while RAG-Token leads on Jeopardy (17.9), MS MARCO (22.6), and FEVER-2 (49.4). Specific scores include RAG-Token-BM25 at 29.7 on NQ and 751 on FEVER-3, and RAG-Token-Frozen at 37.8 on NQ and 894 on FEVER-2. Additionally, a query experiment using the template \u201cWho is {position}?\u201d demonstrated that the NQ RAG model answers 70% correctly with the 2016 index and 68% with the 2018 index, whereas accuracy drops to 12% with mismatched indices.\n\n[2] [rag] The FEVER dataset, introduced by James Thorne, Andreas Vlachos, Christos Christodoulopoulos, and Arpit Mittal in 2018 (ACL, pages 809\u2013819), is a large-scale benchmark for fact extraction and verification that requires classifying natural language claims as supported, refuted, or not enough info based on Wikipedia evidence. The task combines retrieval with entailment reasoning and serves as a testbed for RAG models\u2019 classification capabilities; specifically, the described approach maps FEVER labels to single output tokens, trains directly on claim-class pairs without supervision on retrieved evidence, and follows the practice of re-generating claims before classifying using the final hidden state representation while marginalizing across documents.\n\n[3] [rag]  FEVER\u2019s other sub-task involves extracting sentences from Wikipedia as evidence supporting the classification prediction. As FEVER uses a different Wikipedia dump to us, directly tackling this task is not straightforward. We hope to address this in future work. \n\n### **F Null Document Probabilities** \n\nWe experimented with adding \"Null document\" mechanism to RAG, similar to REALM [20] in order to model cases where no useful information could be retrieved for a given input. Here, if _k_ documents were retrieved, we would additionally \"retrieve\" an empty document and predict a logit for the null document, before marginalizing over _k_ + 1 predictions. We explored modelling this null document logit by learning (i) a document embedding for the null document, (ii) a static\n\n[4] [rag] ran Associates, Inc., 2015. URL `http://papers.nips.cc/paper/5846-end-to-end-memory-networks.pdf` . \n\n14 \n\n\n\n<!-- page 15 -->\n- [56] James Thorne, Andreas Vlachos, Christos Christodoulopoulos, and Arpit Mittal. FEVER: a large-scale dataset for fact extraction and VERification. In _Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers)_ , pages 809\u2013819, New Orleans, Louisiana, June 2018. Association for Computational Linguistics. doi: 10.18653/v1/N18-1074. URL `https://www.acl\n\n[5] [self_rag]  Andreas Vlachos, Christos Christodoulopoulos, and Arpit Mittal. FEVER: a largescale dataset for fact extraction and VERification. In _Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers)_ , 2018. URL https://aclanthology.org/N18-1074. \n\n14 \n\n\n\n<!-- page 15 -->\nPreprint. \n\n- Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et al. Llama 2: Open\n\n[6] [rag] , rather than the more conventional open-domain test set, which we attribute to the official Wiki test set questions being simpler to answer from Wikipedia. \n\n### **E Further Details on FEVER** \n\nFor FEVER classification, we follow the practice from [32], and first re-generate the claim, and then classify using the representation of the final hidden state, before finally marginalizing across documents to obtain the class probabilities. The FEVER task traditionally has two sub-tasks. The first is to classify the claim as either \"Supported\", \"Refuted\" or \"Not Enough Info\", which is the task we explore in the main paper. FEVER\u2019s other sub-task involves extracting sentences from Wikipedia as evidence supporting the classification prediction. As FEVER uses a different Wikipedia dump to us, directly tackling this\n\n[7] [rag]  F\u00e9vry et al. [14] follow this convention in order to compare with Roberts et al. [52] (See appendix of [14]). We report results on both test sets to enable fair comparison to both approaches. We find that our performance is much higher using the official Wiki test set, rather than the more conventional open-domain test set, which we attribute to the official Wiki test set questions being simpler to answer from Wikipedia. \n\n### **E Further Details on FEVER** \n\nFor FEVER classification, we follow the practice from [32], and first re-generate the claim, and then classify using the representation of the final hidden state, before finally marginalizing across documents to obtain the class probabilities. The FEVER task traditionally has two sub-tasks. The first is to classify\n\n[8] [rag] .7%**|16.8%<br>**37.4%**|Gold<br>BART|89.6%<br>707%|90.0%<br>324%|\n|Both good<br>Bth|11.7%<br>177%|11.8%<br>69%|RAG-Token|.<br>77.8%|.<br>46.8%|\n|o poor|.|.|RAGS|835%|538%|\n|No majority|20.8%|20.1%|-eq.|.|.|\n\n\n\nTable 6: Ablations on the dev set. As FEVER is a classification task, both RAG models are equivalent. \n\n|Model|NQ|\n\n[9] [rag_survey]  , vol. 9, pp. 346\u2013361, 2021. \n\n- [149] J. Thorne, A. Vlachos, C. Christodoulopoulos, and A. Mittal, \u201cFever: a large-scale dataset for fact extraction and verification,\u201d _arXiv preprint arXiv:1803.05355_ , 2018. \n\n- [150] N. Kotonya and F. Toni, \u201cExplainable automated fact-checking for public health claims,\u201d _arXiv preprint arXiv:2010.09926_ , 2020. \n\n- [151] R. Lebret, D. Grangier, and M. Auli, \u201cNeural text generation\n\nClaims:\n- In 71% of cases, the top retrieved document was from a gold article.\n- This statistic is cited in section 4.4 of the RAG paper.\n- Section 4.4 of the RAG paper is titled 'Fact Verification'.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"In 71% of cases, the top retrieved document was from a gold article.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This statistic is cited in section 4.4 of the RAG paper.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Section 4.4 of the RAG paper is titled 'Fact Verification'.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 118,
+    "prompt_eval_count": 1954,
+    "total_duration": 23553394011
+  }
+}

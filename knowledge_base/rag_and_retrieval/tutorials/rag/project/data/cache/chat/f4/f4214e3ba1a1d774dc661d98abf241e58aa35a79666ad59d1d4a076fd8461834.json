@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.2 TRAINING THE GENERATOR MODEL\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.2 TRAINING THE GENERATOR MODEL\n\n**Data collection for generator.** Given an input-output pair ( _x, y_ ), we augment the original output _y_ using the retrieval and critic models to create supervised data that precisely mimics the SELFRAG inference-time process (Section 3.1). For each segment _yt \u2208 y_ , we run _C_ to assess whether additional passages could help to enhance generation. If retrieval is required, the retrieval special token **<mark>Retrieve</mark>** =Yes is added, and _R_ retrieves the top _K_ passages, **D** . For each passage, _C_ further evaluates whether the passage is relevant and predicts **<mark>I</mark> S** **<mark>R</mark> EL** . If a passage is relevant, _C_ further evaluates whether the passage supports the model generation and predicts **<mark>I</mark> S** **<mark>S</mark> UP** . Critique tokens **<mark>I</mark> S** **<mark>R</mark> EL** and **<mark>I</mark> S** **<mark>S</mark> UP** are appended after the retrieved passage or generations. At the end of the output, _y_ (or _yT_ ), _C_ predicts the overall utility token **<mark>I</mark> S** **<mark>U</mark> SE** , and an augmented output with reflection tokens and the original input pair is added to _Dgen_ . See the example training data in Figure 2. \n\n**Generator learning.** We train the generator model _M_ by training on the curated corpus augmented with reflection tokens _Dgen_ using the standard next token objective: \n\n\n\nUnlike _C_ training (Eq. 1), _M_ learns to predict the target output as well as the reflection tokens. During training, we mask out the retrieved text chunks (surrounded by <p> and </p> in Figure 2) for loss calculation and expand the original vocabulary _V_ with a set of reflection tokens _{_ **<mark>Critique</mark>** _,_ **<mark>Retrieve</mark>** _}_ . \n\n**Connections to prior work on learning with critique.** Recent work incorporates additional critique (feedback) during training, e.g., RLHF (Ouyang et al. 2022) via PPO. While PPO relies on \n\n5 \n\n\n\n<!-- page 6 -->\nPreprint. \n\nseparate\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the training procedure for the generator model in the Self-RAG framework, specifically describing how supervised data is created by augmenting outputs with reflection tokens from the critic and retrieval models. It explains the generator's learning objective, which involves predicting both the target text and these critique tokens while masking retrieved passages during loss calculation.",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 954,
+    "total_duration": 1618421227
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address challenges related to multi-hop reasoning, multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR:** This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of retrieving only short contiguous chunks. It constructs a tree with differing levels of summarization to integrate information across lengthy documents and demonstrates state-of-the-art results on question-answering tasks involving \"complex, multi-step reasoning\" [raptor \u00a7Abstract] [raptor \u00a71 Introduction].\n*   **GraphRAG:** This paper presents a \"GraphRAG Approach to Query-Focused Summarization,\" specifically addressing the transition from local to global understanding, which implies handling global summarization and multi-document contexts [graphrag \u00a7Title].\n*   **MultiHop-RAG:** Cited in the references, this paper is titled \"MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries,\" directly addressing multi-hop reasoning [graphrag \u00a7References].\n*   **HotpotQA:** Cited in the references, this dataset is described as being for \"diverse, explainable multi-hop question answering\" [rag_survey \u00a7References].\n*   **MuSiQue:** Cited in the references, this paper involves \"Multihop questions via single-hop question composition\" [rag_survey \u00a7References].\n*   **NarrativeQA:** Cited in the references, this dataset is described as a \"reading comprehension challenge\" that involves understanding an entire book, which requires integrating knowledge from multiple parts of a text [rag_survey \u00a7References] [raptor \u00a71 Introduction].\n*   **Eli5:** Cited in the references, this paper addresses \"Long form question answering\" [rag_survey \u00a7References].\n*   **KGP:** Mention",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursive abstractive processing for tree-organized retrieval.\",\n    \"RAPTOR addresses the limitation of retrieving only short contiguous chunks.\",\n    \"RAPTOR constructs a tree with differing levels of summarization.\",\n    \"RAPTOR integrates information across lengthy documents.\",\n    \"RAPTOR demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n    \"GraphRAG presents a GraphRAG Approach to Query-Focused Summarization.\",\n    \"GraphRAG addresses the transition from local to global understanding.\",\n    \"GraphRAG implies handling global summarization and multi-document contexts.\",\n    \"MultiHop-RAG is cited in the references of the GraphRAG paper.\",\n    \"MultiHop-RAG is titled 'MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries'.\",\n    \"MultiHop-RAG directly addresses multi-hop reasoning.\",\n    \"HotpotQA is cited in the references of the RAG survey.\",\n    \"HotpotQA is a dataset for diverse, explainable multi-hop question answering.\",\n    \"MuSiQue is cited in the references of the RAG survey.\",\n    \"MuSiQue involves multihop questions via single-hop question composition.\",\n    \"NarrativeQA is cited in the references of the RAG survey.\",\n    \"NarrativeQA is described as a reading comprehension challenge.\",\n    \"NarrativeQA involves understanding an entire book.\",\n    \"NarrativeQA requires integrating knowledge from multiple parts of a text.\",\n    \"NarrativeQA is cited in the introduction of the RAPTOR paper.\",\n    \"Eli5 is cited in the references of the RAG survey.\",\n    \"Eli5 addresses long form question answering.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 385,
+    "prompt_eval_count": 422,
+    "total_duration": 33323768742
+  }
+}

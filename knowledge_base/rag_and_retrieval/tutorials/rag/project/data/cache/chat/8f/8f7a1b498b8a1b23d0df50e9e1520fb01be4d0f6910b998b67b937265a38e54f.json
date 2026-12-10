@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2112.01488] We thus primarily used results and models from the rich recent literature on these problems, with models like RocketQAv2 and SPLADEv2.\n\n[1] [2309.15217] We therefore focus on metrics that are fully self-contained and reference-free. We focus in particular three quality aspects, which we argue are of central importance.\n\nClaims:\n- Passage A is associated with the identifier [2112.01488].\n- Passage B is associated with the identifier [2309.15217].\n- Passage A relies on established results from existing literature.\n- Passage A relies on models from existing literature.\n- Passage A cites RocketQAv2.\n- Passage A cites SPLADEv2.\n- Passage A's approach is grounded in prior work.\n- Passage A's approach is grounded in specific model implementations.\n- Passage B focuses on metrics that are fully self-contained.\n- Passage B focuses on metrics that are reference-free.\n- Passage B prioritizes specific quality aspects.\n- Passage B argues that the prioritized quality aspects are of central importance.\n- Passage B does not rely on external references.\n- Passage B does not rely on specific named models.\n- Passage A uses existing models.\n- Passage A uses existing literature.\n- Passage B uses self-contained metrics.\n- Passage B uses reference-free metrics.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Passage A is associated with the identifier [2112.01488].\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage B is associated with the identifier [2309.15217].\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage A relies on established results from existing literature.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage A relies on models from existing literature.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage A cites RocketQAv2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage A cites SPLADEv2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage A's approach is grounded in prior work.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage A's approach is grounded in specific model implementations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage B focuses on metrics that are fully self-contained.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage B focuses on metrics that are reference-free.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage B prioritizes specific quality aspects.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage B argues that the prioritized quality aspects are of central importance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage B does not rely on external references.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Passage B does not rely on specific named models.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Passage A uses existing models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage A uses existing literature.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage B uses self-contained metrics.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Passage B uses reference-free metrics.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 539,
+    "prompt_eval_count": 351,
+    "total_duration": 4011950535
+  }
+}

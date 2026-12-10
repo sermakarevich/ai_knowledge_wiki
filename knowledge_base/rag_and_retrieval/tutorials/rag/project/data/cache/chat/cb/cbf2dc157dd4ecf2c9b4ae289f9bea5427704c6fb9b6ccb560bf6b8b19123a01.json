@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **E System Prompts** > **E.2 Community Summary Generation**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **E System Prompts** > **E.2 Community Summary Generation**\n \"summary\": <executive` ~~`s`~~ `ummary>, \"rating\": <impact` ~~`s`~~ `everity` ~~`r`~~ `ating>, \"rating` ~~`e`~~ `xplanation\": <rating` ~~`e`~~ `xplanation>, \"findings\": [` _{{_ `\"summary\":<insight` ~~`1 s`~~ `ummary>, \"explanation\": <insight` ~~`1 e`~~ `xplanation>` _}}_ `,` _{{_ `\"summary\":<insight` ~~`2 s`~~ `ummary>, \"explanation\": <insight` ~~`2 e`~~ `xplanation>` _}}_ `]` _}}_ \n\n```\n---GroundingRules---\n```\n\n```\nPointssupportedbydatashouldlisttheirdatareferencesasfollows:\n```\n\n```\n\"Thisisanexamplesentencesupportedbymultipledatareferences[Data:<datasetname>(recordids);\n<datasetname>(recordids)].\"\n```\n\n```\nDonotlistmorethan5recordidsinasinglereference.Instead,listthetop5mostrelevantrecord\nidsandadd\"+more\"toindicatethattherearemore.\n```\n\n```\nForexample:\n\"PersonXistheownerofCompanyYandsubjecttomanyallegationsofwrongdoing[Data:Reports(1),\nEntities(5,7);Relationships(23);Claims(7,2,34,64,46,+more)].\"\n```\n\n```\nwhere1,5,7,23,2,34,46,and64representtheid(nottheindex)oftherelevantdatarecord.\n```\n\n```\nDonotincludeinformationwherethesupportingevidenceforitisnotprovided.\n```\n\n```\n---Example---\n```\n\n```\nInput:\n```\n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents the specific system prompt template used in the GraphRAG pipeline to generate community summaries, detailing the required JSON output structure and strict grounding rules for citing data references. It serves as a practical implementation example within the appendix, illustrating how the LLM is instructed to synthesize entity relationships into structured insights while maintaining traceability to the underlying knowledge graph records.",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 817,
+    "total_duration": 1804575875
+  }
+}

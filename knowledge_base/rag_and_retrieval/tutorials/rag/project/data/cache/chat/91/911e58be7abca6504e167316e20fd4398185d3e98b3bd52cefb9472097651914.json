@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers across the four groups differ in the type of external knowledge source they retrieve from, reflecting a progression from a single, well-defined corpus to increasingly diverse and structured knowledge representations:\n\n**Group 0 (2004.04906, 2005.11401, 2112.01488):** These papers retrieve from **Wikipedia** specifically. The Retrieval-Augmented Generation paper (2005.11401) uses a Wikipedia dump as its retrieval corpus for the FEVER fact-verification task, and the ColBERTv2 paper (2112.01488) works within retrieval benchmarks grounded in Wikipedia-based text corpora.\n\n**Group 1 (2212.10496, 2307.03172, 2309.15217):** These papers retrieve from **general documents or text passages** drawn from various text corpora. For example, 2212.10496 works with scientific paper passages (SciFact), 2307.03172 uses retrieved documents in a multi-document QA setup, and 2309.15217 evaluates retrieval from large text corpora. The common thread is unstructured text passages rather than a single named source.\n\n**Group 2 (2310.11511, 2312.10997, 2401.05856):** The survey paper 2312.10997 highlights a **broad taxonomy of retrieval sources**, including:\n- **Text** (Wikipedia, datasets like FactoW, search engines)\n- **Semi-structured data** (e.g., PDF documents)\n- **Structured data** (Knowledge Graphs)\n- **LLMs-Generated Content** (exploiting the LLM's own internal knowledge)\n\nThis group represents the widest range of source types, acknowledging that retrieval sources have evolved beyond plain text.\n\n**Group 3 (2401.15884, 2401.18059, 2404.16130):** These papers retrieve from **knowledge graphs** specifically. Paper 2404.16130 employs a GraphRAG approach that extracts entities, relationships, and claims from text to construct knowledge graphs, which then serve as the retrieval backbone. This is consistent with industry tools like Neo4J's GraphRAG ecosystem and NebulaGraph's graph-based RAG.\n\n**In summary**, the key differences lie in specificity and structure: Group 0 is anchored to a single well-known corpus (Wikipedia); Group 1 generalizes to arbitrary text passages; Group 2 encompasses the full spectrum of source types (text, semi-structured, structured, and LLM-generated); and Group 3 narrows focus to structured knowledge graphs as the primary retrieval source. This progression reflects the broader evolution of RAG systems from simple text retrieval toward more structured and diverse knowledge representations.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The papers across the four groups differ in the type of external knowledge source they retrieve from.\",\n    \"The groups reflect a progression from a single, well-defined corpus to increasingly diverse and structured knowledge representations.\",\n    \"Group 0 consists of papers 2004.04906, 2005.11401, and 2112.01488.\",\n    \"Papers in Group 0 retrieve from Wikipedia specifically.\",\n    \"Paper 2005.11401 is the Retrieval-Augmented Generation paper.\",\n    \"Paper 2005.11401 uses a Wikipedia dump as its retrieval corpus.\",\n    \"Paper 2005.11401 is used for the FEVER fact-verification task.\",\n    \"Paper 2112.01488 is the ColBERTv2 paper.\",\n    \"Paper 2112.01488 works within retrieval benchmarks grounded in Wikipedia-based text corpora.\",\n    \"Group 1 consists of papers 2212.10496, 2307.03172, and 2309.15217.\",\n    \"Papers in Group 1 retrieve from general documents or text passages drawn from various text corpora.\",\n    \"Paper 2212.10496 works with scientific paper passages from SciFact.\",\n    \"Paper 2307.03172 uses retrieved documents in a multi-document QA setup.\",\n    \"Paper 2309.15217 evaluates retrieval from large text corpora.\",\n    \"The common thread in Group 1 is unstructured text passages rather than a single named source.\",\n    \"Group 2 consists of papers 2310.11511, 2312.10997, and 2401.05856.\",\n    \"Paper 2312.10997 is a survey paper.\",\n    \"Paper 2312.10997 highlights a broad taxonomy of retrieval sources.\",\n    \"The taxonomy in Paper 2312.10997 includes Text sources such as Wikipedia, datasets like FactoW, and search engines.\",\n    \"The taxonomy in Paper 2312.10997 includes Semi-structured data sources such as PDF documents.\",\n    \"The taxonomy in Paper 2312.10997 includes Structured data sources such as Knowledge Graphs.\",\n    \"The taxonomy in Paper 2312.10997 includes LLMs-Generated Content.\",\n    \"Group 2 represents the widest range of source types among the groups.\",\n    \"Group 2 acknowledges that retrieval sources have evolved beyond plain text.\",\n    \"Group 3 consists of papers 2401.15884, 2401.18059, and 2404.16130.\",\n    \"Papers in Group 3 retrieve from knowledge graphs specifically.\",\n    \"Paper 2404.16130 employs a GraphRAG approach.\",\n    \"Paper 2404.16130 extracts entities, relationships, and claims from text to construct knowledge graphs.\",\n    \"The knowledge graphs in Paper 2404.16130 serve as the retrieval backbone.\",\n    \"Paper 2404.16130 is consistent with industry tools like Neo4J's GraphRAG ecosystem.\",\n    \"Paper 2404.16130 is consistent with NebulaGraph's graph-based RAG.\",\n    \"The key differences between the groups lie in specificity and structure.\",\n    \"Group 0 is anchored to a single well-known corpus, Wikipedia.\",\n    \"Group 1 generalizes to arbitrary text passages.\",\n    \"Group 2 encompasses the full spectrum of source types including text, semi-structured, structured, and LLM-generated content.\",\n    \"Group 3 narrows focus to structured knowledge graphs as the primary retrieval source.\",\n    \"The progression of the groups reflects the broader evolution of RAG systems.\",\n    \"RAG systems have evolved from simple text retrieval toward more structured and diverse knowledge representations.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 968,
+    "prompt_eval_count": 702,
+    "total_duration": 14968860487
+  }
+}

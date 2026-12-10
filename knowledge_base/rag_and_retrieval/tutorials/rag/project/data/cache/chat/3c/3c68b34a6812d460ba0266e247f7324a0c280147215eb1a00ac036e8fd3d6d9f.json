@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: 1 # Retrieval-Augmented Generation for Large Language Models: A Survey Yunfan Gao<sup>a</sup> , Yun Xiong<sup>b</sup> , Xinyu Gao<sup>b</sup> , Kangxiang Jia<sup>b</sup> , Jinliu Pan<sup>b</sup> , Yuxi Bi<sup>c</sup> , Yi Dai<sup>a</sup> , Jiawei Sun<sup>a</sup> , Meng Wang<sup>c</sup> , and Haofen Wang<sup>a,c</sup> > aShanghai Research Institute for Intelligent Autonomous Systems, Tongji University > bShanghai Key Laboratory of Data Science, School of Computer Science, Fudan University > cCollege of Design and Innovation, Tongji University **_Abstract_ \u2014Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domainspecific information. RAG synergistically merges LLMs\u2019 intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive revi\n\nSection: Retrieval-Augmented Generation for Large Language Models: A Survey > _C. Query Optimization_\n\nChunk:\nRetrieval-Augmented Generation for Large Language Models: A Survey \u2014 Retrieval-Augmented Generation for Large Language Models: A Survey > _C. Query Optimization_\n\nOne of the primary challenges with Naive RAG is its direct reliance on the user\u2019s original query as the basis for retrieval. Formulating a precise and clear question is difficult, and imprudent queries result in subpar retrieval effectiveness. Sometimes, the question itself is complex, and the language is not well-organized. Another difficulty lies in language complexity ambiguity. Language models often struggle when dealing with specialized vocabulary or ambiguous abbreviations with multiple meanings. For instance, they may not discern whether \u201cLLM\u201d refers to _large language model_ or a _Master of Laws_ in a legal context. \n\n_1) Query Expansion:_ Expanding a single query into multiple queries enriches the content of the query, providing further context to address any lack of specific nuances, thereby ensuring the optimal relevance of the generated answers. \n\n_Multi-Query_ . By employing prompt engineering to expand queries via LLMs, these queries can then be executed in parallel. The expansion of queries is not random, but rather meticulously designed. \n\n_Sub-Query_ . The process of sub-question planning represents the generation of the necessary sub-questions to contextualize and fully answer the original question when combined. This process of adding relevant context is, in principle, similar to query expansion. Specifically, a complex question can be decomposed into a series of simpler sub-questions using the least-to-most prompting method [92]. \n\n_Chain-of-Verification(CoVe)_ . The expanded queries undergo validation by LLM to achieve the effect of reducing hallucinations. Validated expanded queries typically exhibit higher reliability [93]. \n\n\n\n<!-- page 9 -->\n9 \n\n_2) Query Transformation:_ The core concept is to retrieve chunks based on a transformed query instead of the user\u2019s original query. \n\n_Query Rewrite_ .The original queries are not always optimal for LLM retrieval, especially in real-world scenarios. Therefore, we can prompt LLM to rewrite the queries. In addition to using LLM for query rewriting, specialized smaller language models, such as RRR (Rewrite-retrieve-read) [7]. The implementation of the query rewrite method in the Taobao, known as BEQUE [9] has notably enhanced recall effectiveness for long-tail queries, resulting in a rise in GMV. \n\nAnother query transformation method is to use prompt engineering to let LLM generate a query based on the original query for subsequent retrieval. HyDE [11] construct hypothetical documents (assumed answers to the original query). It focuses on embedding similarity from answer to answer rather than seeking\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section from a survey on Retrieval-Augmented Generation (RAG) addresses the limitations of naive RAG systems, which often struggle with ambiguous or poorly formulated user queries. It details specific query optimization techniques, including query expansion methods like Multi-Query and Chain-of-Verification, as well as query transformation strategies such as rewriting and HyDE, to improve retrieval effectiveness.",
+  "usage": {
+    "eval_count": 75,
+    "prompt_eval_count": 932,
+    "total_duration": 2084666709
+  }
+}

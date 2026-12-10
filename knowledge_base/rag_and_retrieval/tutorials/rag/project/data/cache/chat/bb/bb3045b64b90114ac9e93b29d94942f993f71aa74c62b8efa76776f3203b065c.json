@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the documents do not contain information describing how the CRAG paper generates web search queries. The CRAG excerpt mentions that the \"Google Search API was adopted to search for the relevant URLs\" [crag \u00a7B.3 Implementation Details], but it does not describe a method for generating the queries themselves (e.g., via LLM generation or transformation).\n\nThe RAG survey describes \"Reverse HyDE\" as a method where an LLM is used to \"generate questions that can be answered by the document\" (hypothetical questions) to calculate similarity during retrieval [rag_survey \u00a7B. Indexing Optimization].\n\nBecause the CRAG excerpt does not specify the type of text generated from the input question for its web search component, I cannot answer this from the provided documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain information describing how the CRAG paper generates web search queries.\",\n    \"The CRAG excerpt mentions that the Google Search API was adopted to search for relevant URLs.\",\n    \"The CRAG excerpt does not describe a method for generating the queries themselves.\",\n    \"The RAG survey describes Reverse HyDE as a method where an LLM is used to generate questions.\",\n    \"In Reverse HyDE, the generated questions are hypothetical questions that can be answered by the document.\",\n    \"Reverse HyDE uses these generated questions to calculate similarity during retrieval.\",\n    \"The CRAG excerpt does not specify the type of text generated from the input question for its web search component.\",\n    \"The answer to the question cannot be derived from the provided documents.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 176,
+    "prompt_eval_count": 200,
+    "total_duration": 1867724399
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **GraphRAG**: This paper addresses **global summarization** and **global sensemaking** over an entire corpus. It uses a community hierarchy to \"recursively creates increasingly global summaries\" [graphrag]. It also proposes an adaptive benchmarking approach for evaluating global sensemaking, which differs from standard vector RAG benchmarks focused on explicit fact retrieval [graphrag].\n*   **RAPTOR**: This paper addresses **recursive retrieval structures** and **multi-step reasoning**. It introduces a method of \"recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization\" to improve holistic understanding of long documents and complex, multi-step reasoning tasks [raptor].\n*   **rag_survey**: This survey discusses **recursive retrieval** techniques that use a structured index to process data hierarchically, often involving summarizing sections before retrieval [rag_survey]. It also highlights **multi-hop retrieval** designed for graph-structured data sources [rag_survey]. Furthermore, it discusses the challenges of **long contexts**, noting that while LLMs can handle large contexts, RAG remains necessary for efficiency and observability, and that super-long contexts enable RAG to address complex integrative questions [rag_survey]. The survey also details **query optimization** techniques like Sub-Query planning and Chain-of-Verification to handle complex questions and ambiguity [rag_survey].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG addresses global summarization over an entire corpus.\",\n    \"GraphRAG addresses global sensemaking over an entire corpus.\",\n    \"GraphRAG uses a community hierarchy to recursively create increasingly global summaries.\",\n    \"GraphRAG proposes an adaptive benchmarking approach for evaluating global sensemaking.\",\n    \"GraphRAG's benchmarking approach differs from standard vector RAG benchmarks.\",\n    \"Standard vector RAG benchmarks focus on explicit fact retrieval.\",\n    \"RAPTOR addresses recursive retrieval structures.\",\n    \"RAPTOR addresses multi-step reasoning.\",\n    \"RAPTOR introduces a method of recursively embedding chunks of text.\",\n    \"RAPTOR introduces a method of recursively clustering chunks of text.\",\n    \"RAPTOR introduces a method of recursively summarizing chunks of text.\",\n    \"RAPTOR constructs a tree with differing levels of summarization.\",\n    \"RAPTOR aims to improve holistic understanding of long documents.\",\n    \"RAPTOR aims to improve complex, multi-step reasoning tasks.\",\n    \"rag_survey discusses recursive retrieval techniques.\",\n    \"Recursive retrieval techniques use a structured index to process data hierarchically.\",\n    \"Recursive retrieval techniques often involve summarizing sections before retrieval.\",\n    \"rag_survey highlights multi-hop retrieval.\",\n    \"Multi-hop retrieval is designed for graph-structured data sources.\",\n    \"rag_survey discusses the challenges of long contexts.\",\n    \"LLMs can handle large contexts.\",\n    \"RAG remains necessary for efficiency and observability despite LLMs handling large contexts.\",\n    \"Super-long contexts enable RAG to address complex integrative questions.\",\n    \"rag_survey details query optimization techniques.\",\n    \"Sub-Query planning is a query optimization technique.\",\n    \"Chain-of-Verification is a query optimization technique.\",\n    \"Query optimization techniques are used to handle complex questions and ambiguity.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 395,
+    "prompt_eval_count": 351,
+    "total_duration": 9381566249
+  }
+}

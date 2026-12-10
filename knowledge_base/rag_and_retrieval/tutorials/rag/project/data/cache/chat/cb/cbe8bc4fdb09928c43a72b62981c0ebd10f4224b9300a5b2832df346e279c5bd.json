@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the paper **Lost in the Middle: How Language Models Use Long Contexts** specifically addresses the challenges of multi-document reasoning and handling long contexts.\n\nThe paper analyzes \"multi-document question answering performance\" and observes that \"performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts\" [lost_in_the_middle \u00a7Abstract]. It explicitly studies \"finer-grained changes in the position of relevant information\" within the input context to understand how models use their input [lost_in_the_middle \u00a72 Multi-Document Question Answering > 2.1 Experimental Setup]. The results show that performance \"rapidly degrades when models must reason over information in the middle of their input context\" [lost_in_the_middle \u00a72 Multi-Document Question Answering > 2.2 Models].\n\nThe provided excerpts do not contain information about other papers addressing global summarization or recursive retrieval structures.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper is titled 'Lost in the Middle: How Language Models Use Long Contexts'.\",\n    \"The paper addresses the challenges of multi-document reasoning.\",\n    \"The paper addresses the challenges of handling long contexts.\",\n    \"The paper analyzes multi-document question answering performance.\",\n    \"Performance is often highest when relevant information occurs at the beginning of the input context.\",\n    \"Performance is often highest when relevant information occurs at the end of the input context.\",\n    \"Performance significantly degrades when models must access relevant information in the middle of long contexts.\",\n    \"The paper studies finer-grained changes in the position of relevant information within the input context.\",\n    \"The study of information position aims to understand how models use their input.\",\n    \"Performance rapidly degrades when models must reason over information in the middle of their input context.\",\n    \"The provided excerpts do not contain information about other papers addressing global summarization.\",\n    \"The provided excerpts do not contain information about other papers addressing recursive retrieval structures.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 226,
+    "prompt_eval_count": 243,
+    "total_duration": 2090405901
+  }
+}

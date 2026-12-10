@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in the DPR paper in the following ways:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Retrieved Evidence:** The RAG model is trained directly with claim-class pairs (mapping labels like \"supports,\" \"refutes,\" or \"not enough info\" to single output tokens). Crucially, it **does not use supervision on retrieved evidence**. The text notes that this is because retrieval supervision signals are often unavailable in real-world applications, making the model applicable to a wider range of tasks [rag \u00a73.4].\n*   **Task Definition:** It treats FEVER as a classification task coupled with retrieval, where the model must retrieve evidence from Wikipedia and reason over it to classify the claim [rag \u00a73.4].\n\n**DPR Context Selection Strategies (Passage B):**\n*   **Explicit Positive/Negative Selection:** The DPR approach explicitly defines positive passages (relevant to the question) and selects negative passages from a large pool. It discusses three types of negatives: random, BM25-based (top passages that match tokens but don't contain the answer), and \"Gold\" (positive passages paired with other questions) [dpr \u00a73.2].\n*   **In-Batch Negatives:** It utilizes a strategy of \"in-batch negatives,\" where passages from other questions in the same mini-batch are used as negative examples for a given question to boost the number of training examples and improve the dual-encoder model [dpr \u00a73.2].\n*   **Supervision via Ranking:** The goal is to learn a metric learning problem where relevant pairs have higher similarity than irrelevant ones, optimizing the loss function based on the negative log likelihood of the positive passage [dpr \u00a73.2].\n\nIn summary, the R",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies in the DPR paper.\",\n    \"The RAG model is trained directly with claim-class pairs.\",\n    \"The RAG model maps labels like 'supports', 'refutes', or 'not enough info' to single output tokens.\",\n    \"The RAG model does not use supervision on retrieved evidence.\",\n    \"Retrieval supervision signals are often unavailable in real-world applications.\",\n    \"The lack of retrieval supervision makes the RAG model applicable to a wider range of tasks.\",\n    \"RAG treats FEVER as a classification task coupled with retrieval.\",\n    \"In the RAG approach, the model must retrieve evidence from Wikipedia.\",\n    \"In the RAG approach, the model must reason over retrieved evidence to classify the claim.\",\n    \"The DPR approach explicitly defines positive passages as those relevant to the question.\",\n    \"The DPR approach selects negative passages from a large pool.\",\n    \"DPR discusses three types of negative passages: random, BM25-based, and 'Gold'.\",\n    \"BM25-based negatives are top passages that match tokens but do not contain the answer.\",\n    \"'Gold' negatives are positive passages paired with other questions.\",\n    \"DPR utilizes a strategy of 'in-batch negatives'.\",\n    \"In-batch negatives use passages from other questions in the same mini-batch as negative examples.\",\n    \"In-batch negatives are used to boost the number of training examples.\",\n    \"In-batch negatives are used to improve the dual-encoder model.\",\n    \"The DPR goal is to learn a metric learning problem.\",\n    \"In the DPR metric learning problem, relevant pairs have higher similarity than irrelevant ones.\",\n    \"The DPR loss function is optimized based on the negative log likelihood of the positive passage.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 400,
+    "prompt_eval_count": 422,
+    "total_duration": 36681344029
+  }
+}

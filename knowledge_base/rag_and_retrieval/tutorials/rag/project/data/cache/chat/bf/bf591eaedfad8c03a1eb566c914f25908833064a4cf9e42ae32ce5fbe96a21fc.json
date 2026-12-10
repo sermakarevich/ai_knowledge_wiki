@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step (including indexing, query optimization, reranking, or retrieval timing) rather than focusing solely on generation or evaluation:\n\n*   **ColBERTv2**: The title and context indicate a focus on \"Effective and Efficient Retrieval via Lightweight Late Interaction,\" which is a method for improving the retrieval mechanism itself [colbertv2 \u00a7Title].\n*   **Advanced RAG (General Paradigm)**: The survey describes \"Advanced RAG\" as employing \"pre-retrieval and post-retrieval strategies\" to enhance retrieval quality. Specific methods mentioned include:\n    *   **Pre-retrieval**: Optimizing indexing structures (sliding window, fine-grained segmentation, metadata) and query optimization (rewriting, transformation, expansion) [rag_survey \u00a7B. Advanced RAG].\n    *   **Post-retrieval**: Re-ranking chunks and context compressing to select essential information [rag_survey \u00a7B. Advanced RAG].\n*   **Self-RAG**: Proposed to \"selectively retrieve knowledge\" and uses \"reflection tokens\" (specifically \"retrieve\" tokens) to allow the model to autonomously decide when to activate retrieval, thereby optimizing the retrieval cycle [crag \u00a72 Related Work] [rag_survey \u00a7C. Adaptive Retrieval].\n*   **FLARE**: Automates the timing of retrieval by monitoring the confidence of the generation process and activating the retrieval system when probability falls below a threshold [rag_survey \u00a7C. Adaptive Retrieval].\n*   **Jiang et al. (2023)**: Actively anticipates future content to decide \"when and what to retrieve\" in long-form generation [crag \u00a72 Related Work].\n*   **Yoran et al. (2024)**: Designed an NLI model to identify irrelevant\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies ColBERTv2 but misses the other four specific papers listed in the reference (DPR, HyDE, RAPTOR, From Local to Global) and instead lists general paradigms or papers not in the reference.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 656,
+    "total_duration": 9962888820
+  }
+}

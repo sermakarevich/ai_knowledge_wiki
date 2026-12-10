@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n: the Inferno, the Purgatorio & the Purgatorio<br> Dante\u2019s \"Inferno\" is the first part of this epic poem<br> This 14th century work is divided into 3 sections: \"Inferno\", \"Purgatorio\" & \"Paradiso\"|\n\n\n\nFor 2-way classification, we compare against Thorne and Vlachos [57], who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Dante\u2019s 14th-century epic poem is divided into three sections: \"Inferno,\" \"Purgatorio,\" and \"Paradiso,\" with \"Inferno\" being the first part. In a separate context, the RAG model achieves an accuracy within 2.7% of the RoBERTa model trained by Thorne and Vlachos for 2-way claim classification, despite retrieving its own evidence rather than using gold evidence sentences, and the analysis examines the overlap in article titles between RAG-retrieved documents and FEVER-annotated gold evidence.",
+  "usage": {
+    "eval_count": 120,
+    "prompt_eval_count": 212,
+    "total_duration": 22697456806
+  }
+}

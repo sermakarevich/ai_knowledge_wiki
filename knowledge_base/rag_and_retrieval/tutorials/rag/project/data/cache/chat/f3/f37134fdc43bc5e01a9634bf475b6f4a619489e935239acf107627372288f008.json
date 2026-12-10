@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [colbertv2] ### **3.1 Modeling** \n\nColBERTv2 adopts the late interaction architecture of ColBERT, depicted in Figure 1. Queries and passages are independently encoded with BERT (Devlin et al., 2019), and the output embeddings encoding each token are projected to a lower dimension. During offline indexing, every passage _d_ in the corpus is encoded into a set of vectors, and these \n\n\n\n<!-- page 4 -->\nvectors are stored. At search time, the query _q_ is encoded into a multi-vector representation, and its similarity to a passage _d_ is computed as the summation of query-side \u201cMaxSim\u201d operations, namely, the largest cosine similarity between each query token embedding and all passage token embeddings: \n\n\n\nwhere _Q_ is an matrix encoding the query with _N_ vectors and _D_ encodes the passage with _M_ vectors. The intuition of this architecture is to align each query token with the most contextually relevant passage token, quantify these matches, and combine the partial scores across the query. We refer to Khattab and Zaharia (2020) for a more detailed treatment of late interaction. \n\nKL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder. We also employ in-batch negatives per GPU, where a cross-entropy loss is applied to the positive score of each query against all passages corresponding to other queries in the same batch. We repeat this procedure once to refresh the index and thus the sampled negatives. \n\nDenoised training with hard negatives has been positioned in recent work as ways to bridge the gap between single-vector and interaction-based models, including late interaction architectures like ColBERT. Our results in \u00a75 reveal that such supervision can improve multi-vector models dramatically, resulting in state-of-the-art retrieval quality.\n\n[1] [colbertv2] Within the training domain, our development-set results are shown in Table 4, comparing ColBERTv2 with vanilla ColBERT as well as state-of-the-art single-vector systems. \n\nWhile ColBERT outperforms single-vector systems like RepBERT, ANCE, and even TAS-B, improvements in supervision such as distillation from cross-encoders enable systems like SPLADEv2, \n\n|Method|Officia<br>MRR@10|il Dev (7<br> R@50|i  k)<br> R@1k|Local<br> MRR@10|Eval (5<br> R@50|k)<br> R@1k|\n|---|---|---|---|---|---|---|\n|Mod|els without|Distillat|ion or S|pecial Pretr|aining||\n|RepBERT|30.4|-|94.3|-|-|-|\n|DPR|31.1|-|95.2|-|-|-|\n|ANCE|33.0|-|95.9|-|-|-|\n|LTRe|34.1|-|96.2|-|-|-|\n|ColBERT|36.0|82.9|96.8|36.7|-|-|\n|Mo|dels with D|istillatio|n or Sp|ecial Pretra|ining||\n|TAS-B|34.7|-|97.8|-|-|-|\n|SPLADEv2|36.8|-|97.9|37.9|84.9|98.0|\n|PAIR|37.9|86.4|98.2|-|-|-|\n|coCondenser|38.2|-|**98.4**|-|-|-|\n|RocketQAv2|38.8|86.2|98.1|39.8|85.8|97.9|\n|ColBERTv2|**39.7**|**86.8**|**98.4**|**40.8**|**86.3**|**98.3**|\n\n[2] [colbertv2] ## **5 Evaluation** \n\nWe now evaluate ColBERTv2 on passage retrieval tasks, testing its quality within the training domain (\u00a75.1) as well as outside the training domain in zero-shot settings (\u00a75.2). Unless otherwise stated, we compress ColBERTv2 embeddings to _b_ = 2 bits per dimension in our evaluation.\n\n[3] [colbertv2] ## **B Impact of Compression** \n\nOur residual compression approach (\u00a73.3) preserves approximately the same quality as the uncompressed embeddings. In particular, when applied to a vanilla ColBERT model on MS MARCO whose MRR@10 is 36.2% and Recall@50 is 82.1%, the quality of the model with 2-bit compression is 36.2% MRR@10 and 82.3% Recall@50. With 1-bit compression, the model achieves 35.5% MRR@10 and 81.6% Recall@50.<sup>7</sup> \n\nWe also tested the residual compression approach on late-interaction retrievers that conduct downstream tasks, namely, ColBERT-QA (Khattab et al., 2021b) for the NaturalQuestions opendomain QA task, and Baleen (Khattab et al., 2021a) for multi-hop reasoning on HoVer for claim verification. On the NQ dev set, ColBERT-QA\u2019s success@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same checkpoints of ColBERT-QA otherwise. \n\n> 7We contrast this with an early implementation of compression for ColBERT, which used binary representations as in BPR (Yamada et al., 2021a) without residual centroids, and achieves 34.8% (35.7%) MRR@10 and 80.5% (81.8%) Recall@50 with 1-bit (2-bit) binarization. Like the original ColBERT, this form of compression relied on a separate FAISS index for candidate generation.\n\n[4] [colbertv2] ### **3.2 Supervision** \n\nTraining a neural retriever typically requires _positive_ and _negative_ passages for each query in the training set. Khattab and Zaharia (2020) train ColBERT using the official _\u27e8_ q, d<sup>+</sup> , d<sup>_\u2212_</sup> _\u27e9_ triples of MS MARCO. For each query, a positive _d_<sup>+</sup> is human-annotated, and each negative _d_<sup>_\u2212_</sup> is sampled from unannotated BM25-retrieved passages. Subsequent work has identified several weaknesses in this standard supervision approach (see \u00a72.3). Our goal is to adopt a simple, uniform supervision scheme that selects challenging negatives and avoids rewarding false positives or penalizing false negatives. To this end, we start with a ColBERT model trained with triples as in Khattab et al. (2021b), using this to index the training passages with ColBERTv2 compression. \n\nFor each training query, we retrieve the top- _k_ passages. We feed each of those query\u2013passage pairs into a cross-encoder reranker. We use a 22M-parameter MiniLM (Wang et al., 2020) crossencoder trained with distillation by Thakur et al. (2021).<sup>2</sup> This small model has been shown to exhibit very strong performance while being relatively efficient for inference, making it suitable for distillation. \n\nWe then collect _w_ -way tuples consisting of a query, a highly-ranked passage (or labeled positive), and one or more lower-ranked passages. In this work, we use _w_ = 64 passages per example. Like RocketQAv2 (Ren et al., 2021b), we use a \n\n> 2https://huggingface.co/cross-encoder/ ms-marco-MiniLM-L-6-v2\n\nClaims:\n- ColBERTv2 uses KL-Divergence loss to distill cross-encoder scores into the ColBERT architecture.\n- ColBERT produces scores defined as the sum of cosine similarities.\n- ColBERT's scores have a restricted scale.\n- ColBERT's score scale may not align directly with cross-encoder output scores.\n- KL-Divergence operates on probability distributions.\n- KL-Divergence allows the model to match the relative ranking of passages.\n- KL-Divergence does not require exact score alignment.\n- ColBERTv2 employs in-batch negatives per GPU.\n- ColBERTv2 applies a cross-entropy loss to the positive score of each query.\n- The cross-entropy loss compares the positive score against passages corresponding to other queries in the same batch.\n- The in-batch negative procedure is repeated once to refresh the index.\n- Refreshing the index updates the sampled negatives.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ColBERTv2 uses KL-Divergence loss to distill cross-encoder scores into the ColBERT architecture.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERT produces scores defined as the sum of cosine similarities.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERT's scores have a restricted scale.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERT's score scale may not align directly with cross-encoder output scores.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KL-Divergence operates on probability distributions.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"KL-Divergence allows the model to match the relative ranking of passages.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"KL-Divergence does not require exact score alignment.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"ColBERTv2 employs in-batch negatives per GPU.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 applies a cross-entropy loss to the positive score of each query.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The cross-entropy loss compares the positive score against passages corresponding to other queries in the same batch.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The in-batch negative procedure is repeated once to refresh the index.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Refreshing the index updates the sampled negatives.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 396,
+    "prompt_eval_count": 2094,
+    "total_duration": 3847731077
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the HyDE paper, the contrastive encoder plays a foundational role in the architecture. Specifically, HyDE performs search in a **document-only embedding space that captures document-document similarity**, and this space is learned using unsupervised contrastive learning. The document encoder is set directly as the contrastive encoder, and this unsupervised contrastive encoder is **shared by all incoming document corpora**, meaning it provides a universal representation space regardless of the specific corpus being searched.\n\nA key detail about the contrastive encoder's function is that its **dense bottleneck is expected to serve as a lossy compressor**, where the extra (hallucinated) details present in the generated hypothetical document are filtered out from the resulting embedding vector. The retrieval then leverages **document-document similarity encoded in the inner-product during contrastive training**. Notably, with the HyDE factorization, the **query-document similarity score is no longer explicitly modeled nor computed**\u2014the system pivots entirely through document-document similarity.\n\nCritically, HyDE **offloads relevance modeling from the representation learning model to an NLG model** (the InstructLM), which generalizes more easily and effectively. The InstructLM takes a query and a textual instruction (e.g., \"write a paragraph that answers the question\") to generate a hypothetical document. This generated document is not real and is likely ungrounded factually, but it only needs to capture the relevance pattern. By generating examples, HyDE **replaces explicit modeling of relevance scores** with a generative process. The generated document is then encoded using the shared contrastive encoder to produce the query vector for retrieval.\n\nNo model is trained in HyDE itself; supervision signals were only involved in the instruction learning of the backbone LLM. Both the generative model and the contrastive encoder remain intact as pre-trained components.\n\nRegarding the second part of your question, the available material does not contain any reference to a specific 2020 paper by Gautier Izacard and Edouard Grave, nor does it include the reference list of the Dense Passage Retrieval paper or any discussion of related work on leveraging passage retrieval with generative models. The only Izacard citation present in the context is **Izacard et al., 2021** (Contriever), which is a 2021 publication. I'm unable to identify the specific 2020 citation from the available material.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper states that the contrastive encoder plays a foundational role in the architecture.\",\n    \"HyDE performs search in a document-only embedding space.\",\n    \"The document-only embedding space captures document-document similarity.\",\n    \"The document-only embedding space is learned using unsupervised contrastive learning.\",\n    \"The document encoder is set directly as the contrastive encoder.\",\n    \"The unsupervised contrastive encoder is shared by all incoming document corpora.\",\n    \"The shared contrastive encoder provides a universal representation space regardless of the specific corpus being searched.\",\n    \"The contrastive encoder's dense bottleneck is expected to serve as a lossy compressor.\",\n    \"Extra details present in the generated hypothetical document are filtered out from the resulting embedding vector.\",\n    \"Retrieval leverages document-document similarity encoded in the inner-product during contrastive training.\",\n    \"With the HyDE factorization, the query-document similarity score is no longer explicitly modeled.\",\n    \"With the HyDE factorization, the query-document similarity score is no longer computed.\",\n    \"The HyDE system pivots entirely through document-document similarity.\",\n    \"HyDE offloads relevance modeling from the representation learning model to an NLG model.\",\n    \"The NLG model used in HyDE is InstructLM.\",\n    \"InstructLM generalizes more easily and effectively than the representation learning model.\",\n    \"InstructLM takes a query and a textual instruction to generate a hypothetical document.\",\n    \"The generated hypothetical document is not real.\",\n    \"The generated hypothetical document is likely ungrounded factually.\",\n    \"The generated hypothetical document only needs to capture the relevance pattern.\",\n    \"HyDE replaces explicit modeling of relevance scores with a generative process.\",\n    \"The generated document is encoded using the shared contrastive encoder to produce the query vector for retrieval.\",\n    \"No model is trained in HyDE itself.\",\n    \"Supervision signals were only involved in the instruction learning of the backbone LLM.\",\n    \"The generative model remains intact as a pre-trained component in HyDE.\",\n    \"The contrastive encoder remains intact as a pre-trained component in HyDE.\",\n    \"The available material does not contain any reference to a specific 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The available material does not include the reference list of the Dense Passage Retrieval paper.\",\n    \"The available material does not include any discussion of related work on leveraging passage retrieval with generative models.\",\n    \"The only Izacard citation present in the context is Izacard et al., 2021.\",\n    \"Izacard et al., 2021 is the Contriever publication.\",\n    \"Izacard et al., 2021 is a 2021 publication.\",\n    \"The specific 2020 citation cannot be identified from the available material.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 636,
+    "prompt_eval_count": 536,
+    "total_duration": 11130648658
+  }
+}

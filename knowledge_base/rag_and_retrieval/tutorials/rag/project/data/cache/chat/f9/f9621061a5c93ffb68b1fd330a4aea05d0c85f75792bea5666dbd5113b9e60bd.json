@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Structural Alternative (Hierarchical Tree):** RAPTOR proposes a \"recursive tree structure\" built by recursively embedding, clustering, and summarizing text chunks from the bottom up [raptor \u00a7ABSTRACT]. This tree allows for retrieval at different levels of abstraction, addressing the limitation of standard methods that retrieve only short, contiguous chunks [raptor \u00a71 INTRODUCTION].\n*   **Iterative/Recursive Process:** The construction involves a cycle of embedding, clustering, and summarization that continues until further clustering is infeasible [raptor \u00a73 METHODS].\n*   **Query Strategies:** It introduces \"tree traversal\" (pruning and selecting nodes layer-by-layer) and \"collapsed tree\" (evaluating nodes collectively across all layers) as distinct retrieval strategies [raptor \u00a73 METHODS].\n\n**2. RAG Survey (referencing specific methods)**\n*   **Structural Alternative (Hierarchical Index):** The survey describes \"Hierarchical index structure\" where files are arranged in parent-child relationships with data summaries stored at each node to aid in swift traversal and chunk extraction [rag_survey \u00a7B. Indexing Optimization].\n*   **Structural Alternative (Knowledge Graph Index):** The survey details the use of Knowledge Graphs (KG) to construct hierarchical structures, defining nodes as paragraphs/structures and edges as semantic/lexical similarities. It specifically cites **KGP** as a method that builds an index between multiple documents using a KG to address knowledge retrieval and reasoning in multi-document environments [rag_survey \u00a7B. Indexing Optimization].\n*   **Iterative/Reflective Alternative (Self-Reflective Loops):** The survey mentions **Selfmem**, which iteratively creates an unbounded memory pool using a retrieval-enhanced generator and a",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a recursive tree structure.\",\n    \"RAPTOR's tree structure is built by recursively embedding text chunks.\",\n    \"RAPTOR's tree structure is built by recursively clustering text chunks.\",\n    \"RAPTOR's tree structure is built by recursively summarizing text chunks.\",\n    \"RAPTOR builds its tree structure from the bottom up.\",\n    \"RAPTOR allows for retrieval at different levels of abstraction.\",\n    \"Standard retrieval methods retrieve only short, contiguous chunks.\",\n    \"RAPTOR's construction involves a cycle of embedding, clustering, and summarization.\",\n    \"RAPTOR's construction process continues until further clustering is infeasible.\",\n    \"RAPTOR introduces a tree traversal query strategy.\",\n    \"RAPTOR's tree traversal strategy involves pruning and selecting nodes layer-by-layer.\",\n    \"RAPTOR introduces a collapsed tree query strategy.\",\n    \"RAPTOR's collapsed tree strategy evaluates nodes collectively across all layers.\",\n    \"The RAG Survey describes a hierarchical index structure.\",\n    \"In the hierarchical index structure described by the RAG Survey, files are arranged in parent-child relationships.\",\n    \"In the hierarchical index structure described by the RAG Survey, data summaries are stored at each node.\",\n    \"The hierarchical index structure aids in swift traversal and chunk extraction.\",\n    \"The RAG Survey details the use of Knowledge Graphs to construct hierarchical structures.\",\n    \"In the Knowledge Graph structures described by the RAG Survey, nodes are defined as paragraphs or structures.\",\n    \"In the Knowledge Graph structures described by the RAG Survey, edges are defined as semantic or lexical similarities.\",\n    \"The RAG Survey cites KGP as a method that builds an index between multiple documents using a Knowledge Graph.\",\n    \"KGP addresses knowledge retrieval and reasoning in multi-document environments.\",\n    \"The RAG Survey mentions Selfmem as an iterative alternative.\",\n    \"Selfmem iteratively creates an unbounded memory pool.\",\n    \"Selfmem uses a retrieval-enhanced generator.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 429,
+    "prompt_eval_count": 422,
+    "total_duration": 51686162135
+  }
+}

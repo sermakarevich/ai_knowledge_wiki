@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **[rag_survey]** describes a broad evolution of retrieval sources, starting with **text** as the mainstream source, expanding to **semi-structured data (PDF)** and **structured data (Knowledge Graphs, KG)**, and noting a trend toward retrieving from original external sources [rag_survey \u00a7III.A].\n*   **[graphrag]** focuses on retrieving from an **entire text corpus** to answer global questions, which it characterizes as a query-focused summarization task rather than explicit retrieval [graphrag \u00a7Abstract].\n*   **[crag]** highlights the limitation of **static and limited corpora** and proposes turning to **large-scale web search** for complementary external knowledge when the existing corpus is insufficient [crag \u00a74.5].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The papers differ in their external knowledge sources.\",\n    \"rag_survey describes a broad evolution of retrieval sources.\",\n    \"rag_survey identifies text as the mainstream source.\",\n    \"rag_survey notes an expansion to semi-structured data such as PDF.\",\n    \"rag_survey notes an expansion to structured data such as Knowledge Graphs.\",\n    \"rag_survey notes a trend toward retrieving from original external sources.\",\n    \"graphrag focuses on retrieving from an entire text corpus.\",\n    \"graphrag aims to answer global questions.\",\n    \"graphrag characterizes its task as query-focused summarization.\",\n    \"graphrag characterizes its task rather than explicit retrieval.\",\n    \"crag highlights the limitation of static and limited corpora.\",\n    \"crag proposes turning to large-scale web search for complementary external knowledge.\",\n    \"crag suggests using web search when the existing corpus is insufficient.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 201,
+    "prompt_eval_count": 208,
+    "total_duration": 8052940502
+  }
+}

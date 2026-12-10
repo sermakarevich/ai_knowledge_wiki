@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. GraphRAG**\n*   **Focus:** The paper proposes an approach for evaluating \"global sensemaking\" over an entire corpus, contrasting with standard benchmarks that focus on explicit fact retrieval [graphrag \u00a72.3].\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** It dynamically generates evaluation benchmarks tailored to specific domains using LLMs to ensure relevance and diversity [graphrag \u00a72.3].\n    *   **Persona Generation:** The method uses LLM-based persona generation to infer potential users and their use cases, which guides the creation of corpus-specific sensemaking queries [graphrag \u00a72.3].\n    *   **LLM-based Evaluation:** The evaluation relies on LLMs to assess how well the RAG system answers the generated questions, noting that LLMs can be competitive with human evaluators [graphrag \u00a72.4].\n\n**2. Ragas**\n*   **Focus:** Ragas is a framework for the automated, reference-free evaluation of RAG pipelines, specifically addressing the challenge of evaluating systems without ground truth human annotations [ragas \u00a7Abstract].\n*   **Methodology:**\n    *   **Reference-Free Metrics:** It provides a suite of metrics to evaluate different dimensions of RAG, including the retrieval system's ability to identify relevant context, the LLM's faithfulness in exploiting passages, and the quality of generation [ragas \u00a7Abstract].\n    *   **Faithfulness Estimation:** For models where token probabilities are not accessible (e.g., via API), it utilizes methods like **SelfCheckGPT**, which samples multiple answers to check for stability, as factual answers are more stable than hallucinated ones [ragas \u00a72].\n    *   **",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG proposes an approach for evaluating global sensemaking over an entire corpus.\",\n    \"GraphRAG contrasts its approach with standard benchmarks that focus on explicit fact retrieval.\",\n    \"GraphRAG uses adaptive benchmarking to dynamically generate evaluation benchmarks.\",\n    \"GraphRAG uses LLMs to generate evaluation benchmarks tailored to specific domains.\",\n    \"GraphRAG aims to ensure relevance and diversity in its generated benchmarks.\",\n    \"GraphRAG uses LLM-based persona generation to infer potential users.\",\n    \"GraphRAG uses persona generation to infer use cases.\",\n    \"GraphRAG uses persona generation to guide the creation of corpus-specific sensemaking queries.\",\n    \"GraphRAG relies on LLMs to assess how well the RAG system answers generated questions.\",\n    \"GraphRAG notes that LLMs can be competitive with human evaluators.\",\n    \"Ragas is a framework for the automated evaluation of RAG pipelines.\",\n    \"Ragas is a framework for reference-free evaluation of RAG pipelines.\",\n    \"Ragas addresses the challenge of evaluating systems without ground truth human annotations.\",\n    \"Ragas provides a suite of metrics to evaluate different dimensions of RAG.\",\n    \"Ragas evaluates the retrieval system's ability to identify relevant context.\",\n    \"Ragas evaluates the LLM's faithfulness in exploiting passages.\",\n    \"Ragas evaluates the quality of generation.\",\n    \"Ragas utilizes methods like SelfCheckGPT for faithfulness estimation when token probabilities are not accessible.\",\n    \"Ragas uses SelfCheckGPT for models accessed via API.\",\n    \"SelfCheckGPT samples multiple answers to check for stability.\",\n    \"SelfCheckGPT operates on the premise that factual answers are more stable than hallucinated ones.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 384,
+    "prompt_eval_count": 422,
+    "total_duration": 4845548205
+  }
+}

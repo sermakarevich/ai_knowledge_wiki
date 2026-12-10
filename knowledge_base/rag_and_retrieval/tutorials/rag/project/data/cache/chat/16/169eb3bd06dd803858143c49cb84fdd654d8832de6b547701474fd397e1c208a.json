@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. Structural Alternatives (Hierarchical Trees and Knowledge Graphs)**\n\n*   **GraphRAG (From Local to Global: A GraphRAG Approach to Query-Focused Summarization):**\n    *   **Knowledge Graphs:** Proposes a graph-based RAG approach that uses an LLM to construct a knowledge graph where nodes correspond to key entities and edges represent relationships [graphrag \u00a71 Introduction].\n    *   **Hierarchical Communities:** Partitions the graph into a hierarchy of communities of closely related entities and generates community-level summaries in a bottom-up manner [graphrag \u00a71 Introduction].\n    *   **Map-Reduce Processing:** Answers queries through map-reduce processing of these community summaries, combining partial answers to generate a global answer, rather than relying solely on localized vector retrieval [graphrag \u00a71 Introduction].\n    *   **Entity Extraction:** Uses a self-reflection prompt engineering technique to ensure comprehensive entity extraction from chunks, allowing for larger chunk sizes without quality loss [graphrag \u00a7A.2 Self-Reflection].\n\n*   **rag_survey (Retrieval-Augmented Generation for Large Language Models: A Survey):**\n    *   **Hierarchical Index Structure:** Describes a method where files are arranged in parent-child relationships with chunks linked to them, and data summaries stored at each node to aid swift traversal and determine which chunks to extract [rag_survey \u00a7B. Indexing Optimization > 3) Structural Index].\n    *   **Knowledge Graph Index:** Discusses utilizing Knowledge Graphs (KG) to construct hierarchical structures, delineating connections between concepts to reduce hallucinations and transform retrieval into instructions LLMs can comprehend [rag_survey \u00a7B. Indexing Optimization > 3) Structural Index].\n    *   **KGP [\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies 'From Local to Global' (GraphRAG) but fails to mention RAPTOR and Self-RAG, which are explicitly required by the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 55,
+    "prompt_eval_count": 626,
+    "total_duration": 1503624326
+  }
+}

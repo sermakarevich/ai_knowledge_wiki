@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach differs from Dense Passage Retrieval (DPR) in its initial processing of text chunks as follows:\n\n**GraphRAG** uses an LLM to build a graph index in two stages: first, it derives an **entity knowledge graph** from the source documents, and then it pregenerates **community summaries** for groups of closely related entities [graphrag \u00a7Abstract]. This process involves generating a graph index from the source data and applying graph-based community detection to create a thematic partitioning of the data [graphrag \u00a72.1].\n\n**Dense Passage Retrieval (DPR)**, described in the context of RAPTOR's comparison, relies on **embedding models** to retrieve information. Specifically, DPR methods retrieve nodes or passages based on semantic similarity using embeddings, whereas RAPTOR (which is compared against DPR) uses a tree-based retrieval structure [raptor \u00a73 METHODS]. The excerpts indicate that conventional RAG approaches, which DPR represents, typically use text embeddings to retrieve records closest to the query in vector space [graphrag \u00a72.1].\n\nIn summary, GraphRAG initially processes text by extracting entities and building a knowledge graph with community summaries, while DPR (as a vector-based retrieval method) processes text by creating embeddings for semantic similarity matching [graphrag \u00a7Abstract; graphrag \u00a72.1; raptor \u00a73 METHODS].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG uses an LLM to build a graph index.\",\n    \"GraphRAG builds the graph index in two stages.\",\n    \"The first stage of GraphRAG derives an entity knowledge graph from source documents.\",\n    \"The second stage of GraphRAG pregenerates community summaries for groups of closely related entities.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning of the data.\",\n    \"Dense Passage Retrieval (DPR) relies on embedding models to retrieve information.\",\n    \"DPR methods retrieve nodes or passages based on semantic similarity using embeddings.\",\n    \"RAPTOR uses a tree-based retrieval structure.\",\n    \"RAPTOR is compared against DPR in the provided excerpts.\",\n    \"Conventional RAG approaches typically use text embeddings to retrieve records closest to the query in vector space.\",\n    \"DPR represents conventional RAG approaches in the context of the provided excerpts.\",\n    \"GraphRAG initially processes text by extracting entities.\",\n    \"GraphRAG initially processes text by building a knowledge graph with community summaries.\",\n    \"DPR processes text by creating embeddings for semantic similarity matching.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 255,
+    "prompt_eval_count": 323,
+    "total_duration": 16085544290
+  }
+}

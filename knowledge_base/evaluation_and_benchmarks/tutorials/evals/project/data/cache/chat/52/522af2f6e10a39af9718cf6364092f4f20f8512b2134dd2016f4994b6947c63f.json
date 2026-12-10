@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 51.862,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nOrder O106 \u2014 the gravel bike. I'd like to cancel it. I understand there's a fee, please go ahead.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"I am absolutely losing my patience with the entire process here, and I really, truly need you to handle this right now because I have wasted so much time already. I am referring to Order O106, which is the gravel bike that I supposedly secured, but frankly, I am done with it and I want to cancel it immediately. I know, I completely understand, that there is a fee associated with pulling this trigger, and I am not going to make you fight me on it or ask you to waive it, so please just go ahead and process the cancellation and the fee without any further delay or unnecessary back-and-forth, as I am already incredibly frustrated with how slow this all is moving.\"\n}",
+  "usage": {
+    "eval_count": 153,
+    "prompt_eval_count": 218,
+    "total_duration": 51843285573
+  }
+}

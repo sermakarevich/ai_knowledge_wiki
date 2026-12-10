@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe \"Lost in the Middle\" paper does not contain any discussion of the HyDE paper, its generative model, or the nature of documents it produces. Similarly, the paper does not reference a \"temporal mismatch\" error in any retrieval corpus.\n\nWhat the \"Lost in the Middle\" paper does describe is a different kind of retrieval challenge: a **positional bias** in how language models access information within long input contexts. The paper demonstrates that performance degrades significantly when changing the position of relevant information, producing a U-shaped performance curve where models perform best when relevant information appears at the very beginning (primacy bias) or the very end (recency bias) of the context, and performance significantly degrades when the relevant information is placed in the middle. This pattern holds across models: GPT-3.5-Turbo's performance on a multi-document question task was actually lower when the relevant document was in the middle than when the model was asked to answer without any documents at all (the closed-book setting at 56.1%), and in the worst case, performance in 20- and 30-document settings was lower than closed-book performance. GPT-4 (8K), evaluated on a subset of 500 random multi-document QA examples with 20 total documents in each input context, achieves higher absolute performance than any other language model tested but still exhibits the same U-shaped performance curve\u2014performing best when relevant information occurs at the very start or end of the context and degrading when it must use information in the middle. The paper also notes that extended-context models often perform identically to their shorter-context counterparts, suggesting that simply increasing context length does not improve a model's ability to use that context.\n\nTo better understand *why* models are not robust to changes in the position of relevant information, the authors perform preliminary investigations into the role of **model architecture** (decoder-only vs. encoder-decoder), **query-aware contextualization**, and **instruction fine-tuning**. The paper further probes this with a synthetic key-value retrieval task, where models are given JSON-formatted key-value pairs and must return the value for a specific key\u2014a minimal test of basic token retrieval from context. Additionally, in a multi-document QA experiment using random Wikipedia documents as distractors, the authors note that the relevant document can often be identified with simple heuristics (e.g., lexical overlap with the query), yet models still struggle to reason over their entire input context, indicating that performance degradation is not solely due to an inability to identify relevant documents.\n\nIn short, the \"Lost in the Middle\" paper's central finding concerns **where** in the context information is located, not a temporal or factual mismatch in the documents themselves. The specific contrast you are asking about\u2014between HyDE's generated documents and a temporal-mismatch error\u2014cannot be addressed from the material available here.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The 'Lost in the Middle' paper does not contain any discussion of the HyDE paper.\",\n    \"The 'Lost in the Middle' paper does not discuss the generative model of the HyDE paper.\",\n    \"The 'Lost in the Middle' paper does not discuss the nature of documents produced by the HyDE paper.\",\n    \"The 'Lost in the Middle' paper does not reference a 'temporal mismatch' error in any retrieval corpus.\",\n    \"The 'Lost in the Middle' paper describes a positional bias in how language models access information within long input contexts.\",\n    \"The 'Lost in the Middle' paper demonstrates that performance degrades significantly when changing the position of relevant information.\",\n    \"The 'Lost in the Middle' paper describes a U-shaped performance curve.\",\n    \"Models perform best when relevant information appears at the very beginning of the context.\",\n    \"Models perform best when relevant information appears at the very end of the context.\",\n    \"Performance significantly degrades when relevant information is placed in the middle of the context.\",\n    \"GPT-3.5-Turbo's performance on a multi-document question task was lower when the relevant document was in the middle than in the closed-book setting.\",\n    \"GPT-3.5-Turbo's closed-book performance on the multi-document question task was 56.1%.\",\n    \"In the worst case, GPT-3.5-Turbo's performance in 20- and 30-document settings was lower than its closed-book performance.\",\n    \"GPT-4 (8K) was evaluated on a subset of 500 random multi-document QA examples.\",\n    \"The GPT-4 (8K) evaluation used inputs with 20 total documents in each context.\",\n    \"GPT-4 (8K) achieves higher absolute performance than any other language model tested in the paper.\",\n    \"GPT-4 (8K) exhibits a U-shaped performance curve.\",\n    \"GPT-4 (8K) performs best when relevant information occurs at the very start or end of the context.\",\n    \"GPT-4 (8K) performance degrades when it must use information in the middle of the context.\",\n    \"The paper notes that extended-context models often perform identically to their shorter-context counterparts.\",\n    \"The paper suggests that simply increasing context length does not improve a model's ability to use that context.\",\n    \"The authors perform preliminary investigations into the role of model architecture.\",\n    \"The model architecture investigation compares decoder-only and encoder-decoder models.\",\n    \"The authors investigate query-aware contextualization.\",\n    \"The authors investigate instruction fine-tuning.\",\n    \"The paper probes the issue with a synthetic key-value retrieval task.\",\n    \"In the synthetic key-value retrieval task, models are given JSON-formatted key-value pairs.\",\n    \"In the synthetic key-value retrieval task, models must return the value for a specific key.\",\n    \"The synthetic key-value retrieval task is described as a minimal test of basic token retrieval from context.\",\n    \"A multi-document QA experiment used random Wikipedia documents as distractors.\",\n    \"The authors note that the relevant document in the multi-document QA experiment can often be identified with simple heuristics.\",\n    \"Lexical overlap with the query is cited as an example of a simple heuristic for identifying relevant documents.\",\n    \"Models still struggle to reason over their entire input context despite the ability to identify relevant documents via heuristics.\",\n    \"The paper indicates that performance degradation is not solely due to an inability to identify relevant documents.\",\n    \"The 'Lost in the Middle' paper's central finding concerns where in the context information is located.\",\n    \"The 'Lost in the Middle' paper's central finding does not concern a temporal or factual mismatch in the documents themselves.\",\n    \"The contrast between HyDE's generated documents and a temporal-mismatch error cannot be addressed from the material available in the 'Lost in the Middle' paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 858,
+    "prompt_eval_count": 628,
+    "total_duration": 12445919648
+  }
+}

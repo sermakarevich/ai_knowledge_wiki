@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 1 INTRODUCTION\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 1 INTRODUCTION\n, as in the NarrativeQA dataset (Ko\u02c7cisk`y et al., 2018). Consider the fairy tale of Cinderella, and the question \u201cHow did Cinderella reach her happy ending?\u201d. The top- _k_ retrieved short contiguous texts will not contain enough context to answer the question. \n\nTo address this, we design an indexing and retrieval system that uses a tree structure to capture both high-level and low-level details about a text. As shown in Figure 1, our system, RAPTOR, clusters chunks of text, generates text summaries of those clusters, and then repeats, generating a tree from the bottom up. This structure enables RAPTOR to load into an LLM\u2019s context chunks representing the text at different levels so that it can effectively and efficiently answer questions at different levels. \n\n1 \n\n\n\n<!-- page 2 -->\nPublished as a conference paper at ICLR 2024 \n\n\n\n<!-- Start of picture text -->\nRAPTOR Tree  Formation of one tree layer Contents of a node<br>6 7 8 Index #8<br>Root layer 9 10 2. Summarization  Child Nodes: 2, 3<br>by LLM<br>Text:  summary of<br>6 7 8 3 5 1 4 5 2 3 nodes 2 and 3<br>Text Embedding<br>Leaf layer 1 2 3 4 5 1. Clustering 3.1<br>4<br>1 2 3 4 5 5.1<br>Text chunks<br><!-- End of picture text -->\n\nFigure 1: **Tree construction process:** RAPTOR recursively clusters chunks of text based on their vector embeddings and generates text summaries of those clusters, constructing a tree from the bottom up. Nodes clustered together are siblings; a parent node contains the text summary of that cluster. \n\nOur main contribution is the idea of using text summarization to allow retrieval augmentation of context at different scales, and to show its effectiveness in experiments on collections of long documents. Controlled experiments with three language models (UnifiedQA (Khashabi et al., 2020), GPT-3 (Brown et al., 2020) and GPT-4 (OpenAI, 2023)) show that RAPTOR outperforms current retrieval augmentation. Moreover, RAPTOR coupled with GPT-4, and sometimes even with UnifiedQA, gives new state-of-the-art results on three QA\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk introduces the RAPTOR model, which addresses the limitations of traditional retrieval-augmented language models by constructing a hierarchical tree of text summaries to capture context at multiple levels of abstraction. It details the bottom-up process of clustering and summarizing text chunks, explaining how this structure enables more effective retrieval for complex, multi-step reasoning tasks compared to methods that only retrieve short contiguous passages.",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 864,
+    "total_duration": 1639737950
+  }
+}

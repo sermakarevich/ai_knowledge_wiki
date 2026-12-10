@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag] FEVER [56] requires classifying whether a natural language claim is supported or refuted by Wikipedia, or whether there is not enough information to decide. The task requires retrieving evidence from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unverifiable from Wikipedia alone. Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren\u2019t available, and models that do not require such supervision will be applicable to a wider range of tasks.\n\n[1] [rag] For FEVER classification, we follow the practice from [32], and first re-generate the claim, and then classify using the representation of the final hidden state, before finally marginalizing across documents to obtain the class probabilities.\n\n[2] [rag] For 2-way classification, we compare against Thorne and Vlachos [57], who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between the top _k_ documents retrieved by RAG and gold evidence annotations. We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\nClaims:\n- The assistant cannot answer the question from the provided documents.\n- The provided excerpts originate from the paper 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'.\n- The paper is cited as 'rag'.\n- No 'Passage B' was provided in the input.\n- The provided excerpts do not discuss different context selection strategies.\n- The excerpts describe the RAG approach's handling of FEVER.\n- The RAG approach does not use supervision on retrieved evidence.\n- The RAG approach re-generates the claim.\n- The RAG approach classifies based on hidden states.\n- A comparison between 'Passage A' and 'Passage B' cannot be made based solely on the provided text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The assistant cannot answer the question from the provided documents.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts originate from the paper 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The paper is cited as 'rag'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No 'Passage B' was provided in the input.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not discuss different context selection strategies.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts describe the RAG approach's handling of FEVER.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach does not use supervision on retrieved evidence.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach re-generates the claim.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach classifies based on hidden states.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A comparison between 'Passage A' and 'Passage B' cannot be made based solely on the provided text.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 331,
+    "prompt_eval_count": 537,
+    "total_duration": 2810031998
+  }
+}

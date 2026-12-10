@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step (including indexing, query optimization, reranking, or retrieval timing) rather than focusing solely on generation or evaluation:\n\n*   **ColBERTv2**: The title and context indicate a focus on \"Effective and Efficient Retrieval via Lightweight Late Interaction,\" which is a method for improving the retrieval mechanism itself [colbertv2 \u00a7Title].\n*   **Advanced RAG (General Paradigm)**: The survey describes \"Advanced RAG\" as employing \"pre-retrieval and post-retrieval strategies\" to enhance retrieval quality. Specific methods mentioned include:\n    *   **Pre-retrieval**: Optimizing indexing structures (sliding window, fine-grained segmentation, metadata) and query optimization (rewriting, transformation, expansion) [rag_survey \u00a7B. Advanced RAG].\n    *   **Post-retrieval**: Re-ranking chunks and context compressing to select essential information [rag_survey \u00a7B. Advanced RAG].\n*   **Self-RAG**: Proposed to \"selectively retrieve knowledge\" and uses \"reflection tokens\" (specifically \"retrieve\" tokens) to allow the model to autonomously decide when to activate retrieval, thereby optimizing the retrieval cycle [crag \u00a72 Related Work] [rag_survey \u00a7C. Adaptive Retrieval].\n*   **FLARE**: Automates the timing of retrieval by monitoring the confidence of the generation process and activating the retrieval system when probability falls below a threshold [rag_survey \u00a7C. Adaptive Retrieval].\n*   **Jiang et al. (2023)**: Actively anticipates future content to decide \"when and what to retrieve\" in long-form generation [crag \u00a72 Related Work].\n*   **Yoran et al. (2024)**: Designed an NLI model to identify irrelevant",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 focuses on Effective and Efficient Retrieval via Lightweight Late Interaction.\",\n    \"ColBERTv2 is a method for improving the retrieval mechanism.\",\n    \"Advanced RAG employs pre-retrieval strategies to enhance retrieval quality.\",\n    \"Advanced RAG employs post-retrieval strategies to enhance retrieval quality.\",\n    \"Pre-retrieval strategies in Advanced RAG include optimizing indexing structures.\",\n    \"Pre-retrieval strategies in Advanced RAG include query optimization.\",\n    \"Indexing structure optimization includes sliding window techniques.\",\n    \"Indexing structure optimization includes fine-grained segmentation.\",\n    \"Indexing structure optimization includes metadata usage.\",\n    \"Query optimization includes rewriting.\",\n    \"Query optimization includes transformation.\",\n    \"Query optimization includes expansion.\",\n    \"Post-retrieval strategies in Advanced RAG include re-ranking chunks.\",\n    \"Post-retrieval strategies in Advanced RAG include context compressing.\",\n    \"Self-RAG is proposed to selectively retrieve knowledge.\",\n    \"Self-RAG uses reflection tokens to allow the model to autonomously decide when to activate retrieval.\",\n    \"Self-RAG uses specific 'retrieve' tokens.\",\n    \"Self-RAG optimizes the retrieval cycle.\",\n    \"FLARE automates the timing of retrieval.\",\n    \"FLARE monitors the confidence of the generation process.\",\n    \"FLARE activates the retrieval system when probability falls below a threshold.\",\n    \"Jiang et al. (2023) actively anticipates future content.\",\n    \"Jiang et al. (2023) uses anticipation to decide when and what to retrieve in long-form generation.\",\n    \"Yoran et al. (2024) designed an NLI model to identify irrelevant content.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 382,
+    "prompt_eval_count": 422,
+    "total_duration": 32780642402
+  }
+}

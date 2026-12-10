@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers that propose specific methods to improve the retrieval step itself (or the retrieval infrastructure/indexing) are:\n\n*   **ColBERTv2**: This paper proposes a retriever that advances the quality and space efficiency of multi-vector representations. It introduces a residual compression approach to reduce index sizes and improved supervision via distillation from a cross-encoder system to enhance retrieval quality [colbertv2 \u00a75.3] [colbertv2 \u00a76].\n*   **GraphRAG**: This paper proposes a graph-based approach that uses an LLM to build a graph index in two stages: deriving an entity knowledge graph from source documents and pregenerating community summaries. This method focuses on creating a structured index (knowledge graph) to support retrieval and summarization, contrasting with conventional vector RAG [graphrag \u00a7Abstract] [graphrag \u00a72.2].\n\n**Note on CRAG:**\n*   **CRAG** focuses on *correcting* the results of the retriever and improving the *utilization* of retrieved documents for generation. While it integrates web search as a \"strategic extension\" to broaden the spectrum of retrieved information, its primary contribution is described as a \"plug-and-play method... to improve the ability of automatic self-correction and efficient utilization of retrieved documents\" rather than a fundamental improvement to the core retrieval algorithm or index structure itself [crag \u00a71 Introduction] [crag \u00a71 Introduction].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 proposes a retriever that advances the quality of multi-vector representations.\",\n    \"ColBERTv2 proposes a retriever that advances the space efficiency of multi-vector representations.\",\n    \"ColBERTv2 introduces a residual compression approach to reduce index sizes.\",\n    \"ColBERTv2 uses improved supervision via distillation from a cross-encoder system to enhance retrieval quality.\",\n    \"GraphRAG proposes a graph-based approach.\",\n    \"GraphRAG uses an LLM to build a graph index.\",\n    \"GraphRAG builds the graph index in two stages.\",\n    \"The first stage of GraphRAG involves deriving an entity knowledge graph from source documents.\",\n    \"The second stage of GraphRAG involves pregenerating community summaries.\",\n    \"GraphRAG focuses on creating a structured index to support retrieval and summarization.\",\n    \"GraphRAG contrasts with conventional vector RAG.\",\n    \"CRAG focuses on correcting the results of the retriever.\",\n    \"CRAG focuses on improving the utilization of retrieved documents for generation.\",\n    \"CRAG integrates web search as a strategic extension to broaden the spectrum of retrieved information.\",\n    \"CRAG is described as a plug-and-play method.\",\n    \"CRAG aims to improve the ability of automatic self-correction.\",\n    \"CRAG aims to improve the efficient utilization of retrieved documents.\",\n    \"CRAG is not described as a fundamental improvement to the core retrieval algorithm or index structure itself.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 324,
+    "prompt_eval_count": 336,
+    "total_duration": 2802766924
+  }
+}

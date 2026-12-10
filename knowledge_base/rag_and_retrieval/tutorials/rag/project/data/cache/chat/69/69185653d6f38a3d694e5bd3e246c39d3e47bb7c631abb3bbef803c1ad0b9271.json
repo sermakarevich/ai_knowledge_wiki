@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of existing methods that retrieve only short contiguous chunks, which limits holistic understanding of document context [raptor \u00a7Abstract]. It specifically targets \"thematic questions that require integrating knowledge from multiple parts of a text\" and \"complex, multi-step reasoning\" [raptor \u00a71 Introduction]. The model recursively embeds, clusters, and summarizes text chunks to construct a tree, allowing it to integrate information across lengthy documents at different levels of abstraction [raptor \u00a7Abstract].\n*   **GraphRAG**: This paper addresses \"query-focused summarization\" using a graph-based approach, moving from local to global understanding [graphrag \u00a7Title]. It is cited in the context of retrieval-augmented generation and narrative construction [graphrag \u00a7References].\n*   **RAG Survey (referencing specific works)**:\n    *   **IRCoT**: Uses chain-of-thought to guide the retrieval process and refines it with obtained results, addressing recursive retrieval [rag_survey \u00a7B. Recursive Retrieval].\n    *   **ToC**: Creates a clarification tree to optimize ambiguous parts of queries, useful in complex search scenarios where needs are not entirely clear [rag_survey \u00a7B. Recursive Retrieval].\n    *   **Multi-hop retrieval techniques**: The survey notes that recursive retrieval and multi-hop retrieval are utilized together to delve deeper into graph-structured data sources and extract interconnected information [rag_survey \u00a7B. Recursive Retrieval].\n    *   **Self-RAG**: Introduces \"reflection tokens\" to allow the model to introspect its outputs and autonomously decide when to activate retrieval, enhancing",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursive abstractive processing for tree-organized retrieval.\",\n    \"RAPTOR addresses the limitation of existing methods that retrieve only short contiguous chunks.\",\n    \"RAPTOR targets thematic questions that require integrating knowledge from multiple parts of a text.\",\n    \"RAPTOR targets complex, multi-step reasoning.\",\n    \"RAPTOR recursively embeds text chunks.\",\n    \"RAPTOR clusters text chunks.\",\n    \"RAPTOR summarizes text chunks.\",\n    \"RAPTOR constructs a tree from text chunks.\",\n    \"RAPTOR integrates information across lengthy documents at different levels of abstraction.\",\n    \"GraphRAG addresses query-focused summarization.\",\n    \"GraphRAG uses a graph-based approach.\",\n    \"GraphRAG moves from local to global understanding.\",\n    \"GraphRAG is cited in the context of retrieval-augmented generation.\",\n    \"GraphRAG is cited in the context of narrative construction.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT refines the retrieval process with obtained results.\",\n    \"IRCoT addresses recursive retrieval.\",\n    \"ToC creates a clarification tree.\",\n    \"ToC optimizes ambiguous parts of queries.\",\n    \"ToC is useful in complex search scenarios where needs are not entirely clear.\",\n    \"Recursive retrieval and multi-hop retrieval are utilized together to delve deeper into graph-structured data sources.\",\n    \"Recursive retrieval and multi-hop retrieval are utilized together to extract interconnected information.\",\n    \"Self-RAG introduces reflection tokens.\",\n    \"Self-RAG allows the model to introspect its outputs.\",\n    \"Self-RAG allows the model to autonomously decide when to activate retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 373,
+    "prompt_eval_count": 422,
+    "total_duration": 3207395337
+  }
+}

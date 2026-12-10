@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **C Qualitative Analysis**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **C Qualitative Analysis**\n\nAlthough DPR performs better than BM25 in general, the retrieved passages of these two retrievers actually differ qualitatively. Methods like BM25 are sensitive to highly selective keywords and phrases, but cannot capture lexical variations or semantic relationships well. In contrast, DPR excels at semantic representation, but might lack sufficient capacity to represent salient phrases which appear rarely. Table 7 illustrates this phenomenon with two examples. In the first example, the top scoring passage from BM25 is irrelevant, even though keywords such as _England_ and _Ireland_ appear multiple times. In comparison, DPR is able to return \n\n||**Top-1**|**Top-5**|**Top-20**|**Top-100**|\n|---|---|---|---|---|\n|Gold|44.9|66.8|78.1|85.0|\n|Dist. Sup.|43.9|65.3|77.1|84.4|\n\n\n\nTable 5: Retrieval accuracy on the development set of Natural Questions, trained on passages that match the gold context (Gold) or the top BM25 passage that contains the answer (Dist. Sup.). \n\n|**Sim **|**Loss**||**Retrieva**|**l Accur**|**acy**|\n|---|---|---|---|---|---|\n|||Top-1|Top-5|Top-20|Top-100|\n|DP|NLL|**44.9**|**66.8**|**78.1**|**85.0**|\n||Triplet|41.6|65.0|77.2|84.5|\n|L2|NLL|43.5|64.7|76.1|83.1|\n||Triplet|42.2|66.0|**78.1**|84.9|\n\n\n\nTable 6: Retrieval Top- _k_ accuracy on the development set of Natural Questions using different similarity and loss functions. \n\nthe correct answer, presumably by matching _\u201cbody of water\u201d_ with semantic neighbors such as _sea_ and _channel_ , even though no lexical overlap exists. The second example is one where BM25 does better. The salient phrase _\u201cThoros of Myr\u201d_ is critical, and DPR is unable to capture it. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This qualitative analysis section compares the retrieval behaviors of the proposed Dense Passage Retrieval (DPR) model against the traditional BM25 baseline. It highlights that while DPR excels at capturing semantic relationships and lexical variations, it may struggle with rare, highly specific phrases where BM25's keyword sensitivity provides an advantage.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 814,
+    "total_duration": 2070687991
+  }
+}

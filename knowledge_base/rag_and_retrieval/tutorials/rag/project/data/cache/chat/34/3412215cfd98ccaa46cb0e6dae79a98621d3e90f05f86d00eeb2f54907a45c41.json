@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the survey (Passage B) in the following ways:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Evidence:** The RAG model is trained directly with claim-class pairs and does **not** use supervision on retrieved evidence. The text notes that in many real-world applications, retrieval supervision signals are not available, and models that do not require such supervision are applicable to a wider range of tasks [rag \u00a73.4 Fact Verification].\n*   **Self-Retrieval:** The model retrieves its own evidence from Wikipedia and reasons over this evidence to classify the claim as supported, refuted, or not enough info [rag \u00a73.4 Fact Verification].\n*   **Performance:** RAG achieves an accuracy within 2.7% of models that are supplied with gold evidence sentences, despite retrieving its own evidence [rag \u00a74.4 Fact Verification].\n\n**Context Selection Strategies (Passage B):**\n*   **Robustness to Noise:** The survey discusses strategies to handle noise or contradictory information during retrieval, noting that \"Misinformation can be worse than no information at all\" [rag_survey \u00a7B. RAG Robustness].\n*   **Relevance and Integration:** It highlights the importance of evaluating the relevance of documents to the prompt, their position, and the number included in the context. It notes that including irrelevant documents can unexpectedly increase accuracy, underscoring the need for specialized strategies to integrate retrieval with language generation [rag_survey \u00a7B. RAG Robustness].\n*   **Evaluation Metrics:** The survey lists evaluation frameworks (like RGB, RAGAS, and ARES) that specifically target \"Context Relevance,\" \"Faithfulness,\" and \"Counterfactual Robustness\" as key aspects\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but fails to explicitly mention the specific strategies of reranking and compression discussed in Passage B, instead providing a more general description of robustness and evaluation metrics.\"\n}",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 560,
+    "total_duration": 1357572612
+  }
+}

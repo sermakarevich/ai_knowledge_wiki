@@ -1,0 +1,27 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: ANCE\n\nDescription List:\n\n```\n{\"Description\": \"ANCE is a single-vector retrieval system that does not use distillation or special pretraining, with an official MRR@10 of 33.0 on the MS MARCO development set.\"}\n{\"Description\": \"ANCE is a retrieval model evaluated on BEIR benchmarks and OOD Wikipedia OpenQA tasks.\"}\n{\"Description\": \"A single-vector retrieval system that does not utilize distillation, evaluated on BEIR benchmarks.\"}\n{\"Description\": \"ANCE is a retrieval method that outperforms BM25 on all LoTTE topics. It is one of the methods using distillation that are generally the strongest.\"}\n{\"Description\": \"ANCE is a retrieval model evaluated on the LoTTE benchmark, with performance metrics recorded for both search and forum query sets.\"}\n{\"Description\": \"ANCE is a retrieval model used for out-of-domain evaluation. The open source BEIR implementation is used as the basis for evaluations of ANCE.\"}\n{\"Description\": \"ANCE is a retrieval model fine-tuned on MS-MARCO and transferred from the BEIR paper, included as a reference system involving fine-tuning on massive relevance data.\"}\n{\"Description\": \"ANCE is a supervised retrieval model fine-tuned on MS MARCO that uses hard negative techniques, showing better ndcg@10 than HyDE but lower recall.\"}\n```\n\n---Output---",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 32768,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "ANCE is a supervised single-vector retrieval model primarily designed for dense retrieval tasks. It is characterized by its training methodology, which involves fine-tuning on the massive MS MARCO dataset using hard negative techniques. While some descriptions note that ANCE does not utilize distillation or special pretraining, other sources identify it as one of the strongest methods that do employ distillation. This discrepancy may arise from different implementation variants or specific benchmark contexts, but the model is consistently recognized as a reference system for transferring knowledge from large-scale relevance data to out-of-domain tasks.\n\nIn terms of performance, ANCE demonstrates strong capabilities across various benchmarks. On the MS MARCO development set, it achieves an official MRR@10 score of 33.0. The model is frequently evaluated on the BEIR benchmarks and Out-of-Domain (OOD) Wikipedia OpenQA tasks, where the open-source BEIR implementation serves as the standard basis for these evaluations. ANCE has been shown to outperform the traditional BM25 method on all LoTTE topics, with specific performance metrics recorded for both search and forum query sets. Additionally, comparative analyses indicate that ANCE achieves a better ndcg@10 score than the HyDE method, although it exhibits lower recall. Overall, ANCE remains a significant baseline in the field of information retrieval, balancing high precision metrics with robust performance in out-of-domain scenarios.",
+  "usage": {
+    "eval_count": 281,
+    "prompt_eval_count": 724,
+    "total_duration": 19498151106
+  }
+}

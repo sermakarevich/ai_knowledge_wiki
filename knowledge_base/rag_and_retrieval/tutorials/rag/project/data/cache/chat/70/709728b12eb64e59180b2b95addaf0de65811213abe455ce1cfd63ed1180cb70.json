@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (CRAG)**\nCRAG employs standard, task-specific metrics that align with previous studies to ensure comparability. Specifically, it uses **accuracy** for short-form generation (PopQA), true-or-false questions (PubHealth), and multiple-choice questions (Arc-Challenge). For long-form generation (Biography), it uses **FactScore**. The text notes that these same metrics are used because the method is comparable to previous work, with the primary difference being the corrective strategy applied to retrieval results rather than the metric itself [crag \u00a75.1].\n\n**Passage B (Self-RAG)**\nSelf-RAG utilizes a more granular, multi-criteria approach that incorporates **reflection tokens** (such as `IS_SUP` and `IS_REL`) to evaluate specific aspects of generation quality, such as citation precision and support by evidence. It analyzes the effects of weighting these critique types during inference, noting that increasing the weight for `IS_SUP` improves **citation precision** but may lower **MAUVE** scores (a measure of fluency/diversity). This framework allows for customization of model behavior at test time by adjusting parameter weights without additional training, focusing on fine-grained criteria like whether generation is supported by retrieved passages [self_rag \u00a75.2].\n\n**Summary of Difference**\nWhile CRAG relies on standard, aggregate metrics (Accuracy, FactScore) to benchmark against existing RAG baselines [crag \u00a75.1], Self-RAG uses a dynamic, token-based critique system to measure and optimize specific qualitative dimensions like citation precision and evidence support, allowing for trade-off analysis between accuracy and fluency [self_rag \u00a75.2].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG employs standard, task-specific metrics.\",\n    \"CRAG's metrics align with previous studies to ensure comparability.\",\n    \"CRAG uses accuracy for short-form generation on PopQA.\",\n    \"CRAG uses accuracy for true-or-false questions on PubHealth.\",\n    \"CRAG uses accuracy for multiple-choice questions on Arc-Challenge.\",\n    \"CRAG uses FactScore for long-form generation on Biography.\",\n    \"CRAG uses the same metrics as previous work because the method is comparable.\",\n    \"The primary difference in CRAG is the corrective strategy applied to retrieval results rather than the metric itself.\",\n    \"Self-RAG utilizes a granular, multi-criteria approach.\",\n    \"Self-RAG incorporates reflection tokens to evaluate generation quality.\",\n    \"Self-RAG uses reflection tokens such as IS_SUP and IS_REL.\",\n    \"Self-RAG evaluates specific aspects of generation quality such as citation precision.\",\n    \"Self-RAG evaluates specific aspects of generation quality such as support by evidence.\",\n    \"Self-RAG analyzes the effects of weighting critique types during inference.\",\n    \"Increasing the weight for IS_SUP improves citation precision in Self-RAG.\",\n    \"Increasing the weight for IS_SUP may lower MAUVE scores in Self-RAG.\",\n    \"MAUVE is a measure of fluency and diversity.\",\n    \"Self-RAG allows for customization of model behavior at test time by adjusting parameter weights.\",\n    \"Self-RAG customizes model behavior without additional training.\",\n    \"Self-RAG focuses on fine-grained criteria like whether generation is supported by retrieved passages.\",\n    \"CRAG relies on standard, aggregate metrics to benchmark against existing RAG baselines.\",\n    \"Self-RAG uses a dynamic, token-based critique system.\",\n    \"Self-RAG measures and optimizes specific qualitative dimensions like citation precision and evidence support.\",\n    \"Self-RAG allows for trade-off analysis between accuracy and fluency.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 422,
+    "prompt_eval_count": 400,
+    "total_duration": 17448026325
+  }
+}

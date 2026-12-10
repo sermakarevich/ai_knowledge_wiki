@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.6 Robustness to Retrieval Performance**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.6 Robustness to Retrieval Performance**\n\nTo further verify the robustness of the proposed method to retrieval performance, we studied how the generation performance changed given different \n\n\n\n<!-- Start of picture text -->\n70<br>Self-RAG Self-CRAG<br>60<br>50<br>40<br>30<br>no retrieval<br>20 69.8 60 50 40 30 20 10<br>(Actual)<br>Accuracy of retrieval<br>Accuracy of generation<br><!-- End of picture text -->\n\nFigure 3: The generation performance of Self-RAG and Self-CRAG given different retrieval performance on the PopQA dataset with SelfRAG-LLaMA-7b. The lower horizontal line demonstrates the performance of the generator without retrieval. \n\n|LLaMA2-hf-7b SelfRAG-LLaMA2-7b|\n|---|\n|PopQA|\n|CRAG<br>54.9<br>59.8|\n|RAG<br>50.5<br>52.8|\n|RAG w. web<br>52.2<br>53.8|\n|Self-CRAG<br>49.0<br>61.8|\n|Self-RAG<br>29.0<br>54.9|\n|Self-RAG w. web<br>24.9<br>57.9|\n\n\n\nTable 5: Comparison results between CRAG, SelfCRAG and RAG, Self-RAG with the same input in terms of accuracy. \n\nretrieval performance. A part of accurate retrieval results were deliberately removed at random to imitate a low-quality retriever and evaluate how the performance changed. Figure 3 demonstrated the performance change of Self-RAG and SelfCRAG on the PopQA dataset. It can be seen that the generation performance of Self-RAG and Self-CRAG dropped as the retrieval performance dropped, indicating that the generator relied heavily on the quality of the retriever. Furthermore, as the retrieval performance dropped, the generation performance of Self-CRAG dropped more slightly than that of Self-RAG. These results imply the superiority of Self-CRAG over Self-RAG on enhancing the robustness to retrieval performance. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents experimental results from the CRAG paper demonstrating that the proposed method maintains higher generation accuracy than Self-RAG when retrieval quality is deliberately degraded. The findings confirm that CRAG's corrective mechanisms, such as web search augmentation and document decomposition, provide superior robustness against suboptimal retrieved documents compared to standard RAG approaches.",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 863,
+    "total_duration": 1613057918
+  }
+}

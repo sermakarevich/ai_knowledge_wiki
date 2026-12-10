@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [lost_in_the_middle]  input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models. \n\n## **1 Introduction** \n\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents (~4K tokens)<br>75<br>70<br>65<br>60<br>55<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>gpt-3.5-turbo-0613<br>gpt-3.5\n\n[1] [lost_in_the_middle] -haystack experiments of Ivgi et al. (2023), who compare question answering performance when the relevant paragraph is placed (i) at the beginning of the input or (ii) a random position within the input. They find that encoder-decoder models have significantly higher performance when relevant information is placed at the start of the input context. In contrast, we study finer-grained changes in the position of relevant information. \n\n### **2.2 Models** \n\nWe analyze several state-of-the-art open and closed language models. We use greedy decoding when generating outputs and leave exploration of other decoding methods to future work. We use a standard set of prompts for each model (Figure 2). \n\n**Open models.** We experiment with MPT-30BInstruct, which has\n\n[2] [lost_in_the_middle]  followed by an additional sequence length adaptation pre-training phase on 50 billion tokens using 8192-token sequences. MPT-30B-Instruct uses ALiBi (Press et al., 2022) to represent positional information. We also evaluate LongChat-13B (16K) (Li et al., 2023), which extends the LLaMA-13B (Touvron et al., 2023a) context window from 2048 to 16384 tokens by using condensed rotary positional embeddings before fine-tuning with 16384-token sequences. \n\n**Closed models.** We use the OpenAI API to experiment with GPT-3.5-Turbo and GPT-3.5-Turbo \n\n\n\n<!-- page 5 -->\n\n\n<!-- Start of\n\n[3] [lost_in_the_middle]  20th 1st 5th 10th 15th 20th 25th 30th<br>Position of Document with the Answer Position of Document with the Answer Position of Document with the Answer<br>claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k<br>Accuracy Accuracy Accuracy<br><!-- End of picture text -->\n\nFigure 5: The effect of changing the position of relevant information (document containing the answer) on multidocument question answering performance. Lower positions are closer to the start of the input context. Performance is highest when relevant information occurs\n\n[4] [lost_in_the_middle]  (document containing the answer) on multidocument question answering performance. Lower positions are closer to the start of the input context. Performance is highest when relevant information occurs at the very start or end of the context, and rapidly degrades when models must reason over information in the middle of their input context. \n\n(16K).<sup>5</sup> GPT-3.5-Turbo has a maximum context length of 4K tokens, and GPT-3.5-Turbo (16K) is a version with an extended maximum context length of 16K tokens. We evaluate Claude-1.3 and Claude1.3 (100K) with the Anthropic API; Claude-1.3 has a maximum context length of 8K tokens, and\n\nClaims:\n- The paper is titled 'Lost in the Middle: How Language Models Use Long Contexts'.\n- The paper addresses the challenges of multi-document reasoning.\n- The paper addresses the challenges of handling long contexts.\n- The paper analyzes multi-document question answering performance.\n- Performance is often highest when relevant information occurs at the beginning of the input context.\n- Performance is often highest when relevant information occurs at the end of the input context.\n- Performance significantly degrades when models must access relevant information in the middle of long contexts.\n- The paper studies finer-grained changes in the position of relevant information within the input context.\n- The study of information position aims to understand how models use their input.\n- Performance rapidly degrades when models must reason over information in the middle of their input context.\n- The provided excerpts do not contain information about other papers addressing global summarization.\n- The provided excerpts do not contain information about other papers addressing recursive retrieval structures.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The paper is titled 'Lost in the Middle: How Language Models Use Long Contexts'.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The paper addresses the challenges of multi-document reasoning.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper addresses the challenges of handling long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper analyzes multi-document question answering performance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Performance is often highest when relevant information occurs at the beginning of the input context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Performance is often highest when relevant information occurs at the end of the input context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Performance significantly degrades when models must access relevant information in the middle of long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper studies finer-grained changes in the position of relevant information within the input context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The study of information position aims to understand how models use their input.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Performance rapidly degrades when models must reason over information in the middle of their input context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain information about other papers addressing global summarization.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain information about other papers addressing recursive retrieval structures.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 406,
+    "prompt_eval_count": 1153,
+    "total_duration": 3557170105
+  }
+}

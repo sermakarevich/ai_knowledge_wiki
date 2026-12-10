@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step:\n\n*   **rag_survey**: This paper describes **Advanced RAG**, which introduces specific improvements to overcome the limitations of Naive RAG by focusing on enhancing retrieval quality through **pre-retrieval** and **post-retrieval** strategies. Specifically, it mentions refining indexing techniques (sliding window, fine-grained segmentation, metadata), query optimization (rewriting, transformation, expansion), and post-retrieval integration methods [rag_survey \u00a7B. Advanced RAG].\n*   **crag**: This paper proposes **CRAG (Corrective Retrieval Augmented Generation)**, which designs corrective strategies for RAG to improve robustness when the retriever returns inaccurate results. It aims to improve the ability of automatic self-correction and efficient utilization of retrieved documents [crag \u00a71 Introduction].\n*   **graphrag**: This paper proposes **GraphRAG**, which uses a knowledge graph to enhance retrieval. It notes that other techniques use the knowledge graph to enhance retrieval where an LLM-based agent dynamically traverses a graph with nodes representing document elements and edges encoding similarity or structural relationships [graphrag \u00a72.2 Using Knowledge Graphs with LLMs and RAG].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 3,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer lists papers (rag_survey, crag, graphrag) that are not present in the reference answer, which specifically identifies Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, and From Local to Global.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 529,
+    "total_duration": 773818444
+  }
+}

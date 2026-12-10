@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\n\nPassage:\nV_ with a set of reflection tokens _{_ **<mark>Critique</mark>** _,_ **<mark>Retrieve</mark>** _}_ . \n\n**Connections to prior work on learning with critique.** Recent work incorporates additional critique (feedback) during training, e.g., RLHF (Ouyang et al. 2022) via PPO. While PPO relies on \n\n5 \n\n\n\n<!-- page 6 -->\nPreprint. \n\nseparate reward models during training, we compute critique offline and directly insert them into the training corpus, where the generator LM is trained with a standard LM objective. This significantly reduces training costs compared to PPO. Our work also relates to prior work that incorporates special tokens to control generation (Keskar et al., 2019; Lu et al., 2022; Korbak et al., 2023). Our SELF-RAG learns to generate special tokens _to evaluate its own prediction_ after each generated segment, enabling the use of a soft re-ranking mechanism or hard constraints at inference (discussed next). \n\n### 3.3 SELF-RAG INFERENCE \n\nGenerating reflection tokens to self-evaluate its own output makes SELF-RAG controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. For tasks demanding factual accuracy (Min et al., 2023), we aim for the model to retrieve passages more frequently to ensure that the output aligns closely with the available evidence. Conversely, in more open-ended tasks, like composing a personal experience essay, the emphasis shifts towards retrieving less and prioritizing the overall creativity or utility score. In this section, we describe approaches to enforce control to meet these distinct objectives during the inference process. \n\n**Adaptive retrieval with threshold.** SELF-RAG dynamically decides when to retrieve text passages by predicting **<mark>Retrieve</mark>** . Alternatively, our framework allows a threshold to be set. Specifically, if the probability of generating the **<mark>Retrieve</mark>** =Yes token normalized over all output tokens in **<mark>Retrieve</mark>** surpasses a designated threshold, we trigger retrieval (details in Appendix Section A.3). \n\n**Tree-decoding with critique tokens.** At each segment step _t_ , when retrieval is required, based either on hard or soft conditions, _R_ retrieves _K_ passages, and the generator _M_ processes each passage in parallel and outputs _K_ different continuation candidates. We conduct a segment-level beam search (with the beam size= _B_ ) to obtain the top- _B_ segment continuations at each timestamp _t_ , and return the best sequence at the end of generation. The score of each segment _yt_ with respect to passage _d_ is updated with a critic score _S_ that is the linear weighted sum of the normalized probability of each **<mark>Critique</mark>** token type. For each critique token group _G_ (e.g., **<mark>I</mark> S** **<mark>R</mark> EL** ), we denote its score at timestamp _t_ as _s_<sup>_G_</sup> _t_<sup>, and we compute a segment score as follows:</sup> \n\n\n\n\n\nwhere _s_<sup>_G_</sup> _t_<sup>=</sup> <u>\ufffd</u> _NGi_ =1 _<u>pt</u>_ <u>(</u><sup>_p_</sup> _r_ \u02c6<sup>_t_</sup> <u>)</u><sup>(</sup><sup>_ri_)stands for the generation probability of the most desirable reflection token</sup> _r_ \u02c6 (e.g., **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant) for the\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 924,
+    "total_duration": 885882859
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] We defined two metrics, with higher values indicating better performance: \n\n1. **Comprehensiveness** : Measured as the average number of claims extracted from the answers generated under each condition.\n\n[1] [rag] - [42] Preksha Nema and Mitesh M. Khapra. Towards a better metric for evaluating question generation systems. In _Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing_ , pages 3950\u20133959, Brussels, Belgium, October-November 2018. Association for Computational Linguistics. doi: 10.18653/v1/D18-1429. URL `https://www.aclweb.org/ anthology/D18-1429` .\n\n[2] [self_rag] On the \n\n9 \n\n\n\n<!-- page 10 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\n55<br>50 73 Pop Bio.<br>60<br>45<br>72 S & P 92.5 70.0<br>40<br>I S R EL 95.0 90.0<br>35 71 40 I S S UP 90.0 85.0<br>0 50 100 150 0 100 0 100<br>Num of training (k) Num of training (k) Num of training (k)<br>(d) Human evaluation on PopQA<br>(a) PopQA (b) PubHealth (c) ASQA (prec) and Bio generation.<br>Perfomance<br><!-- End of picture text -->\n\nFigure 4: **Training scale and Human analysis:** (a) (b) (c) **Training scale analysis** shows the effect of the training data scale on PopQA, PubHealth and ASQA (citation precision), respectively. (d) **Human analysis** on SELF-RAG outputs as well as reflection tokens. \n\ncontrary, a larger weight results in lower MAUVE scores: when generation gets longer and more fluent, there are often more claims that are not fully supported by citations, consistent with findings by Liu et al.\n\n[3] [graphrag] How can educators use the dataset to highlight the importance of health literacy? \n\n7 \n\n\n\n<!-- page 8 -->\nFurthermore, we use a \u201ccontrol criterion\u201d called _Directness_ that answers _\u201cHow specifically and clearly does the answer address the question?\u201d_ . In plain terms, directness evaluates the concision of an answer in a generic sense that applies to any generated LLM summarization. We include it to behave as a reference against which we can judge the soundness of results for the other criteria. Since directness is effectively in opposition to comprehensiveness and diversity, we would not expect any method to win across all four criteria. \n\nIn our evaluations, the LLM is provided with the question, the generated answers from two competing systems, and prompted to compare the two answers according to the criterion before giving a final judgment of which answer is preferred. The LLM either indicates a winner; or, it returns a tie if they are fundamentally similar. To account for the inherent stochasticity of LLM generation, we run each comparison with multiple replicates and average the results across replicates and questions. An illustration of LLM assessment for answers to a sample question can be found in Appendix D. \n\n## **4 Analysis** \n\n### **4.1 Experiment 1** \n\n### **4.1.1 Datasets** \n\nWe selected two datasets in the one million token range, each representative of corpora that users may encounter in their real-world activities: \n\n**Podcast transcripts** . Public transcripts of _Behind the Tech with Kevin Scott_ , a podcast featuring conversations between Microsoft CTO Kevin Scott and various thought leaders in science and technology (Scott, 2024).\n\n[4] [dpr] . . .|\n\n\n\nTable 7: Examples of passages returned from BM25 and DPR. Correct answers are written in **blue** and the content words in the question are written in bold. \n\nfrom the top 5 positive and top 30 negative passages (from the set of top 100 passages retrieved from the same question). The question encoder\u2019s initial state is taken from a DPR model previously trained on the NQ dataset. The reader\u2019s initial state is a BERT-base model. In terms of the end-to-end QA results, our joint-training scheme does not provide better results compared to the usual retriever/reader training pipeline, resulting in the same 39.8 exact match score on NQ dev as in our regular reader model training.\n\nClaims:\n- The GraphRAG paper defines specific metrics for query-focused summarization.\n- One metric defined in the GraphRAG paper is Comprehensiveness.\n- Comprehensiveness is measured as the average number of claims extracted from answers.\n- Another metric defined in the GraphRAG paper is Directness.\n- Directness evaluates how specifically and clearly the answer addresses the question.\n- Directness serves as a control criterion for concision.\n- The GraphRAG evaluation method involves using an LLM to compare answers from competing systems.\n- The GraphRAG evaluation compares answers based on the defined criteria.\n- The GraphRAG evaluation runs multiple replicates to account for stochasticity.\n- The GraphRAG evaluation determines a winner or tie.\n- The DPR paper focuses on end-to-end QA results.\n- The DPR paper reports an exact match score to evaluate performance.\n- The exact match score reported by the DPR paper is 39.8 on the NQ dev set.\n- The exact match score evaluates the performance of the joint training scheme for the retriever and reader.\n- The provided excerpts do not explicitly label which text is Passage A or Passage B.\n- The GraphRAG excerpt contains detailed metric definitions.\n- The GraphRAG excerpt contains LLM-based comparison methods.\n- The DPR excerpt contains specific exact match scores for QA tasks.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The GraphRAG paper defines specific metrics for query-focused summarization.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One metric defined in the GraphRAG paper is Comprehensiveness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Comprehensiveness is measured as the average number of claims extracted from answers.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Another metric defined in the GraphRAG paper is Directness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Directness evaluates how specifically and clearly the answer addresses the question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Directness serves as a control criterion for concision.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG evaluation method involves using an LLM to compare answers from competing systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG evaluation compares answers based on the defined criteria.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG evaluation runs multiple replicates to account for stochasticity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG evaluation determines a winner or tie.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR paper focuses on end-to-end QA results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR paper reports an exact match score to evaluate performance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The exact match score reported by the DPR paper is 39.8 on the NQ dev set.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The exact match score evaluates the performance of the joint training scheme for the retriever and reader.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not explicitly label which text is Passage A or Passage B.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt contains detailed metric definitions.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG excerpt contains LLM-based comparison methods.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt contains specific exact match scores for QA tasks.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 590,
+    "prompt_eval_count": 1342,
+    "total_duration": 4893071574
+  }
+}

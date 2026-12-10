@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n contexts (Kuratov et al., 2024; Liu et al., 2023), we wanted to explore the effects of varying the context window size for our combinations of datasets, questions, and metrics. In particular, our goal was to determine the optimum context size for our baseline condition ( **SS** ) and then use this uniformly for all query-time LLM use. To that end, we tested four context window sizes: 8k, 16k, 32k and 64k. Surprisingly, the smallest context window size tested (8k) was universally better for all comparisons on comprehensiveness (average win rate of 58.1%), while performing comparably with larger context sizes on diversity (average win rate = 52.4%), and empowerment (\n\n[excerpt 2]\naverage win rate of 58.1%), while performing comparably with larger context sizes on diversity (average win rate = 52.4%), and empowerment (average win rate = 51.3%). Given our preference for more comprehensive and diverse answers, we therefore used a fixed context window size of 8k tokens for the final evaluation. \n\n19 \n\n\n\n<!-- page 20 -->\n## **D Example Answer Comparison** \n\nTable 5: Example question, answers, and LLM-generated assessments for the News article dataset. \n\n|**Question**|**Whichpublic figures are repeatedly mentioned across various entertainment articles?**|\n|---|---|\n|**Graph**<br>**RAG**|The entertainment industry is vast and diverse, encompassing film, television, music, sports,",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "To determine the optimal context window size for their baseline condition (SS), the authors tested 8k, 16k, 32k, and 64k tokens, finding that the 8k size was universally superior for comprehensiveness (58.1% average win rate) and comparable for diversity (52.4%) and empowerment (51.3%); consequently, they adopted a fixed 8k-token context window for final evaluations, as illustrated in Table 5 with an example question about public figures in entertainment articles.",
+  "usage": {
+    "eval_count": 115,
+    "prompt_eval_count": 390,
+    "total_duration": 22762062957
+  }
+}

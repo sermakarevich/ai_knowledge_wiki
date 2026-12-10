@@ -1,0 +1,367 @@
+GPU busy (Ollama serving another client), waiting...
+GPU free: 23.9 GB >= 10.0 GB (confirmed over 4 checks)
+$ lm_eval --model hf --model_args 
+pretrained=Qwen/Qwen3.5-4B,dtype=bfloat16,trust_remote_code=False --tasks mmlu 
+--num_fewshot 5 --batch_size 2 --seed 1234 --output_path 
+runs/eval_baselines/qwen3.5-4b/mmlu --log_samples --limit 20
+2026-08-30:23:01:31 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:23:01:34 INFO     [_cli.run:388] Selected Tasks: ['mmlu']
+2026-08-30:23:01:35 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:23:01:35 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'Qwen/Qwen3.5-4B', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:23:01:36 INFO     [models.huggingface:286] Using device 'cuda:0'
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:23:01:38 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 2047.50it/s]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:00, 503.59it/s]Loading weights:  27%|██▋       | 114/426 [00:00<00:00, 567.73it/s]Loading weights:  43%|████▎     | 182/426 [00:00<00:00, 614.33it/s]Loading weights:  58%|█████▊    | 248/426 [00:00<00:00, 630.07it/s]Loading weights:  73%|███████▎  | 312/426 [00:00<00:00, 608.76it/s]Loading weights:  90%|█████████ | 384/426 [00:00<00:00, 638.25it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 622.70it/s]
+2026-08-30:23:02:47 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:23:02:47 INFO     [evaluator_utils:462] Group: mmlu
+2026-08-30:23:02:47 INFO     [evaluator_utils:462]   Group: mmlu_stem
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_abstract_algebra (mmlu/default/mmlu_abstract_algebra.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_anatomy (mmlu/default/mmlu_anatomy.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_astronomy (mmlu/default/mmlu_astronomy.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_college_biology (mmlu/default/mmlu_college_biology.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_college_chemistry (mmlu/default/mmlu_college_chemistry.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_college_computer_science (mmlu/default/mmlu_college_computer_science.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_college_mathematics (mmlu/default/mmlu_college_mathematics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_college_physics (mmlu/default/mmlu_college_physics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_computer_security (mmlu/default/mmlu_computer_security.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_conceptual_physics (mmlu/default/mmlu_conceptual_physics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_electrical_engineering (mmlu/default/mmlu_electrical_engineering.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_elementary_mathematics (mmlu/default/mmlu_elementary_mathematics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_biology (mmlu/default/mmlu_high_school_biology.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_chemistry (mmlu/default/mmlu_high_school_chemistry.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_computer_science (mmlu/default/mmlu_high_school_computer_science.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_mathematics (mmlu/default/mmlu_high_school_mathematics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_physics (mmlu/default/mmlu_high_school_physics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_statistics (mmlu/default/mmlu_high_school_statistics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_machine_learning (mmlu/default/mmlu_machine_learning.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:462]   Group: mmlu_other
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_business_ethics (mmlu/default/mmlu_business_ethics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_clinical_knowledge (mmlu/default/mmlu_clinical_knowledge.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_college_medicine (mmlu/default/mmlu_college_medicine.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_global_facts (mmlu/default/mmlu_global_facts.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_human_aging (mmlu/default/mmlu_human_aging.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_management (mmlu/default/mmlu_management.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_marketing (mmlu/default/mmlu_marketing.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_medical_genetics (mmlu/default/mmlu_medical_genetics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_miscellaneous (mmlu/default/mmlu_miscellaneous.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_nutrition (mmlu/default/mmlu_nutrition.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_professional_accounting (mmlu/default/mmlu_professional_accounting.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_professional_medicine (mmlu/default/mmlu_professional_medicine.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_virology (mmlu/default/mmlu_virology.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:462]   Group: mmlu_social_sciences
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_econometrics (mmlu/default/mmlu_econometrics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_geography (mmlu/default/mmlu_high_school_geography.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_government_and_politics (mmlu/default/mmlu_high_school_government_and_politics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_macroeconomics (mmlu/default/mmlu_high_school_macroeconomics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_microeconomics (mmlu/default/mmlu_high_school_microeconomics.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_psychology (mmlu/default/mmlu_high_school_psychology.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_human_sexuality (mmlu/default/mmlu_human_sexuality.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_professional_psychology (mmlu/default/mmlu_professional_psychology.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_public_relations (mmlu/default/mmlu_public_relations.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_security_studies (mmlu/default/mmlu_security_studies.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_sociology (mmlu/default/mmlu_sociology.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_us_foreign_policy (mmlu/default/mmlu_us_foreign_policy.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:462]   Group: mmlu_humanities
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_formal_logic (mmlu/default/mmlu_formal_logic.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_european_history (mmlu/default/mmlu_high_school_european_history.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_us_history (mmlu/default/mmlu_high_school_us_history.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_high_school_world_history (mmlu/default/mmlu_high_school_world_history.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_international_law (mmlu/default/mmlu_international_law.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_jurisprudence (mmlu/default/mmlu_jurisprudence.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_logical_fallacies (mmlu/default/mmlu_logical_fallacies.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_moral_disputes (mmlu/default/mmlu_moral_disputes.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_moral_scenarios (mmlu/default/mmlu_moral_scenarios.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_philosophy (mmlu/default/mmlu_philosophy.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_prehistory (mmlu/default/mmlu_prehistory.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_professional_law (mmlu/default/mmlu_professional_law.yaml)
+2026-08-30:23:02:47 INFO     [evaluator_utils:470]     Task: mmlu_world_religions (mmlu/default/mmlu_world_religions.yaml)
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_anatomy from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_astronomy from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_biology from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_chemistry from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_computer_science from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_mathematics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_physics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_computer_security from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_conceptual_physics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_electrical_engineering from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_elementary_mathematics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_biology from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_chemistry from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_computer_science from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_mathematics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_physics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_statistics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_machine_learning from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_business_ethics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_clinical_knowledge from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_medicine from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_global_facts from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_human_aging from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_management from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_marketing from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_medical_genetics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_miscellaneous from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_nutrition from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_accounting from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_medicine from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_virology from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_econometrics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_geography from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_government_and_politics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_macroeconomics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_microeconomics from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_psychology from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_human_sexuality from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_psychology from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_public_relations from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_security_studies from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_sociology from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_us_foreign_policy from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_formal_logic from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_european_history from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_us_history from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_world_history from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_international_law from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_jurisprudence from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_logical_fallacies from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_moral_disputes from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_moral_scenarios from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_philosophy from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_prehistory from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_law from None to 5
+2026-08-30:23:02:47 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_world_religions from None to 5
+2026-08-30:23:02:47 INFO     [api.task:312] Building contexts for mmlu_abstract_algebra on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.65it/s]
+2026-08-30:23:02:47 INFO     [api.task:312] Building contexts for mmlu_anatomy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 294.17it/s]
+2026-08-30:23:02:47 INFO     [api.task:312] Building contexts for mmlu_astronomy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.65it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_college_biology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.26it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_college_chemistry on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 297.77it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_college_computer_science on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 290.60it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_college_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.03it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_college_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 292.77it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_computer_security on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 296.02it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_conceptual_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.83it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_electrical_engineering on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 289.83it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_elementary_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 291.44it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_high_school_biology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 289.83it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_high_school_chemistry on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 295.45it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_high_school_computer_science on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 291.08it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_high_school_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 290.84it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_high_school_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.16it/s]
+2026-08-30:23:02:48 INFO     [api.task:312] Building contexts for mmlu_high_school_statistics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 297.77it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_machine_learning on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 291.67it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_business_ethics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 291.47it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_clinical_knowledge on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 290.38it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_college_medicine on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 291.06it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_global_facts on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 294.88it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_human_aging on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 297.00it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_management on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 294.63it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_marketing on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 296.04it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_medical_genetics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 298.96it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_miscellaneous on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 294.33it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_nutrition on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.96it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_professional_accounting on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.80it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_professional_medicine on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 294.21it/s]
+2026-08-30:23:02:49 INFO     [api.task:312] Building contexts for mmlu_virology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 296.93it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_econometrics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.90it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_high_school_geography on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 292.66it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_high_school_government_and_politics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 292.99it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_high_school_macroeconomics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 296.75it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_high_school_microeconomics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.83it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_high_school_psychology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 292.95it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_human_sexuality on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.04it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_professional_psychology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 293.21it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_public_relations on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 297.33it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_security_studies on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 300.17it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_sociology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.13it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_us_foreign_policy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 301.24it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_formal_logic on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 301.78it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_high_school_european_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 299.20it/s]
+2026-08-30:23:02:50 INFO     [api.task:312] Building contexts for mmlu_high_school_us_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 299.16it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_high_school_world_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 301.10it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_international_law on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 303.84it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_jurisprudence on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.34it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_logical_fallacies on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.02it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_moral_disputes on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.14it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_moral_scenarios on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.77it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_philosophy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.08it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_prehistory on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.05it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_professional_law on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.48it/s]
+2026-08-30:23:02:51 INFO     [api.task:312] Building contexts for mmlu_world_religions on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.31it/s]
+2026-08-30:23:02:51 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/4560 [00:00<?, ?it/s]Tokenizing inputs:   4%|▍         | 173/4560 [00:00<00:02, 1714.35it/s]Tokenizing inputs:   8%|▊         | 345/4560 [00:00<00:03, 1356.39it/s]Tokenizing inputs:  11%|█         | 486/4560 [00:00<00:03, 1132.23it/s]Tokenizing inputs:  13%|█▎        | 607/4560 [00:00<00:03, 1155.51it/s]Tokenizing inputs:  17%|█▋        | 776/4560 [00:00<00:02, 1322.31it/s]Tokenizing inputs:  20%|██        | 928/4560 [00:00<00:02, 1380.21it/s]Tokenizing inputs:  23%|██▎       | 1070/4560 [00:00<00:02, 1354.54it/s]Tokenizing inputs:  26%|██▋       | 1208/4560 [00:00<00:02, 1165.56it/s]Tokenizing inputs:  29%|██▉       | 1331/4560 [00:01<00:02, 1181.71it/s]Tokenizing inputs:  32%|███▏      | 1454/4560 [00:01<00:02, 1081.38it/s]Tokenizing inputs:  34%|███▍      | 1566/4560 [00:01<00:02, 1068.60it/s]Tokenizing inputs:  37%|███▋      | 1706/4560 [00:01<00:02, 1156.88it/s]Tokenizing inputs:  41%|████      | 1852/4560 [00:01<00:02, 1240.47it/s]Tokenizing inputs:  45%|████▍     | 2047/4560 [00:01<00:01, 1440.81it/s]Tokenizing inputs:  49%|████▉     | 2238/4560 [00:01<00:01, 1575.31it/s]Tokenizing inputs:  53%|█████▎    | 2399/4560 [00:01<00:01, 1339.35it/s]Tokenizing inputs:  56%|█████▌    | 2541/4560 [00:02<00:01, 1139.19it/s]Tokenizing inputs:  58%|█████▊    | 2667/4560 [00:02<00:01, 1167.16it/s]Tokenizing inputs:  62%|██████▏   | 2807/4560 [00:02<00:01, 1224.45it/s]Tokenizing inputs:  65%|██████▌   | 2965/4560 [00:02<00:01, 1318.02it/s]Tokenizing inputs:  68%|██████▊   | 3114/4560 [00:02<00:01, 1363.77it/s]Tokenizing inputs:  71%|███████▏  | 3255/4560 [00:02<00:01, 1298.34it/s]Tokenizing inputs:  74%|███████▍  | 3389/4560 [00:02<00:01, 1011.40it/s]Tokenizing inputs:  77%|███████▋  | 3521/4560 [00:02<00:00, 1081.72it/s]Tokenizing inputs:  80%|███████▉  | 3640/4560 [00:03<00:01, 721.68it/s] Tokenizing inputs:  82%|████████▏ | 3735/4560 [00:03<00:01, 442.05it/s]Tokenizing inputs:  83%|████████▎ | 3807/4560 [00:03<00:01, 398.94it/s]Tokenizing inputs:  85%|████████▍ | 3866/4560 [00:04<00:01, 411.10it/s]Tokenizing inputs:  87%|████████▋ | 3966/4560 [00:04<00:01, 505.14it/s]Tokenizing inputs:  90%|████████▉ | 4089/4560 [00:04<00:00, 639.90it/s]Tokenizing inputs:  92%|█████████▏| 4191/4560 [00:04<00:00, 719.05it/s]Tokenizing inputs:  95%|█████████▍| 4317/4560 [00:04<00:00, 843.64it/s]Tokenizing inputs:  97%|█████████▋| 4418/4560 [00:04<00:00, 800.92it/s]Tokenizing inputs:  99%|█████████▉| 4510/4560 [00:04<00:00, 637.84it/s]Tokenizing inputs: 100%|██████████| 4560/4560 [00:04<00:00, 940.19it/s]
+Running loglikelihood requests:   0%|          | 0/4560 [00:00<?, ?it/s][W830 23:02:57.307731381 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3015704576 bytes (free: 1364590592, total: 25250627584).
+[W830 23:02:57.544108160 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3015704576 bytes (free: 2148925440, total: 25250627584).
+Traceback (most recent call last):
+  File "/home/sergii/projects/llm_training/.venv/bin/lm_eval", line 10, in <module>
+    sys.exit(cli_evaluate())
+             ^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/__main__.py", line 10, in cli_evaluate
+    parser.execute(args)
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/_cli/harness.py", line 60, in execute
+    args.func(args)
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/_cli/run.py", line 391, in _execute
+    results = simple_evaluate(
+              ^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/utils.py", line 575, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/evaluator.py", line 358, in simple_evaluate
+    results = evaluate(
+              ^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/utils.py", line 575, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/evaluator.py", line 596, in evaluate
+    resps = getattr(lm, reqtype)(cloned_reqs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/models/huggingface.py", line 1227, in loglikelihood
+    return super().loglikelihood(requests, disable_tqdm=disable_tqdm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/api/model.py", line 446, in loglikelihood
+    return self._loglikelihood_tokens(new_reqs, disable_tqdm=disable_tqdm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/models/huggingface.py", line 1507, in _loglikelihood_tokens
+    self._model_call(batched_inps, **call_kwargs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/lm_eval/models/huggingface.py", line 1154, in _model_call
+    return self.model(inps).logits
+           ^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 939, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1644, in forward
+    logits = self.lm_head(hidden_states[:, slice_indices, :])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.81 GiB. GPU 0 has a total capacity of 23.52 GiB of which 2.00 GiB is free. Including non-PyTorch memory, this process has 8.92 GiB memory in use. Process 3638299 has 12.82 GiB memory in use. Of the allocated memory 8.16 GiB is allocated by PyTorch, and 322.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Running loglikelihood requests:   0%|          | 0/4560 [00:01<?, ?it/s]
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/sergii/projects/llm_training/src/llm_tutorial/eval_general.py:230 in   │
+│ run_hf_cmd                                                                   │
+│                                                                              │
+│   227 │   limit_scale: float = typer.Option(1.0),                            │
+│   228 ) -> None:                                                             │
+│   229 │   task_list = tasks.split(",") if tasks else None                    │
+│ ❱ 230 │   summary = run_hf(model_dir, out_dir, tasks=task_list,              │
+│       config_path=config_path, adapter=adapter, limit_scale=limit_scale)     │
+│   231 │   console.print(summary)                                             │
+│   232                                                                        │
+│   233                                                                        │
+│                                                                              │
+│ /home/sergii/projects/llm_training/src/llm_tutorial/eval_general.py:147 in   │
+│ run_hf                                                                       │
+│                                                                              │
+│   144 │   │   if scaled_limit:                                               │
+│   145 │   │   │   cmd += ["--limit", str(scaled_limit)]                      │
+│   146 │   │   console.print(f"[bold]$ {' '.join(cmd)}[/bold]")               │
+│ ❱ 147 │   │   subprocess.run(cmd, check=True)                                │
+│   148 │   │   merged_results["results"].update(_load_task_results(task_out)) │
+│   149 │   wall_seconds = time.monotonic() - start                            │
+│   150                                                                        │
+│                                                                              │
+│ /usr/lib/python3.12/subprocess.py:571 in run                                 │
+│                                                                              │
+│    568 │   │   │   raise                                                     │
+│    569 │   │   retcode = process.poll()                                      │
+│    570 │   │   if check and retcode:                                         │
+│ ❱  571 │   │   │   raise CalledProcessError(retcode, process.args,           │
+│    572 │   │   │   │   │   │   │   │   │    output=stdout, stderr=stderr)    │
+│    573 │   return CompletedProcess(process.args, retcode, stdout, stderr)    │
+│    574                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+CalledProcessError: Command '['lm_eval', '--model', 'hf', '--model_args', 
+'pretrained=Qwen/Qwen3.5-4B,dtype=bfloat16,trust_remote_code=False', '--tasks', 
+'mmlu', '--num_fewshot', '5', '--batch_size', '2', '--seed', '1234', 
+'--output_path', 'runs/eval_baselines/qwen3.5-4b/mmlu', '--log_samples', 
+'--limit', '20']' returned non-zero exit status 1.

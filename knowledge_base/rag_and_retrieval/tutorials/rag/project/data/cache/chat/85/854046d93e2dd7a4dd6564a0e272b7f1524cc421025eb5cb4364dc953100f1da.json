@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **4 LoTTE: Long-Tail, Cross-Domain Retrieval Evaluation**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **4 LoTTE: Long-Tail, Cross-Domain Retrieval Evaluation**\n7|1.694M|Math,<br>Physics, Biology|\n|Technology|Search<br>Forum|916<br>2003|1.276M|Web Apps,<br>Ubuntu, SysAdmin|596<br>2004|639k|Apple, Android,<br>UNIX, Security|\n|Lifestyle|Search<br>Forum|417<br>2076|269k|DIY, Music, Bicycles,<br>Car Maintenance|661<br>2002|119k|Cooking,<br>Sports, Travel|\n|Pooled|Search<br>Forum|2931<br>10097|2.4M|All of the above|3869<br>10025|2.8M|All of the above|\n\n\n\nTable 1: Composition of LoTTE showing topics, question sets, and a sample of corresponding subtopics. Search Queries are taken from GooAQ, while Forum Queries are taken directly from the StackExchange archive. The pooled datasets combine the questions and passages from each of the subtopics. \n\nrums. StackExchange is a set of question-andanswer communities that target individual topics (e.g., \u201cphysics\u201d or \u201cbicycling\u201d). We gather forums from five overarching domains: writing, recreation, science, technology, and lifestyle. To evaluate retrievers, we collect _Search_ and _Forum_ queries, each of which is associated with one or more target answer posts in its corpus. Example queries, and short snippets from posts that answer them in the corpora, are shown in Table 2. \n\n**Search Queries.** We collect search queries from GooAQ (Khashabi et al., 2021), a recent dataset of Google search-autocomplete queries and their answer boxes, which we filter for queries whose answers link to a specific StackExchange post. As Khashabi et al. (2021) hypothesize, Google Search likely maps these natural queries to their answers by relying on a wide variety of signals for relevance, including expert annotations, user clicks, and hyperlinks as well as specialized QA components for various question types _with access to the post title and question body_ . Using those annotations as ground truth, we evaluate the models on their capacity for retrieval using _only_ free text of the answer posts (i.e., no hyperlinks or user clicks, question title or body, etc.), posing a significant challenge for IR and NLP systems trained only on public datasets. \n\n**Forum Queries.** We collect the forum\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces ColBERTv2, a neural information retrieval model that improves late interaction efficiency through residual compression and denoised supervision. This section details the LoTTE benchmark, a long-tail, cross-domain evaluation framework constructed from StackExchange forums and GooAQ search queries to test the model's retrieval capabilities across diverse topics.",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 894,
+    "total_duration": 1995141874
+  }
+}

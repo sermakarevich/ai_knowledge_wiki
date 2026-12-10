@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe available information does not contain any description of Perplexity AI's specific proprietary algorithms or internal data pipelines for ranking search results. None of the referenced papers identify or detail the internal architecture, ranking mechanisms, or data processing pipelines of the Perplexity AI commercial product.\n\nWhat the papers do describe are academic research methods and their reference frameworks:\n\n- **ColBERTv2 (2112.01488)** describes a lightweight late-interaction retrieval paradigm operating at the token level, benchmarked against dual encoders, sparse/dense/attentional representations, and approximate nearest neighbour selection for multistage dense retrieval.\n\n- **RAPTOR (2401.18059)** describes a recursive abstractive processing method over tree-organized document structures, benchmarked against BM25 and Dense Passage Retrieval (DPR).\n\n- **GraphRAG (2404.16130)** describes a pipeline involving LLM-driven entity extraction, relationship extraction, and claim extraction from text chunks to build structured knowledge representations for query-focused summarization.\n\n- **2312.10997** surveys adaptive retrieval frameworks such as Flare, Self-RAG, Graph-Toolformer, and WebGPT, which focus on enabling LLMs to autonomously determine when and what to retrieve.\n\n- **2212.10496** operates within the zero-shot dense retrieval paradigm, leveraging contrastive learning, knowledge distillation, and pseudo-labeling strategies.\n\nThese are all described as research methods, baselines, or survey subjects within academic papers. The context does not classify any of them as belonging to or being used by Perplexity AI, nor does it provide a comparison between Perplexity AI's internal systems and these open-source or academic approaches. Without specific documentation of Perplexity AI's proprietary ranking algorithms and pipeline designs, a direct comparison cannot be made from the information at hand.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The available information does not contain descriptions of Perplexity AI's specific proprietary algorithms.\",\n    \"The available information does not contain descriptions of Perplexity AI's internal data pipelines for ranking search results.\",\n    \"None of the referenced papers identify the internal architecture of the Perplexity AI commercial product.\",\n    \"None of the referenced papers detail the ranking mechanisms of the Perplexity AI commercial product.\",\n    \"None of the referenced papers detail the data processing pipelines of the Perplexity AI commercial product.\",\n    \"The referenced papers describe academic research methods and their reference frameworks.\",\n    \"ColBERTv2 (2112.01488) describes a lightweight late-interaction retrieval paradigm.\",\n    \"ColBERTv2 (2112.01488) operates at the token level.\",\n    \"ColBERTv2 (2112.01488) is benchmarked against dual encoders.\",\n    \"ColBERTv2 (2112.01488) is benchmarked against sparse, dense, and attentional representations.\",\n    \"ColBERTv2 (2112.01488) is benchmarked against approximate nearest neighbour selection for multistage dense retrieval.\",\n    \"RAPTOR (2401.18059) describes a recursive abstractive processing method.\",\n    \"RAPTOR (2401.18059) operates over tree-organized document structures.\",\n    \"RAPTOR (2401.18059) is benchmarked against BM25.\",\n    \"RAPTOR (2401.18059) is benchmarked against Dense Passage Retrieval (DPR).\",\n    \"GraphRAG (2404.16130) describes a pipeline involving LLM-driven entity extraction.\",\n    \"GraphRAG (2404.16130) describes a pipeline involving relationship extraction.\",\n    \"GraphRAG (2404.16130) describes a pipeline involving claim extraction from text chunks.\",\n    \"GraphRAG (2404.16130) builds structured knowledge representations for query-focused summarization.\",\n    \"Paper 2312.10997 surveys adaptive retrieval frameworks.\",\n    \"Paper 2312.10997 mentions Flare as an adaptive retrieval framework.\",\n    \"Paper 2312.10997 mentions Self-RAG as an adaptive retrieval framework.\",\n    \"Paper 2312.10997 mentions Graph-Toolformer as an adaptive retrieval framework.\",\n    \"Paper 2312.10997 mentions WebGPT as an adaptive retrieval framework.\",\n    \"The frameworks surveyed in 2312.10997 focus on enabling LLMs to autonomously determine when and what to retrieve.\",\n    \"Paper 2212.10496 operates within the zero-shot dense retrieval paradigm.\",\n    \"Paper 2212.10496 leverages contrastive learning.\",\n    \"Paper 2212.10496 leverages knowledge distillation.\",\n    \"Paper 2212.10496 leverages pseudo-labeling strategies.\",\n    \"The described methods are classified as research methods, baselines, or survey subjects within academic papers.\",\n    \"The context does not classify any of the described methods as belonging to Perplexity AI.\",\n    \"The context does not classify any of the described methods as being used by Perplexity AI.\",\n    \"The context does not provide a comparison between Perplexity AI's internal systems and the described open-source or academic approaches.\",\n    \"Specific documentation of Perplexity AI's proprietary ranking algorithms is not available in the information at hand.\",\n    \"Specific documentation of Perplexity AI's pipeline designs is not available in the information at hand.\",\n    \"A direct comparison between Perplexity AI and the described methods cannot be made from the information at hand.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 900,
+    "prompt_eval_count": 443,
+    "total_duration": 14261086553
+  }
+}

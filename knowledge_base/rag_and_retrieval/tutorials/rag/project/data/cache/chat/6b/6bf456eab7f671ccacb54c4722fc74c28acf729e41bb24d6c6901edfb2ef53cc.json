@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step:\n\n*   **[2212.10496]**: Proposes **HyDE (Hypothetical Document Embeddings)**, which generates a hypothetical document to guide dense retrieval without needing relevance labels [2212.10496].\n*   **[2401.15884]**: Proposes **CRAG (Corrective Retrieval-Augmented Generation)**, which uses a lightweight retrieval evaluator to assess the relevance of retrieved documents and triggers corrective actions (such as refining documents into knowledge strips or resorting to web search) if the initial retrieval is deemed incorrect or ambiguous [2401.15884].\n*   **[2312.10997]**: Discusses **Advanced RAG** strategies that include **query transformation** (such as Query Rewrite, HyDE, and Step-back Prompting) and **query routing** (Metadata Router, Semantic Router) to optimize the retrieval process [2312.10997]. It also mentions **Iterative Retrieval** and **Recursive Retrieval** as methods to refine search queries and context [2312.10997].\n*   **[2005.11401]**: Introduces the **RAG** architecture, which involves learning a retrieval module to augment pre-trained generative language models, specifically highlighting \"Learned Retrieval\" and memory-based architectures to retrieve raw text [2005.11401].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies HyDE but misses three of the five specific papers listed in the reference (DPR, ColBERTv2, RAPTOR, From Local to Global) and includes papers not in the reference.\"\n}",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 605,
+    "total_duration": 1323888859
+  }
+}

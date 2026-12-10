@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **rag_survey**: This paper discusses **Structural Index** methods, specifically **Hierarchical index structure** (arranging files in parent-child relationships with data summaries at nodes) and **Knowledge Graph index** (using KGs to maintain consistency and delineate connections between concepts) [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Indexing Optimization_].\n*   **graphrag**: This paper proposes **GraphRAG**, a graph-based approach that constructs a knowledge graph and partitions it into a **hierarchy of communities** to generate bottom-up summaries, enabling sensemaking over the entire corpus [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **1 Introduction**]. It also utilizes **self-reflection** (an iterative prompt engineering technique) during entity extraction to evaluate and improve outputs [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **A Entity and Relationship Extraction Approach** > **A.1 Entity Extraction**].\n*   **raptor**: This paper introduces **RAPTOR**, which uses a **tree structure** to capture high-level and low-level details by recursively clustering text chunks and generating summaries from the bottom up, allowing retrieval at different scales [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 1 INTRODUCTION].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and the Graph RAG paper (From Local to Global) but fails to mention Self-RAG, which is explicitly listed in the reference answer as a key paper proposing iterative, self-reflective alternatives.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 568,
+    "total_duration": 1256624453
+  }
+}

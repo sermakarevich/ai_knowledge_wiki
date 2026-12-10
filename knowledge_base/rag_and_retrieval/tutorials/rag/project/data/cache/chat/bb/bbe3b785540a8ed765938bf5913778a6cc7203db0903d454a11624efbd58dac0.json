@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: Based on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (SELF-RAG)** focuses on **controllable, inference-time adjustments** using internal \"reflection tokens\" or critique types.\n*   It uses specific critique tokens such as **IS SUP** (support), **IS REL** (relevance), and **IS USE** (utility) to evaluate generation quality [self_rag \u00a73.3 SELF-RAG INFERENCE].\n*   The framework allows practitioners to adjust the **weights** of these critique types at inference time to customize model behavior (e.g., increasing the weight for **IS SUP** to improve citation precision) without additional training [self_rag \u00a75.2 ANALYSIS].\n*   It employs a scoring mechanism based on the probabilities of these desirable reflection tokens to rank generated segments [self_rag \u00a7A.3 SELF-RAG INFERENCE].\n\n**Passage B (Ragas)** focuses on **automated, LLM-based scoring** of specific quality dimensions using external prompts.\n*   It measures three distinct quality aspects: **Faithfulness**, **Answer Relevance**, and **Context Relevance** [ragas \u00a73 Evaluation Strategies].\n*   For **Faithfulness**, it decomposes the answer into statements and uses an LLM to verify if each statement is supported by the context, calculating a score based on the ratio of verified statements [ragas \u00a73 Evaluation Strategies].\n*   It compares these automated metrics against human judgments and baselines like \"GPT Score\" and \"GPT Ranking\" to validate alignment with human preferences [ragas \u00a75 Experiments].\n\nIn summary, SELF-RAG (Passage A) integrates evaluation into the generation process via weighted internal critique tokens for real-time control, whereas Ragas (Passage B) uses separate LLM prompts to score specific quality dimensions\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies Passage B's approach (reference-free metrics like Faithfulness) but incorrectly characterizes Passage A as using internal reflection tokens for generation control, whereas the reference states Passage A focuses on comparing retrieval models and optimizing storage costs.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 545,
+    "total_duration": 1456526026
+  }
+}

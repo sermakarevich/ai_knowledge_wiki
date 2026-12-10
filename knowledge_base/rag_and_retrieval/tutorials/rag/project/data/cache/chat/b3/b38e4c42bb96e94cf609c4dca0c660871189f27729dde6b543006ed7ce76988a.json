@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag_survey]\n1) Indexing.  Documents are split into chunks, encoded into vectors, and stored in a vector database.  2) Retrieval.  Retrieve the Top k chunks most relevant to the question based on semantic similarity.  3) Generation.  Input the original question and the retrieved chunks together into LLM to generate the final answer. \n\n widespread adoption of ChatGPT. \n\n[seven_failure_points]\nThere are two ways of chunking: heuristics based (using punctuation, end of paragraph, etc. ), and semantic chunking (using the semantics in the text to inform start-end of a chunk).  Further research should explore the tradeoffs between these methods and their effects on critical downstream processes like embedding and similarity matching.  A systematic evaluation framework comparing chunking techniques on metrics like query relevance and retrieval accuracy would benefit the field. \n\n Embeddings represent another active research area, including generating embeddings for multimedia and multimodal chunks such as tables, figures, formulas, etc.  Chunk embeddings are typically created once during system development or when a new document is indexed.  Query preprocessing significantly impacts a RAG system\u2019s performance, particularly handling negative or ambiguous queries. \n\n[dpr]\n## **7 Related Work** \n\nPassage retrieval has been an important component for open-domain QA (Voorhees, 1999).  It not only effectively reduces the search space for answer extraction, but also identifies the support context for users to verify the answer.  Strong sparse vector space models like TF-IDF or BM25 have \n\n\n\n<!-- page 9 -->\nbeen used as the standard method applied broadly to various QA tasks (e.g., Chen et al., 2017; Yang et al., 2019a,b; Nie et al., 2019; Min et al., 2019a; Wolfson et al., 2020).  Augmenting text-based retrieval with external structured information, such as knowledge graph and Wikipedia hyperlinks, has also been explored recently (Min et al., 2019b; Asai et al., 2020). \n\n The use of dense vector representations for retrieval has a long history since Latent Semantic Analysis (Deerwester et al., 1990).  Using labeled pairs of queries and documents, discriminatively trained dense encoders have become popular recently (Yih et al., 2011; Huang et al., 2013; Gillick et al., 2019), with applications to cross-lingual document retrieval, ad relevance prediction, Web search and entity retrieval.  Such approaches complement the sparse vector methods as they can potentially give high similarity scores to semantically relevant text pairs, even without exact token matching. \n\n[rag_survey]\n_Retrieval_ .  Upon receipt of a user query, the RAG system employs the same encoding model utilized during the indexing phase to transform the query into a vector representation.  It then computes the similarity scores between the query vector and the vector of chunks within the indexed corpus.  The system prioritizes and retrieves the top K chunks that demonstrate the greatest similarity to the query.  These chunks are subsequently used as the expanded context in prompt. \n\n _Generation_ .  The posed query and selected documents are synthesized into a coherent prompt to which a large language model is tasked with formulating a response. \n\n[colbertv2]\nAny opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation. \n\n ## **Broader Impact & Ethical Considerations** \n\nThis work is primarily an effort toward retrieval models that generalize better while performing reasonably efficiently in terms of space consumption.  Strong out-of-the-box generalization to small domain-specific applications can serve many users in practice, particularly where training data is not available.  Moreover, retrieval holds significant promise for many downstream NLP tasks, as it can help make language models smaller and thus more efficient (i.e., by decoupling knowledge from computation), more transparent (i.e., by allowing users to check the sources the model relied on when making a claim or prediction), and easier to update (i.e., by allowing developers to replace or add documents to the corpus without retraining the model) (Guu et al., 2020; Borgeaud et al., 2021; Khattab et al., 2021a).  Nonetheless, such work poses risks in terms of misuse, particularly toward misinformation, as retrieval can surface results that are relevant yet inaccurate, depending on the contents of a corpus.  Moreover, generalization from training on a large-scale dataset can propagate the biases of that dataset well beyond its typical reach to new domains and applications. \n\n While our contributions have made ColBERT\u2019s late interaction more efficient at storage costs, largescale distillation with hard negatives increases system complexity and accordingly increases training cost, when compared with the straightforward training paradigm of the original ColBERT model. \n\nQuestion: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1142,
+    "total_duration": 1028410815
+  }
+}

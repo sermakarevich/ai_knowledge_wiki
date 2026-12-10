@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the available information, several papers in the corpus explicitly propose structural or iterative alternatives to standard flat top-k chunk retrieval.\n\n**Structural / Hierarchical Tree Alternatives:**\n\n1. **RAPTOR (2401.18059)** \u2013 Proposes a **tree-organized retrieval** structure where documents are recursively abstracted into a hierarchy of nodes. Two retrieval strategies are explored: (a) *tree traversal*, which walks down the tree level by level, and (b) a *collapsed tree* approach that performs cosine similarity search across **all nodes simultaneously**. The collapsed tree approach consistently outperforms tree traversal because it offers greater flexibility: by searching all nodes at once, it retrieves information at the correct level of granularity for a given question. In contrast, tree traversal with fixed parameters maintains a constant ratio of higher-order thematic information to granular details regardless of the query. Efficiency is maintained through fast *k*-nearest neighbor libraries such as FAISS. This represents a direct hierarchical-tree alternative to flat top-k chunk retrieval.\n\n2. **Hierarchical index structure (survey 2312.10997)** \u2013 Documents are organized in parent\u2013child relationships, with chunks linked to nodes. Data summaries are stored at each node to aid swift traversal and help the RAG system decide which chunks to extract, mitigating the \"illusion\" caused by block-extraction issues.\n\n**Structural / Knowledge-Graph-Based Alternatives:**\n\n3. **Knowledge Graph index (survey 2312.10997)** \u2013 A knowledge graph is used to construct the hierarchical structure of documents, delineating connections between concepts and entities to reduce hallucination. The retrieval process is transformed into instructions an LLM can comprehend, improving retrieval accuracy and contextual coherence. On the KG, retrieval granularity spans **Entity, Triplet, and sub-Graph** levels, offering a multi-scale structural alternative to flat chunk retrieval.\n\n4. **KGP [91]** \u2013 Proposed building an index across multiple documents using a knowledge graph, where nodes represent paragraphs or structural elements (pages, tables) and edges encode semantic/lexical similarity or structural relationships, addressing knowledge retrieval and reasoning in multi-document settings.\n\n5. **G-Retriever [84]** \u2013 Integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension and question-answering capabilities. It employs soft prompting of the LLM and formulates targeted graph retrieval as the **Prize-Collecting Steiner Tree (PCST)** optimization problem, offering a principled structural alternative to flat chunk retrieval over graph-structured data.\n\n6. **DenseX [30]** \u2013 Proposes using **propositions** as retrieval units, defined as atomic expressions in the text, each encapsulating a unique factual segment in a concise, self-contained natural language format. This represents a structural redefinition of the retrieval unit beyond flat chunks, aiming to enhance retrieval precision and relevance by aligning granularity with semantic integrity.\n\n7. **KnowledGPT [15]** \u2013 Generates knowledge-base search queries and stores knowledge in a personalized base, enhancing the RAG model's knowledge richness through structured, verified information sources.\n\n**Iterative / Self-Reflective Alternatives:**\n\n8. **Selfmem [17]** \u2013 Iteratively creates an unbounded memory pool with a retrieval-enhanced generator. A memory selector chooses outputs that serve as dual problems to the original question, thereby self-enhancing the generative model in a loop. This represents an iterative, self-reflective alternative to a single-pass flat retrieval step.\n\n9. **SKR [58]** \u2013 Classifies incoming questions as known or unknown and applies retrieval enhancement selectively, introducing a conditional, iterative decision loop rather than a uniform top-k retrieval for every query.\n\n10. **GenRead [13]** \u2013 Replaces the external retriever entirely with an LLM generator, finding that LLM-generated contexts often contain more accurate answers due to better alignment with causal language modeling pre-training objectives, thus bypassing flat chunk retrieval altogether.\n\n**Granularity as a Structural Lever:**\n\nThe survey (2312.10997) further emphasizes that choosing the appropriate retrieval granularity\u2014ranging from Token, Phrase, Sentence, Proposition, Chunks, to Document in text, or Entity, Triplet, and sub-Graph on knowledge graphs\u2014can be a simple and effective strategy to improve both retrieval and downstream task performance. Coarse-grained units risk redundancy that distracts the retriever, while fine-grained units increase retrieval burden and may lack semantic integrity. Adapting granularity to the downstream task provides yet another structural alternative to a one-size-fits-all flat top-k chunk approach. RAPTOR's collapsed tree approach exemplifies this principle in practice: by making all hierarchical levels simultaneously searchable, it lets the system select the appropriate granularity per query rather than committing to a fixed level.\n\nThese methodologies collectively underscore the breadth of innovative data-source and retrieval-structure utilization in RAG, moving beyond standard flat top-k chunk retrieval toward hierarchical tree, graph-based, proposition-level, and iterative self-enhancing paradigms.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to identify 'From Local to Global' (Graph RAG) and 'Self-RAG' as specified in the reference answer, instead listing other papers that do not match the specific reference criteria.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 1306,
+    "total_duration": 1601072960
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > G QUALITATIVE ANALYSIS\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > G QUALITATIVE ANALYSIS\n\nTo qualitatively examine RAPTOR\u2019s retrieval process, we test it on thematic, multi-hop questions about a 1500-word version of the fairytale Cinderella. We compare the context retrieved by RAPTOR with the context retrieved by Dense Passage Retrieval (DPR). Figure 4 in the main paper details the retrieval process within RAPTOR\u2019s tree structure for two questions. The nodes that RAPTOR selects for each question are highlighted, while the leaf nodes that DPR selects for the same question are indicated with arrows. This comparison illustrates the advantage of RAPTOR\u2019s tree structure. RAPTOR selects nodes from different layers depending on the level of granularity required by the \n\n18 \n\n\n\n<!-- page 19 -->\nPublished as a conference paper at ICLR 2024 \n\n**Algorithm 2** Collapsed Tree Algorithm \n\n**function** COLLAPSEDTREE(tree _,_ query _, k,_ max ~~t~~ okens) tree _\u2190_ flatten(tree) _\u25b7_ Flatten tree into 1D top nodes _\u2190_ [] **for** node in tree **do** top nodes.append((node, dot ~~p~~ roduct(query, node)) **end for** top nodes _\u2190_ sorted(top ~~n~~ odes) result _\u2190_ [] total ~~t~~ okens _\u2190_ 0 **for** node in top ~~n~~ odes **do if** total ~~t~~ okens + node.token ~~s~~ ize _<_ max ~~t~~ okens **then** result.append(node) **end if** total ~~t~~ okens _\u2190_ total ~~t~~ okens + node.token ~~s~~ ize **end for return** result **end function** \n\n**<u>Question:</u> What is the central theme of the story? RAPTOR** Fairy Godmother helps Cinderella attend a ball by transforming her rags. . . Cinderella impresses the Prince at the ball. . . she loses track of time and has to run home alone in the darkness. The Prince is unable to find Cinderella and goes in search of her . . . She forgave her sisters, and treated them always very kindly, and the Prince had great cause to be glad that he had found the glass slipper. **DPR** Two mice were turned into footmen; four grasshoppers into white horses. Next, the Fairy touched Cinderella\u2019s rags, and they became rich satin robes, trimmed with point lace. ...\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents a qualitative analysis comparing RAPTOR's retrieval process against Dense Passage Retrieval (DPR) using thematic, multi-hop questions about the Cinderella fairytale. It includes the Collapsed Tree Algorithm used for inference and illustrates how RAPTOR selects nodes from different abstraction levels within its tree structure to provide more holistic context than DPR's leaf-node retrieval.",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 859,
+    "total_duration": 1659830331
+  }
+}

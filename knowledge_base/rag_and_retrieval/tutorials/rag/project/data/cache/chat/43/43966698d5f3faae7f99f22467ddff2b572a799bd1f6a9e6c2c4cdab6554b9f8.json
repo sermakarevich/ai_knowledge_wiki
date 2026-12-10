@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [lost_in_the_middle] ## **7 Conclusion** \n\nWe empirically study how language models use long input contexts via a series of controlled experiments. We show that language model performance degrades significantly when changing the position of relevant information, indicating that models struggle to robustly access and use information in long input contexts. In particular, performance is often lowest when models must use information in the middle of long input contexts. We conduct a preliminary investigation of the role of (i) model architecture, (ii) query-aware contextualization, and (iii) instruction fine-tuning to better understand how they affect how language models use context. Finally, we conclude with a practical case study of open-domain question answering, finding that the performance of language model readers saturates far before retriever recall. Our results and analysis provide a better understanding of how language models use their input context and provides new evaluation protocols for future long-context models.\n\n[1] [lost_in_the_middle] ## **3 How Well Can Language Models Retrieve From Input Contexts?** \n\nGiven that language models struggle to retrieve and use information from the middle of their input contexts in the multi-document question answering task, to what extent can they simply _retrieve_ from input contexts? We study this question with a synthetic key-value retrieval task, which is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context.\n\n[2] [lost_in_the_middle] We first experiment with multi-document question answering, which requires models to reason over provided documents to find relevant information and use it to answer a given question; this task mimics the retrieval-augmented generation setup underlying many commercial generative search and question answering applications (e.g., Bing Chat). In this setting, we control (i) the input context length by changing the number of documents in the input context (akin to retrieving more or less documents in retrieval-augmented generation), and (ii) control the position of the relevant information within the input context by changing the order of the documents to place the relevant document at the beginning, middle or end of the context. \n\nWe find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts. Furthermore, we observe a distinctive U-shaped performance curve (Figure 1); language model performance is highest when relevant information occurs at the very beginning (primacy bias) or end of its input context (recency bias), and performance significantly degrades when models must access and use information in the middle of their input context (\u00a72.3). For example, when relevant information is placed in the middle of its input context, GPT-3.5-Turbo\u2019s performance on the multi- \n\ndocument question task is lower than its performance when predicting _without any documents_ (i.e., the closed-book setting; 56.1%). Furthermore, we find that models often have identical performance to their extended-context counterparts, indicating that extended-context models are not necessarily better at using their input context (\u00a72.3). \n\nGiven that language models struggle to retrieve and use relevant information in the multi-document question answering task, to what extent can language models even _retrieve_ from their input contexts? We study this question with a synthetic keyvalue retrieval task, which is designed to be a minimal testbed for the basic ability to retrieve matching tokens from the input context. In this task, models are given a collection of JSON-formatted key-value pairs and must return the value associated with a specific key.\n\n[3] [lost_in_the_middle] ## **4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information?** \n\nOur multi-document question answering and keyvalue retrieval results show that language models struggle to robustly access and use information in long input contexts, since performance degrades significantly when changing the position of relevant information. To better understand why, we perform some preliminary investigations into the role of model architecture (decoder-only vs. encoderdecoder), query-aware contextualization, and instruction fine-tuning.\n\n[4] [lost_in_the_middle] For example, GPT-3.5-Turbo (16K) with query-aware contextualization achieves perfect performance when evaluated with 300 key-value pairs. \n\nIn contrast, without query-aware contextualization, the worst-case performance is 45.6% (Figure 7). Despite the significant impact on keyvalue retrieval performance, query-aware contextualization minimally affects performance trends in the multi-document question answering task (Figure 9); it slightly improves performance when the relevant information is located at the very beginning of the input context, but slightly decreases performance in other settings.\n\nClaims:\n- The provided information does not contain details about the ITERRETGEN model.\n- The provided information does not contain details about the specific mechanism ITERRETGEN uses to leverage content as a contextual basis for retrieving pertinent knowledge.\n- The available material focuses on a study of how language models use long input contexts.\n- The available material includes findings about performance degradation when relevant information is positioned in the middle of long contexts.\n- The available material includes a case study on open-domain question answering.\n- No reference to ITERRETGEN is present in the source material.\n- No reference to ITERRETGEN's retrieval mechanisms is present in the source material.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided information does not contain details about the ITERRETGEN model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided information does not contain details about the specific mechanism ITERRETGEN uses to leverage content as a contextual basis for retrieving pertinent knowledge.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available material focuses on a study of how language models use long input contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available material includes findings about performance degradation when relevant information is positioned in the middle of long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available material includes a case study on open-domain question answering.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No reference to ITERRETGEN is present in the source material.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No reference to ITERRETGEN's retrieval mechanisms is present in the source material.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 258,
+    "prompt_eval_count": 1138,
+    "total_duration": 2576921402
+  }
+}

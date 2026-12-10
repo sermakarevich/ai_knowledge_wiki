@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific architectural modifications introduced in the 'Retriever-Generator Alignment Network' (RGAN) to improve context utilization in long-form generation?\n\nPassage:\n# Corrective Retrieval Augmented Generation (CRAG)\n\n<!-- page 1 -->\n# **Corrective Retrieval Augmented Generation** \n\n**Shi-Qi Yan**<sup>1*</sup> **, Jia-Chen Gu**<sup>2*</sup> **, Yun Zhu**<sup>3</sup> **, Zhen-Hua Ling**<sup>1</sup> \n\n1National Engineering Research Center of Speech and Language Information Processing, University of Science and Technology of China, Hefei, China \n\n2Department of Computer Science, University of California, Los Angeles \n\n3Google DeepMind \n\nyansiki@mail.ustc.edu.cn, gujc@ucla.edu, yunzhu@google.com, zhling@ustc.edu.cn \n\n## **Abstract** \n\nLarge language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on four datasets covering short- and long-form generation tasks show that CRAG can significantly improve the performance of RAG-based approaches.<sup>1</sup> \n\n## **1 Introduction** \n\nLarge language models (LLMs) have attracted increasing attention and exhibited impressive abilities to understand instructions and generate fluent language texts (Brown et al., 2020; Ouyang et al., 2022; Touvron et al., 2023a). Nevertheless, LLMs inevitably manifest hallucinations (Ji et al., 2023) due to their struggle with factual errors (Mallen et al., 2023; Min et al., 2023) and inability to secure the accuracy of generated texts solely by \n\n> * Equal contribution. \n\n> 1The code is available at github.com/HuskyInSalt/CRAG \n\n\n\n<!-- Start of picture text -->\nQ:  What is Henry  Q:  Who was the screenwriter<br>Feilden's occupation? for Death of a Batman?<br>Retriever<br>Accurate Documents Inaccurate Documents<br>Henry Feilden  Batman (1989 film):<br>(Conservative politician): of the murder of Bruce<br>Henry Master Feilden  Wayne's parents. When<br>was an Conservative  Hamm's script was<br>Party politician\u2026 rewritten, \u2026<br>Politician.\u2713 Hamm.\u2717<br>Generator Generator<br><!-- End of picture text -->\n\nFigure 1: The examples show that a low-quality retriever is prone to introducing a substantial amount of irrelevant information, impeding the generators from acquiring accurate knowledge and potentially misleading them. \n\nthe parametric knowledge they encapsulate (Zhang et al., 2023b; Muhlgay et al., 2023). \n\nPrior research has introduced the retrieval techniques to incorporate the knowledge relevant to input and augment generation, as exemplified by retrieval-augmented generation (RAG) (Lewis et al., \n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 936,
+    "total_duration": 896125422
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the two papers differ substantially in their relationship to the BEIR benchmark:\n\n**ColBERTv2** explicitly evaluates on BEIR as a core part of its out-of-domain retrieval quality assessment. Specifically, it:\n- Reports results using the **nDCG@10** metric on the official BEIR datasets [colbertv2 \u00a75.2].\n- Compares against a wide range of systems (ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2), separating them into models with and without cross-encoder distillation [colbertv2 \u00a75.2].\n- Divides the evaluation into \"search\" (natural queries/questions) and \"semantic relatedness\" (citation-relatedness, claim verification) task categories [colbertv2 \u00a75.2].\n- Follows the evaluation protocol of Formal et al. (2021a) using publicly available BEIR datasets [colbertv2 \u00a75.2, footnote 5].\n- Reports per-dataset comparisons (e.g., NQ, TREC-COVID, FiQA-2018, Climate-FEVER, HotPotQA) [colbertv2 \u00a75.2].\n\n**RAPTOR**, in contrast, does **not** evaluate on BEIR at all in the provided excerpts. Instead, it assesses retrieval performance on:\n- **NarrativeQA** (using ROUGE-L, BLEU-1, BLEU-4, METEOR) [raptor \u00a74, Table 1 & 6].\n- **QuALITY** (using Accuracy) [raptor \u00a74, Table 2 & 4].\n- **QASPER** (using Answer F-1) [raptor \u00a74, Table 2 & 3].\n\nFurthermore, RAPTOR's evaluation framework is fundamentally different: it pairs retrieval with a **generative language model** (GPT-3, GPT-4, or UnifiedQA 3B) and measures end-to-end answer quality, whereas ColBERTv2 measures **pure retrieval quality** (nDCG@10) without a downstream generation step [raptor \u00a74, Table 3; colbertv2 \u00a75.2].\n\nIn summary, ColBERTv2 treats BEIR as a primary benchmark for measuring retrieval ranking quality, while RAPTOR does not use BEIR and instead evaluates retrieval-augmented generation on different datasets with different metrics.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 explicitly evaluates on the BEIR benchmark.\",\n    \"ColBERTv2 uses BEIR for out-of-domain retrieval quality assessment.\",\n    \"ColBERTv2 reports results using the nDCG@10 metric.\",\n    \"ColBERTv2 evaluates on official BEIR datasets.\",\n    \"ColBERTv2 compares against the ColBERT system.\",\n    \"ColBERTv2 compares against the DPR-MARCO system.\",\n    \"ColBERTv2 compares against the ANCE system.\",\n    \"ColBERTv2 compares against the MoDIR system.\",\n    \"ColBERTv2 compares against the TAS-B system.\",\n    \"ColBERTv2 compares against the SPLADEv2 system.\",\n    \"ColBERTv2 compares against the RocketQAv2 system.\",\n    \"ColBERTv2 separates comparison systems into those with and without cross-encoder distillation.\",\n    \"ColBERTv2 divides evaluation into 'search' and 'semantic relatedness' task categories.\",\n    \"The 'search' category in ColBERTv2 evaluation includes natural queries and questions.\",\n    \"The 'semantic relatedness' category in ColBERTv2 evaluation includes citation-relatedness and claim verification.\",\n    \"ColBERTv2 follows the evaluation protocol of Formal et al. (2021a).\",\n    \"ColBERTv2 uses publicly available BEIR datasets.\",\n    \"ColBERTv2 reports per-dataset comparisons for NQ.\",\n    \"ColBERTv2 reports per-dataset comparisons for TREC-COVID.\",\n    \"ColBERTv2 reports per-dataset comparisons for FiQA-2018.\",\n    \"ColBERTv2 reports per-dataset comparisons for Climate-FEVER.\",\n    \"ColBERTv2 reports per-dataset comparisons for HotPotQA.\",\n    \"RAPTOR does not evaluate on the BEIR benchmark in the provided excerpts.\",\n    \"RAPTOR assesses retrieval performance on the NarrativeQA dataset.\",\n    \"RAPTOR uses the ROUGE-L metric for NarrativeQA.\",\n    \"RAPTOR uses the BLEU-1 metric for NarrativeQA.\",\n    \"RAPTOR uses the BLEU-4 metric for NarrativeQA.\",\n    \"RAPTOR uses the METEOR metric for NarrativeQA.\",\n    \"RAPTOR assesses retrieval performance on the QuALITY dataset.\",\n    \"RAPTOR uses the Accuracy metric for QuALITY.\",\n    \"RAPTOR assesses retrieval performance on the QASPER dataset.\",\n    \"RAPTOR uses the Answer F-1 metric for QASPER.\",\n    \"RAPTOR pairs retrieval with a generative language model.\",\n    \"RAPTOR uses GPT-3 as a generative language model.\",\n    \"RAPTOR uses GPT-4 as a generative language model.\",\n    \"RAPTOR uses UnifiedQA 3B as a generative language model.\",\n    \"RAPTOR measures end-to-end answer quality.\",\n    \"ColBERTv2 measures pure retrieval quality.\",\n    \"ColBERTv2 does not include a downstream generation step in its evaluation.\",\n    \"ColBERTv2 treats BEIR as a primary benchmark for measuring retrieval ranking quality.\",\n    \"RAPTOR evaluates retrieval-augmented generation on datasets different from BEIR.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 702,
+    "prompt_eval_count": 563,
+    "total_duration": 5602428096
+  }
+}

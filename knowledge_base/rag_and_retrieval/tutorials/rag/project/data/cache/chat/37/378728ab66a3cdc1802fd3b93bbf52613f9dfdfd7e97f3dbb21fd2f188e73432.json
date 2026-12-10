@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents. The excerpts describe the methodology for generating community summaries and report on evaluation results (win rates, token savings, etc.), but none of them include a specific example output with a titled generated summary.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The assistant cannot answer the question from the provided documents.\",\n    \"The provided excerpts describe the methodology for generating community summaries.\",\n    \"The provided excerpts report on evaluation results.\",\n    \"The evaluation results include win rates.\",\n    \"The evaluation results include token savings.\",\n    \"None of the provided excerpts include a specific example output.\",\n    \"None of the provided excerpts include a titled generated summary.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 100,
+    "prompt_eval_count": 85,
+    "total_duration": 1287642504
+  }
+}

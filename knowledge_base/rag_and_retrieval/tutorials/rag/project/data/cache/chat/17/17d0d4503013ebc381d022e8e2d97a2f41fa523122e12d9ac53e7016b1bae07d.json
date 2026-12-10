@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the available information, the retrieval system used in the open-domain QA context is **DPR (Dense Passage Retrieval)**. The RAG paper explicitly states that \"RAG's retriever is initialized using DPR's retriever,\" and DPR is the dedicated retrieval system designed for open-domain question answering. The DPR system uses a dense vector-based approach with a FAISS in-memory index for efficient retrieval, processing up to 995 questions per second while returning top 100 passages per question. MS-MARCO is referenced in the RAG paper's results (Table 2) as a state-of-the-art benchmark for generation and classification tasks, and DPR's retriever was trained using retrieval supervision on datasets including Natural Questions and TriviaQA.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The retrieval system used in the open-domain QA context is DPR (Dense Passage Retrieval).\",\n    \"The RAG paper states that RAG's retriever is initialized using DPR's retriever.\",\n    \"DPR is a dedicated retrieval system designed for open-domain question answering.\",\n    \"The DPR system uses a dense vector-based approach.\",\n    \"The DPR system uses a FAISS in-memory index for efficient retrieval.\",\n    \"The DPR system processes up to 995 questions per second.\",\n    \"The DPR system returns top 100 passages per question.\",\n    \"MS-MARCO is referenced in the RAG paper's results in Table 2.\",\n    \"MS-MARCO is described as a state-of-the-art benchmark for generation and classification tasks.\",\n    \"DPR's retriever was trained using retrieval supervision.\",\n    \"The datasets used to train DPR's retriever include Natural Questions.\",\n    \"The datasets used to train DPR's retriever include TriviaQA.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 228,
+    "prompt_eval_count": 192,
+    "total_duration": 8235184812
+  }
+}

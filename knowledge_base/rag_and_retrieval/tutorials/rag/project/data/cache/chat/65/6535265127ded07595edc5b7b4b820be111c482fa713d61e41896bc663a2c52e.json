@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > H NARRATIVEQA EVALUATION SCRIPT\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > H NARRATIVEQA EVALUATION SCRIPT\n kindly, and the Prince had great cause<br>to beglad that he had found theglass slipper.|\n|**DPR**|Two mice were turned into footmen; four grasshoppers into white horses. Next, the<br>Fairy touched Cinderella\u2019s rags, and they became rich satin robes, trimmed with point<br>lace. ... Alas! the clock had struck Eleven. She found no coach, only a pumpkin, and<br>the rat and mice ran quickly away when they saw her; while all her fine dress turned to<br>rags, and she had to run home alone. . . They told her a beautiful Princess had been at<br>the ball,with whom the Prince was delighted. Theydid not know it was Cinderella.|\n||**Question: How does Cinderella find a happy ending?**|\n|**RAPTOR**|The story of Cinderella involves her godmother, a fairy, who transforms a pumpkin<br>into a grand coach with her wand and allows Cinderella to attend the ball. However,<br>Cinderella must return home before the clock strikes eleven or her dress will turn back<br>into rags... Cinderella impresses the Prince at the ball but leaves before he can find<br>out who she is... The Prince searched for the owner of a lost glass slipper and found it<br>belonged to Cinderella. She forgave her sisters and the Prince was glad to have found<br>her.|\n|**DPR**|the clock had struck Eleven. . . The Prince was very much surprised when he missed<br>Cinderella again, and leaving the ball, went in search of her. . .<br>Fairy touched Cin-<br>derella\u2019s rags, and they became rich satin robes, trimmed with point lace... Her old<br>shoes became a charming pair of glass slippers, which shone like diamonds. \u201cNow go<br>to the ball, my love,\u201d she said, \u201cand enjoy yourself. But remember, you must leave the<br>room before the clock strikes eleven. If you do not your dress will return to its original<br>rags.\u201d|\n\n\n\nTable 13: Relevant excerpts from text retrieved by RAPTOR and DPR for the questions on the fairytale Cinderella. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This table presents a qualitative comparison of retrieval excerpts from the RAPTOR and DPR models for a question-answering task on the Cinderella narrative. It illustrates how RAPTOR's recursive summarization captures the complete story arc, including the resolution, whereas DPR retrieves only fragmented, contiguous passages that lack the final outcome.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 827,
+    "total_duration": 1566895004
+  }
+}

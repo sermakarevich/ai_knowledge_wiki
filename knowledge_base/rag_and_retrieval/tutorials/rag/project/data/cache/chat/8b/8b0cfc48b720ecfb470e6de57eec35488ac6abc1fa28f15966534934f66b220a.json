@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. Ragas: Automated Evaluation of Retrieval Augmented Generation**\n*   **Methodology:** This paper proposes **Ragas**, a framework for **reference-free evaluation** of RAG pipelines. It introduces a suite of metrics to evaluate different dimensions of RAG performance without relying on ground truth human annotations. These dimensions include:\n    *   The ability of the retrieval system to identify relevant and focused context passages.\n    *   The ability of the LLM to exploit such passages in a faithful way.\n    *   The quality of the generation itself [ragas \u00a71 Introduction].\n*   **Specific Techniques:** It addresses the challenge of evaluating systems where reference answers are unavailable by estimating proxies for correctness and the usefulness of retrieved passages. It also discusses methods for estimating faithfulness, such as using LLMs to detect hallucinations, linking responses to external knowledge bases, or sampling multiple answers to check for stability (SelfCheckGPT) [ragas \u00a72 Related Work].\n\n**2. From Local to Global: A GraphRAG Approach to Query-Focused Summarization**\n*   **Methodology:** This paper proposes an **adaptive benchmarking** approach for evaluating \"global sensemaking\" over an entire corpus, rather than just explicit fact retrieval.\n*   **Specific Techniques:**\n    *   **Persona Generation:** It uses LLMs to generate diverse and authentic sets of personas to infer potential users and their use cases, which guides the generation of corpus-specific sensemaking queries [graphrag \u00a72.3 Adaptive benchmarking for RAG Evaluation].\n    *   **LLM-as-a-Judge:** It relies on LLMs to evaluate how well the RAG system answers the generated questions, using a comparative approach to quantify relative",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts discuss papers that focus on evaluating or benchmarking RAG systems.\",\n    \"The provided excerpts discuss papers that propose specific methodologies for RAG evaluation.\",\n    \"The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' proposes a framework named Ragas.\",\n    \"Ragas is a framework for reference-free evaluation of RAG pipelines.\",\n    \"Ragas introduces a suite of metrics to evaluate different dimensions of RAG performance.\",\n    \"Ragas evaluates RAG performance without relying on ground truth human annotations.\",\n    \"One dimension of RAG performance evaluated by Ragas is the ability of the retrieval system to identify relevant and focused context passages.\",\n    \"One dimension of RAG performance evaluated by Ragas is the ability of the LLM to exploit context passages in a faithful way.\",\n    \"One dimension of RAG performance evaluated by Ragas is the quality of the generation itself.\",\n    \"Ragas addresses the challenge of evaluating systems where reference answers are unavailable.\",\n    \"Ragas estimates proxies for correctness and the usefulness of retrieved passages.\",\n    \"Ragas discusses methods for estimating faithfulness.\",\n    \"Ragas uses LLMs to detect hallucinations as a method for estimating faithfulness.\",\n    \"Ragas links responses to external knowledge bases as a method for estimating faithfulness.\",\n    \"Ragas samples multiple answers to check for stability as a method for estimating faithfulness.\",\n    \"The SelfCheckGPT method is mentioned in the context of sampling multiple answers to check for stability.\",\n    \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' proposes an adaptive benchmarking approach.\",\n    \"The adaptive benchmarking approach evaluates 'global sensemaking' over an entire corpus.\",\n    \"The adaptive benchmarking approach evaluates performance rather than just explicit fact retrieval.\",\n    \"The GraphRAG paper uses LLMs to generate diverse and authentic sets of personas.\",\n    \"The generated personas are used to infer potential users and their use cases.\",\n    \"The inferred users and use cases guide the generation of corpus-specific sensemaking queries.\",\n    \"The GraphRAG paper relies on LLMs to evaluate how well the RAG system answers generated questions.\",\n    \"The GraphRAG paper uses a comparative approach to quantify relative performance.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 499,
+    "prompt_eval_count": 422,
+    "total_duration": 12838638455
+  }
+}

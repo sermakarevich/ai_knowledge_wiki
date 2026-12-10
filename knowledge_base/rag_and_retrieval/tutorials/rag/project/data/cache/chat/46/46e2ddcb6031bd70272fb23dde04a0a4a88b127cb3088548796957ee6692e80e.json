@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4\n and holding suspects. <p>[ **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant]Because of this, they are often used for disability assistance and for police work. [ **<mark>I</mark> S** **<mark>S</mark> UP** =Partially Supported][ **<mark>I</mark> S** **<mark>U</mark> SE** =2] \n\nTable 4: List of the training examples. \n\n22 \n\n\n\n<!-- page 23 -->\nPreprint. \n\n|**Dataset**|**Instruction**|\n|---|---|\n|ARC-C|Given four answer candidates, A, B, C and D, choose the best answer choice. Please answer<br>with the capitalized alphabet only, without adding any extra phrase or period.|\n|PubHealth|Is the following statement correct or not? Say true if it\u2019s correct; otherwise, say false. Don\u2019t<br>capitalize or add periods, just say \u201ctrue\u201d or \u201cfalse\u201d.|\n|Bio Generation|Tell me a bio about[Person Name]|\n|ASQA (baseline)|Instruction: Write an accurate, engaging, and concise answer for the given question using only<br>the provided search results (some of which might be irrelevant) and cite them properly. Use<br>an unbiased and journalistic tone. Always cite for any factual claim. When citing several<br>search results, use [1][2][3]. Cite at least one document and at most three documents in each<br>sentence. If multiple documents support the sentence, only cite a minimum sufficient subset of<br>the documents.|\n|ASQA (ours)|Answer the following question. The question may be ambiguous and have multiple correct<br>answers, and in that case, you have to provide a long-form answer including all correct answers.|\n\n\n\nTable 5: Full list of instructions used during zero-shot evaluations. For open-domain QA, we don\u2019t use any task specific instruction and simply use the original questions as input query. \n\n23 \n\n\n\n<!-- page 24 -->\nPreprint. \n\n**Input** What genre is A Question and Answer Guide to Astronomy? (PopQA) \n\n**Output** [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [1]** <p>[ **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant] A Question and Answer Guide to Astronomy is a non-fiction book that falls\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This appendix section of the Self-RAG paper provides the complete list of instructions and demonstrations used to prompt GPT-4 for generating training data. It details the specific task instructions for various datasets, such as ARC-C and ASQA, and illustrates the format of the reflection tokens and retrieval decisions in the generated examples.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 930,
+    "total_duration": 2148990932
+  }
+}

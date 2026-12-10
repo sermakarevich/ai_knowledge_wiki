@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [hyde] ## **5 Analysis** \n\nThe generative LLM and contrastive encoder make up the backbone of HyDE. In this section, we study the effect of changing their realizations. In particular, we consider smaller language models (LM) and fine-tuned encoders. We conduct our studies on TREC DL19/20. \n\nmodels bring improvement to the unsupervised Contriever, with larger models bringing larger improvements. At the time when this paper is written, the Cohere model is still experimental without much detail disclosed. We can only tentatively hypothesize that training techniques may have also played some role in the performance difference.\n\n[1] [hyde] ### **4.4 Multilingual Retrieval** \n\nMultilingual setup poses several additional challenges to HyDE. The small-sized contrastive encoder gets saturated as the number of languages scales (Conneau et al., 2020; Izacard et al., 2021). Meanwhile, our generative LLM faces an opposite issue: with languages of not as high resource as English or French, the high capacity LLM can get under-trained (Hoffmann et al., 2022). \n\nNevertheless, in Table 3, we still find HyDE able to improve the mContriever model. It can outperform non-Contriever models fine-tuned on and transferred from MS-MARCO. On the other hand, we do observe some margins between HyDE and fine-tuned mContriever<sup>FT</sup> . Since HyDE and mContriever<sup>FT</sup> use similar contrastive encoders, we hypothesize this is because the non-English languages we considered are under-trained in both pre-training and instruction learning stages.\n\n[2] [hyde] The most similar _real_ documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks. \n\nHyDE appears unsupervised. **No** model is trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM. \n\nIn our experiments, we show HyDE using InstructGPT (Ouyang et al., 2022) and Contriever (Izacard et al., 2021) as backbone models significantly outperforms the previous state-of-the-art Contrieveronly zero-shot no-relevance system on 11 queries \n\nsets, covering tasks like Web Search, Question Answering, Fact Verification and languages like Swahili, Korean, Japanese.\n\n[3] [hyde] ### **3.2 HyDE** \n\nHyDE circumvents the aforementioned learning problem by performing search in documentonly embedding space that captures documentdocument similarity. This can be easily learned using unsupervised contrastive learning (Izacard et al., 2021; Gao et al., 2021; Gao and Callan, 2022). We set document encoder enc _d_ directly as a contrastive encoder enccon. \n\n\n\nThis function is also denoted as _f_ for simplicity. This unsupervised contrastive encoder will be shared by all incoming document corpus. \n\n\n\nTo build the query vector, we consider in addition an instruction following LM, InstructLM. It takes a query _q_ and a textual instruction INST and follows them to perform the task specified by INST. For simplicity, denote, \n\n\n\nIn this section, we first formally define the problem of (zero-shot) dense retrieval. Then we will introduce how HyDE is designed to solve it. \n\nNow we can use _g_ to map queries to \"hypothetical\" documents by sampling from _g_ , setting INST \n\n\n\n<!-- page 4 -->\nto be \u201cwrite a paragraph that answers the question\u201d. The generated document _is not_ real, can and is likely to be ungrounded factually (Brown et al., 2020; Thoppilan et al., 2022). We _only_ require it to capture relevance pattern. This is done by generating documents, i.e. providing examples. Critically, here we **offload** relevance modeling from representation learning model to an NLG model that generalizes significantly more easily, naturally, and effectively (Brown et al., 2020; Ouyang et al., 2022). Generating examples also replaces explicit modeling of relevance scores. We can now encode the generated document using the document encoder _f_ . Write,\n\n[4] [hyde] GPT start of the pandemic... higher level of depressive ...<br>\uc778\uac04\uc774 \ubd88\uc744 \uc0ac\uc6a9\ud55c \uae30\ub85d\uc740 \uc57d<br>write a passage in Korean to answer the 800\ub9cc\ub144 \uc804\ubd80\ud130 \ub098\ud0c0\ub09c\ub2e4... ... \ubd88\uc744 \ucc98\uc74c \uc0ac\uc6a9\ud55c \uc2dc\uae30\ub294 \ud638\ubaa8<br>question in detail \uc5d0\ub809\ud22c\uc2a4\uac00 \uc0b4\uc558\ub358 142\ub9cc \ub144 \uc804\uc73c<br>\uc778\uac04\uc740 \uc5b8\uc81c \ubd88\uc744 \uc0ac\uc6a9\ud588\ub294\uac00? \ub85c \uac70\uc2ac\ub7ec\uac04\ub2e4...<br>instruction query generated document real document<br><!-- End of picture text -->\n\nFigure 1: An illustration of the HyDE model. Documents snippets are shown. HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models. \n\nto human intent to follow instructions. \n\nWith these ingredients, we propose to pivot through Hypothetical <u>Document Embeddings</u> (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document **is not** real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder\u2019s dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding. We use this vector to search against the corpus embeddings. The most similar _real_ documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed.\n\nClaims:\n- The HyDE paper describes the role of the contrastive encoder.\n- The contrastive encoder serves as the backbone for the document-document similarity task.\n- The contrastive encoder is an unsupervised model.\n- The contrastive encoder remains intact in HyDE.\n- No training is performed on the contrastive encoder in HyDE.\n- The contrastive encoder encodes the hypothetical document generated by the LLM into an embedding vector.\n- The dense bottleneck of the contrastive encoder acts as a lossy compressor.\n- The dense bottleneck filters out extra hallucinated details from the embedding.\n- The contrastive encoder leverages document-document similarity encoded in the inner-product during contrastive training.\n- The contrastive encoder is used to retrieve the most similar real documents.\n- The contrastive encoder is shared by all incoming document corpora.\n- The provided excerpts do not contain the reference list for the Dense Passage Retrieval paper.\n- The provided excerpts do not list a 2020 paper by Gautier Izacard and Edouard Grave.\n- The provided excerpts cite Izacard et al., 2021 (Contriever).\n- The provided excerpts cite Izacard et al., 2021 in the context of unsupervised contrastive learning.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The HyDE paper describes the role of the contrastive encoder.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder serves as the backbone for the document-document similarity task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder is an unsupervised model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder remains intact in HyDE.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No training is performed on the contrastive encoder in HyDE.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder encodes the hypothetical document generated by the LLM into an embedding vector.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The dense bottleneck of the contrastive encoder acts as a lossy compressor.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The dense bottleneck filters out extra hallucinated details from the embedding.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder leverages document-document similarity encoded in the inner-product during contrastive training.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder is used to retrieve the most similar real documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder is shared by all incoming document corpora.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain the reference list for the Dense Passage Retrieval paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not list a 2020 paper by Gautier Izacard and Edouard Grave.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts cite Izacard et al., 2021 (Contriever).\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts cite Izacard et al., 2021 in the context of unsupervised contrastive learning.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 527,
+    "prompt_eval_count": 1735,
+    "total_duration": 4522003088
+  }
+}

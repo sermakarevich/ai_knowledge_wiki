@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ## _D. Evaluation Benchmarks and Tools_\nA series of benchmark tests and tools have been proposed to facilitate the evaluation of RAG.These instruments furnish quantitative metrics that not only gauge RAG model performance but also enhance comprehension of the model's capabilities across various evaluation aspects. Prominent benchmarks such as RGB, RECALL and CRUD [167]\u2013[169] focus on appraising the essential abilities of RAG models. Concurrently, state-of-the-art automated tools like RAGAS [164], ARES [165], and TruLens<sup>8</sup> employ LLMs to adjudicate the quality scores. These tools and benchmarks collectively form a robust framework for the systematic evaluation of RAG models, as summarized in Table IV.\n\n[1] ## _B. Evaluation Target_\nHistorically, RAG models assessments have centered on their execution in specific downstream tasks. These evaluations employ established metrics suitable to the tasks at hand. For instance, question answering evaluations might rely on EM and F1 scores [7], [45], [59], [72], whereas fact-checking tasks often hinge on Accuracy as the primary metric [4], [14], [42]. BLEU and ROUGE metrics are also commonly used to evaluate answer quality [26], [32], [52], [78]. Tools like RALLE, designed for the automatic evaluation of RAG applications, similarly base their assessments on these taskspecific metrics [160]. Despite this, there is a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.The main evaluation objectives include:\n_Retrieval Quality_ . Evaluating the retrieval quality is crucial for determining the effectiveness of the context sourced by the retriever component. Standard metrics from the domains\n\n[2] The burgeoning field of RAG has experienced swift growth, yet it has not been accompanied by a systematic synthesis that could clarify its broader trajectory. This survey endeavors to fill this gap by mapping out the RAG process and charting its evolution and anticipated future paths, with a focus on the integration of RAG within LLMs. This paper considers both technical paradigms and research methods, summarizing three main research paradigms from over 100 RAG studies, and analyzing key technologies in the core stages of \"Retrieval,\" \"Generation,\" and \"Augmentation.\" On the other hand, current research tends to focus more on methods, lacking analysis and summarization of how to evaluate RAG. This paper comprehensively reviews the downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG. Overall, this paper sets out to meticulously compile and categorize the foundational technical concepts, historical progression, and the spectrum of RAG methodologies and\n\n[3] |Hit Rate|\u2713|||||||\n|MRR|\u2713|||||||\n|NDCG|\u2713|||||||\n|BLEU|\u2713|\u2713|\u2713|||||\n|ROUGE/ROUGE-L|\u2713|\u2713|\u2713|||||\nThe specific metrics for each evaluation aspect are summarized in Table III. It is essential to recognize that these metrics, derived from related work, are traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects. Custom metrics tailored to the nuances of RAG models, though not included here, have also been developed in some evaluation studies.\n\n[4] - We have summarized the current assessment methods of RAG, covering 26 tasks, nearly 50 datasets, outlining the evaluation objectives and metrics, as well as the current evaluation benchmarks and tools. Additionally, we anticipate future directions for RAG, emphasizing potential enhancements to tackle current challenges.\nThe paper unfolds as follows: Section II introduces the main concept and current paradigms of RAG. The following three sections explore core components\u2014\"Retrieval\", \"Generation\" and \"Augmentation\", respectively. Section III focuses on optimization methods in retrieval,including indexing, query and embedding optimization. Section IV concentrates on postretrieval process and LLM fine-tuning in generation. Section V analyzes the three augmentation processes. Section VI focuses on RAG's downstream tasks and evaluation system. Section VII mainly discusses the challenges that RAG currently\n\nClaims:\n- The provided sources do not contain specific 2023\u20132024 retrieval accuracy figures.\n- The provided sources discuss evaluation metrics used for RAG.\n- Hit Rate is an evaluation metric discussed in the sources.\n- MRR is an evaluation metric discussed in the sources.\n- NDCG is an evaluation metric discussed in the sources.\n- BLEU is an evaluation metric discussed in the sources.\n- ROUGE is an evaluation metric discussed in the sources.\n- The provided sources mention the RGB benchmark.\n- The provided sources mention the RECALL benchmark.\n- The provided sources mention the CRUD benchmark.\n- The provided sources mention the RAGAS benchmark.\n- The provided sources mention the ARES benchmark.\n- The provided sources mention the TruLens benchmark.\n- The provided sources do not report concrete numerical retrieval-accuracy results tied to specific 2023 or 2024 papers.\n- The '2026 Industry RAG Leaderboard' is not mentioned in the supplied context.\n- The supplied context does not list top-performing systems associated with the '2026 Industry RAG Leaderboard'.\n- The assistant does not have verified knowledge of a '2026 Industry RAG Leaderboard' as a recognized, published benchmark.\n- Retrieval-quality evaluation is recognized as a distinct objective in the context.\n- The authors note that Hit Rate, MRR, and NDCG are traditional measures.\n- The authors note that current metrics do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\n- The survey covers 26 downstream tasks.\n- The survey covers nearly 50 datasets.\n- The survey covers multiple evaluation benchmarks.\n- The survey presents the covered items as a taxonomy rather than as a head-to-head performance ranking.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided sources do not contain specific 2023\u20132024 retrieval accuracy figures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources discuss evaluation metrics used for RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Hit Rate is an evaluation metric discussed in the sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"MRR is an evaluation metric discussed in the sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"NDCG is an evaluation metric discussed in the sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"BLEU is an evaluation metric discussed in the sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ROUGE is an evaluation metric discussed in the sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources mention the RGB benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources mention the RECALL benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources mention the CRUD benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources mention the RAGAS benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources mention the ARES benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources mention the TruLens benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources do not report concrete numerical retrieval-accuracy results tied to specific 2023 or 2024 papers.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The '2026 Industry RAG Leaderboard' is not mentioned in the supplied context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The supplied context does not list top-performing systems associated with the '2026 Industry RAG Leaderboard'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The assistant does not have verified knowledge of a '2026 Industry RAG Leaderboard' as a recognized, published benchmark.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Retrieval-quality evaluation is recognized as a distinct objective in the context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The authors note that Hit Rate, MRR, and NDCG are traditional measures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The authors note that current metrics do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey covers 26 downstream tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey covers nearly 50 datasets.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey covers multiple evaluation benchmarks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey presents the covered items as a taxonomy rather than as a head-to-head performance ranking.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 787,
+    "prompt_eval_count": 1311,
+    "total_duration": 6085918061
+  }
+}

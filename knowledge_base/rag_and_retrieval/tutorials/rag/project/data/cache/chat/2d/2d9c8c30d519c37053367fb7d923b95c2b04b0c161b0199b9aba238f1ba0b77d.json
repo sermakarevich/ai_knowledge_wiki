@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2307.03172] A retrieval system (Contriever, finetuned on MS-MARCO) takes an input query from NaturalQuestions-Open and returns the _k_ documents from Wikipedia with the highest relevance score.\n\nClaims:\n- The specific retrieval system used is Contriever.\n- Contriever is associated with the identifier 2307.03172.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The specific retrieval system used is Contriever.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Contriever is associated with the identifier 2307.03172.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 79,
+    "prompt_eval_count": 133,
+    "total_duration": 998661067
+  }
+}

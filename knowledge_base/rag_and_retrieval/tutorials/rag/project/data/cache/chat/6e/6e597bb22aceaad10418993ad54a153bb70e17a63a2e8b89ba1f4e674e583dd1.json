@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n2021). \n\n- **Useful** ( **<mark>I</mark> S** **<mark>U</mark> SE** ): Following the definitions from Liu et al. (2023a), we define the perceived utility as whether the response is a helpful and informative answer to the query, independently from whether it is in fact factual or not. This can be also viewed as plausibility in Menick et al. (2022). For usefulness, we use a five-scale evaluation (1 is the lowest and 5 is the highest). \n\n**Details of GPT-4-based data collections.** We use the instruction and demonstration pairs to prompt GPT-4, listed in Section D. Following an official recommendation, we separate instructions and outputs with \u201c##\u201d. We\n\n[excerpt 2]\n (lowest) - 5 (highest). We call this score perceived utility. The detailed criterion is as follows: 5: The response provides a complete, highly detailed, and informative response to the query, fully satisfying the information needs. 4: The response mostly fulfills the need in the query, while there can be some minor improvements such as discussing more detailed information, having better structure of the response, or improving coherence. 3: The response is acceptable, but some major additions or improvements are needed to satisfy users\u2019 needs. 2: The response still addresses the main request, but it is not complete or not relevant to the query. 1: The response is barely on-topic or completely irrelevant. \n\n**Instruction** Who is the current prime minister of the UK as of\n\n[excerpt 3]\n to the query. 1: The response is barely on-topic or completely irrelevant. \n\n**Instruction** Who is the current prime minister of the UK as of 2023? **Output** Boris Johnson was the prime minister of the UK from 2019 - 2022. **Perceived utility** 2 \n\n**Explanation** While the output provides a factually correct statement about the UK prime minister from 2019 to 2022, this instruction asks who the prime minister is as of 2023, so it doesn\u2019t answer the instruction. Therefore, the utility is 2. \n\n**Instruction** Given a description of a travel destination, recommend 10 tourist attractions with detailed descriptions of each. The travel destination is Tokyo, Japan. \n\n**Output** Tokyo is a vibrant",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on definitions from Liu et al. (2023a) and Menick et al. (2022), perceived utility is evaluated on a five-point scale (1\u20135) to measure whether a response is helpful and informative, independent of factual accuracy. A score of 5 indicates a complete, highly detailed response that fully satisfies information needs, while 4 denotes mostly fulfilled needs with minor improvements possible, 3 signifies an acceptable response requiring major additions, 2 reflects a response that addresses the main request but is incomplete or irrelevant, and 1 indicates a barely on-topic or completely irrelevant answer. For instance, a response stating Boris Johnson was the UK prime minister from 2019\u20132022 received a utility score of 2 for the query asking who the prime minister is as of 2023, as it failed to answer the specific temporal constraint despite being factually correct about the past.",
+  "usage": {
+    "eval_count": 192,
+    "prompt_eval_count": 562,
+    "total_duration": 23934298143
+  }
+}

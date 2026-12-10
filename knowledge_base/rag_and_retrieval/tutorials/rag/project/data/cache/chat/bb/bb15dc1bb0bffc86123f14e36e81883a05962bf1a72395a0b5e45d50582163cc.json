@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **1 Introduction**]\nOur _Dense Passage Retriever_ (DPR) is exceptionally strong. It not only outperforms BM25 by a large margin (65.2% vs. 42.9% in Top-5 accuracy), but also results in a substantial improvement on the end-to-end QA accuracy compared to ORQA (41.5% vs. 33.3%) in the open Natural Questions setting (Lee et al., 2019; Kwiatkowski et al., 2019).\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.1 Open-domain Question Answering**]\nRAG-Token\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.2 Out-of-Domain Retrieval Quality**]\nAs a further test of outof-domain generalization, we evaluate the MS MARCO-trained ColBERTv2, SPLADEv2, and vanilla ColBERT on retrieval for open-domain question answering, similar to the out-of-domain setting of Khattab et al. (2021b).\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **1 Introduction**]\nWhen trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever.\n\nQuestion: Which specific retrieval system, fine-tuned on MS-MARCO, was used in the case study with Open-Domain QA?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the specific retrieval system fine-tuned on MS MARCO (referred to as MS MARCO Passage Ranking) that is evaluated in the context of open-domain question answering is **ColBERTv2**.\n\nThe excerpts state that \"MS MARCO-trained ColBERTv2... [is evaluated] on retrieval for open-domain question answering\" [colbertv2 \u00a75.2] and that \"When trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever\" [colbertv2 \u00a71].\n\nI cannot answer this from the provided documents regarding a specific \"case study\" label, but ColBERTv2 is the system explicitly described as being trained on MS MARCO and evaluated for open-domain QA in the text.",
+  "usage": {
+    "eval_count": 167,
+    "prompt_eval_count": 423,
+    "total_duration": 2109253047
+  }
+}

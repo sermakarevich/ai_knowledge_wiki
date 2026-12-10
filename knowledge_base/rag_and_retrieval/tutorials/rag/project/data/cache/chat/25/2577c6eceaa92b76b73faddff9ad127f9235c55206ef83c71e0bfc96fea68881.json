@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. Ragas [ragas]**\n*   **Focus:** Automated assessment of retrieval-augmented generation systems, specifically in settings where reference answers may not be available.\n*   **Methodology:** The paper presents a framework for automated assessment that addresses the limitations of standard evaluations (such as perplexity on reference corpora or short extractive question answering datasets). It aims to provide evaluation metrics that are predictive of downstream performance and do not rely on LM probabilities, which are inaccessible for closed models like ChatGPT and GPT-4 [ragas \u00a71].\n\n**2. RAG Survey [rag_survey]**\n*   **Focus:** Summarizing current assessment methods, covering 26 tasks, nearly 50 datasets, evaluation objectives, metrics, benchmarks, and tools.\n*   **Methodology:** The survey outlines a robust framework for systematic evaluation using:\n    *   **Benchmarks:** Prominent benchmarks such as RGB, RECALL, and CRUD, which focus on appraising the essential abilities of RAG models [rag_survey \u00a7VI].\n    *   **Automated Tools:** State-of-the-art tools like RAGAS, ARES, and TruLens, which employ LLMs to adjudicate quality scores and furnish quantitative metrics [rag_survey \u00a7VI].\n\n**3. GraphRAG [graphrag]**\n*   **Focus:** Adaptive benchmarking to generate global sensemaking queries that are representative of real-world RAG system usage.\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** Uses LLMs to infer potential users and their use cases to guide the generation of corpus-specific sensemaking queries [graphrag \u00a72.3].\n    *   **Persona Generation:** Builds",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas focuses on the automated assessment of retrieval-augmented generation systems.\",\n    \"Ragas is designed for settings where reference answers may not be available.\",\n    \"Ragas presents a framework for automated assessment.\",\n    \"Ragas addresses the limitations of standard evaluations such as perplexity on reference corpora.\",\n    \"Ragas addresses the limitations of standard evaluations such as short extractive question answering datasets.\",\n    \"Ragas aims to provide evaluation metrics that are predictive of downstream performance.\",\n    \"Ragas aims to provide evaluation metrics that do not rely on LM probabilities.\",\n    \"LM probabilities are inaccessible for closed models like ChatGPT and GPT-4.\",\n    \"The RAG Survey summarizes current assessment methods.\",\n    \"The RAG Survey covers 26 tasks.\",\n    \"The RAG Survey covers nearly 50 datasets.\",\n    \"The RAG Survey covers evaluation objectives, metrics, benchmarks, and tools.\",\n    \"The RAG Survey outlines a framework for systematic evaluation using benchmarks.\",\n    \"RGB is a prominent benchmark mentioned in the RAG Survey.\",\n    \"RECALL is a prominent benchmark mentioned in the RAG Survey.\",\n    \"CRUD is a prominent benchmark mentioned in the RAG Survey.\",\n    \"The benchmarks RGB, RECALL, and CRUD focus on appraising the essential abilities of RAG models.\",\n    \"The RAG Survey outlines a framework for systematic evaluation using automated tools.\",\n    \"RAGAS is a state-of-the-art tool mentioned in the RAG Survey.\",\n    \"ARES is a state-of-the-art tool mentioned in the RAG Survey.\",\n    \"TruLens is a state-of-the-art tool mentioned in the RAG Survey.\",\n    \"Tools like RAGAS, ARES, and TruLens employ LLMs to adjudicate quality scores.\",\n    \"Tools like RAGAS, ARES, and TruLens furnish quantitative metrics.\",\n    \"GraphRAG focuses on adaptive benchmarking.\",\n    \"GraphRAG generates global sensemaking queries.\",\n    \"GraphRAG aims to generate queries representative of real-world RAG system usage.\",\n    \"GraphRAG uses LLMs to infer potential users.\",\n    \"GraphRAG uses LLMs to infer use cases.\",\n    \"GraphRAG uses inferred users and use cases to guide the generation of corpus-specific sensemaking queries.\",\n    \"GraphRAG employs persona generation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 526,
+    "prompt_eval_count": 422,
+    "total_duration": 10258208099
+  }
+}

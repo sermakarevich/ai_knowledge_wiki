@@ -1,0 +1,179 @@
+=== hybrid_eager (batch16 OOM check) ===
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+[W830 09:57:38.687781029 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2097152000 bytes (free: 2045509632, total: 25250627584).
+[W830 09:57:38.767329487 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2097152000 bytes (free: 252444672, total: 25250627584).
+[W830 09:57:38.767369698 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 2097152000 bytes (free: 252444672, total: 25250627584).
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/sergii/projects/llm_training/src/llm_tutorial/sanity.py:203 in bench   │
+│                                                                              │
+│   200 │   │   return loss.item()                                             │
+│   201 │                                                                      │
+│   202 │   for _ in range(2):  # warmup: first CUDA kernels / torch.compile's │
+│       first trace                                                            │
+│ ❱ 203 │   │   step_once()                                                    │
+│   204 │                                                                      │
+│   205 │   if device == "cuda":                                               │
+│   206 │   │   torch.cuda.reset_peak_memory_stats()                           │
+│                                                                              │
+│ /home/sergii/projects/llm_training/src/llm_tutorial/sanity.py:197 in         │
+│ step_once                                                                    │
+│                                                                              │
+│   194 │   def step_once() -> float:                                          │
+│   195 │   │   optim.zero_grad()                                              │
+│   196 │   │   with torch.autocast(device_type=device, dtype=torch.bfloat16,  │
+│       enabled=device == "cuda"):                                             │
+│ ❱ 197 │   │   │   loss = compute_loss(model, x, y)                           │
+│   198 │   │   loss.backward()                                                │
+│   199 │   │   optim.step()                                                   │
+│   200 │   │   return loss.item()                                             │
+│                                                                              │
+│ /home/sergii/projects/llm_training/src/llm_tutorial/sanity.py:42 in          │
+│ compute_loss                                                                 │
+│                                                                              │
+│    39 │   """`x`/`y` are already shifted by one token (see `PackedDataset`), │
+│       so the loss is a plain                                                 │
+│    40 │   cross-entropy between every predicted position and its real next   │
+│       token — no extra shift."""                                             │
+│    41 │   logits = model(input_ids=x).logits                                 │
+│ ❱  42 │   return F.cross_entropy(logits.reshape(-1, logits.size(-1)),        │
+│       y.reshape(-1))                                                         │
+│    43                                                                        │
+│    44                                                                        │
+│    45 #                                                                      │
+│       ---------------------------------------------------------------------- │
+│       ----- init-loss                                                        │
+│                                                                              │
+│ /home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/ │
+│ nn/functional.py:3555 in cross_entropy                                       │
+│                                                                              │
+│   3552 │   │   )                                                             │
+│   3553 │   if size_average is not None or reduce is not None:                │
+│   3554 │   │   reduction = _Reduction.legacy_get_string(size_average,        │
+│        reduce)                                                               │
+│ ❱ 3555 │   return torch._C._nn.cross_entropy_loss(                           │
+│   3556 │   │   input,                                                        │
+│   3557 │   │   target,                                                       │
+│   3558 │   │   weight,                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+OutOfMemoryError: CUDA out of memory. Tried to allocate 1.95 GiB. GPU 0 has a 
+total capacity of 23.52 GiB of which 240.75 MiB is free. Including non-PyTorch 
+memory, this process has 23.23 GiB memory in use. Of the allocated memory 22.71 
+GiB is allocated by PyTorch, and 72.17 MiB is reserved by PyTorch but 
+unallocated. If reserved but unallocated memory is large try setting 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See 
+documentation for Memory Management  
+(https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-wi
+th-pytorch-cuda-alloc-conf)
+BATCH16_OOM
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+hybrid_eager: 74,235 tok/s, peak mem 15.78 GB, fla_available=True
+wrote runs/bench_110m/metrics.json
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8] torch._dynamo hit config.recompile_limit (8)
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]    function: 'forward' (/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py:432)
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]    last reason: 12/7: cache_params.layers[9].device is None                    # if self.device is None:  # transformers/cache_utils.py:1012 in lazy_initialization
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8] User stack trace:
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 469, in forward
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]     mixed_qkv = cache_params.update_conv_state(
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 1409, in update_conv_state
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]     conv_states = self.layers[layer_idx].update_conv_state(conv_states, state_idx, **kwargs)
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 1051, in update_conv_state
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]     self.lazy_initialization(conv_states=conv_states, state_idx=state_idx, conv_kernel_size=conv_kernel_size)
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]   File "/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 1012, in lazy_initialization
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8]     if self.device is None:
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W0830 09:58:17.921000 191446 .venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:1994] [12/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+hybrid_compiled: 106,383 tok/s, peak mem 12.13 GB, fla_available=True
+wrote runs/bench_110m/metrics.json
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+dense_eager: 93,396 tok/s, peak mem 12.46 GB, fla_available=True
+wrote runs/bench_110m/metrics.json
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+dense_compiled: 111,041 tok/s, peak mem 10.42 GB, fla_available=True
+wrote runs/bench_110m/metrics.json
+{
+    'hybrid_vs_dense_speed_ratio': 1.2581191496988722,
+    'fla_available': True,
+    'chosen_arch': 'hybrid',
+    'reason': 'hybrid eager is only 1.26x slower than dense (<= 3x threshold)'
+}

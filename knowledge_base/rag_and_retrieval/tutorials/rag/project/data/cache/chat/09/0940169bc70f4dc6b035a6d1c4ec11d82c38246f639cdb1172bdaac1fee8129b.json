@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: Based on the available information, I can describe how ColBERTv2 evaluates retrieval performance on the BEIR benchmark, but I do not have information about the RAPTOR paper's evaluation methodology to make a direct comparison.\n\nRegarding ColBERTv2's BEIR evaluation:\n\n- **Evaluation setting:** The evaluation is conducted in a **zero-shot** setting, meaning models are tested on BEIR datasets without task-specific fine-tuning.\n- **Models compared:** They evaluate both models without distillation from cross-encoders (ColBERT, DPR-MARCO, ANCE, MoDIR) and models that do utilize distillation (TAS-B, SPLADEv2, RocketQAv2). Results for several baselines are copied from prior work (Thakur et al., 2021; Xin et al., 2021; Formal et al., 2021a).\n- **Task categorization:** They divide results into two categories \u2014 \"search\" (natural queries and questions) and \"semantic relatedness\" (e.g., citation relatedness and claim verification) \u2014 to reflect the nature of queries in each dataset.\n- **Metric:** They report results using the official nDCG@10 metric.\n- **Datasets:** They use the publicly available datasets in BEIR, and additionally evaluate on the Wikipedia Open QA and the test sets of the LoTTE benchmark.\n- **Key finding:** Among models without distillation, vanilla ColBERT outperforms single-vector systems (DPR, ANCE, MoDIR) across all but three tasks, often by large margins, and even outperforms the distillation-based TAS-B model on most datasets.\n\nI'm unable to provide a comparison with RAPTOR's BEIR evaluation approach, as that information is not available to me. If you could provide the relevant details from the RAPTOR paper, I'd be happy to draw a more complete comparison.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly describes the ColBERTv2 evaluation but fails to provide the specific contrast regarding RAPTOR's lack of BEIR metrics and its use of qualitative analysis, instead claiming the information is unavailable.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 626,
+    "total_duration": 1375918290
+  }
+}

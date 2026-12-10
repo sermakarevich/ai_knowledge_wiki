@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 56.465,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nMy climbing shoes O109 fit badly. I want to start a return and have my 140 back please.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"I am absolutely losing my mind over the absolute disaster that is my recent purchase; I am beyond frustrated having to deal with this nonsense after wasting so much time and energy. Basically, the climbing shoes I ordered, specifically under order ID O109, fit like absolute garbage and are completely unusable, which is incredibly annoying given the expectations I had. I really don't have the patience left to deal with any further delays or excuses, so I need you to initiate the return process for these items immediately without any fuss. Furthermore, I expect my money back, specifically the sum of 140, to be refunded to me right away because I am done with this headache and need this sorted out once and for all.\"\n}",
+  "usage": {
+    "eval_count": 156,
+    "prompt_eval_count": 216,
+    "total_duration": 56446041403
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[raptor]\nThe column \u201dTitle + Abstract\u201d reflects performance when only the title and abstract of the papers are used for context.\n\n[graphrag]\n```\n\n`Return output as a well-formed JSON-formatted string with the following format:` _{{_ \n\n`\"title\": <report` ~~`t`~~ `itle>, \"summary\": <executive` ~~`s`~~ `ummary>, \"rating\": <impact` ~~`s`~~ `everity` ~~`r`~~ `ating>,\n\n[graphrag]\ntheirlegalcompliance,technicalcapabilities,\nreputation,andnoteworthyclaims.\n```\n\n```\n---ReportStructure---\n```\n\n```\nThereportshouldincludethefollowingsections:\n```\n\n```\n-TITLE:community\u2019snamethatrepresentsitskeyentities-titleshouldbeshortbutspecific.When\npossible,includerepresentativenamedentitiesinthetitle.\n\n[rag]\nThis observation suggests that the generator can complete the titles without depending on specific documents.\n\n[graphrag]\nections:\n```\n\n```\n-TITLE:\n\nQuestion: In the provided example output, what is the specific title of the generated summary?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 313,
+    "total_duration": 744081159
+  }
+}

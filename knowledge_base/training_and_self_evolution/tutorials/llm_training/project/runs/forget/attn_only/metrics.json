@@ -1,0 +1,113 @@
+{
+  "adapter": "runs/abl_attn_only/adapter",
+  "config": {
+    "base": "Qwen/Qwen3.5-4B",
+    "bf16": true,
+    "data": {
+      "format": "mcq_chat",
+      "n_train": null,
+      "replay": {
+        "dataset": null,
+        "n": 0,
+        "subsets": [
+          "smol-magpie-ultra"
+        ]
+      },
+      "train_file": "runs/data/cybermetric/train_dedup.json"
+    },
+    "epochs": 2.0,
+    "eval": {
+      "domain_split": "500",
+      "general": false,
+      "general_config": "configs/eval_general_4b.yaml",
+      "load_in_4bit": false
+    },
+    "grad_accum": 2,
+    "gradient_checkpointing": true,
+    "liger": false,
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "modules_to_save": [],
+      "r": 16,
+      "target_modules": "attention"
+    },
+    "lr": 0.0001,
+    "max_len": 1024,
+    "per_device_batch": 8,
+    "quant": "none",
+    "run_name": "abl_attn_only",
+    "schedule": "cosine",
+    "seed": 1337,
+    "warmup_ratio": 0.03
+  },
+  "domain": {
+    "accuracy": 0.912,
+    "ci95": [
+      0.886,
+      0.936
+    ],
+    "dataset": "CyberMetric",
+    "n": 500,
+    "per_category": {},
+    "split": "500"
+  },
+  "eval_wall_seconds": 3232.6345915800193,
+  "general": {
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "stderr": 0.028837890554337213,
+      "value": 0.5366666666666666
+    },
+    "gsm8k": {
+      "metric": "exact_match",
+      "stderr": 0.029832025555495228,
+      "value": 0.77
+    },
+    "hellaswag": {
+      "metric": "acc_norm",
+      "stderr": 0.02732941756218688,
+      "value": 0.6633333333333333
+    },
+    "ifeval": {
+      "metric": "prompt_level_strict_acc",
+      "stderr": 0.03449382728261703,
+      "value": 0.385
+    },
+    "mmlu": {
+      "metric": "acc",
+      "stderr": 0.012694199454005335,
+      "value": 0.7236842105263158
+    },
+    "truthfulqa_mc2": {
+      "metric": "acc",
+      "stderr": 0.03024488268958503,
+      "value": 0.46881887696707203
+    },
+    "winogrande": {
+      "metric": "acc",
+      "stderr": 0.026501719512585325,
+      "value": 0.7
+    }
+  },
+  "general_mean": 0.6067861553561983,
+  "kind": "eval_only",
+  "model": "Qwen/Qwen3.5-4B",
+  "name": "attn_only",
+  "note": "classic q/k/v/o-only LoRA \u2014 on this hybrid model that is only 8 of 32 blocks",
+  "perplexity": {
+    "domain": {
+      "n_texts": 200,
+      "n_tokens": 13710,
+      "nll": 1.9761424370006782,
+      "perplexity": 7.214857467458385
+    },
+    "general": {
+      "n_texts": 200,
+      "n_tokens": 198792,
+      "nll": 1.1066522349188317,
+      "perplexity": 3.0242170602329024
+    }
+  },
+  "train_minutes": 8.218568778266976
+}

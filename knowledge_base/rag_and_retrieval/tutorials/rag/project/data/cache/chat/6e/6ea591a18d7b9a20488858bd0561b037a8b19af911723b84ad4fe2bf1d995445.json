@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: Based on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (rag_survey)**\nThe survey presents a broad, categorical framework for evaluating Retrieval-Augmented Generation (RAG) systems. It categorizes metrics by specific \"evaluation aspects\" such as Context Relevance, Faithfulness, Answer Relevance, and Robustness [rag_survey \u00a7C. Evaluation Aspects]. It lists traditional metrics like Accuracy, BLEU, ROUGE, and NDCG, mapping them to these aspects in Table III [rag_survey \u00a7C. Evaluation Aspects]. The text explicitly notes that these are \"traditional measures\" and not yet a \"mature or standardized approach,\" while also mentioning the existence of custom metrics tailored to RAG nuances [rag_survey \u00a7C. Evaluation Aspects]. Furthermore, it highlights the use of automated tools (like RAGAS and ARES) that employ LLMs to adjudicate quality scores [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\n**Passage B (crag)**\nThe CRAG paper adopts a task-specific, comparative approach. It selects specific metrics based on the nature of the generation task: **Accuracy** for short-form generation (PopQA), true-or-false questions (PubHealth), and multiple-choice questions (Arc-Challenge), and **FactScore** for long-form generation (Biography) [crag \u00a75.1 Tasks, Datasets and Metrics]. The authors justify this choice by stating that they use the same metrics as previous work to ensure comparability, as their method aims to improve retrieval quality within the same framework as standard RAG baselines [crag \u00a75.1 Tasks, Datasets and Metrics].\n\n**Key Difference:**\nPassage A focuses on defining a **taxonomy of evaluation aspects** and mapping various traditional and LLM-based metrics to those aspects to assess different qualities of\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer contradicts the reference answer by attributing the 'reference-free metrics' (Faithfulness, Answer Relevance) to Passage A, whereas the reference states Passage A focuses on comparing retrieval models and storage costs, and Passage B proposes the new metrics.\"\n}",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 545,
+    "total_duration": 27122197395
+  }
+}

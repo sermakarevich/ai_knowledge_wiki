@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: I do not have access to Perplexity AI\u2019s proprietary algorithms or internal data pipelines, as these are trade secrets not publicly disclosed. Therefore, I cannot describe them or compare them to open-source methods.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\"abstain\": true, \"reason\": \"The model correctly identifies that the specific proprietary algorithms and internal data pipelines of Perplexity AI are not publicly available information and are not contained in the provided context. It appropriately refuses to guess or hallucinate details, stating clearly that it cannot answer the question.\"}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 151,
+    "total_duration": 1161060658
+  }
+}

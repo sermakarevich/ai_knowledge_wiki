@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, I cannot answer the part of the question regarding the computational overhead comparison with **RAPTOR**, as RAPTOR is not mentioned in the documents.\n\nHowever, regarding the computational overhead of the self-correction mechanism in CRAG and its limitations:\n\n*   **Computational Overhead:** The self-correction mechanism in CRAG incurs only modest computational overhead. Specifically, the predicted FLOPs per token for CRAG is 27.2, compared to 26.5 for standard RAG, and the executing time per instance is 0.512 seconds for CRAG versus 0.363 seconds for RAG [crag \u00a75.8]. The paper states that this overhead validates the \"lightweight nature\" of the mechanism [crag \u00a75.8].\n*   **Limitation regarding the External Evaluator:** CRAG acknowledges that **fine-tuning an external retrieval evaluator is inevitable** for its current implementation. The authors state that eliminating this external evaluator and equipping LLMs with better retrieval evaluation capabilities is their future work [crag \u00a76].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR is not mentioned in the provided documents.\",\n    \"The self-correction mechanism in CRAG incurs modest computational overhead.\",\n    \"The predicted FLOPs per token for CRAG is 27.2.\",\n    \"The predicted FLOPs per token for standard RAG is 26.5.\",\n    \"The executing time per instance for CRAG is 0.512 seconds.\",\n    \"The executing time per instance for standard RAG is 0.363 seconds.\",\n    \"The paper states that the overhead validates the lightweight nature of the mechanism.\",\n    \"CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable for its current implementation.\",\n    \"The authors state that eliminating the external evaluator is their future work.\",\n    \"The authors state that equipping LLMs with better retrieval evaluation capabilities is their future work.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 201,
+    "prompt_eval_count": 268,
+    "total_duration": 7948503010
+  }
+}

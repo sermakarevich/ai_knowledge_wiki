@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in CRAG (Passage B) in the following ways regarding the use of retrieved evidence:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Evidence:** The RAG model is trained directly with claim-class pairs without using supervision on the retrieved evidence, as retrieval supervision signals are often unavailable in real-world applications [rag \u00a73.4 Fact Verification].\n*   **Indiscriminate Incorporation:** The text notes that conventional RAG approaches (which RAG represents) \"indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not\" [crag \u00a71 Introduction].\n*   **Whole Documents:** Current methods, including RAG, mostly treat complete documents as reference knowledge during retrieval and utilization, even though a considerable portion of the text may be nonessential [crag \u00a71 Introduction].\n*   **Retriever Type:** RAG uses a dense retriever (initialized with DPR) and demonstrates that neither a re-ranker nor an extractive reader is necessary for state-of-the-art performance [rag \u00a74.1 Open-domain Question Answering].\n\n**CRAG Context Selection Strategy (Passage B):**\n*   **Quality Assessment:** CRAG introduces a lightweight retrieval evaluator to assess the overall quality, relevance, and reliability of retrieved documents for a specific query [crag \u00a71 Introduction].\n*   **Corrective Actions:** Based on a quantified confidence degree, CRAG triggers specific actions: \"Correct,\" \"Incorrect,\" or \"Ambiguous.\" For \"Incorrect\" or \"Ambiguous\" cases, it integrates large-scale web searches to broaden the spectrum of retrieved information beyond static corpora [crag \u00a71 Introduction].\n*   **Refinement:** CRAG employs a \"decompose-then-re",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG model is trained directly with claim-class pairs.\",\n    \"The RAG model does not use supervision on the retrieved evidence.\",\n    \"Retrieval supervision signals are often unavailable in real-world applications.\",\n    \"Conventional RAG approaches indiscriminately incorporate retrieved documents.\",\n    \"Conventional RAG approaches incorporate documents regardless of their relevance.\",\n    \"Current methods, including RAG, treat complete documents as reference knowledge during retrieval.\",\n    \"Current methods, including RAG, treat complete documents as reference knowledge during utilization.\",\n    \"A considerable portion of text in complete documents may be nonessential.\",\n    \"RAG uses a dense retriever.\",\n    \"The RAG dense retriever is initialized with DPR.\",\n    \"RAG demonstrates that a re-ranker is not necessary for state-of-the-art performance.\",\n    \"RAG demonstrates that an extractive reader is not necessary for state-of-the-art performance.\",\n    \"CRAG introduces a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator assesses the overall quality of retrieved documents.\",\n    \"The CRAG retrieval evaluator assesses the relevance of retrieved documents.\",\n    \"The CRAG retrieval evaluator assesses the reliability of retrieved documents.\",\n    \"CRAG triggers specific actions based on a quantified confidence degree.\",\n    \"CRAG triggers a 'Correct' action based on confidence degree.\",\n    \"CRAG triggers an 'Incorrect' action based on confidence degree.\",\n    \"CRAG triggers an 'Ambiguous' action based on confidence degree.\",\n    \"For 'Incorrect' cases, CRAG integrates large-scale web searches.\",\n    \"For 'Ambiguous' cases, CRAG integrates large-scale web searches.\",\n    \"CRAG web searches broaden the spectrum of retrieved information beyond static corpora.\",\n    \"CRAG employs a 'decompose-then-re' refinement strategy.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 406,
+    "prompt_eval_count": 422,
+    "total_duration": 5436121748
+  }
+}

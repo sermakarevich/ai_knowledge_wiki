@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Structural Alternative:** Proposes a **hierarchical tree structure** built via recursive clustering and summarization. Instead of flat retrieval, it creates a multi-layered tree where leaf nodes are text chunks and upper nodes are summaries of clustered chunks.\n*   **Retrieval Method:** Uses **tree traversal** (pruning and selecting relevant nodes layer-by-layer) or a **collapsed tree** method (evaluating nodes collectively across all layers) to retrieve information at various levels of abstraction [raptor \u00a73 METHODS].\n*   **Benefit:** This structure allows the system to handle both higher-order thematic queries and detail-oriented questions by synthesizing information across different sections of the corpus [raptor \u00a75 CONCLUSION].\n\n**2. GraphRAG**\n*   **Structural Alternative:** Proposes a **graph-based RAG approach** using a **knowledge graph** where nodes represent key entities and edges represent relationships.\n*   **Hierarchical Structure:** It partitions the graph into a **hierarchy of communities** of closely related entities.\n*   **Iterative/Recursive Summarization:** It generates community-level summaries in a **bottom-up manner**, with higher-level summaries recursively incorporating lower-level summaries.\n*   **Retrieval Method:** Answers queries through **map-reduce processing** of these community summaries, enabling global sensemaking over the entire corpus rather than just local vector similarity [graphrag \u00a71 Introduction].\n\n**3. RAG Survey (General Techniques)**\n*   **Structural Alternative:** Describes **Structural Indexing** methods, including:\n    *   **Hierarchical index structure:** Arranging files in parent-child relationships with data summaries at each node to aid swift traversal [rag_survey",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a hierarchical tree structure built via recursive clustering and summarization.\",\n    \"RAPTOR creates a multi-layered tree where leaf nodes are text chunks.\",\n    \"RAPTOR creates a multi-layered tree where upper nodes are summaries of clustered chunks.\",\n    \"RAPTOR uses tree traversal to retrieve information.\",\n    \"RAPTOR uses a collapsed tree method to retrieve information.\",\n    \"RAPTOR's structure allows the system to handle higher-order thematic queries.\",\n    \"RAPTOR's structure allows the system to handle detail-oriented questions.\",\n    \"GraphRAG proposes a graph-based RAG approach using a knowledge graph.\",\n    \"In GraphRAG, nodes represent key entities.\",\n    \"In GraphRAG, edges represent relationships.\",\n    \"GraphRAG partitions the graph into a hierarchy of communities of closely related entities.\",\n    \"GraphRAG generates community-level summaries in a bottom-up manner.\",\n    \"GraphRAG's higher-level summaries recursively incorporate lower-level summaries.\",\n    \"GraphRAG answers queries through map-reduce processing of community summaries.\",\n    \"GraphRAG enables global sensemaking over the entire corpus.\",\n    \"The RAG Survey describes Structural Indexing methods.\",\n    \"The RAG Survey describes a hierarchical index structure.\",\n    \"The hierarchical index structure arranges files in parent-child relationships.\",\n    \"The hierarchical index structure includes data summaries at each node.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 309,
+    "prompt_eval_count": 422,
+    "total_duration": 28126842819
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address challenges related to multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**1. RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval**\n*   **Recursive Retrieval Structures & Long Contexts:** This paper introduces a method for \"recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up\" to integrate information across lengthy documents [raptor \u00a7Abstract]. It addresses the limitation of existing methods that retrieve only short contiguous chunks, which limits holistic understanding [raptor \u00a71 Introduction].\n*   **Multi-hop Reasoning:** The paper reports state-of-the-art results on question-answering tasks involving \"complex, multi-step reasoning,\" specifically noting a 20% absolute accuracy improvement on the QuALITY benchmark when coupled with GPT-4 [raptor \u00a7Abstract].\n\n**2. From Local to Global: A GraphRAG Approach to Query-Focused Summarization**\n*   **Global Summarization & Multi-document Reasoning:** This paper focuses on \"query-focused summarization\" and producing a \"global answer\" to queries by performing a final round of query-focused summarization over all community summaries [graphrag \u00a72.4 RAG evaluation criteria]. It is designed for \"global sensemaking\" questions, distinguishing itself from generic vector RAG systems [graphrag \u00a72.4 RAG evaluation criteria].\n*   **Multi-hop Context:** The references section includes citations to \"MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries\" and \"HotpotQA: A dataset for diverse, explainable multi-hop question answering,\" indicating the field's focus on these challenges [graphrag \u00a7References].\n\n**3. Retrieval-Augmented Generation for",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursively embedding, clustering, and summarizing chunks of text.\",\n    \"RAPTOR constructs a tree with differing levels of summarization from the bottom up.\",\n    \"RAPTOR integrates information across lengthy documents.\",\n    \"Existing methods retrieve only short contiguous chunks.\",\n    \"Retrieving only short contiguous chunks limits holistic understanding.\",\n    \"RAPTOR reports state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n    \"RAPTOR notes a 20% absolute accuracy improvement on the QuALITY benchmark when coupled with GPT-4.\",\n    \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' focuses on query-focused summarization.\",\n    \"The GraphRAG paper produces a global answer to queries by performing a final round of query-focused summarization over all community summaries.\",\n    \"The GraphRAG paper is designed for global sensemaking questions.\",\n    \"The GraphRAG paper distinguishes itself from generic vector RAG systems.\",\n    \"The references section of the GraphRAG paper includes citations to 'MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries'.\",\n    \"The references section of the GraphRAG paper includes citations to 'HotpotQA: A dataset for diverse, explainable multi-hop question answering'.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 302,
+    "prompt_eval_count": 422,
+    "total_duration": 2795175395
+  }
+}

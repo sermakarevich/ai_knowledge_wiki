@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents. The excerpts discuss the FEVER task setup, classification results, ablations (including BM25 vs. dense retrieval), and the null document mechanism, but they do not contain a specific percentage indicating how often the top retrieved document came from a gold article.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain a specific percentage indicating how often the top retrieved document came from a gold article.\",\n    \"The provided documents discuss the FEVER task setup.\",\n    \"The provided documents discuss classification results.\",\n    \"The provided documents discuss ablations.\",\n    \"The ablations discussed include a comparison between BM25 and dense retrieval.\",\n    \"The provided documents discuss the null document mechanism.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 101,
+    "prompt_eval_count": 98,
+    "total_duration": 1305150429
+  }
+}

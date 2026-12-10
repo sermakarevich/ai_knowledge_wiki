@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in CRAG (Passage B) in the following ways regarding the use of retrieved evidence:\n\n*   **RAG (Passage A):** The RAG model is trained **without supervision on retrieved evidence**. The text states that \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence\" because such signals are often unavailable in real-world applications [rag \u00a73.4 Fact Verification].\n*   **CRAG (Passage B):** The CRAG approach actively evaluates and filters retrieved evidence. It uses a **lightweight retrieval evaluator** to assess the quality and relevance of retrieved documents, triggering specific actions (Correct, Incorrect, Ambiguous) based on a quantified confidence degree [crag \u00a71 Introduction]. Furthermore, CRAG employs a **decompose-then-recompose algorithm** to eliminate redundant or non-essential contexts from the retrieved documents before using them for generation [crag \u00a71 Introduction].\n\nIn summary, RAG (in the context of FEVER) avoids using supervision signals from the retrieved evidence during training, whereas CRAG actively curates and refines the retrieved evidence to remove irrelevant information and improve generation quality.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies in CRAG.\",\n    \"The RAG model is trained without supervision on retrieved evidence.\",\n    \"The RAG approach does not use supervision on retrieved evidence because such signals are often unavailable in real-world applications.\",\n    \"The CRAG approach actively evaluates and filters retrieved evidence.\",\n    \"CRAG uses a lightweight retrieval evaluator to assess the quality and relevance of retrieved documents.\",\n    \"CRAG triggers specific actions based on a quantified confidence degree.\",\n    \"The specific actions triggered by CRAG are Correct, Incorrect, and Ambiguous.\",\n    \"CRAG employs a decompose-then-recompose algorithm.\",\n    \"The decompose-then-recompose algorithm eliminates redundant or non-essential contexts from retrieved documents.\",\n    \"CRAG uses the refined contexts for generation.\",\n    \"RAG in the context of FEVER avoids using supervision signals from retrieved evidence during training.\",\n    \"CRAG actively curates and refines retrieved evidence to remove irrelevant information.\",\n    \"CRAG refines retrieved evidence to improve generation quality.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 246,
+    "prompt_eval_count": 295,
+    "total_duration": 3521211846
+  }
+}

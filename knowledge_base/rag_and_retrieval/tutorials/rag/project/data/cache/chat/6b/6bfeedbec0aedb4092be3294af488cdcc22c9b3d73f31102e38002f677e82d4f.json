@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the survey excerpts in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision and Training:** The RAG approach explicitly states that it does **not** use supervision on retrieved evidence, mapping class labels directly to output tokens and training with claim-class pairs [rag \u00a74.4]. In contrast, the survey excerpts discuss strategies for integrating retrieval with generation, noting that the relevance, position, and number of retrieved documents significantly impact output quality, and that including irrelevant documents can unexpectedly increase accuracy [rag_survey \u00a7B].\n2.  **Handling of Evidence:** The RAG paper notes that directly tackling the sub-task of extracting sentences as evidence is not straightforward because FEVER uses a different Wikipedia dump, and they hope to address this in future work [rag \u00a74.4]. The survey excerpts, however, focus on the robustness of RAG to noise or contradictory information in the retrieved context, highlighting that \"misinformation can be worse than no information\" and emphasizing the need for specialized strategies to handle the integration of retrieved documents [rag_survey \u00a7B].\n3.  **Null Documents vs. Relevance:** The RAG paper experimented with a \"Null document\" mechanism to model cases where no useful information is retrieved but found it did not improve performance, suggesting the model learns to retrieve specific documents when retrieval is not beneficial [rag \u00a7F]. The survey excerpts discuss the analysis of which type of documents should be retrieved and their relevance to the prompt, finding that the inclusion of irrelevant documents can have counter-intuitive effects on accuracy [rag_survey \u00a7B].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach does not use supervision on retrieved evidence.\",\n    \"The RAG approach maps class labels directly to output tokens.\",\n    \"The RAG approach is trained with claim-class pairs.\",\n    \"The survey excerpts discuss strategies for integrating retrieval with generation.\",\n    \"The survey excerpts note that the relevance of retrieved documents impacts output quality.\",\n    \"The survey excerpts note that the position of retrieved documents impacts output quality.\",\n    \"The survey excerpts note that the number of retrieved documents impacts output quality.\",\n    \"The survey excerpts state that including irrelevant documents can unexpectedly increase accuracy.\",\n    \"The RAG paper notes that extracting sentences as evidence is not straightforward.\",\n    \"The RAG paper states that FEVER uses a different Wikipedia dump.\",\n    \"The RAG paper states that addressing evidence extraction is intended for future work.\",\n    \"The survey excerpts focus on the robustness of RAG to noise in retrieved context.\",\n    \"The survey excerpts focus on the robustness of RAG to contradictory information in retrieved context.\",\n    \"The survey excerpts highlight that misinformation can be worse than no information.\",\n    \"The survey excerpts emphasize the need for specialized strategies to handle the integration of retrieved documents.\",\n    \"The RAG paper experimented with a 'Null document' mechanism.\",\n    \"The 'Null document' mechanism was used to model cases where no useful information is retrieved.\",\n    \"The RAG paper found that the 'Null document' mechanism did not improve performance.\",\n    \"The RAG paper suggests the model learns to retrieve specific documents when retrieval is not beneficial.\",\n    \"The survey excerpts discuss the analysis of which type of documents should be retrieved.\",\n    \"The survey excerpts discuss the relevance of retrieved documents to the prompt.\",\n    \"The survey excerpts find that the inclusion of irrelevant documents can have counter-intuitive effects on accuracy.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 401,
+    "prompt_eval_count": 380,
+    "total_duration": 3501284285
+  }
+}

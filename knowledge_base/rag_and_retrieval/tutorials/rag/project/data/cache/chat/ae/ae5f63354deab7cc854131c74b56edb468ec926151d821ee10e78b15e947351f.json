@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] 7\n<!-- page 8 -->\nPublished as a conference paper at ICLR 2024\nTable 2: **QuALITY and QASPER Performance With + Without RAPTOR:** Performance comparison across the QuALITY and QASPER datasets of various retrieval methods (SBERT, BM25, DPR) with and without RAPTOR. UnifiedQA-3B is used as the language model. RAPTOR outperforms baselines of each respective retrieval method for both datasets.\n|**Model**|**Accuracy (QuALITY)**|**Answer F1 (QASPER)**|\n|---|---|---|\n|**SBERT with RAPTOR**|**56.6%**|**36.70%**|\n|SBERT without RAPTOR|54.9%|36.23%|\n|**BM25 with RAPTOR**|**52.1%**|**27.00%**|\n|BM25 without RAPTOR|49.9%|26.47%|\n|**DPR with RAPTOR**|**54.7%**|**32.23%**|\n|DPR without RAPTOR|53.1%|31.70%|\n\n[1] Emerging work has looked at benchmarking RAG systems [3] but not at the failures occurring during implementation. Software engineering research has investigated the use of RAG systems for code-related tasks [15]. However, the application of RAG systems is broader than software engineering tasks. This paper complements existing work by presenting challenges faced during the implementation of a RAG system with a focus on practitioners. Errors and failures that arise from RAG systems overlap with other information retrieval systems including 1) no metrics for query rewriting, 2) document re-ranking, and 3) effective content summarisation [19]. Our results confirm this The unique aspects are related to the semantic and generative nature of the use of large language models including evaluating factual accuracy [16].\n\n[2] ## _B. Evaluation Target_\nHistorically, RAG models assessments have centered on their execution in specific downstream tasks. These evaluations employ established metrics suitable to the tasks at hand. For instance, question answering evaluations might rely on EM and F1 scores [7], [45], [59], [72], whereas fact-checking tasks often hinge on Accuracy as the primary metric [4], [14], [42]. BLEU and ROUGE metrics are also commonly used to evaluate answer quality [26], [32], [52], [78]. Tools like RALLE, designed for the automatic evaluation of RAG applications, similarly base their assessments on these taskspecific metrics [160]. Despite this, there is a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.The main evaluation objectives include:\n_Retrieval Quality_ . Evaluating the retrieval quality is crucial for determining the effectiveness of the context sourced by the retriever component. Standard metrics from the domains\n\n[3] Compared with recent studies (Schick et al., 2023; Luo et al., 2023; Asai et al., 2024) that are the most relevant to our work, a main difference should be highlighted. These approaches target on exploiting retrieval as a useful tool to augment generation or whether retrieval is necessary, while this study particularly studies the scenarios where the retriever returns inaccurate results. To the best of our knowledge, this paper makes the first attempt to explore and design corrective strategies for RAG to improve its robustness of generation.\n\nClaims:\n- The provided context does not contain information about a '2026 Industry RAG Leaderboard'.\n- The assistant is not aware of a specific leaderboard named '2026 Industry RAG Leaderboard' in its own knowledge.\n- The assistant cannot make a comparison to a source it cannot verify exists.\n- The ICLR 2024 paper (RAPTOR) provides concrete retrieval accuracy figures in the provided corpus.\n- The RAPTOR paper uses UnifiedQA-3B as the generation model for its reported metrics.\n- The SBERT + RAPTOR configuration achieved 56.6% Accuracy on the QuALITY dataset.\n- The SBERT + RAPTOR configuration achieved 36.70% Answer F1 on the QASPER dataset.\n- The DPR + RAPTOR configuration achieved 54.7% Accuracy on the QuALITY dataset.\n- The DPR + RAPTOR configuration achieved 32.23% Answer F1 on the QASPER dataset.\n- The BM25 + RAPTOR configuration achieved 52.1% Accuracy on the QuALITY dataset.\n- The BM25 + RAPTOR configuration achieved 27.00% Answer F1 on the QASPER dataset.\n- The RAPTOR configurations represent modest gains over the same retrieval methods without RAPTOR.\n- SBERT alone scored 54.9% Accuracy on the QuALITY dataset.\n- SBERT alone scored 36.23% Answer F1 on the QASPER dataset.\n- Other sources in the corpus discuss evaluation methodology and failure modes rather than headline accuracy numbers.\n- One source notes that RAG evaluations historically rely on task-specific metrics such as EM/F1 for QA and Accuracy for fact-checking.\n- One source highlights a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.\n- Another source emphasizes that much prior work focuses on when retrieval is useful.\n- The study cited in another source targets scenarios where the retriever returns inaccurate results.\n- The study cited in another source proposes corrective strategies for inaccurate retrieval results.\n- A third source frames implementation challenges such as query rewriting metrics, re-ranking, and summarisation as overlapping with broader IR concerns.\n- The corpus reflects a period (2023\u20132024) in which RAG evaluation was still maturing.\n- During the 2023\u20132024 period, RAG evaluation was focused on standard QA metrics and the retrieval-augmented architecture itself.\n- During the 2023\u20132024 period, RAG evaluation was not focused on a single, consolidated industry leaderboard.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided context does not contain information about a '2026 Industry RAG Leaderboard'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The assistant is not aware of a specific leaderboard named '2026 Industry RAG Leaderboard' in its own knowledge.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The assistant cannot make a comparison to a source it cannot verify exists.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The ICLR 2024 paper (RAPTOR) provides concrete retrieval accuracy figures in the provided corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR paper uses UnifiedQA-3B as the generation model for its reported metrics.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The SBERT + RAPTOR configuration achieved 56.6% Accuracy on the QuALITY dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The SBERT + RAPTOR configuration achieved 36.70% Answer F1 on the QASPER dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR + RAPTOR configuration achieved 54.7% Accuracy on the QuALITY dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR + RAPTOR configuration achieved 32.23% Answer F1 on the QASPER dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The BM25 + RAPTOR configuration achieved 52.1% Accuracy on the QuALITY dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The BM25 + RAPTOR configuration achieved 27.00% Answer F1 on the QASPER dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR configurations represent modest gains over the same retrieval methods without RAPTOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"SBERT alone scored 54.9% Accuracy on the QuALITY dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"SBERT alone scored 36.23% Answer F1 on the QASPER dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Other sources in the corpus discuss evaluation methodology and failure modes rather than headline accuracy numbers.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One source notes that RAG evaluations historically rely on task-specific metrics such as EM/F1 for QA and Accuracy for fact-checking.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One source highlights a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Another source emphasizes that much prior work focuses on when retrieval is useful.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The study cited in another source targets scenarios where the retriever returns inaccurate results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The study cited in another source proposes corrective strategies for inaccurate retrieval results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A third source frames implementation challenges such as query rewriting metrics, re-ranking, and summarisation as overlapping with broader IR concerns.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The corpus reflects a period (2023\u20132024) in which RAG evaluation was still maturing.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"During the 2023\u20132024 period, RAG evaluation was focused on standard QA metrics and the retrieval-augmented architecture itself.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"During the 2023\u20132024 period, RAG evaluation was not focused on a single, consolidated industry leaderboard.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 964,
+    "prompt_eval_count": 1376,
+    "total_duration": 7235903713
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursively embedding, clustering, and summarizing chunks of text\" to construct a tree structure. It specifically targets \"holistic understanding of the overall document context\" and demonstrates state-of-the-art results on \"question-answering tasks that involve complex, multi-step reasoning\" [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > ABSTRACT].\n*   **Retrieval-Augmented Generation for Large Language Models: A Survey**: This survey discusses \"Recursive Retrieval\" as a technique that uses a \"structured index to process and retrieve data in a hierarchical manner,\" including summarizing sections before secondary retrieval. It also contrasts this with \"multi-hop retrieval\" designed for \"graph-structured data sources\" [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Recursive Retrieval_].\n*   **Lost in the Middle: How Language Models Use Long Contexts**: This study investigates how LLMs utilize \"long input contexts,\" revealing a U-shaped performance curve where accuracy degrades when relevant information is in the middle. It evaluates models on \"multi-document question answering\" and notes that increased context length often reduces accuracy due to the models' inability to robustly access mid-context information [lost_in_the_middle \u00a7summary/L1] [lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts**].\n*   **From Local to Global: A GraphRAG Approach to Query-Focused Summarization**: This paper evaluates \"global search approaches\" and \"source text summarization\" against conventional vector RAG.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies three of the four key papers mentioned in the reference (RAPTOR, Lost in the Middle, and From Local to Global) but includes an extra paper (RAG Survey) not listed in the reference, making it partially correct but not perfectly aligned with the specific set of papers requested.\"\n}",
+  "usage": {
+    "eval_count": 81,
+    "prompt_eval_count": 636,
+    "total_duration": 2069057421
+  }
+}

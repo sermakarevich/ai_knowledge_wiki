@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] To address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106].\n\n[1] ## 2 RELATED WORK\n**Why Retrieval?** Recent advances in hardware and algorithms have indeed expanded the context lengths that models can handle, leading to questions about the need for retrieval systems (Dai et al., 2019; Dao et al., 2022; Liu et al., 2023). However, as Liu et al. (2023) and Sun et al. (2021) have noted, models tend to underutilize long-range context and see diminishing performance as context length increases, especially when pertinent information is embedded within a lengthy context. Moreover, practically, use of long contexts is expensive and slow. This suggests that selecting the most relevant information for knowledge-intensive tasks is still crucial.\n\n[2] ## _B. Recursive Retrieval_\nRecursive retrieval is often used in information retrieval and NLP to improve the depth and relevance of search results. The process involves iteratively refining search queries based on the results obtained from previous searches. Recursive Retrieval aims to enhance the search experience by gradually converging on the most pertinent information through a feedback loop. IRCoT [61] uses chain-of-thought to guide the retrieval process and refines the CoT with the obtained retrieval results. ToC [57] creates a clarification tree that systematically optimizes the ambiguous parts in the Query. It can be particularly useful in complex search scenarios where the user's needs are not entirely clear from the outset or where the information sought is highly specialized or nuanced. The recursive nature of the process allows for continuous learning and adaptation to the user's requirements, often resulting in improved satisfaction with the search outcomes.\n\n[3] # RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval\n<!-- page 1 -->\nPublished as a conference paper at ICLR 2024\n\n[4] While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nClaims:\n- RAPTOR stands for Recursive Abstractive Processing for Tree-Organized Retrieval.\n- RAPTOR was published at ICLR 2024.\n- RAPTOR is a paper on recursive retrieval structures.\n- Recursive retrieval is described as a hierarchical process.\n- In recursive retrieval, documents are summarized section-by-section.\n- In recursive retrieval, a secondary retrieval is performed within the document to refine results.\n- IRCoT uses chain-of-thought to guide the retrieval process.\n- IRCoT uses chain-of-thought to refine the retrieval process.\n- ToC builds a clarification tree.\n- ToC systematically optimizes ambiguous parts of a query.\n- Multi-hop retrieval is designed to delve deeper into graph-structured data sources.\n- Multi-hop retrieval extracts interconnected information.\n- Multi-hop retrieval is used alongside recursive retrieval to handle complex, multi-step queries.\n- Source [3] studies multi-document question answering.\n- Source [3] studies key-value retrieval.\n- Current language models perform significantly worse when relevant information is embedded in the middle of a long context.\n- Current language models perform better when relevant information is at the beginning or end of a context.\n- Hardware and algorithmic advances have expanded the context lengths models can accept.\n- Dai et al., 2019 is cited regarding context length advances.\n- Dao et al., 2022 is cited regarding context length advances.\n- Models tend to underutilize long-range context.\n- Model performance exhibits diminishing returns as context length grows.\n- Model performance is particularly affected when pertinent information is buried within a lengthy context.\n- Performance degrades significantly with the position of relevant information.\n- Position-based performance degradation motivates retrieval-based approaches over feeding ever-longer contexts to the model.\n- Using long contexts is expensive.\n- Using long contexts is slow.\n- Targeted retrieval of the most relevant information is essential for knowledge-intensive tasks.\n- RAPTOR, IRCoT, and ToC are the most directly relevant papers addressing recursive/multi-hop retrieval structures in the corpus.\n- Long-context limitation analyses in sources [2] and [3] motivate the necessity of retrieval strategies.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"RAPTOR stands for Recursive Abstractive Processing for Tree-Organized Retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR was published at ICLR 2024.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR is a paper on recursive retrieval structures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval is described as a hierarchical process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In recursive retrieval, documents are summarized section-by-section.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In recursive retrieval, a secondary retrieval is performed within the document to refine results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"IRCoT uses chain-of-thought to refine the retrieval process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ToC builds a clarification tree.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ToC systematically optimizes ambiguous parts of a query.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Multi-hop retrieval is designed to delve deeper into graph-structured data sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Multi-hop retrieval extracts interconnected information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Multi-hop retrieval is used alongside recursive retrieval to handle complex, multi-step queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Source [3] studies multi-document question answering.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Source [3] studies key-value retrieval.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Current language models perform significantly worse when relevant information is embedded in the middle of a long context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Current language models perform better when relevant information is at the beginning or end of a context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Hardware and algorithmic advances have expanded the context lengths models can accept.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Dai et al., 2019 is cited regarding context length advances.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Dao et al., 2022 is cited regarding context length advances.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Models tend to underutilize long-range context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Model performance exhibits diminishing returns as context length grows.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Model performance is particularly affected when pertinent information is buried within a lengthy context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Performance degrades significantly with the position of relevant information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Position-based performance degradation motivates retrieval-based approaches over feeding ever-longer contexts to the model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Using long contexts is expensive.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Using long contexts is slow.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Targeted retrieval of the most relevant information is essential for knowledge-intensive tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR, IRCoT, and ToC are the most directly relevant papers addressing recursive/multi-hop retrieval structures in the corpus.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Long-context limitation analyses in sources [2] and [3] motivate the necessity of retrieval strategies.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 959,
+    "prompt_eval_count": 1163,
+    "total_duration": 7245112541
+  }
+}

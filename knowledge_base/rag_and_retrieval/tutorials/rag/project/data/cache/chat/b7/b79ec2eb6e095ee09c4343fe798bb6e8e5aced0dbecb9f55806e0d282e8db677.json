@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: The three papers differ in their external knowledge sources as follows:\n\n**RAG (Lewis et al., 2020)** retrieves from a **static document index** of raw text. The paper emphasizes that \"a key feature of our memory is that it is comprised of raw text rather distributed representations,\" which makes it \"human-readable\" and \"human-writable, enabling us to dynamically update the model's memory by editing the document index\" [rag \u00a75 Related Work]. The retrieval is end-to-end learned over this fixed corpus.\n\n**CRAG** also begins with a **static, limited corpus** of knowledge documents (C = {d\u2081, \u2026, d_N}) [crag \u00a73 Task Formulation], but distinguishes itself by integrating **large-scale web searches** as a corrective extension when the corpus retrieval is judged inaccurate. The paper notes that \"retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches \u2026 are integrated as a strategic extension of RAG,\" with inputs \"rewritten into queries composed of keywords by ChatGPT\" [crag \u00a74.5 Web Search].\n\n**Lost in the Middle** uses **web-style \"search results\"** as its knowledge source, where the input context contains multiple documents (some relevant, some distractors) presented as if they were search results [lost_in_the_middle \u00a72.1 Experimental Setup]. The task prompt explicitly instructs the model to use \"only the provided search results (some of which might be irrelevant)\" [lost_in_the_middle \u00a72.1 Experimental Setup].\n\nIn summary, RAG relies solely on a fixed raw-text document index; CRAG augments a static corpus with live web search as a corrective fallback; and Lost in the Middle evaluates models against a set of pre-assembled search-result-style documents (including distractors) without any corrective retrieval mechanism.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer discusses specific papers (RAG, CRAG, Lost in the Middle) that are not mentioned in the reference answer, which cites different arXiv IDs (e.g., 2004.04906, 2401.18059), indicating the model failed to address the specific set of papers implied by the reference.\"\n}",
+  "usage": {
+    "eval_count": 97,
+    "prompt_eval_count": 650,
+    "total_duration": 1568221370
+  }
+}

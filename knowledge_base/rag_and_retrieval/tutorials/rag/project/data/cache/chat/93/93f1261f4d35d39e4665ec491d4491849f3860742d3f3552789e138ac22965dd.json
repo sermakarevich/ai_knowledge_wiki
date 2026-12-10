@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [ragas] With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ .\n\nClaims:\n- Ragas allows users to avoid relying on ground truth human annotations.\n- Ragas is used for evaluating RAG architectures.\n- This information is sourced from the provided excerpt.\n- The specific source is cited as ragas \u00a7A Examples from WikiEval.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Ragas allows users to avoid relying on ground truth human annotations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas is used for evaluating RAG architectures.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"This information is sourced from the provided excerpt.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific source is cited as ragas \u00a7A Examples from WikiEval.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 132,
+    "prompt_eval_count": 137,
+    "total_duration": 1346310672
+  }
+}

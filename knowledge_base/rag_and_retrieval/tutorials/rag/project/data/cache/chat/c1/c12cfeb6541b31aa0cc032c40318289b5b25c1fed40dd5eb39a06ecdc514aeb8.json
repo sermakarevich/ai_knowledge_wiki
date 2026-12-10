@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe HyDE paper describes the documents produced by its generative model as **hypothetical, synthetic intermediates** rather than final retrieval results. Specifically, these generated documents serve as a proxy to locate the \"most similar **real** documents\" in the corpus. The retrieval mechanism relies on **document-document similarity** (encoded through inner-product during contrastive training) rather than directly computing query-document similarity. The paper frames this as a factorization where \"the query-document similarity score is no longer explicitly modeled nor computed,\" and the retrieval task is instead cast into two sub-tasks: an NLG task (generating the hypothetical document) and an NLU task (retrieving the most similar real document). Importantly, HyDE operates entirely unsupervised\u2014neither the generative model nor the contrastive encoder is trained for this purpose\u2014and the generated documents function as a bridge between a user's query and the actual corpus, enabling retrieval without relevance labels.\n\nRegarding the contrast with the \"Lost in the Middle\" paper, the available information does not identify or describe a specific error type called \"temporal mismatch\" in that paper's retrieval corpus. The material at hand discusses the key-value retrieval task (using 128-bit UUIDs), the multi-document question answering task, and the finding that extended-context models are not necessarily better than their non-extended counterparts at utilizing input context. However, no reference to a \"temporal mismatch\" error is present in the information available here, so a direct contrast between HyDE's synthetic-document approach and that particular error type cannot be drawn from the sources provided.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes documents produced by its generative model as hypothetical, synthetic intermediates.\",\n    \"The HyDE paper states that generated documents are not final retrieval results.\",\n    \"In HyDE, generated documents serve as a proxy to locate the most similar real documents in the corpus.\",\n    \"The HyDE retrieval mechanism relies on document-document similarity.\",\n    \"HyDE encodes document-document similarity through inner-product during contrastive training.\",\n    \"HyDE does not directly compute query-document similarity for retrieval.\",\n    \"The HyDE paper frames the method as a factorization where the query-document similarity score is not explicitly modeled or computed.\",\n    \"HyDE casts the retrieval task into two sub-tasks: an NLG task and an NLU task.\",\n    \"The NLG sub-task in HyDE involves generating the hypothetical document.\",\n    \"The NLU sub-task in HyDE involves retrieving the most similar real document.\",\n    \"HyDE operates entirely unsupervised.\",\n    \"The generative model in HyDE is not trained for the specific retrieval purpose.\",\n    \"The contrastive encoder in HyDE is not trained for the specific retrieval purpose.\",\n    \"In HyDE, generated documents function as a bridge between a user's query and the actual corpus.\",\n    \"HyDE enables retrieval without relevance labels.\",\n    \"The available information does not identify a specific error type called 'temporal mismatch' in the 'Lost in the Middle' paper.\",\n    \"The available information does not describe a 'temporal mismatch' error in the 'Lost in the Middle' paper's retrieval corpus.\",\n    \"The 'Lost in the Middle' material discusses a key-value retrieval task using 128-bit UUIDs.\",\n    \"The 'Lost in the Middle' material discusses a multi-document question answering task.\",\n    \"The 'Lost in the Middle' material finds that extended-context models are not necessarily better than non-extended counterparts at utilizing input context.\",\n    \"No reference to a 'temporal mismatch' error is present in the provided information about the 'Lost in the Middle' paper.\",\n    \"A direct contrast between HyDE's synthetic-document approach and the 'temporal mismatch' error type cannot be drawn from the provided sources.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 486,
+    "prompt_eval_count": 364,
+    "total_duration": 11626304809
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization**\n\n**Darren Edge**<sup>**1\u2020**</sup> **Ha Trinh**<sup>**1\u2020**</sup> **Newman Cheng**<sup>**2**</sup> **Joshua Bradley**<sup>**2**</sup> **Alex Chao**<sup>**3**</sup> \n\n**Apurva Mody**<sup>**3**</sup> **Steven Truitt**<sup>**2**</sup> **Dasha Metropolitansky**<sup>**1**</sup> **Robert Osazuwa Ness**<sup>**1**</sup> \n\n**Jonathan Larson**<sup>**1**</sup> \n\n1Microsoft Research \n\n2Microsoft Strategic Missions and Technologies \n\n3Microsoft Office of the CTO \n\n_{_ `daedge,trinhha,newmancheng,joshbradley,achao,moapurva, steventruitt,dasham,robertness,jolarso` _}_ `@microsoft.com` \n\n\u2020These authors contributed equally to this work \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents the title and author affiliations for the paper \"From Local to Global: A GraphRAG Approach to Query-Focused Summarization.\" It identifies the research team from Microsoft Research, Microsoft Strategic Missions and Technologies, and the Microsoft Office of the CTO who developed the GraphRAG method.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 597,
+    "total_duration": 1065316959
+  }
+}

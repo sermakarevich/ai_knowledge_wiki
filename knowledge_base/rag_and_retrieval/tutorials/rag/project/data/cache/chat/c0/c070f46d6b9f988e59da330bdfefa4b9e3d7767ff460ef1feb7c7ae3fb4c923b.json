@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**Role of the Contrastive Encoder in HyDE**\n\nAccording to the HyDE paper, the contrastive encoder is one of the two core components that \"make up the backbone of HyDE,\" alongside the generative LLM. The paper studies the effect of changing both components' realizations, specifically considering smaller language models and fine-tuned encoders. In their analysis on TREC DL19/20, they note that larger models bring larger improvements to the unsupervised Contriever (a contrastive encoder), suggesting the encoder's scale and quality significantly affect retrieval performance [1].\n\n**The 2020 Paper by Izacard and Grave**\n\nThe specific 2020 paper by Gautier Izacard and Edouard Grave that you are asking about is **not present** in the provided context. The only reference to Izacard in the available sources is to \"Izacard et al., 2022\" for the **Atlas** system, which fine-tunes an encoder-decoder model in conjunction with the retriever [3]. The DPR paper's full reference list is not included in the context provided, so I cannot confirm or identify the specific 2020 Izacard and Grave paper you are referring to.\n\nIf you could provide additional context or clarify which aspect of their 2020 work you're interested in (e.g., dense retrieval, contrastive learning, or generative augmentation), I would be happy to help further. Based on general knowledge, a well-known 2020 paper by Izacard and Grave is *\"Unsupervised Dense Information Retrieval with Contrastive Learning\"* (later known as Contriever), though I cannot verify from the given context that this is the exact reference cited in the DPR paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The contrastive encoder is one of the two core components of HyDE.\",\n    \"The generative LLM is one of the two core components of HyDE.\",\n    \"The HyDE paper studies the effect of changing the realizations of its core components.\",\n    \"The HyDE paper considers smaller language models in its analysis.\",\n    \"The HyDE paper considers fine-tuned encoders in its analysis.\",\n    \"The HyDE paper includes an analysis on TREC DL19/20.\",\n    \"Larger models bring larger improvements to the unsupervised Contriever.\",\n    \"Contriever is a contrastive encoder.\",\n    \"The scale and quality of the encoder significantly affect retrieval performance.\",\n    \"The specific 2020 paper by Gautier Izacard and Edouard Grave is not present in the provided context.\",\n    \"The only reference to Izacard in the available sources is to 'Izacard et al., 2022'.\",\n    \"The 2022 paper by Izacard et al. describes the Atlas system.\",\n    \"The Atlas system fine-tunes an encoder-decoder model in conjunction with the retriever.\",\n    \"The full reference list of the DPR paper is not included in the provided context.\",\n    \"A well-known 2020 paper by Izacard and Grave is titled 'Unsupervised Dense Information Retrieval with Contrastive Learning'.\",\n    \"The paper 'Unsupervised Dense Information Retrieval with Contrastive Learning' is later known as Contriever.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 349,
+    "prompt_eval_count": 409,
+    "total_duration": 9055806162
+  }
+}

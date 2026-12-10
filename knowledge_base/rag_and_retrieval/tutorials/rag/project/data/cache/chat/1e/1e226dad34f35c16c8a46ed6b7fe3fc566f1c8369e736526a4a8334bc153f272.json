@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: The provided material does not contain any information about Perplexity AI's proprietary algorithms or internal data pipelines for ranking search results. The paper discusses a web search component within the CRAG (Corrective Retrieval Augmented Generation) framework, but it does not identify or describe the internal workings of any specific commercial product by name.\n\nWhat the paper does describe regarding its web search approach is the following:\n\n- **Query rewriting:** Inputs are rewritten into keyword-based queries using ChatGPT to mimic typical search engine usage.\n- **Search API usage:** A \"public and accessible commercial web search API\" is used to generate a series of URL links for each query. The specific provider of this API is not named in the text.\n- **Source preference:** To mitigate biases or unreliable information that large-scale web searches might introduce, the system prefers authoritative and regulated web pages such as Wikipedia.\n- **Knowledge refinement:** The system navigates the returned web pages, transcribes their content, and applies the same knowledge refinement method described in an earlier section (Section 4.4) to extract relevant external knowledge.\n\nThe paper frames this web search integration as a \"strategic extension of RAG,\" motivated by the observation that retrieval from static, limited corpora can only return sub-optimal documents in terms of scope and diversity. The system is designed to recognize when its existing knowledge corpus is insufficient and to seek complementary external knowledge rather than fabricating answers (hallucination).\n\nHowever, no details about Perplexity AI's proprietary ranking algorithms, internal data pipelines, or any comparison between such a product's methods and the open-source CRAG approach are present in the provided material.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the provided text does not contain information about Perplexity AI's proprietary algorithms or data pipelines. It explicitly states that the question is not answerable from the documents and avoids hallucinating specific details about the commercial product, instead summarizing what the text *does* say about the CRAG framework's web search component.\"\n}",
+  "usage": {
+    "eval_count": 87,
+    "prompt_eval_count": 449,
+    "total_duration": 1434343965
+  }
+}

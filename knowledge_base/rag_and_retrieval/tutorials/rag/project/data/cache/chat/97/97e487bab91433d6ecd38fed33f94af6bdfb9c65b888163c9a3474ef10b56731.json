@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the retrieval accuracy metrics reported in the 2023-2024 papers within this corpus compare to the top-performing systems on the 2026 Industry RAG Leaderboard?\nModel's answer: The 2023\u20132024 papers in this corpus report retrieval-related metrics in the following ways:\n\n- **The 2024 CRAG paper (2401.15884)** evaluates retrieval performance by deliberately degrading retrieval quality (removing accurate retrieval results at random) and measuring how generation accuracy changes on the PopQA dataset. It finds that both Self-RAG and Self-CRAG see generation performance drop as retrieval quality drops, but Self-CRAG degrades more gradually, indicating greater robustness to retrieval failures.\n\n- **The 2023 RAG survey (2312.10997)** catalogs a range of metrics applicable to evaluating RAG systems, including Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L, mapped across evaluation aspects such as Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness. It also notes that these are traditional measures and that no mature, standardized approach yet exists for quantifying RAG evaluation aspects.\n\n- **The original RAG paper (2005.11401)** reports concrete retrieval accuracy figures (e.g., 70% and 68% correct answers with matched indices, dropping to 12% and 4% with mismatched indices) and compares differentiable dense retrieval against BM25, finding that learned retrieval improves results on most tasks.\n\nHowever, **no information about a \"2026 Industry RAG Leaderboard\" is available in the materials provided.** Without data on the specific systems, scores, or benchmark configurations reported on that leaderboard, a direct numerical comparison to the top-performing systems listed there cannot be made. If you can supply the relevant leaderboard figures or a description of the systems ranked there, I would be happy to draw a more precise comparison.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the '2026 Industry RAG Leaderboard' is not present in the provided corpus and explicitly states that a direct comparison cannot be made without that data, rather than hallucinating metrics or making up a comparison.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 531,
+    "total_duration": 1490996559
+  }
+}

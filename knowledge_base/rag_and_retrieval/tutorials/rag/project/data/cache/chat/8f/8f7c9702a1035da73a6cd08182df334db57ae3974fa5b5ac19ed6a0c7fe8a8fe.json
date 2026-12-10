@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [seven_failure_points] the embedding are then indexed in a database. Software engineers face design decisions around how best to chunk the document and how large a chunk should be. If chunks are too small certain questions cannot be answered, if the chunks are too long then the answers include generated noise.\n\nDifferent types of documents require different chunking and processing stages. For example, video content requires a transcription pipeline to extract the audio and convert to text prior to encoding (see subsection 4.2. The choice of which embedding to use also matters as changing the embedding strategy requires re-indexing all chunks. An embedding should be chosen based on the ability to semantically retrieve correct responses. This process depends on the size of the chunks, the types of questions expected, the structure of the content and the application domain.\n\n3.2 Query Process\n\nThe Query process takes place at run time. A question expressed as natural language \n\n[1] [seven_failure_points] the use of large language models including evaluating factual accuracy [16].\n\n3 RETRIEVAL AUGMENTED GENERATION\n\nWith the explosion in popularity of large language model services such as ChatGPT2 , Claude3 , and Bard4 , people have explored their use as a question and answering systems. While the performance is impressive [16] there are two fundamental challenges: 1) hallucinations - where the LLM produces a response that looks right\n\n1https://github.com/openai/evals\n\n2https://chat.openai.com/\n\n3https://claude.ai/\n\n4https://bard.google.com/\n\n3.1 Index Process\n\nIn a RAG system, the retrieval system works using embeddings that provide a compressed semantic representation of the document. An embedding is expressed as a vector of numbers. During the Index process each document is split into smaller chunks that are converted into an embedding using an embedding model. The original chunk and the embedding are then indexed in a database. Software engineers face design decisions around how best to chunk the document and how large a chunk should be. If chunks are \n\n[2] [seven_failure_points] An example question such as \u201cWhat are the key points covered in documents A, B and C?\u201d A better approach is to ask these questions separately.\n\n6 LESSONS AND FUTURE RESEARCH DIRECTIONS\n\nThe lessons learned from the three case studies are shown in Table 2. We present our findings for the research question: What are the key considerations when engineering a RAG system? Based on our takeaways we identified multiple potential research areas linked to RAG as follows:\n\n6.1 Chunking and Embeddings\n\nChunking documents sounds trivial. However, the quality of chunking affects the retrieval process in many ways and in particular on the embeddings of the chunk then affects the similarity and matching of chunks to user queries. There are two ways of chunking: heuristics based (using punctuation, end of paragraph, etc.), and semantic chunking (using the semantics in the text to inform start-end of a chunk). Further research should explore the tradeoffs between \n\n[3] [seven_failure_points] size)|Chunker, Rewriter, Re-triever, Reader|What are the key points covered inthispaper?|\n|AI Tutor*|Education|Videos, HTML,PDF|38|Chunker, Rewriter,Retriever, Reader|What were the topics covered inweek 6?|\n|BioASQ|Biomedical|Scientific PDFs|4017|Chunker,Retriever,Reader|Define pseudotumor cerebri. Howis it treated?|\n\nTable 1: A summary of the RAG case studies presented in this paper. Case studies marked with a * are running systems currently\n\nin use.\n\nOpenEvals technique implemented by OpenAI6 . From the generated questions we manually inspected 40 issues and all issues that the OpenEvals flagged as inaccurate. We found that the automated evaluation was more pessimistic than a human rater for this domain. However, one threat to validity with this finding is that BioASQ is a domain specific dataset and the reviewers were not experts i.e. the large language model may know more than a non-expert.\n\n5 FAILURE POINTS OF RAG SYSTEMS\n\nFrom the case studies we identified a set of failure points presented below. The following section addresses the research question What are the failure points \n\n[4] [colbertv2] x -axis varies only within a relatively narrow range. For instance, the axis ranges from 38.50 through 39.75 for MS MARCO, and all but two of the cheapest settings score above 39.00. Similarly, the y -axis varies between approximately 50 milliseconds per query up to 250 milliseconds (mostly under 150 milliseconds) using our relatively simple Python-based implementation.\n\nDigging deeper, we see that the best quality in these metrics can be achieved or approached closely with around 100 milliseconds of latency across all three datasets, despite their various sizes and characteristics, and that 2-bit indexing reliably outperforms 1-bit indexing but the loss from more aggressive compression is small.\n\nD LoTTE\n\nDomain coverage Table 9 presents the full distribution of communities in the LoTTE dev dataset.\n\n8These settings are selected based on preliminary exploration of these parameters, which indicated that performance for larger probe values tends to require scoring a larger number of candidates.\n\n\nWritingRecreationScienceTechnologyLifestylePooled0 200 400 \n\nClaims:\n- The information is based on provided excerpts.\n- If chunks are too small, certain questions cannot be answered.\n- If chunks are too long, the answers include generated noise.\n- This information is cited from seven_failure_points \u00a73.1.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The information is based on provided excerpts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"If chunks are too small, certain questions cannot be answered.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"If chunks are too long, the answers include generated noise.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This information is cited from seven_failure_points \u00a73.1.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 130,
+    "prompt_eval_count": 1246,
+    "total_duration": 1768900129
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**Role of the contrastive encoder in HyDE:**\n\nThe HyDE paper describes the contrastive encoder as performing the second step of its two-stage pipeline. Specifically, it is an \"unsupervised contrastive encoder\" that encodes the hypothetical (generated) document into an embedding vector. The paper states: \"we expect the encoder's dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding.\" The resulting vector is then used to search against pre-computed corpus embeddings, and \"the retrieval leverages document-document similarity encoded in the inner-product during contrastive training.\" Importantly, the paper emphasizes that \"No model is trained in HyDE: both the generative model and the contrastive encoder remain intact.\" [hyde \u00a71 Introduction]\n\n**Regarding the 2020 Izacard/Grave paper in the Dense Passage Retrieval references:**\n\nI cannot answer this part from the provided documents. The excerpts include the HyDE paper's reference list (which cites a 2021 Izacard et al. paper, \"Towards unsupervised dense information retrieval with contrastive learning\") and the ColBERTv2 paper's reference list (which cites a 2020 Izacard et al. paper, \"A memory efficient baseline for open domain question answering\"). However, the actual reference list *of* the Dense Passage Retrieval paper (Karpukhin et al., 2020) is not included in the provided excerpts, so I cannot confirm which specific 2020 Izacard/Grave paper appears there as related work on leveraging passage retrieval with generative models.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as performing the second step of its two-stage pipeline.\",\n    \"The contrastive encoder in HyDE is an unsupervised contrastive encoder.\",\n    \"The contrastive encoder encodes the hypothetical generated document into an embedding vector.\",\n    \"The HyDE paper states that the encoder's dense bottleneck serves as a lossy compressor.\",\n    \"The HyDE paper states that extra hallucinated details are filtered out from the embedding.\",\n    \"The resulting embedding vector is used to search against pre-computed corpus embeddings.\",\n    \"The HyDE paper states that retrieval leverages document-document similarity encoded in the inner-product during contrastive training.\",\n    \"The HyDE paper emphasizes that no model is trained in HyDE.\",\n    \"The HyDE paper states that both the generative model and the contrastive encoder remain intact.\",\n    \"The provided documents include the HyDE paper's reference list.\",\n    \"The HyDE paper's reference list cites a 2021 Izacard et al. paper titled 'Towards unsupervised dense information retrieval with contrastive learning'.\",\n    \"The provided documents include the ColBERTv2 paper's reference list.\",\n    \"The ColBERTv2 paper's reference list cites a 2020 Izacard et al. paper titled 'A memory efficient baseline for open domain question answering'.\",\n    \"The provided excerpts do not include the reference list of the Dense Passage Retrieval paper by Karpukhin et al., 2020.\",\n    \"The provided excerpts do not allow confirmation of which specific 2020 Izacard/Grave paper appears in the Dense Passage Retrieval paper's references.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 375,
+    "prompt_eval_count": 384,
+    "total_duration": 3200190997
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: According to the paper, what are the two specific consequences of choosing chunk sizes that are too small or too long in the Index process?\n\nPassage:\n to \n\n\n\n<!-- page 5 -->\nSeven Failure Points When Engineering a Retrieval Augmented Generation System \n\nCAIN 2024, April 2024, Lisbon, Portugal \n\n|**FP**|**Lesson**|**Description**|**Case Studie**s|\n|---|---|---|---|\n|FP4|Larger context get better results (Context refers to a<br>particular setting or situation in which the content<br>occurs)|A larger context enabled more accurate responses<br>(8K vs 4K). Contrary to prior work with GPT-3.5 [13]|AI Tutor|\n|FP1|Semantic caching drives cost and latency down|RAG systems struggle with concurrent users due to<br>rate limits and the cost of LLMs. Prepopulate the<br>semantic cache with frequently asked questions [1].|AI Tutor|\n|FP5-7|Jailbreaks bypass the RAG system and hit the safety<br>training.|Research suggests fine-tuning LLMs reverses safety<br>training [11], test all fine-tuned LLMs for RAG sys-<br>tem.|AI Tutor|\n|FP2, FP4|Adding meta-data improves retrieval.|Adding the file name and chunk number into the<br>retrieved context helped the reader extract the re-<br>quired information. Useful for chat dialogue.|AI Tutor|\n|FP2, FP4-7|Open source embedding models perform better for<br>small text.|Opensource sentence embedding models performed<br>as well as closed source alternatives on small text.|BioASQ, AI Tutor|\n|FP2-7|RAG systems require continuous calibration.|RAG systems receive unknown input at runtime<br>requiring constant monitoring.|AI Tutor, BioASQ|\n|FP1, FP2|Implement a RAG pipeline for configuration.|A RAG system requires calibrating chunk size,<br>embedding strategy, chunking strategy, retrieval<br>strategy, consolidation strategy, context size, and<br>prompts.|Cognitive Reviewer,<br>AI Tutor, BioASQ|\n|FP2, FP4|RAG pipelines created by assembling bespoke solu-<br>tions are suboptima.|End-to-end training enhances domain adaptation<br>in RAG systems [18].|BioASQ, AI Tutor|\n|FP2-7|Testing performance characteristics are only possi-<br>ble at runtime.|Offline evaluation techniques such as G-Evals [14]<br>look promising but are premised on having access<br>to labelledquestion and answerpairs.|Cognitive Reviewer,<br>AI Tutor|\n\n\n\n**Table 2: The lessons learned from the three case studies with key takeaways for future RAG implementations** \n\nsort out the security/privacy (who can access what). Furthermore, as the foundation model itself evolves or you get new data to add to the model, you will need to run finetuning again. On the other side, RAG systems seem to offer a pragmatic solution allowing you to chunk your data as needed and only use relevant chunks into the context to ask the LLM to generate an answer from the included context. This facilitates continuously updating the knowledge with new documents and also gives the control over what chunks the user is able to access. However, optimal strategies for chunk embedding, retrieval, and contextual fusion remain active research. Further work should systematically compare finetuning and RAG paradigms across factors including accuracy, latency, operating costs, and robustness. \n\n## **6.3 Testing and Monitoring RAG systems** \n\nSoftware engineering best practices are still emerging for RAG systems. Software testing and test case generation are one of the areas for refinement. RAG systems require questions and answers that are application specific often unavailable when indexing unstructured documents. Emerging work has considered using LLMs for generating questions from multiple documents [4\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 930,
+    "total_duration": 884037860
+  }
+}

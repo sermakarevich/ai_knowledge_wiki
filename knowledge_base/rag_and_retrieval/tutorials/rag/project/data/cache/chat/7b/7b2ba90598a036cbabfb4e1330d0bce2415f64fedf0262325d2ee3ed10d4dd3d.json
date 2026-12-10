@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents. None of the excerpts mention \"Perplexity AI,\" its proprietary algorithms, or its internal data pipelines. The provided papers discuss open-source/academic approaches to retrieval-augmented generation (e.g., dense passage retrieval [dpr], corrective RAG with a T5-large-based evaluator [crag], ColBERTv2 late interaction [colbertv2], and general RAG engineering failure points [seven_failure_points]), but they do not describe or compare against any commercial product's proprietary ranking systems.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not mention Perplexity AI.\",\n    \"The provided documents do not mention Perplexity AI's proprietary algorithms.\",\n    \"The provided documents do not mention Perplexity AI's internal data pipelines.\",\n    \"The provided papers discuss open-source approaches to retrieval-augmented generation.\",\n    \"The provided papers discuss academic approaches to retrieval-augmented generation.\",\n    \"The provided papers discuss dense passage retrieval (dpr).\",\n    \"The provided papers discuss corrective RAG with a T5-large-based evaluator (crag).\",\n    \"The provided papers discuss ColBERTv2 late interaction (colbertv2).\",\n    \"The provided papers discuss general RAG engineering failure points (seven_failure_points).\",\n    \"The provided papers do not describe any commercial product's proprietary ranking systems.\",\n    \"The provided papers do not compare against any commercial product's proprietary ranking systems.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 206,
+    "prompt_eval_count": 148,
+    "total_duration": 2124019654
+  }
+}

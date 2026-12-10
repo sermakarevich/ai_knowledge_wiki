@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, a direct comparison between CRAG's computational overhead and RAPTOR's retrieval strategies cannot be made, as RAPTOR is not mentioned anywhere in the supplied text. The context only discusses CRAG's overhead relative to standard RAG, Self-RAG, and Self-CRAG. Specifically, Table 6 shows that CRAG adds only 0.7 TFLOPs per token (27.2 vs. 26.5) and 0.149 seconds of execution time (0.512s vs. 0.363s) over standard RAG, which the authors characterize as \"modest computational overhead\" that validates the mechanism's \"lightweight nature.\" Self-CRAG's upper bound (80.2 TFLOPs) is notably lower than Self-RAG's (132.4 TFLOPs) because only three passages are provided as input.\n\nRegarding",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"A direct comparison between CRAG's computational overhead and RAPTOR's retrieval strategies cannot be made based on the provided context.\",\n    \"RAPTOR is not mentioned in the supplied text.\",\n    \"The context discusses CRAG's overhead relative to standard RAG.\",\n    \"The context discusses CRAG's overhead relative to Self-RAG.\",\n    \"The context discusses CRAG's overhead relative to Self-CRAG.\",\n    \"Table 6 shows that CRAG adds 0.7 TFLOPs per token over standard RAG.\",\n    \"CRAG uses 27.2 TFLOPs per token.\",\n    \"Standard RAG uses 26.5 TFLOPs per token.\",\n    \"Table 6 shows that CRAG adds 0.149 seconds of execution time over standard RAG.\",\n    \"CRAG has an execution time of 0.512 seconds.\",\n    \"Standard RAG has an execution time of 0.363 seconds.\",\n    \"The authors characterize CRAG's overhead as modest computational overhead.\",\n    \"The authors state that the overhead validates the mechanism's lightweight nature.\",\n    \"Self-CRAG's upper bound is 80.2 TFLOPs.\",\n    \"Self-RAG's upper bound is 132.4 TFLOPs.\",\n    \"Self-CRAG's upper bound is lower than Self-RAG's upper bound.\",\n    \"The lower upper bound of Self-CRAG is because only three passages are provided as input.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 338,
+    "prompt_eval_count": 231,
+    "total_duration": 8906352081
+  }
+}

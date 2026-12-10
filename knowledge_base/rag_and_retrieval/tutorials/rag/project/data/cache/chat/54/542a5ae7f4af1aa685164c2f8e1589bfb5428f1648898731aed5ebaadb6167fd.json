@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nIn 71% of cases, the top retrieved document was from a gold article [rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.4 Fact Verification**].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"In 71% of cases, the top retrieved document was from a gold article.\",\n    \"This statistic is reported in the section '4.4 Fact Verification'.\",\n    \"The section '4.4 Fact Verification' is part of the '4 Results' section.\",\n    \"The '4 Results' section is part of the paper 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 105,
+    "prompt_eval_count": 88,
+    "total_duration": 21748139146
+  }
+}

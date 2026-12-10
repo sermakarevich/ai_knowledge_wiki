@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself:\n\n1.  **ColBERTv2** [colbertv2 \u00a75.3 Efficiency] and [colbertv2 \u00a76 Conclusion]: This paper proposes a retriever that advances the quality and space efficiency of multi-vector representations. It introduces a **residual representation** that leverages cluster centroids to reduce the footprint of multi-vector systems and explores **improved supervision** via distillation from a cross-encoder system to enhance retrieval quality [colbertv2 \u00a76 Conclusion].\n\n2.  **CRAG (Corrective Retrieval Augmented Generation)** [crag \u00a71 Introduction]: While CRAG is a framework for RAG, it proposes specific mechanisms to improve the retrieval process and the utilization of retrieved documents. It designs a **lightweight retrieval evaluator** to assess the quality of retrieved documents and triggers different knowledge retrieval actions (Correct, Incorrect, Ambiguous) [crag \u00a71 Introduction]. For ambiguous or incorrect cases, it integrates **large-scale web searches** as a strategic extension to broaden the spectrum of retrieved information [crag \u00a71 Introduction]. It also employs a **decompose-then-recompose algorithm** to refine retrieved information and eliminate redundant contexts [crag \u00a71 Introduction].\n\nThe other excerpts (rag_survey) discuss RAG broadly but do not propose a specific new retrieval method in the provided text, and the colbertv2 \"Broader Impact\" section discusses ethical considerations rather than methodological improvements to retrieval.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 proposes a retriever that advances the quality of multi-vector representations.\",\n    \"ColBERTv2 proposes a retriever that advances the space efficiency of multi-vector representations.\",\n    \"ColBERTv2 introduces a residual representation.\",\n    \"The residual representation in ColBERTv2 leverages cluster centroids.\",\n    \"The residual representation in ColBERTv2 reduces the footprint of multi-vector systems.\",\n    \"ColBERTv2 explores improved supervision via distillation from a cross-encoder system.\",\n    \"The distillation in ColBERTv2 is used to enhance retrieval quality.\",\n    \"CRAG is a framework for RAG.\",\n    \"CRAG proposes specific mechanisms to improve the retrieval process.\",\n    \"CRAG proposes specific mechanisms to improve the utilization of retrieved documents.\",\n    \"CRAG designs a lightweight retrieval evaluator.\",\n    \"The lightweight retrieval evaluator in CRAG assesses the quality of retrieved documents.\",\n    \"CRAG triggers different knowledge retrieval actions based on evaluation.\",\n    \"The knowledge retrieval actions in CRAG include Correct, Incorrect, and Ambiguous.\",\n    \"CRAG integrates large-scale web searches for ambiguous or incorrect cases.\",\n    \"The integration of large-scale web searches in CRAG broadens the spectrum of retrieved information.\",\n    \"CRAG employs a decompose-then-recompose algorithm.\",\n    \"The decompose-then-recompose algorithm in CRAG refines retrieved information.\",\n    \"The decompose-then-recompose algorithm in CRAG eliminates redundant contexts.\",\n    \"The rag_survey excerpts discuss RAG broadly.\",\n    \"The rag_survey excerpts do not propose a specific new retrieval method in the provided text.\",\n    \"The colbertv2 Broader Impact section discusses ethical considerations.\",\n    \"The colbertv2 Broader Impact section does not discuss methodological improvements to retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 401,
+    "prompt_eval_count": 351,
+    "total_duration": 3538548807
+  }
+}

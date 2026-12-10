@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: Based on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Metric:** Uses **nDCG@10** as the official metric for BEIR evaluation [colbertv2 \u00a75.2].\n*   **Task Categorization:** Divides the BEIR tasks into two categories: **\u201csearch\u201d** (natural queries and questions) and **\u201csemantic relatedness\u201d** (e.g., citation-relatedness and claim verification) to reflect the nature of the queries [colbertv2 \u00a75.2].\n*   **Comparison:** Compares against models with and without distillation, specifically noting that term-level interaction models (ColBERTv2 and SPLADEv2) are generally the strongest [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Metric:** The provided excerpts do not explicitly state the primary metric used for the BEIR benchmark in the RAPTOR paper. The excerpts focus on **Accuracy** for the QuALITY dataset and **F-1 scores** for the QASPER dataset [raptor \u00a74]. While Table 2 mentions QuALITY and QASPER, it does not provide specific BEIR metrics or results in the text provided.\n*   **Context:** The RAPTOR excerpts discuss improvements over DPR and BM25 on QuALITY and QASPER, but do not detail a specific BEIR evaluation protocol or metric distinct from general retrieval improvements [raptor \u00a74].\n\n**Conclusion:** The ColBERTv2 paper explicitly details its use of nDCG@10 and a specific categorization of BEIR tasks into \"search\" vs. \"semantic relatedness.\" The provided RAPTOR excerpts do not contain specific information regarding its BEIR evaluation metrics or protocol, focusing instead on QuALITY\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 1,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that ColBERTv2 uses nDCG@10 on BEIR, but it incorrectly claims the RAPTOR excerpts do not mention BEIR, whereas the reference states RAPTOR uses a qualitative analysis of a Cinderella story to illustrate retrieval quality, which the model failed to capture.\"\n}",
+  "usage": {
+    "eval_count": 81,
+    "prompt_eval_count": 611,
+    "total_duration": 4537667174
+  }
+}

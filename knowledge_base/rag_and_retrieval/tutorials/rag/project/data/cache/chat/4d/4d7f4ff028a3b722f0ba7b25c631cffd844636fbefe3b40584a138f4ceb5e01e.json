@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **References**]\n Aurelio Ranzato, Ludovic Denoyer, and Herve Jegou. Large memory layers with product keys. In H. Wallach, H. Larochelle, A. Beygelzimer, F. d\u2019 Alch\u00e9-Buc, E. Fox, and R. Garnett, editors, _Advances in Neural Information Processing Systems 32_ , pages 8548\u20138559. Curran Associates, Inc., 2019. URL `http: //papers.nips.cc/paper/9061-large-memory-layers-with-product-keys.pdf` . \n\n- [31] Kenton Lee, Ming-Wei Chang, and Kristina Toutanova. Latent retrieval for weakly supervised open domain question answering. In _Proceedings of the 57th Annual\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **References**]\nProceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies_ , pages 110\u2013119, San Diego, California, June 2016. Association for Computational Linguistics. doi: 10.18653/v1/N16-1014. URL `https://www.aclweb.org/anthology/ N16-1014` . \n\n- [34] Margaret Li, Jason Weston, and Stephen Roller. Acute-eval: Improved dialogue evaluation with optimized questions and multi-turn comparisons. _ArXiv_ , abs/1909.03087, 2019. URL `https://arxiv.org/abs/1909.03087` . \n\n- [35] Hairong Liu, Mingbo\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **References**]\n, Maneesh Singh, and Mohit Bansal. 2020. HoVer: A dataset for many-hop fact extraction and claim verification. In _Findings of the Association for Computational Linguistics: EMNLP 2020_ , pages 3441\u20133460, Online. Association for Computational Linguistics. \n\n- Jeff Johnson, Matthijs Douze, and Herv\u00e9 J\u00e9gou. 2019. Billion-scale similarity search with gpus. _IEEE Transactions on Big Data_ . \n\n- Mandar Joshi, Eunsol Choi, Daniel Weld, and Luke Zettlemoyer. 2017. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In _Proceedings of the 55th Annual Meeting of the Association\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **References**]\n7. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In _Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)_ , pages 1601\u20131611, Vancouver, Canada. Association for Computational Linguistics. \n\n- Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih. 2020. Dense passage retrieval for open-domain question answering. In _Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)_ , pages 6769\u2013 6781, Online. Association for Computational Linguistics. \n\n- Daniel\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **Abstract**]\n input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models. \n\n## **1 Introduction** \n\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents (~4K tokens)<br>75<br>70<br>65<br>60<br>55<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>gpt-3.5-turbo-0613<br>gpt-3.5\n\nQuestion: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the following papers address challenges related to multi-hop reasoning, long contexts, or retrieval structures:\n\n*   **Lost in the Middle: How Language Models Use Long Contexts** addresses the challenge of handling long contexts, specifically noting that performance degrades when models must access relevant information in the middle of long inputs [lost_in_the_middle \u00a7Abstract].\n*   **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** references the **HoVer** dataset, which is described as a dataset for \"many-hop fact extraction and claim verification\" [colbertv2 \u00a7References].\n*   **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** references **Latent retrieval for weakly supervised open domain question answering**, which involves retrieval structures for question answering [rag \u00a7References].\n\nThe excerpts do not contain specific details about \"global summarization\" or \"recursive retrieval structures\" beyond the general retrieval and long-context topics mentioned above.",
+  "usage": {
+    "eval_count": 203,
+    "prompt_eval_count": 1107,
+    "total_duration": 2670082482
+  }
+}

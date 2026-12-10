@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [hyde] ## **5 Analysis** \n\nThe generative LLM and contrastive encoder make up the backbone of HyDE.\n\n[1] [dpr] In _International Conference on Learning Representations (ICLR)_ . \n\n- Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering. _ArXiv_ , abs/2007.01282. \n\n- Jeff Johnson, Matthijs Douze, and Herv\u00b4e J\u00b4egou. 2017.\n\n[2] [seven_failure_points] 1437\u20131447. \n\n- [9] Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering. _arXiv preprint_ \n\n_arXiv:2007.01282_ (2020).\n\n[3] [lost_in_the_middle] and Edouard Grave. 2021. Unsupervised dense information retrieval with contrastive learning.\n\n[4] [crag] and Edouard Grave. 2022. Unsupervised dense information retrieval with contrastive learning.\n\nClaims:\n- The HyDE paper describes the contrastive encoder as part of the backbone of the system.\n- The HyDE paper states that the generative LLM and contrastive encoder make up the backbone of HyDE.\n- The statement about the backbone of HyDE is found in section 5 (Analysis) of the HyDE paper.\n- A 2020 paper by Gautier Izacard and Edouard Grave is cited in the references.\n- The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\n- The citation key for the 2020 paper by Izacard and Grave is 'dpr'.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The HyDE paper describes the contrastive encoder as part of the backbone of the system.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper states that the generative LLM and contrastive encoder make up the backbone of HyDE.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The statement about the backbone of HyDE is found in section 5 (Analysis) of the HyDE paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A 2020 paper by Gautier Izacard and Edouard Grave is cited in the references.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The citation key for the 2020 paper by Izacard and Grave is 'dpr'.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 259,
+    "prompt_eval_count": 468,
+    "total_duration": 2433536572
+  }
+}

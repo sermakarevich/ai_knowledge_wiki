@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ## **3 Dense Passage Retriever (DPR)**\nWe focus our research in this work on improving the _retrieval_ component in open-domain QA. Given a collection of _M_ text passages, the goal of our dense passage retriever (DPR) is to index all the passages in a low-dimensional and continuous space, such that it can retrieve efficiently the top _k_ passages relevant to the input question for the reader at run-time. Note that _M_ can be very large (e.g., 21 million passages in our experiments, described in Section 4.1) and _k_ is usually small, such as 20\u2013100.\n\n[1] In this manuscript, our analysis uses exact string matching for _entity matching_ \u2013 the task of reconciling different extracted names for the same entity (Barlaug and Gulla, 2021; Christen and Christen, 2012; Elmagarmid et al., 2006). However, softer matching approaches can be used with minor adjustments to prompts or code. Furthermore, GraphRAG is generally resilient to duplicate entities since duplicates are typically clustered together for summarization in subsequent steps.\n\n[2] Approaches to knowledge graph extraction from natural language text corpora include rulematching, statistical pattern recognition, clustering, and embeddings (Etzioni et al., 2004; Kim et al., 2016; Mooney and Bunescu, 2005; Yates et al., 2007). GraphRAG falls into a more recent body of research that use of LLMs for knowledge graph extraction (Ban et al., 2023; Melnyk et al., 2022; OpenAI, 2023; Tan et al., 2017; Trajanoska et al., 2023; Yao et al., 2023; Yates et al., 2007; Zhang et al., 2024a). It also adds to a growing body of RAG approaches that use a knowledge graph as an index (Gao et al., 2023). Some techniques use subgraphs, elements of the graph, or properties of the graph structure directly in the prompt (Baek et al., 2023; He et al., 2024; Zhang, 2023) or as factual grounding for generated outputs (Kang et al., 2023; Ranade and Joshi, 2023). Other techniques (Wang et al., 2023b) use the knowledge graph to enhance retrieval, where at query time an LLM-based agent dynamically\n\n[3] - **TS** . The same method as in Section 3.1.6, except source texts (rather than community summaries) are shuffled and chunked for the map-reduce summarization stages.\n- **SS** . An implementation of vector RAG in which text chunks are retrieved and added to the available context window until the specified token limit is reached.\nThe size of the context window and the prompts used for answer generation are the same across all six conditions (except for minor modifications to reference styles to match the types of context information used). Conditions only differ in how the contents of the context window are created.\nThe graph index supporting conditions **C0** - **C3** was created using our generic prompts for entity and relationship extraction, with entity types and few-shot examples tailored to the domain of the data.\n8\n<!-- page 9 -->\n\n[4] ## **3.1 Index Process**\nIn a RAG system, the retrieval system works using embeddings that provide a compressed semantic representation of the document. An embedding is expressed as a vector of numbers. During the Index process each document is split into smaller chunks that are converted into an embedding using an embedding model. The original chunk and the embedding are then indexed in a database. Software engineers face design decisions around how best to chunk the document and how large a chunk should be. If chunks are too small certain questions cannot be answered, if the chunks are too long then the answers include generated noise.\n\nClaims:\n- DPR works with a pre-existing collection of M text passages.\n- DPR aims to index all passages in a low-dimensional and continuous space.\n- DPR retrieves the top k passages relevant to an input question at query time.\n- In the RAG index process, documents are split into smaller chunks.\n- In the RAG index process, chunks are converted into embeddings using an embedding model.\n- In the RAG index process, the original chunk and its embedding are stored in a database.\n- The key unit of retrieval in DPR is the chunk itself.\n- GraphRAG uses LLMs to perform entity and relationship extraction from source text.\n- GraphRAG builds a knowledge graph as its index.\n- GraphRAG uses generic prompts to extract entities and relationships.\n- GraphRAG prompts include domain-tailored entity types.\n- GraphRAG prompts include few-shot examples.\n- GraphRAG handles entity matching by reconciling different extracted names for the same entity.\n- GraphRAG typically uses exact string matching for entity matching.\n- Softer approaches for entity matching are possible in GraphRAG.\n- GraphRAG shuffles and chunks source texts for map-reduce summarization stages.\n- GraphRAG produces community summaries rather than relying on raw chunks at retrieval time.\n- DPR's initial processing centers on converting text chunks into vector embeddings.\n- DPR uses vector embeddings for fast similarity-based retrieval of individual passages.\n- GraphRAG's initial processing extracts structured entities and relationships via LLMs.\n- GraphRAG builds a graph index from extracted entities and relationships.\n- GraphRAG's summarization pipeline works over shuffled, chunked source texts.\n- GraphRAG produces higher-level community summaries.\n- DPR retrieves passages.\n- GraphRAG retrieves graph structures and summaries.\n- DPR is optimized for fast, direct passage lookup.\n- GraphRAG is better suited for multi-hop and thematic queries across large corpora.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"DPR works with a pre-existing collection of M text passages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR aims to index all passages in a low-dimensional and continuous space.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR retrieves the top k passages relevant to an input question at query time.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the RAG index process, documents are split into smaller chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the RAG index process, chunks are converted into embeddings using an embedding model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the RAG index process, the original chunk and its embedding are stored in a database.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The key unit of retrieval in DPR is the chunk itself.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG uses LLMs to perform entity and relationship extraction from source text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG builds a knowledge graph as its index.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG uses generic prompts to extract entities and relationships.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG prompts include domain-tailored entity types.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG prompts include few-shot examples.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG handles entity matching by reconciling different extracted names for the same entity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG typically uses exact string matching for entity matching.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Softer approaches for entity matching are possible in GraphRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG shuffles and chunks source texts for map-reduce summarization stages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG produces community summaries rather than relying on raw chunks at retrieval time.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR's initial processing centers on converting text chunks into vector embeddings.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR uses vector embeddings for fast similarity-based retrieval of individual passages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG's initial processing extracts structured entities and relationships via LLMs.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG builds a graph index from extracted entities and relationships.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG's summarization pipeline works over shuffled, chunked source texts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG produces higher-level community summaries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR retrieves passages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG retrieves graph structures and summaries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR is optimized for fast, direct passage lookup.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG is better suited for multi-hop and thematic queries across large corpora.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 865,
+    "prompt_eval_count": 1341,
+    "total_duration": 6571657036
+  }
+}

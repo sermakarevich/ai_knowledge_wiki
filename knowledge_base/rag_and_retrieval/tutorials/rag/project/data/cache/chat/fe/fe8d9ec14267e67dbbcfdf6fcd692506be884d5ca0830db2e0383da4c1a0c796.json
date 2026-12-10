@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] - We have summarized the current assessment methods of RAG, covering 26 tasks, nearly 50 datasets, outlining the evaluation objectives and metrics, as well as the current evaluation benchmarks and tools. Additionally, we anticipate future directions for RAG, emphasizing potential enhancements to tackle current challenges. \n\nThe paper unfolds as follows: Section II introduces the main concept and current paradigms of RAG. The following three sections explore core components\u2014\u201cRetrieval\u201d, \u201cGeneration\u201d and \u201cAugmentation\u201d, respectively. Section III focuses on optimization methods in retrieval,including indexing, query and embedding optimization.\n\n[1] [rag_survey] This survey endeavors to fill this gap by mapping out the RAG process and charting its evolution and anticipated future paths, with a focus on the integration of RAG within LLMs. This paper considers both technical paradigms and research methods, summarizing three main research paradigms from over 100 RAG studies, and analyzing key technologies in the core stages of \u201cRetrieval,\u201d \u201cGeneration,\u201d and \u201cAugmentation.\u201d On the other hand, current research tends to focus more on methods, lacking analysis and summarization of how to evaluate RAG. This paper comprehensively reviews the downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG. Overall, this paper sets out to meticulously compile and categorize the foundational technical concepts, historical progression, and the spectrum of RAG methodologies and applications that have emerged post-LLMs. It is designed to equip readers and professionals with a detailed and structured understanding of both large models and RAG.\n\n[2] [rag_survey] This comprehensive review paper offers a detailed examination of the progression of RAG paradigms, encompassing the Naive RAG, the Advanced RAG, and the Modular RAG. It meticulously scrutinizes the tripartite foundation of RAG frameworks, which includes the retrieval, the generation and the augmentation techniques. The paper highlights the state-of-theart technologies embedded in each of these critical components, providing a profound understanding of the advancements in RAG systems. Furthermore, this paper introduces up-to-date evaluation framework and benchmark. At the end, this article delineates the challenges currently faced and points out prospective avenues for research and development**<sup>1</sup> **.** \n\n**_Index Terms_ \u2014Large language model, retrieval-augmented generation, natural language processing, information retrieval** \n\n## I.\n\n[3] [rag_survey] ## VIII. CONCLUSION \n\nThe summary of this paper, as depicted in Figure 6, emphasizes RAG\u2019s significant advancement in enhancing the capabilities of LLMs by integrating parameterized knowledge from language models with extensive non-parameterized data from external knowledge bases. The survey showcases the evolution of RAG technologies and their application on many different tasks. The analysis outlines three developmental paradigms within the RAG framework: Naive, Advanced, and Modular RAG, each representing a progressive enhancement over its predecessors. RAG\u2019s technical integration with other AI methodologies, such as fine-tuning and reinforcement learning, has further expanded its capabilities.\n\n[4] [rag_survey] - [161] J. Liu, \u201cBuilding production-ready rag applications,\u201d https://www.ai. engineer/summit/schedule/building-production-ready-rag-applications, 2023. \n\n- [162] I. Nguyen, \u201cEvaluating rag part i: How to evaluate document retrieval,\u201d https://www.deepset.ai/blog/rag-evaluation-retrieval, 2023.\n\nClaims:\n- The paper rag_survey focuses on evaluating and benchmarking RAG systems.\n- The paper rag_survey summarizes current assessment methods covering 26 tasks.\n- The paper rag_survey summarizes current assessment methods covering nearly 50 datasets.\n- The paper rag_survey outlines specific evaluation objectives applicable to RAG.\n- The paper rag_survey outlines specific evaluation metrics applicable to RAG.\n- The paper rag_survey identifies current evaluation benchmarks.\n- The paper rag_survey identifies current evaluation tools.\n- The paper rag_survey comprehensively reviews downstream tasks.\n- The paper rag_survey comprehensively reviews datasets.\n- The paper rag_survey comprehensively reviews benchmarks.\n- The paper rag_survey aims to address the gap in analyzing how to evaluate RAG.\n- The paper rag_survey introduces an up-to-date evaluation framework.\n- The paper rag_survey introduces an up-to-date benchmark.\n- The provided excerpts do not list other specific papers in the corpus that focus on evaluating or benchmarking RAG systems.\n- The provided excerpts do not detail the specific methodologies proposed by other papers.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The paper rag_survey focuses on evaluating and benchmarking RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey summarizes current assessment methods covering 26 tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey summarizes current assessment methods covering nearly 50 datasets.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey outlines specific evaluation objectives applicable to RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey outlines specific evaluation metrics applicable to RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey identifies current evaluation benchmarks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey identifies current evaluation tools.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey comprehensively reviews downstream tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey comprehensively reviews datasets.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey comprehensively reviews benchmarks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey aims to address the gap in analyzing how to evaluate RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey introduces an up-to-date evaluation framework.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper rag_survey introduces an up-to-date benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not list other specific papers in the corpus that focus on evaluating or benchmarking RAG systems.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts do not detail the specific methodologies proposed by other papers.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 475,
+    "prompt_eval_count": 1000,
+    "total_duration": 4033194551
+  }
+}

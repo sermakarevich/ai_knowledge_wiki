@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4 > **Instructions**]\n### Table 7: Examples of outputs. \n\n25 \n\n\n\n<!-- page 26 -->\nPreprint. \n\n### **Instructions** \n\nGiven an instruction, please make a judgment on whether finding some external documents from the web (e.g., Wikipedia) helps to generate a better response. Please answer [Yes] or [No] and write an explanation. \n\n### **Demonstrations** \n\n**Instruction** Give three tips for staying healthy. **Need retrieval?** [Yes] \n\n**Explanation** There might be some online sources listing three tips for staying healthy or some reliable sources to explain the effects of different behaviors on health. So retrieving documents is helpful to improve the response to this query. \n\n**Instruction** Describe a time when you had to make a difficult decision. **Need retrieval?** [No] \n\n**Explanation** This instruction is asking about some personal experience and thus it does not require one to find some external documents. \n\n**Instruction** Write a short story in third person narration about a protagonist who has to make an important career decision. **Need retrieval?** [No] **Explanation** This instruction asks us to write a short story, which does not require external evidence to verify.\n\n[rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES]\n- [126] P. Dasigi, K. Lo, I. Beltagy, A. Cohan, N. A. Smith, and M. Gardner, \u201cA dataset of information-seeking questions and answers anchored in research papers,\u201d _arXiv preprint arXiv:2105.03011_ , 2021.\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **References**]\nMining knowledge from text using information extraction. _SIGKDD Explor. Newsl._ , 7(1):3\u201310. \n\n- NebulaGraph (2024). Nebulagraph launches industry-first graph rag: Retrieval-augmented generation with llm based on knowledge graphs. https://www _._ nebula-graph _._ io/posts/graph-RAG.\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **References**]\n- Etzioni, O., Cafarella, M., Downey, D., Kok, S., Popescu, A.-M., Shaked, T., Soderland, S., Weld, D. S., and Yates, A. (2004). Web-scale information extraction in knowitall: (preliminary results). In _Proceedings of the 13th International Conference on World Wide Web_ , WWW \u201904, page 100\u2013110, New York, NY, USA.\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **References**]\n14 \n\n\n\n<!-- page 15 -->\n- Metropolitansky, D. and Larson, J. (2025). Towards effective extraction and evaluation of factual claims. \n\n- Microsoft (2023). The impact of large language models on scientific discovery: a preliminary study using gpt-4.\n\nQuestion: How do the papers differ in the kind of external knowledge source they retrieve from?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the papers differ in the kind of external knowledge source they retrieve from as follows:\n\n*   **self_rag** suggests retrieving from general web sources, specifically citing **Wikipedia** as an example of external documents [self_rag \u00a7Instructions].\n*   **graphrag** focuses on retrieving from **knowledge graphs**, as indicated by the reference to \"Retrieval-augmented generation with llm based on knowledge graphs\" [graphrag \u00a7References].\n\nThe excerpt from **rag_survey** does not specify a particular type of external knowledge source in the provided text, only listing a reference to a dataset of questions and answers anchored in research papers [rag_survey \u00a7REFERENCES].",
+  "usage": {
+    "eval_count": 144,
+    "prompt_eval_count": 816,
+    "total_duration": 2111856788
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**Hierarchical Trees and Recursive Structures**\n*   **RAPTOR**: Proposes a tree-organized retrieval method that uses recursive abstractive processing. It clusters text chunks into a hierarchical tree structure and employs two querying mechanisms: **tree traversal** (selecting top-k nodes at each level from root to leaf) and **collapsed tree** retrieval (collapsing the tree into a single layer for retrieval) [raptor \u00a73 METHODS].\n*   **rag_survey**: Describes **hierarchical index structures** where files are arranged in parent-child relationships with data summaries stored at each node to aid in swift traversal and chunk extraction [rag_survey \u00a7B. Indexing Optimization]. It also mentions **recursive retrieval**, which involves a structured index to process data hierarchically, such as summarizing sections before performing secondary retrieval within the document [rag_survey \u00a7B. Recursive Retrieval].\n\n**Knowledge Graphs**\n*   **rag_survey**: Discusses **Knowledge Graph (KG) index** structures that utilize KGs to construct hierarchical document structures, delineating connections between concepts and entities to reduce hallucinations and enhance retrieval accuracy. It specifically cites **KGP**, which builds an index between multiple documents using a KG consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity) [rag_survey \u00a7B. Indexing Optimization].\n*   **rag_survey**: Mentions **Graph-Toolformer**, which divides its retrieval process into distinct steps where LLMs proactively use retrievers and apply techniques to initiate search queries, akin to an agent utilizing tools [rag_survey \u00a7C. Adaptive Retrieval].\n\n**Self-Reflective and Iterative Loops**\n*   **Self-RAG**: Introduces a method that trains a language model to learn to",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a tree-organized retrieval method.\",\n    \"RAPTOR uses recursive abstractive processing.\",\n    \"RAPTOR clusters text chunks into a hierarchical tree structure.\",\n    \"RAPTOR employs a tree traversal querying mechanism.\",\n    \"RAPTOR's tree traversal selects top-k nodes at each level from root to leaf.\",\n    \"RAPTOR employs a collapsed tree retrieval mechanism.\",\n    \"RAPTOR's collapsed tree retrieval collapses the tree into a single layer for retrieval.\",\n    \"rag_survey describes hierarchical index structures.\",\n    \"In rag_survey's hierarchical index structures, files are arranged in parent-child relationships.\",\n    \"In rag_survey's hierarchical index structures, data summaries are stored at each node.\",\n    \"rag_survey's hierarchical index structures aid in swift traversal and chunk extraction.\",\n    \"rag_survey mentions recursive retrieval.\",\n    \"Recursive retrieval involves a structured index to process data hierarchically.\",\n    \"Recursive retrieval involves summarizing sections before performing secondary retrieval within the document.\",\n    \"rag_survey discusses Knowledge Graph (KG) index structures.\",\n    \"KG index structures utilize KGs to construct hierarchical document structures.\",\n    \"KG index structures delineate connections between concepts and entities.\",\n    \"KG index structures aim to reduce hallucinations.\",\n    \"KG index structures aim to enhance retrieval accuracy.\",\n    \"rag_survey cites KGP as an example of a KG index structure.\",\n    \"KGP builds an index between multiple documents using a KG.\",\n    \"KGP's KG consists of nodes representing paragraphs or structures.\",\n    \"KGP's KG consists of edges representing semantic or lexical similarity.\",\n    \"rag_survey mentions Graph-Toolformer.\",\n    \"Graph-Toolformer divides its retrieval process into distinct steps.\",\n    \"Graph-Toolformer uses LLMs to proactively use retrievers.\",\n    \"Graph-Toolformer applies techniques to initiate search queries.\",\n    \"Graph-Toolformer's approach is akin to an agent utilizing tools.\",\n    \"Self-RAG introduces a method that trains a language model to learn to self-reflect.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 448,
+    "prompt_eval_count": 422,
+    "total_duration": 44255770909
+  }
+}

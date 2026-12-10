@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself (including retrieval quality, efficiency, or the retrieval mechanism), rather than focusing primarily on the generation or evaluation of the final answer:\n\n*   **ColBERTv2**: This paper proposes a retriever that advances the quality and space efficiency of multi-vector representations. It introduces a residual representation to reduce the footprint of multi-vector systems and explores improved supervision for multi-vector retrieval via distillation from a cross-encoder system [colbertv2 \u00a76 Conclusion].\n*   **CRAG (Corrective Retrieval Augmented Generation)**: While CRAG focuses on the robustness of the overall RAG pipeline, it proposes a \"lightweight retrieval evaluator\" to estimate the relevance score of retrieved documents and designs corrective strategies (such as refining documents into knowledge strips or discarding them) that directly manipulate the retrieved results before generation [crag \u00a74.1 Overview of Model Inference].\n*   **Raptor**: Cited in the references as a method for \"Recursive abstractive processing for tree-organized retrieval,\" which implies a specific method for organizing and processing retrieval [rag_survey \u00a7REFERENCES].\n*   **ReCOMP**: Cited in the references as a method for \"Improving retrieval-augmented lms with compression and selective augmentation,\" indicating a focus on the retrieval/augmentation step [rag_survey \u00a7REFERENCES].\n*   **RePLUG**: Cited in the references as \"Retrieval-augmented black-box language models,\" suggesting a specific approach to the retrieval-augmentation interface [rag_survey \u00a7REFERENCES].\n*   **SPLADEv2**: Mentioned as a \"term-decomposed model\" that is effective on forum tests, representing a specific retrieval model architecture [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n*   **",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 proposes a retriever that advances the quality of multi-vector representations.\",\n    \"ColBERTv2 proposes a retriever that advances the space efficiency of multi-vector representations.\",\n    \"ColBERTv2 introduces a residual representation to reduce the footprint of multi-vector systems.\",\n    \"ColBERTv2 explores improved supervision for multi-vector retrieval via distillation from a cross-encoder system.\",\n    \"CRAG proposes a lightweight retrieval evaluator to estimate the relevance score of retrieved documents.\",\n    \"CRAG designs corrective strategies that directly manipulate retrieved results before generation.\",\n    \"CRAG corrective strategies include refining documents into knowledge strips.\",\n    \"CRAG corrective strategies include discarding documents.\",\n    \"Raptor is cited as a method for recursive abstractive processing for tree-organized retrieval.\",\n    \"ReCOMP is cited as a method for improving retrieval-augmented LMs with compression and selective augmentation.\",\n    \"RePLUG is cited as a method for retrieval-augmented black-box language models.\",\n    \"SPLADEv2 is mentioned as a term-decomposed model.\",\n    \"SPLADEv2 is described as effective on forum tests.\",\n    \"SPLADEv2 represents a specific retrieval model architecture.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 274,
+    "prompt_eval_count": 422,
+    "total_duration": 16394510670
+  }
+}

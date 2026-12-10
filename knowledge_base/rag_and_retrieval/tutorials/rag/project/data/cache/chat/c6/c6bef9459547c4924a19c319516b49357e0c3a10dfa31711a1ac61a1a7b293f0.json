@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\n\nPassage:\n good ranking function for retrieval is essentially a _metric learning_ problem (Kulis, 2013). The goal is to create a vector space such that relevant pairs of questions and passages will have smaller distance (i.e., higher simi- \n\nlarity) than the irrelevant ones, by learning a better embedding function. \n\nLet _D_ = _{\u27e8qi, p_<sup>+</sup> _i_<sup>_, p\u2212_</sup> _i,_ 1<sup>_, \u00b7 \u00b7 \u00b7, p_</sup> _i,n_<sup>_\u2212\u27e9}_</sup> _i_<sup>_m_</sup> =1<sup>bethe</sup> training data that consists of _m_ instances. Each instance contains one question _qi_ and one relevant (positive) passage _p_<sup>+</sup> _i_<sup>, along with</sup><sup>_n_irrelevant (neg-</sup> ative) passages _p_<sup>_\u2212_</sup> _i,j_<sup>.We optimize the loss function</sup> as the negative log likelihood of the positive passage: \n\n\n\n**Positive and negative passages** For retrieval problems, it is often the case that positive examples are available explicitly, while negative examples need to be selected from an extremely large pool. For instance, passages relevant to a question may be given in a QA dataset, or can be found using the answer. All other passages in the collection, while not specified explicitly, can be viewed as irrelevant by default. In practice, how to select negative examples is often overlooked but could be decisive for learning a high-quality encoder. We consider three different types of negatives: (1) Random: any random passage from the corpus; (2) BM25: top passages returned by BM25 which don\u2019t contain the answer but match most question tokens; (3) Gold: positive passages paired with other questions which appear in the training set. We will discuss the impact of different types of negative passages and training schemes in Section 5.2. Our best model uses gold passages from the same mini-batch and one BM25 negative passage. In particular, re-using gold passages from the same batch as negatives can make the computation efficient while achieving great performance. We discuss this approach below. \n\n**In-batch negatives** Assume that we have _B_ questions in a mini-batch and each one is associated with a relevant passage. Let **Q** and **P** be the ( _B \u00d7d_ ) matrix of question and passage embeddings in a batch of size _B_ . **S** = **QP**<sup>_T_</sup> is a ( _B \u00d7 B_ ) matrix of similarity scores, where each row of which corresponds to a question, paired with _B_ passages. In this way, we reuse computation and effectively train on _B_<sup>2</sup> ( _qi_ , _pj_ ) question/passage pairs in each batch. Any ( _qi_ , _pj_ ) pair is a positive example when _i_ = _j_ , and negative otherwise. This creates _B_ training instances in each batch, where there are _B \u2212_ 1 \n\n\n\n<!-- page 4 -->\nnegative passages for each question. \n\nThe trick of in-batch negatives has been used in the full batch setting (Yih et al., 2011) and more recently for mini-batch (Henderson et al., 2017; Gillick et al., 2019). It has been shown to be an effective strategy for learning a dual-encoder model that boosts the number of training examples. \n\n## **4 Experimental Setup** \n\nIn this section, we describe the data we used for experiments and the basic setup. \n\n### **4.1 Wikipedia Data Pre-processing** \n\nFollowing (Lee et al., 2019), we use\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 937,
+    "total_duration": 853624907
+  }
+}

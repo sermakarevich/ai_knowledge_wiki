@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag]  from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unverifiable from Wikipedia alone. FEVER is a retrieval problem coupled with an challenging entailment reasoning task. It also provides an appropriate testbed for exploring the RAG models\u2019 ability to handle classification rather than generation. We map FEVER class labels (supports, refutes, or not enough info) to single output tokens and directly train with claim-class pairs. Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren\u2019t available, and models that do not require such supervision will be applicable to a wider range of tasks. We explore two variants: the standard 3-way classification task (\n\n[1] [rag] , and models that do not require such supervision will be applicable to a wider range of tasks. We explore two variants: the standard 3-way classification task (supports/refutes/not enough info) and the 2-way (supports/refutes) task studied in Thorne and Vlachos [57]. In both cases we report label accuracy. \n\n### **4 Results** \n\n#### **4.1 Open-domain Question Answering** \n\nTable 1 shows results for RAG along with state-of-the-art models. On all four open-domain QA tasks, RAG sets a new state of the art (only on the T5-comparable split for TQA). RAG combines the generation flexibility of the \u201cclosed-book\u201d (parametric only) approaches and the performance of \"open-book\n\n[2] [rag] >Book|Model<br>T5-11B [52]<br>T5-11B+SSM[52]|NQ<br>34.5<br>36.6|TQA<br>- /50.1<br>- /60.5|WQ<br>37.4<br>44.7|CT<br>-<br>-|Model|Jeop<br>B-1|ardy<br> QB-1|MSM<br>R-L|ARCO <br>B-1|FVR3 <br>Label|FVR2<br>Acc.|\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|Open|REALM [20]|40.4|- / -\n\n[3] [rag] answerable without the gold passages, and (iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers from our models. Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART. Later, we also show that RAG generations are more diverse than BART generations (see \u00a74.5). \n\n#### **4.3 Jeopardy Question Generation** \n\nTable 2 shows that RAG-Token performs better than RAG-Sequence on Jeopardy question generation, with both models outperforming BART on Q-BLEU-1. 4 shows human evaluation results, over 452 pairs of generations from BART and RAG-Token. Evaluators indicated that BART was more\n\n[4] [dpr] _ ) that maps the input question to a _d_ -dimensional vector, and retrieves _k_ passages of which vectors are the closest to the question vector. We define the similarity between the question and the passage using the dot product of their vectors: \n\n\n\nAlthough more expressive model forms for measuring the similarity between a question and a passage do exist, such as networks consisting of multiple layers of cross attentions, the similarity function needs to be decomposable so that the representations of the collection of passages can be precomputed. Most decomposable similarity functions are some transformations of Euclidean distance (L2). For instance, cosine is equivalent to inner product for unit vectors and the Mahalanobis distance is equivalent to L2 distance in a transformed space. Inner product search has been widely used and studied\n\nClaims:\n- The RAG approach does not use supervision on retrieved evidence for the FEVER task.\n- The RAG approach notes that avoiding supervision on retrieved evidence allows applicability to tasks where retrieval supervision signals are unavailable.\n- The DPR excerpt describes a dense passage retriever that maps questions to vectors.\n- The DPR excerpt states that passages are retrieved based on similarity using a dot product.\n- The DPR excerpt does not explicitly discuss whether supervision is applied to the retrieved evidence itself.\n- The DPR excerpt states that the similarity function must be decomposable to allow precomputation of passage representations.\n- The RAG approach treats FEVER as a classification task.\n- The RAG approach couples the FEVER classification task with entailment reasoning.\n- The RAG approach maps labels to single output tokens for the FEVER task.\n- The DPR excerpt focuses on the retrieval mechanism.\n- The DPR excerpt does not specify the downstream task such as classification or generation.\n- The DPR excerpt does not specify how retrieved evidence is subsequently used for supervision.\n- The key difference highlighted is that RAG explicitly avoids using supervision on the retrieved evidence for FEVER.\n- The DPR excerpt describes a retrieval method based on decomposable similarity functions without addressing the supervision strategy for the retrieved evidence.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The RAG approach does not use supervision on retrieved evidence for the FEVER task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach notes that avoiding supervision on retrieved evidence allows applicability to tasks where retrieval supervision signals are unavailable.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt describes a dense passage retriever that maps questions to vectors.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt states that passages are retrieved based on similarity using a dot product.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt does not explicitly discuss whether supervision is applied to the retrieved evidence itself.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt states that the similarity function must be decomposable to allow precomputation of passage representations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach treats FEVER as a classification task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach couples the FEVER classification task with entailment reasoning.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach maps labels to single output tokens for the FEVER task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt focuses on the retrieval mechanism.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt does not specify the downstream task such as classification or generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt does not specify how retrieved evidence is subsequently used for supervision.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The key difference highlighted is that RAG explicitly avoids using supervision on the retrieved evidence for FEVER.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpt describes a retrieval method based on decomposable similarity functions without addressing the supervision strategy for the retrieved evidence.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 499,
+    "prompt_eval_count": 1154,
+    "total_duration": 4129505008
+  }
+}

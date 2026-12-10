@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the specific retrieval system fine-tuned on MS-MARCO and used in the out-of-domain (Open-Domain QA) evaluation is **ColBERTv2**.\n\nThe text states: \"As a further test of outof-domain generalization, we evaluate the **MS MARCO-trained ColBERTv2**, SPLADEv2, and vanilla ColBERT on retrieval for open-domain question answering\" [colbertv2 \u00a75.2]. It further notes that \"ColBERTv2 outperforms BM25, vanilla ColBERT, and SPLADEv2 across the three query sets\" [colbertv2 \u00a75.2].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific retrieval system fine-tuned on MS-MARCO and used in the out-of-domain evaluation is ColBERTv2.\",\n    \"The evaluation for out-of-domain generalization includes retrieval for open-domain question answering.\",\n    \"The systems evaluated for open-domain question answering retrieval are MS MARCO-trained ColBERTv2, SPLADEv2, and vanilla ColBERT.\",\n    \"ColBERTv2 outperforms BM25, vanilla ColBERT, and SPLADEv2 across three query sets.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 121,
+    "prompt_eval_count": 175,
+    "total_duration": 1586441177
+  }
+}

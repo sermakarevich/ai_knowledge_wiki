@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the paper, Ragas allows users to avoid relying on **ground truth human annotations** (i.e., reference answers) when evaluating RAG architectures. The abstract explicitly states that Ragas provides metrics to",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas allows users to avoid relying on ground truth human annotations.\",\n    \"Ragas allows users to avoid relying on reference answers.\",\n    \"Ragas is used for evaluating RAG architectures.\",\n    \"The paper states that Ragas provides metrics.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 80,
+    "total_duration": 8533238609
+  }
+}

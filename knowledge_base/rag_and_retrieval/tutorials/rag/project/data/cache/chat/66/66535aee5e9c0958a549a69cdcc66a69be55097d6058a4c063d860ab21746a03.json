@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG approach to FEVER in Passage A differs from the context selection strategies in Passage B in how they handle retrieved evidence. Passage A states that the RAG model for FEVER is trained without supervision on retrieved evidence, meaning it does not use labels to guide which evidence is retrieved or how it is used during training; it simply retrieves and classifies. In contrast, Passage B describes strategies (like Self-RAG) that actively evaluate, critique, and select retrieved evidence during inference using reflection tokens (e.g., ISREL, ISSUP) to ensure the context is relevant and supports the generated output, making the selection of evidence a dynamic and controlled part of the process.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes a RAG approach to FEVER.\",\n    \"Passage B describes context selection strategies.\",\n    \"The RAG approach in Passage A differs from the strategies in Passage B in how they handle retrieved evidence.\",\n    \"Passage A states that the RAG model for FEVER is trained without supervision on retrieved evidence.\",\n    \"The RAG model in Passage A does not use labels to guide which evidence is retrieved.\",\n    \"The RAG model in Passage A does not use labels to guide how evidence is used during training.\",\n    \"The RAG model in Passage A simply retrieves and classifies.\",\n    \"Passage B describes strategies such as Self-RAG.\",\n    \"The strategies in Passage B actively evaluate retrieved evidence during inference.\",\n    \"The strategies in Passage B critique retrieved evidence during inference.\",\n    \"The strategies in Passage B select retrieved evidence during inference.\",\n    \"The strategies in Passage B use reflection tokens to evaluate, critique, and select evidence.\",\n    \"ISREL is an example of a reflection token mentioned in Passage B.\",\n    \"ISSUP is an example of a reflection token mentioned in Passage B.\",\n    \"The reflection tokens in Passage B ensure the context is relevant.\",\n    \"The reflection tokens in Passage B ensure the context supports the generated output.\",\n    \"In Passage B, the selection of evidence is a dynamic part of the process.\",\n    \"In Passage B, the selection of evidence is a controlled part of the process.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 327,
+    "prompt_eval_count": 174,
+    "total_duration": 8847554011
+  }
+}

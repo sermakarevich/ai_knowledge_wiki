@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Comparison of RAG's FEVER Approach vs. Survey Context Selection Strategies\n\nThe two passages describe fundamentally different roles for retrieved evidence:\n\n**RAG's FEVER approach (Passage A):**\nThe RAG paper treats FEVER as a **classification** task rather than a generation task. They map class labels (supports, refutes, not enough info) to single output tokens and train directly with claim-class pairs [rag \u00a73.4]. Critically, they state: \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" arguing that \"in many real-world applications, retrieval supervision signals aren't available\" [rag \u00a73.4]. The retrieved Wikipedia evidence serves as context for an entailment reasoning step that produces a discrete label, not a generated passage.\n\n**Survey's context selection strategies (Passage B):**\nThe survey frames retrieval as feeding **generation**: the top-K most similar chunks are \"used as the expanded context in prompt\" and the LLM \"formulat[es] a response\" from them [rag_survey \u00a7A. Naive RAG]. Retrieved evidence is the primary source from which the output is composed. The survey highlights that retrieval quality (precision, recall, misaligned chunks) directly determines output quality, and warns that models may \"overly rely on augmented information, leading to outputs that simply echo retrieved content without adding insightful or synthesized information\" [rag_survey \u00a7A. Naive RAG]. Advanced RAG then adds pre-retrieval and post-retrieval strategies, sliding windows, fine-grained segmentation, and metadata to improve what gets selected [rag_survey \u00a7B. Advanced RAG].\n\n**Key differences regarding retrieved evidence:**\n\n| Aspect | RAG (FEVER) | Survey (Naive/Advanced RAG) |\n|--------|-------------|----------------------------|\n| Role of evidence | Context for a **classification** decision (single token output) | Context from which a **generated response** is composed |\n| Supervision on evidence | Explicitly **not used** [rag \u00a73.4] | Retrieval quality is a **central concern**; misaligned chunks degrade output [rag_survey \u00a7A] |\n| Risk profile | Misclassification due to insufficient/irrelevant evidence | Hallucination, redundancy, incoherence, or mere echoing of retrieved text [rag_survey \u00a7A] |\n| Optimization focus | Entailment reasoning over evidence | Selecting the *right* chunks (precision/recall) and integrating them coherently [rag_survey \u00a7A, \u00a7B] |\n\nIn short, the RAG paper's FEVER setup uses retrieved evidence as input to a reasoning/classification step and deliberately avoids supervising the retrieval component, whereas the survey's strategies treat retrieved evidence as the generative substrate whose selection quality and integration fidelity are the primary engineering challenges.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG paper treats FEVER as a classification task.\",\n    \"The RAG paper does not treat FEVER as a generation task.\",\n    \"The RAG paper maps class labels to single output tokens.\",\n    \"The RAG paper trains directly with claim-class pairs.\",\n    \"The RAG paper states it does not use supervision on retrieved evidence.\",\n    \"The RAG paper argues that retrieval supervision signals are often unavailable in real-world applications.\",\n    \"In the RAG paper's FEVER approach, retrieved Wikipedia evidence serves as context for an entailment reasoning step.\",\n    \"In the RAG paper's FEVER approach, the output is a discrete label.\",\n    \"The survey frames retrieval as feeding generation.\",\n    \"The survey states that top-K most similar chunks are used as the expanded context in the prompt.\",\n    \"The survey states that the LLM formulates a response from the retrieved chunks.\",\n    \"The survey identifies retrieved evidence as the primary source from which the output is composed.\",\n    \"The survey highlights that retrieval quality directly determines output quality.\",\n    \"The survey warns that models may overly rely on augmented information.\",\n    \"The survey notes that excessive reliance on augmented information can lead to outputs that echo retrieved content without synthesis.\",\n    \"Advanced RAG adds pre-retrieval strategies.\",\n    \"Advanced RAG adds post-retrieval strategies.\",\n    \"Advanced RAG uses sliding windows.\",\n    \"Advanced RAG uses fine-grained segmentation.\",\n    \"Advanced RAG uses metadata to improve selection.\",\n    \"In the RAG FEVER approach, the role of evidence is context for a classification decision.\",\n    \"In the RAG FEVER approach, the output is a single token.\",\n    \"In the survey's Naive/Advanced RAG, the role of evidence is context from which a generated response is composed.\",\n    \"The RAG FEVER approach explicitly does not use supervision on evidence.\",\n    \"The survey treats retrieval quality as a central concern.\",\n    \"The survey states that misaligned chunks degrade output.\",\n    \"A risk profile of the RAG FEVER approach is misclassification due to insufficient or irrelevant evidence.\",\n    \"A risk profile of the survey's RAG approaches is hallucination.\",\n    \"A risk profile of the survey's RAG approaches is redundancy.\",\n    \"A risk profile of the survey's RAG approaches is incoherence.\",\n    \"A risk profile of the survey's RAG approaches is mere echoing of retrieved text.\",\n    \"The optimization focus of the RAG FEVER approach is entailment reasoning over evidence.\",\n    \"The optimization focus of the survey's RAG approaches is selecting the right chunks.\",\n    \"The optimization focus of the survey's RAG approaches includes integrating chunks coherently.\",\n    \"The RAG paper's FEVER setup uses retrieved evidence as input to a reasoning or classification step.\",\n    \"The RAG paper's FEVER setup deliberately avoids supervising the retrieval component.\",\n    \"The survey's strategies treat retrieved evidence as the generative substrate.\",\n    \"The survey's strategies identify selection quality and integration fidelity as primary engineering challenges.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 680,
+    "prompt_eval_count": 623,
+    "total_duration": 5517637897
+  }
+}

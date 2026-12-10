@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided context, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n1.  **RAPTOR** (Sarthi et al., 2024): Described as \"Recursive abstractive processing for tree-organized retrieval,\" addressing recursive retrieval structures and tree-organized data.\n2.  **HotpotQA** (Yang et al., 2018): A dataset for \"diverse, explainable multi-hop question answering.\"\n3.  **MuSiQue** (Trivedi et al., 2022): Focuses on \"Multihop questions via single-hop question composition.\"\n4.  **MultiHop-RAG** (Tang & Yang, 2024): A benchmark for \"retrieval-augmented generation for multi-hop queries.\"\n5.  **IRCoT** (Trivedi et al., 2022): Uses \"chain-of-thought to guide the retrieval process\" and refines it with retrieval results, addressing recursive retrieval.\n6.  **ToC** (Wang et al., 2023): Creates a \"clarification tree that systematically optimizes the ambiguous parts in the Query,\" useful for complex search scenarios.\n7.  **KGP** (Wang et al., 2023b): Proposes a method of building an index between multiple documents using Knowledge Graphs to address \"knowledge retrieval and reasoning problems in a multi-document environment.\"\n8.  **Caire-covid** (Su et al., 2020): A \"question answering and query-focused multi-document summarization system.\"\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but misses the other two specific papers mentioned in the reference answer ('Lost in the Middle' and 'From Local to Global'), instead listing additional papers not included in the reference.\"\n}",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 612,
+    "total_duration": 1348000644
+  }
+}

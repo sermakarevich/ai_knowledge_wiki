@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer the question using only the given excerpts from papers, citing the paper id. If the excerpts are not enough, say so.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[2004.04906] Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, w\n\n[2112.01488] Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and d\n\n[2212.10496] While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Ins\n\n[2401.18059] Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel ap\n\n[2404.16130] The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text co\n\nQuestion: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself:\n\n*   **[2004.04906]**: This paper proposes implementing retrieval using **dense representations** alone, moving away from traditional sparse vector space models like TF-IDF or BM25.\n*   **[2112.01488]**: This paper discusses **late interaction models** that produce multi-vector representations at the token granularity, as an advancement over single-vector representations in neural information retrieval.\n*   **[2212.10496]**: This paper addresses the difficulty of creating effective **fully zero-shot dense retrieval systems** when no relevance labels are available, focusing on the encoding of relevance for retrieval.\n\nThe other excerpts focus on different aspects:\n*   **[2401.18059]** focuses on retrieving \"short contiguous chunks\" vs. holistic document context, which is a method for retrieval, but the excerpt emphasizes the limitation of existing methods and introduces a novel approach to how context is handled (likely affecting both retrieval and generation). However, compared to the explicit focus on retrieval mechanisms in the first three, this is less clearly defined as *only* improving the retrieval step in the snippet provided.\n*   **[2404.16130]** explicitly states that RAG fails on global questions and focuses on the failure mode of the overall RAG pipeline (retrieval + generation) rather than proposing a specific new retrieval algorithm in the snippet.\n\nTherefore, the papers most clearly proposing specific methods to improve the retrieval step are **[2004.04906]**, **[2112.01488]**, and **[2212.10496]**.",
+  "usage": {
+    "eval_count": 375,
+    "prompt_eval_count": 403,
+    "total_duration": 4148267739
+  }
+}

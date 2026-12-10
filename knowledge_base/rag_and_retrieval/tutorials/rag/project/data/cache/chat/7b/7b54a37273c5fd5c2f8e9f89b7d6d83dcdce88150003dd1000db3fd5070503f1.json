@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**HyDE's description of its generated documents:**\n\nThe HyDE paper explicitly characterizes the documents produced by its generative model as unreal and potentially factually wrong. Specifically:\n\n- \"The generated document **is not** real, can contain factual errors but is like a relevant document.\" [hyde \u00a71 Introduction]\n- \"The generated document _is not_ real, can and is likely to be ungrounded factually (Brown et al., 2020; Thoppilan et al., 2022). We _only_ require it to capture relevance pattern.\" [hyde \u00a73.2 HyDE]\n- The encoder is expected to act as a \"lossy compressor, where the extra (hallucinated) details are filtered out from the embedding.\" [hyde \u00a71 Introduction]\n\nSo HyDE's generated documents are acknowledged as hypothetical, potentially hallucinated, and ungrounded\u2014but they are only required to capture the *relevance pattern* of a real document.\n\n**Regarding the \"temporal mismatch\" error in Lost in the Middle:**\n\nI cannot answer this part from the provided documents. The excerpts from the Lost in the Middle paper discuss position bias (primacy and recency effects) and performance degradation when relevant information appears in the middle of long contexts [lost_in_the_middle \u00a7Abstract], but they do not mention a \"temporal mismatch\" error type in its retrieval corpus. The provided excerpts do not contain that specific detail, so I cannot draw the requested contrast.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper explicitly characterizes the documents produced by its generative model as unreal.\",\n    \"The HyDE paper explicitly characterizes the documents produced by its generative model as potentially factually wrong.\",\n    \"The HyDE paper states that the generated document is not real.\",\n    \"The HyDE paper states that the generated document can contain factual errors.\",\n    \"The HyDE paper states that the generated document is like a relevant document.\",\n    \"The HyDE paper states that the generated document is likely to be ungrounded factually.\",\n    \"The HyDE paper states that the generated document is only required to capture the relevance pattern.\",\n    \"The HyDE paper describes the encoder as a lossy compressor.\",\n    \"The HyDE paper states that extra hallucinated details are filtered out from the embedding.\",\n    \"HyDE's generated documents are acknowledged as hypothetical.\",\n    \"HyDE's generated documents are acknowledged as potentially hallucinated.\",\n    \"HyDE's generated documents are acknowledged as ungrounded.\",\n    \"HyDE's generated documents are only required to capture the relevance pattern of a real document.\",\n    \"The provided excerpts from the Lost in the Middle paper discuss position bias.\",\n    \"The provided excerpts from the Lost in the Middle paper discuss primacy and recency effects.\",\n    \"The provided excerpts from the Lost in the Middle paper discuss performance degradation when relevant information appears in the middle of long contexts.\",\n    \"The provided excerpts from the Lost in the Middle paper do not mention a temporal mismatch error type in its retrieval corpus.\",\n    \"The provided excerpts do not contain the specific detail regarding a temporal mismatch error type.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 362,
+    "prompt_eval_count": 351,
+    "total_duration": 3209833300
+  }
+}

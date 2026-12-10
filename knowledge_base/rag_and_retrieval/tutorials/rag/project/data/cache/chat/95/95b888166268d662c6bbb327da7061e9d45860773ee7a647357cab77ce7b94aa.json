@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR** [raptor]: Proposes a **hierarchical tree structure** (treedecoding algorithm) for retrieval. It organizes text into a tree and uses mechanisms like \"Tree Traversal Retrieval\" and \"Collapsed Tree Retrieval\" to navigate the structure based on cosine similarity, rather than just selecting flat top-k chunks [raptor].\n*   **GraphRAG** [graphrag]: Utilizes a **Knowledge Graph (KG)** and focuses on the graph's **modularity**. It recursively creates increasingly global summaries by partitioning the graph into nested modular communities, moving beyond standard vector-based chunk retrieval [graphrag].\n*   **Self-RAG** [self_rag]: Introduces a **self-reflective loop** (adaptive/iterative retrieval). It uses \"reflection tokens\" to allow the model to autonomously decide when to retrieve and critique its own outputs, rather than indiscriminately retrieving a fixed number of passages [self_rag].\n*   **KGP (Knowledge Graph Prompting)** [rag_survey]: Proposes building an index using **Knowledge Graphs** to capture logical relationships between document content and structure, using nodes for paragraphs/structures and edges for similarities [rag_survey].\n*   **G-Retriever** [rag_survey]: Integrates Graph Neural Networks (GNNs) and RAG to enhance **graph comprehension** and question-answering, utilizing the **Prize-Collecting Steiner Tree (PCST)** optimization problem for targeted graph retrieval [rag_survey].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the three core papers (RAPTOR, GraphRAG, Self-RAG) but includes two additional papers (KGP, G-Retriever) that are not mentioned in the reference answer, making it less precise than the reference.\"\n}",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 582,
+    "total_duration": 1378298646
+  }
+}

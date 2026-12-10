@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **3 ColBERTv2** > **3.1 Modeling**]\n into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder. We also employ in-batch negatives per GPU, where a cross-entropy loss is applied to the positive score of each query against all passages corresponding to other queries in the same batch. We repeat this procedure once to refresh the index and thus the sampled negatives. \n\nDenoised training with hard negatives has been positioned in recent work as ways to bridge the gap between single-vector and interaction-based models, including late interaction architectures like ColBERT. Our results in \u00a75 reveal that such supervision can improve multi-vector models dramatically, resulting in state-of-the-art retrieval quality.\n\n[colbertv2 \u00a7summary/L1]\nColBERTv2, introduced by Keshav Santhanam, Omar Khattab, Jon Saad-Falcon, Christopher Potts, and Matei Zaharia, is a late-interaction neural information retrieval model that improves upon the original ColBERT architecture by combining denoised supervision with a residual compression mechanism. By leveraging a 22M-parameter MiniLM cross-encoder for distillation and hard-negative mining, ColBERTv2 achieves state-of-the-art retrieval quality, attaining an MRR@10 of 39.7 on the MS MARCO Passage Ranking development set and outperforming baselines like SPLADEv2 and RocketQAv2 on 22 of 28 out-of-domain benchmarks, including BEIR and the newly introduced LoTTE dataset. The model\u2019s residual compression reduces the space footprint by 6\u201310\u00d7, lowering the index size for MS MARCO from 154 GiB to 16\u201325 GiB (at 1\u20132 bits per dimension), which is competitive with single-vector models while maintaining high retrieval accuracy and query latencies of 50\u2013250 milliseconds.\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **3 ColBERTv2** > **3.2 Supervision**]\n scheme that selects challenging negatives and avoids rewarding false positives or penalizing false negatives. To this end, we start with a ColBERT model trained with triples as in Khattab et al. (2021b), using this to index the training passages with ColBERTv2 compression. \n\nFor each training query, we retrieve the top- _k_ passages. We feed each of those query\u2013passage pairs into a cross-encoder reranker. We use a 22M-parameter MiniLM (Wang et al., 2020) crossencoder trained with distillation by Thakur et al. (2021).<sup>2</sup> This small model has been shown to exhibit very strong performance while being relatively efficient for inference, making it suitable for distillation. \n\n\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **1 Introduction**]\n couple those in **ColBERTv2** ,<sup>1</sup> a new late-interaction retriever that employs a simple combination of distillation from \n\n> 1Code, models, and LoTTE data are maintained at https: //github.com/stanford-futuredata/ColBERT \n\n\n\n<!-- page 2 -->\na cross-encoder and hard-negative mining (\u00a73.2) to boost quality beyond any existing method, and then uses a _residual compression_ mechanism (\u00a73.3) to reduce the space footprint of late interaction by 6\u201310 _\u00d7_ while preserving quality. As a result, ColBERTv2 establishes state-of-the-art retrieval quality both _within_ and _outside_ its training domain with a competitive space footprint with typical single\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **Broader Impact & Ethical Considerations**]\n future exploration of tradeoffs is reranking architectures over various systems with \n\ncross-encoders, which are known to be expensive yet precise due to their highly expressive capacity. \n\n## **Research Limitations** \n\nWhile we evaluate ColBERTv2 on a wide range of tests, all of our benchmarks are in English and, in line with related work, our out-of-domain tests evaluate models that are trained on MS MARCO. We expect our approach to work effectively for other languages and when all models are trained using other, smaller training set (e.g., NaturalQuestions), but we leave such tests to future work. \n\nWe have observed consistent gains for ColBERTv2 against existing state-of-the-art systems across many diverse settings. Despite this, almost all IR datasets contain false negatives (i.e\n\nQuestion: What specific loss function does ColBERTv2 use to distill cross-encoder scores into the ColBERT architecture?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "ColBERTv2 uses **KL Divergence** as the loss function to distill cross-encoder scores into the ColBERT architecture [colbertv2 \u00a73.1 Modeling].",
+  "usage": {
+    "eval_count": 39,
+    "prompt_eval_count": 1122,
+    "total_duration": 22247016898
+  }
+}

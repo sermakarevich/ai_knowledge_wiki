@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: Based on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. Ragas: Automated Evaluation of Retrieval Augmented Generation**\n*   **Focus:** This paper presents **Ragas**, a framework for the automated assessment of retrieval-augmented generation systems, specifically targeting settings where reference answers may not be available [ragas \u00a71 Introduction].\n*   **Methodology:**\n    *   It estimates different proxies for correctness and the usefulness of retrieved passages without relying on reference answers [ragas \u00a71 Introduction].\n    *   It addresses the limitations of standard evaluations (such as perplexity or short extractive QA) which may not predict downstream performance or are inaccessible for closed models like ChatGPT/GPT-4 [ragas \u00a71 Introduction].\n    *   It integrates with widely used frameworks like `llama-index` and `Langchain` to allow developers to incorporate evaluation into their standard workflows [ragas \u00a71 Introduction].\n    *   It discusses methods for estimating faithfulness, including analyzing token probabilities (e.g., BARTScore) and using LLMs to detect hallucinations, while noting that some methods requiring access to hidden states are unsuitable for API-based models [ragas \u00a72 Related Work].\n\n**2. From Local to Global: A GraphRAG Approach to Query-Focused Summarization**\n*   **Focus:** This paper proposes an approach for **adaptive benchmarking** to evaluate global sensemaking over an entire corpus, contrasting with standard benchmarks that focus on explicit fact retrieval [graphrag \u00a72.3 Adaptive benchmarking for RAG Evaluation].\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** It dynamically generates evaluation benchmarks tailored to specific domains or use cases [graphrag \u00a72.3 Adaptive benchmarking for RAG Evaluation].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the primary paper (Ragas) and its methodology but fails to mention the other specific papers cited in the reference answer (Seven Failure Points and Lost in the Middle) as context for the topic.\"\n}",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 646,
+    "total_duration": 47640122099
+  }
+}

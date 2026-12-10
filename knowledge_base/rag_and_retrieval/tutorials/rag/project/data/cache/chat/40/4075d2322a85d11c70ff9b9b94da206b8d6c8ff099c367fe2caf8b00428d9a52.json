@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n>_\u2032_</sup> _\u03b8_<sup>(</sup><sup>_yi|x, y_1:</sup><sup>_i\u2212_1) into a standard beam decoder.</sup> \n\n**RAG-Sequence** For RAG-Sequence, the likelihood _p_ ( _y|x_ ) does not break into a conventional pertoken likelihood, hence we cannot solve it with a single beam search. Instead, we run beam search for each document _z_ , scoring each hypothesis using _p\u03b8_ ( _yi|x, z, y_ 1: _i\u2212_ 1). This yields a set of hypotheses _Y_ , some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis _y_ we\n\n[excerpt 2]\n set of hypotheses _Y_ , some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis _y_ we run an additional forward pass for each document _z_ for which _y_ does not appear in the beam, multiply generator probability with _p\u03b7_ ( _z|x_ ) and then sum the probabilities across beams for the marginals. We refer to this decoding procedure as \u201cThorough Decoding.\u201d For longer output sequences, _|Y |_ can become large, requiring many forward passes. For more efficient decoding, we can make a further approximation that _p\u03b8_ ( _y|x, zi_ ) _\u2248_ 0 where _y_ was not generated during beam search from _x, zi_ . This avoids\n\n[excerpt 3]\n _y|x, zi_ ) _\u2248_ 0 where _y_ was not generated during beam search from _x, zi_ . This avoids the need to run additional forward passes once the candidate set _Y_ has been generated. We refer to this decoding procedure as \u201cFast Decoding.\u201d \n\n### **3 Experiments** \n\nWe experiment with RAG in a wide range of knowledge-intensive tasks. For all experiments, we use a single Wikipedia dump for our non-parametric knowledge source. Following Lee et al. [31] and Karpukhin et al. [26], we use the December 2018 dump. Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents. We use the document encoder to compute an",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "For RAG-Sequence, where likelihood does not decompose into per-token probabilities, the authors propose two decoding strategies: \u201cThorough Decoding,\u201d which runs additional forward passes for documents where a hypothesis did not appear in the beam to estimate marginals, and \u201cFast Decoding,\u201d which approximates the probability as zero for such cases to avoid extra passes. In experiments using a single Wikipedia dump (December 2018) split into 21M disjoint 100-word chunks, these methods are applied to knowledge-intensive tasks.",
+  "usage": {
+    "eval_count": 111,
+    "prompt_eval_count": 549,
+    "total_duration": 17275915005
+  }
+}

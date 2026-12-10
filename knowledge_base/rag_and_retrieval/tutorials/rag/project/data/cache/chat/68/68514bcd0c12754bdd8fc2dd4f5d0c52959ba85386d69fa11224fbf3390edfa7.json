@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAPTOR paper does not evaluate its model on the BEIR benchmark; instead, it reports performance on the NarrativeQA, QASPER, and QuALITY datasets. In contrast, the ColBERTv2 paper explicitly evaluates its model on the BEIR benchmark (specifically 13 diverse retrieval and semantic-similarity tasks) as part of its out-of-domain evaluation, reporting results using the official nDCG@10 metric.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAPTOR paper does not evaluate its model on the BEIR benchmark.\",\n    \"The RAPTOR paper reports performance on the NarrativeQA dataset.\",\n    \"The RAPTOR paper reports performance on the QASPER dataset.\",\n    \"The RAPTOR paper reports performance on the QuALITY dataset.\",\n    \"The ColBERTv2 paper explicitly evaluates its model on the BEIR benchmark.\",\n    \"The ColBERTv2 paper evaluates its model on 13 diverse retrieval and semantic-similarity tasks.\",\n    \"The BEIR benchmark evaluation in the ColBERTv2 paper is part of its out-of-domain evaluation.\",\n    \"The ColBERTv2 paper reports results using the official nDCG@10 metric.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 168,
+    "prompt_eval_count": 128,
+    "total_duration": 1961439367
+  }
+}

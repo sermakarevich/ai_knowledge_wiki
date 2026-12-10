@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (DPR)** uses **Exact Match (EM) Accuracy** and **Retrieval Accuracy** (percentage of top-k retrieved passages containing the answer) as its primary metrics. The text states that results are reported as \"End-to-end QA (Exact Match) Accuracy\" [dpr \u00a76.2 Results] and \"Top-20 & Top-100 retrieval accuracy... measured as the percentage of top 20/100 retrieved passages that contain the answer\" [dpr \u00a75 Experiments: Passage Retrieval].\n\n**Passage B (GraphRAG)** uses a **head-to-head comparison approach** with an LLM evaluator to judge relative performance based on three specific qualitative criteria: **Comprehensiveness**, **Diversity**, and **Empowerment**. The text notes that due to the \"lack of gold standard answers,\" they adopt this method where an LLM judges relative performance according to these criteria [graphrag \u00a73.3 Criteria for Evaluating Global Sensemaking].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes the DPR approach.\",\n    \"Passage B describes the GraphRAG approach.\",\n    \"DPR uses Exact Match (EM) Accuracy as a primary metric.\",\n    \"DPR uses Retrieval Accuracy as a primary metric.\",\n    \"Retrieval Accuracy is defined as the percentage of top-k retrieved passages containing the answer.\",\n    \"DPR results are reported as End-to-end QA (Exact Match) Accuracy.\",\n    \"DPR reports Top-20 retrieval accuracy.\",\n    \"DPR reports Top-100 retrieval accuracy.\",\n    \"Top-20 and Top-100 retrieval accuracy are measured as the percentage of retrieved passages that contain the answer.\",\n    \"GraphRAG uses a head-to-head comparison approach for evaluation.\",\n    \"GraphRAG uses an LLM evaluator to judge relative performance.\",\n    \"GraphRAG evaluation is based on three specific qualitative criteria.\",\n    \"The three criteria for GraphRAG evaluation are Comprehensiveness, Diversity, and Empowerment.\",\n    \"GraphRAG adopts the head-to-head comparison method due to the lack of gold standard answers.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 256,
+    "prompt_eval_count": 264,
+    "total_duration": 24456259510
+  }
+}

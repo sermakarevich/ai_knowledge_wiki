@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > E HALLUCINATION ANALYSIS > E.3 IMPACT ON QA TASKS\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > E HALLUCINATION ANALYSIS > E.3 IMPACT ON QA TASKS\n\nIn our findings, hallucinations had no discernible impact on the performance of QA tasks. This suggests that hallucination is not a major concerns for the summarization component in our RAPTOR architecture. \n\nF PSEUDOCODE FOR RETRIEVAL METHODS \n\n**Algorithm 1** Tree Traversal Algorithm **function** TRAVERSETREE(tree _,_ query _, k_ ) _S_ current _\u2190_ tree.layer[0] **for** layer in range(tree.num ~~l~~ ayers) **do** _topk \u2190_ [] **for** node in _S_ current **do** _score \u2190_ dot ~~p~~ roduct(query, node) top k.append((node, score)) **end for** _S_ layer _\u2190_ sorted(top ~~k~~ )[:k].nodes _S_ current _\u2190 S_ layer **end for return** _S_ 0 _\u222a S_ 1 _\u222a S_ 2 _\u222a . . . \u222a Sk_ **end function** \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The RAPTOR paper proposes a tree-structured retrieval method that recursively embeds, clusters, and summarizes text chunks to improve holistic document understanding. This section presents the pseudocode for the tree traversal algorithm used during inference to retrieve relevant nodes across different levels of abstraction.",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 586,
+    "total_duration": 1374492018
+  }
+}

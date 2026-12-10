@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts contain references to the paper \"Leveraging passage retrieval with generative models for open domain question answering\" by Gautier Izacard and Edouard Grave (2020/2021) in the references of [lost_in_the_middle], [dpr], [self_rag], [seven_failure_points], and [colbertv2]. However, the excerpts do not contain the text of the HyDE paper, nor do they describe the role of a contrastive encoder in its architecture.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain the answer to the question.\",\n    \"The provided excerpts contain references to the paper 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The paper 'Leveraging passage retrieval with generative models for open domain question answering' is authored by Gautier Izacard and Edouard Grave.\",\n    \"The paper 'Leveraging passage retrieval with generative models for open domain question answering' was published in 2020 or 2021.\",\n    \"The reference to the Izacard and Grave paper appears in the references of [lost_in_the_middle].\",\n    \"The reference to the Izacard and Grave paper appears in the references of [dpr].\",\n    \"The reference to the Izacard and Grave paper appears in the references of [self_rag].\",\n    \"The reference to the Izacard and Grave paper appears in the references of [seven_failure_points].\",\n    \"The reference to the Izacard and Grave paper appears in the references of [colbertv2].\",\n    \"The provided excerpts do not contain the text of the HyDE paper.\",\n    \"The provided excerpts do not describe the role of a contrastive encoder in the HyDE architecture.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 287,
+    "prompt_eval_count": 155,
+    "total_duration": 24985430968
+  }
+}

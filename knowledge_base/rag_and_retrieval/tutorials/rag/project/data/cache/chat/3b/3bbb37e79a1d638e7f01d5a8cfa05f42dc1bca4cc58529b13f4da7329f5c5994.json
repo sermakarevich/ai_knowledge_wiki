@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\n\nPassage:\n alone in<br>the darkness. The Prince is unable to find Cinderella and goes in search of her . . . She<br>forgave her sisters, and treated them always very kindly, and the Prince had great cause<br>to beglad that he had found theglass slipper.|\n|**DPR**|Two mice were turned into footmen; four grasshoppers into white horses. Next, the<br>Fairy touched Cinderella\u2019s rags, and they became rich satin robes, trimmed with point<br>lace. ... Alas! the clock had struck Eleven. She found no coach, only a pumpkin, and<br>the rat and mice ran quickly away when they saw her; while all her fine dress turned to<br>rags, and she had to run home alone. . . They told her a beautiful Princess had been at<br>the ball,with whom the Prince was delighted. Theydid not know it was Cinderella.|\n||**Question: How does Cinderella find a happy ending?**|\n|**RAPTOR**|The story of Cinderella involves her godmother, a fairy, who transforms a pumpkin<br>into a grand coach with her wand and allows Cinderella to attend the ball. However,<br>Cinderella must return home before the clock strikes eleven or her dress will turn back<br>into rags... Cinderella impresses the Prince at the ball but leaves before he can find<br>out who she is... The Prince searched for the owner of a lost glass slipper and found it<br>belonged to Cinderella. She forgave her sisters and the Prince was glad to have found<br>her.|\n|**DPR**|the clock had struck Eleven. . . The Prince was very much surprised when he missed<br>Cinderella again, and leaving the ball, went in search of her. . .<br>Fairy touched Cin-<br>derella\u2019s rags, and they became rich satin robes, trimmed with point lace... Her old<br>shoes became a charming pair of glass slippers, which shone like diamonds. \u201cNow go<br>to the ball, my love,\u201d she said, \u201cand enjoy yourself. But remember, you must leave the<br>room before the clock strikes eleven. If you do not your dress will return to its original<br>rags.\u201d|\n\n\n\nTable 13: Relevant excerpts from text retrieved by RAPTOR and DPR for the questions on the fairytale Cinderella. \n\n## I ANALYSIS OF DIFFERENT LAYERS ON RAPTOR\u2019S PERFORMANCE \n\nI.1 HOW DO DIFFERENT LAYERS IMPACT PERFORMANCE ? \n\nIn this section, we present a detailed breakdown of RAPTOR\u2019s retrieval performance when querying different layers of the hierarchical tree structure for various stories. These tables validate the utility of RAPTOR\u2019s multi-layered structure for diverse query requirements. \n\nTable 14: Performance of RAPTOR when querying different layers of the tree for Story 2. \n\n|**Layers Queried / Start Layer**|**Layer 0 (Leaf Nodes)**|**Layer 1**|**Layer 2**|\n|---|---|---|---|\n|1 layer|58.8|47.1|41.1|\n|2 layers|-|**64.7**|52.9|\n|3 layers|-|-|47.1|\n\n\n\n21 \n\n\n\n<!-- page 22 -->\nPublished as a conference paper at ICLR 2024 \n\n\n\n<!-- Start of picture text -->\nNarrativeQA Quality Qasper<br>DPRSBERTBM25 SBERT8M25 80 BM2M5SBERT<br>20<br>Layer 2 Layer 4 Layer 1 Layer 0 Layer 1 Layer 2<br>Layer Layer<br><!-- End of picture text -->\n\nFigure 7: Histogram showing the percentage of nodes retrieved from different layers of\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 923,
+    "total_duration": 904790796
+  }
+}

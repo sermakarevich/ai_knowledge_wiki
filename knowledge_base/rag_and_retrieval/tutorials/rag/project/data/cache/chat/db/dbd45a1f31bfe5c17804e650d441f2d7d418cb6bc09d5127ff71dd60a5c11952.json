@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the question into 2-4 short sub-questions, each retrievable on its own. One per line, numbered, no other text.",
+          "role": "system"
+        },
+        {
+          "content": "Break the question below into 2-4 sub-questions, each of which could be answered from a single passage of an academic corpus. Reply with numbered lines only (e.g. '1. ...\\n2. ...'). No other text.\n\nQuestion: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\n\nSub-questions:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 240,
+      "seed": 42,
+      "temperature": 0.3
+    }
+  },
+  "response": "1. What are the primary components of the retrieval-augmented generation pipeline?\n2. Which papers in the corpus propose methods specifically targeting the improvement of the retrieval step?\n3. How do these proposed retrieval methods differ from approaches focused on answer generation or evaluation?",
+  "usage": {
+    "eval_count": 55,
+    "prompt_eval_count": 133,
+    "total_duration": 36210676723
+  }
+}

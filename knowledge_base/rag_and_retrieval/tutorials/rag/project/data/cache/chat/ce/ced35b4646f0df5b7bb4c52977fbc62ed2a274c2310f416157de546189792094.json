@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Scope:** The paper explicitly evaluates ColBERTv2 on the BEIR benchmark as part of its out-of-domain retrieval quality assessment [colbertv2 \u00a75.2].\n*   **Metrics:** It reports results using the **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Comparison:** It compares ColBERTv2 against a wide range of recent and state-of-the-art retrieval systems, including single-vector models (DPR, ANCE, MoDIR) and distillation-based models (TAS-B, SPLADEv2, RocketQAv2) [colbertv2 \u00a75.2].\n*   **Task Categorization:** The evaluation divides the BEIR tasks into \u201csearch\u201d (natural queries/questions) and \u201csemantic relatedness\u201d (e.g., citation-relatedness) to reflect the nature of the queries [colbertv2 \u00a75.2].\n*   **Results:** ColBERTv2 is reported to be among the strongest models, often outperforming single-vector systems and tying or leading SPLADEv2 on several benchmarks [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Scope:** The provided excerpts for RAPTOR **do not mention** the BEIR benchmark. Instead, the RAPTOR excerpts focus on evaluations using the **QuALITY**, **QASPER**, and **NarrativeQA** datasets [raptor \u00a74 EXPERIMENTS].\n*   **Metrics:** The RAPTOR excerpts report metrics such as **Accuracy**, **Answer F1**, **ROUGE-L**, **BLEU-1**, **BLEU-4**, and **METEOR** [",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 is evaluated on the BEIR benchmark.\",\n    \"ColBERTv2's evaluation on BEIR is part of its out-of-domain retrieval quality assessment.\",\n    \"ColBERTv2 reports results using the nDCG@10 metric.\",\n    \"ColBERTv2 is compared against single-vector models.\",\n    \"DPR is a single-vector model compared against ColBERTv2.\",\n    \"ANCE is a single-vector model compared against ColBERTv2.\",\n    \"MoDIR is a single-vector model compared against ColBERTv2.\",\n    \"ColBERTv2 is compared against distillation-based models.\",\n    \"TAS-B is a distillation-based model compared against ColBERTv2.\",\n    \"SPLADEv2 is a distillation-based model compared against ColBERTv2.\",\n    \"RocketQAv2 is a distillation-based model compared against ColBERTv2.\",\n    \"ColBERTv2's evaluation divides BEIR tasks into 'search' and 'semantic relatedness'.\",\n    \"The 'search' category in ColBERTv2's evaluation includes natural queries and questions.\",\n    \"The 'semantic relatedness' category in ColBERTv2's evaluation includes citation-relatedness.\",\n    \"ColBERTv2 is reported to be among the strongest models on the BEIR benchmark.\",\n    \"ColBERTv2 often outperforms single-vector systems on the BEIR benchmark.\",\n    \"ColBERTv2 ties or leads SPLADEv2 on several BEIR benchmarks.\",\n    \"The provided excerpts for RAPTOR do not mention the BEIR benchmark.\",\n    \"RAPTOR's excerpts focus on evaluations using the QuALITY dataset.\",\n    \"RAPTOR's excerpts focus on evaluations using the QASPER dataset.\",\n    \"RAPTOR's excerpts focus on evaluations using the NarrativeQA dataset.\",\n    \"RAPTOR's excerpts report the Accuracy metric.\",\n    \"RAPTOR's excerpts report the Answer F1 metric.\",\n    \"RAPTOR's excerpts report the ROUGE-L metric.\",\n    \"RAPTOR's excerpts report the BLEU-1 metric.\",\n    \"RAPTOR's excerpts report the BLEU-4 metric.\",\n    \"RAPTOR's excerpts report the METEOR metric.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 488,
+    "prompt_eval_count": 422,
+    "total_duration": 4164975630
+  }
+}

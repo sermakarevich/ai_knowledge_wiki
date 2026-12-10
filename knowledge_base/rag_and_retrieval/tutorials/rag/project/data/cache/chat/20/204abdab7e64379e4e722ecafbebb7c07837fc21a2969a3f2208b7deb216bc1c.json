@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: Based on the provided context, the two passages take notably different approaches to evaluation:\n\n**Passage A (RAG evaluation overview [1])** takes a broad, taxonomy-driven approach to metrics. It catalogues standard, task-specific metrics such as EM and F1 scores for question answering, Accuracy for fact-checking, and BLEU/ROUGE for answer quality. Importantly, it highlights a significant gap: there is a \"notable paucity of research dedicated to evaluating the distinct characteristics of RAG models\" [1]. It further cautions that the metrics listed (Hit Rate, MRR, NDCG, BLEU, ROUGE/ROUGE-L) are \"traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" [1]. In short, Passage A frames evaluation as an area still lacking RAG-specific, standardized methodology.\n\n**Passage B (RAPTOR's evaluation [2])** takes a much more concrete, implementation-oriented approach. Rather than surveying a suite of general metrics, it focuses on a specific retrieval strategy (collapsed tree with a 2000-token limit, roughly equivalent to top-20 nodes) and tailors context length to model constraints (e.g., 400 tokens for UnifiedQA, which has a 512-token max context) [2]. It also incorporates a **qualitative study**\u2014using a 1500-word Cinderella fairytale with thematic, multi-hop questions\u2014to directly compare RAPTOR's retrieval process against Dense Passage Retrieval (DPR) methods [2].\n\n**Key differences summarized:**\n\n| Aspect | Passage A [1] | Passage B [2] |\n|---|---|---|\n| Scope | Broad survey of general metrics across RAG tasks | Specific, single-method evaluation (RAPTOR) |\n| Metric philosophy | Relies on inherited, task-specific metrics (EM, F1, BLEU, ROUGE) | Combines a token-based retrieval setup with a qualitative comparative study |\n| Gap awareness | Explicitly flags the lack of RAG-specific standards | Focuses on demonstrating practical benefits of a particular approach |\n| Evaluation type | Primarily quantitative (metric-based) | Mix of quantitative setup and qualitative analysis |\n\nIn essence, Passage A acknowledges that the field still depends on borrowed, traditional metrics and calls for more RAG-tailored evaluation, while Passage B exemplifies a practical, method-specific evaluation that blends quantitative constraints with qualitative comparison [1][2].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer describes Passage B as a specific evaluation of the RAPTOR method using qualitative studies, whereas the reference answer states that Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance), indicating the model failed to identify the core content of Passage B.\"\n}",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 680,
+    "total_duration": 1508129002
+  }
+}

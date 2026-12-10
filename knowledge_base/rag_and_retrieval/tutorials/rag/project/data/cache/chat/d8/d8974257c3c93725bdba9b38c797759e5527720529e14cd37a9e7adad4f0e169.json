@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step:\n\n*   **[2212.10496]**: Proposes **HyDE (Hypothetical Document Embeddings)**, which generates a hypothetical document to guide dense retrieval without needing relevance labels [2212.10496].\n*   **[2401.15884]**: Proposes **CRAG (Corrective Retrieval-Augmented Generation)**, which uses a lightweight retrieval evaluator to assess the relevance of retrieved documents and triggers corrective actions (such as refining documents into knowledge strips or resorting to web search) if the initial retrieval is deemed incorrect or ambiguous [2401.15884].\n*   **[2312.10997]**: Discusses **Advanced RAG** strategies that include **query transformation** (such as Query Rewrite, HyDE, and Step-back Prompting) and **query routing** (Metadata Router, Semantic Router) to optimize the retrieval process [2312.10997]. It also mentions **Iterative Retrieval** and **Recursive Retrieval** as methods to refine search queries and context [2312.10997].\n*   **[2005.11401]**: Introduces the **RAG** architecture, which involves learning a retrieval module to augment pre-trained generative language models, specifically highlighting \"Learned Retrieval\" and memory-based architectures to retrieve raw text [2005.11401].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Paper [2212.10496] proposes a method called HyDE.\",\n    \"HyDE stands for Hypothetical Document Embeddings.\",\n    \"HyDE generates a hypothetical document to guide dense retrieval.\",\n    \"HyDE does not require relevance labels.\",\n    \"Paper [2401.15884] proposes a method called CRAG.\",\n    \"CRAG stands for Corrective Retrieval-Augmented Generation.\",\n    \"CRAG uses a lightweight retrieval evaluator.\",\n    \"The CRAG evaluator assesses the relevance of retrieved documents.\",\n    \"CRAG triggers corrective actions if initial retrieval is deemed incorrect or ambiguous.\",\n    \"A corrective action in CRAG involves refining documents into knowledge strips.\",\n    \"A corrective action in CRAG involves resorting to web search.\",\n    \"Paper [2312.10997] discusses Advanced RAG strategies.\",\n    \"Advanced RAG strategies include query transformation.\",\n    \"Query transformation methods include Query Rewrite.\",\n    \"Query transformation methods include HyDE.\",\n    \"Query transformation methods include Step-back Prompting.\",\n    \"Advanced RAG strategies include query routing.\",\n    \"Query routing methods include Metadata Router.\",\n    \"Query routing methods include Semantic Router.\",\n    \"Paper [2312.10997] mentions Iterative Retrieval.\",\n    \"Paper [2312.10997] mentions Recursive Retrieval.\",\n    \"Iterative Retrieval and Recursive Retrieval are methods to refine search queries and context.\",\n    \"Paper [2005.11401] introduces the RAG architecture.\",\n    \"The RAG architecture involves learning a retrieval module.\",\n    \"The RAG architecture augments pre-trained generative language models.\",\n    \"Paper [2005.11401] highlights Learned Retrieval.\",\n    \"Paper [2005.11401] highlights memory-based architectures.\",\n    \"Memory-based architectures are used to retrieve raw text.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 453,
+    "prompt_eval_count": 371,
+    "total_duration": 9650634217
+  }
+}

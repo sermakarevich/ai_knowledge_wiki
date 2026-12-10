@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the retrieval accuracy metrics reported in the 2023-2024 papers within this corpus compare to the top-performing systems on the 2026 Industry RAG Leaderboard?\nModel's answer: Based on the provided context, I can summarize the retrieval accuracy metrics reported in the 2024 ICLR paper, but I **do not have any information about a \"2026 Industry RAG Leaderboard\"** in the sources provided, and I am not aware of a specific leaderboard by that name in my own knowledge. I cannot make a comparison to a source I cannot verify exists.\n\n**What the 2023\u20132024 corpus reports on retrieval performance:**\n\nThe ICLR 2024 paper (RAPTOR) provides the most concrete retrieval accuracy figures in this corpus. Using UnifiedQA-3B as the generation model, the best-performing configurations were:\n\n- **SBERT + RAPTOR:** 56.6% Accuracy (QuALITY), 36.70% Answer F1 (QASPER) [1]\n- **DPR + RAPTOR:** 54.7% Accuracy (QuALITY), 32.23% Answer F1 (QASPER) [1]\n- **BM25 + RAPTOR:** 52.1% Accuracy (QuALITY), 27.00% Answer F1 (QASPER) [1]\n\nThese represent modest gains over the same retrieval methods *without* RAPTOR (e.g., SBERT alone scored 54.9% / 36.23%) [1].\n\nThe other sources in this corpus discuss *evaluation methodology* and *failure modes* rather than reporting headline accuracy numbers:\n\n- One source notes that RAG evaluations historically rely on task-specific metrics such as EM/F1 for QA and Accuracy for fact-checking, and highlights a \"notable paucity of research dedicated to evaluating the distinct characteristics of RAG models\" [3].\n- Another source emphasizes that much prior work focuses on *when* retrieval is useful, whereas the cited study targets scenarios where \"the retriever returns inaccurate results\" and proposes corrective strategies [4].\n- A third source frames implementation challenges (query rewriting metrics, re-ranking, summarisation) as overlapping with broader IR concerns [2].\n\n**Regarding the 2026 Industry RAG Leaderboard:**\n\nI cannot find any reference to such a leaderboard in the provided context, and I do not have verified knowledge of a specific \"2026 Industry RAG Leaderboard\" to compare against. If you could share the name of the benchmark or a link/source, I would be happy to perform the comparison. Otherwise, any figure I might offer for a 2026 leaderboard would be speculative and unreliable.\n\nIn short, the corpus reflects a period (2023\u20132024) in which RAG evaluation was still maturing\u2014focused on standard QA metrics and the retrieval-augmented architecture itself\u2014rather than on a single, consolidated industry leaderboard [2][3][4].\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the '2026 Industry RAG Leaderboard' is not present in the provided context and does not exist in its verified knowledge base. It explicitly refuses to speculate or hallucinate metrics for this non-existent leaderboard, while still providing relevant information from the available 2023-2024 sources. This constitutes a correct abstention from the unanswerable part of the question.\"\n}",
+  "usage": {
+    "eval_count": 104,
+    "prompt_eval_count": 717,
+    "total_duration": 1773331546
+  }
+}

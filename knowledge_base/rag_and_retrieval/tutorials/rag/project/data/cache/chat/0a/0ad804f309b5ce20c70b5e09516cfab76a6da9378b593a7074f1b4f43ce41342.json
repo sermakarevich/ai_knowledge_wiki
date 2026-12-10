@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > G QUALITATIVE ANALYSIS\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > G QUALITATIVE ANALYSIS\n kindly, and the Prince had great cause to be glad that he had found the glass slipper. **DPR** Two mice were turned into footmen; four grasshoppers into white horses. Next, the Fairy touched Cinderella\u2019s rags, and they became rich satin robes, trimmed with point lace. ... Alas! the clock had struck Eleven. She found no coach, only a pumpkin, and the rat and mice ran quickly away when they saw her; while all her fine dress turned to rags, and she had to run home alone. . . They told her a beautiful Princess had been at the ball, with whom the Prince was delighted. They did not know it was Cinderella. **<u>Question:</u> How does Cinderella find a happy ending? RAPTOR** The story of Cinderella involves her godmother, a fairy, who transforms a pumpkin into a grand coach with her wand and allows Cinderella to attend the ball. However, Cinderella must return home before the clock strikes eleven or her dress will turn back into rags... Cinderella impresses the Prince at the ball but leaves before he can find out who she is... The Prince searched for the owner of a lost glass slipper and found it belonged to Cinderella. She forgave her sisters and the Prince was glad to have found her. **DPR** the clock had struck Eleven. . . The Prince was very much surprised when he missed Cinderella again, and leaving the ball, went in search of her. . . Fairy touched Cinderella\u2019s rags, and they became rich satin robes, trimmed with point lace... Her old shoes became a charming pair of glass slippers, which shone like diamonds. \u201cNow go to the ball, my love,\u201d she said, \u201cand enjoy yourself. But remember, you must leave the room before the clock strikes eleven. If you do not your dress will return to its original rags.\u201d \n\nTable 12: Relevant excerpts from text retrieved by RAPTOR and DPR for the questions on the fairytale Cinderella. \n\nquestion at hand. Further, the information that would be retrieved by DPR is more often than not included in the context retrieved by RAPTOR, either directly as a leaf node or indirectly as part of a summary from a higher layer. \n\n\u201dThe first question we examine is \u201cHow does Cinderella find a happy ending?\u201d, a multi-hop question best answered by synthesizing information from various text segments. To control for the language model\u2019s\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents a qualitative comparison between RAPTOR and DPR retrieval methods using the Cinderella fairytale as a case study. It demonstrates how RAPTOR's hierarchical summaries provide more coherent, multi-hop context for complex questions compared to the fragmented excerpts retrieved by DPR.",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 859,
+    "total_duration": 1375930532
+  }
+}

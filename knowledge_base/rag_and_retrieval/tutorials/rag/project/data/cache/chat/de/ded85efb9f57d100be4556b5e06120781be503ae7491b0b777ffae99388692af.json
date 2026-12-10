@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] Recursive retrieval is often used in information retrieval and NLP to improve the depth and relevance of search results. The process involves iteratively refining search queries based on the results obtained from previous searches. Recursive Retrieval aims to enhance the search experience by gradually converging on the most pertinent information through a feedback loop. IRCoT [61] uses chain-of-thought to guide the retrieval process and refines the CoT with the obtained retrieval results. ToC [57] creates a clarification tree that systematically optimizes the ambiguous parts in the Query. It can be particularly useful in complex search scenarios where the user\u2019s needs are not entirely clear from the outset or where the information sought is highly specialized or nuanced. The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. To address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive retrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval\n\n[1] [raptor] We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\n[2] [rag_survey] - [118] Z. Yang, P. Qi, S. Zhang, Y. Bengio, W. W. Cohen, R. Salakhutdinov, and C. D. Manning, \u201cHotpotqa: A dataset for diverse, explainable multi-hop question answering,\u201d _arXiv preprint arXiv:1809.09600_ , 2018. \n- [119] X. Ho, A.-K. D. Nguyen, S. Sugawara, and A. Aizawa, \u201cConstructing a multi-hop qa dataset for comprehensive evaluation of reasoning steps,\u201d _arXiv preprint arXiv:2011.01060_ , 2020. \n- [120] H. Trivedi, N. Balasubramanian, T. Khot, and A. Sabharwal, \u201cMusique: Multihop questions via single-hop question composition,\u201d _Transactions of the Association for Computational Linguistics\n\n[3] [graphrag] - Sarthi, P., Abdullah, S., Tuli, A., Khanna, S., Goldie, A., and Manning, C. D. (2024). Raptor: Recursive abstractive processing for tree-organized retrieval. _arXiv preprint arXiv:2401.18059_ . \n- Su, D., Xu, Y., Yu, T., Siddique, F. B., Barezi, E. J., and Fung, P. (2020). Caire-covid: A question answering and query-focused multi-document summarization system for covid-19 scholarly information management. _arXiv preprint arXiv:2005.03975_ . \n- Tang, Y. and Yang, Y. (2024). MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries. _arXiv preprint arXiv:2401.15391_ .\n\n[4] [raptor] In the QuALITY dataset, as shown in Table 7, RAPTOR paired with GPT-4 sets a new stateof-the-art with an accuracy of 82.6%, surpassing the previous best result of 62.3%. In particular, it outperforms CoLISA by 21.5% on QuALITY-HARD, which represents questions that humans took unusually long to correctly answer, requiring rereading parts of the text, difficult reasoning, or both.\nWhile Wu et al. (2021) rely solely on the summary in the top root node of the tree structure, RAPTOR benefits from its intermediate layers and clustering approaches, which allows it to capture a range of information, from general themes to specific details, contributing to its overall strong performance.\nWe hypothesized that upper nodes play a crucial role in handling thematic or multi-hop queries requiring a broader understanding of the text.\n\nClaims:\n- RAPTOR introduces a method for recursively embedding, clustering, and summarizing chunks of text.\n- RAPTOR constructs a tree structure using its recursive method.\n- RAPTOR is designed to integrate information across lengthy documents at different levels of abstraction.\n- RAPTOR achieves state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\n- The authors of RAPTOR hypothesize that upper nodes in the tree play a crucial role in handling thematic or multi-hop queries.\n- The authors of RAPTOR hypothesize that upper nodes in the tree require a broader understanding of the text.\n- MultiHop-RAG is cited as a benchmark for retrieval-augmented generation for multi-hop queries.\n- HotpotQA is a dataset for diverse, explainable multi-hop question answering.\n- MuSiQue focuses on multihop questions via single-hop question composition.\n- CAIRE-COVID is a question answering and query-focused multi-document summarization system.\n- GraphRAG addresses Query-Focused Summarization using a graph-based approach.\n- GraphRAG is relevant to global summarization and multi-document reasoning.\n- IRCoT uses chain-of-thought to guide the retrieval process.\n- IRCoT refines the retrieval process with obtained results.\n- IRCoT addresses iterative retrieval.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"RAPTOR introduces a method for recursively embedding, clustering, and summarizing chunks of text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR constructs a tree structure using its recursive method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR is designed to integrate information across lengthy documents at different levels of abstraction.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR achieves state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The authors of RAPTOR hypothesize that upper nodes in the tree play a crucial role in handling thematic or multi-hop queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The authors of RAPTOR hypothesize that upper nodes in the tree require a broader understanding of the text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"MultiHop-RAG is cited as a benchmark for retrieval-augmented generation for multi-hop queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HotpotQA is a dataset for diverse, explainable multi-hop question answering.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"MuSiQue focuses on multihop questions via single-hop question composition.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CAIRE-COVID is a question answering and query-focused multi-document summarization system.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG addresses Query-Focused Summarization using a graph-based approach.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG is relevant to global summarization and multi-document reasoning.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"IRCoT refines the retrieval process with obtained results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"IRCoT addresses iterative retrieval.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 528,
+    "prompt_eval_count": 1323,
+    "total_duration": 4376159633
+  }
+}

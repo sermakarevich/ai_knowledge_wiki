@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of retrieving only short contiguous chunks. It constructs a tree with differing levels of summarization to integrate information across lengthy documents and demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning [raptor \u00a7Abstract] [raptor \u00a71].\n*   **GraphRAG (From Local to Global)**: This paper addresses the failure of standard RAG on \"global questions directed at an entire text corpus,\" which it identifies as a query-focused summarization (QFS) task rather than an explicit retrieval task. It proposes a graph-based approach to combine the strengths of RAG and QFS methods [graphrag \u00a7Abstract].\n*   **Lost in the Middle**: This paper analyzes how language models use long contexts, specifically finding that performance degrades significantly when relevant information is in the middle of the input context, indicating that current models do not robustly utilize information in long input contexts for multi-document question answering [lost_in_the_middle \u00a7Abstract].\n*   **RAG Survey (referencing specific techniques)**: The survey discusses \"recursive retrieval\" and \"multi-hop retrieval\" techniques. It notes that recursive retrieval involves hierarchical processing (e.g., summarizing sections before retrieval) and that multi-hop retrieval is designed to extract interconnected information from graph-structured data sources [rag_survey \u00a7B]. It also references **IRCoT** (Interleaving retrieval with chain-of-thought) for knowledge-intensive multi-step questions and **Self-RAG** for adaptive retrieval [rag_survey \u00a7C] [rag_survey \u00a7References].\n*   **HotpotQA**:",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursive abstractive processing for tree-organized retrieval.\",\n    \"RAPTOR addresses the limitation of retrieving only short contiguous chunks.\",\n    \"RAPTOR constructs a tree with differing levels of summarization.\",\n    \"RAPTOR integrates information across lengthy documents.\",\n    \"RAPTOR demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n    \"GraphRAG addresses the failure of standard RAG on global questions directed at an entire text corpus.\",\n    \"GraphRAG identifies global questions as a query-focused summarization (QFS) task.\",\n    \"GraphRAG identifies global questions as not being an explicit retrieval task.\",\n    \"GraphRAG proposes a graph-based approach.\",\n    \"GraphRAG combines the strengths of RAG and QFS methods.\",\n    \"Lost in the Middle analyzes how language models use long contexts.\",\n    \"Lost in the Middle finds that performance degrades significantly when relevant information is in the middle of the input context.\",\n    \"Lost in the Middle indicates that current models do not robustly utilize information in long input contexts for multi-document question answering.\",\n    \"The RAG Survey discusses recursive retrieval techniques.\",\n    \"The RAG Survey discusses multi-hop retrieval techniques.\",\n    \"The RAG Survey notes that recursive retrieval involves hierarchical processing.\",\n    \"The RAG Survey notes that recursive retrieval involves summarizing sections before retrieval.\",\n    \"The RAG Survey notes that multi-hop retrieval is designed to extract interconnected information from graph-structured data sources.\",\n    \"The RAG Survey references IRCoT for knowledge-intensive multi-step questions.\",\n    \"IRCoT stands for Interleaving retrieval with chain-of-thought.\",\n    \"The RAG Survey references Self-RAG for adaptive retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 390,
+    "prompt_eval_count": 422,
+    "total_duration": 9211235098
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage from the paper 'Retrieval-Augmented Generation for Large Language Models: A Survey' (arXiv 2312.10997):\n\nt been accompanied by a systematic synthesis that could clarify its broader trajectory. This survey endeavors to fill this gap by mapping out the RAG process and charting its evolution and anticipated future paths, with a focus on the integration of RAG within LLMs. This paper considers both technical paradigms and research methods, summarizing three main research paradigms from over 100 RAG studies, and analyzing key technologies in the core stages of \u201cRetrieval,\u201d \u201cGeneration,\u201d and \u201cAugmentation.\u201d On the other hand, current research tends to focus more on methods, lacking analysis and summarization of how to evaluate RAG. This paper comprehensively reviews the downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG. Overall, this paper sets out to meticulously compile and categorize the foundational technical concepts, historical progression, and the spectrum of RAG methodologies and applications that have emerged post-LLMs. It is designed to equip readers and professionals with a detailed and structured understanding of both large models and RAG. It aims to illuminate the evolution of retrieval augmentation techniques, assess the strengths and weaknesses of various approaches in their respective contexts, and speculate on upcoming trends and innovations. \n\nOur contributions are as follows: \n\n- In this survey, we present a thorough and systematic review of the state-of-the-art RAG methods, delineating its evolution through paradigms including naive RAG, \n\n\n\n<!-- page 2 -->\n2 \n\n\n\n<!-- Start of picture text -->\nInference<br>Fine-tuning G-Retriever RADA<br>UniMS-RAG Pre-training CRAG RAPTOR BGM<br>2024<br>EARCoN CT-RAGBEQ ARM-RAGFILCOIAG PaperQAHyKGEDRAGON-AICREA-ICL<br>RAST PRCA 1-PAGER ToC<br>Dual-Feedback-ToD Self-RAG Token-Elimination FABULA<br>RAG_RobustMK-ToD LM-IndexerRA-DIT InstructRetro ITRGKALMV SKRQLM-Doc-rankingRecomp<br>Retrieve-and-Sample<br>GPT-4 RAVEN CoG LLM-RKGP KnowledGPTIRCOT<br>UPRISESelf-MemSANTARRR SUGREAARFLARE TIGER Retro++ ITER-RETGENLLM-IECOQ PKGSCM4LLMsFilter-RerankerPGRA<br>ICRALM<br>DSP RePLUG<br>2023<br>ChatGPT R-GQA RAG-e2e<br>Zemi<br>PROMPTAGATOR GenRead<br>Atlas<br>RAG RECITE<br>GPT-3<br>2020<br>Augmentation Stage<br>Fine-tuning<br>Pre-training<br>Retrieval\u2014Augmented Generation Inference<br><!-- End of picture text -->\n\nFig. 1. Technology tree of RAG research. The stages of involving RAG mainly include pre-training, fine-tuning, and inference. With the emergence of LLMs, research on RAG initially focused on leveraging the powerful in context learning abilities of LLMs, primarily concentrating on the inference stage. Subsequent research has delved deeper, gradually integrating more with the fine-tuning of LLMs. Researchers have also been exploring ways to enhance language models in the pre-training stage through retrieval-augmented techniques. \n\nadvanced RAG, and modular RAG. This review contextualizes the broader scope of RAG research within the landscape of LLMs. \n\n- We identify and discuss the central technologies integral to the RAG process, specif\n\nWrite ONE factoid question that is answerable using ONLY this passage, and that is specific to this paper (not a generic question about RAG in general). Give a short reference answer, and quote the exact sentence or phrase (<=300 characters, verbatim, no paraphrasing) from the passage above that supports the answer.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote": {
+            "description": "verbatim span (<=300 chars) from the passage that answers the question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"According to the survey, what are the three main research paradigms of RAG summarized from over 100 studies?\",\n  \"answer\": \"naive RAG, advanced RAG, and modular RAG\",\n  \"quote\": \"delineating its evolution through paradigms including naive RAG, advanced RAG, and modular RAG.\"\n}",
+  "usage": {
+    "eval_count": 85,
+    "prompt_eval_count": 889,
+    "total_duration": 5620669015
+  }
+}

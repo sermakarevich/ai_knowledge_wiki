@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach differs from the Dense Passage Retrieval (DPR) approach in the following ways regarding the initial processing of text chunks:\n\n**GraphRAG:**\n*   **Entity Knowledge Graph Construction:** GraphRAG uses an LLM to derive an **entity knowledge graph** from the source documents as the first stage of building its index [graphrag \u00a7Abstract].\n*   **Community Detection:** It then applies **graph-based community detection** to create a thematic partitioning of the data, rather than relying solely on contiguous segmentation [graphrag \u00a72.1].\n*   **Pre-generation of Summaries:** It pre-generates **community summaries** for groups of closely related entities, which are later used to generate partial responses [graphrag \u00a7Abstract].\n\n**Dense Passage Retrieval (DPR) / Vector RAG:**\n*   **Vector Embeddings:** The DPR approach (categorized under \"vector RAG\" in the text) relies on **text embeddings** to retrieve records that are closest to the query in vector space, where closeness corresponds to semantic similarity [graphrag \u00a72.1].\n*   **Contiguous Segmentation:** The text notes that standard approaches like DPR predominantly rely on **chunking corpora** and encoding them, a method that may fail to capture complete semantic depth because contiguous segmentation might miss important context [raptor \u00a72 Related Work].\n*   **Retrieval of Individual Records:** In canonical RAG/DPR setups, the system retrieves a subset of **individually relevant records** that fit into the context window, rather than aggregating them into a graph structure first [graphrag \u00a71 Introduction].\n\nIn summary, GraphRAG processes text by extracting entities and building a hierarchical graph of communities with pre-generated summaries, whereas DPR processes text by chunking it and creating vector embeddings",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG uses an LLM to derive an entity knowledge graph from source documents.\",\n    \"Deriving an entity knowledge graph is the first stage of building the GraphRAG index.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning of data.\",\n    \"GraphRAG does not rely solely on contiguous segmentation for data partitioning.\",\n    \"GraphRAG pre-generates community summaries for groups of closely related entities.\",\n    \"GraphRAG uses pre-generated community summaries to generate partial responses.\",\n    \"The Dense Passage Retrieval (DPR) approach is categorized under vector RAG.\",\n    \"DPR relies on text embeddings to retrieve records.\",\n    \"DPR retrieves records that are closest to the query in vector space.\",\n    \"Closeness in vector space corresponds to semantic similarity in DPR.\",\n    \"Standard approaches like DPR predominantly rely on chunking corpora.\",\n    \"Standard approaches like DPR encode chunked corpora.\",\n    \"Contiguous segmentation in DPR may fail to capture complete semantic depth.\",\n    \"Contiguous segmentation in DPR might miss important context.\",\n    \"Canonical RAG and DPR setups retrieve a subset of individually relevant records.\",\n    \"Canonical RAG and DPR setups fit retrieved records into the context window.\",\n    \"Canonical RAG and DPR setups do not aggregate records into a graph structure first.\",\n    \"GraphRAG processes text by extracting entities.\",\n    \"GraphRAG builds a hierarchical graph of communities.\",\n    \"GraphRAG creates pre-generated summaries.\",\n    \"DPR processes text by chunking it.\",\n    \"DPR processes text by creating vector embeddings.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 363,
+    "prompt_eval_count": 422,
+    "total_duration": 6725801005
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the specific retrieval system used in the case study with Open-Domain QA (specifically referenced in the context of the RAG paper's results and comparisons) is **DPR** (Dense Passage Retriever).\n\nThe excerpts indicate that **DPR** is a dense retrieval system that outperforms BM25 and is used as a baseline or component in open-domain QA systems. For instance, [dpr \u00a71 Introduction] describes DPR as a system that \"outperforms BM25 by a large margin... in the open Natural Questions setting.\" Additionally, [rag \u00a74.1 Open-domain Question Answering] lists **DPR** in Table 1 with specific scores for NQ, TQA, and WQ, and [colbertv2 \u00a72.1 Token-Decomposed Scoring in Neural IR] references DPR (Karpukhin et al., 2020) as a single-vector retriever approach. While the excerpts do not explicitly state \"fine-tuned on MS-MARCO\" in the provided text snippets, DPR is the primary dense retrieval system discussed in the context of these open-domain QA results and comparisons.\n\nHowever, strictly speaking, the provided excerpts **do not explicitly state** that the specific system used in a \"case study\" was fine-tuned on **MS-MARCO**. The excerpts mention MS-MARCO in the context of [rag \u00a74.2 Abstractive Question Answering] (\"Open MS-MARCO NLG\"), but the retrieval system associated with the Open-Domain QA case study results (Table 1) is identified as **DPR** (and RAG variants). The training data for DPR is described generally as \"pairs of questions and passages\" [dpr \u00a71 Introduction].\n\nTherefore, based strictly on the text provided:\nI cannot answer this",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific retrieval system used in the case study with Open-Domain QA is DPR.\",\n    \"DPR stands for Dense Passage Retriever.\",\n    \"DPR is a dense retrieval system.\",\n    \"DPR outperforms BM25.\",\n    \"DPR is used as a baseline or component in open-domain QA systems.\",\n    \"The excerpt [dpr \u00a71 Introduction] describes DPR as outperforming BM25 by a large margin in the open Natural Questions setting.\",\n    \"The excerpt [rag \u00a74.1 Open-domain Question Answering] lists DPR in Table 1.\",\n    \"Table 1 in [rag \u00a74.1] includes specific scores for NQ, TQA, and WQ.\",\n    \"The excerpt [colbertv2 \u00a72.1 Token-Decomposed Scoring in Neural IR] references DPR.\",\n    \"DPR is cited as Karpukhin et al., 2020 in [colbertv2 \u00a72.1].\",\n    \"[colbertv2 \u00a72.1] describes DPR as a single-vector retriever approach.\",\n    \"The provided excerpts do not explicitly state that the specific system used in the case study was fine-tuned on MS-MARCO.\",\n    \"The excerpt [rag \u00a74.2 Abstractive Question Answering] mentions MS-MARCO in the context of 'Open MS-MARCO NLG'.\",\n    \"The retrieval system associated with the Open-Domain QA case study results in Table 1 is identified as DPR.\",\n    \"The retrieval system associated with the Open-Domain QA case study results in Table 1 is identified as RAG variants.\",\n    \"The training data for DPR is described generally as pairs of questions and passages in [dpr \u00a71 Introduction].\",\n    \"Based strictly on the provided text, the answer to whether the system was fine-tuned on MS-MARCO cannot be determined.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 425,
+    "prompt_eval_count": 422,
+    "total_duration": 3766940003
+  }
+}

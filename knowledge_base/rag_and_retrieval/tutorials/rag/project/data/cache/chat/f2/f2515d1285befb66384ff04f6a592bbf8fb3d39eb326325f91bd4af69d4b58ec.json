@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ## **3.1 Index Process**\nIn a RAG system, the retrieval system works using embeddings that provide a compressed semantic representation of the document. An embedding is expressed as a vector of numbers. During the Index process each document is split into smaller chunks that are converted into an embedding using an embedding model. The original chunk and the embedding are then indexed in a database. Software engineers face design decisions around how best to chunk the document and how large a chunk should be. If chunks are too small certain questions cannot be answered, if the chunks are too long then the answers include generated noise.\n\n[1] ## III. RETRIEVAL\nIn the context of RAG, it is crucial to efficiently retrieve relevant documents from the data source. There are several key issues involved, such as the retrieval source, retrieval granularity, pre-processing of the retrieval, and selection of the corresponding embedding model.\n\n[2] ### **3.1.1 Source Documents** _\u2192_ **Text Chunks**\nTo start, the documents in the corpus are split into text chunks. The LLM extracts information from each chunk for downstream processing. Selecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of information that appears early in the chunk (Kuratov et al., 2024; Liu et al., 2023). See Section A.1 for prompts and examples of the recall-precision trade-offs.\n\n[3] Retrieved documents are then re-ranked to maximise the likelihood that the chunk with the answer is located near the top. The next stage is the Consolidator which is responsible for processing the chunks. This stage is needed to overcome the limitations of large language models 1) token limit and 2) rate limit. Services such as OpenAI have hard limits on the amount of text to include in a prompt. This restricts the number of chunks to include in a prompt to extract out an answer and a reduction strategy is needed to chain prompts to obtain an answer. These online services also restrict the number of tokens to use within a time frame restricting the latency of a system. Software engineers need to consider these tradeoffs when designing a RAG system.\n<!-- page 3 -->\nSeven Failure Points When Engineering a Retrieval Augmented Generation System\nCAIN 2024, April 2024, Lisbon, Portugal\n<!-- Start of picture text -->\n\n[4] _2) Context Selection/Compression:_ A common misconception in the RAG process is the belief that retrieving as many relevant documents as possible and concatenating them to form a lengthy retrieval prompt is beneficial. However, excessive context can introduce more noise, diminishing the LLM's perception of key information .\n\nClaims:\n- The paper discusses the Index process.\n- Chunk size is a critical design decision in the Index process.\n- If chunks are too small, certain questions cannot be answered.\n- If chunks are too long, the answers include generated noise.\n- Longer text chunks reduce the number of LLM calls.\n- Reducing the number of LLM calls reduces cost.\n- Longer text chunks suffer from degraded recall of information that appears early in the chunk.\n- Small chunks lose enough context to answer questions.\n- Large chunks introduce noise.\n- Large chunks dilute the relevance of the information contained within them.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The paper discusses the Index process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Chunk size is a critical design decision in the Index process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"If chunks are too small, certain questions cannot be answered.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"If chunks are too long, the answers include generated noise.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Longer text chunks reduce the number of LLM calls.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Reducing the number of LLM calls reduces cost.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Longer text chunks suffer from degraded recall of information that appears early in the chunk.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Small chunks lose enough context to answer questions.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Large chunks introduce noise.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Large chunks dilute the relevance of the information contained within them.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 303,
+    "prompt_eval_count": 748,
+    "total_duration": 2701131707
+  }
+}

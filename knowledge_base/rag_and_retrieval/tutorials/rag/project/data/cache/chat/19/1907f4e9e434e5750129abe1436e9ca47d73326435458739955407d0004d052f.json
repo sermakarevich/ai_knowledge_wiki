@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the corpus, the two papers take notably different stances on the retrieval step:\n\n**2312.10997 (RAG Survey)** is the paper that most directly addresses improving the retrieval step itself. It outlines a **pre-retrieval process** focused on optimizing both the indexing structure and the original query. Specific methods it catalogs include:\n\n- **Query-side improvements:** query rewriting, query transformation, and query expansion to make the user's question clearer and more suitable for retrieval.\n- **Index-side improvements:** enhancing data granularity, optimizing index structures, adding metadata, alignment optimization, and mixed retrieval to improve the quality of indexed content.\n- **Post-retrieval processing:** re-ranking retrieved chunks to place the most relevant content at the edges of the prompt, and context compression to select essential information and shorten the context before it reaches the LLM.\n\nThese are all techniques aimed at making the retrieval mechanism more effective, independent of how the final answer is generated.\n\n**2401.15884 (Corrective RAG)**, by contrast, explicitly positions itself as studying \"the scenarios where the retriever returns inaccurate results\" and designs \"corrective strategies for RAG to improve its robustness of generation.\" Its focus is on what to do *after* a bad retrieval has already occurred\u2014filtering irrelevant context, deciding whether retrieval was even necessary (as in Self-RAG's critic tokens), or anticipating when to retrieve in long-form generation. In other words, it treats the retrieval step as a given (and potentially flawed) input and concentrates on protecting the **generation** stage from its failures, rather than on improving the retrieval mechanism itself.\n\nSo, of the two papers in the corpus, the survey (2312.10997) is the one that systematically describes methods aimed at improving the retrieval step, while the Corrective RAG paper (2401.15884) is oriented toward mitigating the downstream effects of poor retrieval on answer quality.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Paper 2312.10997 is a RAG Survey.\",\n    \"Paper 2312.10997 directly addresses improving the retrieval step.\",\n    \"Paper 2312.10997 outlines a pre-retrieval process.\",\n    \"The pre-retrieval process in 2312.10997 focuses on optimizing the indexing structure.\",\n    \"The pre-retrieval process in 2312.10997 focuses on optimizing the original query.\",\n    \"Paper 2312.10997 catalogs query-side improvements.\",\n    \"Query-side improvements include query rewriting.\",\n    \"Query-side improvements include query transformation.\",\n    \"Query-side improvements include query expansion.\",\n    \"Query-side improvements aim to make user questions clearer and more suitable for retrieval.\",\n    \"Paper 2312.10997 catalogs index-side improvements.\",\n    \"Index-side improvements include enhancing data granularity.\",\n    \"Index-side improvements include optimizing index structures.\",\n    \"Index-side improvements include adding metadata.\",\n    \"Index-side improvements include alignment optimization.\",\n    \"Index-side improvements include mixed retrieval.\",\n    \"Index-side improvements aim to improve the quality of indexed content.\",\n    \"Paper 2312.10997 catalogs post-retrieval processing.\",\n    \"Post-retrieval processing includes re-ranking retrieved chunks.\",\n    \"Re-ranking aims to place the most relevant content at the edges of the prompt.\",\n    \"Post-retrieval processing includes context compression.\",\n    \"Context compression selects essential information.\",\n    \"Context compression shortens the context before it reaches the LLM.\",\n    \"The techniques in 2312.10997 are aimed at making the retrieval mechanism more effective.\",\n    \"The techniques in 2312.10997 are independent of how the final answer is generated.\",\n    \"Paper 2401.15884 is titled Corrective RAG.\",\n    \"Paper 2401.15884 studies scenarios where the retriever returns inaccurate results.\",\n    \"Paper 2401.15884 designs corrective strategies for RAG.\",\n    \"The corrective strategies in 2401.15884 aim to improve the robustness of generation.\",\n    \"Paper 2401.15884 focuses on actions taken after a bad retrieval has occurred.\",\n    \"Paper 2401.15884 involves filtering irrelevant context.\",\n    \"Paper 2401.15884 involves deciding whether retrieval was necessary.\",\n    \"Self-RAG uses critic tokens to decide whether retrieval was necessary.\",\n    \"Paper 2401.15884 involves anticipating when to retrieve in long-form generation.\",\n    \"Paper 2401.15884 treats the retrieval step as a given input.\",\n    \"Paper 2401.15884 treats the retrieval step as potentially flawed.\",\n    \"Paper 2401.15884 concentrates on protecting the generation stage from retrieval failures.\",\n    \"Paper 2401.15884 does not focus on improving the retrieval mechanism itself.\",\n    \"Paper 2312.10997 systematically describes methods aimed at improving the retrieval step.\",\n    \"Paper 2401.15884 is oriented toward mitigating the downstream effects of poor retrieval on answer quality.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 793,
+    "prompt_eval_count": 457,
+    "total_duration": 12160818597
+  }
+}

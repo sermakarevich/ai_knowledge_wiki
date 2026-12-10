@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **GraphRAG:** This paper proposes generating a graph index from source data and applying graph-based community detection to create a thematic partitioning of the data, contrasting with approaches that rely solely on flat retrieval [graphrag \u00a72.2].\n*   **RAPTOR:** Listed in the summary table as using a \"Recursive\" retrieval process, which implies a hierarchical or iterative structure rather than a single flat pass [rag_survey \u00a7Table I].\n*   **ToC:** Listed in the summary table as using a \"Recursive\" retrieval process [rag_survey \u00a7Table I].\n*   **Self-RAG:** Listed in the summary table as using an \"Adaptive\" retrieval process, which aligns with self-reflective or iterative loops [rag_survey \u00a7Table I].\n*   **SKR:** Listed in the summary table as using an \"Adaptive\" retrieval process [rag_survey \u00a7Table I].\n*   **FLARE:** Listed in the summary table as using an \"Adaptive\" retrieval process [rag_survey \u00a7Table I].\n*   **IRCoT:** Listed in the summary table as using a \"Recursive\" retrieval process [rag_survey \u00a7Table I].\n*   **ITER-RETGEN:** Listed in the summary table as using an \"Iterative\" retrieval process [rag_survey \u00a7Table I].\n*   **ITRG:** Listed in the summary table as using an \"Iterative\" retrieval process [rag_survey \u00a7Table I].\n*   **PaperQA:** Listed in the summary table as using an \"Iterative\" retrieval process [rag_survey \u00a7Table I].\n*   **1-PAGER:** Listed in the summary table as using an \"Iterative\" retrieval process [rag_survey \u00a7Table I].\n*",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG proposes generating a graph index from source data.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning of the data.\",\n    \"GraphRAG contrasts with approaches that rely solely on flat retrieval.\",\n    \"The GraphRAG proposal is described in section 2.2 of the graphrag paper.\",\n    \"RAPTOR is listed in the summary table of rag_survey.\",\n    \"RAPTOR uses a Recursive retrieval process according to Table I of rag_survey.\",\n    \"ToC is listed in the summary table of rag_survey.\",\n    \"ToC uses a Recursive retrieval process according to Table I of rag_survey.\",\n    \"Self-RAG is listed in the summary table of rag_survey.\",\n    \"Self-RAG uses an Adaptive retrieval process according to Table I of rag_survey.\",\n    \"SKR is listed in the summary table of rag_survey.\",\n    \"SKR uses an Adaptive retrieval process according to Table I of rag_survey.\",\n    \"FLARE is listed in the summary table of rag_survey.\",\n    \"FLARE uses an Adaptive retrieval process according to Table I of rag_survey.\",\n    \"IRCoT is listed in the summary table of rag_survey.\",\n    \"IRCoT uses a Recursive retrieval process according to Table I of rag_survey.\",\n    \"ITER-RETGEN is listed in the summary table of rag_survey.\",\n    \"ITER-RETGEN uses an Iterative retrieval process according to Table I of rag_survey.\",\n    \"ITRG is listed in the summary table of rag_survey.\",\n    \"ITRG uses an Iterative retrieval process according to Table I of rag_survey.\",\n    \"PaperQA is listed in the summary table of rag_survey.\",\n    \"PaperQA uses an Iterative retrieval process according to Table I of rag_survey.\",\n    \"1-PAGER is listed in the summary table of rag_survey.\",\n    \"1-PAGER uses an Iterative retrieval process according to Table I of rag_survey.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 431,
+    "prompt_eval_count": 421,
+    "total_duration": 3742993091
+  }
+}

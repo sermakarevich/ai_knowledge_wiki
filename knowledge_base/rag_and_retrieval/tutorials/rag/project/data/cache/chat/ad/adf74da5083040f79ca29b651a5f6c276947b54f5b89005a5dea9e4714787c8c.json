@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the available information, the paper **2312.10997** (\"Retrieval-Augmented Generation for Large Language Models: A Survey\") is the one in the corpus that addresses methods to improve the retrieval step itself. It outlines several key approaches focused on retrieval rather than generation or evaluation:\n\n1. **Pre-retrieval process** \u2013 aimed at optimizing the indexing structure and the original query. Specific strategies include:\n   - Enhancing data granularity\n   - Optimizing index structures\n   - Adding metadata\n   - Alignment optimization\n   - Mixed retrieval\n   - Query rewriting, query transformation, and query expansion (referenced to works [7], [9]\u2013[11])\n\n2. **Post-retrieval process** \u2013 aimed at integrating retrieved context effectively with the query. Specific methods include:\n   - Re-ranking retrieved chunks to place the most relevant content at the edges of the prompt (implemented in frameworks such as LlamaIndex, LangChain, and HayStack, referenced as [12])\n   - Context compression \u2013 selecting essential information, emphasizing critical sections, and shortening the context to avoid information overload\n\n3. **Adaptive retrieval activation and search** \u2013 The survey also discusses **Self-RAG [25]**, which introduces \"reflection tokens\" (specifically \"retrieve\" and \"critic\" tokens) that allow the model to autonomously decide when to activate retrieval, eliminating the need for additional classifiers or NLI models. During the retrieval phase, Self-RAG conducts a **fragment-level beam search across multiple paragraphs** to derive the most coherent sequence, with critic scores used to update subdivision scores. The weights can be adjusted during inference, tailoring the model's retrieval behavior. This represents a method that directly improves how the retrieval step is executed and when it is triggered.\n\nIt is worth noting that 2312.10997 is a **survey** paper, meaning it catalogs and discusses existing methods rather than proposing entirely new ones. The specific methodological contributions are attributed to the works it cites (e.g., [7], [9]\u2013[11] for query optimization techniques, [12] for retrieval frameworks, and [25] for Self-RAG's adaptive retrieval mechanism). No other papers in the provided corpus excerpt are described as proposing novel retrieval-improvement methods.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model fails to identify any of the specific papers listed in the reference answer (Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, From Local to Global) and instead incorrectly identifies a survey paper as the primary source of novel methods.\"\n}",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 759,
+    "total_duration": 1336355452
+  }
+}

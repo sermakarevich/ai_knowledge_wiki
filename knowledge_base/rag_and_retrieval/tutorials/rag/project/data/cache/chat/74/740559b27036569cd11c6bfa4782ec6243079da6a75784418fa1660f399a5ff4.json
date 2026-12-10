@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the Self-RAG context selection strategies in the following ways regarding the use of retrieved evidence:\n\n**RAG (Passage A):**\n*   **No Supervision on Evidence:** The RAG model does not use supervision on retrieved evidence during training, unlike many other approaches that rely on intermediate retrieval supervision signals [rag \u00a73.4 Fact Verification].\n*   **Marginalization:** For classification, RAG re-generates the claim and classifies using the representation of the final hidden state, then marginalizes across documents to obtain class probabilities [rag \u00a7E Further Details on FEVER].\n*   **Direct Training:** It directly trains with claim-class pairs, mapping labels to single output tokens [rag \u00a73.4 Fact Verification].\n\n**Self-RAG (Passage B):**\n*   **Relevance Critique:** Self-RAG generates reflection tokens to self-evaluate its own output, specifically using an **IS REL** (Is Relevant) critique token to determine if retrieved evidence is relevant to the instruction and context [self_rag \u00a7D FULL LIST OF INSTRUCTIONS...].\n*   **Adaptive Retrieval:** It dynamically decides when to retrieve passages by predicting a **Retrieve** token, allowing it to tailor behavior based on task requirements (e.g., retrieving more frequently for factual accuracy) [self_rag \u00a73.3 SELF-RAG INFERENCE].\n*   **Score Integration:** The score of each generated segment is updated with a critic score that is a linear weighted sum of the normalized probability of each critique token type, including relevance [self_rag \u00a73.3 SELF-RAG INFERENCE].\n\nIn summary, RAG relies on marginalizing over documents without explicit relevance supervision or critique tokens, whereas Self-RAG actively critiques the relevance of retrieved evidence and uses these critique scores\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but incorrectly characterizes Passage B as using 'Self-RAG' with critique tokens, whereas the reference specifies that Passage B discusses reranking and compression strategies.\"\n}",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 560,
+    "total_duration": 1392147844
+  }
+}

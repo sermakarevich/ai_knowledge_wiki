@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Structural Alternative (Hierarchical Tree):** RAPTOR proposes a tree-based retrieval system that uses recursive clustering and summarization to build a hierarchical tree structure from the bottom up. This allows the system to retrieve information at different levels of abstraction (leaf nodes for details, higher nodes for themes) rather than just flat chunks [raptor \u00a71 INTRODUCTION].\n*   **Iterative/Recursive Process:** The construction involves a recursive cycle of embedding, clustering, and summarization until further clustering is infeasible [raptor \u00a73 METHODS].\n\n**2. GraphRAG**\n*   **Structural Alternative (Knowledge Graph & Communities):** GraphRAG uses an LLM to construct a knowledge graph where nodes are entities and edges are relationships. It then partitions this graph into a hierarchy of communities and generates community-level summaries. This enables \"global sensemaking\" over the entire corpus, which standard vector RAG (flat retrieval) cannot support [graphrag \u00a71 Introduction].\n*   **Iterative/Map-Reduce:** It answers queries through a map-reduce processing of these community summaries, where partial answers are generated in parallel and then combined [graphrag \u00a71 Introduction].\n\n**3. Self-RAG**\n*   **Iterative/Self-Reflective Loop:** Self-RAG trains a language model to retrieve on-demand and generate \"reflection tokens\" to self-evaluate the quality of retrieved passages and generated outputs. This allows the model to filter out irrelevant passages and refine its generation through a self-reflective loop, rather than relying on a single static retrieval step [self_rag \u00a72 RELATED WORK].\n\n**4. RAG Survey (General Techniques)**\n*   **Structural Indexing:** The survey describes",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a tree-based retrieval system.\",\n    \"RAPTOR uses recursive clustering to build its structure.\",\n    \"RAPTOR uses summarization to build its structure.\",\n    \"RAPTOR builds a hierarchical tree structure from the bottom up.\",\n    \"RAPTOR allows retrieval of information at different levels of abstraction.\",\n    \"RAPTOR uses leaf nodes for details.\",\n    \"RAPTOR uses higher nodes for themes.\",\n    \"RAPTOR's construction involves a recursive cycle.\",\n    \"RAPTOR's recursive cycle includes embedding.\",\n    \"RAPTOR's recursive cycle includes clustering.\",\n    \"RAPTOR's recursive cycle includes summarization.\",\n    \"RAPTOR's construction continues until further clustering is infeasible.\",\n    \"GraphRAG uses an LLM to construct a knowledge graph.\",\n    \"In GraphRAG, nodes represent entities.\",\n    \"In GraphRAG, edges represent relationships.\",\n    \"GraphRAG partitions the knowledge graph into a hierarchy of communities.\",\n    \"GraphRAG generates community-level summaries.\",\n    \"GraphRAG enables global sensemaking over the entire corpus.\",\n    \"Standard vector RAG cannot support global sensemaking over the entire corpus.\",\n    \"GraphRAG answers queries through map-reduce processing of community summaries.\",\n    \"GraphRAG generates partial answers in parallel.\",\n    \"GraphRAG combines partial answers to form a final answer.\",\n    \"Self-RAG trains a language model to retrieve on-demand.\",\n    \"Self-RAG generates reflection tokens.\",\n    \"Self-RAG uses reflection tokens to self-evaluate the quality of retrieved passages.\",\n    \"Self-RAG uses reflection tokens to self-evaluate generated outputs.\",\n    \"Self-RAG filters out irrelevant passages.\",\n    \"Self-RAG refines generation through a self-reflective loop.\",\n    \"Self-RAG does not rely on a single static retrieval step.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 412,
+    "prompt_eval_count": 422,
+    "total_duration": 3693825736
+  }
+}

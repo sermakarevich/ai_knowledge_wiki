@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS]\n metrics. While Wu et al. (2021) rely solely on the summary in the top root node of the tree structure, RAPTOR benefits from its intermediate layers and clustering approaches, which allows it to capture a range of information, from general themes to specific details, contributing to its overall strong performance. \n\n### 4.1 CONTRIBUTION OF THE TREE STRUCTURE \n\nWe examine the contribution of each layer of nodes to RAPTOR\u2019s retrieval capabilities. We hypothesized that upper nodes play a crucial role in handling thematic or multi-hop queries requiring a broader understanding of the text. \n\n8 \n\n\n\n<!-- page 9 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 6: Performance comparison on the NarrativeQA dataset across multiple models, focusing on four metrics: ROUGE-L, BLEU-1, BLEU-4, and METEOR. RAPTOR, when paired with UnifiedQA 3B, not only surpasses retrieval methods like BM25 and DPR but also sets a new state-ofthe-art in the METEOR metric. \n\n|**Model**|**ROUGE-L**|**BLEU-1**|**BLEU-4**|**METEOR**|\n|---|---|---|---|---|\n|BiDAF (Ko\u02c7cisk`y et al.,2018)|6_._2|5_._7|0_._3|3_._7|\n|BM25 + BERT (Mou et al.,2020)|15_._5|14_._5|1_._4|5_._0|\n|Recursively Summarizing Books (Wu et al.,2021)|21_._6|22_._3|4_._2|10_._6|\n|Retriever + Reader (Izacard & Grave,2022)|**32.0**|**35.3**|**7.5**|11_._1|\n|**RAPTOR + UnifiedQA**|30.8|23.5|6.4|**19.1**|\n\n\n\nTable 7: Accuracies of the QuALITY dataset on both the overall test set and the more challenging hard subset. GPT-4 with RAPTOR sets a new state-of-the-art. \n\n|**Model**|**Ac**|**curacy**|\n|---|---|---|\n||**Test Set**|**Hard Subset**|\n|\n\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS]\n subsequent experiments. We now compare RAPTOR with BM25 and DPR, using three different LLMs: GPT-3, GPT-4, and UnifiedQA. As shown in Table 3, RAPTOR consistently outperforms BM25 and DPR across all three Language Models on the QASPER dataset. RAPTOR\u2019s F-1 Match scores are 53.1%, 55.7%, and 36.6% when using GPT-3, GPT-4, and UnifiedQA, respectively. These scores surpass DPR by margins of 1.8, 2.7, and 4.5 points, and outdo BM25 by 6.5, 5.5, and 10.2 points across the respective LLMs. QASPER requires synthesizing information within NLP papers, so it is unsurprising that RAPTOR\u2019s higher-level summary nodes would allow it to outperform methods that can only extract the top- _k_ most similar raw chunks of text, which may not contain the correct response in isolation. \n\nTable 1: **NarrativeQA Performance With + Without RAPTOR:** Performance comparison of various retrieval methods (SBERT, BM25, DPR) with and without RAPTOR on the NarrativeQA dataset, using UnifiedQA-3B as the language model. RAPTOR outperforms baselines of each respective retrieval method. \n\n|**Model**|**ROUGE**|**BLEU-1**|**BLEU-4**|**METEOR**|\n|---|---|---|---|---|\n|**SBERT with RAPTOR**|**30.87%**|**23.50%**|**6.42%**|**19.20%**|\n|SBERT without RAPTOR|29.26%|22.56%|5.95%|18.15%|\n|**BM25 with RAPTOR**|**27.93%**|**21.17%**|**5.70%**|**17.03%**|\n|BM25 without RAPTOR|23.52%|17.73%|4.65%|13.98%|\n|**DPR with RAPTOR**|**30.94%**|**23.51%**|**6.45%**|**19.05%**|\n|DPR without RAPTOR|\n\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS]\n52%|17.73%|4.65%|13.98%|\n|**DPR with RAPTOR**|**30.94%**|**23.51%**|**6.45%**|**19.05%**|\n|DPR without RAPTOR|29.56%|22.84%|6.12%|18.44%|\n\n\n\nLikewise, in the QuALITY dataset as shown in Table 4, RAPTOR achieves an accuracy of 62.4%, which is a 2% and 5.1% improvement over DPR and BM25. Similar trends are observed when UnifiedQA is employed, with RAPTOR outperforming DPR and BM25 by 2.7% and 6.7%, respectively. \n\nFinally, in the NarrativeQA dataset, as presented in Table 6, RAPTOR excels across multiple metrics. For ROUGE-L, it surpasses BM25 and DPR by 7.3 and 2.7 points, respectively. In other metrics like BLEU-1, BLEU-4, and METEOR, RAPTOR outperforms BM25 and DPR by margins ranging from 1.7 to 5.8 and 0.7 to 2.1 points, respectively. \n\n> 2For the DPR experiments in Tables 1 and 2, we used the dpr-multiset-base model as opposed to dpr-single-nq-base which was used in rest of the experiments done earlier. This decision was based on the performance observed in Karpukhin et al. (2020), where dpr-multiset-base showed superior results. \n\n7 \n\n\n\n<!-- page 8 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 2: **QuALITY and QASPER Performance With + Without RAPTOR:** Performance comparison across the QuALITY and QASPER datasets of various retrieval methods (SBERT, BM25, DPR) with and without RAPTOR. UnifiedQA-3B is used as the language model. RAPTOR outperforms baselines of each respective retrieval method for both datasets. \n\n|**Model**|**Accuracy (QuALITY)**|**Answer F1 (QASPER)**|\n|---|---|---|\n|**SBERT with RAPTOR**|**56.6%**|**36.70%**|\n|SBERT without RAPTOR\n\nQuestion: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1775,
+    "total_duration": 1520844872
+  }
+}

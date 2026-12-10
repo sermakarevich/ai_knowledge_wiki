@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the CRAG paper's approach to generating web search queries differ from the 'Reverse HyDE' method described in the RAG survey regarding the type of text generated from the input question?\nReference answer: CRAG generates specific keywords (at most three) to be used as web search queries, whereas Reverse HyDE generates hypothetical questions that can be answered by the document to bridge the semantic gap.\nModel's answer: Based on the provided excerpts, the CRAG paper does not describe a method for generating web search queries from the input question using a technique analogous to \"Reverse HyDE.\" Instead, CRAG utilizes the **Google Search API** to search for relevant URLs, with the top-k set to 5, and preferentially adds pages from Wikipedia [crag \u00a7B.3 Implementation Details]. The text does not specify that CRAG generates hypothetical questions or text from the input question to perform this search.\n\nIn contrast, the RAG survey describes **Reverse HyDE** as a method where an LLM is used to **generate questions** that can be answered by a document, and then the similarity between the original question and these hypothetical questions is calculated during retrieval to reduce the semantic gap [rag_survey \u00a7B. Indexing Optimization].\n\nTherefore, the provided documents do not contain information indicating that CRAG generates text (such as hypothetical questions) from the input question for web search queries in the manner described by Reverse HyDE; CRAG is described as using a standard search API.\n\nI cannot answer this from the provided documents.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model incorrectly claims the documents do not contain information about CRAG generating keywords, whereas the reference answer explicitly states that CRAG generates specific keywords (at most three) for web search queries.\"\n}",
+  "usage": {
+    "eval_count": 56,
+    "prompt_eval_count": 400,
+    "total_duration": 29657902388
+  }
+}

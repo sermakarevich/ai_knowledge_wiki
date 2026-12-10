@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided text does not contain information regarding the specific proprietary algorithms or internal data pipelines used by Perplexity AI.\n\nThe papers mention Perplexity AI only as a baseline for comparison. Specifically, the `[self_rag]` and `[crag]` sections describe it as an \"InstructGPT-based production search system\" used to evaluate the performance of their respective open-source or academic methods (such as Self-RAG and CRAG). The text does not detail how Perplexity ranks its search results internally, nor does it provide a technical breakdown of its proprietary data pipelines to contrast with the open-source methods described (such as the dense passage retrieval in DPR, the late-interaction compression in ColBERTv2, or the reflection token mechanisms in Self-RAG). The focus of the provided literature is on the development and evaluation of these open-source architectures and general RAG engineering best practices, rather than the internal mechanics of commercial products.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided text does not contain information regarding the specific proprietary algorithms used by Perplexity AI.\",\n    \"The provided text does not contain information regarding the internal data pipelines used by Perplexity AI.\",\n    \"The papers mention Perplexity AI only as a baseline for comparison.\",\n    \"The [self_rag] section describes Perplexity AI as an InstructGPT-based production search system.\",\n    \"The [crag] section describes Perplexity AI as an InstructGPT-based production search system.\",\n    \"Perplexity AI is used to evaluate the performance of open-source or academic methods.\",\n    \"Self-RAG is an open-source or academic method evaluated against Perplexity AI.\",\n    \"CRAG is an open-source or academic method evaluated against Perplexity AI.\",\n    \"The text does not detail how Perplexity ranks its search results internally.\",\n    \"The text does not provide a technical breakdown of Perplexity's proprietary data pipelines.\",\n    \"The text does not contrast Perplexity's data pipelines with the dense passage retrieval in DPR.\",\n    \"The text does not contrast Perplexity's data pipelines with the late-interaction compression in ColBERTv2.\",\n    \"The text does not contrast Perplexity's data pipelines with the reflection token mechanisms in Self-RAG.\",\n    \"The focus of the provided literature is on the development of open-source architectures.\",\n    \"The focus of the provided literature is on the evaluation of open-source architectures.\",\n    \"The focus of the provided literature is on general RAG engineering best practices.\",\n    \"The focus of the provided literature is not on the internal mechanics of commercial products.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 367,
+    "prompt_eval_count": 229,
+    "total_duration": 3382322526
+  }
+}

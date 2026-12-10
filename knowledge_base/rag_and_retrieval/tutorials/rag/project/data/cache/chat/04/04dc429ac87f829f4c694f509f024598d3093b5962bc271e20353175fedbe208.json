@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.2 Training**]\n \u00d7d_ ) matrix of question and passage embeddings in a batch of size _B_ . **S** = **QP**<sup>_T_</sup> is a ( _B \u00d7 B_ ) matrix of similarity scores, where each row of which corresponds to a question, paired with _B_ passages. In this way, we reuse computation and effectively train on _B_<sup>2</sup> ( _qi_ , _pj_ ) question/passage pairs in each batch. Any ( _qi_ , _pj_ ) pair is a positive example when _i_ = _j_ , and negative otherwise. This creates _B_ training instances in each batch, where there are _B \u2212_ 1 \n\n\n\n<!-- page 4 -->\nnegative passages for each\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.2 Training**]\n and more recently for mini-batch (Henderson et al., 2017; Gillick et al., 2019). It has been shown to be an effective strategy for learning a dual-encoder model that boosts the number of training examples. \n\n## **4 Experimental Setup** \n\nIn this section, we describe the data we used for experiments and the basic setup. \n\n### **4.1 Wikipedia Data Pre-processing** \n\nFollowing (Lee et al., 2019), we use the English Wikipedia dump from Dec. 20, 2018 as the source documents for answering questions. We first apply the pre-processing code released in DrQA (Chen et al., 2017) to extract the clean, text-portion of articles from the Wikipedia dump. This step removes\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **4 Experimental Setup** > **4.1 Wikipedia Data Pre-processing**]\n released in DrQA (Chen et al., 2017) to extract the clean, text-portion of articles from the Wikipedia dump. This step removes semi-structured data, such as tables, infoboxes, lists, as well as the disambiguation pages. We then split each article into multiple, disjoint text blocks of 100 words as _passages_ , serving as our basic retrieval units, following (Wang et al., 2019), which results in 21,015,324 passages in the end.<sup>5</sup> Each passage is also prepended with the title of the Wikipedia article where the passage is from, along with an [SEP] token. \n\n### **4.2 Question Answering Datasets** \n\nWe use the same\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **4 Experimental Setup** > **4.2 Question Answering Datasets**]\n well as various Web sources and is intended for open-domain QA from unstructured corpora. **SQuAD v1.1** (Rajpurkar et al., 2016) is a popular benchmark dataset for reading comprehension. Annotators were presented with a Wikipedia paragraph, and asked to write questions that could be answered from the given text. Although SQuAD has been used previously for open-domain QA research, it is not ideal because many questions lack context in absence of the provided paragraph. We still include it in our experiments for providing a fair comparison to previous work and we will discuss more in Section 5.1. \n\n**Selection of positive passages** Because only pairs of questions and answers are provided in TREC, WebQuestions and TriviaQA<sup>6</\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **B Impact of Compression**]\n LoTTE Lifestyle (dev)<br>250<br>probe<br>1<br>200 2<br>4<br>bits<br>150<br>2<br>1<br>100 candidates<br>probe x 2^14<br>probe x 2^12<br>50<br>38.50 38.75 39.00 39.25 39.50 39.75 68.0 68.5 69.0 69.5 74.0 74.5 75.0 75.5 76.0<br>MRR@10 Success@5 Success@5<br>Query Latency (ms)<br><!-- End of picture text -->\n\nFigure 3: Latency vs. retrieval quality with varying parameter configurations\n\nQuestion: In the provided example output, what is the specific title of the generated summary?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1118,
+    "total_duration": 8233337481
+  }
+}

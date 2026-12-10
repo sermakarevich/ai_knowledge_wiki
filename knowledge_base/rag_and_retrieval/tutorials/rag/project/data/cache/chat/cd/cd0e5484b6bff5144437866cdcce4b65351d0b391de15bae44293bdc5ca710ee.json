@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided context does not contain any information about Perplexity AI's specific proprietary algorithms or internal data pipelines for ranking search results. The sources focus on general RAG paradigms\u2014such as GraphRAG combining knowledge graph generation with query-focused summarization [1], the RAG vs. fine-tuning comparison [2], modular RAG architectures [2], and practical failure points in RAG implementation (e.g., calibrating chunk size, embedding strategy, retrieval strategy, and consolidation) [3]. None of these sources name or describe Perplexity AI or its commercial ranking pipeline.\n\nAs for the second part of your question\u2014how a commercial system like Perplexity AI might differ from the open-source methods outlined in these papers\u2014the context does offer some general contrast points:\n\n- The papers describe RAG as a pipeline of discrete, configurable components (chunking, embedding, retrieval, consolidation, prompting) that require continuous calibration [3]. GraphRAG, for example, builds an entity-based knowledge graph and uses community-level summaries to answer global queries at reduced token cost [1].\n- Modular RAG, as described in the literature, emphasizes adaptability by adding search modules, fine-tuning retrievers, and rearranging pipeline stages [2].\n- These are all described as open or research-oriented architectures where each step is inspectable and reproducible.\n\nBy contrast, a commercial product's ranking pipeline would typically be a proprietary, end-to-end system whose specific weighting, ranking signals, model choices, and data sources are not publicly documented. However, I cannot confirm or describe the actual internal details of Perplexity AI, as that information is not in the provided sources and is not something I can verify from public documentation.\n\n**In short:** The provided papers cover open, research-level RAG methods and their implementation challenges, but they do not describe Perplexity AI's proprietary ranking algorithms or data pipelines. If you need that level of detail, the best source would be Perplexity AI's own technical documentation or public engineering blog posts, rather than the academic/research material supplied here.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context does not contain information about Perplexity AI's specific proprietary algorithms.\",\n    \"The provided context does not contain information about Perplexity AI's internal data pipelines for ranking search results.\",\n    \"The sources focus on general RAG paradigms.\",\n    \"GraphRAG combines knowledge graph generation with query-focused summarization.\",\n    \"The sources include a comparison between RAG and fine-tuning.\",\n    \"The sources describe modular RAG architectures.\",\n    \"The sources discuss practical failure points in RAG implementation.\",\n    \"Practical failure points in RAG implementation include calibrating chunk size.\",\n    \"Practical failure points in RAG implementation include embedding strategy.\",\n    \"Practical failure points in RAG implementation include retrieval strategy.\",\n    \"Practical failure points in RAG implementation include consolidation.\",\n    \"None of the sources name Perplexity AI.\",\n    \"None of the sources describe Perplexity AI's commercial ranking pipeline.\",\n    \"The papers describe RAG as a pipeline of discrete, configurable components.\",\n    \"RAG components include chunking, embedding, retrieval, consolidation, and prompting.\",\n    \"RAG pipelines require continuous calibration.\",\n    \"GraphRAG builds an entity-based knowledge graph.\",\n    \"GraphRAG uses community-level summaries to answer global queries.\",\n    \"GraphRAG answers global queries at reduced token cost.\",\n    \"Modular RAG emphasizes adaptability.\",\n    \"Modular RAG involves adding search modules.\",\n    \"Modular RAG involves fine-tuning retrievers.\",\n    \"Modular RAG involves rearranging pipeline stages.\",\n    \"The described architectures are open or research-oriented.\",\n    \"The described architectures have inspectable steps.\",\n    \"The described architectures have reproducible steps.\",\n    \"A commercial product's ranking pipeline is typically a proprietary, end-to-end system.\",\n    \"A commercial product's ranking pipeline typically has specific weighting that is not publicly documented.\",\n    \"A commercial product's ranking pipeline typically has ranking signals that are not publicly documented.\",\n    \"A commercial product's ranking pipeline typically has model choices that are not publicly documented.\",\n    \"A commercial product's ranking pipeline typically has data sources that are not publicly documented.\",\n    \"The actual internal details of Perplexity AI are not in the provided sources.\",\n    \"The actual internal details of Perplexity AI are not verifiable from public documentation.\",\n    \"The provided papers cover open, research-level RAG methods.\",\n    \"The provided papers cover implementation challenges of RAG methods.\",\n    \"The provided papers do not describe Perplexity AI's proprietary ranking algorithms.\",\n    \"The provided papers do not describe Perplexity AI's data pipelines.\",\n    \"Perplexity AI's own technical documentation is a source for details on its ranking algorithms.\",\n    \"Perplexity AI's public engineering blog posts are a source for details on its ranking algorithms.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 633,
+    "prompt_eval_count": 466,
+    "total_duration": 11069333648
+  }
+}

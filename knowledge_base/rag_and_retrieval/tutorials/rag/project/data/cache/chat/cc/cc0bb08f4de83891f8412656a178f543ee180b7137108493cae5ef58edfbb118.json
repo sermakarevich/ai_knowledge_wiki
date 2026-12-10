@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > I ANALYSIS OF DIFFERENT LAYERS ON RAPTOR\u2019S PERFORMANCE\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > I ANALYSIS OF DIFFERENT LAYERS ON RAPTOR\u2019S PERFORMANCE\nPublished as a conference paper at ICLR 2024 \n\nTable 19: Percentage of nodes from different layers with DPR as the retriever \n\n|**Layer**|**NarrativeQA**|**Quality**|**Qasper**|\n|---|---|---|---|\n|0|42.64%|67.71%|77.07%|\n|1|45.00%|29.43%|21.88%|\n|2|10.57%|2.85%|1.05%|\n|3|1.78%|-|-|\n|4|0.003%|-|-|\n\n\n\nTable 20: Percentage of nodes from different layers with SBERT as the retriever \n\n|**Layer**|**NarrativeQA**|**Quality**|**Qasper**|\n|---|---|---|---|\n|0|63.22%|75.59%|81.51%|\n|1|31.51%|22.78%|17.84%|\n|2|4.85%|1.63%|0.65%|\n|3|0.42%|-|-|\n\n\n\nTable 21: Percentage of nodes from different layers with BM25 as the retriever \n\n|**Layer**|**NarrativeQA**|**Quality**|**Qasper**|\n|---|---|---|---|\n|0|65.04%|67.64%|77.24%|\n|1|28.79%|28.85%|21.57%|\n|2|5.36%|3.51%|1.19%|\n|3|0.81%|-|-|\n\n\n\n23 \n\n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section analyzes the contribution of different abstraction levels in the RAPTOR tree structure to retrieval performance across various benchmarks. The tables quantify the percentage of retrieved nodes originating from each layer when using DPR, SBERT, and BM25 as the underlying retrievers.",
+  "usage": {
+    "eval_count": 52,
+    "prompt_eval_count": 788,
+    "total_duration": 1412427694
+  }
+}

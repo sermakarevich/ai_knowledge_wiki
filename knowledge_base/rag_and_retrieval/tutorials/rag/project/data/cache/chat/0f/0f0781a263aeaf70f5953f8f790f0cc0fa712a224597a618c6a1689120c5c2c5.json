@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**HyDE's description of its generated documents:**\n\nThe HyDE paper is explicit that the documents produced by its generative model are hypothetical and not grounded in reality. It states: \"the generated document **is not** real, can contain factual errors but is like a relevant document\" [hyde \u00a71 Introduction]. In the methodology section, it reiterates: \"The generated document _is not_ real, can and is likely to be ungrounded factually (Brown et al., 2020; Thoppilan et al., 2022). We _only_ require it to capture relevance pattern.\" [hyde \u00a73.2 HyDE]. The paper further notes that the contrastive encoder serves as a \"lossy compressor, where the extra (hallucinated) details are filtered out from the embedding\" [hyde \u00a71 Introduction]. So HyDE openly acknowledges that its generated documents may be factually wrong or hallucinated, and relies on the encoder to strip away those ungrounded details.\n\n**Regarding the \"temporal mismatch\" in Lost in the Middle:**\n\nI cannot answer this part of the question from the provided documents. The excerpts from the Lost in the Middle paper discuss position bias (a U-shaped performance curve where models perform best when relevant information appears at the beginning or end of the context and worst in the middle) [lost_in_the_middle \u00a7Abstract; \u00a71 Introduction], but they contain no mention of a \"temporal mismatch\" error type in its retrieval corpus. The provided excerpts do not describe the specific nature of errors in the retrieved documents used in that paper's experiments.\n\nTherefore, I can only confirm the HyDE side of the contrast; the specific \"temporal mismatch\" characterization attributed to Lost in the Middle is not present in the excerpts provided.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper states that generated documents are hypothetical and not grounded in reality.\",\n    \"The HyDE paper states that generated documents are not real.\",\n    \"The HyDE paper states that generated documents can contain factual errors.\",\n    \"The HyDE paper states that generated documents are like relevant documents.\",\n    \"The HyDE paper states that generated documents are likely to be ungrounded factually.\",\n    \"The HyDE paper states that generated documents only need to capture relevance patterns.\",\n    \"The HyDE paper describes the contrastive encoder as a lossy compressor.\",\n    \"The HyDE paper states that the encoder filters out extra hallucinated details from the embedding.\",\n    \"The HyDE paper acknowledges that generated documents may be factually wrong or hallucinated.\",\n    \"The HyDE paper relies on the encoder to strip away ungrounded details.\",\n    \"The provided excerpts from the Lost in the Middle paper discuss position bias.\",\n    \"The Lost in the Middle paper describes a U-shaped performance curve.\",\n    \"The Lost in the Middle paper states models perform best when relevant information appears at the beginning of the context.\",\n    \"The Lost in the Middle paper states models perform best when relevant information appears at the end of the context.\",\n    \"The Lost in the Middle paper states models perform worst when relevant information appears in the middle of the context.\",\n    \"The provided excerpts from the Lost in the Middle paper do not mention a 'temporal mismatch' error type.\",\n    \"The provided excerpts from the Lost in the Middle paper do not describe the specific nature of errors in the retrieved documents.\",\n    \"The 'temporal mismatch' characterization is not present in the provided excerpts of the Lost in the Middle paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 377,
+    "prompt_eval_count": 408,
+    "total_duration": 3353459715
+  }
+}

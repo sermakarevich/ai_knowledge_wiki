@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.\n\nSection: **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **A Examples from WikiEval**\n\nChunk:\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **A Examples from WikiEval**\nin 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife of<br>Sayajirao Gaekwad III of Baroda State. It was built in Indo-Saracenic architecture style.<br>History. Chimnabai Clock Tower was built in 1896. The tower was named after Chimnabai<br>I (1864\u20131885), a queen and the first wife of Sayajirao Gaekwad III of Baroda State. It was<br>inaugurated by Mir Kamaluddin Hussainkhan, the last Nawab of Baroda. During the rule of<br>Gaekwad, it was a stoppage for horse drawn trams. The clock tower was erected at the cost<br>of 25,000 (equivalent to 9.2 million or USD 120,000 in 2023).|\n\n\n\nTable 4: Example from WikiEval, showing answers with high and low context relevance. \n\n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines, and includes an appendix with illustrative examples from the WikiEval dataset. This specific chunk presents a sample entry from Table 4, which demonstrates the difference between high and low context relevance in RAG answers.",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 596,
+    "total_duration": 1536300534
+  }
+}

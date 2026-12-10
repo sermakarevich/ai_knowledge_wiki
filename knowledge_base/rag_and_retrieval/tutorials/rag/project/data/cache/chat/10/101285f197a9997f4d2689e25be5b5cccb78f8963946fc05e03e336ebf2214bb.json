@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[crag]\n**Discussion** Preliminary experiments of employing only the Correct and Incorrect actions show that the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator.\n\n[crag]\nTable 5: Comparison results between CRAG, SelfCRAG and RAG, Self-RAG with the same input in terms of accuracy. \n\nretrieval performance. A part of accurate retrieval results were deliberately removed at random to imitate a low-quality retriever and evaluate how the performance changed. Figure 3 demonstrated the performance change of Self-RAG and SelfCRAG on the PopQA dataset. It can be seen that the generation performance of Self-RAG and Self-CRAG dropped as the retrieval performance dropped, indicating that the generator relied heavily on the quality of the retriever. Furthermore, as the retrieval performance dropped, the generation performance of Self-CRAG dropped more slightly than that of Self-RAG. These results imply the superiority of Self-CRAG over Self-RAG on enhancing the robustness to retrieval performance. \n\n### **5.7 Consistent Supplementation of Web Search Knowledge** \n\nThis paper highlights the necessity of enhancing the retrieved context by incorporating additional information when the initial retrieval results are irrelevant and unreliable. Meanwhile, it is also crucial to confirm that the primary improvements in our method stem from the self-correction mech- \n\n\n\n<!-- page 10 -->\n||TFLOPs per token|executing time(s)|\n|---|---|---|\n|RAG|26.5|0.363|\n|CRAG|27.2|0.512|\n|Self-RAG|26.5_\u223c_132.4|0.741|\n|Self-CRAG|27.2_\u223c_80.2|0.908|\n\n\n\nTable 6: computational overhead assessment of RAG, CRAG, Self-CRAG, and Self-RAG about FLOPs per token on GPUs and executing time per instance. The upper bound of Self-CRAG is lower because only three passages are provided as input (correct, incorrect and ambiguous content). All the data in the table only represents a rough estimate of the generation phase, the retrieval and data-processing stages are not included. \n\nanism, rather than solely from the supplementary information obtained through web searches.\n\n[crag]\nEssentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately. With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.\n\n[crag]\nThese results imply the superiority of Self-CRAG over Self-RAG on enhancing the robustness to retrieval performance. \n\n### **5.7 Consistent Supplementation of Web Search Knowledge** \n\nThis paper highlights the necessity of enhancing the retrieved context by incorporating additional information when the initial retrieval results are irrelevant and unreliable. Meanwhile, it is also crucial to confirm that the primary improvements in our method stem from the self-correction mech-\n\n[crag]\nA method named **C** orrective **R** etrieval- **A** ugmented **G** eneration (CRAG) is proposed to self-correct the results of retriever and improve the utilization of documents for augmenting generation. A lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query.\n\nQuestion: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.\n\nThe provided excerpts discuss the computational overhead of CRAG, Self-CRAG, RAG, and Self-RAG (Table 6 in [crag]), but they do not mention **RAPTOR** or its retrieval strategies. Additionally, while the excerpts mention that CRAG's efficacy is affected by the accuracy of the retrieval evaluator [crag \u00a7Discussion], they do not explicitly state a specific \"limitation\" acknowledged by CRAG regarding the external evaluator beyond this general observation of sensitivity to accuracy.",
+  "usage": {
+    "eval_count": 111,
+    "prompt_eval_count": 808,
+    "total_duration": 1893555082
+  }
+}

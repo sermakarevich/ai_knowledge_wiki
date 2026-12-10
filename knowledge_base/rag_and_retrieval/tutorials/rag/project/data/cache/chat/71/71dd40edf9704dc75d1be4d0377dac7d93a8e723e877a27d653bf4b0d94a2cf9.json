@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts discuss the computational overhead of CRAG compared to RAG and Self-RAG (Table 6 in [crag]), but they do not mention **RAPTOR** or its retrieval strategies. Additionally, while the excerpts state that CRAG acknowledges the limitation that \"fine-tuning an external retrieval evaluator is inevitable\" and that eliminating this evaluator is future work ([crag \u00a76]), they do not provide a comparison to RAPTOR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The provided excerpts discuss the computational overhead of CRAG compared to RAG and Self-RAG.\",\n    \"Table 6 in the document [crag] discusses the computational overhead of CRAG compared to RAG and Self-RAG.\",\n    \"The provided excerpts do not mention RAPTOR.\",\n    \"The provided excerpts do not mention RAPTOR's retrieval strategies.\",\n    \"The excerpts state that CRAG acknowledges the limitation that fine-tuning an external retrieval evaluator is inevitable.\",\n    \"The excerpts state that eliminating the external retrieval evaluator is future work for CRAG.\",\n    \"The excerpts do not provide a comparison between CRAG and RAPTOR.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 165,
+    "prompt_eval_count": 137,
+    "total_duration": 2883503603
+  }
+}

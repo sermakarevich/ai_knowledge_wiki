@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Two papers in the corpus propose specific methods to improve the retrieval step itself:\n\n1. **CRAG (Corrective RAG)**: Proposes a retrieval evaluator that scores the relevance of retrieved documents and triggers corrective actions. Specifically, it introduces (a) a lightweight retrieval evaluator that quantifies relevance into three confidence levels (Correct, Incorrect, Ambiguous), (b) a document refinement process (knowledge decomposition, filtering, and recomposition) for the 'Correct' case, and (c) web search as a complementary knowledge source for the 'Incorrect' case. These are all direct interventions on the retrieval step to improve its robustness.\n\n2. **RAG Survey**: Discusses several methods explicitly targeting retrieval improvement, including: (a) Query Transformation techniques (Query Rewrite, HyDE, Step-back Prompting) to optimize what is retrieved; (b) Query Routing methods (Metadata Router/Filter, Semantic Router) to direct queries to appropriate retrieval pipelines; and (c) Fine-tuning Embedding Models using LLM-supervised signals (LSR, PROMPTAGATOR, LLM-Embedder, REPLUG) to improve the quality of the retrieval model itself.\n\nGraphRAG, while it introduces a novel graph-based indexing structure, primarily focuses on the summarization and generation pipeline for global sensemaking rather than on improving the retrieval mechanism itself.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model identifies some relevant concepts (like HyDE) but fails to list the specific papers (DPR, ColBERTv2, RAPTOR, From Local to Global) explicitly named in the reference answer, instead citing papers not in the reference list.\"\n}",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 548,
+    "total_duration": 1508366572
+  }
+}

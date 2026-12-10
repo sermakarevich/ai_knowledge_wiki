@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR**: This paper proposes a method using **hierarchical trees** and **recursive abstractive processing**. It addresses the shortcoming of contiguous segmentation by grouping text chunks into a tree structure to capture broader themes and distant interdependencies, rather than relying solely on flat chunking [raptor \u00a72 RELATED WORK].\n*   **GraphRAG**: This paper proposes a **graph-based approach** (specifically a knowledge graph structure) for query-focused summarization, moving beyond standard retrieval methods [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **References**].\n*   **Kuratov et al. (2024)**: Cited in the GraphRAG references, this paper proposes using **recurrent memory** (a self-reflective or iterative loop mechanism) to find information that standard LLMs miss, described as \"In search of needles in a 11m haystack\" [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **References**].\n\nOther papers mentioned, such as **ColBERTv2**, focus on efficient retrieval via lightweight late interaction rather than explicitly proposing hierarchical or graph-based structural alternatives in the provided text [colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **References**]. **RAG** and **Dense Hierarchical Retrieval (DHR)** are mentioned as existing methods, but RAPTOR is the one explicitly presented as the novel structural alternative in its related work section [raptor \u00a72 RELATED WORK].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a method using hierarchical trees.\",\n    \"RAPTOR proposes a method using recursive abstractive processing.\",\n    \"RAPTOR addresses the shortcoming of contiguous segmentation.\",\n    \"RAPTOR groups text chunks into a tree structure.\",\n    \"RAPTOR captures broader themes and distant interdependencies.\",\n    \"RAPTOR does not rely solely on flat chunking.\",\n    \"GraphRAG proposes a graph-based approach for query-focused summarization.\",\n    \"GraphRAG uses a knowledge graph structure.\",\n    \"GraphRAG moves beyond standard retrieval methods.\",\n    \"Kuratov et al. (2024) is cited in the GraphRAG references.\",\n    \"Kuratov et al. (2024) proposes using recurrent memory.\",\n    \"Kuratov et al. (2024) uses a self-reflective or iterative loop mechanism.\",\n    \"Kuratov et al. (2024) aims to find information that standard LLMs miss.\",\n    \"Kuratov et al. (2024) is described as 'In search of needles in a 11m haystack'.\",\n    \"ColBERTv2 focuses on efficient retrieval via lightweight late interaction.\",\n    \"ColBERTv2 does not explicitly propose hierarchical or graph-based structural alternatives in the provided text.\",\n    \"RAG is mentioned as an existing method.\",\n    \"Dense Hierarchical Retrieval (DHR) is mentioned as an existing method.\",\n    \"RAPTOR is explicitly presented as a novel structural alternative in its related work section.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 351,
+    "prompt_eval_count": 400,
+    "total_duration": 2967578192
+  }
+}

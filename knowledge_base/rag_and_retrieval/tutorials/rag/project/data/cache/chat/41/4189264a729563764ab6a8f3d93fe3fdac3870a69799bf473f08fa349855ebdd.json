@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, here is the answer:\n\n**Computational Overhead Comparison:**\nThe provided excerpts do not contain information regarding the computational overhead of the retrieval strategies discussed in RAPTOR. The excerpts only provide computational overhead data for RAG, CRAG, Self-RAG, and Self-CRAG, noting that Self-CRAG has a higher FLOPs per token (27.2 ~ 80.2) and longer executing time (0.908s) compared to standard RAG (26.5 FLOPs, 0.363s) [crag \u00a75.7]. Therefore, a direct comparison with RAPTOR cannot be made from these documents.\n\n**CRAG's Acknowledged Limitation:**\nCRAG acknowledges that **fine-tuning an external retrieval evaluator is inevitable** to improve the RAG framework from a corrective perspective. The authors state that eliminating this external evaluator and equipping LLMs with better intrinsic retrieval evaluation capabilities is their future work [crag \u00a76 Conclusion & Limitation].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts do not contain information regarding the computational overhead of the retrieval strategies discussed in RAPTOR.\",\n    \"The excerpts provide computational overhead data for RAG.\",\n    \"The excerpts provide computational overhead data for CRAG.\",\n    \"The excerpts provide computational overhead data for Self-RAG.\",\n    \"The excerpts provide computational overhead data for Self-CRAG.\",\n    \"Self-CRAG has a higher FLOPs per token than standard RAG.\",\n    \"Self-CRAG has a FLOPs per token range of 27.2 to 80.2.\",\n    \"Self-CRAG has a longer executing time than standard RAG.\",\n    \"Self-CRAG has an executing time of 0.908 seconds.\",\n    \"Standard RAG has a FLOPs per token value of 26.5.\",\n    \"Standard RAG has an executing time of 0.363 seconds.\",\n    \"A direct comparison of computational overhead with RAPTOR cannot be made from the provided documents.\",\n    \"CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable to improve the RAG framework from a corrective perspective.\",\n    \"The authors of CRAG state that eliminating the external evaluator is their future work.\",\n    \"The authors of CRAG state that equipping LLMs with better intrinsic retrieval evaluation capabilities is their future work.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 308,
+    "prompt_eval_count": 257,
+    "total_duration": 2790150819
+  }
+}

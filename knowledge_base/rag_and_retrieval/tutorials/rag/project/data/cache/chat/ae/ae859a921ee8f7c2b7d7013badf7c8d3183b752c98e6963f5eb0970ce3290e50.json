@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursively embedding, clustering, and summarizing chunks of text\" to construct a tree structure. It specifically targets \"holistic understanding of the overall document context\" and demonstrates state-of-the-art results on \"question-answering tasks that involve complex, multi-step reasoning\" [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > ABSTRACT].\n*   **Retrieval-Augmented Generation for Large Language Models: A Survey**: This survey discusses \"Recursive Retrieval\" as a technique that uses a \"structured index to process and retrieve data in a hierarchical manner,\" including summarizing sections before secondary retrieval. It also contrasts this with \"multi-hop retrieval\" designed for \"graph-structured data sources\" [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Recursive Retrieval_].\n*   **Lost in the Middle: How Language Models Use Long Contexts**: This study investigates how LLMs utilize \"long input contexts,\" revealing a U-shaped performance curve where accuracy degrades when relevant information is in the middle. It evaluates models on \"multi-document question answering\" and notes that increased context length often reduces accuracy due to the models' inability to robustly access mid-context information [lost_in_the_middle \u00a7summary/L1] [lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts**].\n*   **From Local to Global: A GraphRAG Approach to Query-Focused Summarization**: This paper evaluates \"global search approaches\" and \"source text summarization\" against conventional vector RAG.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursively embedding, clustering, and summarizing chunks of text.\",\n    \"RAPTOR constructs a tree structure using its recursive method.\",\n    \"RAPTOR targets holistic understanding of the overall document context.\",\n    \"RAPTOR demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n    \"The survey 'Retrieval-Augmented Generation for Large Language Models: A Survey' discusses Recursive Retrieval as a technique.\",\n    \"Recursive Retrieval uses a structured index to process and retrieve data in a hierarchical manner.\",\n    \"Recursive Retrieval includes summarizing sections before secondary retrieval.\",\n    \"The survey contrasts Recursive Retrieval with multi-hop retrieval.\",\n    \"Multi-hop retrieval is designed for graph-structured data sources.\",\n    \"The study 'Lost in the Middle: How Language Models Use Long Contexts' investigates how LLMs utilize long input contexts.\",\n    \"The study 'Lost in the Middle' reveals a U-shaped performance curve for LLMs.\",\n    \"In the U-shaped performance curve, accuracy degrades when relevant information is in the middle of the context.\",\n    \"The study 'Lost in the Middle' evaluates models on multi-document question answering.\",\n    \"The study 'Lost in the Middle' notes that increased context length often reduces accuracy.\",\n    \"The study 'Lost in the Middle' attributes reduced accuracy to models' inability to robustly access mid-context information.\",\n    \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' evaluates global search approaches.\",\n    \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' evaluates source text summarization.\",\n    \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' compares these approaches against conventional vector RAG.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 410,
+    "prompt_eval_count": 422,
+    "total_duration": 6240088471
+  }
+}

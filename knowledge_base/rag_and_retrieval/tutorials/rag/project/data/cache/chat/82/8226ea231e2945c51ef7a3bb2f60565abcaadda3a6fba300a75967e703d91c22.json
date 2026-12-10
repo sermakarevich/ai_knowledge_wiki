@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval** > **5.1 Main Results**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval** > **5.1 Main Results**\n\nTable 2 compares different passage retrieval systems on five QA datasets, using the top- _k_ accuracy ( _k \u2208{_ 20 _,_ 100 _}_ ). With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when _k_ is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions). When training with mul- \n\n> 8SQuAD is limited to a small set of Wikipedia documents and thus introduces unwanted bias. We will discuss this issue more in Section 5.1. \n\n> 9Lucene implementation. BM25 parameters _b_ = 0 _._ 4 (document length normalization) and _k_ 1 = 0 _._ 9 (term frequency scaling) are tuned using development sets. \n\n\n\n<!-- Start of picture text -->\n90<br>80<br>70<br>BM25<br>60<br># Train: 1k<br># Train: 10k<br>50 # Train: 20k<br># Train: 40k<br># Train: all (59k)<br>40<br>20 40 60 80 100<br>k: # of retrieved passages<br>Top-k accuracy (%)<br><!-- End of picture text -->\n\nFigure 1: Retriever top- _k_ accuracy with different numbers of training examples used in our dense passage retriever vs BM25. The results are measured on the development set of Natural Questions. Our DPR trained using 1,000 examples already outperforms BM25. \n\ntiple datasets, TREC, the smallest dataset of the five, benefits greatly from more training examples. In contrast, Natural Questions and WebQuestions improve modestly and TriviaQA degrades slightly. Results can be improved further in some cases by combining DPR with BM25 in both single- and multi-dataset settings. \n\nWe conjecture that the lower performance on SQuAD is due to two reasons. First, the annotators wrote questions after seeing the passage. As a result, there is a high lexical overlap between passages and questions, which gives BM25 a clear advantage. Second, the data was collected from only 500+ Wikipedia articles and thus the distribution of training examples is extremely biased, as argued previously by Lee et al. (2019). \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents the main experimental results comparing the proposed Dense Passage Retriever (DPR) against the BM25 baseline across five open-domain question answering datasets. It details how DPR consistently outperforms BM25 in top-k retrieval accuracy, particularly on Natural Questions, while analyzing the specific factors that cause DPR to underperform on the SQuAD dataset.",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 840,
+    "total_duration": 2119003374
+  }
+}

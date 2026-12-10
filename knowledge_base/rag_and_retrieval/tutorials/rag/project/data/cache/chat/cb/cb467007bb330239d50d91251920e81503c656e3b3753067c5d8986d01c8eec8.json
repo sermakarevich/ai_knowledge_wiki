@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: In the provided example output, what is the specific title of the generated summary?\nReference answer: Verdant Oasis Plaza and Unity March\nModel's answer: Based on the provided excerpts, the specific title of the generated summary in the example output is **\"Role of Tribune Spotlight\"**.\n\n[graphrag \u00a7E.2 Community Summary Generation]\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer 'Role of Tribune Spotlight' does not match the reference answer 'Verdant Oasis Plaza and Unity March'.\"\n}",
+  "usage": {
+    "eval_count": 45,
+    "prompt_eval_count": 157,
+    "total_duration": 167018782861
+  }
+}

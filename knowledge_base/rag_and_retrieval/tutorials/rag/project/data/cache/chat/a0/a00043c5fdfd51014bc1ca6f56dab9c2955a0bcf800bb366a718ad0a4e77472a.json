@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [crag] 3; Asai et al., 2024) that are the most relevant to our work, a main difference should be highlighted. These approaches target on exploiting retrieval as a useful tool to augment generation or whether retrieval is necessary, while this study particularly studies the scenarios where the retriever returns inaccurate results. To the best of our knowledge, this paper makes the first attempt to explore and design corrective strategies for RAG to improve its robustness of generation. \n\n## **3 Task Formulation** \n\nFollowing previous work (Lewis et al., 2020; Asai et al., 2024), given input _X_ and an accessible corpus containing a large amount of knowledge documents _C_ = _{d_ 1 _, ..., dN }_ , the system is expected to generate the output _Y_ . The entire \n\nframework is usually divided into a retriever _R_ and a generator _G_ . The retriever _R_ aims to retrieve the top- _K_ documents _D_ = _{dr_ 1 _, ..., drk }_ that are relevant to the input _X_ from the corpus _C_ . Based on the input _X_ and the retrieved results _D_ , the generator _G_ is\n\n[1] [crag]  retrieval techniques to incorporate the knowledge relevant to input and augment generation, as exemplified by retrieval-augmented generation (RAG) (Lewis et al., 2020). In this framework, the input to models is augmented by prepending relevant documents that are retrieved from an external knowledge corpus (Guu et al., 2020). While RAG serves as a practicable complement to LLMs, its effectiveness is contingent upon the relevance and accuracy of the retrieved documents (Li et al., 2022; Tan et al., 2022). The heavy reliance of generation on the retrieved knowledge raises significant concerns about the model\u2019s behavior and performance in scenarios where retrieval may fail or return inaccurate results (Shi et al., 2023). As Figure 1 shows that a low-quality retriever is prone to introducing \n\n\n\n<!-- page 2 -->\na substantial amount of irrelevant information, impeding the models from acquiring accurate knowledge and potentially misleading them, resulting in issues such as hallucinations (Zhang et al., 2023b). However, most conventional RAG approaches indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not (Rony et al., 2022). Furthermore, current methods mostly treat complete documents as reference knowledge both\n\n[2] [rag_survey]  the vector of chunks within the indexed corpus. The system prioritizes and retrieves the top K chunks that demonstrate the greatest similarity to the query. These chunks are subsequently used as the expanded context in prompt. \n\n_Generation_ . The posed query and selected documents are synthesized into a coherent prompt to which a large language model is tasked with formulating a response. The model\u2019s approach to answering may vary depending on task-specific criteria, allowing it to either draw upon its inherent parametric knowledge or restrict its responses to the information contained within the provided documents. In cases of ongoing dialogues, any existing conversational history can be integrated into the prompt, enabling the model to engage in multi-turn dialogue interactions effectively. \n\nHowever, Naive RAG encounters notable drawbacks: \n\n_Retrieval Challenges_ . The retrieval phase often struggles with precision and recall, leading to the selection of misaligned or irrelevant chunks, and the missing of crucial information. \n\n_Generation Difficulties_ . In generating responses, the model may face the issue of hallucination, where it produces content not supported by the retrieved context. This phase can also suffer from irrelevance, toxicity, or bias in the outputs, detracting from the quality and reliability of the responses. \n\n_Augmentation Hurdles_\n\n[3] [ragas] andpal et al., 2022; Mallen et al., 2023). The standard solution to these issues is to rely on _Retrieval Augmented Generation (RAG)_ (Lee et al., 2019; Lewis et al., 2020; Guu et al., 2020). Answering a question then essentially involves retrieving relevant passages from a corpus and feeding these passages, along with the original question, to the LM. While initial approaches relied on specialised LMs for retrieval-augmented language modelling (Khandelwal et al., 2020; Borgeaud et al., 2022), recent work has suggested that simply adding retrieved documents to the input of a standard LM can also work well (Khattab et al., 2022; Ram et al., 2023; Shi et al., 2023), thus making it possible to use retrievalaugmented strategies in combination with LLMs that are only available through APIs. \n\nWhile the usefulness of retrieval-augmented strategies is clear, their implementation requires a significant amount of tuning, as the overall performance will be affected by the retrieval model, the considered corpus, the LM, or the prompt formulation, among others. Automated evaluation of retrieval-augmented\n\n[4] [colbertv2]  Strong out-of-the-box generalization to small domain-specific applications can serve many users in practice, particularly where training data is not available. Moreover, retrieval holds significant promise for many downstream NLP tasks, as it can help make language models smaller and thus more efficient (i.e., by decoupling knowledge from computation), more transparent (i.e., by allowing users to check the sources the model relied on when making a claim or prediction), and easier to update (i.e., by allowing developers to replace or add documents to the corpus without retraining the model) (Guu et al., 2020; Borgeaud et al., 2021; Khattab et al., 2021a). Nonetheless, such work poses risks in terms of misuse, particularly toward misinformation, as retrieval can surface results that are relevant yet inaccurate, depending on the contents of a corpus. Moreover, generalization from training on a large-scale dataset can propagate the biases of that dataset well beyond its typical reach to new domains and applications. \n\nWhile our contributions have made ColBERT\u2019s late interaction more efficient at storage costs, largescale distillation with hard negatives increases system complexity and accordingly increases training cost, when compared with the straightforward training paradigm of the original ColBERT model. While\n\nClaims:\n- ColBERTv2 proposes a specific method to improve the retrieval step.\n- ColBERTv2 focuses on making ColBERT's late interaction more efficient at storage costs.\n- ColBERTv2 improves retrieval efficiency and generalization.\n- ColBERTv2 explicitly discusses the retrieval mechanism.\n- ColBERTv2 discusses the efficiency of the retrieval mechanism.\n- ColBERTv2 does not focus on the generation of the final answer.\n- ColBERTv2 does not focus on the evaluation of the final answer.\n- CRAG focuses on Corrective Retrieval Augmented Generation.\n- CRAG studies scenarios where the retriever returns inaccurate results.\n- CRAG designs corrective strategies for RAG to improve the robustness of generation.\n- CRAG is a corrective strategy for the generation process.\n- CRAG is not a method to improve the retrieval algorithm itself.\n- The Naive RAG section describes the standard Naive RAG pipeline.\n- The Naive RAG section describes the drawbacks of the Naive RAG pipeline.\n- The Naive RAG section does not propose a new method to improve the retrieval step.\n- The Naive RAG section is a survey description.\n- Ragas focuses on Automated Evaluation of RAG systems.\n- Ragas does not focus on improving the retrieval step.\n- ColBERTv2 is the only paper explicitly described as improving the retrieval mechanism.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ColBERTv2 proposes a specific method to improve the retrieval step.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"ColBERTv2 focuses on making ColBERT's late interaction more efficient at storage costs.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 improves retrieval efficiency and generalization.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 explicitly discusses the retrieval mechanism.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 discusses the efficiency of the retrieval mechanism.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 does not focus on the generation of the final answer.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 does not focus on the evaluation of the final answer.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG focuses on Corrective Retrieval Augmented Generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG studies scenarios where the retriever returns inaccurate results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG designs corrective strategies for RAG to improve the robustness of generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG is a corrective strategy for the generation process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG is not a method to improve the retrieval algorithm itself.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Naive RAG section describes the standard Naive RAG pipeline.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Naive RAG section describes the drawbacks of the Naive RAG pipeline.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Naive RAG section does not propose a new method to improve the retrieval step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Naive RAG section is a survey description.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas focuses on Automated Evaluation of RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas does not focus on improving the retrieval step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 is the only paper explicitly described as improving the retrieval mechanism.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 613,
+    "prompt_eval_count": 1709,
+    "total_duration": 56733920832
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [lost_in_the_middle]  task admits controlled changes to the input context length (adding more key-value pairs) and the position of relevant information. Although some models perform the synthetic key-value retrieval task perfectly, other models struggle to simply retrieve matching tokens that occur in the middle of their input context and continue to exhibit a U-shaped performance curve. \n\nTo better understand why language models struggle to robustly access and use information in their input contexts, we study the role of model architecture (decoder-only vs. encoder-decoder), queryaware contextualization, and instruction fine-tuning (\u00a74). We find that: \n\n- Encoder-decoder models are relatively robust to changes in the position of relevant information within their input context, but only when evaluated on sequences within its trainingtime sequence length. When evaluated on sequences longer than those seen during\n\n[1] [lost_in_the_middle]  the position of relevant information within their input context, but only when evaluated on sequences within its trainingtime sequence length. When evaluated on sequences longer than those seen during training, we observe a U-shaped performance curve (\u00a74.1). \n\n- Query-aware contextualization (placing the query before _and_ after the documents or keyvalue pairs) enables near-perfect performance on the synthetic key-value task, but minimally changes trends in multi-document QA (\u00a74.2). \n\n- Even base language models (i.e., without instruction fine-tuning) show a U-shaped performance curve as we vary the position of relevant information in the input context. \n\nOur results indicate that prompting language \n\n\n\n<!-- page 3 -->\nmodels with longer input contexts is a trade-off\u2014 providing the language model with more\n\n[2] [lost_in_the_middle]  the open-domain QA setting. When retrieving from Wikipedia to answer queries from NaturalQuestions-Open, we find that model performance saturates long before retriever recall saturates, indicating that current models fail to effectively use additional retrieved documents\u2014using 50 documents instead of 20 retrieved documents only marginally improves performance ( _\u223c_ 1.5% for GPT-3.5-Turbo and _\u223c_ 1% for claude-1.3). \n\nOur analysis provides a better understanding of how language models use their input context and introduces new evaluation protocols for future longcontext models; to claim that a language model can robustly use information within long input contexts, it is necessary to show that its performance is minimally affected by the position of the relevant information in the\n\n[3] [lost_in_the_middle]  model can robustly use information within long input contexts, it is necessary to show that its performance is minimally affected by the position of the relevant information in the input context (e.g., minimal difference in best- and worst-case performance). To facilitate further work on understanding and improving how language models use their input context, we release our code and evaluation data.<sup>1</sup> \n\n## **2 Multi-Document Question Answering** \n\nOur goal is to better understand how language models use their input context. To this end, we analyze model performance on multi-document question answering, which requires models to find relevant information within an input context and use it to answer the question. In particular, we make controlled changes to the length of the input context and the position of the relevant information and measure\n\n[4] [rag] . These successes leverage different retrieval-based architectures and optimization techniques to achieve strong performance on a single task, while we show that a single retrieval-based architecture can be fine-tuned for strong performance on a variety of tasks. \n\n**Memory-based Architectures** Our document index can be seen as a large external memory for neural networks to attend to, analogous to memory networks [64, 55]. Concurrent work [14] learns to retrieve a trained embedding for each entity in the input, rather than to retrieve raw text as in our work. Other work improves the ability of dialog models to generate factual text by attending over fact embeddings [15, 13]. A key feature of our memory is that it is comprised of raw text rather distributed representations, which makes the memory both (i) human-readable, lending\n\nClaims:\n- The assistant cannot answer the question from the provided documents.\n- The provided excerpts contain information from the 'Lost in the Middle' paper.\n- The provided excerpts contain information from the 'Retrieval-Augmented Generation' (RAG) paper.\n- No excerpts from the 'HyDE' paper were provided.\n- The provided excerpts from 'Lost in the Middle' do not mention 'temporal mismatch' as a specific type of error in its retrieval corpus.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The assistant cannot answer the question from the provided documents.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts contain information from the 'Lost in the Middle' paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts contain information from the 'Retrieval-Augmented Generation' (RAG) paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No excerpts from the 'HyDE' paper were provided.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from 'Lost in the Middle' do not mention 'temporal mismatch' as a specific type of error in its retrieval corpus.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 191,
+    "prompt_eval_count": 994,
+    "total_duration": 2108996518
+  }
+}

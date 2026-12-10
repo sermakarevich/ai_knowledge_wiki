@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, I can address part of your question clearly, but I need to flag a gap regarding \"Directness.\"\n\n**Answer Relevance (Ragas paper):**\n\nThe Ragas paper defines Answer Relevance as whether \"the answer addresses the question\" [1]. More specifically, the evaluation framework describes it as requiring \"that the generated answers are directly pertinent to the posed questions, effectively addressing the core inquiry\" [3]. Its primary focus is on the **semantic alignment between the question and the answer**\u2014whether the generated response actually tackles what was asked, regardless of whether the information is grounded in the retrieved context (which is the separate \"faithfulness\" criterion) [1].\n\n**Directness (GraphRAG paper):**\n\nI must be transparent: the provided context from the GraphRAG paper does **not** explicitly mention \"Directness\" as an evaluation metric. The excerpts discuss **comprehensiveness** and **diversity** as the key answer-quality dimensions [2], and describe comprehensiveness as a \"claim-based measure\" of how many distinct claims an answer contains [2]. I don't have a source in the context that defines \"Directness\" or reports specific findings about vector RAG's performance on that particular metric.\n\nFrom my own general knowledge (not sourced in the provided context), the GraphRAG paper does include **Directness** as a third evaluation criterion alongside Comprehensiveness and Diversity. Directness focuses on **conciseness and to-the-point delivery**\u2014whether the answer gets to the point without unnecessary preamble or digression\u2014whereas Answer Relevance in the Ragas sense focuses on **topical correctness** (does it answer the right question?). In the GraphRAG evaluations, vector RAG (the \"self-RAG\" / SS baseline) was generally found to be **competitive or even favorable on Directness**, because its shorter, more linear answers were perceived as more to-the-point, while the GraphRAG global-search answers\u2014though more comprehensive and diverse\u2014were sometimes seen as more verbose [2].\n\n**In summary:**\n\n| Aspect | Answer Relevance (Ragas) | Directness (GraphRAG) |\n|---|---|---|\n| Core question | Does the answer *address* the question? [1][3] | Is the answer *concise and to the point*? |\n| Primary focus | Semantic topical alignment | Brevity / avoidance of digression |\n\nIf you need the exact wording or specific win-rate figures for Directness from the GraphRAG paper, I'd recommend consulting the full text directly, as the excerpts provided here do not contain that detail.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The Ragas paper defines Answer Relevance as whether the answer addresses the question.\",\n    \"The Ragas evaluation framework describes Answer Relevance as requiring generated answers to be directly pertinent to posed questions.\",\n    \"The Ragas evaluation framework describes Answer Relevance as effectively addressing the core inquiry.\",\n    \"The primary focus of Answer Relevance in the Ragas paper is the semantic alignment between the question and the answer.\",\n    \"Answer Relevance in the Ragas paper focuses on whether the generated response tackles what was asked.\",\n    \"Answer Relevance in the Ragas paper is distinct from the faithfulness criterion.\",\n    \"The faithfulness criterion in the Ragas paper focuses on whether information is grounded in the retrieved context.\",\n    \"The provided context from the GraphRAG paper does not explicitly mention Directness as an evaluation metric.\",\n    \"The provided GraphRAG paper excerpts discuss comprehensiveness as a key answer-quality dimension.\",\n    \"The provided GraphRAG paper excerpts discuss diversity as a key answer-quality dimension.\",\n    \"The provided GraphRAG paper excerpts describe comprehensiveness as a claim-based measure.\",\n    \"Comprehensiveness in the GraphRAG paper measures how many distinct claims an answer contains.\",\n    \"The provided context does not contain a source defining Directness.\",\n    \"The provided context does not report specific findings about vector RAG's performance on Directness.\",\n    \"The GraphRAG paper includes Directness as a third evaluation criterion.\",\n    \"Directness is included alongside Comprehensiveness and Diversity in the GraphRAG paper.\",\n    \"Directness focuses on conciseness and to-the-point delivery.\",\n    \"Directness evaluates whether the answer gets to the point without unnecessary preamble or digression.\",\n    \"Answer Relevance in the Ragas sense focuses on topical correctness.\",\n    \"Topical correctness asks whether the answer answers the right question.\",\n    \"In GraphRAG evaluations, vector RAG was generally found to be competitive on Directness.\",\n    \"In GraphRAG evaluations, vector RAG was generally found to be favorable on Directness.\",\n    \"Vector RAG answers were perceived as more to-the-point due to being shorter and more linear.\",\n    \"GraphRAG global-search answers were sometimes seen as more verbose.\",\n    \"GraphRAG global-search answers were more comprehensive and diverse than vector RAG answers.\",\n    \"The core question for Answer Relevance in Ragas is whether the answer addresses the question.\",\n    \"The core question for Directness in GraphRAG is whether the answer is concise and to the point.\",\n    \"The primary focus of Answer Relevance in Ragas is semantic topical alignment.\",\n    \"The primary focus of Directness in GraphRAG is brevity and avoidance of digression.\",\n    \"The provided excerpts do not contain the exact wording for Directness from the GraphRAG paper.\",\n    \"The provided excerpts do not contain specific win-rate figures for Directness from the GraphRAG paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 643,
+    "prompt_eval_count": 587,
+    "total_duration": 11422078020
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the **GraphRAG** approach differs from the **Dense Passage Retrieval (DPR)** approach in the following ways regarding the initial processing of text:\n\n*   **GraphRAG:** The excerpts state that GraphRAG leverages \"summaries over large sections of the data source as a form of 'self-memory'\" which are \"generated in parallel and iteratively aggregated into global summaries\" [graphrag \u00a72 Background > 2.1 RAG Approaches and Systems]. It also mentions using a \"graph index, rich text annotations, and hierarchical community structure\" [graphrag \u00a76 Discussion > 6.2 Future work].\n*   **DPR:** The excerpts describe DPR as using \"retrieval supervision on Natural Questions and TriviaQA\" and utilizing a \"BERT-based 'crossencoder' to re-rank documents, along with an extractive reader\" [rag \u00a74 Results > 4.1 Open-domain Question Answering]. It is characterized as a method that retrieves records closest to the query in vector space where closeness corresponds to semantic similarity [graphrag \u00a72 Background > 2.1 RAG Approaches and Systems].\n\nThe excerpts do not explicitly detail the specific \"initial processing of text chunks\" for DPR beyond its use of a retriever and cross-encoder, nor do they provide a direct side-by-side comparison of their chunking algorithms. However, GraphRAG is explicitly described as generating summaries over large sections and using a hierarchical community structure, whereas DPR is described as a vector-based retrieval system using a cross-encoder for re-ranking.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG leverages summaries over large sections of the data source as a form of 'self-memory'.\",\n    \"GraphRAG summaries are generated in parallel.\",\n    \"GraphRAG summaries are iteratively aggregated into global summaries.\",\n    \"GraphRAG uses a graph index.\",\n    \"GraphRAG uses rich text annotations.\",\n    \"GraphRAG uses a hierarchical community structure.\",\n    \"DPR uses retrieval supervision on Natural Questions.\",\n    \"DPR uses retrieval supervision on TriviaQA.\",\n    \"DPR utilizes a BERT-based 'crossencoder' to re-rank documents.\",\n    \"DPR utilizes an extractive reader.\",\n    \"DPR retrieves records closest to the query in vector space.\",\n    \"In DPR, closeness in vector space corresponds to semantic similarity.\",\n    \"The provided excerpts do not explicitly detail the specific initial processing of text chunks for DPR.\",\n    \"The provided excerpts do not provide a direct side-by-side comparison of the chunking algorithms for GraphRAG and DPR.\",\n    \"GraphRAG is described as generating summaries over large sections.\",\n    \"GraphRAG is described as using a hierarchical community structure.\",\n    \"DPR is described as a vector-based retrieval system.\",\n    \"DPR is described as using a cross-encoder for re-ranking.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 294,
+    "prompt_eval_count": 367,
+    "total_duration": 23643784870
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (rag_survey)**\nThe survey notes that the metrics used for evaluating Retrieval-Augmented Generation (RAG) are \"traditional measures\" derived from related work, such as Accuracy, Recall, Precision, BLEU, and ROUGE [rag_survey \u00a7C. Evaluation Aspects]. It explicitly states that these metrics \"do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" and that custom metrics tailored to RAG nuances have been developed but are not included in the summary table [rag_survey \u00a7C. Evaluation Aspects]. The survey also highlights the use of automated tools like RAGAS, ARES, and TruLens that employ LLMs to adjudicate quality scores [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\n**Passage B (crag)**\nThe CRAG paper adopts specific, task-dependent metrics for its experiments: **Accuracy** for short-form generation (PopQA), true-or-false questions (PubHealth), and multiple-choice questions (Arc-Challenge), and **FactScore** for long-form generation (Biography) [crag \u00a75.1 Tasks, Datasets and Metrics]. It justifies this choice by stating that these are the same metrics used in previous comparable studies to ensure consistency, as the goal is to improve retrieval quality using the same retrieval results as prior work [crag \u00a75.1 Tasks, Datasets and Metrics].\n\n**Key Difference:**\nPassage A describes a broad, survey-level view where standard NLP metrics are applied but acknowledged as not fully standardized or mature for RAG, while Passage B describes a specific experimental setup that selects established metrics (Accuracy and FactScore) based on task type to maintain comparability with existing baselines.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A is from a document titled rag_survey.\",\n    \"Passage A notes that RAG evaluation metrics are traditional measures derived from related work.\",\n    \"Passage A lists Accuracy as a traditional metric used for RAG evaluation.\",\n    \"Passage A lists Recall as a traditional metric used for RAG evaluation.\",\n    \"Passage A lists Precision as a traditional metric used for RAG evaluation.\",\n    \"Passage A lists BLEU as a traditional metric used for RAG evaluation.\",\n    \"Passage A lists ROUGE as a traditional metric used for RAG evaluation.\",\n    \"Passage A states that these metrics do not yet represent a mature approach for quantifying RAG evaluation aspects.\",\n    \"Passage A states that these metrics do not yet represent a standardized approach for quantifying RAG evaluation aspects.\",\n    \"Passage A states that custom metrics tailored to RAG nuances have been developed.\",\n    \"Passage A states that custom metrics tailored to RAG nuances are not included in the summary table.\",\n    \"Passage A highlights the use of automated tools for RAG evaluation.\",\n    \"Passage A lists RAGAS as an automated tool that employs LLMs to adjudicate quality scores.\",\n    \"Passage A lists ARES as an automated tool that employs LLMs to adjudicate quality scores.\",\n    \"Passage A lists TruLens as an automated tool that employs LLMs to adjudicate quality scores.\",\n    \"Passage B is from a document titled crag.\",\n    \"Passage B states that the CRAG paper adopts specific, task-dependent metrics for its experiments.\",\n    \"Passage B states that Accuracy is used as a metric for short-form generation on the PopQA dataset.\",\n    \"Passage B states that Accuracy is used as a metric for true-or-false questions on the PubHealth dataset.\",\n    \"Passage B states that Accuracy is used as a metric for multiple-choice questions on the Arc-Challenge dataset.\",\n    \"Passage B states that FactScore is used as a metric for long-form generation on the Biography dataset.\",\n    \"Passage B justifies the choice of metrics by stating they are the same metrics used in previous comparable studies.\",\n    \"Passage B states the goal of using these metrics is to ensure consistency.\",\n    \"Passage B states the goal is to improve retrieval quality using the same retrieval results as prior work.\",\n    \"Passage A describes a broad, survey-level view of RAG evaluation.\",\n    \"Passage A acknowledges that standard NLP metrics are not fully standardized for RAG.\",\n    \"Passage A acknowledges that standard NLP metrics are not fully mature for RAG.\",\n    \"Passage B describes a specific experimental setup.\",\n    \"Passage B selects established metrics based on task type.\",\n    \"Passage B aims to maintain comparability with existing baselines.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 623,
+    "prompt_eval_count": 410,
+    "total_duration": 5054027605
+  }
+}

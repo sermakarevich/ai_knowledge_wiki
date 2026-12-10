@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the available information, the retrieval system discussed in the context for Open-Domain QA is **DPR (Dense Passage Retrieval)**. The RAG paper notes that its retriever is initialized using DPR's retriever, which was trained with retrieval supervision on Natural Questions and TriviaQA. DPR is described as a system that uses an efficient retriever component to select a small set of relevant texts before applying a reader, and it was profiled for run-time efficiency (processing 995 questions per second with FAISS indexing).\n\nHowever, the provided context does not explicitly detail a specific \"case study\" in which a retrieval system was fine-tuned on MS-MARCO for Open-Domain QA. MS-MARCO is referenced in the RAG paper's Table 2 in the context of generation and classification test scores (where \"MS-MARCO SotA is [4]\"), but the specific fine-tuning-on-MS-MARCO case study detail is not elaborated upon in the excerpts provided.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The retrieval system discussed in the context for Open-Domain QA is DPR (Dense Passage Retrieval).\",\n    \"The RAG paper notes that its retriever is initialized using DPR's retriever.\",\n    \"DPR's retriever was trained with retrieval supervision on Natural Questions.\",\n    \"DPR's retriever was trained with retrieval supervision on TriviaQA.\",\n    \"DPR is described as a system that uses an efficient retriever component to select a small set of relevant texts before applying a reader.\",\n    \"DPR was profiled for run-time efficiency.\",\n    \"DPR processed 995 questions per second with FAISS indexing.\",\n    \"The provided context does not explicitly detail a specific case study in which a retrieval system was fine-tuned on MS-MARCO for Open-Domain QA.\",\n    \"MS-MARCO is referenced in the RAG paper's Table 2.\",\n    \"The reference to MS-MARCO in Table 2 is in the context of generation and classification test scores.\",\n    \"The RAG paper's Table 2 states that MS-MARCO SotA is [4].\",\n    \"The specific fine-tuning-on-MS-MARCO case study detail is not elaborated upon in the excerpts provided.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 284,
+    "prompt_eval_count": 247,
+    "total_duration": 10400831501
+  }
+}

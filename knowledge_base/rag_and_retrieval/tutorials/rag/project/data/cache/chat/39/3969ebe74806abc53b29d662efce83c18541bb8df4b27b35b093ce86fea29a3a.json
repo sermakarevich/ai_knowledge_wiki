@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: The RAG approach described in Passage A differs from the Self-RAG strategy in Passage B primarily in how they handle the evaluation and selection of retrieved evidence. In Passage A, the RAG model for the FEVER task explicitly **does not use supervision on retrieved evidence** during training; instead, it trains on claim-class pairs to handle classification without relying on labeled evidence signals. In contrast, the Self-RAG approach in Passage B actively **generates critique tokens** (such as **ISREL** for relevance and **ISSUP** for support) to evaluate retrieved passages. These self-generated critiques are used to rank and select the most relevant and supported context, effectively using the model's own assessment of evidence quality to guide generation.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but incorrectly characterizes Passage B as using 'Self-RAG' with specific critique tokens (ISREL/ISSUP), whereas the reference describes general strategies like reranking and compression.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 322,
+    "total_duration": 1280050903
+  }
+}

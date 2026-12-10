@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers and techniques specifically address multi-hop or multi-document reasoning, recursive retrieval, and long-context challenges:\n\n*   **Baleen**: This paper is cited as addressing \"Robust Multi-Hop Reasoning at Scale via Condensed Retrieval\" [colbertv2].\n*   **Divide & conquer for entailment-aware multi-hop evidence retrieval**: This work is listed in the references as addressing multi-hop evidence retrieval [rag_survey].\n*   **Recursive Retrieval Techniques**: The survey describes recursive retrieval as a technique that uses a structured index to process data hierarchically, often involving summarizing sections of lengthy documents before performing secondary retrieval to refine the search [rag_survey].\n*   **Multi-hop Retrieval**: The survey notes that multi-hop retrieval is designed to extract interconnected information from graph-structured data sources [rag_survey].\n*   **Long Context Challenges**: The paper *Lost in the Middle* discusses the challenge of precise knowledge access in long contexts, noting that perplexity on web corpora may not fully capture this difficulty [lost_in_the_middle]. It also references prior efforts using linear RNNs (e.g., RWKV, S4, Hyena) to remove quadratic sequence length complexity associated with long contexts [lost_in_the_middle].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies 'Lost in the Middle' but fails to mention the other two specific papers required by the reference answer (RAPTOR and Graph RAG), instead citing unrelated or generic techniques.\"\n}",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 517,
+    "total_duration": 1332716380
+  }
+}

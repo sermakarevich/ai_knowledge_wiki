@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the survey regarding the use of retrieved evidence in the following ways:\n\n1.  **Supervision on Retrieved Evidence:** The RAG approach for FEVER explicitly states that it **does not use supervision on retrieved evidence** [rag \u00a73.4 Fact Verification]. The authors argue that in many real-world applications, retrieval supervision signals are unavailable, so models that do not require such supervision are applicable to a wider range of tasks [rag \u00a73.4 Fact Verification].\n2.  **Handling of Irrelevant Documents:** The survey discusses context selection strategies where researchers analyze the relevance of documents to the prompt and find that **including irrelevant documents can unexpectedly increase accuracy by over 30%** [rag_survey \u00a7B. RAG Robustness]. This contrasts with the FEVER approach, which focuses on reasoning over retrieved evidence to classify claims without relying on supervision signals for the retrieval process itself [rag \u00a73.4 Fact Verification].\n\nIn summary, the FEVER RAG approach avoids using supervision on the retrieved evidence, while the survey highlights that context selection strategies must account for the potential positive impact of irrelevant documents on accuracy, indicating a focus on robustness against misinformation or counterfactual inputs [rag_survey \u00a7B. RAG Robustness].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from context selection strategies discussed in the survey.\",\n    \"The RAG approach for FEVER does not use supervision on retrieved evidence.\",\n    \"The RAG approach for FEVER argues that retrieval supervision signals are often unavailable in real-world applications.\",\n    \"The RAG approach for FEVER argues that models not requiring retrieval supervision are applicable to a wider range of tasks.\",\n    \"The survey discusses context selection strategies that analyze the relevance of documents to the prompt.\",\n    \"The survey finds that including irrelevant documents can unexpectedly increase accuracy by over 30%.\",\n    \"The FEVER approach focuses on reasoning over retrieved evidence to classify claims.\",\n    \"The FEVER approach does not rely on supervision signals for the retrieval process.\",\n    \"The FEVER RAG approach avoids using supervision on the retrieved evidence.\",\n    \"The survey highlights that context selection strategies must account for the potential positive impact of irrelevant documents on accuracy.\",\n    \"The survey indicates a focus on robustness against misinformation or counterfactual inputs.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 236,
+    "prompt_eval_count": 313,
+    "total_duration": 2264461856
+  }
+}

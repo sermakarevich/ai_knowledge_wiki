@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric memory have so far been only investigated for extractive downstream tasks. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token\n\nSection: **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.3 Jeopardy Question Generation**\n\nChunk:\nRetrieval-Augmented Generation for Knowledge-Intensive NLP Tasks \u2014 **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.3 Jeopardy Question Generation**\nmark>`this`</mark> `a` <mark>`uthor`</mark> `of \"A` with <mark>`\"The Sun Also Rises\"`</mark> `is a` <mark>`novel`</mark> `by` <mark>`this`</mark> `a` <mark>`uthor`</mark> `of \"A` <mark>`Farewell`</mark> `to` <mark>`Arms\"` .</mark> This example shows how parametric and non-parametric memories _work together_ \u2014the non-parametric component helps to guide the generation, drawing out specific knowledge stored in the parametric memory. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces Retrieval-Augmented Generation (RAG) models that combine parametric and non-parametric memory to improve performance on knowledge-intensive tasks. This section presents a specific example from the Jeopardy question generation task, illustrating how the non-parametric memory guides the parametric model to retrieve and utilize specific factual knowledge during generation.",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 522,
+    "total_duration": 1952517381
+  }
+}

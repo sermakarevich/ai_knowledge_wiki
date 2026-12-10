@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **3 Methods** > **3.1.6 Community Summaries** _\u2192_ **Community Answers** _\u2192_ **Global Answer**]\n community summaries generated in the previous step can be used to generate a final answer in a multi-stage process. The hierarchical nature of the community structure also means that questions can be answered using the community summaries from different levels, raising the question of whether a particular level in the hierarchical community structure offers the best balance of summary detail and scope for general sensemaking questions (evaluated in section 4). \n\nFor a given community level, the global answer to any user query is generated as follows: \n\n- _Prepare community summaries_ . Community summaries are randomly shuffled and divided into chunks of pre-specified token size. This ensures relevant information is distributed across chunks, rather than concentrated (and potentially lost) in a single context window. \n\n- _Map community answers_ . Intermediate answers are generated in parallel. The\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **3 Methods** > **3.2 Global Sensemaking Question Generation**]\n a corpus and its purposes, the LLM is prompted to generate personas of hypothetical users of the RAG system. For each hypothetical user, the LLM is then prompted to specify tasks that this user would use the RAG system to complete. Finally, for each combination of user and task, the LLM is prompted to generate questions that require understanding of the entire corpus. Algorithm 1 describes the approach. \n\n6 \n\n\n\n<!-- page 7 -->\n### **Algorithm 1: Prompting Procedure for Question Generation** \n\n- 1: **Input:** Description of a corpus, number of users _K_ , number of tasks per user _N_ , number of questions per (user, task) combination _M_ . \n\n- 2: **Output:** A set of _K \u2217\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **3 Methods** > **3.3 Criteria for Evaluating Global Sensemaking**]\n gold standard answers to our activity-based sensemaking questions, we adopt the head-to-head comparison approach using an LLM evaluator that judges relative performance according to specific criteria. We designed three target criteria capturing qualities that are desirable for global sensemaking activities. \n\nAppendix F shows the prompts for our head-to-head measures computed using an LLM evaluator, summarized as: \n\n- _Comprehensiveness_ . How much detail does the answer provide to cover all aspects and details of the question? \n\n- _Diversity_ . How varied and rich is the answer in providing different perspectives and insights on the question? \n\n- _Empowerment_ . How well does the answer help the reader understand and make informed judgments about the topic? \n\nTable 1: Examples of potential users, tasks, and\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4 > **Instructions**]\n Language Processing. **Preceding sentences** Word embeddings are one of the most powerful tools available for Natural Language Processing (NLP). They are mathematical representations of words or phrases in a vector space, allowing similarities between words and the context in which they are used to be measured. \n\n**Evidence** : Word embedding \n\nWord embedding is the collective name for a set of language modeling and feature learning techniques in natural language processing (NLP) where words or phrases from the vocabulary are mapped to vectors of real numbers. Conceptually it involves a mathematical embedding from a space with one dimension per word to a continuous vector space with a much lower dimension. Output: Word embeddings are useful for tasks such as sentiment analysis, text classification, predicting the next word in a sequence, and understanding synonyms and analogies.\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4 > **Instructions**]\n or phrases from the vocabulary are mapped to vectors of real numbers. Conceptually it involves a mathematical embedding from a space with one dimension per word to a continuous vector space with a much lower dimension. Methods to generate this mapping include neural networks, dimensionality reduction on the word co-occurrence matrix, probabilistic models, explainable knowledge base method, and explicit representation in terms of the context in which words appear. Word and phrase embeddings, when used as the underlying input representation, have been shown to boost the performance in NLP tasks such as syntactic parsing, sentiment analysis, next token predictions as well and analogy detection. \n\n**Score** [Fully supported] \n\n**Explanation** The output sentence discusses the application of word embeddings, and the evidence mentions all of the applications syntactic parsing, sentiment\n\nQuestion: In the provided example output, what is the specific title of the generated summary?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1125,
+    "total_duration": 968072100
+  }
+}

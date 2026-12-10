@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach differs from standard retrieval methods (which the excerpts associate with vector RAG and dense retrieval concepts) in its initial processing of text chunks as follows:\n\n**GraphRAG Approach:**\n*   **Entity Knowledge Graph Construction:** Instead of simply retrieving chunks based on semantic similarity, GraphRAG uses an LLM to derive an **entity knowledge graph** from the source documents [graphrag \u00a7Abstract].\n*   **Community Detection and Summarization:** It applies graph-based community detection to create a thematic partitioning of the data and pre-generates **community summaries** for groups of closely related entities [graphrag \u00a7Abstract].\n*   **Hierarchical Indexing:** The approach builds a hierarchical structure where summaries are generated in parallel and iteratively aggregated into global summaries, leveraging this graph index for query-focused summarization [graphrag \u00a72.1].\n\n**Dense Passage Retrieval (DPR) / Vector RAG Approach:**\n*   **Vector Embeddings:** The excerpts describe conventional RAG (often utilizing dense retrieval techniques like DPR) as using **text embeddings** to retrieve records closest to the query in vector space, where closeness corresponds to semantic similarity [graphrag \u00a72.1].\n*   **Chunking and Encoding:** The RAPTOR excerpt notes that standard retrieval components predominantly rely on **chunking corpora** and encoding them with BERT-based retrievers (a method associated with dense retrieval like DPR) [raptor \u00a72 Related Work].\n*   **Local Retrieval:** This method works well for queries that can be answered with information localized within a small set of retrieved records, rather than requiring global sensemaking over the entire corpus [graphrag \u00a71 Introduction].\n\nIn summary, while DPR-based approaches focus on **embedding chunks for semantic similarity retrieval**, GraphRAG focuses on **extracting entities to",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG differs from standard retrieval methods in its initial processing of text chunks.\",\n    \"Standard retrieval methods are associated with vector RAG and dense retrieval concepts.\",\n    \"GraphRAG uses an LLM to derive an entity knowledge graph from source documents.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning of data.\",\n    \"GraphRAG pre-generates community summaries for groups of closely related entities.\",\n    \"GraphRAG builds a hierarchical structure for indexing.\",\n    \"GraphRAG generates summaries in parallel.\",\n    \"GraphRAG iteratively aggregates summaries into global summaries.\",\n    \"GraphRAG leverages a graph index for query-focused summarization.\",\n    \"Conventional RAG utilizes dense retrieval techniques like DPR.\",\n    \"Conventional RAG uses text embeddings to retrieve records closest to the query in vector space.\",\n    \"In conventional RAG, closeness in vector space corresponds to semantic similarity.\",\n    \"Standard retrieval components rely on chunking corpora.\",\n    \"Standard retrieval components encode chunks with BERT-based retrievers.\",\n    \"BERT-based retrievers are associated with dense retrieval methods like DPR.\",\n    \"Dense retrieval methods work well for queries answerable with information localized within a small set of retrieved records.\",\n    \"Dense retrieval methods do not require global sensemaking over the entire corpus.\",\n    \"DPR-based approaches focus on embedding chunks for semantic similarity retrieval.\",\n    \"GraphRAG focuses on extracting entities.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 329,
+    "prompt_eval_count": 422,
+    "total_duration": 48306363962
+  }
+}

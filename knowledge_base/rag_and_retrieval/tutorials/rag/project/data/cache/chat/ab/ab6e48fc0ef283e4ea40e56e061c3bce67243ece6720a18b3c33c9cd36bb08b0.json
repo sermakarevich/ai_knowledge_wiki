@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nColBERTv2 uses **KLDivergence** (Kullback-Leibler Divergence) to distill cross-encoder scores into the ColBERT architecture. [colbertv2 \u00a73.1 Modeling]",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 uses Kullback-Leibler Divergence.\",\n    \"ColBERTv2 uses Kullback-Leibler Divergence to distill cross-encoder scores.\",\n    \"ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\",\n    \"The use of Kullback-Leibler Divergence in ColBERTv2 is described in section 3.1 of the ColBERTv2 paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 111,
+    "prompt_eval_count": 84,
+    "total_duration": 1305455873
+  }
+}

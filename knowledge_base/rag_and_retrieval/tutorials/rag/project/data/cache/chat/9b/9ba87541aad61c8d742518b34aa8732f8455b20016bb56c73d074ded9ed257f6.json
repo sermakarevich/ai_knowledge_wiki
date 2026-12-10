@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers are cited as proposing specific methods to improve the retrieval step itself:\n\n**Indexing / Chunking improvements:**\n- **Small2Big [90]** \u2013 proposes using sentences (\"small\") as the retrieval unit while providing preceding and following sentences as expanded (\"big\") context to the LLM, addressing the trade-off between semantic completeness and context length [rag_survey \u00a7B. Indexing Optimization > 1) Chunking Strategy].\n- **Reverse HyDE** (described in the survey) \u2013 uses an LLM to generate hypothetical questions answerable by a document, then computes similarity between the user's question and those hypothetical questions during retrieval to reduce the semantic gap [rag_survey \u00a7B. Indexing Optimization > 2) Metadata Attachments].\n\n**Iterative / Recursive retrieval:**\n- **ITERRETGEN [14]** \u2013 employs a synergistic \"retrieval-enhanced generation\" + \"generation-enhanced retrieval\" loop, using generated content as context to retrieve further knowledge in subsequent iterations [rag_survey \u00a7A. Iterative Retrieval].\n- **IRCoT [61]** \u2013 uses chain-of-thought reasoning to guide the retrieval process and refines the CoT with obtained retrieval results (recursive retrieval) [rag_survey \u00a7B. Recursive Retrieval].\n- **ToC [57]** \u2013 builds a clarification tree that systematically optimizes ambiguous parts of the query, enabling iterative refinement of retrieval [rag_survey \u00a7B. Recursive Retrieval].\n\n**Reranking / Context curation (post-retrieval refinement):**\n- **Ma et al. [103]** \u2013 propose the \"Filter-Reranker\" paradigm combining LLMs and SLMs to reduce the document pool and improve answer accuracy [rag_survey \u00a7A. Context Curation > 2) Context Selection/Compression].\n- **LLMLingua [100], [101]** \u2013 use small language models (e.g., GPT-2 Small, LLaMA-7B) to detect and remove unimportant tokens, compressing the retrieval prompt [rag_survey \u00a7A. Context Curation > 2) Context Selection/Compression].\n- **PRCA [69]** \u2013 trains an information extractor to condense retrieved context [rag_survey \u00a7A. Context Curation > 2) Context Selection/Compression].\n- **RECOMP [71]** \u2013 trains an information condenser via contrastive learning (one positive + five negative samples per data point) [rag_survey \u00a7A. Context Curation > 2) Context Selection/Compression].\n\n**Query-side improvements (engineering practice):**\n- The **seven_failure_points** paper describes using an LLM-based **Rewriter** to generalize the user query (incorporating chat history) before computing the embedding for retrieval, and a **Reranker** to reorder retrieved chunks [seven_failure_points \u00a73.2 Query Process].\n\nIn summary, the papers most directly targeting the retrieval step (as opposed to generation or evaluation) are **Small2Big [90]**, **ITERRETGEN [14]**, **IRCoT [61]**, **ToC [57]**, **Ma et al. [103]**, **LLMLingua [100,101]**, **PRCA [69]**, and **RECOMP [71]**, all referenced within the *rag_survey* excerpts.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer lists papers (e.g., Small2Big, IRCoT, LLMLingua) that are not present in the reference answer, and it completely fails to mention any of the specific papers required by the reference (Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, From Local to Global).\"\n}",
+  "usage": {
+    "eval_count": 88,
+    "prompt_eval_count": 987,
+    "total_duration": 1648372691
+  }
+}

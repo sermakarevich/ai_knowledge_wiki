@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers and sections specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n1.  **RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL**\n    *   **Recursive Retrieval Structures & Global Summarization:** This paper proposes a method that builds a recursive tree structure to balance broader thematic comprehension with granular details. It addresses the shortcoming of contiguous segmentation by using recursive-abstractive summarization to group text chunks based on semantic similarity rather than just order [raptor \u00a73 METHODS].\n    *   **Long Contexts:** The method is designed to handle long texts that present subtopics and hierarchical structures, allowing for the retrieval of information across varying levels of detail [raptor \u00a73 METHODS].\n    *   **Multi-hop/Recursive Nature:** The construction involves a cycle of embedding, clustering, and summarization until further clustering is infeasible, creating a multi-layered tree representation [raptor \u00a73 METHODS].\n\n2.  **Retrieval-Augmented Generation for Large Language Models: A Survey**\n    *   **Long Contexts:** This survey discusses the expansion of LLM context windows (exceeding 200,000 tokens) and the resulting debate on whether RAG is still necessary. It argues that RAG remains irreplaceable for improving inference speed and providing observable retrieval processes compared to the \"black box\" of long-context generation [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n    *   **Recursive Retrieval:** The survey defines recursive retrieval as a process that iteratively refines search queries based on previous results to converge on pertinent information. It highlights techniques like IRCoT (using chain-of-thought to",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a method that builds a recursive tree structure.\",\n    \"RAPTOR balances broader thematic comprehension with granular details.\",\n    \"RAPTOR addresses the shortcoming of contiguous segmentation.\",\n    \"RAPTOR uses recursive-abstractive summarization to group text chunks.\",\n    \"RAPTOR groups text chunks based on semantic similarity rather than just order.\",\n    \"RAPTOR is designed to handle long texts that present subtopics and hierarchical structures.\",\n    \"RAPTOR allows for the retrieval of information across varying levels of detail.\",\n    \"RAPTOR's construction involves a cycle of embedding, clustering, and summarization.\",\n    \"RAPTOR's construction continues until further clustering is infeasible.\",\n    \"RAPTOR creates a multi-layered tree representation.\",\n    \"The survey 'Retrieval-Augmented Generation for Large Language Models: A Survey' discusses the expansion of LLM context windows.\",\n    \"The survey notes that LLM context windows can exceed 200,000 tokens.\",\n    \"The survey discusses the debate on whether RAG is still necessary given expanded context windows.\",\n    \"The survey argues that RAG remains irreplaceable for improving inference speed.\",\n    \"The survey argues that RAG provides observable retrieval processes.\",\n    \"The survey contrasts RAG with the 'black box' nature of long-context generation.\",\n    \"The survey defines recursive retrieval as a process that iteratively refines search queries.\",\n    \"The survey states that recursive retrieval refines queries based on previous results.\",\n    \"The survey states that recursive retrieval aims to converge on pertinent information.\",\n    \"The survey highlights techniques like IRCoT.\",\n    \"IRCoT uses chain-of-thought.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 373,
+    "prompt_eval_count": 422,
+    "total_duration": 3479752968
+  }
+}

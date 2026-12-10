@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, I can describe how **ColBERTv2** evaluates its retrieval performance on BEIR, but I do not have any information about the **RAPTOR** paper in the given sources. Here's what the context tells us about ColBERTv2's approach:\n\n**ColBERTv2's BEIR evaluation:**\n\n- It evaluates ColBERTv2 **outside the training domain** in a zero-shot setting, using BEIR along with Wikipedia Open QA retrieval and LoTTE [1].\n- It compares against a wide range of recent and state-of-the-art retrieval systems, splitting them into two groups: models **without** distillation from cross-encoders (ColBERT, DPR-MARCO, ANCE, MoDIR) and models **with** distillation (TAS-B, SPLADEv2, RocketQAv2) [1].\n- The BEIR tasks are further divided into **\"search\"** (natural queries and questions) and **\"semantic relatedness\"** (e.g., citation relatedness, claim verification) categories to reflect the different nature of queries [1].\n- A key distinguishing point is that ColBERTv2 emphasizes its capacity to answer **natural search queries with practical intent**, setting itself apart from many of BEIR's semantic-similarity-focused tasks [1].\n- ColBERTv2 embeddings are compressed to **2 bits per dimension** for the evaluation [1].\n- On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outperforming the next best retriever by up to 8% relative gain [1].\n\n**Regarding RAPTOR:** I do not have any source in the provided context that discusses the RAPTOR paper or its BEIR evaluation methodology. If you could share the relevant RAPTOR text, I'd be happy to draw a detailed comparison. From my general knowledge, RAPTOR focuses on building tree-structured indexes to improve retrieval-augmented generation over long documents, and its evaluation tends to emphasize multi-hop and summarization-style retrieval rather than the passage-level zero-shot comparison that ColBERTv2 emphasizes. However, I cannot confirm specific BEIR metric or task-selection differences without the actual RAPTOR text in context.\n\nCould you provide the RAPTOR passage so I can give you a precise side-by-side comparison?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context describes how ColBERTv2 evaluates its retrieval performance on BEIR.\",\n    \"The provided context does not contain information about the RAPTOR paper.\",\n    \"ColBERTv2 is evaluated outside the training domain in a zero-shot setting.\",\n    \"ColBERTv2's evaluation uses BEIR, Wikipedia Open QA retrieval, and LoTTE.\",\n    \"ColBERTv2 is compared against recent and state-of-the-art retrieval systems.\",\n    \"The comparison systems are split into models without distillation from cross-encoders and models with distillation.\",\n    \"Models without distillation from cross-encoders include ColBERT, DPR-MARCO, ANCE, and MoDIR.\",\n    \"Models with distillation from cross-encoders include TAS-B, SPLADEv2, and RocketQAv2.\",\n    \"BEIR tasks are divided into 'search' and 'semantic relatedness' categories.\",\n    \"The 'search' category includes natural queries and questions.\",\n    \"The 'semantic relatedness' category includes tasks such as citation relatedness and claim verification.\",\n    \"ColBERTv2 emphasizes its capacity to answer natural search queries with practical intent.\",\n    \"ColBERTv2 distinguishes itself from many BEIR semantic-similarity-focused tasks.\",\n    \"ColBERTv2 embeddings are compressed to 2 bits per dimension for the evaluation.\",\n    \"ColBERTv2 achieves the highest quality on 22 of 28 out-of-domain tests.\",\n    \"ColBERTv2 outperforms the next best retriever by up to 8% relative gain.\",\n    \"RAPTOR focuses on building tree-structured indexes to improve retrieval-augmented generation over long documents.\",\n    \"RAPTOR's evaluation tends to emphasize multi-hop and summarization-style retrieval.\",\n    \"ColBERTv2's evaluation emphasizes passage-level zero-shot comparison.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 409,
+    "prompt_eval_count": 517,
+    "total_duration": 9594742658
+  }
+}

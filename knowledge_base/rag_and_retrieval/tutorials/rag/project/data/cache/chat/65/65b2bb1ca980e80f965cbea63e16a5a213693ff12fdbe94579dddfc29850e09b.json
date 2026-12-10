@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts define \"Answer Relevancy\" from the Ragas paper [ragas \u00a75] and mention that \"answer relevance\" is a criterion generic to vector RAG systems [graphrag \u00a72.3]. However, the excerpts do not contain a definition for a metric called \"Directness\" used in the Graph RAG paper, nor do they state what the Graph RAG study found regarding the performance of vector RAG on such a metric.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain a definition for a metric called 'Directness' used in the Graph RAG paper.\",\n    \"The provided documents do not state what the Graph RAG study found regarding the performance of vector RAG on the 'Directness' metric.\",\n    \"The provided excerpts define 'Answer Relevancy' from the Ragas paper.\",\n    \"The provided excerpts mention that 'answer relevance' is a criterion generic to vector RAG systems.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 111,
+    "prompt_eval_count": 140,
+    "total_duration": 1225796191
+  }
+}

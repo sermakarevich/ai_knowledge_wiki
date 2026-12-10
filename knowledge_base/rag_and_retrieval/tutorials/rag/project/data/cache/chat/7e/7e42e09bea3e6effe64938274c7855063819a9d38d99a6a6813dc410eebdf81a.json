@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the two papers differ in their use of the BEIR benchmark as follows:\n\n**ColBERTv2**\n*   **Usage:** ColBERTv2 explicitly evaluates its out-of-domain retrieval quality using the BEIR benchmark [colbertv2 \u00a75.2].\n*   **Scope:** It reports results on 13 diverse retrieval and semantic similarity tasks from BEIR [colbertv2 \u00a71].\n*   **Comparison:** It compares ColBERTv2 against other models (such as DPR, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2) on these BEIR tasks, noting that ColBERTv2 is among the strongest models, particularly on tasks featuring natural search queries [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Usage:** The provided excerpts for RAPTOR do **not** mention the BEIR benchmark.\n*   **Scope:** RAPTOR evaluates its performance on three specific datasets: **QASPER**, **NarrativeQA**, and **QuALITY** [raptor \u00a74].\n*   **Comparison:** RAPTOR compares its performance against baselines like BM25, DPR, and SBERT, as well as state-of-the-art models like CoLT5 XL and LongT5 XL, specifically on these three datasets [raptor \u00a74].\n\nIn summary, ColBERTv2 uses BEIR as a primary out-of-domain evaluation benchmark, while the provided RAPTOR excerpts focus exclusively on QASPER, NarrativeQA, and QuALITY, with no mention of BEIR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 explicitly evaluates its out-of-domain retrieval quality using the BEIR benchmark.\",\n    \"ColBERTv2 reports results on 13 diverse retrieval and semantic similarity tasks from BEIR.\",\n    \"ColBERTv2 compares its performance against DPR, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2 on BEIR tasks.\",\n    \"ColBERTv2 is noted as being among the strongest models on BEIR tasks featuring natural search queries.\",\n    \"The provided excerpts for RAPTOR do not mention the BEIR benchmark.\",\n    \"RAPTOR evaluates its performance on the QASPER dataset.\",\n    \"RAPTOR evaluates its performance on the NarrativeQA dataset.\",\n    \"RAPTOR evaluates its performance on the QuALITY dataset.\",\n    \"RAPTOR compares its performance against BM25, DPR, and SBERT.\",\n    \"RAPTOR compares its performance against CoLT5 XL and LongT5 XL.\",\n    \"RAPTOR's comparisons are conducted specifically on QASPER, NarrativeQA, and QuALITY.\",\n    \"ColBERTv2 uses BEIR as a primary out-of-domain evaluation benchmark.\",\n    \"The provided RAPTOR excerpts focus exclusively on QASPER, NarrativeQA, and QuALITY.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 282,
+    "prompt_eval_count": 372,
+    "total_duration": 2693253652
+  }
+}

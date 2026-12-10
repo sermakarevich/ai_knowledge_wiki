@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the corpus, several papers propose alternatives to standard flat top-*k* chunk retrieval. They cluster into two broad families: **knowledge-graph structures** and **iterative / self-reflective loops**.\n\n### Knowledge-graph / hierarchical-structure alternatives\n\n- **GraphRAG** [2]: This is the most prominent structural alternative in the corpus. Rather than retrieving a flat set of semantically similar chunks, GraphRAG has an LLM build a two-stage graph index: first an **entity knowledge graph** derived from the source documents, then **pregenerated community summaries** for all groups of related entities. This graph structure lets the system answer *global* sense-making questions (e.g., \"What are the main themes in the dataset?\") that canonical vector-RAG, which retrieves the top-*k* nearest records in embedding space, cannot handle [2]. The corpus explicitly contrasts GraphRAG with what it calls \"vector RAG,\" i.e., the family of conventional approaches that rely on embedding similarity and a fixed number of retrieved records [2].\n\n### Iterative / self-reflective loop alternatives\n\n- **ITERRETGEN [14]**: Referenced in the modular-orchestration discussion, this system employs an **iterative Retrieve-Read-Retrieve-Read flow**, where the output of one reading step feeds back into the next retrieval step, allowing the system to progressively refine its context [1].\n\n- **Self-RAG [25]** and **FLARE [24]**: Both are cited as examples of **adaptive retrieval**, a paradigm in which the system *evaluates the necessity of retrieval* for each turn rather than blindly fetching top-*k* chunks. Self-RAG in particular uses LLM-generated special tokens to decide whether to retrieve, making it a self-reflective control loop [1].\n\n- **Iterative, recursive, and adaptive retrieval (Fig. 5)**: The corpus describes three additional augmentation processes beyond \"once retrieval\": (1) *iterative retrieval*, alternating retrieval and generation for richer context at each step; (2) *recursive retrieval*, decomposing a query into sub-problems and solving them through successive retrieve-and-generate cycles; and (3) *adaptive retrieval*, where the system autonomously decides *whether* to retrieve and *when* to stop, often via LLM-generated control tokens [1].\n\n- **DSP (Demonstrate-Search-Predict) [23]**: Cited as a framework that orchestrates module interactions dynamically, using the output of one module to bolster another, rather than a single flat retrieval-then-generate pipeline [1].\n\n### What is *not* in the corpus\n\nThe sources do not explicitly discuss **hierarchical tree** structures (e.g., RAPTOR-style recursive summarization trees) as a retrieval alternative. The closest structural proposal is GraphRAG's community-summary hierarchy over a knowledge graph [2].\n\n### Practical framing\n\nThe corpus notes that RAG's chunk-and-retrieve design offers pragmatic advantages\u2014easy knowledge updates, per-chunk access control\u2014while acknowledging that \"optimal strategies for chunk embedding, retrieval, and contextual fusion remain active research\" [3]. The structural and iterative alternatives above are presented as ways to go beyond the limitations of a single flat top-*k* lookup while preserving those operational benefits.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The corpus contains papers proposing alternatives to standard flat top-k chunk retrieval.\",\n    \"These alternatives cluster into two broad families: knowledge-graph structures and iterative/self-reflective loops.\",\n    \"GraphRAG is described as the most prominent structural alternative in the corpus.\",\n    \"GraphRAG uses an LLM to build a two-stage graph index.\",\n    \"The first stage of GraphRAG's index is an entity knowledge graph derived from source documents.\",\n    \"The second stage of GraphRAG's index consists of pregenerated community summaries for groups of related entities.\",\n    \"GraphRAG can answer global sense-making questions.\",\n    \"Canonical vector-RAG retrieves the top-k nearest records in embedding space.\",\n    \"Canonical vector-RAG cannot handle global sense-making questions that GraphRAG can handle.\",\n    \"The corpus contrasts GraphRAG with 'vector RAG'.\",\n    \"'Vector RAG' refers to conventional approaches relying on embedding similarity and a fixed number of retrieved records.\",\n    \"ITERRETGEN employs an iterative Retrieve-Read-Retrieve-Read flow.\",\n    \"In ITERRETGEN, the output of one reading step feeds back into the next retrieval step.\",\n    \"ITERRETGEN allows the system to progressively refine its context.\",\n    \"Self-RAG is cited as an example of adaptive retrieval.\",\n    \"FLARE is cited as an example of adaptive retrieval.\",\n    \"Adaptive retrieval involves evaluating the necessity of retrieval for each turn.\",\n    \"Adaptive retrieval avoids blindly fetching top-k chunks.\",\n    \"Self-RAG uses LLM-generated special tokens to decide whether to retrieve.\",\n    \"Self-RAG functions as a self-reflective control loop.\",\n    \"The corpus describes three augmentation processes beyond 'once retrieval': iterative, recursive, and adaptive retrieval.\",\n    \"Iterative retrieval alternates retrieval and generation for richer context at each step.\",\n    \"Recursive retrieval decomposes a query into sub-problems.\",\n    \"Recursive retrieval solves sub-problems through successive retrieve-and-generate cycles.\",\n    \"Adaptive retrieval allows the system to autonomously decide whether to retrieve and when to stop.\",\n    \"Adaptive retrieval often uses LLM-generated control tokens.\",\n    \"DSP (Demonstrate-Search-Predict) is cited as a framework that orchestrates module interactions dynamically.\",\n    \"DSP uses the output of one module to bolster another.\",\n    \"DSP is not a single flat retrieval-then-generate pipeline.\",\n    \"The sources do not explicitly discuss hierarchical tree structures as a retrieval alternative.\",\n    \"RAPTOR-style recursive summarization trees are not explicitly discussed in the sources.\",\n    \"GraphRAG's community-summary hierarchy over a knowledge graph is the closest structural proposal to hierarchical trees in the corpus.\",\n    \"RAG's chunk-and-retrieve design offers easy knowledge updates.\",\n    \"RAG's chunk-and-retrieve design offers per-chunk access control.\",\n    \"Optimal strategies for chunk embedding, retrieval, and contextual fusion remain active research.\",\n    \"Structural and iterative alternatives are presented as ways to go beyond the limitations of a single flat top-k lookup.\",\n    \"Structural and iterative alternatives aim to preserve the operational benefits of RAG's chunk-and-retrieve design.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 694,
+    "prompt_eval_count": 722,
+    "total_duration": 11778026429
+  }
+}

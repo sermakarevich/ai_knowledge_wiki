@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n. \n\n\n\n<!-- page 5 -->\n|**Training**|**Retriever**|NQ|TriviaQA|**Top-20**<br>WQ|TREC|SQuAD|NQ|TriviaQA|**Top-10**<br>WQ|**0**<br>TREC|SQuAD|\n|---|---|---|---|---|---|---|---|---|---|---|---|\n|None|BM25|59.1|66.9|55.0|70.9|68.8|73.7|76.7|71.1|84.1|80.0|\n|Sil|DPR|78.4|79.4|73.2|\n\n[excerpt 2]\n2019). From the table, we can \n\n\n\n<!-- page 8 -->\n|**Training**|**Model**|**NQ**|**TriviaQA**|**WQ**|**TREC**|**SQuAD**|\n|---|---|---|---|---|---|---|\n|Single|BM25+BERT (Lee et al.,2019)|26.5|47.1|17.7|21.3|33.2|\n|Single|ORQA (Lee et al.,2019)|33.3|45.0|36.4|30.1|20.2|\n|Single|HardEM (Min et al.,2019a)|28.1|50.9|-|-|-|\n|Single\n\n[excerpt 3]\nbr>[13], <br>[4], [<br>[22],|4], [22], [27], [40], [43], [54], [62], [71], [112]<br> [44], [72]<br> [30], [34], [45], [50], [64]<br>27], [59], [62], [112]<br> [25], [43], [44], [71], [72]|\n|||SQuAD [114]<br>Web Questions(WebQ) [115]<br>PopQA [116]<br>MS MARCO [117]|[20], <br>[3], [<br>[7], [<br>[4], [|[23], [30], [32], [45],",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The provided excerpts present performance metrics for various retrieval and reading comprehension models across benchmarks including NQ, TriviaQA, WQ, TREC, and SQuAD. Excerpt 1 compares BM25 (e.g., 59.1 on NQ, 66.9 on TriviaQA) and DPR (78.4 on NQ, 79.4 on TriviaQA) with different training conditions. Excerpt 2 lists single-model results for BM25+BERT (26.5 on NQ, 47.1 on TriviaQA), ORQA (33.3 on NQ, 45.0 on TriviaQA), and HardEM (28.1 on NQ, 50.9 on TriviaQA), citing Lee et al. (2019) and Min et al. (2019a). Excerpt 3 references additional datasets such as PopQA, MS MARCO, and Web Questions, along with citation numbers, but lacks specific performance values.",
+  "usage": {
+    "eval_count": 222,
+    "prompt_eval_count": 620,
+    "total_duration": 23584769823
+  }
+}

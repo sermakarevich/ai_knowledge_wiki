@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **G Parameters**]\n trainable parameters. The T5 model with the closest number of parameters to our models is T5-large (770M parameters), which achieves a score of 28.9 EM on Natural Questions [52], substantially below the 44.5 that RAG-Sequence achieves, indicating that hybrid parametric/nonparametric models require far fewer trainable parameters for strong open-domain QA performance. The non-parametric memory index does not consist of trainable parameters, but does consists of 21M 728 dimensional vectors, consisting of 15.3B values. These can be easily be stored at 8-bit floating point precision to manage memory and disk footprints. \n\n### **H Retrieval Collapse** \n\nIn preliminary experiments, we observed that for some tasks such as story generation [11], the retrieval component\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **G Parameters**]\n/nonparametric models require far fewer trainable parameters for strong open-domain QA performance. The non-parametric memory index does not consist of trainable parameters, but does consists of 21M 728 dimensional vectors, consisting of 15.3B values. These can be easily be stored at 8-bit floating point precision to manage memory and disk footprints. \n\n### **H Retrieval Collapse** \n\nIn preliminary experiments, we observed that for some tasks such as story generation [11], the retrieval component would \u201ccollapse\u201d and learn to retrieve the same documents regardless of the input. In these cases, once retrieval had collapsed, the generator would learn to ignore the documents, and the RAG model would perform equivalently to BART. The collapse could be due to a less-explicit requirement for factual\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > _Appendices for_ Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks > **H Retrieval Collapse**]\n learn to ignore the documents, and the RAG model would perform equivalently to BART. The collapse could be due to a less-explicit requirement for factual knowledge in some tasks, or the longer target sequences, which could result in less informative gradients for the retriever. Perez et al. [46] also found spurious retrieval results when optimizing a retrieval component in order to improve performance on downstream tasks. \n\n### **I Number of instances per dataset** \n\nThe number of training, development and test datapoints in each of our datasets is shown in Table 7. \n\n19 \n\n\n\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval** > **5.2 Ablation Study on Model Training**]\n fine-tuning? To test the cross-dataset generalization, we train DPR on Natural Questions only and test it directly on the smaller WebQuestions and CuratedTREC datasets. We find that DPR generalizes well, with 3-5 points loss from the best performing fine-tuned model in top-20 retrieval accuracy (69.9/86.3 vs. 75.0/89.1 for WebQuestions and TREC, respectively), while still greatly outperforming the BM25 baseline (55.0/70.9). \n\n\n\n<!-- page 7 -->\n### **5.3 Qualitative Analysis** \n\nAlthough DPR performs better than BM25 in general, passages retrieved by these two methods differ qualitatively. Term-matching methods like BM25 are sensitive to highly selective\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **6 Experiments: Question Answering** > **6.1 End-to-end QA System**]\n> (1 _\u2264 i \u2264 k_ ) be a BERT (base, uncased in our experiments) representation for the _i_ -th passage, where _L_ is the maximum length of the passage and _h_ the hidden dimension. The probabilities of a token being the starting/ending positions of an answer span and a passage being selected are defined as: \n\n\n\n\n\nwhere **P**<sup>**\u02c6**</sup> = [ **P**<sup>[CLS]</sup> 1 _, . . . ,_ **P**<sup>[CLS]</sup> _k_ ] _\u2208_ R<sup>_h\u00d7k_</sup> and **w** start _,_ **w** end _,_ **w** selected _\n\nQuestion: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1108,
+    "total_duration": 856559773
+  }
+}

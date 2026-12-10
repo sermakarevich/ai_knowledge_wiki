@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, several papers and works specifically address multi-hop/multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**Multi-hop / Multi-document Reasoning:**\n- **HotpotQA** (Yang et al., 2018) \u2013 described as \"a dataset for diverse, explainable multi-hop question answering\" [rag_survey \u00a7REFERENCES, ref 118; graphrag \u00a7References].\n- **MuSiQue** (Trivedi et al., 2022) \u2013 \"Multihop questions via single-hop question composition\" [rag_survey \u00a7REFERENCES, ref 120].\n- **2WikiMultiHopQA** (Ho et al., 2020) \u2013 \"Constructing a multi-hop qa dataset for comprehensive evaluation of reasoning steps\" [rag_survey \u00a7REFERENCES, ref 119].\n- **Knowledge graph prompting for multi-document question answering** (Wang et al., 2023b) [graphrag \u00a7References].\n\n**Long Contexts:**\n- **Gist Memory** (Lee et al., 2024) \u2013 \"A human-inspired reading agent with gist memory of very long contexts\" [rag_survey \u00a7REFERENCES, ref 123].\n- **Eli5** (Fan et al., 2019) \u2013 \"Long form question answering\" [rag_survey \u00a7REFERENCES, ref 121].\n- **NarrativeQA** (Ko\u010disk\u00fd et al., 2018) \u2013 \"The narrativeqa reading comprehension challenge\" [rag_survey \u00a7REFERENCES, ref 122].\n\n**Global Summarization:**\n- **GraphRAG** (the graphrag paper itself) \u2013 \"From Local to Global: A GraphRAG Approach to Query-Focused Summarization,\" which produces a \"global answer\" via \"a final round of query-focused summarization over all community summaries\" [graphrag \u00a72.4 RAG evaluation criteria].\n- **QMSum** (Zhong et al., 2021) \u2013 \"A new benchmark for query-based multi-domain meeting summarization\" [rag_survey \u00a7REFERENCES, ref 125].\n\n**Recursive Retrieval Structures:**\n- The **rag_survey** itself describes recursive retrieval as involving \"a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search\" [rag_survey \u00a7B. Recursive Retrieval].\n- **ToC** [57] is noted for creating \"a clarification tree that systematically optimizes the ambiguous parts in the Query\" in complex search scenarios [rag_survey \u00a7B. Recursive Retrieval].\n- **Graph-Toolformer** (Zhang, 2023) \u2013 \"To empower llms with graph reasoning ability via prompt augmented by chatgpt,\" which \"divides its retrieval process into distinct steps where LLMs proactively use retrievers\" [rag_survey \u00a7C. Adaptive Retrieval; graphrag \u00a7References].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the GraphRAG paper but fails to mention 'Lost in the Middle' and 'RAPTOR', which are explicitly listed in the reference answer as key papers addressing the specific challenges of long contexts and recursive retrieval structures.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 910,
+    "total_duration": 1484832393
+  }
+}

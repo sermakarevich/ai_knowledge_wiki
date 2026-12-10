@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two papers differ significantly in their use of the BEIR benchmark. The ColBERTv2 paper explicitly evaluates on BEIR as a core part of its zero-shot out-of-domain retrieval evaluation, using the official nDCG@10 metric. It compares against a wide range of retrieval systems (ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2), divides results into 'search' and 'semantic relatedness' task categories, and reports results using compressed (2-bit) representations. In contrast, the RAPTOR paper does not evaluate on BEIR at all in the provided context. Instead, RAPTOR evaluates on question-answering benchmarks (QASPER, NarrativeQA, QuALITY) using end-to-end QA metrics (Accuracy, F1, ROUGE, BLEU, METEOR) with different language models (GPT-3, GPT-4, UnifiedQA-3B). RAPTOR's focus is on how its tree-structured retrieval improves multi-hop question answering, while ColBERTv2's BEIR evaluation focuses on pure retrieval quality (nDCG@10) in a zero-shot setting across diverse domains.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two papers differ significantly in their use of the BEIR benchmark.\",\n    \"The ColBERTv2 paper explicitly evaluates on BEIR.\",\n    \"BEIR evaluation is a core part of the ColBERTv2 paper's zero-shot out-of-domain retrieval evaluation.\",\n    \"The ColBERTv2 paper uses the official nDCG@10 metric for BEIR evaluation.\",\n    \"The ColBERTv2 paper compares against ColBERT.\",\n    \"The ColBERTv2 paper compares against DPR-MARCO.\",\n    \"The ColBERTv2 paper compares against ANCE.\",\n    \"The ColBERTv2 paper compares against MoDIR.\",\n    \"The ColBERTv2 paper compares against TAS-B.\",\n    \"The ColBERTv2 paper compares against SPLADEv2.\",\n    \"The ColBERTv2 paper compares against RocketQAv2.\",\n    \"The ColBERTv2 paper divides results into 'search' and 'semantic relatedness' task categories.\",\n    \"The ColBERTv2 paper reports results using compressed 2-bit representations.\",\n    \"The RAPTOR paper does not evaluate on BEIR in the provided context.\",\n    \"The RAPTOR paper evaluates on the QASPER benchmark.\",\n    \"The RAPTOR paper evaluates on the NarrativeQA benchmark.\",\n    \"The RAPTOR paper evaluates on the QuALITY benchmark.\",\n    \"The RAPTOR paper uses end-to-end QA metrics.\",\n    \"The RAPTOR paper uses the Accuracy metric.\",\n    \"The RAPTOR paper uses the F1 metric.\",\n    \"The RAPTOR paper uses the ROUGE metric.\",\n    \"The RAPTOR paper uses the BLEU metric.\",\n    \"The RAPTOR paper uses the METEOR metric.\",\n    \"The RAPTOR paper uses the GPT-3 language model.\",\n    \"The RAPTOR paper uses the GPT-4 language model.\",\n    \"The RAPTOR paper uses the UnifiedQA-3B language model.\",\n    \"RAPTOR's focus is on how its tree-structured retrieval improves multi-hop question answering.\",\n    \"ColBERTv2's BEIR evaluation focuses on pure retrieval quality.\",\n    \"ColBERTv2's BEIR evaluation uses the nDCG@10 metric.\",\n    \"ColBERTv2's BEIR evaluation is conducted in a zero-shot setting.\",\n    \"ColBERTv2's BEIR evaluation covers diverse domains.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 524,
+    "prompt_eval_count": 287,
+    "total_duration": 10213203062
+  }
+}

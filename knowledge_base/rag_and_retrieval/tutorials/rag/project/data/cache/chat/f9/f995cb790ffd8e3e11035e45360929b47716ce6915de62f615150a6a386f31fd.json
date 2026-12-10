@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: In the provided example output, what is the specific title of the generated summary?\nReference answer: Verdant Oasis Plaza and Unity March\nModel's answer: Based on the provided information, the context does not include a specific title value for a generated summary. The output format is defined as a JSON structure with a `\"title\"` field described as `<report title>`, which is a placeholder indicating where the community's name (representing its key entities) should appear. The instructions specify that the title \"should be short but specific\" and that \"when possible, include representative named entities in the title,\" but no concrete example with an actual title value is provided in the available material.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model claims the specific title is not provided in the context, whereas the reference answer identifies the title as 'Verdant Oasis Plaza and Unity March'.\"\n}",
+  "usage": {
+    "eval_count": 50,
+    "prompt_eval_count": 225,
+    "total_duration": 934022658
+  }
+}

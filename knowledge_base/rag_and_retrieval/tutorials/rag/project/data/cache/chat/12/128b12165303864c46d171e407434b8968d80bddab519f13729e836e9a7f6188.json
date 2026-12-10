@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey]**\nThis paper discusses the evaluation of RAG models in Section VI (\"Task and Evaluation\") and Section VII (\"Discussion and Future Prospects\").\n*   **Methodologies Proposed/Described:**\n    *   **Task-Specific Metrics:** It notes that evaluations historically center on downstream tasks using established metrics. For Question Answering (QA), it cites **EM (Exact Match)** and **F1 scores**. For fact-checking, it cites **Accuracy**. For answer quality, it mentions **BLEU** and **ROUGE** metrics [rag_survey \u00a7VI.B].\n    *   **Automated Evaluation Tools:** The paper references tools like **RALLE** for automatic evaluation and **TruLens** (specifically the \"RAG triad\" concepts) which employ LLMs to adjudicate quality scores [rag_survey \u00a7VI.B, \u00a7VI.D].\n    *   **Benchmarks:** It summarizes main downstream tasks, datasets, and evaluation benchmarks in Table II and Table IV, forming a framework for systematic evaluation [rag_survey \u00a7VI.A, \u00a7VI.D].\n\n**2. [seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System**]**\nThis paper presents case studies, including a Biomedical Question and Answer (BioASQ) system, and discusses evaluation methods in the context of identifying failure points.\n*   **Methodologies Proposed/Described:**\n    *   **Automated vs. Human Evaluation:** The authors used the **OpenEvals** technique implemented by OpenAI to evaluate generated questions [seven_failure_points \u00a74.3].\n    *   **Manual Inspection:** They manually inspected",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper 'Retrieval-Augmented Generation for Large Language Models: A Survey' discusses the evaluation of RAG models in Section VI.\",\n    \"The paper 'Retrieval-Augmented Generation for Large Language Models: A Survey' discusses the evaluation of RAG models in Section VII.\",\n    \"The survey notes that evaluations historically center on downstream tasks using established metrics.\",\n    \"The survey cites Exact Match (EM) as a metric for Question Answering.\",\n    \"The survey cites F1 scores as a metric for Question Answering.\",\n    \"The survey cites Accuracy as a metric for fact-checking.\",\n    \"The survey mentions BLEU as a metric for answer quality.\",\n    \"The survey mentions ROUGE as a metric for answer quality.\",\n    \"The survey references the tool RALLE for automatic evaluation.\",\n    \"The survey references the tool TruLens.\",\n    \"TruLens employs LLMs to adjudicate quality scores.\",\n    \"The survey summarizes main downstream tasks in Table II.\",\n    \"The survey summarizes datasets in Table II.\",\n    \"The survey summarizes evaluation benchmarks in Table II.\",\n    \"The survey summarizes main downstream tasks in Table IV.\",\n    \"The survey summarizes datasets in Table IV.\",\n    \"The survey summarizes evaluation benchmarks in Table IV.\",\n    \"The paper 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' presents case studies.\",\n    \"The paper 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' includes a case study of a Biomedical Question and Answer (BioASQ) system.\",\n    \"The authors of 'Seven Failure Points' used the OpenEvals technique to evaluate generated questions.\",\n    \"The OpenEvals technique was implemented by OpenAI.\",\n    \"The authors of 'Seven Failure Points' manually inspected data.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 398,
+    "prompt_eval_count": 422,
+    "total_duration": 5335941423
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] _Knowledge Graph index_ . Utilize KG in constructing the hierarchical structure of documents contributes to maintaining consistency. It delineates the connections between different concepts and entities, markedly reducing the potential for illusions. Another advantage is the transformation of the information retrieval process into instructions that LLM can comprehend, thereby enhancing the accuracy of knowledge retrieval and enabling LLM to generate contextually coherent responses, thus improving the overall efficiency of the RAG system. To capture the logical relationship between document content and structure, KGP [91] proposed a method of building an index between multiple documents using KG. This KG consists of nodes (representing paragraphs or structures in the documents, such as pages and tables) and edges (indicating semantic/lexical similarity between paragraphs or relationships within the document structure), effectively addressing knowledge retrieval and reasoning problems in a multi-document environment.\n\n[1] [graphrag] GraphRAG contrasts with these approaches by generating a graph index from the source data, then applying graph-based community detection to create a thematic partitioning of the data. \n\n### **2.2 Using Knowledge Graphs with LLMs and RAG** \n\nApproaches to knowledge graph extraction from natural language text corpora include rulematching, statistical pattern recognition, clustering, and embeddings (Etzioni et al., 2004; Kim et al., 2016; Mooney and Bunescu, 2005; Yates et al., 2007). GraphRAG falls into a more recent body of research that use of LLMs for knowledge graph extraction (Ban et al., 2023; Melnyk et al., 2022; OpenAI, 2023; Tan et al., 2017; Trajanoska et al., 2023; Yao et al., 2023; Yates et al., 2007; Zhang et al., 2024a). It also adds to a growing body of RAG approaches that use a knowledge graph as an index (Gao et al., 2023). Some techniques use subgraphs, elements of the graph, or properties of the graph structure directly in the prompt (Baek et al., 2023; He et al., 2024; Zhang, 2023) or as factual grounding for generated outputs (Kang et al., 2023; Ranade and Joshi, 2023). Other techniques (Wang et al., 2023b) use the knowledge graph to enhance retrieval, where at query time an LLM-based agent dynamically traverses a graph with nodes representing document elements (e.g., passages, tables) and edges encoding lexical and semantical similarity or structural relationships. GraphRAG contrasts with these approaches by focusing on a previously unexplored quality of graphs in this context: their inherent _modularity_ (Newman, 2006) and the ability to partition graphs into nested modular communities of closely related nodes (e.g., Louvain, Blondel et al. 2008; Leiden, Traag et al. 2019).\n\n[2] [hyde] 2022. Unsupervised corpus aware language model pre-training for dense passage retrieval. In _Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)_ , pages 2843\u20132853, Dublin, Ireland. Association for Computational Linguistics. \n\n- Tianyu Gao, Xingcheng Yao, and Danqi Chen. 2021.\n\n[3] [raptor] Dense hierarchical retrieval for open-domain question answering. In Marie-Francine Moens, Xuanjing Huang, Lucia Specia, and Scott Wen-tau Yih (eds.), _Findings of the Association for Computational Linguistics: EMNLP 2021_ , pp.\n\n[4] [raptor] HIBRIDS: Attention with hierarchical biases for structure-aware long document summarization. In _Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)_ , pp. 786\u2013807, Dublin, Ireland, May 2022.\n\nClaims:\n- GraphRAG proposes generating a graph index from source data.\n- GraphRAG applies graph-based community detection to create a thematic partitioning of the data.\n- GraphRAG focuses on the inherent modularity of graphs to partition them into nested modular communities.\n- KGP proposes building an index between multiple documents using a Knowledge Graph.\n- The KGP Knowledge Graph consists of nodes representing paragraphs or structures like pages and tables.\n- The KGP Knowledge Graph consists of edges indicating semantic or lexical similarity.\n- The KGP Knowledge Graph consists of edges indicating structural relationships.\n- KGP addresses retrieval in multi-document environments.\n- RAPTOR proposes Recursive Abstractive Processing for Tree-Organized Retrieval.\n- RAPTOR implies a hierarchical tree structure as an alternative to flat retrieval.\n- The provided hyde excerpt lists references.\n- The provided hyde excerpt does not contain the methodological proposal itself.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"GraphRAG proposes generating a graph index from source data.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG applies graph-based community detection to create a thematic partitioning of the data.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG focuses on the inherent modularity of graphs to partition them into nested modular communities.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP proposes building an index between multiple documents using a Knowledge Graph.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The KGP Knowledge Graph consists of nodes representing paragraphs or structures like pages and tables.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The KGP Knowledge Graph consists of edges indicating semantic or lexical similarity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The KGP Knowledge Graph consists of edges indicating structural relationships.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP addresses retrieval in multi-document environments.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR proposes Recursive Abstractive Processing for Tree-Organized Retrieval.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"RAPTOR implies a hierarchical tree structure as an alternative to flat retrieval.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided hyde excerpt lists references.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided hyde excerpt does not contain the methodological proposal itself.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 396,
+    "prompt_eval_count": 1147,
+    "total_duration": 3573452003
+  }
+}

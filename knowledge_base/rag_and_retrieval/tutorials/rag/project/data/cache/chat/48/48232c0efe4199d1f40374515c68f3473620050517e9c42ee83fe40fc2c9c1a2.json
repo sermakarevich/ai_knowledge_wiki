@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the papers that propose specific methods to improve the retrieval step (or the indexing/retrieval mechanism) rather than just the generation or evaluation are:\n\n1.  **CRAG (Corrective Retrieval Augmented Generation)**: This paper proposes a \"plug-and-play method named CRAG\" to improve the \"efficient utilization of retrieved documents\" and designs \"corrective strategies for RAG\" specifically for scenarios where the \"retriever returns inaccurate results\" [crag \u00a71 Introduction]. It aims to improve the robustness of the retrieval process itself by correcting inaccurate retrieval results [crag \u00a71 Introduction].\n\n2.  **GraphRAG**: This paper proposes a \"graph-based approach to question answering\" that uses an LLM to \"build a graph index\" by deriving an \"entity knowledge graph from the source documents\" and pregenerating \"community summaries\" [graphrag \u00a7Abstract]. It contrasts with \"vector RAG\" by focusing on the graph's \"inherent modularity\" and using this structure to enhance how information is indexed and retrieved for global questions [graphrag \u00a72.2 Using Knowledge Graphs with LLMs and RAG].\n\nOther mentioned works like Self-RAG are described as deciding *whether* to retrieve, but CRAG and GraphRAG are explicitly described as proposing methods to improve the retrieval/indexing mechanism or correcting the retrieval output itself.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer is incorrect because it identifies papers (CRAG, GraphRAG) that are not in the reference list and fails to mention any of the specific papers (DPR, ColBERTv2, HyDE, RAPTOR, From Local to Global) that the reference answer identifies as proposing retrieval improvements.\"\n}",
+  "usage": {
+    "eval_count": 82,
+    "prompt_eval_count": 559,
+    "total_duration": 27161718432
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a search query rewriter. Output only the requested lines, one per item.",
+          "role": "system"
+        },
+        {
+          "content": "Rewrite the question below into 3 different search queries that a corpus of research papers would be indexed by \u2014 change the vocabulary, use synonyms, shift from definition to application and vice-versa. Reply with exactly 3 numbered lines, each line being one complete query (no other text).\n\nQuestion: How does the CRAG paper's approach to generating web search queries differ from the 'Reverse HyDE' method described in the RAG survey regarding the type of text generated from the input question?\n\nQueries:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.3
+    }
+  },
+  "response": "1. Comparison of CRAG and Reverse HyDE strategies for synthesizing pseudo-document text from user questions\n2. Differences in query expansion mechanisms between CRAG and the RAG survey's Reverse HyDE approach\n3. Analysis of text generation types in CRAG versus Reverse HyDE for enhancing retrieval-augmented generation",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 138,
+    "total_duration": 32210455445
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe HyDE paper describes the contrastive encoder as an unsupervised model that remains intact (no new training is required for HyDE itself) and serves as a \"lossy compressor\" that outputs dense vectors to encode the generated hypothetical documents, thereby grounding the hypothetical vector to the actual corpus [hyde]. The specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval excerpt is titled \"Leveraging passage retrieval with generative models for open domain question answering\" [dpr].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as an unsupervised model.\",\n    \"The contrastive encoder remains intact in the HyDE model.\",\n    \"No new training is required for the contrastive encoder for HyDE itself.\",\n    \"The contrastive encoder serves as a lossy compressor.\",\n    \"The contrastive encoder outputs dense vectors.\",\n    \"The dense vectors encode the generated hypothetical documents.\",\n    \"The process grounds the hypothetical vector to the actual corpus.\",\n    \"A 2020 paper by Gautier Izacard and Edouard Grave is cited in the references of the Dense Passage Retrieval excerpt.\",\n    \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 180,
+    "prompt_eval_count": 152,
+    "total_duration": 9103107383
+  }
+}

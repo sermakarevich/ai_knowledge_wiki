@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts discuss the computational overhead of CRAG (specifically noting it is \"modest\" and \"lightweight\" [crag \u00a75.8]) and its reliance on a \"lightweight 0.77B T5-based retrieval evaluator\" [crag \u00a7summary/L1]. However, the excerpts do not mention **RAPTOR** or its retrieval strategies, nor do they explicitly list a specific limitation regarding the external evaluator beyond the general context of the conclusion. Therefore, a comparison with RAPTOR and the specific limitation requested cannot be derived from the text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The provided excerpts discuss the computational overhead of CRAG.\",\n    \"The excerpts note that CRAG's computational overhead is modest.\",\n    \"The excerpts note that CRAG's computational overhead is lightweight.\",\n    \"The excerpts mention CRAG's reliance on a retrieval evaluator.\",\n    \"The retrieval evaluator is described as lightweight.\",\n    \"The retrieval evaluator is described as 0.77B T5-based.\",\n    \"The excerpts do not mention RAPTOR.\",\n    \"The excerpts do not mention RAPTOR's retrieval strategies.\",\n    \"The excerpts do not explicitly list a specific limitation regarding the external evaluator.\",\n    \"A comparison with RAPTOR cannot be derived from the text.\",\n    \"The specific limitation requested cannot be derived from the text.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 188,
+    "prompt_eval_count": 164,
+    "total_duration": 23188705525
+  }
+}

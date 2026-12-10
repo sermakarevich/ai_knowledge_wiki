@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] as Information Extraction (IE), dialogue generation, code search, etc. The main downstream tasks of RAG and their corresponding datasets are summarized in Table II.\n\nB. Evaluation Target\n\nHistorically, RAG models assessments have centered on their execution in specific downstream tasks. These evaluations employ established metrics suitable to the tasks at hand. For instance, question answering evaluations might rely on EM and F1 scores [7], [45], [59], [72], whereas fact-checking tasks often hinge on Accuracy as the primary metric [4], [14], [42]. BLEU and ROUGE metrics are also commonly used to evaluate answer quality [26], [32], [52], [78]. Tools like RALLE, designed for the automatic evaluation of RAG applications, similarly base their assessments on these taskspecific metrics [160]. Despite this, there is a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.The main evaluation objectives include:\n\nRetrieval Quality . Evaluating the retrieval quality is crucial for determining the effectiveness of \n\n[1] [rag_survey] faithfulness, relevance, and non-harmfulness of the generated answers. In contrast, for labeled content, the focus is on the accuracy of the information produced by the model [161]. Additionally, both retrieval and generation quality assessments can be conducted through manual or automatic evaluation methods [29], [161], [163].\n\nC. Evaluation Aspects\n\nContemporary evaluation practices of RAG models emphasize three primary quality scores and four essential abilities, which collectively inform the evaluation of the two principal targets of the RAG model: retrieval and generation.\n\n1) Quality Scores: Quality scores include context relevance, answer faithfulness, and answer relevance. These quality scores evaluate the efficiency of the RAG model from different perspectives in the process of information retrieval and generation [164]\u2013[166].\n\nContext Relevance evaluates the precision and specificity of the retrieved context, ensuring relevance and minimizing processing costs associated with extraneous content.\n\nAnswer Faithfulness ensures that the generated answers remain true to the retrieved context, maintaining consistency and avoiding contradictions.\n\nAnswer \n\n[2] [ragas] shown as GPT Ranking , instead asks ChatGPT to select the preferred answer/-\n\ncontext. In this case, the prompt again includes a definition of the considered quality metric. For instance, for evaluating answer relevance, we used the following prompt:\n\nAnswer Relevancy measures the degree to which a response directly addresses and is appropriate for a given question. It penalizes the present of redundant information or incomplete answers given a question. Given an question and answer, rank each answer based on Answer Relevancy.\n\nquestion : [question]\n\nanswer 1 : [answer 1] answer 2 : [answer 2]\n\nThe results in Table 1 show that our proposed metrics are much closer aligned with the human judgements than the predictions from the two baselines. For faithfulness, the Ragas prediction are in general highly accurate. For answer relevance, the agreement is lower, but this is largely due to the fact that the differences between the two candidate answers are often \n\n[3] [graphrag] have been detected, extracted, and summarized by LLM prompts tailored to the domain of the dataset. Community detection (e.g., Leiden, Traag et al., 2019) is used to partition the graph index into groups of elements (nodes, edges, covariates) that the LLM can summarize in parallel at both indexing time and query time. The \u201cglobal answer\u201d to a given query is produced using a final round of query-focused summarization over all community summaries reporting relevance to that query.\n\ngenerated texts such as \u201cfluency\u201d (Wang et al., 2023a) Some of these criteria are generic to vector RAG systems and not relevant to global sensemaking, such as \u201ccontext relevance\u201d, \u201cfaithfulness\u201d, and \u201canswer relevance\u201d (RAGAS, Es et al. 2023). Lacking a gold standard for evaluation, one can quantify relative performance for a given criterion by prompting the LLM to compare generations from two different competing models (LLM-as-a-judge, (Zheng et al., 2024)). In this work, we \n\n[4] [rag_survey] has become a key performance metric [48], [50], [82]. Cuconasu et al. [54] analyze which type of documents should be retrieved, evaluate the relevance of the documents to the prompt, their position, and the number included in the context. The research findings reveal that including irrelevant documents can unexpectedly increase accuracy by over 30%, contradicting the initial assumption of reduced quality. These results underscore the importance of developing specialized strategies to integrate retrieval with language generation models, highlighting the need for further research and exploration into the robustness of RAG.\n\nC. Hybrid Approaches\n\nCombining RAG with fine-tuning is emerging as a leading strategy. Determining the optimal integration of RAG and fine-tuning whether sequential, alternating, or through end-toend joint training\u2014and how to harness both parameterized\n\n\n15\n\nTABLE IV\n\nSUMMARY OF EVALUATION FRAMEWORKS\n\n|Evaluation Framework|Evaluation Targets|Evaluation Aspects|Quantitative Metrics|\n|---|---|---|---|\n|RGB\u2020|Retrieval QualityGeneration Quality|Noise RobustnessNegative RejectionInformation IntegrationCounterfactual Robustness|AccuracyEMAccuracyAccuracy|\n|RECALL\u2020|Generation Quality|Counterfactual Robustness|R-Rate (Reappearance Rate)|\n|RAGAS\u2021|Retrieval QualityGeneration Quality|Context RelevanceFaithfulnessAnswer Relevance|Cosine Similarity|\n|ARES\u2021|Retrieval QualityGeneration Quality|Context RelevanceFaithfulnessAnswer Relevance|AccuracyAccuracyAccuracy|\n|TruLens\u2021|Retrieval QualityGeneration \n\nClaims:\n- The Ragas paper defines Answer Relevance.\n- Answer Relevance measures the degree to which a response directly addresses a given question.\n- Answer Relevance measures the degree to which a response is appropriate for a given question.\n- Answer Relevance penalizes redundant information.\n- Answer Relevance penalizes incomplete answers.\n- The GraphRAG study uses a Directness criterion.\n- The Directness criterion evaluates the concision of an answer.\n- The Directness criterion asks how specifically an answer addresses the question.\n- The Directness criterion asks how clearly an answer addresses the question.\n- The Directness criterion serves as a generic reference for soundness.\n- The GraphRAG study evaluated the performance of vector RAG on the Directness metric.\n- The GraphRAG study found that vector RAG produces the most direct responses across all comparisons.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The Ragas paper defines Answer Relevance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevance measures the degree to which a response directly addresses a given question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevance measures the degree to which a response is appropriate for a given question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevance penalizes redundant information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevance penalizes incomplete answers.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG study uses a Directness criterion.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Directness criterion evaluates the concision of an answer.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Directness criterion asks how specifically an answer addresses the question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Directness criterion asks how clearly an answer addresses the question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Directness criterion serves as a generic reference for soundness.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The GraphRAG study evaluated the performance of vector RAG on the Directness metric.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The GraphRAG study found that vector RAG produces the most direct responses across all comparisons.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 386,
+    "prompt_eval_count": 1473,
+    "total_duration": 3474561184
+  }
+}

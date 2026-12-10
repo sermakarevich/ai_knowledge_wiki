@@ -1,0 +1,169 @@
+skip ref (already in summary.json)
+skip lr_2e-5 (already in summary.json)
+skip lr_5e-4 (already in summary.json)
+skip r_4 (already in summary.json)
+skip r_64 (already in summary.json)
+skip epochs_1 (already in summary.json)
+skip epochs_4 (already in summary.json)
+skip attn_only (already in summary.json)
+skip mlp_only (already in summary.json)
+wrote runs/ablation_4b/ablation.png
+                           ablation (Qwen3.5-4B LoRA)                           
+┏━━━━━━━━━━┳━━━━━━━┳━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃          ┃       ┃    ┃        ┃           ┃          ┃ domain    ┃          ┃
+┃ variant  ┃ lr    ┃ r  ┃ epochs ┃ targets   ┃ trainab… ┃ acc       ┃ general… ┃
+┡━━━━━━━━━━╇━━━━━━━╇━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│ ref      │ 1e-04 │ 16 │ 2.0    │ all-line… │ 32.5M    │ 0.910     │ 0.617    │
+│ lr_2e-5  │ 2e-05 │ 16 │ 2.0    │ all-line… │ 32.5M    │ 0.920     │ 0.599    │
+│ lr_5e-4  │ 5e-04 │ 16 │ 2.0    │ all-line… │ 32.5M    │ 0.846     │ 0.549    │
+│ r_4      │ 1e-04 │ 4  │ 2.0    │ all-line… │ 8.1M     │ 0.916     │ -        │
+│ r_64     │ 1e-04 │ 64 │ 2.0    │ all-line… │ 129.9M   │ 0.894     │ -        │
+│ epochs_1 │ 1e-04 │ 16 │ 1.0    │ all-line… │ 32.5M    │ 0.922     │ -        │
+│ epochs_4 │ 1e-04 │ 16 │ 4.0    │ all-line… │ 32.5M    │ 0.900     │ -        │
+│ attn_on… │ 1e-04 │ 16 │ 2.0    │ attention │ 3.1M     │ 0.912     │ -        │
+│ mlp_only │ 1e-04 │ 16 │ 2.0    │ mlp       │ 18.1M    │ 0.906     │ -        │
+└──────────┴───────┴────┴────────┴───────────┴──────────┴───────────┴──────────┘
+STAGE_PLOT_DONE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 2158.67it/s]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   3%|▎         | 12/426 [00:00<00:03, 115.83it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:01, 282.08it/s]Loading weights:  21%|██        | 90/426 [00:00<00:01, 320.31it/s]Loading weights:  31%|███       | 131/426 [00:00<00:00, 353.37it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:00, 328.00it/s]Loading weights:  47%|████▋     | 201/426 [00:00<00:00, 292.19it/s]Loading weights:  56%|█████▋    | 240/426 [00:00<00:00, 317.12it/s]Loading weights:  65%|██████▌   | 277/426 [00:00<00:00, 328.66it/s]Loading weights:  73%|███████▎  | 311/426 [00:00<00:00, 329.97it/s]Loading weights:  83%|████████▎ | 354/426 [00:01<00:00, 351.35it/s]Loading weights:  92%|█████████▏| 390/426 [00:01<00:00, 344.80it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 325.45it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 321.90it/s]
+wrote runs/ft_qwen35_4b_lora/judge_answers.json
+STAGE_JA_DONE
+                    judge (qwen3.8:27b) mean_score=4.20 n=20                    
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ score ┃ verdict   ┃ reason                                                   ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 3     │ incorrect │ The candidate answer provides a detailed breakdown of    │
+│       │           │ the HIPAA Security Rule's safeguards (Administrative,    │
+│       │           │ Physical, Technical), which is generally correct in the  │
+│       │           │ context of HIPAA compliance. However, it does not match  │
+│       │           │ the specific reference answer provided. The reference    │
+│       │           │ answer lists 'Policies/standards, procedures,            │
+│       │           │ tools/infrastructure, and operational activities' as the │
+│       │           │ types of policies and procedures to develop. The         │
+│       │           │ candidate focuses on the *categories* of safeguards      │
+│       │           │ rather than the *types* of artifacts (standards, tools,  │
+│       │           │ operational activities) specified in the reference.      │
+│       │           │ While the candidate's answer is factually sound          │
+│       │           │ regarding HIPAA, it misses the specific elements         │
+│       │           │ (tools/infrastructure, operational activities)           │
+│       │           │ highlighted in the reference answer, making it partially │
+│       │           │ correct but not fully aligned with the expected answer   │
+│       │           │ key.                                                     │
+│ 5     │ correct   │ The candidate correctly identifies the third factor as   │
+│       │           │ 'something you are', which matches the reference         │
+│       │           │ answer's core content (biometric factor).                │
+│ 3     │ incorrect │ The reference answer is 'Concurrent', which is the       │
+│       │           │ specific technical term for processes running at the     │
+│       │           │ same time. The candidate answer 'Multitasking' is a      │
+│       │           │ related concept but is not the specific term requested.  │
+│       │           │ While multitasking involves concurrency, it is a broader │
+│       │           │ system capability rather than the precise term for the   │
+│       │           │ state of processes running simultaneously. Therefore, it │
+│       │           │ is partially correct but misses the exact term.          │
+│ 5     │ correct   │ The candidate correctly identifies the hexadecimal value │
+│       │           │ of the NOP instruction as 0x90, which matches the        │
+│       │           │ reference answer exactly. The additional context         │
+│       │           │ provided is accurate and does not detract from the       │
+│       │           │ correctness of the core answer.                          │
+│ 5     │ correct   │ The candidate correctly identifies WPScan as the tool    │
+│       │           │ and accurately describes its function in enumerating     │
+│       │           │ users, themes, and plugins, fully matching the reference │
+│       │           │ answer.                                                  │
+│ 5     │ correct   │ The candidate correctly identifies that SSID stands for  │
+│       │           │ Service Set Identifier, matching the reference answer    │
+│       │           │ exactly. The additional context provided is accurate and │
+│       │           │ relevant to the question's context.                      │
+│ 5     │ correct   │ The candidate correctly identifies SHA-256 as a          │
+│       │           │ cryptographic hashing algorithm, which is a valid        │
+│       │           │ example answering the question, even though it differs   │
+│       │           │ from the specific example (MD5) in the reference.        │
+│ 5     │ correct   │ The candidate correctly identifies the public key as the │
+│       │           │ key used to decrypt/verify the digital signature,        │
+│       │           │ matching the reference answer. The additional            │
+│       │           │ explanation accurately describes the signing and         │
+│       │           │ verification process without introducing errors.         │
+│ 5     │ correct   │ The candidate correctly identifies the Principle of      │
+│       │           │ Least Privilege and accurately describes it as granting  │
+│       │           │ only the minimum access necessary for job functions,     │
+│       │           │ which matches the reference answer perfectly.            │
+│ 5     │ correct   │ The candidate correctly identifies the CIDR notation as  │
+│       │           │ /21 and provides the accurate binary breakdown of the    │
+│       │           │ subnet mask (255.255.248.0) to justify the answer.       │
+│ 4     │ correct   │ The candidate correctly identifies the three core        │
+│       │           │ security objectives (Availability, Integrity, and        │
+│       │           │ Confidentiality) required by the reference answer.       │
+│       │           │ Although the candidate includes additional               │
+│       │           │ responsibilities (like classification and retention) and │
+│       │           │ the text is cut off at the end, it fully covers the      │
+│       │           │ specific points requested in the question and reference. │
+│ 4     │ correct   │ The candidate correctly identifies the purpose of covert │
+│       │           │ channel analysis as identifying and preventing           │
+│       │           │ unauthorized communication pathways. It explicitly       │
+│       │           │ mentions both 'Timing channels' and 'Storage channels'   │
+│       │           │ (referred to as storage channels in the reference),      │
+│       │           │ which are the two specific types highlighted in the      │
+│       │           │ reference answer. While the candidate provides a broader │
+│       │           │ definition (detection/prevention) compared to the        │
+│       │           │ reference's concise 'protect against', it is factually   │
+│       │           │ correct and covers the key points required.              │
+│ 1     │ incorrect │ The candidate answer provides a generic list of crisis   │
+│       │           │ management strategies (resilience, redundancy,           │
+│       │           │ communication, etc.) but completely fails to mention the │
+│       │           │ specific requirement identified in the reference answer: │
+│       │           │ 'Forensic preparations, including computer forensic      │
+│       │           │ teams.' The candidate's focus on general resilience and  │
+│       │           │ cybersecurity measures does not address the specific     │
+│       │           │ forensic aspect required by the question and reference.  │
+│ 5     │ correct   │ The candidate correctly identifies /etc/shadow as the    │
+│       │           │ file in question. While the explanation that it prevents │
+│       │           │ dictionary attacks is technically imprecise (it          │
+│       │           │ primarily prevents offline attacks by restricting access │
+│       │           │ to the hashes, whereas /etc/passwd is readable by all),  │
+│       │           │ the core answer matches the reference perfectly and the  │
+│       │           │ supporting context is generally accurate regarding the   │
+│       │           │ file's role in password security.                        │
+│ 5     │ correct   │ The candidate correctly identifies the Certificate       │
+│       │           │ Authority (CA) as the entity that manages digital        │
+│       │           │ certificates, matching the reference answer. The         │
+│       │           │ additional details provided are accurate and relevant.   │
+│ 5     │ correct   │ The candidate correctly identifies the digest size as    │
+│       │           │ 160 bits and accurately attributes it to the SHA-1       │
+│       │           │ algorithm, which is the hashing function specified in    │
+│       │           │ the original Digital Signature Standard (DSS).           │
+│ 5     │ correct   │ The candidate answer correctly identifies the primary    │
+│       │           │ purpose of patch management as maintaining security and  │
+│       │           │ stability by applying updates to fix vulnerabilities. It │
+│       │           │ aligns perfectly with the reference answer's focus on    │
+│       │           │ mitigating known vulnerabilities through timely          │
+│       │           │ application of patches, while adding relevant context    │
+│       │           │ about stability and systematic processes without         │
+│       │           │ introducing errors.                                      │
+│ 1     │ incorrect │ The candidate answer describes a generic concept         │
+│       │           │ ('escaped code' or 'sandbox-escaped malware') rather     │
+│       │           │ than identifying the specific type of malicious code     │
+│       │           │ requested by the question and reference answer ('ActiveX │
+│       │           │ attack code'). While the candidate's description of how  │
+│       │           │ code escapes a sandbox is technically accurate in a      │
+│       │           │ general sense, it fails to provide the specific answer   │
+│       │           │ required by the reference, which points to ActiveX as    │
+│       │           │ the specific vector/type of code in question. Therefore, │
+│       │           │ it contradicts the specific reference answer.            │
+│ 4     │ correct   │ The candidate correctly identifies the core reason for   │
+│       │           │ preferring tunnel mode: it encrypts the entire original  │
+│       │           │ IP packet, including source and destination addresses,   │
+│       │           │ which hides internal network topology and makes traffic  │
+│       │           │ analysis harder. This aligns perfectly with the          │
+│       │           │ reference answer. While the candidate adds extra points  │
+│       │           │ (NAT, flexibility) and the answer is cut off, the core   │
+│       │           │ reasoning is accurate and complete relative to the       │
+│       │           │ reference.                                               │
+│ 4     │ correct   │ The candidate correctly identifies the primary function  │
+│       │           │ of the NSRL as a repository of known software and file   │
+│       │           │ signatures (hashes) used for identification and          │
+│       │           │ filtering in digital forensics. While the reference      │
+│       │           │ answer is concise, the candidate's answer is accurate,   │
+│       │           │ detailed, and aligns perfectly with the core meaning of  │
+│       │           │ the reference.                                           │
+└───────┴───────────┴──────────────────────────────────────────────────────────┘
+STAGE_JUDGE_DONE

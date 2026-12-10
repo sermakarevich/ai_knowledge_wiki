@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step (including adaptive timing, iterative processes, and query initiation):\n\n*   **Flare [24]**: Automates the timing of retrieval by monitoring the confidence of the generation process (specifically the probability of generated terms) and activating the retrieval system when this probability falls below a certain threshold [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **Self-RAG [25]**: Introduces \u201creflection tokens\u201d (specifically \u201cretrieve\u201d and \u201ccritic\u201d tokens) that allow the model to autonomously decide when to activate retrieval and conducts a fragment-level beam search across multiple paragraphs to derive the most coherent sequence [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **Graph-Toolformer [109]**: Divides the retrieval process into distinct steps where LLMs proactively use retrievers, apply Self-Ask techniques, and employ few-shot prompts to initiate search queries [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **WebGPT [110]**: Integrates a reinforcement learning framework to train the GPT-3 model in autonomously using a search engine, utilizing special tokens to facilitate actions such as search engine queries and browsing results [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **ITERRETGEN [14]**: Employs a synergistic approach leveraging \u201cretrieval-enhanced generation\u201d alongside \u201cgeneration-enhanced retrieval,\u201d using the content required to address the input task as a contextual basis for retrieving pertinent knowledge in subsequent iterations [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Flare automates the timing of retrieval.\",\n    \"Flare monitors the confidence of the generation process.\",\n    \"Flare monitors the probability of generated terms.\",\n    \"Flare activates the retrieval system when the probability of generated terms falls below a certain threshold.\",\n    \"Self-RAG introduces reflection tokens.\",\n    \"Self-RAG uses a retrieve token.\",\n    \"Self-RAG uses a critic token.\",\n    \"Self-RAG allows the model to autonomously decide when to activate retrieval.\",\n    \"Self-RAG conducts a fragment-level beam search across multiple paragraphs.\",\n    \"Self-RAG derives the most coherent sequence using fragment-level beam search.\",\n    \"Graph-Toolformer divides the retrieval process into distinct steps.\",\n    \"Graph-Toolformer uses LLMs to proactively use retrievers.\",\n    \"Graph-Toolformer applies Self-Ask techniques.\",\n    \"Graph-Toolformer employs few-shot prompts to initiate search queries.\",\n    \"WebGPT integrates a reinforcement learning framework.\",\n    \"WebGPT uses the reinforcement learning framework to train the GPT-3 model.\",\n    \"WebGPT trains the GPT-3 model to autonomously use a search engine.\",\n    \"WebGPT utilizes special tokens to facilitate actions.\",\n    \"WebGPT uses special tokens for search engine queries.\",\n    \"WebGPT uses special tokens for browsing results.\",\n    \"ITERRETGEN employs a synergistic approach.\",\n    \"ITERRETGEN leverages retrieval-enhanced generation.\",\n    \"ITERRETGEN leverages generation-enhanced retrieval.\",\n    \"ITERRETGEN uses the content required to address the input task as a contextual basis for retrieving pertinent knowledge in subsequent iterations.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 374,
+    "prompt_eval_count": 422,
+    "total_duration": 3288997624
+  }
+}

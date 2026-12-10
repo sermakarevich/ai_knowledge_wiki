@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**Differences in Primary Focus:**\n\n*   **Directness (GraphRAG):** This metric focuses on how specifically and clearly an answer addresses the question, evaluating the **concision** of the answer in a generic sense. It is designed to act as a \"control criterion\" or reference point, and it is noted to be effectively in opposition to comprehensiveness and diversity [graphrag \u00a73.3].\n*   **Answer Relevance (Ragas):** This metric measures the degree to which a response **directly addresses** and is appropriate for a given question. It specifically penalizes the presence of **redundant information** or **incomplete answers** [ragas \u00a75].\n\n**GraphRAG Findings on Vector RAG Performance:**\n\nThe GraphRAG study found that **vector RAG produces the most direct responses** across all comparisons. Specifically, the use of directness as a validity test confirmed that vector RAG was superior in this metric compared to global approaches [graphrag \u00a75.1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Directness is a metric used in GraphRAG.\",\n    \"The Directness metric focuses on how specifically an answer addresses a question.\",\n    \"The Directness metric focuses on how clearly an answer addresses a question.\",\n    \"The Directness metric evaluates the concision of an answer.\",\n    \"The Directness metric is designed to act as a control criterion.\",\n    \"The Directness metric is designed to act as a reference point.\",\n    \"The Directness metric is noted to be in opposition to comprehensiveness.\",\n    \"The Directness metric is noted to be in opposition to diversity.\",\n    \"Answer Relevance is a metric used in Ragas.\",\n    \"The Answer Relevance metric measures the degree to which a response directly addresses a question.\",\n    \"The Answer Relevance metric measures the degree to which a response is appropriate for a given question.\",\n    \"The Answer Relevance metric penalizes the presence of redundant information.\",\n    \"The Answer Relevance metric penalizes incomplete answers.\",\n    \"The GraphRAG study found that vector RAG produces the most direct responses.\",\n    \"The GraphRAG study found that vector RAG produced the most direct responses across all comparisons.\",\n    \"The use of directness as a validity test confirmed that vector RAG was superior in this metric compared to global approaches.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 295,
+    "prompt_eval_count": 249,
+    "total_duration": 3882903352
+  }
+}

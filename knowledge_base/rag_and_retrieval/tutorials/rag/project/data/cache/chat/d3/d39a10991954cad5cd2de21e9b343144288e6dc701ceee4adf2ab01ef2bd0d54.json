@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the CRAG excerpt (Passage B) in the following ways:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Evidence:** The RAG model is trained directly with claim-class pairs without using supervision on the retrieved evidence. This is because retrieval supervision signals are often unavailable in real-world applications [rag \u00a73.4 Fact Verification].\n*   **Indiscriminate Incorporation:** The text notes that conventional RAG approaches (which RAG represents) \"indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not\" [crag \u00a71 Introduction].\n*   **Whole Documents:** Current methods, including standard RAG, mostly treat complete documents as reference knowledge, even though a considerable portion of the text may be nonessential [crag \u00a71 Introduction].\n\n**CRAG Context Selection Strategy (Passage B):**\n*   **Quality Assessment:** CRAG uses a lightweight retrieval evaluator to assess the overall quality, relevance, and reliability of retrieved documents for a specific query [crag \u00a71 Introduction].\n*   **Corrective Actions:** Based on a quantified confidence degree, CRAG triggers specific actions: \"Correct,\" \"Incorrect,\" or \"Ambiguous.\" For \"Incorrect\" or \"Ambiguous\" cases, it integrates large-scale web searches to broaden the spectrum of retrieved information [crag \u00a71 Introduction].\n*   **Refinement:** CRAG employs a \"decompose-then-recompose\" algorithm to eliminate redundant and non-essential contexts from retrieved documents, ensuring only key insights are used for generation [crag \u00a71 Introduction].\n\nIn summary, while the RAG approach described in Passage A relies on indiscriminate use of retrieved documents without evidence supervision, the CRAG strategy in Passage B\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Passage A's RAG approach lacks supervision on retrieved evidence and indiscriminately incorporates documents, while Passage B (CRAG) uses quality assessment and refinement strategies to select pertinent evidence, fully aligning with the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 560,
+    "total_duration": 2083231751
+  }
+}

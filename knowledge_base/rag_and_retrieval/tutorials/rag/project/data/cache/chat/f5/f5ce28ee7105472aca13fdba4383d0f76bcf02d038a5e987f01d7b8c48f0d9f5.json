@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **6 Experiments: Question Answering** > **6.1 End-to-end QA System**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **6 Experiments: Question Answering** > **6.1 End-to-end QA System**\n\nWe implement an end-to-end question answering system in which we can plug different retriever systems directly. Besides the retriever, our QA system consists of a neural _reader_ that outputs the answer to the question. Given the top _k_ retrieved passages (up to 100 in our experiments), the reader assigns a passage selection score to each passage. In addition, it extracts an answer span from each passage and assigns a span score. The best span from the passage with the highest passage selection \n\n10FAISS configuration: we used HNSW index type on CPU, neighbors to store per node = 512, construction time search depth = 200, search depth = 128. \n\nscore is chosen as the final answer. The passage selection model serves as a reranker through crossattention between the question and the passage. Although cross-attention is not feasible for retrieving relevant passages in a large corpus due to its nondecomposable nature, it has more capacity than the dual-encoder model sim( _q, p_ ) as in Eq. (1). Applying it to selecting the passage from a small number of retrieved candidates has been shown to work well (Wang et al., 2019, 2018; Lin et al., 2018). \n\nSpecifically, let **P** _i \u2208_ R<sup>_L\u00d7h_</sup> (1 _\u2264 i \u2264 k_ ) be a BERT (base, uncased in our experiments) representation for the _i_ -th passage, where _L_ is the maximum length of the passage and _h_ the hidden dimension. The probabilities of a token being the starting/ending positions of an answer span and a passage being selected are defined as: \n\n\n\n\n\nwhere **P**<sup>**\u02c6**</sup> = [ **P**<sup>[CLS]</sup> 1 _, . . . ,_ **P**<sup>[CLS]</sup> _k_ ] _\u2208_ R<sup>_h\u00d7k_</sup> and **w** start _,_ **w** end _,_ **w** selected _\u2208_ R<sup>_h_</sup> are learnable vectors. We compute a span score of the _s_ -th to _t_ -th words from the _i_ -th passage as _P_ start _,i_ ( _s_ ) _\u00d7 P_ end _,i_ ( _t_ ), and a passage\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the architecture of the end-to-end question answering system, which combines the dense retriever with a neural reader to extract final answers. The reader employs a cross-attention mechanism to rerank the top retrieved passages and identify the most likely answer span, leveraging BERT representations for both passage selection and span extraction.",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 844,
+    "total_duration": 2019028932
+  }
+}

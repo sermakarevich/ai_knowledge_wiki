@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG and DPR approaches differ in their initial processing of text chunks as follows:\n\n**GraphRAG**\n*   **Chunking:** Source documents are split into text chunks (e.g., 600-token chunks with 100-token overlaps) [graphrag \u00a74.1.2].\n*   **Processing:** An LLM extracts information from each chunk to derive an **entity knowledge graph** and pre-generate **community summaries** for groups of closely related entities [graphrag \u00a71]. This process involves detecting entities and relationships and summarizing them into a hierarchical graph index [graphrag \u00a71, \u00a73.1.1].\n\n**Dense Passage Retrieval (DPR)**\n*   **Chunking/Representation:** DPR uses a bi-encoder architecture where a document encoder (based on BERT-base) produces a **dense representation** of a document [rag \u00a72.2].\n*   **Processing:** The approach relies on calculating the **Maximum Inner Product Search (MIPS)** between the query representation and the document representations to retrieve the top-k documents with the highest prior probability [rag \u00a72.2]. Unlike GraphRAG, the excerpts do not describe DPR as extracting entities or building a knowledge graph, but rather as encoding documents into dense vectors for similarity search [rag \u00a72.2].\n\nIn summary, GraphRAG processes chunks by using an LLM to extract entities and build a knowledge graph with community summaries, whereas DPR processes documents by encoding them into dense vector representations for similarity-based retrieval [graphrag \u00a71, \u00a73.1.1; rag \u00a72.2].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG splits source documents into text chunks.\",\n    \"GraphRAG uses 600-token chunks.\",\n    \"GraphRAG uses 100-token overlaps between chunks.\",\n    \"GraphRAG uses an LLM to extract information from text chunks.\",\n    \"GraphRAG derives an entity knowledge graph from text chunks.\",\n    \"GraphRAG pre-generates community summaries for groups of closely related entities.\",\n    \"GraphRAG involves detecting entities and relationships.\",\n    \"GraphRAG summarizes entities and relationships into a hierarchical graph index.\",\n    \"DPR uses a bi-encoder architecture.\",\n    \"DPR uses a document encoder based on BERT-base.\",\n    \"DPR produces a dense representation of a document.\",\n    \"DPR calculates the Maximum Inner Product Search (MIPS) between query and document representations.\",\n    \"DPR retrieves the top-k documents with the highest prior probability.\",\n    \"DPR does not extract entities according to the provided excerpts.\",\n    \"DPR does not build a knowledge graph according to the provided excerpts.\",\n    \"DPR encodes documents into dense vectors for similarity search.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 259,
+    "prompt_eval_count": 380,
+    "total_duration": 8460654931
+  }
+}

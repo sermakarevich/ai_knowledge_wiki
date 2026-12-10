@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] 2) Retrieval. Retrieve the Top k chunks most relevant to the question based on semantic similarity.\n\n[1] [rag_survey] Among them, DenseX [30]proposed the concept of using propositions as retrieval units. Propositions are defined as atomic expressions in the text, each encapsulating a unique factual segment and presented in a concise, self-contained natural language format. This approach aims to enhance retrieval precision and relevance. On the Knowledge Graph (KG), retrieval granularity includes Entity, Triplet, and sub-Graph.\n\n[2] [rag_survey] Among them, DenseX [30]proposed the concept of using propositions as retrieval units. Propositions are defined as atomic expressions in the text, each encapsulating a unique factual segment and presented in a concise, self-contained natural language format. This approach aims to enhance retrieval precision and relevance. On the Knowledge Graph (KG), retrieval granularity includes Entity, Triplet, and sub-Graph. The granularity of retrieval can also be adapted to downstream tasks, such as retrieving Item IDs [40]in recommendation tasks and Sentence pairs [38]. Detailed information is illustrated in Table I. \n\n## _B. Indexing Optimization_ \n\nIn the Indexing phase, documents will be processed, segmented, and transformed into Embeddings to be stored in a vector database. The quality of index construction determines whether the correct context can be obtained in the retrieval phase. \n\n_1) Chunking Strategy:_ The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256, 512) [88]. Larger chunks can capture more context, but they also generate more noise, requiring longer processing time and higher costs. While smaller chunks may not fully convey the necessary context, they do have less noise. However, chunks leads to truncation within sentences, prompting the optimization of a recursive splits and sliding window methods, enabling layered retrieval by merging globally related information across multiple retrieval processes [89]. Nevertheless, these approaches still cannot strike a balance between semantic completeness and context length. Therefore, methods like Small2Big have been proposed, where sentences (small) are used as the retrieval unit, and the preceding and following sentences are provided as (big) context to LLMs [90]. \n\n_2) Metadata Attachments:_ Chunks can be enriched with metadata information such as page number, file name, author,category timestamp. Subsequently, retrieval can be filtered based on this metadata, limiting the scope of the retrieval. Assigning different weights to document timestamps during retrieval can achieve time-aware RAG, ensuring the freshness of knowledge and avoiding outdated information. \n\nIn addition to extracting metadata from the original documents, metadata can also be artificially constructed. For example, adding summaries of paragraph, as well as introducing hypothetical questions.\n\n[3] [rag_survey] Retrieve the Top k chunks most relevant to the question based on semantic similarity. 3) Generation.\n\n[4] [seven_failure_points] A systematic evaluation framework comparing chunking techniques on metrics like query relevance and retrieval accuracy would benefit the field.\n\nClaims:\n- DenseX proposes using propositions as retrieval units.\n- Propositions are defined as atomic expressions encapsulating unique factual segments.\n- DenseX aims to enhance precision and relevance by using propositions instead of standard chunks.\n- Knowledge Graph approaches include Entity as a retrieval granularity.\n- Knowledge Graph approaches include Triplet as a retrieval granularity.\n- Knowledge Graph approaches include sub-Graph as a retrieval granularity.\n- Entity, Triplet, and sub-Graph are structural alternatives to flat chunks.\n- Methods using recursive splits and sliding windows enable layered retrieval.\n- Layered retrieval merges globally related information across multiple retrieval processes.\n- Layered retrieval represents an iterative or multi-step approach.\n- Small2Big proposes using sentences as the retrieval unit.\n- Small2Big provides preceding and following sentences as context to the LLM.\n- Small2Big balances semantic completeness and context length.\n- The provided excerpts do not explicitly mention hierarchical trees by name.\n- The provided excerpts do not explicitly mention self-reflective loops by name.\n- Layered retrieval serves as a structural or iterative alternative to flat top-k chunk retrieval.\n- Proposition-based retrieval serves as a structural or iterative alternative to flat top-k chunk retrieval.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"DenseX proposes using propositions as retrieval units.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Propositions are defined as atomic expressions encapsulating unique factual segments.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DenseX aims to enhance precision and relevance by using propositions instead of standard chunks.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Knowledge Graph approaches include Entity as a retrieval granularity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Knowledge Graph approaches include Triplet as a retrieval granularity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Knowledge Graph approaches include sub-Graph as a retrieval granularity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Entity, Triplet, and sub-Graph are structural alternatives to flat chunks.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Methods using recursive splits and sliding windows enable layered retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Layered retrieval merges globally related information across multiple retrieval processes.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Layered retrieval represents an iterative or multi-step approach.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Small2Big proposes using sentences as the retrieval unit.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Small2Big provides preceding and following sentences as context to the LLM.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Small2Big balances semantic completeness and context length.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts do not explicitly mention hierarchical trees by name.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not explicitly mention self-reflective loops by name.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Layered retrieval serves as a structural or iterative alternative to flat top-k chunk retrieval.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Proposition-based retrieval serves as a structural or iterative alternative to flat top-k chunk retrieval.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 541,
+    "prompt_eval_count": 942,
+    "total_duration": 4395178097
+  }
+}

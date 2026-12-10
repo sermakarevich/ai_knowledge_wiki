@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **D Example Answer Comparison**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **D Example Answer Comparison**\nGraph RAG)**. Answer 1 is better because it provides a more<br>comprehensive and detailed list of public figures from a wider range of entertainment sectors,<br>including film, television, music, sports, gaming, and digital media. It also includes examples of their<br>contributions and the impact they have on their respective fields, as well as mentions of controversies<br>and their implications. Answer 2, while detailed in its coverage of a few individuals, is limited to a<br>smaller number of public figures and focuses primarily on their personal lives and relationships rather<br>than a broad spectrum of their professional influence across the entertainment industry.<br>**Diversity: Winner=1 (Graph RAG)**. Answer 1 is better because it provides a more varied and rich<br>response by covering a wide range of public figures from different sectors of the entertainment<br>industry, including film, television, music, sports, gaming, and digital media. It offers insights into<br>the contributions and influence of these figures, as well as controversies and their impact on public<br>discourse. The answer also cites specific data sources for each mentioned figure, indicating a diverse<br>range of evidence to support the claims. In contrast, Answer 2 focuses on a smaller group of public<br>figures, primarily from the music industry and sports, and relies heavily on a single source for data,<br>which makes it less diverse in perspectives and insights.<br>**Empowerment: Winner=1 (Graph RAG)**. Answer 1 is better because it provides a comprehensive<br>and structured overview of public figures across various sectors of the entertainment industry,<br>including film, television, music, sports, and digital media. It lists multiple individuals, providing<br>specific examples of their contributions and the context in which they are mentioned in entertainment<br>articles, along with references to data reports for each claim. This approach helps the reader<br>understand the breadth of the topic and make informed judgments without being misled. In contrast,<br>Answer 2 focuses on a smaller group of public figures and primarily discusses their personal lives and<br>relationships, which may not provide as broad an understanding of the topic. While Answer 2 also<br>cites sources, it does not match the depth and variety of Answer 1.<br>**Directness: Winner=2 (Na\u00a8\u0131ve RAG)**. Answer 2 is better because it directly lists specific public<br>figures who are repeatedly mentioned across\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents a comparative evaluation of GraphRAG versus Naive RAG on a global question about public figures in the entertainment industry. It details human judgments across multiple criteria, such as comprehensiveness, diversity, and directness, to demonstrate the relative strengths of each approach.",
+  "usage": {
+    "eval_count": 57,
+    "prompt_eval_count": 900,
+    "total_duration": 2110915027
+  }
+}

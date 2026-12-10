@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n for downstream processing. Selecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of information that appears early in the chunk (Kuratov et al., 2024; Liu et al., 2023). See Section A.1 for prompts and examples of the recall-precision trade-offs. \n\n### **3.1.2 Text Chunks** _\u2192_ **Entities & Relationships** \n\nIn this step, the LLM is prompted to extract instances of important _entities_ and the _relationships_ between the entities from a given chunk. Additionally, the LLM generates short descriptions for the entities and relationships. To illustrate, suppose a chunk contained the following text: \n\n4\n\n[excerpt 2]\n., 2023). See Section A.1 for prompts and examples of the recall-precision trade-offs. \n\n### **3.1.2 Text Chunks** _\u2192_ **Entities & Relationships** \n\nIn this step, the LLM is prompted to extract instances of important _entities_ and the _relationships_ between the entities from a given chunk. Additionally, the LLM generates short descriptions for the entities and relationships. To illustrate, suppose a chunk contained the following text: \n\n4 \n\n\n\n<!-- page 5 -->\nNeoChip\u2019s (NC) shares surged in their first week of trading on the NewTech Exchange. However, market analysts caution that the chipmaker\u2019s public debut may not reflect trends for other technology IPOs. NeoChip, previously a private entity, was acquired by Quantum\n\n[excerpt 3]\n market analysts caution that the chipmaker\u2019s public debut may not reflect trends for other technology IPOs. NeoChip, previously a private entity, was acquired by Quantum Systems in 2016. The innovative semiconductor firm specializes in low-power processors for wearables and IoT devices. \n\nThe LLM is prompted such that it extracts the following: \n\n- The entity `NeoChip` , with description \u201cNeoChip is a publicly traded company specializing in low-power processors for wearables and IoT devices.\u201d \n\n- The entity `Quantum Systems` , with description \u201cQuantum Systems is a firm that previously owned NeoChip.\u201d \n\n- A relationship between `NeoChip` and `Quantum Systems` , with description \u201cQuantum Systems owned NeoChip from 2016 until NeoChip became publicly traded.\u201d \n\n\n\n[excerpt 4]\n `NeoChip` and `Quantum Systems` , with description \u201cQuantum Systems owned NeoChip from 2016 until NeoChip became publicly traded.\u201d \n\nThese prompts can be tailored to the domain of the document corpus by choosing domain appropriate few-shot exemplars for in-context learning (Brown et al., 2020). For example, while our default prompt extracts the broad class of \u201cnamed entities\u201d like people, places, and organizations and is generally applicable, domains with specialized knowledge (e.g., science, medicine, law) will benefit from few-shot exemplars specialized to those domains. \n\nThe LLM can also be prompted to extract _claims_ about detected entities. _Claims_ are important factual statements about entities, such as dates, events, and interactions with other entities. As with\n\n[excerpt 5]\n extract _claims_ about detected entities. _Claims_ are important factual statements about entities, such as dates, events, and interactions with other entities. As with entities and relationships, in-context learning exemplars can provide domain-specific guidance. Claim descriptions extracted from the example tetx chunk are as follows: \n\n- NeoChip\u2019s shares surged during their first week of trading on the NewTech Exchange. \n\n- NeoChip debuted as a publicly listed company on the NewTech Exchange. \n\n- Quantum Systems acquired NeoChip in 2016 and held ownership until NeoChip went public. \n\nSee Appendix A for prompts and details on our implementation of entity and claim extraction. \n\n### **3.1.3 Entities & Relationships** _\u2192_ **Knowledge Graph** \n\nThe use of an LLM to extract",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "In the process of converting text chunks into entities and relationships, an LLM extracts important entities, their relationships, and short descriptions, a step that involves a trade-off where longer chunks reduce LLM call costs but degrade recall (Kuratov et al., 2024; Liu et al., 2023). For example, from a text about NeoChip (NC), the LLM identifies entities such as NeoChip (a publicly traded company specializing in low-power processors for wearables and IoT devices) and Quantum Systems (which acquired NeoChip in 2016), along with their ownership relationship. Prompts can be tailored using domain-specific few-shot exemplars for in-context learning (Brown et al., 2020), and the LLM can also extract factual claims, such as NeoChip\u2019s share surge on the NewTech Exchange and its public debut.",
+  "usage": {
+    "eval_count": 181,
+    "prompt_eval_count": 894,
+    "total_duration": 2514544684
+  }
+}

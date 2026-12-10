@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: The two papers differ significantly in their use of the BEIR benchmark. The ColBERTv2 paper explicitly evaluates on BEIR as a core part of its zero-shot out-of-domain retrieval evaluation, using the official nDCG@10 metric. It compares against a wide range of retrieval systems (ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2), divides results into 'search' and 'semantic relatedness' task categories, and reports results using compressed (2-bit) representations. In contrast, the RAPTOR paper does not evaluate on BEIR at all in the provided context. Instead, RAPTOR evaluates on question-answering benchmarks (QASPER, NarrativeQA, QuALITY) using end-to-end QA metrics (Accuracy, F1, ROUGE, BLEU, METEOR) with different language models (GPT-3, GPT-4, UnifiedQA-3B). RAPTOR's focus is on how its tree-structured retrieval improves multi-hop question answering, while ColBERTv2's BEIR evaluation focuses on pure retrieval quality (nDCG@10) in a zero-shot setting across diverse domains.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that ColBERTv2 reports quantitative BEIR metrics (nDCG@10) while RAPTOR does not, aligning with the reference answer's core distinction, even though it adds extra details about RAPTOR's other benchmarks.\"\n}",
+  "usage": {
+    "eval_count": 69,
+    "prompt_eval_count": 476,
+    "total_duration": 1315592733
+  }
+}

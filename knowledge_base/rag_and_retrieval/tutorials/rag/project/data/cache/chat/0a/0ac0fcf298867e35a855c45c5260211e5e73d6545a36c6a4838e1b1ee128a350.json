@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > A SELF-RAG DETAILS > A.1 REFLECTION TOKENS.\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > A SELF-RAG DETAILS > A.1 REFLECTION TOKENS.\naylov et al., 2018). Table 3 shows the full list of training instances, and in total, we use 145,619 instances. \n\n**Performance of the Critic** _C_ **.** We evaluate the accuracy of reward predictions by splitting GPT-4 generated feedback into training, development, and test sets. The accuracy of the reward model is as follows. Table 5 shows the model performance of predicting GPT-4 judgments. As you can see, overall our fine-tuned reward model shows high prediction matching with GPT-4 predicted feedback. \n\n17 \n\n\n\n<!-- page 18 -->\nPreprint. \n\n**Algorithm 2** SELF-RAG Training \n\n- 1: **Input** input-output data _D_ = _{X, Y }_ , generator _M_ , _C \u03b8_ \n\n- 2: Initialize _C_ with a pre-trained LM 3: Sample data _{X_<sup>_sample_</sup> _, Y_<sup>_sample_</sup> _} \u223c{X, Y } \u25b7_ **Training Critic LM (Section 3.2.1)** 4: **for** ( _x, y_ ) _\u2208_ ( _X_<sup>_sample_</sup> _, Y_<sup>_sample_</sup> ) **do** _\u25b7_ Data collections for _C_ 5: Prompt GPT-4 to collect a reflection token _r_ for ( _x, y_ ) 6: Add _{_ ( _x, y, r_ ) _}_ to _Dcritic_ 7: Update _C_ with next token prediction loss _\u25b7_ Critic learning; Eq. 1 8: Initialize _M_ with a pre-trained LM _\u25b7_ **Training Generator LM (Section 3.2.2)** 9: **for** ( _x, y_ ) _\u2208_ ( _X, Y_ ) **do** _\u25b7_ Data collection for _M_ with _Dcritic_ \n\n- 10: Run _C_ to predict _r_ given ( _x, y_ ) 11: Add ( _x, y, r_ ) to _Dgen_ 12: Update _M_ on _Dgen_ with next token prediction loss _\u25b7_ Generator LM learning; Eq. 2 \n\n|Dataset name|category|Data source\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the training procedure for the Self-RAG framework, specifically outlining how a critic model is first trained using GPT-4 generated feedback to predict reflection tokens. It then describes the subsequent training of the generator model, which learns to produce these reflection tokens by leveraging the critic's predictions on the input-output data.",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 921,
+    "total_duration": 2099336817
+  }
+}

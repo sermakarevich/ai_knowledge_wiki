@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided corpus, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n1.  **RAPTOR** (Sarthi, P., Abdullah, S., Tuli, A., Khanna, S., Goldie, A., & Manning, C. D. (2024). *Raptor: Recursive abstractive processing for tree-organized retrieval.*)\n    *   **Relevance:** Addresses recursive retrieval structures and global summarization through tree-organized retrieval and recursive abstractive processing.\n\n2.  **MultiHop-RAG** (Tang, Y. and Yang, Y. (2024). *MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries.*)\n    *   **Relevance:** Specifically benchmarks RAG systems for multi-hop queries.\n\n3.  **CAIRE-COVID** (Su, D., Xu, Y., Yu, T., Siddique, F. B., Barezi, E. J., & Fung, P. (2020). *Caire-covid: A question answering and query-focused multi-document summarization system for covid-19 scholarly information management.*)\n    *   **Relevance:** Addresses multi-document summarization and question answering.\n\n4.  **HotpotQA** (Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W. W., Salakhutdinov, R., & Manning, C. D. (2018). *HotpotQA: A dataset for diverse, explainable multi-hop question answering.*)\n    *   **Relevance:** A foundational dataset for multi-hop question answering.\n\n5.  **MuSiQue** (Trivedi, H., Balasubramanian, N., Khot, T., & Sabharwal, A. (2022). *Musique: Multihop questions via single-hop question composition.*)\n    *   **Relevance:** A dataset designed for comprehensive evaluation of multi-hop reasoning steps.\n\n6.  **Knowledge Graph Prompting for Multi-Document Question Answering** (Wang, Y., Lipka, N., Rossi, R. A., Siu, A., Zhang, R., & Derr, T. (2023b). *Knowledge graph prompting for multi-document question answering.*)\n    *   **Relevance:** Addresses multi-document question answering using knowledge graphs.\n\n7.  **IRCoT** (Trivedi, H., Balasubramanian, N., Khot, T., & Sabharwal, A. (2022). *Interleaving retrieval with chain-of-thought reasoning for knowledge-intensive multi-step questions.*)\n    *   **Relevance:** Described in the text as using chain-of-thought to guide the retrieval process, fitting the recursive retrieval and multi-step reasoning category.\n\n8.  **KGP** (Referenced as [91] in the `rag_survey` text)\n    *   **Relevance:** Described as a method of building an index between multiple documents using Knowledge Graphs to address knowledge retrieval and reasoning problems in a multi-document environment.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention the other two specific papers required by the reference answer ('Lost in the Middle' and 'From Local to Global'), instead listing other relevant but non-referenced papers.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 934,
+    "total_duration": 2065917030
+  }
+}

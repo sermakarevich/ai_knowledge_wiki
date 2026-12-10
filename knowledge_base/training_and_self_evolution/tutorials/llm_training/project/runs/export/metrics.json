@@ -1,0 +1,53 @@
+{
+  "llamacpp_commit": "9723942adc518b43c4b95dc4dce6906903eb5e09",
+  "llamacpp_build_mode": "CUDA (GGML_CUDA=ON, nvcc 12.0 at /usr/local/cuda)",
+  "gguf_architecture": "qwen35",
+  "gguf_kv_pairs": 34,
+  "gguf_tensor_count": 161,
+  "file_sizes_bytes": {
+    "tiny-qwen35-110m-base-bf16.gguf": 218442176,
+    "tiny-qwen35-110m-base-Q8_0.gguf": 116726336,
+    "tiny-qwen35-110m-sft-bf16.gguf": 218442848,
+    "tiny-qwen35-110m-sft-Q8_0.gguf": 116727008,
+    "tiny-qwen35-110m-dpo-bf16.gguf": 218442848,
+    "tiny-qwen35-110m-dpo-Q8_0.gguf": 116727008,
+    "tiny-qwen35-110m-dpo-Q5_K_M.gguf": 81210848,
+    "tiny-qwen35-110m-dpo-Q4_K_M.gguf": 72514784
+  },
+  "perplexity_val_sample_200kb": {
+    "hf_bf16_dpo": 28.2244,
+    "gguf_bf16_dpo": 28.0912,
+    "gguf_Q8_0_dpo": 28.1073,
+    "gguf_Q5_K_M_dpo": 28.1850,
+    "gguf_Q4_K_M_dpo": 28.4329
+  },
+  "perplexity_pct_regression_vs_hf_bf16": {
+    "gguf_bf16_dpo": -0.47,
+    "gguf_Q8_0_dpo": -0.41,
+    "gguf_Q5_K_M_dpo": -0.14,
+    "gguf_Q4_K_M_dpo": 0.74
+  },
+  "ollama_models_created": [
+    "tiny-qwen35-110m-base",
+    "tiny-qwen35-110m-sft",
+    "tiny-qwen35-110m-dpo",
+    "tiny-qwen35-110m-dpo-q4"
+  ],
+  "check_template": {
+    "tiny-qwen35-110m-dpo": {
+      "rendered_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nReply with exactly the word PONG.<|im_end|>\n<|im_start|>assistant\n",
+      "templates_agree": false,
+      "leaked_special_tokens": false,
+      "note": "chat() and generate_raw(raw=true) both stop cleanly with no <|im_start|>/<|im_end|> leakage, but the greedy-decoded text differs word-for-word between the two HTTP routes even at temperature=0/seed=0 -- see chapter for discussion (this 110M model is undertrained enough that tiny numerical differences in how each Ollama endpoint batches/tokenizes the identical prompt string are enough to flip the greedy argmax after a few tokens)."
+    },
+    "tiny-qwen35-110m-sft": {
+      "templates_agree": false,
+      "leaked_special_tokens": false
+    }
+  },
+  "broken_template_demo": {
+    "template": "{{ range .Messages }}{{ .Content }}\\n{{ end }}",
+    "stop_tokens": [],
+    "observed": "model answers the first question correctly then, with no im_end stop token and no role markers, keeps rambling into unrelated content (drifts from 'capital of France' to 'capital of the United States is Boston') until num_predict/num_ctx cuts it off"
+  }
+}

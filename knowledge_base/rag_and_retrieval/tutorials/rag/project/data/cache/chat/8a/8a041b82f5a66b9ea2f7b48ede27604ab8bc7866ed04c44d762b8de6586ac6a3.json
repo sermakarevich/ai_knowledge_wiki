@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n## C DATASET STATISTICS AND COMPRESSION RATIOS \n\nThe average ratio of the summary length to the sum of child node lengths across all datasets is 0.28, indicating a 72% compression rate. On average, the summary length is 131 tokens, and the average child node length is 86 tokens. Below are the detailed statistics for all three datasets: \n\nTable 10: Statistics of Average Summary Length and Child Node Length Across Datasets \n\n|**Dataset**|**Avg.**<br>**Summary**<br>**Length**<br>**(tokens)**|**Avg. Child**<br>**Node Text**<br>**Length**<br>**(tokens)**|**Avg. # of**<br>**Child Nodes**<\n\n[excerpt 2]\n>**Node Text**<br>**Length**<br>**(tokens)**|**Avg. # of**<br>**Child Nodes**<br>**Per Parent**|**Avg.**<br>**Compression**<br>**Ratio (%)**|\n|---|---|---|---|---|\n|All Datasets|131|85.6|6.7|.28|\n|QuALITY|124.4|87.9|5.7|.28|\n|NarrativeQA|129.7|85.5|6.8|.27|\n|QASPER|145.9|86.2|5.7|.35|\n\n\n\n## D SUMMARIZATION PROMPT \n\nTable 11 shows the prompt used for summar\n\n[excerpt 3]\n1**|**Layer 2**|\n|---|---|---|---|\n|1 layer|58.8|47.1|41.1|\n|2 layers|-|**64.7**|52.9|\n|3 layers|-|-|47.1|\n\n\n\n21 \n\n\n\n<!-- page 22 -->\nPublished as a conference paper at ICLR 2024 \n\n\n\n<!-- Start of picture text -->\nNarrativeQA Quality Qasper<br>DPRSBERTBM25 SBERT8M25 80 BM2M5SBERT<br>20<br>Layer 2 Layer 4 Layer 1 Layer 0 Layer 1 Layer 2<br>Layer Layer<br><!-- End of picture text -->\n\nFigure 7: Histogram showing the percentage of nodes retrieved from different layers of\n\n[excerpt 4]\n|**SBERT**|**BM25**|\n|---|---|---|---|\n|NarrativeQA|57.36%|36.78%|34.96%|\n|Quality|32.28%|24.41%|32.36%|\n|Qasper|22.93%|18.49%|22.76%|\n\n\n\n22 \n\n\n\n<!-- page 23 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 19: Percentage of nodes from different layers with DPR as the retriever \n\n|**Layer**|**NarrativeQA**|**Quality**|**Qasper**|\n|---|---|---|---|\n|0|42.64%|67.71%|77.07%\n\n[excerpt 5]\nasper|22.93%|18.49%|22.76%|\n\n\n\n22 \n\n\n\n<!-- page 23 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 19: Percentage of nodes from different layers with DPR as the retriever \n\n|**Layer**|**NarrativeQA**|**Quality**|**Qasper**|\n|---|---|---|---|\n|0|42.64%|67.71%|77.07%|\n|1|45.00%|29.43%|21.88%|\n|2|10.57%|2.85%|1.05%|\n|3|1.78%|-|-|\n|4|0.003%|-|-|\n\n\n\nTable \n\n[excerpt 6]\n.85%|1.05%|\n|3|1.78%|-|-|\n|4|0.003%|-|-|\n\n\n\nTable 20: Percentage of nodes from different layers with SBERT as the retriever \n\n|**Layer**|**NarrativeQA**|**Quality**|**Qasper**|\n|---|---|---|---|\n|0|63.22%|75.59%|81.51%|\n|1|31.51%|22.78%|17.84%|\n|2|4.85%|1.63%|0.65%|\n|3|0.42%|-|-|\n\n\n\nTable 21: Percentage of nodes from different layers with BM25 as the retriever \n\n\n\n[excerpt 7]\n65%|\n|3|0.42%|-|-|\n\n\n\nTable 21: Percentage of nodes from different layers with BM25 as the retriever \n\n|**Layer**|**NarrativeQA**|**Quality**|**Qasper**|\n|---|---|---|---|\n|0|65.04%|67.64%|77.24%|\n|1|28.79%|28.85%|21.57%|\n|2|5.36%|3.51%|1.19%|\n|3|0.81%|-|-|\n\n\n\n23 \n\n\n",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Across the QuALITY, NarrativeQA, and QASPER datasets, the average summary length is 131 tokens compared to an average child node length of 85.6 tokens, resulting in an average compression ratio of 0.28 (72% compression) with 6.7 child nodes per parent. Retrieval analysis using DPR, SBERT, and BM25 indicates that nodes are predominantly retrieved from lower layers; for instance, with DPR, Layer 0 accounts for 42.64% (NarrativeQA), 67.71% (Quality), and 77.07% (Qasper) of retrieved nodes, while SBERT yields higher Layer 0 percentages of 63.22%, 75.59%, and 81.51% respectively, and BM25 shows Layer 0 contributions of 65.04%, 67.64%, and 77.24%.",
+  "usage": {
+    "eval_count": 207,
+    "prompt_eval_count": 1321,
+    "total_duration": 2637057459
+  }
+}

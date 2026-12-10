@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: Based on the available corpus, the primary source is the survey paper **\"Retrieval-Augmented Generation for Large Language Models: A Survey\"** (arXiv: 2312.10997), which dedicates a substantial section to the evaluation and benchmarking of RAG systems. Within that work, several specific papers, benchmarks, and tools are identified as focusing on RAG assessment:\n\n## Benchmarks Focused on Core RAG Abilities\n\n- **RGB, RECALL, and CRUD** (references [167]\u2013[169]) are highlighted as prominent benchmarks that specifically appraise the essential abilities of RAG models. These are designed to test fundamental competencies rather than task-specific performance alone.\n\n## Automated Evaluation Tools\n\n- **RAGAS** [164], **ARES** [165], and **TruLens** [8] are described as state-of-the-art automated tools that employ LLMs themselves to adjudicate quality scores. They represent a shift toward using language models as judges for RAG output quality.\n- **RALLE** [160] is designed for the automatic evaluation of RAG applications and bases its assessments on task-specific metrics.\n\n## Task-Specific Evaluation Datasets\n\nThe corpus also references datasets used in RAG evaluation contexts:\n- **NoMIRACL** [56] for robustness evaluation\n- **CodeSearchNet** [157] for code search\n- **GSM8K** [158] for mathematical reasoning\n- **JRC-Acquis** [159] for machine translation\n\n## Proposed Methodologies for Assessment\n\nThe survey outlines a structured evaluation framework with two primary targets:\n\n1. **Retrieval Quality** \u2013 Measured using standard information-retrieval metrics such as **Hit Rate, MRR, and NDCG**, drawn from search engine and recommendation system literature.\n\n2. **Generation Quality** \u2013 Assessed along multiple dimensions:\n   - For *unlabeled* content: **faithfulness, relevance, and non-harmfulness** of generated answers.\n   - For *labeled* content: **accuracy** of the information produced.\n\nAdditionally, the survey identifies seven broader evaluation aspects\u2014**Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness**\u2014and maps traditional metrics (Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, ROUGE/ROUGE-L) to each aspect.\n\nThe survey also notes that task-specific metrics like **EM and F1** (for question answering), **Accuracy** (for fact-checking), and **BLEU/ROUGE** (for answer quality) have historically been the primary evaluation tools, while acknowledging a notable gap in research dedicated to evaluating the *distinct* characteristics of RAG models beyond these conventional measures. It further emphasizes that both manual and automatic evaluation methods are viable, and that the growing RAG ecosystem necessitates continued refinement of evaluation methodologies to keep pace with the technology's evolution.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies Ragas and other evaluation tools, but it fails to cite the specific primary paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) as the main source, instead attributing the information to a survey paper, which deviates from the reference answer's specific focus.\"\n}",
+  "usage": {
+    "eval_count": 91,
+    "prompt_eval_count": 921,
+    "total_duration": 1602923637
+  }
+}

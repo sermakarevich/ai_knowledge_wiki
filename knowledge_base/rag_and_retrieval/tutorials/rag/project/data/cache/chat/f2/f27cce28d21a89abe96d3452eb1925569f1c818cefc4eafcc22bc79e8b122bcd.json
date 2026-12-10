@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we propose to pivot through Hypothetical Document <u>Embeddings (HyDE). Given a query, HyDE first</u> zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a _hypothetical_ document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar _real_ documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder\u2019s dense bottleneck filtering out the incorrect details. Our experiments show that HyDE significantly outperforms the state-of-the-art unsupervised dense retriever Contriever and shows strong performance comparable to fine-tuned retrievers, acr\n\nSection: **Precise Zero-Shot Dense Retrieval without Relevance Labels** > **3 Methodology** > **3.1 Preliminaries**\n\nChunk:\nPrecise Zero-Shot Dense Retrieval without Relevance Labels (HyDE) \u2014 **Precise Zero-Shot Dense Retrieval without Relevance Labels** > **3 Methodology** > **3.1 Preliminaries**\n\nDense retrieval models similarity between query and document with inner product similarity. Given a query _q_ and document _d_ , it uses two encoder function enc _q_ and enc _d_ to map them into _d_ dimension vectors **vq** _,_ **vd** , whose inner product is used as similarity measurement. \n\n\n\nFor zero-shot retrieval, we consider _L_ query sets _Q_ 1 _, Q_ 2 _, ..., QL_ and their corresponding search corpus, document sets _D_ 1 _, D_ 2 _, ..., DL_ . Denote the _j_ -th query from _i_ -th set query set _Qi_ as q _ij_ . We need to fully define mapping _functions_ enc _q_ and enc _d_ without access to any query set _Qi_ , document set _Di_ , or any relevance judgment _rij_ . \n\nThe difficulty of zero-shot dense retrieval lies precisely in Equation 1: it requires learning of two embedding functions (for query and document respectively) into the _same_ embedding space where inner product captures _relevance_ . Without relevance judgments/scores to fit, learning becomes intractable. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section establishes the formal mathematical framework for dense retrieval, defining the inner product similarity between query and document embeddings. It then articulates the core challenge of zero-shot retrieval, which is the intractability of learning two distinct embedding functions into a shared space without access to relevance labels.",
+  "usage": {
+    "eval_count": 57,
+    "prompt_eval_count": 645,
+    "total_duration": 1438186323
+  }
+}

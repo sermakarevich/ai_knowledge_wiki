@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: The provided context does not contain any information about Perplexity AI's proprietary algorithms or internal data pipelines. The sources focus exclusively on academic research related to Retrieval-Augmented Generation (RAG) \u2014 covering topics such as RAG evaluation methodologies across 26 tasks and ~50 datasets [1], open-domain question answering results comparing RAG to systems like REALM, T5+SSM, and DPR [2], and the broader RAG ecosystem including evaluation frameworks like Ralle and Ragas [1].\n\n**What the provided papers do describe (open-source/academic methods):**\n\n- RAG combines a DPR-based retriever (initialized with retrieval supervision on Natural Questions and TriviaQA) with a generative reader, achieving state-of-the-art results without a re-ranker or extractive reader [2].\n- Optimization methods in retrieval include indexing, query, and embedding optimization; generation involves post-retrieval processing and LLM fine-tuning [1].\n- Emerging trends include lightweight retrieval evaluators (e.g., CRAG) that assess retrieved document quality and trigger different retrieval actions based on confidence levels [1].\n- The evaluation landscape includes multiple benchmarks and tools (Ralle, Ragas, and others) for automated assessment of RAG systems [1].\n\n**Regarding Perplexity AI specifically:**\n\nI do not have verified details about Perplexity AI's exact proprietary ranking algorithms or internal data pipelines. As a commercial product, its full implementation (e.g., the specific retrieval model architecture, re-ranking strategy, query decomposition logic, or how it blends its own index with third-party search APIs) is not publicly documented in the way academic papers describe their methods. While Perplexity AI is built on RAG-like principles (retrieving relevant passages and generating grounded answers), the precise proprietary components you're asking about are not disclosed in the sources provided, nor do I have reliable, detailed information about them beyond general public descriptions.\n\nIf you're interested in a comparison at a conceptual level (e.g., how commercial RAG pipelines typically add query routing, multi-source retrieval, confidence scoring, and citation attribution on top of the academic baselines described in these papers), I'm happy to outline that from general knowledge \u2014 just let me know.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the provided context does not contain information about Perplexity AI's proprietary algorithms. It explicitly states that the question is not answerable from the documents and avoids hallucinating specific technical details, instead offering to provide a conceptual comparison based on general knowledge if requested.\"\n}",
+  "usage": {
+    "eval_count": 75,
+    "prompt_eval_count": 570,
+    "total_duration": 1441762884
+  }
+}

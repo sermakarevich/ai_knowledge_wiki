@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: ## Papers Focusing on Evaluating/Benchmarking RAG Systems\n\n### 1. Ragas (Es et al.)\n\n**Ragas: Automated Evaluation of Retrieval Augmented Generation** proposes a **reference-free evaluation framework** for RAG pipelines. Its key methodological contributions include:\n\n- A **suite of metrics** that evaluate multiple dimensions of RAG performance **without relying on ground-truth human annotations** [ragas \u00a7Abstract].\n- The dimensions assessed are: (a) the retrieval system's ability to identify relevant and focused context passages, (b) the LLM's ability to exploit such passages faithfully, and (c) the quality of the generation itself [ragas \u00a7Abstract].\n- The framework is designed to enable **faster evaluation cycles** of RAG architectures, which is important given the rapid adoption of LLMs [ragas \u00a7Abstract].\n- In the survey's summary table, RAGAS is listed as a tool (\u2021) that targets both **Retrieval Quality** and **Generation Quality**, with evaluation aspects of **Context Relevance, Faithfulness, and Answer Relevance**, using customized quantitative metrics and **Cosine Similarity** [rag_survey \u00a7D. Evaluation Benchmarks and Tools, Table IV].\n\n### 2. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)\n\nThis survey provides a comprehensive taxonomy of RAG evaluation methodologies:\n\n**Evaluation Targets:**\n- **Retrieval Quality** \u2013 measured with standard IR metrics such as **Hit Rate, MRR, and NDCG** [rag_survey \u00a7B. Evaluation Target].\n- **Generation Quality** \u2013 assessed via **faithfulness, relevance, non-harmfulness** (unlabeled content) or **accuracy** (labeled content) [rag_survey \u00a7B. Evaluation Target].\n\n**Quality Scores (three primary):**\n- **Context Relevance** \u2013 precision and specificity of retrieved context [rag_survey \u00a7C. Evaluation Aspects].\n- **Answer Faithfulness** \u2013 generated answers remain true to retrieved context [rag_survey \u00a7C. Evaluation Aspects].\n- **Answer Relevance** \u2013 answers are directly pertinent to the posed question [rag_survey \u00a7C. Evaluation Aspects].\n\n**Required Abilities (four):**\n- Noise robustness, negative rejection, information integration, and counterfactual robustness [rag_survey \u00a7C. Evaluation Aspects].\n\n**Metrics Summary (Table III):**\nThe survey maps traditional metrics (Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, ROUGE/ROUGE-L) to each evaluation aspect, noting that these are \"traditional measures and do not yet represent a mature or standardized approach\" [rag_survey \u00a7C. Evaluation Aspects, Table III].\n\n**Benchmarks and Tools (Table IV):**\n- **RGB** (benchmark): evaluates Noise Robustness, Negative Rejection, Information Integration, Counterfactual Robustness using Accuracy and EM [rag_survey \u00a7D. Evaluation Benchmarks and Tools, Table IV].\n- **RECALL** (benchmark): evaluates Counterfactual Robustness using R-Rate (Reappearance Rate) [rag_survey \u00a7D. Evaluation Benchmarks and Tools, Table IV].\n- **CRUD** (benchmark): evaluates Knowledge-intensive QA, Error Correction, and Summarization using ROUGE-L, BertScore, and RAGQuestEval [rag_survey \u00a7D. Evaluation Benchmarks and Tools, Table IV].\n- **ARES** (tool): uses LLMs to adjudicate Context Relevance, Faithfulness, and Answer Relevance via Accuracy [rag_survey \u00a7D. Evaluation Benchmarks and Tools, Table IV].\n- **TruLens** (tool): similarly uses LLMs for the three quality scores with customized metrics [rag_survey \u00a7D. Evaluation Benchmarks and Tools, Table IV].\n\nThe survey also notes that tools like **RALLE** base their assessments on task-specific metrics, and that there is a \"notable paucity of research dedicated to evaluating the distinct characteristics of RAG models\" [rag_survey \u00a7B. Evaluation Target].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies Ragas and its reference-free methodology, but it fails to mention the other specific papers cited in the reference answer ('Seven Failure Points' and 'Lost in the Middle') and their respective contributions to the discussion of RAG evaluation challenges.\"\n}",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 1130,
+    "total_duration": 1742983737
+  }
+}

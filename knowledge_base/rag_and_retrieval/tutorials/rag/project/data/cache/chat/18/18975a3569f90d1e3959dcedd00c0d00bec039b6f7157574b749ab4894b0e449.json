@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the HyDE paper describe the role of the contrastive encoder in its architecture, and which specific 2020 paper by Gautier Izacard and Edouard Grave is cited in the references of the Dense Passage Retrieval paper as related work on leveraging passage retrieval with generative models?\nReference answer: The HyDE paper describes the contrastive encoder as performing a document-document similarity task. The Dense Passage Retrieval paper cites 'Leveraging passage retrieval with generative models for open domain question answering' by Gautier Izacard and Edouard Grave (2020) in its references.\nModel's answer: **The Role of the Contrastive Encoder in HyDE's Architecture**\n\nIn the HyDE paper, the contrastive encoder is described as one of two central components that form the backbone of the system, the other being the generative LLM. Its specific role is to leverage **document-document similarity** that is encoded in the inner-product during contrastive training. This represents a key architectural distinction from traditional retrieval approaches: with HyDE's factorization, the query-document similarity score is no longer explicitly modeled or computed. Instead, the retrieval task is recast into two natural language understanding (NLU) and natural language generation (NLG) tasks.\n\nSeveral important characteristics of the contrastive encoder in HyDE are highlighted:\n\n- **It remains intact and untrained.** No model is trained in the HyDE pipeline\u2014both the generative model and the contrastive encoder are used as-is. Supervision signals were only involved in the instruction learning of the backbone LLM, not in the encoder itself.\n- **Contriever** is used as the contrastive encoder backbone in the authors' experiments.\n- **Multilingual limitations** are noted: the small-sized contrastive encoder tends to get saturated as the number of languages scales, posing an additional challenge for HyDE in multilingual retrieval. While HyDE can still improve upon the mContriever model, performance margins exist compared to a fine-tuned version (mContriever^FT^), which the authors hypothesize is due to under-training of non-English languages in both the pre-training and instruction learning stages.\n\nIn essence, the contrastive encoder serves as the retrieval mechanism operating on document-document similarity, while the generative LLM handles the query-side transformation\u2014effectively decoupling the retrieval process from explicit query-document matching.\n\n**The Cited 2020 Paper by Izacard and Grave**\n\nThe specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval paper as related work on leveraging passage retrieval with generative models is **\"Leveraging passage retrieval with generative models for open domain question answering\"** (ArXiv: abs/2007.01282).\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies the contrastive encoder's role in document-document similarity and accurately names the specific 2020 paper by Izacard and Grave cited in the Dense Passage Retrieval references.\"\n}",
+  "usage": {
+    "eval_count": 58,
+    "prompt_eval_count": 681,
+    "total_duration": 1222157884
+  }
+}

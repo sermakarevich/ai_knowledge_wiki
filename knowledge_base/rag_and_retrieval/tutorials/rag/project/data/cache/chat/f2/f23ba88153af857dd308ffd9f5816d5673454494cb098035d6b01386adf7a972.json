@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose the specific methodologies:\n\n**1. [rag_survey]**\n*   **Methodology:** This paper comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods. It identifies two main evaluation objectives:\n    *   **Retrieval Quality:** Uses standard metrics from search and information retrieval domains, including **Hit Rate, MRR, and NDCG** [161, 162].\n    *   **Generation Quality:** Assesses the generator\u2019s capacity to synthesize coherent answers. For unlabeled content, it evaluates **faithfulness, relevance, and non-harmfulness**; for labeled content, it focuses on **accuracy** [161].\n    *   **Benchmarks and Tools:** It highlights prominent benchmarks such as **RGB, RECALL, and CRUD** [167\u2013169] for appraising essential abilities, and automated tools like **RAGAS [164], ARES [165], and TruLens** which employ LLMs to adjudicate quality scores.\n    *   **Task-Specific Metrics:** It notes that question answering evaluations often use **EM and F1 scores**, fact-checking uses **Accuracy**, and answer quality is evaluated using **BLEU and ROUGE** metrics. It also mentions tools like **RALLE** for automatic evaluation.\n\n**2. [ragas]**\n*   **Methodology:** The paper proposes **Ragas**, a framework for the automated assessment of RAG systems in settings where reference answers are not available. It focuses on fully self-contained and reference-free metrics, specifically:\n    *   **Faithfulness:** Ensuring the answer is grounded in the given context to avoid hallucinations.\n    *   **Answer Relevance:** Measuring the relevance of the generated answer to the question.\n    *   **Context Relevance:** (Implied by the focus on reference-free metrics in the context of RAG assessment, though the excerpt explicitly details Faithfulness and Answer Relevance as central importance).\n\n**3. [graphrag]**\n*   **Methodology:** The paper proposes an approach for **adaptive benchmarking** to generate evaluation questions for **global sensemaking** over an entire corpus, rather than just explicit fact retrieval.\n    *   It uses **LLM-based persona generation** to create diverse and authentic sets of potential users and use cases.\n    *   These personas guide the generation of corpus-specific sensemaking queries that are representative of real-world RAG system usage.\n    *   The evaluation relies on the **LLM** to judge how well the RAG system answers the generated questions.\n\n**4. [seven_failure_points]**\n*   **Methodology:** This paper focuses on **software engineering perspectives** and practical implementation failures rather than novel algorithmic metrics.\n    *   It presents an empirical experiment using the **BioASQ dataset** (15,000 documents and 1,000 question-and-answer pairs) to report on potential failure points.\n    *   It discusses the challenge that testing performance characteristics are often only possible at runtime and notes that offline evaluation techniques like **G-Evals** are promising but require access to labeled question and answer pairs.\n    *   It emphasizes the need for **continuous calibration** and monitoring due to unknown runtime inputs.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [rag_survey] comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods.\",\n    \"The paper [rag_survey] identifies two main evaluation objectives: Retrieval Quality and Generation Quality.\",\n    \"The paper [rag_survey] states that Retrieval Quality uses standard metrics from search and information retrieval domains.\",\n    \"The paper [rag_survey] lists Hit Rate, MRR, and NDCG as metrics for Retrieval Quality.\",\n    \"The paper [rag_survey] states that Generation Quality assesses the generator\u2019s capacity to synthesize coherent answers.\",\n    \"The paper [rag_survey] states that for unlabeled content, Generation Quality evaluates faithfulness, relevance, and non-harmfulness.\",\n    \"The paper [rag_survey] states that for labeled content, Generation Quality focuses on accuracy.\",\n    \"The paper [rag_survey] highlights RGB, RECALL, and CRUD as prominent benchmarks for appraising essential abilities.\",\n    \"The paper [rag_survey] highlights RAGAS, ARES, and TruLens as automated tools that employ LLMs to adjudicate quality scores.\",\n    \"The paper [rag_survey] notes that question answering evaluations often use EM and F1 scores.\",\n    \"The paper [rag_survey] notes that fact-checking evaluations use Accuracy.\",\n    \"The paper [rag_survey] notes that answer quality is evaluated using BLEU and ROUGE metrics.\",\n    \"The paper [rag_survey] mentions the tool RALLE for automatic evaluation.\",\n    \"The paper [ragas] proposes a framework for the automated assessment of RAG systems.\",\n    \"The paper [ragas] focuses on settings where reference answers are not available.\",\n    \"The paper [ragas] focuses on fully self-contained and reference-free metrics.\",\n    \"The paper [ragas] defines Faithfulness as ensuring the answer is grounded in the given context to avoid hallucinations.\",\n    \"The paper [ragas] defines Answer Relevance as measuring the relevance of the generated answer to the question.\",\n    \"The paper [ragas] implies Context Relevance as a metric based on its focus on reference-free metrics.\",\n    \"The paper [graphrag] proposes an approach for adaptive benchmarking.\",\n    \"The paper [graphrag] aims to generate evaluation questions for global sensemaking over an entire corpus.\",\n    \"The paper [graphrag] distinguishes global sensemaking from explicit fact retrieval.\",\n    \"The paper [graphrag] uses LLM-based persona generation to create diverse and authentic sets of potential users and use cases.\",\n    \"The paper [graphrag] uses personas to guide the generation of corpus-specific sensemaking queries.\",\n    \"The paper [graphrag] states that the generated queries are representative of real-world RAG system usage.\",\n    \"The paper [graphrag] relies on an LLM to judge how well the RAG system answers the generated questions.\",\n    \"The paper [seven_failure_points] focuses on software engineering perspectives and practical implementation failures.\",\n    \"The paper [seven_failure_points] does not focus on novel algorithmic metrics.\",\n    \"The paper [seven_failure_points] presents an empirical experiment using the BioASQ dataset.\",\n    \"The BioASQ dataset used in [seven_failure_points] contains 15,000 documents.\",\n    \"The BioASQ dataset used in [seven_failure_points] contains 1,000 question-and-answer pairs.\",\n    \"The paper [seven_failure_points] reports on potential failure points using the BioASQ dataset.\",\n    \"The paper [seven_failure_points] states that testing performance characteristics are often only possible at runtime.\",\n    \"The paper [seven_failure_points] notes that offline evaluation techniques like G-Evals are promising.\",\n    \"The paper [seven_failure_points] states that G-Evals require access to labeled question and answer pairs.\",\n    \"The paper [seven_failure_points] emphasizes the need for continuous calibration and monitoring.\",\n    \"The paper [seven_failure_points] attributes the need for continuous calibration to unknown runtime inputs.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 865,
+    "prompt_eval_count": 744,
+    "total_duration": 12700226247
+  }
+}

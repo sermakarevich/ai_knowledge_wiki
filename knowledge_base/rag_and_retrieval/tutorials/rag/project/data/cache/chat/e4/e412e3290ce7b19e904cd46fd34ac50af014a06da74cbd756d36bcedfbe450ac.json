@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **5 Is More Context Is Always Better? A Case Study With Open-Domain QA**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **5 Is More Context Is Always Better? A Case Study With Open-Domain QA**\n\nOur results indicate that prompting language models with longer input contexts is a trade-off\u2014 providing the language model with more information may help it perform the downstream task, but it also increases the amount of content that the model must reason over, potentially decreasing accuracy. Even if a language model can take in 16K tokens, is it actually beneficial to provide 16K tokens of context? The answer to this question is ultimately downstream task-specific since it depends on the marginal value of the added context and the model\u2019s ability to effectively use long input contexts, but we perform a case study with opendomain question answering on NaturalQuestionsOpen to better understand this trade-off in existing language models. \n\nWe use language models in a standard retrieverreader setup. A retrieval system (Contriever, finetuned on MS-MARCO) takes an input query from NaturalQuestions-Open and returns the _k_ documents from Wikipedia with the highest relevance score. To condition language models on these retrieved documents, we simply include them in the prompt. We evaluate retriever recall and reader accuracy (whether any of the annotated answers appear in the predicted output) as a function of the number of retrieved documents _k_ . We use a subset of NaturalQuestions-Open where the long answer is a paragraph (as opposed to a table or a list). \n\nFigure 11 presents retriever recall and open- \n\n\n\n<!-- page 10 -->\n\n\n<!-- Start of picture text -->\n90<br>80<br>70<br>60<br>50<br>5 10 20 30 40 50<br>Number of Retrieved Docs<br>claude-1.3 mpt-30b-instruct<br>claude-1.3-100k longchat-13b-16k<br>gpt-3.5-turbo-0613 contriever recall<br>gpt-3.5-turbo-16k-0613<br>Metric<br><!-- End of picture text -->\n\nFigure 11: Retriever recall and model performance as a function of the number of retrieved documents. Model performance saturates long before retriever recall, indicating that the models have difficulty making use of the extra retrieved documents. \n\ndomain QA results. We see that reader model performance saturates long before retriever performance saturates, indicating that readers are not effectively using the extra context. Using more than 20 retrieved documents only marginally improves reader performance ( _\u223c_ 1.5% for GPT-3.5Turbo and _\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper \"Lost in the Middle\" investigates how language models utilize long input contexts, finding that performance often degrades when relevant information is located in the middle of the context. This section presents a case study on open-domain question answering to examine the trade-off between providing more retrieved documents and the model's ability to effectively process them.",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 872,
+    "total_duration": 1482683405
+  }
+}

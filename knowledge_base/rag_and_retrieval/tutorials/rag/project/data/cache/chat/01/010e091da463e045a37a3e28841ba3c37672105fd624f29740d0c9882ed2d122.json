@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: The RAG approach to the FEVER task described in Passage A explicitly states that it does **not use supervision on retrieved evidence** during training, instead training directly on claim-class pairs to handle the lack of retrieval supervision signals in real-world scenarios. In contrast, Passage B discusses a broader range of **context selection strategies** (such as filtering, reranking, and iterative retrieval) that actively manage and refine the retrieved evidence, with methods varying by retrieval process (e.g., \"Once,\" \"Iterative,\" \"Adaptive\") and granularity to optimize the context used for the task.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Passage A does not use supervision on retrieved evidence while Passage B discusses strategies like reranking to refine context, fully aligning with the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 52,
+    "prompt_eval_count": 293,
+    "total_duration": 1065899085
+  }
+}

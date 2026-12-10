@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Scope:** The paper explicitly evaluates ColBERTv2 on the BEIR benchmark as part of its out-of-domain retrieval quality assessment [colbertv2 \u00a75.2].\n*   **Metrics:** It reports results using the **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Comparisons:** It compares ColBERTv2 against a wide range of systems, including those with and without distillation (e.g., DPR, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2) [colbertv2 \u00a75.2].\n*   **Task Categorization:** The evaluation divides tasks into \u201csearch\u201d (natural queries/questions) and \u201csemantic relatedness\u201d (e.g., citation-relatedness, claim verification) [colbertv2 \u00a75.2].\n*   **Data Version:** The authors note they used an updated version of the BEIR data for their Touch\u00e9 evaluation [colbertv2 \u00a7E].\n\n**RAPTOR**\n*   **Scope:** The provided excerpts **do not mention** the BEIR benchmark in the context of RAPTOR\u2019s evaluation.\n*   **Benchmarks Used:** Instead, the RAPTOR excerpts detail evaluations on **QASPER**, **QuALITY**, and **LoTTE** (though LoTTE is mentioned in the ColBERTv2 excerpt, the RAPTOR excerpts focus on QASPER and QuALITY for state-of-the-art comparisons) [raptor \u00a74].\n*   **Metrics:** The RAPTOR excerpts report **F-1 Match** scores (for QASPER) and **Accuracy** (for QuAL",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 evaluates its performance on the BEIR benchmark.\",\n    \"ColBERTv2's BEIR evaluation is part of its out-of-domain retrieval quality assessment.\",\n    \"ColBERTv2 reports results using the nDCG@10 metric.\",\n    \"ColBERTv2 compares its performance against systems with and without distillation.\",\n    \"DPR is one of the systems compared against ColBERTv2.\",\n    \"ANCE is one of the systems compared against ColBERTv2.\",\n    \"MoDIR is one of the systems compared against ColBERTv2.\",\n    \"TAS-B is one of the systems compared against ColBERTv2.\",\n    \"SPLADEv2 is one of the systems compared against ColBERTv2.\",\n    \"RocketQAv2 is one of the systems compared against ColBERTv2.\",\n    \"ColBERTv2 categorizes evaluation tasks into 'search' and 'semantic relatedness'.\",\n    \"The 'search' task category includes natural queries and questions.\",\n    \"The 'semantic relatedness' task category includes citation-relatedness and claim verification.\",\n    \"ColBERTv2 authors used an updated version of the BEIR data for their Touch\u00e9 evaluation.\",\n    \"The provided RAPTOR excerpts do not mention the BEIR benchmark.\",\n    \"RAPTOR evaluations are detailed on the QASPER benchmark.\",\n    \"RAPTOR evaluations are detailed on the QuALITY benchmark.\",\n    \"LoTTE is mentioned in the ColBERTv2 excerpt.\",\n    \"RAPTOR excerpts focus on QASPER and QuALITY for state-of-the-art comparisons.\",\n    \"RAPTOR excerpts report F-1 Match scores for QASPER.\",\n    \"RAPTOR excerpts report Accuracy for QuALITY.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 388,
+    "prompt_eval_count": 422,
+    "total_duration": 3500186666
+  }
+}

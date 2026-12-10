@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, I can address the first part of your question clearly, but I must flag an issue with the second part.\n\n**How HyDE describes its generated documents:**\n\nThe HyDE paper is explicit that the documents produced by its generative model (InstructLM) are **not real**. The paper states: \"the generated document is not real, can contain factual errors but is like a relevant document\" [2]. These hypothetical documents are expected to \"capture 'relevance' by giving an example,\" and they may contain what the authors call \"hallucinated\" details [2]. The design philosophy is that the unsupervised contrastive encoder then acts as a **lossy compressor**, filtering out these extra (hallucinated) details from the embedding vector while preserving the core relevance signal, thereby \"ground[ing] the hypothetical vector to the actual corpus and the real documents\" [2].\n\n**Regarding the \"temporal mismatch\" in the Lost in the Middle paper:**\n\nThe provided context does **not** describe a \"temporal mismatch\" error type in the Lost in the Middle paper's retrieval corpus. The only reference to that work in the context is a bibliographic citation [1] and a brief mention in the Related Work section noting that \"models tend to underutilize long-range context and see diminishing performance as context length increases, especially when pertinent information is embedded within a lengthy context\" [1]. That is a positional attention degradation (the well-known \"U-shaped\" attention curve), not a \"temporal mismatch\" in a retrieval corpus.\n\nTo the best of my own knowledge, the Lost in the Middle paper (Liu et al., 2023) studies how LMs struggle to retrieve relevant information positioned in the **middle** of a long context window \u2014 it is about positional bias, not temporal inconsistency in a corpus. I don't have evidence that it identifies a \"temporal mismatch\" as a specific retrieval-corpus error type.\n\nCould you clarify where you encountered the \"temporal mismatch\" characterization? It's possible you're thinking of a different paper or a different aspect of the HyDE pipeline (e.g., the mismatch between a time-sensitive query and a static corpus). I'd be happy to dig further once we've confirmed the source.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper states that documents produced by its generative model are not real.\",\n    \"The HyDE paper states that generated documents can contain factual errors.\",\n    \"The HyDE paper describes generated documents as being like relevant documents.\",\n    \"HyDE hypothetical documents are expected to capture relevance by giving an example.\",\n    \"HyDE generated documents may contain hallucinated details.\",\n    \"In the HyDE design, the unsupervised contrastive encoder acts as a lossy compressor.\",\n    \"The lossy compressor filters out hallucinated details from the embedding vector.\",\n    \"The lossy compressor preserves the core relevance signal.\",\n    \"The HyDE process grounds the hypothetical vector to the actual corpus and real documents.\",\n    \"The provided context does not describe a temporal mismatch error type in the Lost in the Middle paper.\",\n    \"The provided context contains a bibliographic citation for the Lost in the Middle paper.\",\n    \"The provided context mentions that models tend to underutilize long-range context.\",\n    \"The provided context mentions that model performance diminishes as context length increases.\",\n    \"The provided context notes that performance diminishes especially when pertinent information is embedded within a lengthy context.\",\n    \"The phenomenon described in the Lost in the Middle paper is a positional attention degradation.\",\n    \"The positional attention degradation is characterized by a U-shaped attention curve.\",\n    \"The Lost in the Middle paper is not about temporal inconsistency in a retrieval corpus.\",\n    \"The Lost in the Middle paper was authored by Liu et al. in 2023.\",\n    \"The Lost in the Middle paper studies how LMs struggle to retrieve relevant information positioned in the middle of a long context window.\",\n    \"The Lost in the Middle paper focuses on positional bias.\",\n    \"There is no evidence that the Lost in the Middle paper identifies temporal mismatch as a specific retrieval-corpus error type.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 410,
+    "prompt_eval_count": 508,
+    "total_duration": 9727346547
+  }
+}

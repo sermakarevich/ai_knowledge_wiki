@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **D LoTTE**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **D LoTTE**\n8**|\n|**Recreation**|69.1|56.6|65.9|69.0|68.9|**71.8**|\n|**Science**|58.2|51.3|56.3|56.7|59.9|**62.6**|\n|**Technology**|39.6|30.7|38.8|39.9|42.1|**45.0**|\n|**Lifestyle**|61.1|48.2|61.8|62.0|61.8|**65.8**|\n|**Pooled**|59.1|47.8|57.4|58.9|60.6|**63.7**|\n\n\n\nTable 7: Zero-shot evaluation results on the dev sets of the LoTTE benchmark. \n\nhighest ranked queries from each community as determined by 1) the query scores and 2) the query view counts. We only use queries which have an accepted answer. We ensure that each community contributes at least 50 queries to the truncated set whenever possible. We set the overall size of the truncated set to be 2000 queries, though note that the total can exceed this due to rounding and/or the minimum per-community query count. We remove all quotation marks and HTML tags. \n\n**Statistics** Figure 4 plots the number of words per passage in each LoTTE dev corpus. Figures 5 and 6 plot the number of words and number of corresponding answer passages respectively per query, split across search and forum queries. \n\n**Dev Results** Table 7 presents out-of-domain evaluation results on the LoTTE dev queries. Continuing the trend we observed in 5, ColBERTv2 consistently outperforms all other models we tested. \n\n**Licensing and Anonymity** The original StackExchange post archive is licensed under a Creative Commons BY-SA 4.0 license (sta). Personal data is removed from the archive before being uploaded, though all posts are public; when we release LoTTE publicly we will include URLs to the original posts for proper attribution as required by the license. The GooAQ dataset is licensed under an Apache license, version 2.0 (Khashabi et al., 2021). We will also release LoTTE with a CC BYSA 4.0 license. The search queries can be used for non-commercial research purposes only as per the GooAQ license.\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the construction and evaluation of the LoTTE benchmark, a zero-shot retrieval dataset derived from StackExchange communities. It describes the query selection process, dataset statistics, and presents Table 7, which demonstrates that ColBERTv2 achieves state-of-the-art performance on this out-of-domain evaluation.",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 860,
+    "total_duration": 1567726076
+  }
+}

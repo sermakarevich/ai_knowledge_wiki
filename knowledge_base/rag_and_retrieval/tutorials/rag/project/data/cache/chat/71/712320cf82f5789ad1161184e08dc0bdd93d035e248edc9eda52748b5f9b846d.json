@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **CRAG** utilizes **large-scale web searches** via a commercial web search API (specifically Google Search API) to retrieve external knowledge when internal retrieval is judged as incorrect or ambiguous. It prefers authoritative and regulated web pages, such as **Wikipedia**, to mitigate biases and unreliable information [crag \u00a74.5 Web Search].\n*   **Self-RAG** does not specify a particular external source in the provided excerpts, but rather describes a mechanism where the model determines if **retrieval** is needed and then retrieves **web documents** or **evidence** to verify output sentences. The excerpts focus on the decision process (e.g., \"Need retrieval? [Yes]\") and the verification of evidence rather than the specific external database or API used [self_rag \u00a7D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4 > Demonstrations].\n*   **RAG Survey** discusses general query optimization techniques (such as query expansion, transformation, and routing) that can be applied to various retrieval systems but does not specify a unique external knowledge source distinct from standard retrieval corpora or web sources in the context of the specific comparison requested [rag_survey \u00a7C. Query Optimization].\n\nIn summary, **CRAG** explicitly integrates **web search APIs** (like Google) and **Wikipedia** as corrective external sources, while **Self-RAG** focuses on the **decision to retrieve** and verify against **evidence/web documents** without detailing the specific external infrastructure in the provided text.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer is factually incorrect regarding the specific papers cited in the reference (e.g., it attributes CRAG to 2004.04906 which is actually 'Learning to Route' or similar, and misidentifies the core distinction of the other papers) and fails to address the specific categorization of retrieval sources (flat text vs. structured/graph vs. corrective quality) outlined in the reference.\"\n}",
+  "usage": {
+    "eval_count": 105,
+    "prompt_eval_count": 588,
+    "total_duration": 14327443088
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n1.  **RAPTOR** (Sarthi et al., 2024): Described as \"Recursive abstractive processing for tree-organized retrieval,\" addressing recursive retrieval structures and tree-organized data.\n2.  **HotpotQA** (Yang et al., 2018): A dataset for \"diverse, explainable multi-hop question answering.\"\n3.  **MuSiQue** (Trivedi et al., 2022): Focuses on \"Multihop questions via single-hop question composition.\"\n4.  **MultiHop-RAG** (Tang & Yang, 2024): A benchmark for \"retrieval-augmented generation for multi-hop queries.\"\n5.  **IRCoT** (Trivedi et al., 2022): Uses \"chain-of-thought to guide the retrieval process\" and refines it with retrieval results, addressing recursive retrieval.\n6.  **ToC** (Wang et al., 2023): Creates a \"clarification tree that systematically optimizes the ambiguous parts in the Query,\" useful for complex search scenarios.\n7.  **KGP** (Wang et al., 2023b): Proposes a method of building an index between multiple documents using Knowledge Graphs to address \"knowledge retrieval and reasoning problems in a multi-document environment.\"\n8.  **Caire-covid** (Su et al., 2020): A \"question answering and query-focused multi-document summarization system.\"",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR was published by Sarthi et al. in 2024.\",\n    \"RAPTOR is described as recursive abstractive processing for tree-organized retrieval.\",\n    \"RAPTOR addresses recursive retrieval structures.\",\n    \"RAPTOR addresses tree-organized data.\",\n    \"HotpotQA was published by Yang et al. in 2018.\",\n    \"HotpotQA is a dataset for diverse, explainable multi-hop question answering.\",\n    \"MuSiQue was published by Trivedi et al. in 2022.\",\n    \"MuSiQue focuses on multihop questions via single-hop question composition.\",\n    \"MultiHop-RAG was published by Tang and Yang in 2024.\",\n    \"MultiHop-RAG is a benchmark for retrieval-augmented generation for multi-hop queries.\",\n    \"IRCoT was published by Trivedi et al. in 2022.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT refines the retrieval process with retrieval results.\",\n    \"IRCoT addresses recursive retrieval.\",\n    \"ToC was published by Wang et al. in 2023.\",\n    \"ToC creates a clarification tree.\",\n    \"ToC systematically optimizes the ambiguous parts in the Query.\",\n    \"ToC is useful for complex search scenarios.\",\n    \"KGP was published by Wang et al. in 2023.\",\n    \"KGP proposes a method of building an index between multiple documents using Knowledge Graphs.\",\n    \"KGP addresses knowledge retrieval and reasoning problems in a multi-document environment.\",\n    \"Caire-covid was published by Su et al. in 2020.\",\n    \"Caire-covid is a question answering and query-focused multi-document summarization system.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 411,
+    "prompt_eval_count": 398,
+    "total_duration": 3751382223
+  }
+}

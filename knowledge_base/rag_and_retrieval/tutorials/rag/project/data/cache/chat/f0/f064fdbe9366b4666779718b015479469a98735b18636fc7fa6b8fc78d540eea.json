@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Structural Alternative (Hierarchical Trees):** RAPTOR proposes a tree-based retrieval system that uses recursive clustering and summarization to build a hierarchical tree structure from the bottom up. This allows the system to retrieve chunks representing the text at different levels of abstraction (high-level summaries and low-level details), addressing the limitation of standard retrieval which only retrieves short, contiguous text chunks [raptor \u00a71 INTRODUCTION].\n*   **Iterative/Recursive Process:** The system iteratively clusters chunks of text, generates summaries of those clusters, and repeats this process to construct the tree [raptor \u00a71 INTRODUCTION].\n\n**2. GraphRAG**\n*   **Structural Alternative (Knowledge Graphs):** GraphRAG utilizes a knowledge graph approach to extract entities and relationships, creating a structured representation of the data. It uses community detection (hierarchical clustering) over this graph to organize information, which contributes to maintaining consistency and reducing hallucinations compared to flat retrieval [graphrag \u00a7A Entity and Relationship Extraction Approach].\n*   **Iterative Alternative (Self-Reflective Loops):** GraphRAG employs a self-reflection prompt engineering technique during entity extraction. This is an iterative process where the LLM evaluates its own output for completeness and is prompted to \"glean\" any missed entities, allowing for larger chunk sizes without a drop in quality [graphrag \u00a7A.2 Self-Reflection].\n\n**3. RAG Survey (General RAG Systems)**\n*   **Structural Alternative (Hierarchical and Knowledge Graph Indexes):** The survey describes \"Structural Index\" methods, including hierarchical index structures where files are arranged in parent-child relationships with data summaries at each node to aid swift traversal. It also describes Knowledge Graph indexes that deline",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a tree-based retrieval system.\",\n    \"RAPTOR uses recursive clustering to build its structure.\",\n    \"RAPTOR uses summarization to build its structure.\",\n    \"RAPTOR builds a hierarchical tree structure from the bottom up.\",\n    \"RAPTOR retrieves chunks representing text at different levels of abstraction.\",\n    \"RAPTOR retrieves high-level summaries.\",\n    \"RAPTOR retrieves low-level details.\",\n    \"Standard retrieval is limited to retrieving short, contiguous text chunks.\",\n    \"RAPTOR iteratively clusters chunks of text.\",\n    \"RAPTOR generates summaries of text clusters.\",\n    \"RAPTOR repeats the clustering and summarization process to construct the tree.\",\n    \"GraphRAG utilizes a knowledge graph approach.\",\n    \"GraphRAG extracts entities and relationships.\",\n    \"GraphRAG creates a structured representation of data.\",\n    \"GraphRAG uses community detection to organize information.\",\n    \"GraphRAG uses hierarchical clustering over the knowledge graph.\",\n    \"GraphRAG maintains consistency compared to flat retrieval.\",\n    \"GraphRAG reduces hallucinations compared to flat retrieval.\",\n    \"GraphRAG employs a self-reflection prompt engineering technique during entity extraction.\",\n    \"GraphRAG's self-reflection is an iterative process.\",\n    \"GraphRAG's LLM evaluates its own output for completeness.\",\n    \"GraphRAG prompts the LLM to glean missed entities.\",\n    \"GraphRAG allows for larger chunk sizes without a drop in quality.\",\n    \"The RAG Survey describes Structural Index methods.\",\n    \"The RAG Survey describes hierarchical index structures.\",\n    \"In hierarchical index structures, files are arranged in parent-child relationships.\",\n    \"Hierarchical index structures include data summaries at each node.\",\n    \"Data summaries at nodes aid swift traversal.\",\n    \"The RAG Survey describes Knowledge Graph indexes.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 404,
+    "prompt_eval_count": 422,
+    "total_duration": 32651676770
+  }
+}

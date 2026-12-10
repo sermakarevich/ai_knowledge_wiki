@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **4 LoTTE: Long-Tail, Cross-Domain Retrieval Evaluation**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **4 LoTTE: Long-Tail, Cross-Domain Retrieval Evaluation**\n\nWe introduce **LoTTE** (pronounced latte), a new dataset for **Lo** ng- **T** ail **T** opic-stratified **E** valuation for IR. To complement the out-of-domain tests of BEIR (Thakur et al., 2021), as motivated in \u00a72.4, LoTTE focuses on _natural user queries_ that pertain to _long-tail topics_ , ones that might not be covered by an entity-centric knowledge base like Wikipedia. LoTTE consists of 12 test sets, each with 500\u20132000 queries and 100k\u20132M passages. \n\nThe test sets are explicitly divided by topic, and each test set is accompanied by a validation set of _related but disjoint_ queries _and_ passages. We elect to make the passage texts disjoint to encourage more realistic out-of-domain transfer tests, allowing for minimal development on related but distinct topics. The test (and dev) sets include a \u201cpooled\u201d setting. In the pooled setting, the passages and queries are aggregated across all test (or dev) topics to evaluate out-of-domain retrieval across a larger and more diverse corpus. \n\nTable 1 outlines the composition of LoTTE. We derive the topics and passage corpora from the _answer posts_ across various StackExchange fo- \n\n\n\n<!-- page 6 -->\n|Topic|Question Set||Dev<br>|||Test<br>||\n|---|---|---|---|---|---|---|---|\n|||#Questions|# Passages|Subtopics|#Questions|# Passages|Subtopics|\n|Writing|Search<br>Forum|497<br>2003|277k|ESL, Linguistics,<br>Worldbuilding|1071<br>2000|200k|English|\n|Recreation|Search<br>Forum|563<br>2002|263k|Sci-Fi, RPGs,<br>Photography|924<br>2002|167k|Gaming,<br>Anime, Movies|\n|Science|Search<br>Forum|538<br>2013|344k|Chemistry,<br>Statistics, Academia|617<br>2017|1.694M|Math,<br>Physics, Biology|\n|Technology|Search<br>Forum|916<br>2003|1.276M|Web Apps,<br>Ubuntu, SysAdmin|596<br>2004|639k|Apple, Android,<br>UNIX, Security|\n|\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces ColBERTv2, a late interaction retrieval model that improves quality while reducing space footprint, and evaluates it across various benchmarks. This section details LoTTE, a new dataset designed for long-tail, cross-domain retrieval evaluation to complement existing out-of-domain tests like BEIR.",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 915,
+    "total_duration": 1859614125
+  }
+}

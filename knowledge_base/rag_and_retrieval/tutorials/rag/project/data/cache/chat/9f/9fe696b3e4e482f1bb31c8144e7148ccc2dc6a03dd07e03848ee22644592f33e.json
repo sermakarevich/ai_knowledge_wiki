@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we propose to pivot through Hypothetical Document <u>Embeddings (HyDE). Given a query, HyDE first</u> zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a _hypothetical_ document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar _real_ documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder\u2019s dense bottleneck filtering out the incorrect details. Our experiments show that HyDE significantly outperforms the state-of-the-art unsupervised dense retriever Contriever and shows strong performance comparable to fine-tuned retrievers, acr\n\nSection: **Precise Zero-Shot Dense Retrieval without Relevance Labels** > **4 Experiments** > **4.2 Web Search**\n\nChunk:\nPrecise Zero-Shot Dense Retrieval without Relevance Labels (HyDE) \u2014 **Precise Zero-Shot Dense Retrieval without Relevance Labels** > **4 Experiments** > **4.2 Web Search**\n---|\n|BM25|67.9|39.7|**59.5**|23.6|31.8|39.5|\n|Contriever|64.9|37.9|27.3|24.5|29.2|34.8|\n|HyDE|**69.1**|**46.6**|59.3|**27.3**|**36.8**|**44.0**|\n|_w/ relevance ju_|_dgement_||||||\n|DPR|31.8|17.5|33.2|29.5|26.3|16.1|\n|ANCE|50.7|41.5|**65.4**|30.0|28.1|38.2|\n|Contriever<sup>FT</sup>|67.7|44.6|59.6|**32.9**|**41.3**|42.8|\n|_w/o relevance_<br>|_judgement_<br>||_Recall@100_<br>||||\n|BM25|92.5|93.2|**49.8**|54.0|46.8|44.7|\n|Contriever|92.6|90.1|17.2|56.2|45.3|42.3|\n|HyDE|**96.4**|**97.9**|41.4|**62.1**|**47.2**|**50.9**|\n|_w/ relevance ju_|_dgement_||||||\n|DPR|72.7|75.1|21.2|34.2|34.9|21.5|\n|ANCE|81.6|93.7|45.7|58.1|31.9|39.8|\n|Contriever<sup>FT</sup>|94.7|97.7|40.7|**65.6**|**54.1**|49.2|\n\n\n\nTable 2: Low resource tasks from BEIR. Best performing w/o relevance and overall system(s) are marked **bold** . \n\nboth precision-oriented and recall metrics. While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins. \n\nHyDE remains competitive even when compared to fine-tuned\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces HyDE, a zero-shot dense retrieval method that uses hypothetical document embeddings to improve search performance without relevance labels. This section presents experimental results on low-resource BEIR tasks, comparing HyDE against unsupervised and fine-tuned baselines like BM25, Contriever, and DPR.",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 984,
+    "total_duration": 1594620609
+  }
+}

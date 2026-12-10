@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided excerpts describe the use of external knowledge sources in the following ways:\n\n*   **[crag]** describes retrieving external knowledge from \"large-scale web searches\" using a \"commercial web search API\" to generate URL links, with a preference for \"authoritative and regulated web pages like Wikipedia\" [crag].\n*   **[graphrag]** does not describe retrieving from an external knowledge source in the same manner; instead, it builds a graph index from \"source documents\" (a private text corpus) [graphrag].\n*   **[raptor]** compares RAPTOR and DPR but does not explicitly define their external knowledge sources as being different types of external entities (like web vs. specific databases); rather, it compares retrieval mechanisms over a specific text corpus (a story) [raptor].\n\nThe most distinct description of an external knowledge source type is in [crag], which specifies web searches and Wikipedia. The other excerpts do not provide a contrasting \"kind\" of external source to compare against in a way that answers a \"how do they differ\" question between multiple papers' *external* sources, as [graphrag] and [raptor] focus on internal corpus indexing or retrieval mechanisms over provided texts rather than distinct external API/web sources. However, strictly looking at the excerpts provided:\n\n[graphrag] uses \"source documents\" to build a graph index [graphrag].\n[crag] uses \"large-scale web searches\" and \"Wikipedia\" as external knowledge sources [crag].\n[raptor] does not specify an external source beyond the text it is retrieving from (implied internal or provided context), comparing RAPTOR vs DPR retrieval [raptor].\n\nTherefore, the only paper explicitly detailing a specific *external* knowledge source type (web/Wikipedia) is CRAG. GraphRAG and Raptor are described in terms of indexing/retrieving from provided documents/corpora, not distinct external web sources in the excerpts provided.\n\nI cannot answer this from the provided documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG describes retrieving external knowledge from large-scale web searches.\",\n    \"CRAG uses a commercial web search API to generate URL links.\",\n    \"CRAG prefers authoritative and regulated web pages like Wikipedia.\",\n    \"GraphRAG builds a graph index from source documents.\",\n    \"GraphRAG uses a private text corpus as its source.\",\n    \"GraphRAG does not describe retrieving from an external knowledge source in the same manner as CRAG.\",\n    \"RAPTOR compares RAPTOR and DPR retrieval mechanisms.\",\n    \"RAPTOR compares retrieval mechanisms over a specific text corpus.\",\n    \"RAPTOR does not explicitly define external knowledge sources as different types of external entities.\",\n    \"CRAG provides the most distinct description of an external knowledge source type among the provided excerpts.\",\n    \"GraphRAG and Raptor focus on internal corpus indexing or retrieval mechanisms over provided texts.\",\n    \"GraphRAG and Raptor do not focus on distinct external API or web sources in the provided excerpts.\",\n    \"CRAG is the only paper explicitly detailing a specific external knowledge source type (web/Wikipedia) in the provided excerpts.\",\n    \"The provided documents do not contain sufficient information to answer how the external sources differ between multiple papers.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 271,
+    "prompt_eval_count": 446,
+    "total_duration": 8790622456
+  }
+}

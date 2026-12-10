@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] complexity. Facing complex issues, a single retrieval based on the original query may not suffice to acquire adequate context information.\n\nMoreover, there\u2019s a concern that generation models might overly rely on augmented information, leading to outputs that simply echo retrieved content without adding insightful or synthesized information.\n\nB. Advanced RAG\n\nAdvanced RAG introduces specific improvements to overcome the limitations of Naive RAG. Focusing on enhancing retrieval quality, it employs pre-retrieval and post-retrieval strategies. To tackle the indexing issues, Advanced RAG refines its indexing techniques through the use of a sliding window approach, fine-grained segmentation, and the incorporation of metadata. Additionally, it incorporates several optimization methods to streamline the retrieval process [8].\n\n\n4\n\n\nModules8\u826e \u8c37\u76ee 8 \u826e \u8c37\u76ee SearchUserQuery Documents UserQuery Documents Routing PredictRetrievePre-RetrievalIndexing Indexing Rewrite RAG RerankReadRetrieval Retrieval Demonstrate FusionMemoryPost-Retrieval PatternsRerank SummaryRewrite Demonstrate Retrieve\u76eePrompt Frozen LLM Retrieve Retrieve Read\u76ee SearchRerank RetrievePrompt Frozen LLMRead Read Predict ReadDSP ITER-RETGENOutput Output Nalve RAG Advanced RAGNaive RAG Advanced RAG \n\n[1] [raptor] open-domain question answering; and RAG (Retrieval-Augmented Generation) (Lewis et al., 2020), which integrates pre-trained sequence-to-sequence models with a neural retriever. Min et al. (2021) introduced Joint Passage Retrieval (JPR) model which uses a treedecoding algorithm to handle passage diversity and relevance in multi-answer retrieval. Dense Hierarchical Retrieval (DHR) and Hybrid Hierarchical Retrieval (HHR) represent advancements in retrieval accuracy by combining document and passage level retrievals and integrating sparse and dense retrieval methods, respectively (Liu et al., 2021; Arivazhagan et al., 2023).\n\n1We will release the code of RAPTOR publicly here.\n\n2\n\n\nPublished as a conference paper at ICLR 2024\n\nDespite a diversity in methods, the retrieving components of models predominantly rely on standard approaches, i.e., chunking corpora and encoding with BERT-based retrievers. Although this approach is widely adopted, Nair et al. (2023) highlights a potential shortcoming: contiguous segmentation might not capture the complete semantic depth of the text. Reading extracted snippets from technical or \n\n[2] [rag_survey] ResponseResponse\n\nFig. 5. In addition to the most common once retrieval, RAG also includes three types of retrieval augmentation processes. (left) Iterative retrieval involves alternating between retrieval and generation, allowing for richer and more targeted context from the knowledge base at each step. (Middle) Recursive retrieval involves gradually refining the user query and breaking down the problem into sub-problems, then continuously solving complex problems through retrieval and generation. (Right) Adaptive retrieval focuses on enabling the RAG system to autonomously determine whether external knowledge retrieval is necessary and when to stop retrieval and generation, often utilizing LLM-generated special tokens for control.\n\nbase for LLMs. This approach has been shown to enhance the robustness of subsequent answer generation by offering additional contextual references through multiple retrieval iterations. However, it may be affected by semantic discontinuity and the accumulation of irrelevant information. ITERRETGEN [14] employs a synergistic approach that leverages \u201cretrieval-enhanced generation\u201d alongside \u201cgenerationenhanced retrieval\u201d \n\n[3] [seven_failure_points] An example question such as \u201cWhat are the key points covered in documents A, B and C?\u201d A better approach is to ask these questions separately.\n\n6 LESSONS AND FUTURE RESEARCH DIRECTIONS\n\nThe lessons learned from the three case studies are shown in Table 2. We present our findings for the research question: What are the key considerations when engineering a RAG system? Based on our takeaways we identified multiple potential research areas linked to RAG as follows:\n\n6.1 Chunking and Embeddings\n\nChunking documents sounds trivial. However, the quality of chunking affects the retrieval process in many ways and in particular on the embeddings of the chunk then affects the similarity and matching of chunks to user queries. There are two ways of chunking: heuristics based (using punctuation, end of paragraph, etc.), and semantic chunking (using the semantics in the text to inform start-end of a chunk). Further research should explore the tradeoffs between \n\n[4] [rag_survey] retrieval-augmented generation, natural language processing, information retrieval\n\nI. INTRODUCTION\n\nL ARGEable success, though they still face significant limitations,language models (LLMs) have achieved remarkespecially in domain-specific or knowledge-intensive tasks [1], notably producing \u201challucinations\u201d [2] when handling queries beyond their training data or requiring current information. To overcome challenges, Retrieval-Augmented Generation (RAG) enhances LLMs by retrieving relevant document chunks from external knowledge base through semantic similarity calculation. By referencing external knowledge, RAG effectively reduces the problem of generating factually incorrect content. Its integration into LLMs has resulted in widespread adoption, establishing RAG as a key technology in advancing chatbots and enhancing the suitability of LLMs for real-world applications.\n\nRAG technology has rapidly developed in recent years, and the technology tree summarizing related research is shown\n\nCorresponding Author.Email:haofen.wang@tongji.edu.cn\n\n1Resources are available at https://github.com/Tongji-KGLLM/ RAG-Survey\n\nin Figure 1. The development trajectory of RAG in the era of large models exhibits several distinct stage characteristics. Initially, RAG\u2019s inception coincided with the \n\nClaims:\n- The RAG survey discusses document segmentation in the context of indexing and context selection.\n- Advanced RAG refines indexing techniques using a sliding window approach.\n- Advanced RAG refines indexing techniques using fine-grained segmentation.\n- The RAG survey addresses the 'Lost in the middle' problem.\n- The 'Lost in the middle' problem describes LLMs focusing on the beginning and end of long texts.\n- The RAG survey suggests that retrieving as many documents as possible is a common misconception.\n- Retrieving as many documents as possible can introduce noise.\n- The provided excerpts from the ColBERTv2 paper do not contain information regarding its specific approach to handling document segmentation.\n- The provided excerpts from the ColBERTv2 paper do not contain information regarding its specific approach to handling context in retrieval.\n- The provided excerpts from the ColBERTv2 paper list example search queries.\n- The provided excerpts from the ColBERTv2 paper mention evaluation metrics like success@5.\n- The RAG survey's approach is described in the provided text.\n- The ColBERTv2 paper's approach is not detailed in the provided text.\n- A direct comparison between the RAG survey and ColBERTv2 is prevented by the lack of detail in the provided text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The RAG survey discusses document segmentation in the context of indexing and context selection.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Advanced RAG refines indexing techniques using a sliding window approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Advanced RAG refines indexing techniques using fine-grained segmentation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey addresses the 'Lost in the middle' problem.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The 'Lost in the middle' problem describes LLMs focusing on the beginning and end of long texts.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The RAG survey suggests that retrieving as many documents as possible is a common misconception.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Retrieving as many documents as possible can introduce noise.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts from the ColBERTv2 paper do not contain information regarding its specific approach to handling document segmentation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the ColBERTv2 paper do not contain information regarding its specific approach to handling context in retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the ColBERTv2 paper list example search queries.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts from the ColBERTv2 paper mention evaluation metrics like success@5.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The RAG survey's approach is described in the provided text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper's approach is not detailed in the provided text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A direct comparison between the RAG survey and ColBERTv2 is prevented by the lack of detail in the provided text.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 505,
+    "prompt_eval_count": 1515,
+    "total_duration": 4250256458
+  }
+}

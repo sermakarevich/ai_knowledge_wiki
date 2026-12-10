@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in the specific type of external knowledge source they utilize:\n\n*   **Crag** retrieves from **web knowledge** (specifically mentioned as \"relevant web knowledge\" and \"external knowledge\" derived from web sources) [crag \u00a74] [crag \u00a75].\n*   **GraphRAG** retrieves from **private and/or previously unseen document collections** [graphrag \u00a71].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Crag retrieves from web knowledge.\",\n    \"Crag utilizes external knowledge derived from web sources.\",\n    \"GraphRAG retrieves from private document collections.\",\n    \"GraphRAG retrieves from previously unseen document collections.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 128,
+    "total_duration": 1133322583
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: The two papers differ notably in the scope and type of external knowledge sources they discuss:\n\n**RAG Survey** ([rag_survey \u00a7Retrieval Source]) categorizes retrieval sources into three broad types:\n- **Unstructured data** (text): the most widely used source, gathered from corpora such as Wikipedia Dumps, cross-lingual text, and domain-specific data (medical, legal).\n- **Semi-structured data**: combinations of text and table information, such as PDFs, which pose challenges for conventional RAG systems.\n- **Structured data**: knowledge graphs (KGs), described as \"typically verified\" and able to \"provide more precise information,\" with examples like KnowledGPT and G-Retriever.\n\n**CRAG** ([crag \u00a7Task Formulation] and [crag \u00a7Web Search]) works primarily with a **static, limited corpus** of knowledge documents (C = {d\u2081, \u2026, d_N}), retrieved via a retriever (Contriever in their experiments). Its distinctive addition is a **large-scale web search** as a corrective fallback: \"Since retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches \u2026 are integrated as a strategic extension of RAG\" when the retrieval evaluator judges all retrieved documents as irrelevant.\n\nIn summary, the survey paper treats retrieval sources as a taxonomy spanning unstructured text, semi-structured documents, and structured knowledge graphs, while CRAG focuses on a single static document corpus and augments it with open web search as a corrective mechanism. CRAG does not explicitly discuss knowledge graphs or semi-structured data as retrieval sources, whereas the survey does not describe a corrective web-search fallback.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the distinction between unstructured text and structured knowledge graphs, but it fails to mention the specific category of papers using hierarchical representations (e.g., 2401.18059, 2404.16130) and instead focuses on a specific paper (CRAG) not explicitly listed in the reference's third category, thus missing part of the reference's classification.\"\n}",
+  "usage": {
+    "eval_count": 106,
+    "prompt_eval_count": 615,
+    "total_duration": 1730764904
+  }
+}

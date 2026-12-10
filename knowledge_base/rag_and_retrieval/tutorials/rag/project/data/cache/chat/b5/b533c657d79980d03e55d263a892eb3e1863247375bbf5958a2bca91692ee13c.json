@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: The information available does not contain any details about Perplexity AI's proprietary algorithms or internal data pipelines for ranking search results. None of the referenced materials discuss Perplexity AI as a commercial product or describe its specific ranking mechanisms.\n\nWhat the available materials do describe are open or semi-open RAG-related approaches:\n\n- **CRAG (Corrective Retrieval Augmented Generation)** integrates large-scale web searches as a strategic extension of retrieval-augmented generation. It rewrites user inputs into keyword-based queries (using ChatGPT to mimic typical search engine usage), then leverages a public commercial web search API to generate URL links. It prefers authoritative sources such as Wikipedia to mitigate bias and unreliable information, and applies a knowledge refinement method to extract relevant external knowledge. Its retrieval evaluator is a lightweight T5-based model that was shown to outperform ChatGPT in assessing document retrieval quality on the PopQA dataset.\n\n- **The RAG engineering paper** discusses fundamental challenges such as hallucinations in LLM-based question-answering systems and references OpenAI's OpenEvals technique for automated evaluation, noting that automated evaluation can be more pessimistic than human raters in domain-specific settings.\n\nHowever, no information is provided that would allow a comparison between Perplexity AI's internal, proprietary ranking systems and these described methods. Any answer about Perplexity AI's specific algorithms, data pipelines, or how they differ from the approaches above would require information beyond what is available here.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the provided documents do not contain information about Perplexity AI's proprietary algorithms or data pipelines. It explicitly states that the question is not answerable from the documents and avoids hallucinating specific details, instead summarizing what the documents *do* contain (CRAG and RAG engineering) to show the lack of relevant information.\"\n}",
+  "usage": {
+    "eval_count": 89,
+    "prompt_eval_count": 410,
+    "total_duration": 1445150694
+  }
+}

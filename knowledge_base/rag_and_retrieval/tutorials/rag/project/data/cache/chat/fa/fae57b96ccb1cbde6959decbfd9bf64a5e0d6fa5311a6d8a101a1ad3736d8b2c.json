@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] In summary, our contributions in this paper are three-fold: 1) This paper studies the scenarios where the retriever returns inaccurate results and, to the best of our knowledge, makes the first attempt to design corrective strategies for RAG to improve its robustness. 2) A plug-and-play method named CRAG is proposed to improve the ability of automatic self-correction and efficient utilization of retrieved documents. 3) Experimental results extensively demonstrate CRAG's adaptability to RAG-based approaches and its generalizability across short- and long-form generation tasks.\n\n[1] In canonical RAG approaches, the retrieval process returns a set number of records that are semantically similar to the query and the generated answer uses only the information in those retrieved records. A common approach to conventional RAG is to use text embeddings, retrieving records closest to the query in vector space where closeness corresponds to semantic similarity (Gao et al., 2023). While some RAG approaches may use alternative retrieval mechanisms, we collectively refer to the family of conventional approaches as _vector RAG_ . GraphRAG contrasts with vector RAG in its ability to answer queries that require global sensemaking over the entire data corpus.\n2\n<!-- page 3 -->\n\n[2] Compared with recent studies (Schick et al., 2023; Luo et al., 2023; Asai et al., 2024) that are the most relevant to our work, a main difference should be highlighted. These approaches target on exploiting retrieval as a useful tool to augment generation or whether retrieval is necessary, while this study particularly studies the scenarios where the retriever returns inaccurate results. To the best of our knowledge, this paper makes the first attempt to explore and design corrective strategies for RAG to improve its robustness of generation.\n\n[3] ## V. AUGMENTATION PROCESS IN RAG\nIn the domain of RAG, the standard practice often involves a singular (once) retrieval step followed by generation, which can lead to inefficiencies and sometimes is typically insufficient for complex problems demanding multi-step reasoning, as it provides a limited scope of information [105]. Many studies have optimized the retrieval process in response to this issue, and we have summarised them in Figure 5.\n\n[4] Fig. 5. In addition to the most common once retrieval, RAG also includes three types of retrieval augmentation processes. (left) Iterative retrieval involves alternating between retrieval and generation, allowing for richer and more targeted context from the knowledge base at each step. (Middle) Recursive retrieval involves gradually refining the user query and breaking down the problem into sub-problems, then continuously solving complex problems through retrieval and generation. (Right) Adaptive retrieval focuses on enabling the RAG system to autonomously determine whether external knowledge retrieval is necessary and when to stop retrieval and generation, often utilizing LLM-generated special tokens for control.\n\nClaims:\n- The survey/overview paper (source id=\"3\") discusses three types of retrieval augmentation processes.\n- The survey/overview paper (source id=\"3\") summarizes iterative retrieval.\n- Iterative retrieval involves alternating between retrieval and generation.\n- The survey/overview paper (source id=\"3\") summarizes recursive retrieval.\n- Recursive retrieval involves refining the query.\n- Recursive retrieval involves decomposing problems into sub-problems.\n- The survey/overview paper (source id=\"3\") summarizes adaptive retrieval.\n- Adaptive retrieval involves autonomously determining whether and when to retrieve.\n- The survey/overview paper (source id=\"3\") summarizes existing approaches rather than proposing a single new method.\n- The GraphRAG paper (source id=\"2\") contrasts its retrieval approach with conventional vector RAG.\n- Conventional vector RAG uses embedding-based, similarity-driven retrieval.\n- The GraphRAG paper (source id=\"2\") positions GraphRAG as enabling global sensemaking over the entire data corpus.\n- The GraphRAG paper (source id=\"2\") describes its retrieval mechanism as fundamentally different from conventional vector RAG.\n- The CRAG paper (source id=\"1\") does not propose a method to improve the retrieval step itself.\n- The CRAG paper (source id=\"1\") targets the scenario where the retriever returns inaccurate results.\n- The CRAG paper (source id=\"1\") designs corrective strategies applied after retrieval.\n- The CRAG paper (source id=\"1\") aims to improve generation robustness.\n- The CRAG paper (source id=\"1\") treats the retrieval output as given.\n- The CRAG paper (source id=\"1\") focuses on handling or correcting bad retrieval results during generation.\n- The CRAG paper (source id=\"1\") does not focus on improving the retrieval mechanism.\n- The retrieval-augmentation survey (source id=\"3\") targets the retrieval process for improvement.\n- The GraphRAG paper (source id=\"2\") targets the retrieval process for improvement.\n- The CRAG paper (source id=\"1\") is a post-retrieval correction approach.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The survey/overview paper (source id=\\\"3\\\") discusses three types of retrieval augmentation processes.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey/overview paper (source id=\\\"3\\\") summarizes iterative retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Iterative retrieval involves alternating between retrieval and generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey/overview paper (source id=\\\"3\\\") summarizes recursive retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval involves refining the query.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval involves decomposing problems into sub-problems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey/overview paper (source id=\\\"3\\\") summarizes adaptive retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Adaptive retrieval involves autonomously determining whether and when to retrieve.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey/overview paper (source id=\\\"3\\\") summarizes existing approaches rather than proposing a single new method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG paper (source id=\\\"2\\\") contrasts its retrieval approach with conventional vector RAG.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Conventional vector RAG uses embedding-based, similarity-driven retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG paper (source id=\\\"2\\\") positions GraphRAG as enabling global sensemaking over the entire data corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG paper (source id=\\\"2\\\") describes its retrieval mechanism as fundamentally different from conventional vector RAG.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The CRAG paper (source id=\\\"1\\\") does not propose a method to improve the retrieval step itself.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The CRAG paper (source id=\\\"1\\\") targets the scenario where the retriever returns inaccurate results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The CRAG paper (source id=\\\"1\\\") designs corrective strategies applied after retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The CRAG paper (source id=\\\"1\\\") aims to improve generation robustness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The CRAG paper (source id=\\\"1\\\") treats the retrieval output as given.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The CRAG paper (source id=\\\"1\\\") focuses on handling or correcting bad retrieval results during generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The CRAG paper (source id=\\\"1\\\") does not focus on improving the retrieval mechanism.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The retrieval-augmentation survey (source id=\\\"3\\\") targets the retrieval process for improvement.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The GraphRAG paper (source id=\\\"2\\\") targets the retrieval process for improvement.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The CRAG paper (source id=\\\"1\\\") is a post-retrieval correction approach.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 828,
+    "prompt_eval_count": 1089,
+    "total_duration": 6276842518
+  }
+}

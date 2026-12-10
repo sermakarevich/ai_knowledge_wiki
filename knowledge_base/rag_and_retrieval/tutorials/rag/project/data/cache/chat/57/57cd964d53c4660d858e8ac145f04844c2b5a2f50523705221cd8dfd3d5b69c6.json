@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: The provided context does not contain any information about Perplexity AI's specific proprietary algorithms or internal data pipelines for ranking search results. The sources focus on general RAG paradigms\u2014such as GraphRAG combining knowledge graph generation with query-focused summarization [1], the RAG vs. fine-tuning comparison [2], modular RAG architectures [2], and practical failure points in RAG implementation (e.g., calibrating chunk size, embedding strategy, retrieval strategy, and consolidation) [3]. None of these sources name or describe Perplexity AI or its commercial ranking pipeline.\n\nAs for the second part of your question\u2014how a commercial system like Perplexity AI might differ from the open-source methods outlined in these papers\u2014the context does offer some general contrast points:\n\n- The papers describe RAG as a pipeline of discrete, configurable components (chunking, embedding, retrieval, consolidation, prompting) that require continuous calibration [3]. GraphRAG, for example, builds an entity-based knowledge graph and uses community-level summaries to answer global queries at reduced token cost [1].\n- Modular RAG, as described in the literature, emphasizes adaptability by adding search modules, fine-tuning retrievers, and rearranging pipeline stages [2].\n- These are all described as open or research-oriented architectures where each step is inspectable and reproducible.\n\nBy contrast, a commercial product's ranking pipeline would typically be a proprietary, end-to-end system whose specific weighting, ranking signals, model choices, and data sources are not publicly documented. However, I cannot confirm or describe the actual internal details of Perplexity AI, as that information is not in the provided sources and is not something I can verify from public documentation.\n\n**In short:** The provided papers cover open, research-level RAG methods and their implementation challenges, but they do not describe Perplexity AI's proprietary ranking algorithms or data pipelines. If you need that level of detail, the best source would be Perplexity AI's own technical documentation or public engineering blog posts, rather than the academic/research material supplied here.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the provided context does not contain information about Perplexity AI's proprietary algorithms. It explicitly states that the question is not answerable from the documents and avoids hallucinating specific details, instead offering general contrasts based on the available text while clearly distinguishing them from the specific commercial product in question.\"\n}",
+  "usage": {
+    "eval_count": 81,
+    "prompt_eval_count": 538,
+    "total_duration": 1471069288
+  }
+}

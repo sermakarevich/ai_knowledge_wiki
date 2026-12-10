@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **D Example Answer Comparison**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **D Example Answer Comparison**\n\nTable 5: Example question, answers, and LLM-generated assessments for the News article dataset. \n\n|**Question**|**Whichpublic figures are repeatedly mentioned across various entertainment articles?**|\n|---|---|\n|**Graph**<br>**RAG**|The entertainment industry is vast and diverse, encompassing film, television, music, sports, and<br>digital media. Certain public figures stand out due to their significant contributions and influence<br>across these sectors. The following summary highlights key individuals who are repeatedly<br>mentioned in various entertainment articles, reflecting their impact and presence within the industry.<br>**Actors and Directors**[...] **Public Figures in Controversy**[...] **Musicians and Executives**[...]<br>**Athletes and Coaches**[...] **Influencers and Entrepreneurs**[...]<br>The repeated mention of these figures in entertainment articles signifies their ongoing relevance and<br>the public\u2019s interest in their work. Their influence spans across various aspects of entertainment, from<br>shaping cultural narratives in film and television to driving trends in music and digital media. These<br>individuals not only contribute to their respective fields but also influence the broader cultural<br>landscape, often becoming central figures in social discussions and public discourse.|\n|**Na\u00a8\u0131ve**<br>**RAG**|Public figures who are repeatedly mentioned across various entertainment articles include Taylor<br>Swift, Travis Kelce, Britney Spears, and Justin Timberlake. These individuals have been highlighted<br>for various reasons, ranging from their professional achievements to their personal lives.<br>**Taylor Swift**[...] **Travis Kelce**[...] **Britney Spears**[...] **Justin Timberlake**[...]<br>These figures are frequently covered due to their high-profile status and the public\u2019s interest in their<br>careers and personal lives. Their activities, whether in music, sports, or personal relationships, have<br>significant cultural and economic impacts, as evidenced by the media coverage and public reactions.|\n|**LLM**<br>**Decision**|**Comprehensiveness: Winner=1 (Graph RAG)**. Answer 1 is better because it provides a more<br>comprehensive and detailed list of public figures from a wider range of entertainment sectors,<br>including film, television, music, sports, gaming, and digital media. It also includes examples of their<br>contributions and the impact they\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents a comparative evaluation of GraphRAG and Na\u00efve RAG on a news article dataset, specifically addressing a global question about repeatedly mentioned public figures. It demonstrates that GraphRAG provides a more comprehensive and sector-diverse answer by leveraging its entity knowledge graph and community summaries, whereas Na\u00efve RAG yields a narrower list of specific individuals.",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 890,
+    "total_duration": 1504089031
+  }
+}

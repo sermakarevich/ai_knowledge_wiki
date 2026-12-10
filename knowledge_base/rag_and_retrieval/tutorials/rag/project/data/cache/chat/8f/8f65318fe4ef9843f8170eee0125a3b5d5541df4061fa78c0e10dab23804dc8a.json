@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS\n F-1 scores are at least 1.8% points higher than DPR and at least 5.3% points higher than BM25. \n\n|**Retriever**|**GPT-3 F-1 Match**|**GPT-4 F-1 Match**|**UnifiedQA F-1 Match**|\n|---|---|---|---|\n|Title + Abstract|25.2|22.2|17.5|\n|BM25|46.6|50.2|26.4|\n|DPR|51.3|53.0|32.1|\n|**RAPTOR**|**53.1**|**55.7**|**36.6**|\n\n\n\n**Comparison to State-of-the-art Systems** Building upon our controlled comparisons, we examine RAPTOR\u2019s performance relative to other state-of-the-art models. As shown in Table 5, RAPTOR with GPT-4 sets a new benchmark on QASPER, with a 55.7% F-1 score, surpassing the CoLT5 XL\u2019s score of 53.9%. \n\nTable 4: Comparison of accuracies on the QuALITY dev dataset for two different language models (GPT-3, UnifiedQA 3B) using various retrieval methods. RAPTOR outperforms the baselines of BM25 and DPR by at least 2.0% in accuracy. \n\n|**Model**|**GPT-3 Acc.**|**UnifiedQA Acc.**|\n|---|---|---|\n|BM25|57.3|49.9|\n|DPR|60.4|53.9|\n|**RAPTOR**|**62.4**|**56.6**|\n\n\n\nIn the QuALITY dataset, as shown in Table 7, RAPTOR paired with GPT-4 sets a new stateof-the-art with an accuracy of 82.6%, surpassing the previous best result of 62.3%. In particular, it outperforms CoLISA by 21.5% on QuALITY-HARD, which represents questions that humans took unusually long to correctly answer, requiring rereading parts of the text, difficult reasoning, or both. \n\nTable 5: Results on F-1 Match scores of various models on the QASPER dataset. \n\n|**Model**|**F-1 Match**|\n|---|---|\n|Long\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents the experimental results demonstrating that RAPTOR outperforms traditional retrieval methods like BM25 and DPR across multiple benchmarks. The data highlights RAPTOR's superior performance when paired with large language models such as GPT-4, particularly on complex question-answering tasks like QuALITY and QASPER.",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 878,
+    "total_duration": 1507025675
+  }
+}

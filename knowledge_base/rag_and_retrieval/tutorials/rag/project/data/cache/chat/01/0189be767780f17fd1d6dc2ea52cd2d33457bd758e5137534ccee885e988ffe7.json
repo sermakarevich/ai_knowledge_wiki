@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [dpr]  fine-tuning? To test the cross-dataset generalization, we train DPR on Natural Questions only and test it directly on the smaller WebQuestions and CuratedTREC datasets. We find that DPR generalizes well, with 3-5 points loss from the best performing fine-tuned model in top-20 retrieval accuracy (69.9/86.3 vs. 75.0/89.1 for WebQuestions and TREC, respectively), while still greatly outperforming the BM25 baseline (55.0/70.9). \n\n\n\n<!-- page 7 -->\n### **5.3 Qualitative Analysis** \n\nAlthough DPR performs better than BM25 in general, passages retrieved by these two methods differ qualitatively. Term-matching methods like BM25 are sensitive to highly selective\n\n[1] [dpr] > (1 _\u2264 i \u2264 k_ ) be a BERT (base, uncased in our experiments) representation for the _i_ -th passage, where _L_ is the maximum length of the passage and _h_ the hidden dimension. The probabilities of a token being the starting/ending positions of an answer span and a passage being selected are defined as: \n\n\n\n\n\nwhere **P**<sup>**\u02c6**</sup> = [ **P**<sup>[CLS]</sup> 1 _, . . . ,_ **P**<sup>[CLS]</sup> _k_ ] _\u2208_ R<sup>_h\u00d7k_</sup> and **w** start _,_ **w** end _,_ **w** selected _\n\n[2] [dpr] -based FAISS index for efficient low-latency retrieving, without reindexing the passages during model updates. Our loss function largely follows ORQA\u2019s approach, which uses log probabilities of positive passages selected from the retriever model, and correct spans and passages selected from the reader model. Since the passage encoder is fixed, we could use larger amount of retrieved passages when calculating the retriever loss. Specifically, we get top 100 passages for each question in a mini-batch and use the method similar to in-batch negative training: all retrieved passages\u2019 vectors participate in the loss calculation for _all_ questions in a batch. Our training batch size is set to 16, which effectively gives 1,600 passages per question to calculate retriever loss. The reader still uses 24 passages per question\n\n[3] [dpr]  Cycling selects and sup-<br>ports the **England** team. Cycling is represented on the Isle<br>of Man by the Isle of Man Cycling Association. Cycling in<br>Northern **Ireland** is organised under Cycling Ulster, part of<br>the all-Ireland governing**body**Cycling**Ireland**. Until 2006,<br>a rival governing**body**existed, . . .|Title: Irish Sea<br>. . . Annual traffic between Great Britain and**Ireland**amounts<br>to over 12 million passengers and of traded goods. **The Irish**<br>**Sea** is connected to the North Atlantic at both its northern<br>and southern ends. To the north, the connection is through<br>the North Channel\n\n[4] [colbertv2]  is the 2s orbital lower in energy than the 2p orbital when the electrons in 2s are usually farther from the nucleus?_ **Q:** _Are there reasons to use colour filters with digital cameras?_ **Q:** _How does the current know how much to flow, before having seen the resistor?_ **Q:** _What is the difference between Fact and Truth?_ **Q:** _hAs a DM, how can I handle my Druid spying on everything with Wild shape as a spider?_ **Q:** _What does 1x1 convolution mean in a neural network?_ \n\nTable 3: Comparison of a random sample of search queries (top) vs. forum queries (bottom). \n\n2021b), we evaluate retrieval quality by computing the\n\nClaims:\n- The papers differ in the specific datasets used for evaluation.\n- The papers differ in the domains used for evaluation.\n- The differences in datasets and domains imply different external knowledge sources.\n- DPR retrieves from open-domain question answering datasets.\n- DPR is evaluated on open-domain question answering datasets.\n- DPR uses the Natural Questions dataset.\n- DPR uses the WebQuestions dataset.\n- DPR uses the CuratedTREC dataset.\n- ColBERTv2 evaluates retrieval quality on the LoTTE dataset.\n- LoTTE stands for Long-Tail, Cross-Domain Retrieval Evaluation.\n- LoTTE includes forum queries.\n- LoTTE includes long-tail search queries.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The papers differ in the specific datasets used for evaluation.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The papers differ in the domains used for evaluation.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The differences in datasets and domains imply different external knowledge sources.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR retrieves from open-domain question answering datasets.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR is evaluated on open-domain question answering datasets.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"DPR uses the Natural Questions dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR uses the WebQuestions dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR uses the CuratedTREC dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 evaluates retrieval quality on the LoTTE dataset.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"LoTTE stands for Long-Tail, Cross-Domain Retrieval Evaluation.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"LoTTE includes forum queries.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"LoTTE includes long-tail search queries.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 356,
+    "prompt_eval_count": 1050,
+    "total_duration": 3148800863
+  }
+}

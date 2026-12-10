@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **C Randomizing Distractor Order in Multi-Document QA**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **C Randomizing Distractor Order in Multi-Document QA**\n\nOur prompt instructs the language model to use the provided search results to answer the question. There may be a prior in the pre-training or instruction fine-tuning data to treat search results as sorted by decreasing relevance (i.e., the documents near the beginning of the input context are more likely to be useful than those at the end). To validate that our conclusions are not simply a byproduct of this bias, we run experiments with the modified instruction \u201cWrite a high-quality answer for the given question using only the provided search results (some of which might be irrelevant). The search results are ordered randomly.\u201d In addition, we randomly shuffle the _k \u2212_ 1 distractor documents. \n\n\n\n<!-- page 15 -->\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents<br>(~4K tokens, random distractors)<br>80<br>75<br>70<br>65<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>claude-1.3 gpt-3.5-turbo-16k-0613<br>claude-1.3-100k mpt-30b-instruct<br>gpt-3.5-turbo-0613 longchat-13b-16k<br>Accuracy<br><!-- End of picture text -->\n\nFigure 13: Language model performance on multidocument QA when using random distractors, rather than retrieved distractors. \n\nFigure 14 presents the results of this experiment. We continue to see a U-shaped performance curve, with performance degrading when language models must use information in the middle of their input contexts. Comparing the results in \u00a72.3 with those when randomizing the distractor order and mentioning such in the prompt, we see that randomization slightly decreases performance when the relevant information is at the very beginning of the context, and slightly increases performance when using information in the middle and end of the context. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper investigates how language models utilize long input contexts, finding that performance degrades significantly when relevant information is located in the middle of the context. This section details an experiment designed to rule out the possibility that this \"lost in the middle\" effect is merely a byproduct of models expecting search results to be sorted by relevance.",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 744,
+    "total_duration": 1495914236
+  }
+}

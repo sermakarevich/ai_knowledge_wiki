@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [raptor] within NLP papers, so it is unsurprising that RAPTOR\u2019s higher-level summary nodes would allow it to outperform methods that can only extract the top- k most similar raw chunks of text, which may not contain the correct response in isolation.\n\nTable 1: NarrativeQA Performance With + Without RAPTOR: Performance comparison of various retrieval methods (SBERT, BM25, DPR) with and without RAPTOR on the NarrativeQA dataset, using UnifiedQA-3B as the language model. RAPTOR outperforms baselines of each respective retrieval method.\n\n|Model|ROUGE|BLEU-1|BLEU-4|METEOR|\n|---|---|---|---|---|\n|SBERT with RAPTOR|30.87%|23.50%|6.42%|19.20%|\n|SBERT without RAPTOR|29.26%|22.56%|5.95%|18.15%|\n|BM25 with RAPTOR|27.93%|21.17%|5.70%|17.03%|\n|BM25 without RAPTOR|23.52%|17.73%|4.65%|13.98%|\n|DPR with RAPTOR|30.94%|23.51%|6.45%|19.05%|\n|DPR without RAPTOR|29.56%|22.84%|6.12%|18.44%|\n\nLikewise, in the QuALITY dataset as shown in Table 4, RAPTOR achieves an accuracy of 62.4%, which is a 2% and 5.1% improvement over DPR and BM25. Similar trends are observed when UnifiedQA is employed, with RAPTOR outperforming DPR and BM25 by 2.7% and 6.7%, respectively.\n\nFinally, in the NarrativeQA dataset, as presented in Table 6, RAPTOR excels across multiple metrics. For \n\n[1] [colbertv2] (Yang et al., 2018a) toolkit. We observe that ColBERTv2 outperforms BM25, vanilla ColBERT, and SPLADEv2 across the three query sets, with improvements of up to 4.6 points over SPLADEv2.\n\nLoTTE. Next, we analyze performance on the LoTTE test benchmark, which focuses on natural queries over long-tail topics and exhibits a different annotation pattern to the datasets in the previous OOD evaluations. In particular, LoTTE uses automatic Google rankings (for the \u201csearch\u201d queries) and organic StackExchange question\u2013answer pairs (for \u201cforum\u201d queries), complimenting the poolingbased annotation of datasets like TREC-COVID (in BEIR) and the answer overlap metrics of Open-QA retrieval. We report Success@5 for each corpus on both search queries and forum queries.\n\nOverall, we see that ANCE and vanilla ColBERT outperform BM25 on all topics, and that the three methods using distillation are generally the strongest. Similar to the Wikipedia-OpenQA results, we find that ColBERTv2 outperforms the baselines across all topics for both \n\n[2] [colbertv2] outside its training domain with a competitive space footprint with typical singlevector models.\n\nWhen trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever. In addition to in-domain quality, we seek a retriever that generalizes \u201czeroshot\u201d to domain-specific corpora and long-tail topics, ones that are often under-represented in large public training sets. To this end, we evaluate ColBERTv2 on a wide array of out-of-domain benchmarks. These include three Wikipedia Open-QA retrieval tests and 13 diverse retrieval and semanticsimilarity tasks from BEIR (Thakur et al., 2021). In addition, we introduce a new benchmark, dubbed LoTTE , for Long-Tail Topic-stratified Evaluation for IR that features 12 domain-specific search tests, spanning StackExchange communities and using queries from GooAQ (Khashabi et al., 2021). LoTTE focuses on relatively long-tail topics in its passages, unlike the Open-QA tests and many of the BEIR tasks, and evaluates models on their capacity to answer \n\n[3] [colbertv2] vs. forum queries (bottom).\n\n2021b), we evaluate retrieval quality by computing the success@5 (S@5) metric. Specifically, we award a point to the system for each query where it finds an accepted or upvoted (score \u2265 1) answer from the target page in the top-5 hits.\n\nAppendix D reports on the breakdown of constituent communities per topic, the construction procedure of LoTTE as well as licensing considerations, and relevant statistics. Figures 5 and 6 quantitatively compare the search and forum queries.\n\n5 Evaluation\n\nWe now evaluate ColBERTv2 on passage retrieval tasks, testing its quality within the training domain (\u00a75.1) as well as outside the training domain in zero-shot settings (\u00a75.2). Unless otherwise stated, we compress ColBERTv2 embeddings to b = 2 bits per dimension in our evaluation.\n\n5.1 In-Domain Retrieval Quality\n\nSimilar to related work, we train for IR tasks on MS MARCO Passage Ranking (Nguyen et al., 2016). Within the training domain, our development-set results are \n\n[4] [colbertv2] dissimilar annotation biases: for instance, TREC-COVID (in BEIR) annotates the pool of documents retrieved by the systems submitted at the time of the competition, LoTTE uses automatic Google rankings (for \u201csearch\u201d queries) and StackExchange question\u2013answer pairs (for \u201cforum\u201d queries), and the Open-QA tests rely on passageanswer overlap for factoid questions. ColBERTv2 performed well in all of these settings. We discuss other issues pertinent to LoTTE in Appendix \u00a7D.\n\nWe have compared with a wide range of strong baselines\u2014including sparse retrieval and singlevector models\u2014and found reliable patterns across tests. However, we caution that empirical trends can change as innovations are introduced to each of these families of models and that it can be difficult to ensure exact apple-to-apple comparisons across families of models, since each of them calls for different sophisticated tuning strategies. We thus primarily used results and models from the rich recent literature on these problems, with models like RocketQAv2 \n\nClaims:\n- The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\n- The ColBERTv2 paper evaluates ColBERTv2 on 13 diverse retrieval and semantic-similarity tasks from BEIR.\n- The ColBERTv2 paper describes the BEIR evaluation as part of its out-of-domain (zero-shot) evaluation.\n- The ColBERTv2 paper notes that BEIR datasets like TREC-COVID use pooling-based annotation.\n- The pooling-based annotation in BEIR datasets involves documents retrieved by systems submitted at the time of the competition.\n- The provided RAPTOR excerpts do not mention the BEIR benchmark.\n- The provided RAPTOR excerpts focus on evaluations using the NarrativeQA dataset.\n- The provided RAPTOR excerpts focus on evaluations using the QuALITY dataset.\n- The provided RAPTOR excerpts focus on evaluations using the UnifiedQA dataset.\n- The ColBERTv2 paper includes BEIR in its evaluation suite.\n- The provided RAPTOR excerpts do not report results on BEIR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper evaluates ColBERTv2 on 13 diverse retrieval and semantic-similarity tasks from BEIR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper describes the BEIR evaluation as part of its out-of-domain (zero-shot) evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper notes that BEIR datasets like TREC-COVID use pooling-based annotation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The pooling-based annotation in BEIR datasets involves documents retrieved by systems submitted at the time of the competition.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided RAPTOR excerpts do not mention the BEIR benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided RAPTOR excerpts focus on evaluations using the NarrativeQA dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided RAPTOR excerpts focus on evaluations using the QuALITY dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided RAPTOR excerpts focus on evaluations using the UnifiedQA dataset.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper includes BEIR in its evaluation suite.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided RAPTOR excerpts do not report results on BEIR.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 410,
+    "prompt_eval_count": 1698,
+    "total_duration": 3717044384
+  }
+}

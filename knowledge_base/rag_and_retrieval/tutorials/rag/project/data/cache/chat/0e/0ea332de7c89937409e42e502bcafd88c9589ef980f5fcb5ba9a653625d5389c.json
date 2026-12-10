@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n (\u00a73.4) and searching by probing the nearest 1, 2, or 4 centroids to each query vector (\u00a73.5). When probing probe centroids per vector, we score either probe _\u00d7_ 2<sup>12</sup> or probe _\u00d7_ 2<sup>14</sup> candidates per query.<sup>8</sup> \n\nTo begin with, we notice that the quality reported on the _x_ -axis varies only within a relatively narrow range. For instance, the axis ranges from 38.50 through 39.75 for MS MARCO, and all but two of the cheapest settings score above 39.00. Similarly, the _y_ -axis varies between approximately 50 milliseconds per query up to \n\n[excerpt 2]\n 2<sup>14</sup> candidates per query.<sup>8</sup> \n\nTo begin with, we notice that the quality reported on the _x_ -axis varies only within a relatively narrow range. For instance, the axis ranges from 38.50 through 39.75 for MS MARCO, and all but two of the cheapest settings score above 39.00. Similarly, the _y_ -axis varies between approximately 50 milliseconds per query up to 250 milliseconds (mostly under 150 milliseconds) using our relatively simple Python-based implementation. \n\nDigging deeper, we see that the best quality in these metrics can be achieved or approached closely with around 100 milliseconds of latency across all three datasets, despite their various sizes and characteristics, and that 2\n\n[excerpt 3]\n be used via gradient accumulation. Using this infrastructure, computing the distillation scores takes under a day, training a 64-way model on MS MARCO for 400,000 steps takes around five days, and indexing takes approximately two hours. We very roughly estimate an upper bound total of 20 GPU-months for all experimentation, development, and evaluation performed for this work over a period of several months. \n\nLike ColBERT, our encoder is a bert-base-uncased model that is shared between the query and passage encoders and which has 110M parameters. We retain the default vector dimension suggested by Khattab and Zaharia (2020) and used in subsequent work, namely, _d_ =128. For the experiments reported in this paper, we train on MS MARCO\n\n[excerpt 4]\n (2020) and used in subsequent work, namely, _d_ =128. For the experiments reported in this paper, we train on MS MARCO training set. We use simple defaults with limited manual exploration on the official development set for the learning rate (10<sup>_\u2212_5</sup> ), batch size (32 examples), and warm up (for 20,000 steps) with linear decay. \n\nHyperparameters corresponding to retrieval are explored in \u00a7C. We default to probe = 2, but use probe = 4 on the largest datasets, namely, MS MARCO and Wikipedia. By default we set candidates = probe _\u2217_ 2<sup>12</sup> , but for Wikipedia we set candidates = probe _\u2217_ 2<\n\n[excerpt 5]\n candidates = probe _\u2217_ 2<sup>12</sup> , but for Wikipedia we set candidates = probe _\u2217_ 2<sup>13</sup> and for MS MARCO we set candidates = probe _\u2217_ 2<sup>14</sup> . We leave extensive tuning of hyperparameters to future work. \n\nWe train on MS MARCO using 64-way tuples for distillation, sampling them from the top-500 retrieved passages per query. The training set of MS MARCO contains approximately 800k queries, though only about 500k have associated labels. We apply distillation using all 800k queries, where each training example contains exactly one \u201cpositive\u201d, defined as a passage labeled as positive or the top-ranked passage by the",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Using a shared 110M parameter bert-base-uncased encoder with a vector dimension of 128, the system is trained on the MS MARCO dataset (approx. 800k queries) using 64-way distillation tuples sampled from top-500 passages, with hyperparameters including a learning rate of 10\u207b\u2075, batch size of 32, and 20,000 warm-up steps. Retrieval defaults to probing 2 centroids (4 for MS MARCO and Wikipedia) and scoring probe \u00d7 2\u00b9\u00b2 candidates, though MS MARCO uses probe \u00d7 2\u00b9\u2074 and Wikipedia uses probe \u00d7 2\u00b9\u00b3. Experiments show quality scores ranging from 38.50 to 39.75 on MS MARCO with latencies between 50 and 250 milliseconds, achieving near-best quality at around 100 milliseconds. The total computational cost is estimated at an upper bound of 20 GPU-months, with distillation scoring taking under a day, 400,000 training steps taking five days, and indexing taking two hours.",
+  "usage": {
+    "eval_count": 244,
+    "prompt_eval_count": 932,
+    "total_duration": 24216820080
+  }
+}

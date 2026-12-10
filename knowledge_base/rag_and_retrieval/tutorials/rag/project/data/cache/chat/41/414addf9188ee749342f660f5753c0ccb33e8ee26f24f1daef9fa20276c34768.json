@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself:\n\n*   **ColBERTv2**: This paper proposes a retriever that advances the quality and space efficiency of multi-vector representations. It introduces a residual representation using cluster centroids to reduce the footprint of multi-vector systems and explores improved supervision for multi-vector retrieval via distillation from a cross-encoder system [colbertv2 \u00a75.3, \u00a76].\n*   **RAG Survey**: This survey details methods for improving retrieval, including **Query Transformation** (such as Query Rewrite, HyDE, and Step-back Prompting) and **Fine-tuning Embedding Models** (using techniques like LSR, PROMPTAGATOR, LLM-Embedder, and REPLUG to align retrievers with generators or enhance domain-specific retrieval) [rag_survey \u00a7C. Query Optimization, \u00a72) Fine-tuning Embedding Model].\n*   **CRAG**: This paper proposes a method to self-correct the results of the retriever. It designs a lightweight retrieval evaluator to assess the quality of retrieved documents and integrates large-scale web searches as a strategic extension to broaden the spectrum of retrieved information when initial retrieval is ambiguous or incorrect [crag \u00a71 Introduction].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 proposes a retriever that advances the quality of multi-vector representations.\",\n    \"ColBERTv2 proposes a retriever that advances the space efficiency of multi-vector representations.\",\n    \"ColBERTv2 introduces a residual representation using cluster centroids.\",\n    \"The residual representation in ColBERTv2 reduces the footprint of multi-vector systems.\",\n    \"ColBERTv2 explores improved supervision for multi-vector retrieval.\",\n    \"ColBERTv2 uses distillation from a cross-encoder system for supervision.\",\n    \"The RAG Survey details methods for improving retrieval.\",\n    \"The RAG Survey includes Query Transformation as a method for improving retrieval.\",\n    \"Query Rewrite is a type of Query Transformation mentioned in the RAG Survey.\",\n    \"HyDE is a type of Query Transformation mentioned in the RAG Survey.\",\n    \"Step-back Prompting is a type of Query Transformation mentioned in the RAG Survey.\",\n    \"The RAG Survey includes Fine-tuning Embedding Models as a method for improving retrieval.\",\n    \"LSR is a technique for fine-tuning embedding models mentioned in the RAG Survey.\",\n    \"PROMPTAGATOR is a technique for fine-tuning embedding models mentioned in the RAG Survey.\",\n    \"LLM-Embedder is a technique for fine-tuning embedding models mentioned in the RAG Survey.\",\n    \"REPLUG is a technique for fine-tuning embedding models mentioned in the RAG Survey.\",\n    \"Fine-tuning embedding models aims to align retrievers with generators.\",\n    \"Fine-tuning embedding models aims to enhance domain-specific retrieval.\",\n    \"CRAG proposes a method to self-correct the results of the retriever.\",\n    \"CRAG designs a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator assesses the quality of retrieved documents.\",\n    \"CRAG integrates large-scale web searches as a strategic extension.\",\n    \"CRAG uses web searches to broaden the spectrum of retrieved information.\",\n    \"CRAG uses web searches when initial retrieval is ambiguous or incorrect.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 444,
+    "prompt_eval_count": 294,
+    "total_duration": 17368331813
+  }
+}

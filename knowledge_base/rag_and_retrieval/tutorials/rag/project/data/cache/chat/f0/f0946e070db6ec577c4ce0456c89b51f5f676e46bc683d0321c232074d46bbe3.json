@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [dpr]  Jason Weston. 2020. Poly-encoders: Architectures and pre-training strategies for fast and accurate multi-sentence scoring. In _International Conference on Learning Representations (ICLR)_ . \n\n- Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering. _ArXiv_ , abs/2007.01282. \n\n- Jeff Johnson, Matthijs Douze, and Herv\u00b4e J\u00b4egou. 2017. Billion-scale similarity search with GPUs. _ArXiv_ , abs/1702.08734. \n\n- Mandar Joshi, Eunsol Choi, Daniel Weld, and Luke Zettlemoyer. 2017. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In _Association for Computational Linguistics (ACL)_ , pages 1601\u20131611. \n\n- Omar Khattab and Matei Zaharia. 2020. ColBERT: Efficient and effective passage search via contextualized late interaction over BERT. In _ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)_ , pages 39\u201348. \n\n- Brian Kulis\n\n[1] [hyde] , USA. Association for Computing Machinery. \n\n- Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. 2021. Towards unsupervised dense information retrieval with contrastive learning. _CoRR_ , abs/2112.09118. \n\n- Jeff Johnson, Matthijs Douze, and Herv\u00e9 J\u00e9gou. 2017. Billion-scale similarity search with gpus. _CoRR_ , abs/1702.08734. \n\n- Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih. 2020. Dense passage retrieval for open-domain question answering. In _Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)_ , pages 6769\u2013 6781, Online. Association for Computational Linguistics. \n\n- Hyunji Lee, Sohee Yang, Hanseok Oh, and Minjoon Seo. 2022. Generative multi-hop retrieval. \n\n- Kenton Lee, Ming\n\n[2] [hyde]  is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder\u2019s dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding. We use this vector to search against the corpus embeddings. The most similar _real_ documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks. \n\nHyDE appears unsupervised. **No** model is trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM. \n\nIn our experiments, we show HyDE using InstructGPT (Ouyang et al., 2022) and Contriever (Izacard et al., 2021) as backbone models significantly outperforms the previous state-of-the-art Contrieveronly zero-shot no-relevance system on 11 queries \n\n\n\n[3] [lost_in_the_middle]  . \n\n- Maor Ivgi, Uri Shaham, and Jonathan Berant. 2023. Efficient long-text understanding with short-text models. _Transactions of the Association for Computational Linguistics_ , 11:284\u2013299. \n\n- Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. 2021. Unsupervised dense information retrieval with contrastive learning. ArXiv:2112.09118. \n\n- Gautier Izacard and Edouard Grave. 2021. Leveraging passage retrieval with generative models \n\n\n\n<!-- page 12 -->\nfor open domain question answering. In _Proc. of EACL_ . \n\n- Nikhil Kandpal, Haikang Deng, Adam Roberts, Eric Wallace, and Colin Raffel. 2022. Large language models struggle to learn long-tail knowledge. ArXiv:2211.08411. \n\n- Urvashi Khandelwal, He He, Peng Qi, and Dan Jurafsky. 2018. Sharp nearby, fuzzy far away: How neural language models use context. In _Proc. of\n\n[4] [colbertv2]  Xin, Chenyan Xiong, Ashwin Srinivasan, Ankita Sharma, Damien Jose, and Paul N Bennett. 2021. Zero-Shot Dense Retrieval with Momentum Adversarial Domain Invariant Representations. _arXiv preprint arXiv:2110.07581_ . \n\n- Lee Xiong, Chenyan Xiong, Ye Li, Kwok-Fung Tang, Jialin Liu, Paul N Bennett, Junaid Ahmed, and Arnold Overwijk. 2020. Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval. In _International Conference on Learning Representations_ . \n\n- Ikuya Yamada, Akari Asai, and Hannaneh Hajishirzi. 2021a. Efficient passage retrieval with hashing for open-domain question answering. In _Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International_ \n\n   - _Joint Conference on Natural Language Processing (Volume 2: Short Papers)_ , pages 979\u2013986, Online. Association for Computational Linguistics. \n\n- Ikuya Yamada, Akari Asai, and Hannaneh Hajishirzi. 2021b.\n\nClaims:\n- The HyDE paper states that a contrastive encoder is used to encode a generated document.\n- In the HyDE paper, the generated document acts like a relevant document.\n- The contrastive encoder encodes the generated document into an embedding vector.\n- The HyDE paper describes the encoder's dense bottleneck as serving a lossy compressor.\n- The HyDE paper states that extra hallucinated details are filtered out from the embedding.\n- The description of the dense bottleneck as a lossy compressor is found in Section 1 (Introduction) of the HyDE paper.\n- The Dense Passage Retrieval paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\n- The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\n- The citation for the 2020 paper is located in the References section of the Dense Passage Retrieval paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The HyDE paper states that a contrastive encoder is used to encode a generated document.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In the HyDE paper, the generated document acts like a relevant document.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder encodes the generated document into an embedding vector.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper describes the encoder's dense bottleneck as serving a lossy compressor.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper states that extra hallucinated details are filtered out from the embedding.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The description of the dense bottleneck as a lossy compressor is found in Section 1 (Introduction) of the HyDE paper.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Dense Passage Retrieval paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The citation for the 2020 paper is located in the References section of the Dense Passage Retrieval paper.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 359,
+    "prompt_eval_count": 1654,
+    "total_duration": 35919844280
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the SELF-RAG (Passage B) context selection strategies in the following ways regarding the use of retrieved evidence:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Evidence:** RAG explicitly states that it does **not** use supervision on retrieved evidence for the FEVER task. The model is trained directly with claim-class pairs, mapping class labels to single output tokens [rag \u00a73.4].\n*   **Marginalization:** For classification, RAG re-generates the claim, classifies using the final hidden state representation, and then **marginalizes across documents** to obtain class probabilities [rag \u00a7E].\n*   **Simplicity:** The approach relies on the retriever (initialized with DPR) and the generator without requiring specialized re-rankers or extractive readers, and it omits \"null document\" mechanisms as they did not improve performance [rag \u00a7F].\n\n**SELF-RAG Approach (Passage B):**\n*   **Explicit Critique Tokens:** SELF-RAG uses specific **reflection/critique tokens** (such as `<ISREL>`, `<ISSUP>`, and `<ISUSE>`) to evaluate the retrieved passages and the generated output. It predicts whether a passage is **Relevant** (`ISREL`) and whether the generated segment is **Supported** by the passage (`ISSUP`) [self_rag \u00a73.3].\n*   **Active Selection and Ranking:** Instead of simply marginalizing, SELF-RAG uses these critique scores to **rank** segment continuations. It performs a segment-level beam search where the score of each segment is updated with a critic score that is a linear weighted sum of the normalized probabilities of these critique tokens [self_rag \u00a73.3].\n*   **",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach does not use supervision on retrieved evidence for the FEVER task.\",\n    \"The RAG model is trained directly with claim-class pairs.\",\n    \"The RAG model maps class labels to single output tokens.\",\n    \"For classification, RAG re-generates the claim.\",\n    \"For classification, RAG classifies using the final hidden state representation.\",\n    \"For classification, RAG marginalizes across documents to obtain class probabilities.\",\n    \"The RAG approach relies on a retriever initialized with DPR.\",\n    \"The RAG approach relies on a generator.\",\n    \"The RAG approach does not require specialized re-rankers.\",\n    \"The RAG approach does not require extractive readers.\",\n    \"The RAG approach omits 'null document' mechanisms.\",\n    \"Omitting 'null document' mechanisms did not improve performance in the RAG approach.\",\n    \"SELF-RAG uses specific reflection/critique tokens to evaluate retrieved passages.\",\n    \"SELF-RAG uses specific reflection/critique tokens to evaluate generated output.\",\n    \"SELF-RAG uses the token <ISREL> to predict whether a passage is Relevant.\",\n    \"SELF-RAG uses the token <ISSUP> to predict whether a generated segment is Supported by the passage.\",\n    \"SELF-RAG uses the token <ISUSE> to evaluate retrieved passages and generated output.\",\n    \"SELF-RAG uses critique scores to rank segment continuations.\",\n    \"SELF-RAG performs a segment-level beam search.\",\n    \"In SELF-RAG, the score of each segment is updated with a critic score.\",\n    \"In SELF-RAG, the critic score is a linear weighted sum of the normalized probabilities of critique tokens.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 381,
+    "prompt_eval_count": 422,
+    "total_duration": 3338317741
+  }
+}

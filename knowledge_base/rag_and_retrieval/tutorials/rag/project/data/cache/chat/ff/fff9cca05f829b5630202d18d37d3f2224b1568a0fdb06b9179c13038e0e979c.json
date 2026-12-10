@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, I cannot answer the part of the question regarding **RAPTOR**, as RAPTOR is not mentioned in the documents.\n\nHowever, regarding the **computational overhead** and **limitations** of CRAG:\n\n*   **Computational Overhead:** The self-correction mechanism in CRAG incurs only \"modest computational overhead\" while significantly enhancing performance, which validates its lightweight nature [crag \u00a75.8 Computational Overhead Analysis].\n*   **Limitation regarding the external evaluator:** CRAG acknowledges that \"fine-tuning an external retrieval evaluator is inevitable.\" The authors state that eliminating this external evaluator and equipping LLMs with better retrieval evaluation capabilities is their future work [crag \u00a76 Conclusion & Limitation].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR is not mentioned in the provided documents.\",\n    \"The self-correction mechanism in CRAG incurs modest computational overhead.\",\n    \"The self-correction mechanism in CRAG significantly enhances performance.\",\n    \"The modest computational overhead of CRAG validates its lightweight nature.\",\n    \"CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable.\",\n    \"The authors of CRAG state that eliminating the external evaluator is their future work.\",\n    \"The authors of CRAG state that equipping LLMs with better retrieval evaluation capabilities is their future work.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 134,
+    "prompt_eval_count": 192,
+    "total_duration": 2392286386
+  }
+}

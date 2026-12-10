@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, a direct, detailed comparison of GraphRAG's versus DPR's initial text-chunk processing is not fully available. Here is what the excerpts do state:\n\n**GraphRAG's approach:**\nGraphRAG \"leverages summaries over large sections of the data source as a form of 'self-memory'\u2026 These summaries are generated in parallel and iteratively aggregated into global summaries\" [graphrag \u00a71 Introduction]. It is explicitly contrasted with \"vector RAG\" (the conventional embedding-based retrieval) in its \"ability to answer queries that require global sensemaking over the entire data corpus\" [graphrag \u00a72.1].\n\n**DPR's mention:**\nIn the provided excerpts, DPR is referenced primarily as a **retrieval source/dataset** for open-domain question-answering tasks (\"the primary retrieval sources are Wikipedia Dump with the current major versions including HotpotQA (1st October, 2017), DPR (20 December, 2018)\") [rag_survey \u00a7A. Retrieval Source]. The excerpts do not describe DPR's specific text-chunking or segmentation methodology in detail.\n\n**General context on standard chunking (relevant to DPR-type systems):**\nThe RAPTOR paper notes that \"the retrieving components of models predominantly rely on standard approaches, i.e., chunking corpora and encoding with BERT-based retrievers,\" and that \"contiguous segmentation might not capture the complete semantic depth of the text\" [raptor \u00a72 Related Work]. This is the general paradigm that dense passage retrieval methods (including DPR) are typically associated with, but the excerpts do not attribute this description specifically to DPR.\n\n**In summary:** The excerpts indicate that GraphRAG processes source documents by generating hierarchical summaries over large sections and aggregating them into global summaries, whereas conventional dense retrieval (the category DPR belongs to) relies on chunking corpora into passages and encoding them with embeddings. However, the provided documents do not contain a detailed, side-by-side description of DPR's specific initial chunking procedure, so a precise methodological contrast cannot be fully drawn from these excerpts alone.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"A direct, detailed comparison of GraphRAG's versus DPR's initial text-chunk processing is not fully available in the provided excerpts.\",\n    \"GraphRAG leverages summaries over large sections of the data source as a form of 'self-memory'.\",\n    \"GraphRAG summaries are generated in parallel.\",\n    \"GraphRAG summaries are iteratively aggregated into global summaries.\",\n    \"GraphRAG is explicitly contrasted with vector RAG.\",\n    \"Vector RAG is described as conventional embedding-based retrieval.\",\n    \"GraphRAG has the ability to answer queries that require global sensemaking over the entire data corpus.\",\n    \"DPR is referenced in the excerpts primarily as a retrieval source or dataset.\",\n    \"DPR is used for open-domain question-answering tasks.\",\n    \"The primary retrieval sources mentioned include Wikipedia Dump, HotpotQA, and DPR.\",\n    \"The excerpts do not describe DPR's specific text-chunking or segmentation methodology in detail.\",\n    \"The RAPTOR paper notes that retrieving components of models predominantly rely on standard approaches.\",\n    \"Standard approaches for retrieval involve chunking corpora and encoding with BERT-based retrievers.\",\n    \"Contiguous segmentation might not capture the complete semantic depth of the text.\",\n    \"Dense passage retrieval methods, including DPR, are typically associated with chunking corpora into passages and encoding them with embeddings.\",\n    \"The excerpts do not attribute the description of standard chunking specifically to DPR.\",\n    \"GraphRAG processes source documents by generating hierarchical summaries over large sections.\",\n    \"GraphRAG aggregates summaries into global summaries.\",\n    \"Conventional dense retrieval relies on chunking corpora into passages.\",\n    \"Conventional dense retrieval encodes passages with embeddings.\",\n    \"The provided documents do not contain a detailed, side-by-side description of DPR's specific initial chunking procedure.\",\n    \"A precise methodological contrast between GraphRAG and DPR cannot be fully drawn from the provided excerpts alone.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 432,
+    "prompt_eval_count": 476,
+    "total_duration": 3809920399
+  }
+}

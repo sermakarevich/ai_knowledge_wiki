@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided information, no specific title for a generated summary is given in the example output. The context only specifies the **format** for the title field within the JSON output structure, where it is defined as `\"title\": <report title>`, and the report structure guidelines state that the title should be the \"community's name that represents its key entities,\" that it \"should be short but specific,\" and that it should \"include representative named entities in the title\" when possible. However, the actual examples provided in the context (such as \"Person X is the owner of Company Y and subject to many allegations of wrongdoing\") are illustrations of data reference formatting, not examples of a complete generated summary with a concrete title.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided information does not give a specific title for a generated summary in the example output.\",\n    \"The context specifies the format for the title field within the JSON output structure.\",\n    \"The title field is defined as \\\"title\\\": <report title>.\",\n    \"Report structure guidelines state that the title should be the community's name that represents its key entities.\",\n    \"Report structure guidelines state that the title should be short but specific.\",\n    \"Report structure guidelines state that the title should include representative named entities when possible.\",\n    \"The examples provided in the context are illustrations of data reference formatting.\",\n    \"The examples provided in the context are not examples of a complete generated summary with a concrete title.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 163,
+    "prompt_eval_count": 184,
+    "total_duration": 9184989236
+  }
+}

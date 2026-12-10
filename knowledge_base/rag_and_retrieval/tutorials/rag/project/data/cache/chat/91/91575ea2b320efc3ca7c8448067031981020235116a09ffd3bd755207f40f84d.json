@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[crag]\nexternal knowledge is needed more than once, and when to retrieve should be concerned. Jiang et al.\n\n[graphrag]\nan external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections.\n\n[crag]\n4 to derive the relevant web knowledge, namely external knowledge. \n\n## **5 Experiments** \n\nWe conducted experiments to extensively\n\n[crag]\nand employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge.\n\n[crag]\nexternal knowledge for Incorrect, and combined knowledge for Ambiguous.\n\nQuestion: How do the papers differ in the kind of external knowledge source they retrieve from?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the papers differ in the specific type of external knowledge source they utilize:\n\n*   **Crag** retrieves from **web knowledge** (specifically mentioned as \"relevant web knowledge\" and \"external knowledge\" derived from web sources) [crag \u00a74] [crag \u00a75].\n*   **GraphRAG** retrieves from **private and/or previously unseen document collections** [graphrag \u00a71].",
+  "usage": {
+    "eval_count": 91,
+    "prompt_eval_count": 208,
+    "total_duration": 1394372537
+  }
+}

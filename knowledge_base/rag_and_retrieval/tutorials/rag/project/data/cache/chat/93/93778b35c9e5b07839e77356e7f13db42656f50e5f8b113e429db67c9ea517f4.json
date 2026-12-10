@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\n\nPassage:\n** We evaluated the standard RAG (Lewis et al., 2020) where an LM generates output given the query prepended with the top retrieved documents using the same retriever as in our system. Here we adopted several public instruction-tuned LLMs, including LLaMA27B, 13B (Touvron et al., 2023b), Alpaca-7B,13B (Dubois et al., 2023), as well as LLaMA2-7B instruction-tuned in Self-RAG (Asai et al., 2024). \n\n**Advanced RAG.** (1) SAIL (Luo et al., 2023) that instruction-tuned an LM on the Alpaca instructiontuning data with top retrieved documents inserted \n\nbefore instructions. (2) Self-RAG (Asai et al., 2024) that tuned the LLaMA2 on the instructiontuning data comtaining several sets of reflection tokens which were labeled by GPT-4 (OpenAI, 2023). (3) Following Asai et al. (2024), we also cited the results of retrieval-augmented baselines trained with private data: Ret-ChatGPT and RetLLaMA-chat, which deploy the same augmentation technique above, as well as perplexity.ai, an InstructGPT-based production search system. \n\n### **5.3 Results** \n\nTable 1 presents the results on four datasets. The model coupling the proposed method with standard RAG is named CRAG and that coupling with SelfRAG is named Self-CRAG. Readers can refer to \n\n\n\n<!-- page 8 -->\nAppendix B.3 for more implementation details of our proposed methods. From these results, we can conclude the following findings: \n\n_First, the proposed method can significantly improve the performance of RAG and Self-RAG._ Specifically, as shown in table 1, CRAG outperformed RAG by margins of 7.0% accuracy on PopQA, 14.9% FactScore on Biography, 36.6% accuracy on PubHealth, and 15.4% accuracy on Arc-Challenge when based on _SelfRAG-LLaMA27b_ , as well as by margins of 4.4% accuracy on PopQA, 2.8% FactScore on Biography, and 10.3% on Arc-Challenge when based on _LLaMA2hf-7b_ . Compared with the current state-of-theart Self-RAG, Self-CRAG outperformed it by margins of 20.0% accuracy on PopQA, 36.9% FactScore on Biography, and 4.0% accuracy on Arc-Challenge when based on _LLaMA2-hf-7b_ , as well as by margins of 6.9% accuracy on PopQA, 5.0% FactScore on Biography, and 2.4% accuracy on PubHealth, when based on _SelfRAG-LLaMA27b_ . These results demonstrated the adaptability of CRAG which is plug-and-play and can be implemented into RAG-based approaches. \n\n_Second, the proposed method demonstrated great generalizability across a variety of generation tasks._ In particular, these benchmarks reported in Table 1 respectively represent different practical scenarios including short-form entity generation (PopQA), long-form generation (Biography), and closed-set tasks (PubHealth, ArcChallenge). These results verified the consistent effectiveness of CRAG. Its versatility across a spectrum of tasks underscores its robust capabilities and generalizability across diverse scenarios. \n\n_Third, the proposed method exhibited greater flexibility in replacing the underlying LLM generator._ It can be seen that CRAG still showed competitive performance when the underlying LLMs was changed from _SelfRAG-LLaMA2-7b_ to\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "(3) Following Asai et al. (2024), we also cited the results of retrieval-augmented baselines trained with private data: Ret-ChatGPT and RetLLaMA-chat, which deploy the same augmentation technique above, as well as perplexity.ai, an InstructGPT-based production search system.",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 957,
+    "total_duration": 1383252487
+  }
+}

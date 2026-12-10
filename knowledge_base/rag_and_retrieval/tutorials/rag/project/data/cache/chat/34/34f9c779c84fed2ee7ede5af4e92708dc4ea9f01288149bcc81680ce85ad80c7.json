@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.\n\nSection: **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **3 Evaluation Strategies**\n\nChunk:\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **3 Evaluation Strategies**\n questions _qi_ based on _as_ ( _q_ ), as follows: \n\n_Generate a question for the given answer. answer_ : [answer] \n\nWe then obtain embeddings for all questions using the text-embedding-ada-002 model, available from the OpenAI API. For each _qi_ , we calculate the similarity sim( _q, qi_ ) with the original question _q_ , as the cosine between the corresponding embeddings. The answer relevance score, AR, for question _q_ is then computed as: \n\n\n\nThis metric evaluates how closely the generated answer aligns with the initial question or instruction. \n\n**Context relevance** The context _c_ ( _q_ ) is considered relevant to the extent that it exclusively contains information that is needed to answer the question. In particular, this metric aims to penalise the \n\n\n\n<!-- page 4 -->\ninclusion of redundant information. To estimate context relevance, given a question _q_ and its context _c_ ( _q_ ), the LLM extracts a subset of sentences, _Sext_ , from _c_ ( _q_ ) that are crucial to answer _q_ , using the following prompt: \n\n_Please extract relevant sentences from the provided context that can potentially help answer the following question. If no relevant sentences are found, or if you believe the question cannot be answered from the given context, return the phrase \"Insufficient Information\". While extracting candidate sentences you\u2019re not allowed to make any changes to sentences from given context._ \n\nThe context relevance score is then computed as: \n\n\n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The Ragas framework introduces a suite of reference-free metrics to evaluate different dimensions of Retrieval Augmented Generation pipelines, including answer relevance and context relevance. This section details the specific computational methods for these metrics, such as using LLMs to generate questions from answers and extract relevant sentences from context passages.",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 683,
+    "total_duration": 1462568304
+  }
+}

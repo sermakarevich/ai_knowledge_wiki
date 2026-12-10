@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**1. RAPTOR (raptor)**\n*   **Recursive Retrieval Structures & Global Summarization:** The paper introduces a novel approach of \"recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up\" to integrate information across lengthy documents [raptor \u00a7ABSTRACT].\n*   **Multi-Step Reasoning & Long Contexts:** It addresses the limitation of existing methods that retrieve only short contiguous chunks, which limits holistic understanding. RAPTOR is designed for \"question-answering tasks that involve complex, multi-step reasoning\" and handles \"thematic questions that require integrating knowledge from multiple parts of a text, such as understanding an entire book\" [raptor \u00a71 INTRODUCTION].\n*   **Performance:** It demonstrates state-of-the-art results on benchmarks like QuALITY, which involves complex reasoning, by improving performance by 20% in absolute accuracy when coupled with GPT-4 [raptor \u00a7ABSTRACT].\n\n**2. RAG Survey (rag_survey)**\n*   **Recursive Retrieval:** The survey defines recursive retrieval as a process that \"involves iteratively refining search queries based on the results obtained from previous searches\" and notes it is used to \"improve the depth and relevance of search results\" [rag_survey \u00a7B. Recursive Retrieval].\n*   **Multi-Document/Hierarchical Structures:** It discusses \"Recursive retrieval and multi-hop retrieval techniques\" utilized together to address specific data scenarios. It describes recursive retrieval as using a \"structured index to process and retrieve data in a hierarchical manner,\" which may include \"summarizing sections of a document or lengthy PDF before performing a retrieval based on this",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a novel approach of recursively embedding, clustering, and summarizing chunks of text.\",\n    \"RAPTOR constructs a tree with differing levels of summarization from the bottom up.\",\n    \"RAPTOR integrates information across lengthy documents.\",\n    \"Existing methods often retrieve only short contiguous chunks.\",\n    \"Retrieving only short contiguous chunks limits holistic understanding.\",\n    \"RAPTOR is designed for question-answering tasks that involve complex, multi-step reasoning.\",\n    \"RAPTOR handles thematic questions that require integrating knowledge from multiple parts of a text.\",\n    \"RAPTOR is capable of understanding an entire book.\",\n    \"RAPTOR demonstrates state-of-the-art results on the QuALITY benchmark.\",\n    \"The QuALITY benchmark involves complex reasoning.\",\n    \"RAPTOR improves performance by 20% in absolute accuracy when coupled with GPT-4.\",\n    \"The RAG Survey defines recursive retrieval as a process involving iteratively refining search queries.\",\n    \"Recursive retrieval refines search queries based on results obtained from previous searches.\",\n    \"Recursive retrieval is used to improve the depth and relevance of search results.\",\n    \"The RAG Survey discusses recursive retrieval and multi-hop retrieval techniques together.\",\n    \"Recursive retrieval uses a structured index to process and retrieve data in a hierarchical manner.\",\n    \"Recursive retrieval may include summarizing sections of a document before performing retrieval.\",\n    \"Recursive retrieval may include summarizing lengthy PDFs before performing retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 320,
+    "prompt_eval_count": 422,
+    "total_duration": 58383686783
+  }
+}

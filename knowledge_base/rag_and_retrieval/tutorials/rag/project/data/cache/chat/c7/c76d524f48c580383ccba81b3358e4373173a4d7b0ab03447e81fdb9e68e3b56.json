@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: # Papers Focusing on Evaluating or Benchmarking RAG Systems\n\nSeveral papers in the corpus address the evaluation and benchmarking of RAG systems, ranging from dedicated evaluation frameworks to papers that embed assessment methodologies within broader contributions.\n\n---\n\n## Dedicated Evaluation/Benchmarking Papers\n\n### 2309.15217 \u2013 *Ragas: Automated Evaluation of Retrieval Augmented Generation*\n\nThis paper is squarely focused on RAG evaluation. It introduces **Ragas**, a framework for **reference-free evaluation** of RAG pipelines that does not require ground-truth human annotations. The framework targets three quality dimensions:\n\n1. **Faithfulness** \u2013 Whether claims in the generated answer are grounded in the retrieved context (critical for avoiding hallucinations).\n2. **Answer Relevance** \u2013 Whether the generated answer actually addresses the posed question.\n3. **Context Relevance** \u2013 Whether the retrieved context is sufficiently focused and contains minimal irrelevant information.\n\n**Methodology:** Ragas measures these aspects fully automatically by prompting an LLM (gpt-3.5-turbo-16k via the OpenAI API) to assess each dimension. The paper also introduces **WikiEval**, a dataset of human judgements used to validate that Ragas's automated predictions align with human assessments.\n\n---\n\n### 2312.10997 \u2013 *Retrieval-Augmented Generation for Large Language Models: A Survey*\n\nThis survey dedicates significant attention to RAG evaluation, including a dedicated chapter on \"Task and Evaluation\" and a subsection on \"Evaluation Benchmarks and Tools.\" Its proposed assessment framework includes:\n\n- **Benchmarks:** RGB, RECALL, and CRUD, which appraise the essential abilities of RAG models.\n- **Automated evaluation tools:** RAGAS, ARES, and TruLens, which employ LLMs to adjudicate quality scores.\n- **Scope:** Quantitative gauging of RAG model performance and systematic methods for evaluating RAG systems across various evaluation aspects.\n\nThe authors describe these components together as a \"robust framework for the systematic evaluation of RAG models.\"\n\n---\n\n### 2401.05856 \u2013 *Seven Failure Points When Engineering a Retrieval Augmented Generation System*\n\nThis paper addresses evaluation from a software-engineering perspective, particularly in its section on \"Testing and Monitoring RAG systems.\" Its proposed methodologies include:\n\n- **Test case generation:** Using LLMs to generate questions from multiple documents (noting that generating realistic, domain-relevant questions remains an open problem).\n- **Quality metrics:** Establishing metrics to assist engineers in making quality tradeoffs, while acknowledging that LLM-based evaluation is expensive, introduces latency concerns, and has performance characteristics that shift with each new model release.\n- **Monitoring and adaptation:** Incorporating ideas from self-adaptive systems to support ongoing monitoring and adaptation of RAG systems.\n\n---\n\n## Papers with Embedded Evaluation Methodologies\n\n### 2005.11401 \u2013 *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*\n\nWhile primarily the foundational work introducing the RAG model, it includes several evaluation methodologies:\n\n- **Generation Diversity Assessment:** Calculating the ratio of distinct n-grams to total n-grams to measure diversity across models.\n- **Retrieval Ablations:** Freezing the retriever during training, and replacing the dense retriever with a fixed BM25 retriever to assess the contribution of differentiable retrieval.\n- **Index Hot-Swapping:** Building an index from an older Wikipedia dump and comparing outputs to a newer index to demonstrate test-time knowledge updating.\n- **Task-Specific Benchmarking:** Evaluating RAG-Token and RAG-Sequence against BART across multiple knowledge-intensive tasks (NQ, TriviaQA, WebQuestions, ComplexWebQuestions, Jeopardy, MS-MARCO, FEVER) using metrics such as Exact Match, F1, BLEU, ROUGE-L, and accuracy.\n\n---\n\n### 2401.15884 \u2013 *Corrective Retrieval Augmented Generation (CRAG)*\n\nThis paper's primary contribution is a corrective method for RAG, but it proposes a **lightweight retrieval evaluator** that assesses the overall quality of retrieved documents for a given query, quantifying a confidence degree that triggers different knowledge retrieval actions (Correct, Incorrect, Ambiguous). In its experimental section, the authors evaluate their system against multiple baselines (Standard RAG, Self-RAG, SAIL, Ret-ChatGPT, RetLLaMA-chat, perplexity.ai) across four datasets, using both open-source instruction-tuned LLMs and proprietary models.\n\n---\n\n### 2404.16130 \u2013 *GraphRAG: Query-Focused Summarization*\n\nThis paper includes a dedicated section on **RAG evaluation criteria**. Its methodology relies on using an LLM to evaluate how well the RAG system answers generated questions, grounded in prior work demonstrating that LLMs serve as competitive evaluators of natural language generation with assessments comparable to human evaluations. This positions LLM-based scoring as a practical and scalable criterion for quantifying RAG output quality.\n\n---\n\n## Papers Without Available Information\n\nFor papers **2004.04906**, **2112.01488**, **2212.10496**, **2307.03172**, **2310.11511**, and **2401.18059**, no information is available to determine whether they focus on RAG evaluation or benchmarking, nor to describe any methodologies they may propose.\n\n---\n\n## Summary\n\nThe corpus contains a clear progression in RAG evaluation methodology: from the foundational task-specific benchmarking in 2005.11401, through dedicated reference-free automated frameworks (Ragas, 2309.15217) and comprehensive survey-level benchmark taxonomies (2312.10997), to engineering-oriented testing and monitoring approaches (2401.05856), and LLM-as-judge evaluation criteria embedded within system designs (2401.15884, 2404.16130). The common thread across the dedicated evaluation papers is the use of LLMs as automated judges to assess faithfulness, relevance, and answer quality without requiring extensive human annotation.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies the primary paper (Ragas) and its specific reference-free methodology, while also accurately contextualizing other relevant papers mentioned in the reference (like the engineering challenges paper) and providing additional valid details from the corpus.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 1630,
+    "total_duration": 1847817247
+  }
+}

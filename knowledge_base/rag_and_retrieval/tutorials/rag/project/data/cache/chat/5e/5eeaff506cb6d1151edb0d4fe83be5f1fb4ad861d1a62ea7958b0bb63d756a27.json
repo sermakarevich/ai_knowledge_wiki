@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag] who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between the top k documents retrieved by RAG and gold evidence annotations. We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\n4.5 Additional Results\n\nGeneration Diversity Section 4.3 shows that RAG models are more factual and specific than BART for Jeopardy question generation. Following recent work on diversity-promoting decoding [33, 59, 39], we also investigate generation diversity by calculating the ratio of distinct ngrams to total ngrams \n\n[1] [rag] from our main results (December 2018). We prepare a list of 82 world leaders who had changed\n\n7\n\n\nTable 4: Human assessments for the Jeopardy Table 5: Ratio of distinct to total tri-grams for Question Generation Task. generation tasks.\n\n||Factuality|Specificity||MSMARCO|Jeopardy QGen|\n|---|---|---|---|---|---|\n|BART betterRAG better|7.1%42.7%|16.8%37.4%|GoldBART|89.6%707%|90.0%324%|\n|Both goodBth|11.7%177%|11.8%69%|RAG-Token|.77.8%|.46.8%|\n|o poor|.|.|RAGS|835%|538%|\n|No majority|20.8%|20.1%|-eq.|.|.|\n\nTable 6: Ablations on the dev set. As FEVER is a classification task, both RAG models are equivalent.\n\n|Model|NQ|TQAExact|WQMatch|CT|JeopaB-1|rdy-QGenQB-1|MSMR-L|arcoB-1|FVR-3Label A|FVR-2ccuracy|\n|---|---|---|---|---|---|---|---|---|---|---|\n|RAG-Token-BM25|29.7|41.5|32.1|33.1|17.5|22.3|55.5|48.4|751|916|\n|RAG-Sequence-BM25|31.8|44.1|36.6|33.8|11.1|19.5|56.5|46.9|.|.|\n|RAG-Token-Frozen|37.8|50.1|37.1|51.1|16.7|21.7|55.9|49.4|729|894|\n|RAG-Sequence-Frozen|41.2|52.1|41.8|52.6|11.8|19.6|56.7|47.3|.|.|\n|RAG-Token|43.5|54.8|46.5|51.9|17.9|22.6|56.2|49.4|745|906|\n|RAG-Sequence|44.0|55.8|44.9|53.4|15.3|21.5|57.2|47.5|.|.|\n\nbetween these dates and use a template \u201cWho is {position}?\u201d (e.g. \u201cWho is the President of Peru?\u201d) to query our NQ RAG model with each index. RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and 2018 leaders). This shows we can update RAG\u2019s world knowledge by simply replacing its non-parametric memory.\n\nEffect of Retrieving more documents Models are \n\n[2] [rag] the TQA-Wiki test set. See Appendix D for further details.\n\nTable 2: Generation and classification Test Scores. MS-MARCO SotA is [4], FEVER-3 is [68] and FEVER-2 is [57] *Uses gold context/evidence. Best model without gold access underlined.\n\n|ClosedBook|ModelT5-11B [52]T5-11B+SSM[52]|NQ34.536.6|TQA- /50.1- /60.5|WQ37.444.7|CT--|Model|JeopB-1|ardy QB-1|MSMR-L|ARCO B-1|FVR3 Label|FVR2Acc.|\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|Open|REALM [20]|40.4|- / -|40.7|46.8|SotA|-|-|*49.8 |49.9|76.8|92.2|\n|Book|DPR [26]|41.5|57.9/ -|41.1|50.6|BART|15.1|19.7|38.2|41.6|64.0|81.1|\n||RAG-Token|44.1|55.2/66.1|45.5|50.0|RAG-Tok.|17.3|22.2|40.1|41.5|725|895|\n||RAG-Seq.|44.5|56.8/68.0|45.2|52.2|RAG-Seq.|14.7|21.4|40.8|44.2|.|.|\n\nto more effective marginalization over documents. Furthermore, RAG can generate correct answers even when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such cases for NQ, where an extractive model would score 0%.\n\n4.2 Abstractive Question Answering\n\nAs shown in Table 2, RAG-Sequence outperforms BART on Open MS-MARCO NLG by 2.6 Bleu points and 2.6 Rouge-L points. RAG approaches state-of-the-art model performance, which is impressive given that (i) those models access gold passages with specific information required to generate the reference answer , (ii) many questions are unanswerable without the gold passages, and (iii) not all questions are answerable from \n\n[3] [dpr] in Table 3. This is due to a better hyper-parameter setting used in these analysis experiments, which is documented in our code release.\n\nC Qualitative Analysis\n\nAlthough DPR performs better than BM25 in general, the retrieved passages of these two retrievers actually differ qualitatively. Methods like BM25 are sensitive to highly selective keywords and phrases, but cannot capture lexical variations or semantic relationships well. In contrast, DPR excels at semantic representation, but might lack sufficient capacity to represent salient phrases which appear rarely. Table 7 illustrates this phenomenon with two examples. In the first example, the top scoring passage from BM25 is irrelevant, even though keywords such as England and Ireland appear multiple times. In comparison, DPR is able to return\n\n||Top-1|Top-5|Top-20|Top-100|\n|---|---|---|---|---|\n|Gold|44.9|66.8|78.1|85.0|\n|Dist. Sup.|43.9|65.3|77.1|84.4|\n\nTable 5: Retrieval accuracy on the development set of Natural Questions, trained on passages that match the gold context (Gold) or the top BM25 passage that contains the answer (Dist. Sup.).\n\n|**Sim \n\n[4] [rag] 7.1% of cases, while RAG was more factual in 42.7% of cases, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model. Evaluators also find RAG generations to be more specific by a large margin. Table 3 shows typical generations from each model.\n\nJeopardy questions often contain two separate pieces of information, and RAG-Token may perform best because it can generate responses that combine content from several documents. Figure 2 shows an example. When generating \u201cSun\u201d, the posterior is high for document 2 which mentions \u201cThe Sun Also Rises\u201d. Similarly, document 1 dominates the posterior when \u201cA Farewell to Arms\u201d is generated. Intriguingly, after the first token of each book is generated, the document posterior flattens. This observation suggests that the generator can complete the titles without depending on specific documents. In other words, \n\nClaims:\n- The top retrieved document is from a gold article in 71% of cases.\n- This statistic is cited in section 4.5 of the RAG paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The top retrieved document is from a gold article in 71% of cases.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This statistic is cited in section 4.5 of the RAG paper.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 82,
+    "prompt_eval_count": 2223,
+    "total_duration": 1799679173
+  }
+}

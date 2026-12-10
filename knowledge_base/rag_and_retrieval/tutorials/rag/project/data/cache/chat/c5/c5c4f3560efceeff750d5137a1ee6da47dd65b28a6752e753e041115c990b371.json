@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other passages (specifically the \"Corrective RAG\" or CRAG passage, which appears to be the source of the \"Passage B\" description regarding context selection issues) in the following ways:\n\n1.  **Use of Supervision on Retrieved Evidence:** The RAG approach for FEVER explicitly states that it **does not use supervision on retrieved evidence** during training. It maps FEVER class labels to single output tokens and trains directly on claim-class pairs, marginalizing across documents [rag \u00a73.4 Fact Verification]. In contrast, the CRAG passage highlights that conventional RAG approaches (which RAG represents in this context) often **indiscriminately incorporate retrieved documents** regardless of relevance, and that a key issue is the reliance on the accuracy of these retrieved documents [crag \u00a71 Introduction].\n2.  **Handling of Irrelevant/Inaccurate Retrieval:** The RAG paper notes that for FEVER, a BM25 retriever performed best, possibly because claims are entity-centric [rag \u00a74.5 Additional Results]. However, the CRAG passage argues that conventional RAG fails when retrieval returns inaccurate results or irrelevant information, leading to hallucinations, and proposes a corrective mechanism to address this [crag \u00a71 Introduction]. The RAG excerpt does not describe a corrective mechanism for filtering out irrelevant evidence during the generation phase for FEVER, but rather relies on the model's ability to marginalize over the retrieved documents [rag \u00a7summary/L1].\n3.  **Granularity of Context:** The CRAG passage criticizes methods that treat **complete documents** as reference knowledge, noting that a considerable portion of the text is often nonessential [crag \u00a71 Introduction]. The RAG excerpt for FEVER describes the process as retrieving",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies discussed in the CRAG passage.\",\n    \"The CRAG passage is the source of the description regarding context selection issues in Passage B.\",\n    \"The RAG approach for FEVER does not use supervision on retrieved evidence during training.\",\n    \"The RAG approach for FEVER maps FEVER class labels to single output tokens.\",\n    \"The RAG approach for FEVER trains directly on claim-class pairs.\",\n    \"The RAG approach for FEVER marginalizes across documents.\",\n    \"The CRAG passage states that conventional RAG approaches often indiscriminately incorporate retrieved documents regardless of relevance.\",\n    \"The CRAG passage identifies reliance on the accuracy of retrieved documents as a key issue in conventional RAG.\",\n    \"A BM25 retriever performed best for the FEVER task in the RAG paper.\",\n    \"The RAG paper suggests the BM25 retriever's success on FEVER may be because claims are entity-centric.\",\n    \"The CRAG passage argues that conventional RAG fails when retrieval returns inaccurate results or irrelevant information.\",\n    \"The CRAG passage states that inaccurate or irrelevant retrieval leads to hallucinations.\",\n    \"The CRAG passage proposes a corrective mechanism to address inaccurate or irrelevant retrieval.\",\n    \"The RAG excerpt for FEVER does not describe a corrective mechanism for filtering out irrelevant evidence during the generation phase.\",\n    \"The RAG approach for FEVER relies on the model's ability to marginalize over retrieved documents.\",\n    \"The CRAG passage criticizes methods that treat complete documents as reference knowledge.\",\n    \"The CRAG passage notes that a considerable portion of text in complete documents is often nonessential.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 375,
+    "prompt_eval_count": 422,
+    "total_duration": 5757170540
+  }
+}

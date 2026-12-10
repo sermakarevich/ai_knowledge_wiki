@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] Many benchmark datasets for open-domain question answering exist, including HotPotQA (Yang et al., 2018), MultiHop-RAG (Tang and Yang, 2024), and MT-Bench (Zheng et al., 2024). However, these benchmarks are oriented towards vector RAG performance, i.e., they evaluate performance on explicit fact retrieval. In this work, we propose an approach for generating a set of questions for evaluating global sensemaking over the entirety of the corpus. Our approach is related to LLM methods that use a corpus to generate questions whose answers would be summaries of the corpus, such as in Xu and Lapata (2021). However, in order to produce a fair evaluation, our method avoids generating the questions directly from the corpus itself (as an alternative implementation, one can use a subset of the corpus held out from subsequent graph extraction and answer evaluation steps). _Adaptive benchmarking_ refers to the process of dynamically generating evaluation benchmarks tailored to specific domains or use cases. Recent work has used LLMs for\n\n[1] [rag_survey] This paper comprehensively reviews the downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG.\n\n[2] [graphrag] Our evaluation relies on the LLM to evaluate how well the RAG system answers the generated questions.\nPrior work has shown LLMs to be good evaluators of natural language generation, including work where LLMs evaluations were competitive with human evaluations (Wang et al., 2023a; Zheng et al., 2024).\nSome prior work proposes criteria for having LLMs quantify the quality of generated texts such as \u201cfluency\u201d (Wang et al., 2023a)\nSome of these criteria are generic to vector RAG systems and not relevant to global sensemaking, such as \u201ccontext relevance\u201d, \u201cfaithfulness\u201d, and \u201canswer relevance\u201d (RAGAS, Es et al. 2023).\nLacking a gold standard for evaluation, one can quantify relative performance for a given criterion by prompting the LLM to compare generations from two different competing models (LLM-as-a-judge, (Zheng et al., 2024)).\nIn this work, we design criteria for evaluating\n\n[3] [ragas] While the usefulness of retrieval-augmented strategies is clear, their implementation requires a significant amount of tuning, as the overall performance will be affected by the retrieval model, the considered corpus, the LM, or the prompt formulation, among others. Automated evaluation of retrieval-augmented systems is thus paramount. In practice, RAG systems are often evaluated in terms of the language modelling task itself, i.e. by measuring perplexity on some reference corpus. However, such evaluations are not always predictive of downstream performance (Wang et al., 2023c). Moreover, this evaluation strategy relies on the LM probabilities, which are not accessible for some closed models (e.g. ChatGPT and GPT-4). Question answering is another common evaluation task, but usually only datasets with short extractive answers are considered, which may not be representative of how the system will be used. To address these issues, in this paper we present Ragas<sup>1</sup> , a framework for the automated assessment of retrieval augmented generation systems. We focus on settings where reference answers may not\n\n[4] [rag_survey] We have summarized the current assessment methods of RAG, covering 26 tasks, nearly 50 datasets, outlining the evaluation objectives and metrics, as well as the current evaluation benchmarks and tools.\n\nClaims:\n- GraphRAG focuses on evaluating global sensemaking over an entire corpus.\n- GraphRAG's evaluation approach is distinct from standard vector RAG benchmarks.\n- Standard vector RAG benchmarks focus on explicit fact retrieval.\n- GraphRAG uses adaptive benchmarking.\n- GraphRAG dynamically generates a set of questions tailored to the specific corpus.\n- GraphRAG uses LLM methods to generate questions.\n- The answers to GraphRAG's generated questions serve as summaries of the corpus.\n- GraphRAG avoids generating questions directly from the corpus itself.\n- GraphRAG uses an LLM to evaluate how well the RAG system answers generated questions.\n- GraphRAG compares generations from competing models to quantify relative performance.\n- GraphRAG designs specific criteria for evaluation.\n- GraphRAG notes that generic vector RAG criteria are not relevant to global sensemaking.\n- Criteria such as context relevance and faithfulness are considered generic vector RAG criteria.\n- Ragas focuses on the automated assessment of retrieval-augmented generation systems.\n- Ragas is particularly useful in settings where reference answers may not be available.\n- Ragas proposes a framework for automated evaluation.\n- Ragas addresses the limitations of perplexity-based evaluations.\n- Perplexity-based evaluations are not predictive of downstream performance.\n- Perplexity-based evaluations are inaccessible for closed models.\n- Ragas addresses the limitations of short extractive question-answering datasets.\n- Ragas utilizes criteria to quantify the quality of generated texts.\n- Fluency is a criterion used by Ragas to quantify text quality.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"GraphRAG focuses on evaluating global sensemaking over an entire corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG's evaluation approach is distinct from standard vector RAG benchmarks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Standard vector RAG benchmarks focus on explicit fact retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG uses adaptive benchmarking.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG dynamically generates a set of questions tailored to the specific corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG uses LLM methods to generate questions.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The answers to GraphRAG's generated questions serve as summaries of the corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG avoids generating questions directly from the corpus itself.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG uses an LLM to evaluate how well the RAG system answers generated questions.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG compares generations from competing models to quantify relative performance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG designs specific criteria for evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG notes that generic vector RAG criteria are not relevant to global sensemaking.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Criteria such as context relevance and faithfulness are considered generic vector RAG criteria.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas focuses on the automated assessment of retrieval-augmented generation systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas is particularly useful in settings where reference answers may not be available.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas proposes a framework for automated evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas addresses the limitations of perplexity-based evaluations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Perplexity-based evaluations are not predictive of downstream performance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Perplexity-based evaluations are inaccessible for closed models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas addresses the limitations of short extractive question-answering datasets.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas utilizes criteria to quantify the quality of generated texts.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Fluency is a criterion used by Ragas to quantify text quality.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 702,
+    "prompt_eval_count": 1139,
+    "total_duration": 5435061522
+  }
+}

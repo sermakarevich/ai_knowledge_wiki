@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: 1 # Retrieval-Augmented Generation for Large Language Models: A Survey Yunfan Gao<sup>a</sup> , Yun Xiong<sup>b</sup> , Xinyu Gao<sup>b</sup> , Kangxiang Jia<sup>b</sup> , Jinliu Pan<sup>b</sup> , Yuxi Bi<sup>c</sup> , Yi Dai<sup>a</sup> , Jiawei Sun<sup>a</sup> , Meng Wang<sup>c</sup> , and Haofen Wang<sup>a,c</sup> > aShanghai Research Institute for Intelligent Autonomous Systems, Tongji University > bShanghai Key Laboratory of Data Science, School of Computer Science, Fudan University > cCollege of Design and Innovation, Tongji University **_Abstract_ \u2014Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domainspecific information. RAG synergistically merges LLMs\u2019 intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive revi\n\nSection: Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Naive RAG_\n\nChunk:\nRetrieval-Augmented Generation for Large Language Models: A Survey \u2014 Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Naive RAG_\n\nThe Naive RAG research paradigm represents the earliest methodology, which gained prominence shortly after the \n\n\n\n<!-- page 3 -->\n3 \n\n\n\n<!-- Start of picture text -->\nInput Indexing<br>Query<br>How do you evaluate the fact Documents<br>User<br>that OpenAl's CEO, Sam Altman, ChunksVectors<br>went through a sudden dismissal<br>by the board in just three days,<br>Output and then was rehired by the<br>embeddings<br>company, resembling a real-life<br>version of \"Game of Thrones\" in Retrieval<br>terms of power dynamics?<br>without RAG Relevant Documents<br>.I am unable to provide comments on<br>future events. Currently, I do not have<br>any information regarding the dismissal LLM Generation<br>and rehiring of OpenAl's CEO<br>.This suggests significant internalwith RAG How do you evaluate the fact that thePlease answer the above questionsOpenAl's EO,.....ynamics?s? uesto: Resembles the 'Zhen Huan' Comedy'OpenAl as CEO, Silicon Valley DramaChunk 1: \"Sam Altman Returns to<br>disagreements within OpenAl regarding based on the following information : Chunk 2: \"The Drama Concludes? Sam<br>and turns reflect power struggles andstrategic decisions. All of these twists the company's future direction and Chunk 3 :Chunk 2 :Chunk 1: Board to Undergo Restructuring\"Altman to Return as CEO of OpenAI,<br> corporate governance issues within<br>OpenAI... Chunk 3: \"The Personnel Turmoil at<br>Combine Context OpenAl Comes to an End: Who Won<br>and Who Lost?\"<br>Answer and Prompts<br><!-- End of picture text -->\n\nFig. 2. A representative instance of the RAG process applied to question answering. It mainly consists of 3 steps. 1) Indexing. Documents are split into chunks, encoded into vectors, and stored in a vector database. 2) Retrieval. Retrieve the Top k chunks most relevant to the question based on semantic similarity. 3) Generation. Input the original question and the retrieved chunks together into LLM to generate the final answer. \n\nwidespread adoption of ChatGPT. The Naive RAG follows a traditional process that includes indexing, retrieval, and generation, which is also characterized as a \u201cRetrieve-Read\u201d framework [7]. \n\n_Indexing_ starts with the cleaning\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This survey examines Retrieval-Augmented Generation (RAG) as a solution to LLM limitations like hallucination and outdated knowledge, beginning with the foundational Naive RAG paradigm. The text describes the standard \"Retrieve-Read\" framework that emerged after ChatGPT's adoption, detailing its three core steps: indexing, retrieval, and generation.",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 933,
+    "total_duration": 2007788605
+  }
+}

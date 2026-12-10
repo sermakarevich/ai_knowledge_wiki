@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. rag_survey**\n*   **Focus:** This paper comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods for RAG models. It notes a \"notable paucity of research dedicated to evaluating the distinct characteristics of RAG models\" and aims to fill this gap [rag_survey \u00a7VI].\n*   **Methodologies:**\n    *   **Retrieval Quality:** Uses standard information retrieval metrics such as Hit Rate, MRR, and NDCG to measure the effectiveness of the retriever component [rag_survey \u00a7VI.B].\n    *   **Generation Quality:** Evaluates the generator\u2019s capacity to synthesize coherent answers. For unlabeled content, it assesses faithfulness, relevance, and non-harmfulness; for labeled content, it focuses on accuracy [rag_survey \u00a7VI.B].\n    *   **Benchmarks and Tools:** It highlights prominent benchmarks like RGB, RECALL, and CRUD, and automated tools like RAGAS, ARES, and TruLens that employ LLMs to adjudicate quality scores [rag_survey \u00a7VI.B].\n    *   **Task-Specific Metrics:** It notes the use of EM and F1 scores for question answering, Accuracy for fact-checking, and BLEU/ROUGE for answer quality [rag_survey \u00a7VI.B].\n\n**2. ragas**\n*   **Focus:** This paper presents a framework for the automated assessment of retrieval-augmented generation systems, specifically addressing scenarios where reference answers are not available [ragas \u00a71].\n*   **Methodologies:**\n    *   **Reference-Free Metrics:** It proposes fully self-contained, reference-free metrics to avoid reliance on human-annotated datasets or LM probabilities (which are inaccessible for closed",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper rag_survey comprehensively reviews downstream tasks for RAG models.\",\n    \"The paper rag_survey comprehensively reviews datasets for RAG models.\",\n    \"The paper rag_survey comprehensively reviews benchmarks for RAG models.\",\n    \"The paper rag_survey comprehensively reviews evaluation methods for RAG models.\",\n    \"The paper rag_survey notes a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.\",\n    \"The paper rag_survey aims to fill the gap in research regarding the evaluation of RAG models' distinct characteristics.\",\n    \"The paper rag_survey uses standard information retrieval metrics to measure the effectiveness of the retriever component.\",\n    \"The paper rag_survey uses Hit Rate as a metric for retrieval quality.\",\n    \"The paper rag_survey uses MRR as a metric for retrieval quality.\",\n    \"The paper rag_survey uses NDCG as a metric for retrieval quality.\",\n    \"The paper rag_survey evaluates the generator\u2019s capacity to synthesize coherent answers.\",\n    \"For unlabeled content, the paper rag_survey assesses faithfulness.\",\n    \"For unlabeled content, the paper rag_survey assesses relevance.\",\n    \"For unlabeled content, the paper rag_survey assesses non-harmfulness.\",\n    \"For labeled content, the paper rag_survey focuses on accuracy.\",\n    \"The paper rag_survey highlights the benchmark RGB.\",\n    \"The paper rag_survey highlights the benchmark RECALL.\",\n    \"The paper rag_survey highlights the benchmark CRUD.\",\n    \"The paper rag_survey highlights the automated tool RAGAS.\",\n    \"The paper rag_survey highlights the automated tool ARES.\",\n    \"The paper rag_survey highlights the automated tool TruLens.\",\n    \"The tools RAGAS, ARES, and TruLens employ LLMs to adjudicate quality scores.\",\n    \"The paper rag_survey notes the use of EM scores for question answering.\",\n    \"The paper rag_survey notes the use of F1 scores for question answering.\",\n    \"The paper rag_survey notes the use of Accuracy for fact-checking.\",\n    \"The paper rag_survey notes the use of BLEU for answer quality.\",\n    \"The paper rag_survey notes the use of ROUGE for answer quality.\",\n    \"The paper ragas presents a framework for the automated assessment of retrieval-augmented generation systems.\",\n    \"The paper ragas addresses scenarios where reference answers are not available.\",\n    \"The paper ragas proposes fully self-contained, reference-free metrics.\",\n    \"The paper ragas aims to avoid reliance on human-annotated datasets.\",\n    \"The paper ragas aims to avoid reliance on LM probabilities.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 569,
+    "prompt_eval_count": 422,
+    "total_duration": 10503594539
+  }
+}

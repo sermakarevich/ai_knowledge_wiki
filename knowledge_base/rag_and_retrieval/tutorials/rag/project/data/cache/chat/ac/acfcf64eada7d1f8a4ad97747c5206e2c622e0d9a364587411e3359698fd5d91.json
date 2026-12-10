@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\nS \n\nTable 7 shows several examples predicted by our SELF-RAG (13B). The first example is the model output to an ASQA question. The first reference states that Emperor Constantine made Sunday a day of rest from labor, and further the second citation supports the fact that the official adoption of Sunday as a day of rest by Constantine in AD 321. In the second example, the model predicts Contradictory to the first output as the output says the person has served as the CEO since 2010, while the passage says he stepped down as CEO in 2015. Indicating those factual contradictions as reflection tokens enables to enforcement of hard control and also verification of model outputs easily. In the third example, while the generation is mostly correct, SELF-RAG predicts Partial\n\n[excerpt 2]\nasqa) **Output** [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [1]** <p>[ **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant] In 321 AD, the Roman Emperor Constantine the Great made Sunday a day of rest from labor, stating: \u201cOn the venerable Day of the Sun let the magistrates and people residing in cities rest, and let all workshops be closed\u201d.[ **<mark>I</mark> S** **<mark>S</mark> UP** =Fully Supported] [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [2]** <p>[ **<mark>I</mark> S** **<\n\n[excerpt 3]\n Constantine the Great made Sunday a day of rest from labor, stating: \u201cOn the venerable Day of the Sun let the magistrates and people residing in cities rest, and let all workshops be closed\u201d.[ **<mark>I</mark> S** **<mark>S</mark> UP** =Fully Supported] [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [2]** <p>[ **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant] The official adoption of Sunday as a day of rest by Constantine the Great in AD 321 made Sunday the seventh day of the week. **[2]** [ **<mark>I</mark> S** **<mark>S</mark>\n\n[excerpt 4]\n 321 made Sunday the seventh day of the week. **[2]** [ **<mark>I</mark> S** **<mark>S</mark> UP** =Fully Supported][ **<mark>I</mark> S** **<mark>U</mark> SE** =5] \n\n**Reference [1]** Emperor Constantine then enacted the first Sunday Laws, for \u201cthe venerable Day of the Sun\u201d in 321 A.D. On March 7, 321, the Roman emperor Constantine issued a decree making Sunday a day of rest from labor, stating: We find a good description of this in sources such as the book Rest Days which states: Early Christian observance of both the spiritual seventh-day sabbath and a Lords Day assembly is evidenced in\u00b4 Ign\n\n[excerpt 5]\n such as the book Rest Days which states: Early Christian observance of both the spiritual seventh-day sabbath and a Lords Day assembly is evidenced in\u00b4 Ignatius\u00b4s letter to the Magnesians ca. 110. \n\n**Reference [2]** Despite the official adoption of Sunday as a day of rest by Constantine, the seven-day week and the nundial cycle continued to be used side-by-side until at least the Calendar of 354 and probably later. ... The fact that the canon had to be issued at all is an indication that adoption of Constantine\u2019s decree of 321 was still not universal ... \n\n**Input** Tell me a bio about Rory Tapner. (bio generation) **Output** <p> **Reference [1]** <p>[ **<mark",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Table 7 illustrates SELF-RAG (13B) predictions, including an ASQA example where references confirm that Roman Emperor Constantine the Great officially adopted Sunday as a day of rest in AD 321, a fact marked as \"Fully Supported\" and \"Relevant\" by the model's reflection tokens. The excerpts also highlight the model's ability to detect factual contradictions, such as a discrepancy between a claim that a person served as CEO since 2010 and a passage stating they stepped down in 2015, as well as cases of partial correctness. Additionally, the text notes that despite Constantine's decree, the seven-day week and nundial cycle continued in use until at least the Calendar of 354, and mentions early Christian observance evidenced in Ignatius's letter to the Magnesians (ca. 110).",
+  "usage": {
+    "eval_count": 178,
+    "prompt_eval_count": 893,
+    "total_duration": 23031199557
+  }
+}

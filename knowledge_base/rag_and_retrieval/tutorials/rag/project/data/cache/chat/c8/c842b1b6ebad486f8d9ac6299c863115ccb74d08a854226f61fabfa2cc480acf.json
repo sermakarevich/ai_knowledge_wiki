@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**Role of the contrastive encoder in HyDE:**\n\nThe HyDE paper describes the contrastive encoder (Contriever) as serving multiple specific functions:\n\n1. **Lossy compressor:** \"we expect the encoder's dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding\" [hyde \u00a71 Introduction]. Similarly, \"the encoder function *f* serves as a lossy compressor that outputs dense vectors, where the extra details are filtered and left out from the vector\" [hyde \u00a73.2 HyDE].\n\n2. **Grounding to the real corpus:** \"It further grounds the hypothetical vector to the actual corpus and the real documents\" [hyde \u00a73.2 HyDE].\n\n3. **Document-document similarity:** The encoder captures \"document-document similarity encoded in the inner-product during contrastive training,\" and the retrieval \"leverages document-document similarity\" rather than explicitly modeling query-document similarity [hyde \u00a71 Introduction].\n\n4. **Shared across all corpora:** \"This unsupervised contrastive encoder will be shared by all incoming document corpus\" [hyde \u00a73.2 HyDE].\n\n5. **No training required:** \"No model is trained in HyDE: both the generative model and the contrastive encoder remain intact\" [hyde \u00a71 Introduction].\n\n**Regarding the 2020 Izacard & Grave paper in the DPR paper's references:**\n\nI cannot answer this from the provided documents. The excerpts are from the HyDE paper and only reference \"Izacard et al., 2021\" (Contriever). The references of the Dense Passage Retrieval paper itself are not included in the provided excerpts, so I cannot identify the specific 2020 Izacard and Grave paper you are asking about.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder (Contriever) as serving multiple specific functions.\",\n    \"The HyDE paper states that the encoder's dense bottleneck serves as a lossy compressor.\",\n    \"The HyDE paper states that extra hallucinated details are filtered out from the embedding by the encoder.\",\n    \"The HyDE paper states that the encoder function f outputs dense vectors.\",\n    \"The HyDE paper states that the encoder filters and leaves out extra details from the vector.\",\n    \"The HyDE paper states that the encoder grounds the hypothetical vector to the actual corpus.\",\n    \"The HyDE paper states that the encoder grounds the hypothetical vector to real documents.\",\n    \"The HyDE paper states that the encoder captures document-document similarity.\",\n    \"The HyDE paper states that document-document similarity is encoded in the inner-product during contrastive training.\",\n    \"The HyDE paper states that retrieval leverages document-document similarity.\",\n    \"The HyDE paper states that retrieval does not explicitly model query-document similarity.\",\n    \"The HyDE paper states that the unsupervised contrastive encoder is shared by all incoming document corpora.\",\n    \"The HyDE paper states that no model is trained in HyDE.\",\n    \"The HyDE paper states that the generative model remains intact in HyDE.\",\n    \"The HyDE paper states that the contrastive encoder remains intact in HyDE.\",\n    \"The provided documents do not contain the references of the Dense Passage Retrieval paper.\",\n    \"The provided documents only reference Izacard et al., 2021 (Contriever).\",\n    \"The specific 2020 Izacard and Grave paper in the DPR paper's references cannot be identified from the provided documents.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 384,
+    "prompt_eval_count": 420,
+    "total_duration": 3400582566
+  }
+}

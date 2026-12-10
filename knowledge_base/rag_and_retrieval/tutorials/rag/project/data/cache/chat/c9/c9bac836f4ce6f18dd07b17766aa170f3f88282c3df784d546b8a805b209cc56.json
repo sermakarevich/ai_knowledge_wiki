@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe retrieval system used in the case study with Open-Domain QA was **Contriever**, which was fine-tuned on MS-MARCO [lost_in_the_middle \u00a75].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The case study involved Open-Domain QA.\",\n    \"The retrieval system used in the case study was Contriever.\",\n    \"Contriever was fine-tuned on MS-MARCO.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 57,
+    "prompt_eval_count": 75,
+    "total_duration": 7490556407
+  }
+}

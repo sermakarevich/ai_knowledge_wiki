@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [raptor] 4, UnifiedQA 3B) and various retrieval methods. The column \u201dTitle + Abstract\u201d reflects performance when only the title and abstract of the papers are used for context. RAPTOR outperforms the established baselines BM25 and DPR across all tested language models. Specifically, RAPTOR\u2019s F-1 scores are at least 1.8% points higher than DPR and at least 5.3% points higher than BM25. \n\n|**Retriever**|**GPT-3 F-1 Match**|**GPT-4 F-1 Match**|**UnifiedQA F-1 Match**|\n|---|---|---|---|\n|Title + Abstract|25.2|22.2|17.5|\n|BM25|46.6|50.2|26.4|\n|DPR|51.3|53.0|32.1|\n|**RAPTOR**|**53.1**|**55.7**|**36.6**|\n\n\n\n**Comparison to State-of-the-art Systems** Building upon our controlled comparisons, we examine RAPTOR\u2019s performance relative to other state-of-the-art models. As shown in Table 5, RAPTOR with\n\n[1] [raptor]  4.5 points, and outdo BM25 by 6.5, 5.5, and 10.2 points across the respective LLMs. QASPER requires synthesizing information within NLP papers, so it is unsurprising that RAPTOR\u2019s higher-level summary nodes would allow it to outperform methods that can only extract the top- _k_ most similar raw chunks of text, which may not contain the correct response in isolation. \n\nTable 1: **NarrativeQA Performance With + Without RAPTOR:** Performance comparison of various retrieval methods (SBERT, BM25, DPR) with and without RAPTOR on the NarrativeQA dataset, using UnifiedQA-3B as the language model. RAPTOR outperforms baselines of each respective retrieval method. \n\n|**Model**|**ROUGE**|**BLEU-1**|**BLEU-4**|**METEOR**|\n|---|---|---|---|---|\n|**SBERT with RAPTOR**|**30.87%**|**23.50%**|**6.42%**|**19.20%**|\n|SBERT without RAPTOR|29.26%\n\n[2] [colbertv2] v2 establishes state-of-the-art retrieval quality both _within_ and _outside_ its training domain with a competitive space footprint with typical singlevector models. \n\nWhen trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever. In addition to in-domain quality, we seek a retriever that generalizes \u201czeroshot\u201d to domain-specific corpora and long-tail topics, ones that are often under-represented in large public training sets. To this end, we evaluate ColBERTv2 on a wide array of _out-of-domain_ benchmarks. These include three Wikipedia Open-QA retrieval tests and 13 diverse retrieval and semanticsimilarity tasks from BEIR (Thakur et al., 2021). In addition, we introduce a new benchmark, dubbed **LoTTE** , for <u>Long-Tail Topic-stratified Evaluation</u> for IR that features 12 domain-specific search tests, spanning StackExchange communities and using queries from GooAQ (Khashabi et al., 2021). LoTTE focuses on relatively long-tail topics in its passages, unlike the Open-QA tests and many of the BEIR tasks, and evaluates models on their capacity to\n\n[3] [raptor]  datasets. \n\n|**Model**|**Accuracy (QuALITY)**|**Answer F1 (QASPER)**|\n|---|---|---|\n|**SBERT with RAPTOR**|**56.6%**|**36.70%**|\n|SBERT without RAPTOR|54.9%|36.23%|\n|**BM25 with RAPTOR**|**52.1%**|**27.00%**|\n|BM25 without RAPTOR|49.9%|26.47%|\n|**DPR with RAPTOR**|**54.7%**|**32.23%**|\n|DPR without RAPTOR|53.1%|31.70%|\n\n\n\nTable 3: Controlled comparison of F-1 scores on the QASPER dataset, using three different language models (GPT-3, GPT-4, UnifiedQA 3B) and various retrieval methods. The column \u201dTitle + Abstract\u201d reflects performance when only the title and abstract of the papers are used for context. RAPTOR outperforms the established baselines BM25 and DPR across all tested language models. Specifically, RAPTOR\u2019s F-\n\n[4] [raptor]  retrieved by DPR, either directly or within higher-layer summaries. \n\nour results demonstrate that RAPTOR, when combined with any retriever, consistently outperforms the respective retriever across all datasets.<sup>2</sup> \n\nSince RAPTOR with SBERT has the best performance, we use it in all subsequent experiments. We now compare RAPTOR with BM25 and DPR, using three different LLMs: GPT-3, GPT-4, and UnifiedQA. As shown in Table 3, RAPTOR consistently outperforms BM25 and DPR across all three Language Models on the QASPER dataset. RAPTOR\u2019s F-1 Match scores are 53.1%, 55.7%, and 36.6% when using GPT-3, GPT-4, and UnifiedQA, respectively. These scores surpass DPR by margins of 1.8, 2.7, and 4.5 points, and outdo BM25 by 6.5, 5.5, and 10.2 points across the respective LLMs. QASPER requires synthesizing information within NLP papers, so it is unsurprising that RAPTOR\u2019s higher-level summary nodes would allow it\n\nClaims:\n- The provided documents do not contain an answer to the question.\n- The provided excerpts for ColBERTv2 mention evaluation on 13 diverse retrieval and semantic similarity tasks from BEIR.\n- The provided excerpts for RAPTOR discuss evaluations on the QASPER dataset.\n- The provided excerpts for RAPTOR discuss evaluations on the NarrativeQA dataset.\n- The provided excerpts for RAPTOR do not mention the BEIR benchmark.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain an answer to the question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts for ColBERTv2 mention evaluation on 13 diverse retrieval and semantic similarity tasks from BEIR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts for RAPTOR discuss evaluations on the QASPER dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts for RAPTOR discuss evaluations on the NarrativeQA dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts for RAPTOR do not mention the BEIR benchmark.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 182,
+    "prompt_eval_count": 1482,
+    "total_duration": 19874747209
+  }
+}

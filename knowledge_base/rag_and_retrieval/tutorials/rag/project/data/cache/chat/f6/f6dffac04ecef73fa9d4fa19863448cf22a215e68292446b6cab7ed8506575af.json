@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ## **Abstract**\nOpen-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\n[1] |MS-MARCO|153726|12468|101093*|\n|FEVER-3-way|145450|10000|10000|\n|FEVER-2-way|96966|6666|6666|\nparameters. The best performing \"closed-book\" (parametric only) open-domain QA model is T5-11B with 11 Billion trainable parameters. The T5 model with the closest number of parameters to our models is T5-large (770M parameters), which achieves a score of 28.9 EM on Natural Questions [52], substantially below the 44.5 that RAG-Sequence achieves, indicating that hybrid parametric/nonparametric models require far fewer trainable parameters for strong open-domain QA performance. The non-parametric memory index does not consist of trainable parameters, but does consists of 21M 728 dimensional vectors, consisting of 15.3B values. These can be easily be stored at 8-bit floating point precision to manage memory and disk footprints.\n\n[2] Dense retrieval for open-domain QA has been explored by Das et al. (2019), who propose to retrieve relevant passages iteratively using reformulated question vectors. As an alternative approach that skips passage retrieval, Seo et al. (2019) propose to encode candidate answer phrases as vectors and directly retrieve the answers to the input questions efficiently. Using additional pretraining with the objective that matches surrogates of questions and relevant passages, Lee et al. (2019) jointly train the question encoder and reader. Their approach outperforms the BM25 plus reader paradigm on multiple open-domain QA datasets in QA accuracy, and is further extended by REALM (Guu et al., 2020), which includes tuning the passage encoder asynchronously by re-indexing the passages during training. The pretraining objective has also recently been improved by Xiong et al. (2020b). In contrast, our model provides a simple and yet\n\n[3] ## III. RETRIEVAL\nIn the context of RAG, it is crucial to efficiently retrieve relevant documents from the data source. There are several key issues involved, such as the retrieval source, retrieval granularity, pre-processing of the retrieval, and selection of the corresponding embedding model.\n\n[4] RAG Ecosystem \u00bbRAG Prospect<br>Downstream Tasks Technology Stacks Challenges Modality Extension Ecosystem<br>Dialogue Question answering Langchain Llamalndex RAG in Long Context Length Image Customization<br>Sumtion Fact verification FlowiseAl AutoGen Hybrid Robustness Audio Simplification<br>Scaling-laws for RAG Video<br>The RAG Paradigm Production-ready RAG Code Specialization<br>Modular RAG<br>Naive RAG Advanced RAG \u00bbEvaluation of RAG<br>Evaluation Target<br>Retrieval Quality Generation Quality<br>Techniques for Better RAG<br>Chunk Optimization Iterative Retrieval Retriever Fine-tuning Evaluation Aspects<br>Query Transformation Recursive Retrieval Generator Fine-tuning Answer Relevance Noise Robustness<br>Negation Rejection<br>Context Selection Adaptive Retrieval Dual Fine-tuning Context Relevance<br>Information Integration<br>Answer Faithfulness Counterfactual Robustness<br> Key Issues of RAG<br>Evaluation Framework<br>What toretrieve When toretrieve How to useRetrreval Benchmarks\n\nClaims:\n- The model 'Temporal-Contextual Retrieval' is not mentioned in the provided context.\n- The '2027 Open-Domain QA benchmark' is not mentioned in the provided context.\n- The paper 'Advancing RAG with Temporal Awareness' is not mentioned in the provided context.\n- The provided context covers dense retrieval using dual-encoder frameworks.\n- The provided context includes comparisons with BM25 on the MS-MARCO dataset.\n- The provided context includes comparisons with BM25 on the FEVER dataset.\n- The provided context mentions prior work by Das et al.\n- The provided context mentions prior work by Lee et al.\n- The provided context mentions prior work by REALM.\n- The provided context covers general RAG retrieval considerations.\n- The F1 score for the specified model and benchmark cannot be provided based on the available sources.\n- The specific paper and model do not appear in the available sources.\n- The assistant refuses to fabricate a score or citation for the requested information.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The model 'Temporal-Contextual Retrieval' is not mentioned in the provided context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The '2027 Open-Domain QA benchmark' is not mentioned in the provided context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper 'Advancing RAG with Temporal Awareness' is not mentioned in the provided context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context covers dense retrieval using dual-encoder frameworks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context includes comparisons with BM25 on the MS-MARCO dataset.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided context includes comparisons with BM25 on the FEVER dataset.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided context mentions prior work by Das et al.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context mentions prior work by Lee et al.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context mentions prior work by REALM.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context covers general RAG retrieval considerations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The F1 score for the specified model and benchmark cannot be provided based on the available sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific paper and model do not appear in the available sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The assistant refuses to fabricate a score or citation for the requested information.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 438,
+    "prompt_eval_count": 1158,
+    "total_duration": 3776493679
+  }
+}

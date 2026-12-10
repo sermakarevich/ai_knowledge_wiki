@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval**\n measured as the percentage of top 20/100 retrieved passages that contain the answer. _Single_ and _Multi_ denote that our Dense Passage Retriever (DPR) was trained using individial or combined training datasets (all the datasets excluding SQuAD). See text for more details. \n\ntraditional retrieval methods, the effects of different training schemes and the run-time efficiency. \n\nThe DPR model used in our main experiments is trained using the in-batch negative setting (Section 3.2) with a batch size of 128 and one additional BM25 negative passage per question. We trained the question and passage encoders for up to 40 epochs for large datasets (NQ, TriviaQA, SQuAD) and 100 epochs for small datasets (TREC, WQ), with a learning rate of 10<sup>_\u2212_5</sup> using Adam, linear scheduling with warm-up and dropout rate 0 _._ 1. \n\nWhile it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. To this end, we train a _multi_ - dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup> In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup> and BM25+DPR, using a linear combination of their scores as the new ranking function. Specifically, we obtain two initial sets of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25( _q_ , _p_ ) + _\u03bb \u00b7_ sim( _q, p_ ) as the ranking function. We used _\u03bb_ = 1 _._ 1 based on the retrieval accuracy in the development set. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the experimental setup for evaluating the Dense Passage Retriever (DPR) against traditional BM25 methods on open-domain question answering benchmarks. It specifies the training hyperparameters, including batch size, learning rate, and epoch counts, as well as the strategy for combining DPR and BM25 scores to improve retrieval accuracy.",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 704,
+    "total_duration": 1866236830
+  }
+}

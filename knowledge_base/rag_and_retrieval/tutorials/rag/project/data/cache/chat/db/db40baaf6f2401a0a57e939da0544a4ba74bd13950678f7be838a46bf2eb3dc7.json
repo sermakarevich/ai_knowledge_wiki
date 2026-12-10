@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, the following papers or methods propose specific techniques to improve the retrieval step:\n\n1.  **Wang et al., 2023b**: Cited in the GraphRAG context for using a knowledge graph to enhance retrieval, where an LLM-based agent dynamically traverses a graph of document elements.\n2.  **CRAG**: The paper proposes a method to improve retrieval robustness by using a lightweight retrieval evaluator to estimate relevance and triggering corrective actions (refining documents into knowledge strips or using web search if retrieval is incorrect).\n3.  **RRR (Rewrite-retrieve-read)**: Mentioned in the RAG Survey as a specialized smaller language model for query rewriting to improve retrieval.\n4.  **HyDE (Hypothetical Document Embeddings)**: Mentioned in the RAG Survey as a method that constructs hypothetical documents to focus on embedding similarity from answer to answer for retrieval.\n5.  **Step-back Prompting**: Mentioned in the RAG Survey as a method to abstract the original query into a high-level concept question to aid retrieval.\n6.  **LSR (LM-supervised Retriever)**: Mentioned in the RAG Survey as a method that uses LLM results as supervision signals for fine-tuning the retriever.\n7.  **PROMPTAGATOR**: Mentioned in the RAG Survey as utilizing LLMs as few-shot query generators to create task-specific retrievers.\n8.  **LLM-Embedder**: Mentioned in the RAG Survey as exploiting LLMs to generate reward signals for fine-tuning the retriever.\n9.  **REPLUG**: Mentioned in the RAG Survey as utilizing a retriever and an LLM to calculate probability distributions for supervised training of the retrieval model.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Wang et al., 2023b proposes a technique to improve the retrieval step.\",\n    \"Wang et al., 2023b uses a knowledge graph to enhance retrieval.\",\n    \"Wang et al., 2023b involves an LLM-based agent that dynamically traverses a graph of document elements.\",\n    \"CRAG proposes a method to improve retrieval robustness.\",\n    \"CRAG uses a lightweight retrieval evaluator to estimate relevance.\",\n    \"CRAG triggers corrective actions when retrieval is incorrect.\",\n    \"CRAG corrective actions include refining documents into knowledge strips.\",\n    \"CRAG corrective actions include using web search.\",\n    \"RRR (Rewrite-retrieve-read) is a method to improve retrieval.\",\n    \"RRR uses a specialized smaller language model for query rewriting.\",\n    \"HyDE (Hypothetical Document Embeddings) is a method to improve retrieval.\",\n    \"HyDE constructs hypothetical documents for retrieval.\",\n    \"HyDE focuses on embedding similarity from answer to answer.\",\n    \"Step-back Prompting is a method to aid retrieval.\",\n    \"Step-back Prompting abstracts the original query into a high-level concept question.\",\n    \"LSR (LM-supervised Retriever) is a method to improve retrieval.\",\n    \"LSR uses LLM results as supervision signals for fine-tuning the retriever.\",\n    \"PROMPTAGATOR is a method to improve retrieval.\",\n    \"PROMPTAGATOR utilizes LLMs as few-shot query generators.\",\n    \"PROMPTAGATOR creates task-specific retrievers.\",\n    \"LLM-Embedder is a method to improve retrieval.\",\n    \"LLM-Embedder exploits LLMs to generate reward signals.\",\n    \"LLM-Embedder uses reward signals for fine-tuning the retriever.\",\n    \"REPLUG is a method to improve retrieval.\",\n    \"REPLUG utilizes a retriever and an LLM to calculate probability distributions.\",\n    \"REPLUG uses probability distributions for supervised training of the retrieval model.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 455,
+    "prompt_eval_count": 416,
+    "total_duration": 6895631787
+  }
+}

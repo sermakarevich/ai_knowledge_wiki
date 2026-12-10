@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **6 Discussion** > **6.1 Limitations of evaluation approach**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **6 Discussion** > **6.1 Limitations of evaluation approach**\n\nOur evaluation to date has focused on sensemaking questions specific to two corpora each containing approximately 1 million tokens. More work is needed to understand how performance generalizes to datasets from various domains with different use cases. Comparison of fabrication rates, e.g., using approaches like SelfCheckGPT (Manakul et al., 2023), would also strengthen the current analysis. \n\n11 \n\n\n\n<!-- page 12 -->\nTable 4: Average number of clusters across different distance thresholds, reported by condition and dataset type. Bolded values represent the highest score in each row. \n\n|**Dataset**|**Distance Threshold**||**Avera**|**ge Num**|**ber of Cl**|**usters**||\n|---|---|---|---|---|---|---|---|\n|||**C0**|**C1**|**C2**|**C3**|**TS**|**SS**|\n||0.5|**23.42**|21.85|21.90|22.13|21.80|17.92|\n|News Articles|0.6<br>0.7|**21.65**<br>**20.19**|20.38<br>19.06|20.30<br>19.03|20.52<br>19.13|20.13<br>18.62|16.78<br>15.80|\n||0.8|**18.86**|17.78|17.82|17.79|17.30|14.80|\n||0.5|**23.16**|22.62|22.52|21.93|21.14|18.55|\n|Pd Ti|0.6|**21.65**|21.33|21.21|20.62|19.70|17.39|\n|ocast ranscrpts|0.7|**20.41**|20.04|19.79|19.22|18.08|16.28|\n||0.8|**19.26**|18.77|18.46|17.89|16.66|15.07|\n\n\n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section discusses the limitations of the GraphRAG evaluation, noting that current tests are restricted to two specific corpora of approximately one million tokens and lack a formal comparison of fabrication rates. The accompanying table presents the average number of clusters generated across different distance thresholds for News Articles and Podcast Transcripts, highlighting the impact of clustering parameters on the graph index structure.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 966,
+    "total_duration": 1610989752
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe CRAG paper's approach rewrites the input question into **keyword-based queries** designed to mimic daily search engine usage (e.g., \"queries composed of keywords by ChatGPT to mimic the daily usage of search engine\"). In contrast, the Reverse HyDE method described in the RAG survey uses an LLM to generate **hypothetical questions**\u2014full natural-language questions that the document content could answer\u2014and then calculates the similarity between the original question and these hypothetical questions to reduce the semantic gap. In short, CRAG generates short, keyword-style search queries, while Reverse HyDE generates complete hypothetical questions intended for similarity-based matching.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The CRAG paper's approach rewrites input questions into keyword-based queries.\",\n    \"CRAG's keyword-based queries are designed to mimic daily search engine usage.\",\n    \"CRAG uses ChatGPT to compose keyword-based queries.\",\n    \"The Reverse HyDE method is described in a RAG survey.\",\n    \"The Reverse HyDE method uses an LLM to generate hypothetical questions.\",\n    \"Reverse HyDE's hypothetical questions are full natural-language questions.\",\n    \"Reverse HyDE's hypothetical questions are intended to be answered by the document content.\",\n    \"Reverse HyDE calculates the similarity between the original question and hypothetical questions.\",\n    \"Reverse HyDE aims to reduce the semantic gap.\",\n    \"CRAG generates short, keyword-style search queries.\",\n    \"Reverse HyDE generates complete hypothetical questions.\",\n    \"Reverse HyDE uses generated questions for similarity-based matching.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 199,
+    "prompt_eval_count": 166,
+    "total_duration": 7980309035
+  }
+}

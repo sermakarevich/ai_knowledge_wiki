@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n number of writers he found on the platform, from well establish professionals to beginners just starting out in the business.\u201d \n\n## H NARRATIVEQA EVALUATION SCRIPT \n\nWe made several modifications to AllenNLP\u2019s evaluation script<sup>3</sup> to better fit our evaluation needs: \n\n- **Added Smoothing:** Smoothing was incorporated to handle cases where BLEU score is zero, due to no n-gram matches occurring in the reference text. A BLEU score of zero skews the results, leading to an overly harsh evaluation for rare or novel phrases. By adding \n\n> 3docs.allennlp.org/models/main/models/rc/tools/narrativeqa/ \n\n20 \n\n\n\n<!-- page 21 -->\nPublished as a conference paper at ICLR 2024 \n\na smoothing function\n\n[excerpt 2]\n/main/models/rc/tools/narrativeqa/ \n\n20 \n\n\n\n<!-- page 21 -->\nPublished as a conference paper at ICLR 2024 \n\na smoothing function, we prevent the BLEU scores from dropping to zero, providing a more fair evaluation. \n\n- **Modified BLEU-4 Weighting:** The original script applied a weight of 1 to the highest order n-gram (4-gram) and 0 to the rest in its BLEU-4 calculation (i.e., weights=(0, 0, 0, 1)). This approach may overly focus on 4-gram matches while neglecting lower-order matches. To provide a more balanced evaluation, we evenly distributed the weight across all n-gram levels, changing the weights for the BLEU-4 calculation to",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "In a paper published at ICLR 2024, the authors modified AllenNLP\u2019s NarrativeQA evaluation script to improve fairness and balance. They introduced a smoothing function to prevent BLEU scores from dropping to zero when no n-gram matches occur, which avoids overly harsh evaluations for rare or novel phrases. Additionally, they changed the BLEU-4 weighting scheme from focusing exclusively on 4-grams (weights=(0, 0, 0, 1)) to evenly distributing weights across all n-gram levels to better account for lower-order matches.",
+  "usage": {
+    "eval_count": 115,
+    "prompt_eval_count": 387,
+    "total_duration": 21981683711
+  }
+}

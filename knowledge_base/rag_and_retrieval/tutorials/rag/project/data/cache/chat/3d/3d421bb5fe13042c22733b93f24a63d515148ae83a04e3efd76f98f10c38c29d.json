@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address challenges related to multi-hop reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursive abstractive processing\" to build a tree-organized retrieval structure. It specifically addresses the limitation of retrieving only short contiguous chunks by recursively embedding, clustering, and summarizing text to create a multi-layered tree. This structure allows the model to integrate information across lengthy documents at different levels of abstraction, handling thematic or multi-hop queries that require broader understanding [raptor \u00a7Abstract], [raptor \u00a73 Methods], [raptor \u00a74.1 Contribution of the Tree Structure].\n*   **Wu et al. (2021)**: Cited in the RAPTOR paper, this work employs a \"recursive-abstractive summarization model\" that uses task decomposition to summarize smaller text chunks and integrate them into larger section summaries. While noted as potentially missing granular details, it addresses the challenge of capturing broader themes in long texts [raptor \u00a72 Related Work].\n*   **LlamaIndex (Liu, 2022)**: Mentioned in the RAPTOR related work section, this approach mitigates the loss of detail in summarization by summarizing adjacent text chunks while retaining intermediate nodes to store varying levels of detail [raptor \u00a72 Related Work].\n*   **IRCoT [61]**: Described in the survey as using chain-of-thought to guide the retrieval process and refining the CoT with obtained retrieval results, which is a form of recursive retrieval aimed at improving depth and relevance [rag_survey \u00a7B. Recursive Retrieval].\n*   **ToC [57]**: Creates a clarification tree to systematically optimize ambiguous parts of a query, useful in complex search scenarios where needs are not entirely clear, supporting",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursive abstractive processing.\",\n    \"RAPTOR builds a tree-organized retrieval structure.\",\n    \"RAPTOR addresses the limitation of retrieving only short contiguous chunks.\",\n    \"RAPTOR recursively embeds text.\",\n    \"RAPTOR recursively clusters text.\",\n    \"RAPTOR recursively summarizes text.\",\n    \"RAPTOR creates a multi-layered tree structure.\",\n    \"The RAPTOR structure allows models to integrate information across lengthy documents.\",\n    \"The RAPTOR structure operates at different levels of abstraction.\",\n    \"RAPTOR handles thematic queries.\",\n    \"RAPTOR handles multi-hop queries.\",\n    \"RAPTOR requires broader understanding for certain queries.\",\n    \"Wu et al. (2021) is cited in the RAPTOR paper.\",\n    \"Wu et al. (2021) employs a recursive-abstractive summarization model.\",\n    \"The Wu et al. (2021) model uses task decomposition.\",\n    \"The Wu et al. (2021) model summarizes smaller text chunks.\",\n    \"The Wu et al. (2021) model integrates smaller chunks into larger section summaries.\",\n    \"The Wu et al. (2021) model may miss granular details.\",\n    \"The Wu et al. (2021) model addresses capturing broader themes in long texts.\",\n    \"LlamaIndex is mentioned in the RAPTOR related work section.\",\n    \"LlamaIndex is associated with Liu (2022).\",\n    \"LlamaIndex mitigates the loss of detail in summarization.\",\n    \"LlamaIndex summarizes adjacent text chunks.\",\n    \"LlamaIndex retains intermediate nodes.\",\n    \"LlamaIndex stores varying levels of detail in intermediate nodes.\",\n    \"IRCoT is described in a survey.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT refines the chain-of-thought with obtained retrieval results.\",\n    \"IRCoT is a form of recursive retrieval.\",\n    \"IRCoT aims to improve depth and relevance.\",\n    \"ToC creates a clarification tree.\",\n    \"ToC systematically optimizes ambiguous parts of a query.\",\n    \"ToC is useful in complex search scenarios.\",\n    \"ToC is useful when user needs are not entirely clear.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 519,
+    "prompt_eval_count": 422,
+    "total_duration": 47538198493
+  }
+}

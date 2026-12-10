@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ```\n`Return output as a well-formed JSON-formatted string with the following format:` _{{_\n`\"title\": <report` ~~`t`~~ `itle>, \"summary\": <executive` ~~`s`~~ `ummary>, \"rating\": <impact` ~~`s`~~ `everity` ~~`r`~~ `ating>, \"rating` ~~`e`~~ `xplanation\": <rating` ~~`e`~~ `xplanation>, \"findings\": [` _{{_ `\"summary\":<insight` ~~`1 s`~~ `ummary>, \"explanation\": <insight` ~~`1 e`~~ `xplanation>` _}}_ `,` _{{_ `\"summary\":<insight` ~~`2 s`~~ `ummary>, \"explanation\": <insight` ~~`2 e`~~ `xplanation>` _}}_ `]` _}}_\n```\n---GroundingRules---\n```\n```\nPointssupportedbydatashouldlisttheirdatareferencesasfollows:\n```\n```\n\"Thisisanexamplesentencesupportedbymultipledatareferences[Data:<datasetname>(recordids);\n<datasetname>(recordids)].\"\n```\n```\nDonotlistmorethan5recordidsinasinglereference.Instead,listthetop5mostrelevantrecord\nidsandadd\"+more\"toindicatethattherearemore.\n```\n```\nForexample:\n\"PersonXistheownerofCompanyYandsubjecttomanyallegationsofwrongdoing[Data:Reports(1),\n\n[1] ### **Instructions**\nYou will receive an instruction, evidence, and output, and optional preceding sentences. If the preceding sentence is given, the output should be the sentence that follows those preceding sentences. Your task is to evaluate if the output is fully supported by the information provided in the evidence.\nUse the following entailment scale to generate a score:\n\n[2] appended after the retrieved passage or generations. At the end of the output, _y_ (or _yT_ ), _C_ predicts the overall utility token **<mark>I</mark> S** **<mark>U</mark> SE** , and an augmented output with reflection tokens and the original input pair is added to _Dgen_ . See the example training data in Figure 2.\n\nClaims:\n- The provided context does not contain a specific title for a generated summary.\n- The JSON format template in the context includes a placeholder field for a title.\n- The placeholder field is formatted as \"title\": <report title>.\n- The placeholder field indicates where a title should be located.\n- The placeholder field is not an actual generated summary with a concrete title.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided context does not contain a specific title for a generated summary.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The JSON format template in the context includes a placeholder field for a title.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The placeholder field is formatted as \\\"title\\\": <report title>.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The placeholder field indicates where a title should be located.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The placeholder field is not an actual generated summary with a concrete title.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 171,
+    "prompt_eval_count": 620,
+    "total_duration": 1839624364
+  }
+}

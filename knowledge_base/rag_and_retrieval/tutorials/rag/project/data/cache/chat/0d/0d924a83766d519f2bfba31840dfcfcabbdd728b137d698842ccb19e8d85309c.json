@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers and methods are mentioned in the context of handling long contexts, retrieval structures, or hierarchical retrieval:\n\n*   **Liu et al. (2023) and Sun et al. (2021):** These are cited regarding the challenge that models tend to underutilize long-range context and experience diminishing performance as context length increases, particularly when pertinent information is embedded within lengthy contexts [raptor \u00a72 RELATED WORK].\n*   **Min et al. (2021):** Introduced the **Joint Passage Retrieval (JPR)** model, which uses a tree-decoding algorithm to handle passage diversity and relevance in multi-answer retrieval [raptor \u00a72 RELATED WORK].\n*   **Liu et al. (2021) and Arivazhagan et al. (2023):** Represent advancements in retrieval accuracy through **Dense Hierarchical Retrieval (DHR)** and **Hybrid Hierarchical Retrieval (HHR)**, which combine document and passage level retrievals and integrate sparse and dense retrieval methods [raptor \u00a72 RELATED WORK].\n*   **RAPTOR:** The paper itself proposes a method for \"Recursive Abstractive Processing for Tree-Organized Retrieval,\" which addresses retrieval augmentation and outperforms current methods on tasks requiring full-text or medium-length passage reasoning [raptor \u00a71 INTRODUCTION].\n\nThe excerpts do not explicitly mention papers specifically dedicated to \"multi-hop reasoning\" by name, but they do discuss hierarchical retrieval structures and the challenges of long contexts.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Liu et al. (2023) is cited regarding the challenge that models tend to underutilize long-range context.\",\n    \"Sun et al. (2021) is cited regarding the challenge that models tend to underutilize long-range context.\",\n    \"Liu et al. (2023) is cited regarding the challenge that models experience diminishing performance as context length increases.\",\n    \"Sun et al. (2021) is cited regarding the challenge that models experience diminishing performance as context length increases.\",\n    \"The cited challenges are particularly relevant when pertinent information is embedded within lengthy contexts.\",\n    \"Min et al. (2021) introduced the Joint Passage Retrieval (JPR) model.\",\n    \"The Joint Passage Retrieval (JPR) model uses a tree-decoding algorithm.\",\n    \"The Joint Passage Retrieval (JPR) model handles passage diversity and relevance in multi-answer retrieval.\",\n    \"Liu et al. (2021) represents an advancement in retrieval accuracy through Dense Hierarchical Retrieval (DHR).\",\n    \"Arivazhagan et al. (2023) represents an advancement in retrieval accuracy through Hybrid Hierarchical Retrieval (HHR).\",\n    \"Dense Hierarchical Retrieval (DHR) combines document and passage level retrievals.\",\n    \"Hybrid Hierarchical Retrieval (HHR) combines document and passage level retrievals.\",\n    \"Dense Hierarchical Retrieval (DHR) integrates sparse and dense retrieval methods.\",\n    \"Hybrid Hierarchical Retrieval (HHR) integrates sparse and dense retrieval methods.\",\n    \"RAPTOR proposes a method for Recursive Abstractive Processing for Tree-Organized Retrieval.\",\n    \"RAPTOR addresses retrieval augmentation.\",\n    \"RAPTOR outperforms current methods on tasks requiring full-text or medium-length passage reasoning.\",\n    \"The provided excerpts do not explicitly mention papers specifically dedicated to multi-hop reasoning by name.\",\n    \"The provided excerpts discuss hierarchical retrieval structures.\",\n    \"The provided excerpts discuss the challenges of long contexts.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 458,
+    "prompt_eval_count": 357,
+    "total_duration": 3625858773
+  }
+}

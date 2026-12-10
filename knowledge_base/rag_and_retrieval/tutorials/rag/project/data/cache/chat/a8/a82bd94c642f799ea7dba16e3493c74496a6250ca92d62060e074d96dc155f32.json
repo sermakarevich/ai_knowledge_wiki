@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **CRAG** integrates **large-scale web searches** using a commercial web search API (specifically mentioning the Google Search API) to retrieve URL links and web pages. It explicitly prefers **authoritative and regulated web pages like Wikipedia** to mitigate biases and ensure reliability [crag \u00a74.5 Web Search] [crag \u00a7B.3 Implementation Details].\n*   **Lost in the Middle** does not describe a retrieval system that fetches new external knowledge from the web. Instead, it evaluates models using **pre-provided search results** (documents) that are part of the input context, which may include distractors [lost_in_the_middle \u00a72.1 Experimental Setup]. The excerpts do not indicate that this paper retrieves from an external source during generation, but rather tests how models use long contexts of provided documents.\n\nTherefore, CRAG actively retrieves from the open web (with a preference for Wikipedia), while the Lost in the Middle paper uses static, pre-supplied documents in its experimental setup.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG integrates large-scale web searches.\",\n    \"CRAG uses a commercial web search API.\",\n    \"CRAG specifically mentions using the Google Search API.\",\n    \"CRAG retrieves URL links and web pages.\",\n    \"CRAG explicitly prefers authoritative and regulated web pages.\",\n    \"CRAG prefers Wikipedia to mitigate biases.\",\n    \"CRAG prefers Wikipedia to ensure reliability.\",\n    \"Lost in the Middle does not describe a retrieval system that fetches new external knowledge from the web.\",\n    \"Lost in the Middle evaluates models using pre-provided search results.\",\n    \"The pre-provided search results in Lost in the Middle are documents.\",\n    \"The documents in Lost in the Middle are part of the input context.\",\n    \"The documents in Lost in the Middle may include distractors.\",\n    \"The excerpts do not indicate that Lost in the Middle retrieves from an external source during generation.\",\n    \"Lost in the Middle tests how models use long contexts of provided documents.\",\n    \"CRAG actively retrieves from the open web.\",\n    \"CRAG has a preference for Wikipedia.\",\n    \"The Lost in the Middle paper uses static, pre-supplied documents in its experimental setup.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 266,
+    "prompt_eval_count": 262,
+    "total_duration": 2453930758
+  }
+}

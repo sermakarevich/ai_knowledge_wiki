@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself:\n\n*   **[2004.04906]**: This paper proposes implementing retrieval using **dense representations** alone, moving away from traditional sparse vector space models like TF-IDF or BM25.\n*   **[2112.01488]**: This paper discusses **late interaction models** that produce multi-vector representations at the token granularity, as an advancement over single-vector representations in neural information retrieval.\n*   **[2212.10496]**: This paper addresses the difficulty of creating effective **fully zero-shot dense retrieval systems** when no relevance labels are available, focusing on the encoding of relevance for retrieval.\n\nThe other excerpts focus on different aspects:\n*   **[2401.18059]** focuses on retrieving \"short contiguous chunks\" vs. holistic document context, which is a method for retrieval, but the excerpt emphasizes the limitation of existing methods and introduces a novel approach to how context is handled (likely affecting both retrieval and generation). However, compared to the explicit focus on retrieval mechanisms in the first three, this is less clearly defined as *only* improving the retrieval step in the snippet provided.\n*   **[2404.16130]** explicitly states that RAG fails on global questions and focuses on the failure mode of the overall RAG pipeline (retrieval + generation) rather than proposing a specific new retrieval algorithm in the snippet.\n\nTherefore, the papers most clearly proposing specific methods to improve the retrieval step are **[2004.04906]**, **[2112.01488]**, and **[2212.10496]**.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Paper [2004.04906] proposes implementing retrieval using dense representations alone.\",\n    \"Paper [2004.04906] moves away from traditional sparse vector space models like TF-IDF or BM25.\",\n    \"Paper [2112.01488] discusses late interaction models.\",\n    \"Paper [2112.01488] describes models that produce multi-vector representations at the token granularity.\",\n    \"Paper [2112.01488] presents its approach as an advancement over single-vector representations in neural information retrieval.\",\n    \"Paper [2212.10496] addresses the difficulty of creating effective fully zero-shot dense retrieval systems when no relevance labels are available.\",\n    \"Paper [2212.10496] focuses on the encoding of relevance for retrieval.\",\n    \"Paper [2401.18059] focuses on retrieving short contiguous chunks versus holistic document context.\",\n    \"Paper [2401.18059] emphasizes the limitation of existing methods.\",\n    \"Paper [2401.18059] introduces a novel approach to how context is handled.\",\n    \"Paper [2401.18059] is less clearly defined as only improving the retrieval step compared to the first three papers.\",\n    \"Paper [2404.16130] states that RAG fails on global questions.\",\n    \"Paper [2404.16130] focuses on the failure mode of the overall RAG pipeline.\",\n    \"Paper [2404.16130] does not propose a specific new retrieval algorithm in the provided snippet.\",\n    \"Papers [2004.04906], [2112.01488], and [2212.10496] are the papers most clearly proposing specific methods to improve the retrieval step.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 457,
+    "prompt_eval_count": 412,
+    "total_duration": 3637678393
+  }
+}

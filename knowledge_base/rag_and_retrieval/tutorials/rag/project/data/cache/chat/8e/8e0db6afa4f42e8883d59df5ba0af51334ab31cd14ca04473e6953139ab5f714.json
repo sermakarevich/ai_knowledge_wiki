@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the specific title of the generated summary in the example output is **\"Role of Tribune Spotlight\"**.\n\n[graphrag \u00a7E.2 Community Summary Generation]",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific title of the generated summary in the example output is \\\"Role of Tribune Spotlight\\\".\",\n    \"The information is based on provided excerpts.\",\n    \"The source of the information is graphrag \u00a7E.2 Community Summary Generation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 75,
+    "total_duration": 83196286514
+  }
+}

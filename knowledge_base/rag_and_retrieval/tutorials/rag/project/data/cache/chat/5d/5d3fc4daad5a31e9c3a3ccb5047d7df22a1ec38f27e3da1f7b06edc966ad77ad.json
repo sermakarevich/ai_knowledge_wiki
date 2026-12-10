@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Scope:** The paper explicitly evaluates ColBERTv2 on BEIR as part of its out-of-domain retrieval quality assessment [colbertv2 \u00a75.2].\n*   **Metrics:** It reports results using the official **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Task Categorization:** The evaluation divides the BEIR tasks into two categories: \u201csearch\u201d (natural queries and questions) and \u201csemantic relatedness\u201d (e.g., citation-relatedness and claim verification) [colbertv2 \u00a75.2].\n*   **Comparisons:** It compares ColBERTv2 against a wide range of models, including those with and without distillation (e.g., DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2) [colbertv2 \u00a75.2].\n*   **Data Version:** The paper notes that it uses an updated version of the data in BEIR for its Touch\u00e9 evaluation [colbertv2 \u00a7E].\n\n**RAPTOR**\n*   **Scope:** The provided excerpts for RAPTOR **do not mention** the BEIR benchmark. The excerpts focus on evaluations using the QuALITY, QASPER, and NarrativeQA datasets [raptor \u00a74].\n*   **Metrics:** The RAPTOR excerpts report metrics such as **Accuracy**, **Answer F1**, **ROUGE-L**, **BLEU-1**, **BLEU-4**, and **METEOR** [raptor \u00a74].\n*   **Comparisons:** RAPTOR is compared against baselines like SBERT, BM25, and DPR",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 evaluates its performance on the BEIR benchmark.\",\n    \"ColBERTv2's BEIR evaluation is part of its out-of-domain retrieval quality assessment.\",\n    \"ColBERTv2 reports BEIR results using the nDCG@10 metric.\",\n    \"ColBERTv2 categorizes BEIR tasks into 'search' and 'semantic relatedness'.\",\n    \"ColBERTv2 defines 'search' tasks as involving natural queries and questions.\",\n    \"ColBERTv2 defines 'semantic relatedness' tasks as including citation-relatedness and claim verification.\",\n    \"ColBERTv2 compares its performance against models with and without distillation.\",\n    \"ColBERTv2 compares its performance against DPR-MARCO.\",\n    \"ColBERTv2 compares its performance against ANCE.\",\n    \"ColBERTv2 compares its performance against MoDIR.\",\n    \"ColBERTv2 compares its performance against TAS-B.\",\n    \"ColBERTv2 compares its performance against SPLADEv2.\",\n    \"ColBERTv2 compares its performance against RocketQAv2.\",\n    \"ColBERTv2 uses an updated version of BEIR data for its Touch\u00e9 evaluation.\",\n    \"The provided RAPTOR excerpts do not mention the BEIR benchmark.\",\n    \"The provided RAPTOR excerpts focus on evaluations using the QuALITY dataset.\",\n    \"The provided RAPTOR excerpts focus on evaluations using the QASPER dataset.\",\n    \"The provided RAPTOR excerpts focus on evaluations using the NarrativeQA dataset.\",\n    \"RAPTOR reports metrics including Accuracy.\",\n    \"RAPTOR reports metrics including Answer F1.\",\n    \"RAPTOR reports metrics including ROUGE-L.\",\n    \"RAPTOR reports metrics including BLEU-1.\",\n    \"RAPTOR reports metrics including BLEU-4.\",\n    \"RAPTOR reports metrics including METEOR.\",\n    \"RAPTOR is compared against the SBERT baseline.\",\n    \"RAPTOR is compared against the BM25 baseline.\",\n    \"RAPTOR is compared against the DPR baseline.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 446,
+    "prompt_eval_count": 422,
+    "total_duration": 36557550707
+  }
+}

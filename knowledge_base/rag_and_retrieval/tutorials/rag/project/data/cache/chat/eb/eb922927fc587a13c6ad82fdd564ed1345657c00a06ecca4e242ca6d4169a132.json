@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step (including pre-retrieval optimization, adaptive retrieval triggers, or retrieval robustness) rather than focusing solely on generation or final answer evaluation:\n\n*   **Self-RAG [25]**: Proposes the use of \u201creflection tokens\u201d (specifically \u201cretrieve\u201d and \u201ccritic\u201d tokens) to allow the model to autonomously decide when to activate retrieval and conducts a fragment-level beam search across multiple paragraphs to derive the most coherent sequence during retrieval [rag_survey \u00a712].\n*   **Yoran et al. (2024)**: Designed an NLI (Natural Language Inference) model to identify irrelevant context, thereby improving the robustness of the retrieval process [crag \u00a7Advanced RAG].\n*   **Jiang et al. (2023)**: Actively anticipates future content to decide *when* and *what* to retrieve in long-form generation, optimizing the timing and content of the retrieval step [crag \u00a7Advanced RAG].\n*   **SAIL (Luo et al., 2023)**: Tuned on instructions to insert retrieved documents before instructions, optimizing how retrieval is integrated into the process [crag \u00a7Advanced RAG].\n*   **Toolformer (Schick et al., 2023)**: Pre-trained for calling APIs (such as Wikipedia) to facilitate the retrieval of external knowledge [crag \u00a7Advanced RAG].\n\nAdditionally, the **rag_survey** generally describes pre-retrieval strategies such as enhancing data granularity, optimizing index structures, adding metadata, and query rewriting/expansion as methods to optimize the retrieval stage [rag_survey \u00a7Pre-retrieval process].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Self-RAG proposes the use of reflection tokens.\",\n    \"Self-RAG uses specific reflection tokens named 'retrieve' and 'critic'.\",\n    \"Self-RAG allows the model to autonomously decide when to activate retrieval.\",\n    \"Self-RAG conducts a fragment-level beam search across multiple paragraphs.\",\n    \"Self-RAG aims to derive the most coherent sequence during retrieval.\",\n    \"Yoran et al. (2024) designed an NLI model.\",\n    \"The NLI model by Yoran et al. (2024) is used to identify irrelevant context.\",\n    \"The NLI model by Yoran et al. (2024) improves the robustness of the retrieval process.\",\n    \"Jiang et al. (2023) actively anticipates future content.\",\n    \"Jiang et al. (2023) uses anticipation to decide when to retrieve.\",\n    \"Jiang et al. (2023) uses anticipation to decide what to retrieve.\",\n    \"Jiang et al. (2023) applies these methods in long-form generation.\",\n    \"Jiang et al. (2023) optimizes the timing of the retrieval step.\",\n    \"Jiang et al. (2023) optimizes the content of the retrieval step.\",\n    \"SAIL (Luo et al., 2023) is tuned on instructions to insert retrieved documents before instructions.\",\n    \"SAIL (Luo et al., 2023) optimizes how retrieval is integrated into the process.\",\n    \"Toolformer (Schick et al., 2023) is pre-trained for calling APIs.\",\n    \"Toolformer (Schick et al., 2023) facilitates the retrieval of external knowledge.\",\n    \"The rag_survey describes pre-retrieval strategies.\",\n    \"The rag_survey lists enhancing data granularity as a pre-retrieval strategy.\",\n    \"The rag_survey lists optimizing index structures as a pre-retrieval strategy.\",\n    \"The rag_survey lists adding metadata as a pre-retrieval strategy.\",\n    \"The rag_survey lists query rewriting as a pre-retrieval strategy.\",\n    \"The rag_survey lists query expansion as a pre-retrieval strategy.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 505,
+    "prompt_eval_count": 398,
+    "total_duration": 4126671747
+  }
+}

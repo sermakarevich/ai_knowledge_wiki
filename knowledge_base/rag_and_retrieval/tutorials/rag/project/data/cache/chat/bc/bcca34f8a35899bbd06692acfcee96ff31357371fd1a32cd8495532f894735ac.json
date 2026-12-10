@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n1.  **Hierarchical Trees and Structural Indices:**\n    *   **RAPTOR** proposes a method of recursive abstractive processing for tree-organized retrieval, establishing a hierarchical structure for documents [raptor].\n    *   The **[rag_survey]** identifies several methods using structural indexing, including hierarchical index structures where files are arranged in parent-child relationships with data summaries stored at each node [rag_survey].\n    *   **G-Retriever** integrates Graph Neural Networks (GNNs) with LLMs and RAG to enhance graph comprehension and utilizes the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval [rag_survey].\n    *   **KnowledGPT** generates knowledge base (KB) search queries and stores knowledge in a personalized base, enhancing the RAG model\u2019s knowledge richness using structured data like knowledge graphs [rag_survey].\n    *   **GraphRAG** (described in **[graphrag]**) generates a graph index from source data and applies graph-based community detection to create a thematic partitioning of the data, contrasting with approaches that simply use hierarchical indexing for summaries [graphrag].\n\n2.  **Self-Reflective and Iterative Loops:**\n    *   **Self-RAG** introduces Self-Reflective Retrieval-Augmented Generation, which trains a language model to learn to reflect on its own generation process by generating reflection tokens to indicate the need for retrieval on demand and to critique its own output for factuality and quality [self_rag].\n    *   **CRAG** proposes a method to improve retrieval quality by correcting retrieval results judged to be of low quality, augmenting RAG with corrective strategies [crag].\n    *   **Recite** is noted in the **[rag_survey]** as a method that iteratively creates an unbounded memory pool with a retrieval-enhanced generator [rag_survey].\n    *   **Self-Mem** (or Selfmem) is mentioned in **[rag_survey]** as iteratively creating an unbounded memory pool using a memory selector [rag_survey].\n    *   **GenRead** replaces the retriever with an LLM generator to find that LLM-generated contexts often contain more accurate answers, representing an alternative to standard external retrieval [rag_survey].\n    *   **Iterative Retrieval** is described generally in **[rag_survey]** as a process where the knowledge base is repeatedly searched based on the initial query and the text generated so far [rag_survey].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies all three papers mentioned in the reference answer (RAPTOR, GraphRAG/From Local to Global, and Self-RAG) and accurately describes their structural or iterative approaches, while also providing additional relevant context.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 775,
+    "total_duration": 1347360052
+  }
+}

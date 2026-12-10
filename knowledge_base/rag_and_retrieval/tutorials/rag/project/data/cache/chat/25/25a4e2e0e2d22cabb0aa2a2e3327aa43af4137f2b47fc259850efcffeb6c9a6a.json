@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: The RAG approach to FEVER and the SELF-RAG context selection strategy differ in several important ways regarding how they handle retrieved evidence:\n\n**RAG's approach to FEVER:**\n- RAG does **not** use supervision on retrieved evidence. It retrieves its own evidence from Wikipedia and classifies the claim (supports/refutes/not enough info) by re-generating the claim, classifying using the final hidden state representation, and then marginalizing across documents to obtain class probabilities.\n- It does not explicitly assess whether the retrieved passages are relevant or irrelevant. Instead, it simply incorporates whatever documents it retrieves into the classification process.\n- Despite lacking retrieval supervision, RAG achieves accuracy within 2.7% of models that are given gold evidence sentences, and its top retrieved document matches a gold article in 71% of cases.\n\n**SELF-RAG's context selection strategy:**\n- SELF-RAG actively **critiques** the relevance of retrieved passages. When retrieved passages are not relevant, it explicitly generates a flag (ISREL=Irrelevant) indicating that the following answer may not be factually grounded.\n- It relies much more heavily on the retrieved evidence: only 2% of its correct answers are not included in the provided passages, compared to 15\u201320% for other instruction-tuned models (Alpaca, Llama2-Chat).\n- Other models in the comparison continue to generate plausible answers even when the retrieved passages are irrelevant, whereas SELF-RAG signals its uncertainty about grounding.\n\n**Key distinction:** RAG treats retrieved evidence as an implicit input to a classification function without explicitly evaluating its quality or relevance, while SELF-RAG incorporates a self-reflective mechanism that judges whether the retrieved context is actually relevant before relying on it, and explicitly flags when it is not. RAG's strength lies in not requiring any retrieval supervision at all, whereas SELF-RAG's strength lies in its ability to detect and signal when retrieved evidence is insufficient or irrelevant.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Passage A's RAG approach lacks supervision on retrieved evidence, but it incorrectly attributes the context selection strategies in Passage B to 'SELF-RAG' and specific mechanisms (like ISREL flags) that are not mentioned in the reference answer, which describes general strategies like reranking and compression.\"\n}",
+  "usage": {
+    "eval_count": 82,
+    "prompt_eval_count": 583,
+    "total_duration": 1480376383
+  }
+}

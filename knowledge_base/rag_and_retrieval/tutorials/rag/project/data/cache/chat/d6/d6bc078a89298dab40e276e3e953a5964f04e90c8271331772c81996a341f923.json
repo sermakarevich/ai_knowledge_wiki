@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided excerpts do not explicitly label any passages as \"Passage A\" or \"Passage B,\" so I will interpret the question as contrasting the two most distinct evaluation-metric approaches present in the documents: the **traditional-metrics framework** (rag_survey) versus the **LLM-based automated evaluation** (ragas / graphrag).\n\n**Traditional-metrics approach (rag_survey):**\n- Maps a fixed set of conventional NLP metrics\u2014Accuracy, EM, Recall, Precision, BLEU, ROUGE/ROUGE-L, Cosine Similarity, Hit Rate, MRR, NDCG, R-Rate\u2014to specific RAG evaluation aspects (Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, Counterfactual Robustness) in a tabular form [rag_survey \u00a7C. Evaluation Aspects, Table III].\n- Supplements these with named benchmarks (RGB, RECALL, CRUD) and automated tools (RAGAS, ARES, TruLens) that \"employ LLMs to adjudicate the quality scores\" [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n- Explicitly cautions that these are \"traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" [rag_survey \u00a7C. Evaluation Aspects].\n\n**LLM-based automated-evaluation approach (ragas / graphrag):**\n- **Ragas** frames evaluation as a *pairwise comparison* task: the model is asked to choose the preferred of two answers or two context fragments, and performance is measured as the fraction of instances where the model's choice matches a human annotator's choice (i.e., accuracy of agreement) [ragas \u00a75 Experiments]. It is benchmarked against two LLM baselines\u2014**GPT Score** (a 0\u201310 scalar rating per quality dimension) and **GPT Ranking** (direct selection of the preferred candidate)\u2014and the Ragas metrics are shown to align more closely with human judgements than either baseline [ragas \u00a75 Experiments].\n- **GraphRAG** similarly uses *head-to-head win-rate percentages* across multiple questions, with an LLM acting as judge, and additionally incorporates **claim-based metrics** (e.g., counting supported vs. unsupported claims). It reports that the aggregated LLM label matched the claim-based label in 78 % of pairwise comparisons for comprehensiveness and 69\u201370 % for diversity, indicating \"moderately strong alignment\" between the two sub-metrics [graphrag \u00a75.2 Experiment 2].\n\n**Key differences in approach:**\n\n| Dimension | rag_survey (traditional) | ragas / graphrag (LLM-based) |\n|---|---|---|\n| Metric type | Fixed, task-specific scores (BLEU, ROUGE, EM, etc.) | Pairwise preference / win-rate; claim counts |\n| Reference standard | Ground-truth answers or reference texts | Human-annotator agreement or LLM-as-judge |\n| Granularity | Aspect-by-aspect table mapping | Holistic quality dimensions (faithfulness, answer relevance, context relevance; comprehensiveness, diversity) |\n| Standardization | Acknowledged as *not yet* mature or standardized [rag_survey \u00a7C] | Custom prompts and aggregation rules; sensitivity to thresholds noted [graphrag \u00a76.1] |\n| Role of LLMs | LLMs used as *scorers* inside tools (RAGAS, ARES, TruLens) [rag_survey \u00a7D] | LLMs are the *primary evaluators* performing comparisons or claim verification [ragas \u00a75; graphrag \u00a75.2] |\n\nIn short, the rag_survey excerpt catalogs a menu of conventional metrics and benchmarks, whereas the ragas and graphrag excerpts treat the LLM itself as the evaluation instrument, measuring agreement with human judgements or internal claim consistency rather than computing a fixed formula over token overlaps.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts do not explicitly label any passages as 'Passage A' or 'Passage B'.\",\n    \"The question is interpreted as contrasting the traditional-metrics framework (rag_survey) versus the LLM-based automated evaluation (ragas / graphrag).\",\n    \"The rag_survey document maps a fixed set of conventional NLP metrics to specific RAG evaluation aspects.\",\n    \"The conventional NLP metrics mapped in rag_survey include Accuracy, EM, Recall, Precision, BLEU, ROUGE/ROUGE-L, Cosine Similarity, Hit Rate, MRR, NDCG, and R-Rate.\",\n    \"The RAG evaluation aspects mapped in rag_survey include Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness.\",\n    \"The mapping of metrics to aspects in rag_survey is presented in a tabular form.\",\n    \"The rag_survey document supplements metrics with named benchmarks including RGB, RECALL, and CRUD.\",\n    \"The rag_survey document supplements metrics with automated tools including RAGAS, ARES, and TruLens.\",\n    \"The tools RAGAS, ARES, and TruLens employ LLMs to adjudicate quality scores.\",\n    \"The rag_survey document cautions that traditional measures do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\",\n    \"Ragas frames evaluation as a pairwise comparison task.\",\n    \"In the Ragas framework, the model is asked to choose the preferred of two answers or two context fragments.\",\n    \"Ragas performance is measured as the fraction of instances where the model's choice matches a human annotator's choice.\",\n    \"Ragas is benchmarked against two LLM baselines: GPT Score and GPT Ranking.\",\n    \"GPT Score is defined as a 0\u201310 scalar rating per quality dimension.\",\n    \"GPT Ranking is defined as the direct selection of the preferred candidate.\",\n    \"Ragas metrics are shown to align more closely with human judgements than GPT Score or GPT Ranking.\",\n    \"GraphRAG uses head-to-head win-rate percentages across multiple questions.\",\n    \"GraphRAG uses an LLM acting as a judge for win-rate calculations.\",\n    \"GraphRAG incorporates claim-based metrics, such as counting supported versus unsupported claims.\",\n    \"GraphRAG reports that the aggregated LLM label matched the claim-based label in 78% of pairwise comparisons for comprehensiveness.\",\n    \"GraphRAG reports that the aggregated LLM label matched the claim-based label in 69\u201370% of pairwise comparisons for diversity.\",\n    \"The alignment between LLM labels and claim-based labels in GraphRAG is described as 'moderately strong'.\",\n    \"The rag_survey approach uses fixed, task-specific scores such as BLEU, ROUGE, and EM.\",\n    \"The ragas and graphrag approaches use pairwise preference, win-rates, or claim counts.\",\n    \"The reference standard for the rag_survey approach is ground-truth answers or reference texts.\",\n    \"The reference standard for the ragas and graphrag approaches is human-annotator agreement or LLM-as-judge.\",\n    \"The rag_survey approach uses aspect-by-aspect table mapping for granularity.\",\n    \"The ragas and graphrag approaches use holistic quality dimensions such as faithfulness, answer relevance, context relevance, comprehensiveness, and diversity.\",\n    \"The rag_survey approach acknowledges that its metrics are not yet mature or standardized.\",\n    \"The ragas and graphrag approaches use custom prompts and aggregation rules.\",\n    \"The ragas and graphrag approaches note sensitivity to thresholds.\",\n    \"In the rag_survey approach, LLMs are used as scorers inside tools like RAGAS, ARES, and TruLens.\",\n    \"In the ragas and graphrag approaches, LLMs are the primary evaluators performing comparisons or claim verification.\",\n    \"The rag_survey excerpt catalogs a menu of conventional metrics and benchmarks.\",\n    \"The ragas and graphrag excerpts treat the LLM itself as the evaluation instrument.\",\n    \"The ragas and graphrag approaches measure agreement with human judgements or internal claim consistency rather than computing a fixed formula over token overlaps.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 921,
+    "prompt_eval_count": 870,
+    "total_duration": 7581954126
+  }
+}

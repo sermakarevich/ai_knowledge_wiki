@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**1. RAPTOR (Sarthi et al., 2024)**\n*   **Multi-hop/Multi-document Reasoning:** The paper explicitly targets \"thematic questions that require integrating knowledge from multiple parts of a text\" and \"complex, multi-step reasoning\" [raptor \u00a7ABSTRACT]. It addresses the limitation of traditional retrieval methods that retrieve only short contiguous chunks, which limits holistic understanding [raptor \u00a71 INTRODUCTION].\n*   **Recursive Retrieval Structures:** RAPTOR introduces a novel approach of \"recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up\" [raptor \u00a7ABSTRACT]. This creates a \"structured, multi-layered tree representation\" that allows nodes to be grouped based on semantic similarity rather than just order [raptor \u00a73 METHODS].\n*   **Global Summarization/Long Contexts:** The method is designed to integrate information across \"lengthy documents at different levels of abstraction\" [raptor \u00a7ABSTRACT]. It specifically mentions handling tasks like understanding an entire book (e.g., NarrativeQA) and improves performance on the QuALITY benchmark, which involves complex reasoning [raptor \u00a71 INTRODUCTION; raptor \u00a74.1 CONTRIBUTION OF THE TREE STRUCTURE].\n\n**2. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n*   **Recursive Retrieval:** The survey defines and discusses \"Recursive Retrieval\" as a technique used to improve depth and relevance by iteratively refining search queries or processing data in a hierarchical manner [rag_survey \u00a7B. Recursive Retrieval].\n*   **Hierarchical/Global Summarization:**",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR (Sarthi et al., 2024) addresses multi-hop or multi-document reasoning.\",\n    \"RAPTOR (Sarthi et al., 2024) addresses long contexts.\",\n    \"RAPTOR (Sarthi et al., 2024) addresses global summarization.\",\n    \"RAPTOR (Sarthi et al., 2024) addresses recursive retrieval structures.\",\n    \"RAPTOR targets thematic questions that require integrating knowledge from multiple parts of a text.\",\n    \"RAPTOR targets complex, multi-step reasoning.\",\n    \"RAPTOR addresses the limitation of traditional retrieval methods that retrieve only short contiguous chunks.\",\n    \"RAPTOR introduces a method of recursively embedding chunks of text.\",\n    \"RAPTOR introduces a method of clustering chunks of text.\",\n    \"RAPTOR introduces a method of summarizing chunks of text.\",\n    \"RAPTOR constructs a tree with differing levels of summarization from the bottom up.\",\n    \"RAPTOR creates a structured, multi-layered tree representation.\",\n    \"RAPTOR groups nodes based on semantic similarity rather than just order.\",\n    \"RAPTOR is designed to integrate information across lengthy documents at different levels of abstraction.\",\n    \"RAPTOR handles tasks like understanding an entire book.\",\n    \"RAPTOR improves performance on the QuALITY benchmark.\",\n    \"The RAG Survey defines and discusses Recursive Retrieval.\",\n    \"Recursive Retrieval is a technique used to improve depth and relevance.\",\n    \"Recursive Retrieval involves iteratively refining search queries.\",\n    \"Recursive Retrieval involves processing data in a hierarchical manner.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 354,
+    "prompt_eval_count": 422,
+    "total_duration": 5644016324
+  }
+}

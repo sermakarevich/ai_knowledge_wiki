@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the consequences of choosing chunk sizes that are too long (or too small, as implied by the trade-off) are:\n\n1.  **Longer text chunks:** They require fewer LLM calls (reducing cost) but suffer from **degraded recall of information that appears early in the chunk** [graphrag \u00a73.1.1]. Additionally, the LLM tends to **extract few entities** from chunks of larger size [graphrag \u00a7A.2].\n2.  **Smaller text chunks:** While not explicitly detailed as a negative consequence in the same sentence structure, the text notes that smaller chunks (e.g., 600 tokens vs 2400) result in the LLM extracting **more entity references** (implying higher cost due to more calls, as larger chunks are \"less costly in terms of calls\") [graphrag \u00a7A.2]. The general trade-off mentioned is between cost (number of LLM calls) and recall/precision [graphrag \u00a73.1.1].\n\nSpecifically regarding the \"Index process\" (which involves splitting documents into chunks and extracting entities), the text states:\n*   **Longer chunks:** \"suffer from degraded recall of information that appears early in the chunk\" and the LLM \"tends to extract few entities\" [graphrag \u00a73.1.1, \u00a7A.2].\n*   **Smaller chunks:** Require more LLM calls (increasing cost) but allow for more entity extraction [graphrag \u00a73.1.1, \u00a7A.2].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Longer text chunks require fewer LLM calls.\",\n    \"Longer text chunks reduce cost.\",\n    \"Longer text chunks suffer from degraded recall of information that appears early in the chunk.\",\n    \"The LLM tends to extract few entities from chunks of larger size.\",\n    \"Smaller text chunks result in the LLM extracting more entity references.\",\n    \"Smaller text chunks imply higher cost due to more LLM calls.\",\n    \"There is a trade-off between cost and recall/precision regarding chunk size.\",\n    \"The index process involves splitting documents into chunks.\",\n    \"The index process involves extracting entities.\",\n    \"Longer chunks suffer from degraded recall of information that appears early in the chunk.\",\n    \"The LLM tends to extract few entities from longer chunks.\",\n    \"Smaller chunks require more LLM calls.\",\n    \"Smaller chunks increase cost.\",\n    \"Smaller chunks allow for more entity extraction.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 214,
+    "prompt_eval_count": 371,
+    "total_duration": 2150320607
+  }
+}

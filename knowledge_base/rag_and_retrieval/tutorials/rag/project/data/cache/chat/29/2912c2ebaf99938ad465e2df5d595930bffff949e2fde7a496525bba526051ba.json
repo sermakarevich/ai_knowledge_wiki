@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] ToC [57] creates a clarification tree that systematically optimizes the ambiguous parts in the Query. It can be particularly useful in complex search scenarios where the user\u2019s needs are not entirely clear from the outset or where the information sought is highly specialized or nuanced. The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. \n\nTo address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive \n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106].\n\n[1] [raptor] (2023) highlights a potential shortcoming: contiguous segmentation might not capture the complete semantic depth of the text. Reading extracted snippets from technical or scientific documents may lack important context making them difficult to read or even misleading. (Cohan & Goharian, 2017; Newman et al., 2023; Zhang et al., 2023). \n\n**Recursive summarization as Context** Summarization techniques provide a condensed view of documents, enabling more focused engagement with the content (Angelidis & Lapata, 2018). The summarization/snippet model by Gao et al. (2023) uses summarizations and snippets of passages, which improves correctness on most datasets but can sometimes be a lossy means of compression. The recursive-abstractive summarization model by Wu et al.\n\n[2] [lost_in_the_middle] Dao et al. (2022) instead provide a faster exact attention by a carefully- \n\ncrafted IO-aware CUDA kernel. Separately, there are attempts to do away with attention entirely to remove quadratic sequence length complexity, often through convolution and/or linear RNNs, e.g., in RWKV (Peng, 2023), S4 (Gu et al., 2022), or Hyena (Poli et al., 2023). Many prior efforts evaluate perplexity on a diverse web corpus as a proxy for the ability to process long contexts; this work shows that precise knowledge access on long contexts may be an added challenge. \n\n### **6.2 How Do Language Models Use Context?** \n\nThe pioneering work of Khandelwal et al. (2018) showed that small LSTM language models make increasingly coarse use of longer-term context; Sankar et al. (2019) found similar results in dialogue models.\n\n[3] [graphrag] # From Local to Global: A Graph RAG Approach to Query-Focused Summarization\n\n<!-- page 1 -->\n# **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** \n\n**Darren Edge**<sup>**1\u2020**</sup> **Ha Trinh**<sup>**1\u2020**</sup> **Newman Cheng**<sup>**2**</sup> **Joshua Bradley**<sup>**2**</sup> **Alex Chao**<sup>**3**</sup> \n\n**Apurva Mody**<sup>**3**</sup> **Steven Truitt**<sup>**2**</sup> **Dasha Metropolitansky**<sup>**1**</sup> **Robert Osazuwa Ness**<sup>**1**</sup> \n\n**Jonathan Larson**<sup>**1**</sup> \n\n1Microsoft Research \n\n2Microsoft Strategic Missions and Technologies \n\n3Microsoft Office of the CTO \n\n_{_ `daedge,trinhha,newmancheng,joshbradley,achao,moapurva, steventruitt,dasham,robertness,jolarso` _}_ `@microsoft.com` \n\n\u2020These authors contributed equally to this work \n\n## **Abstract** \n\nThe use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text.\n\n[4] [rag_survey] Subramanian, E. Bakhturina, M. Shoeybi, and B. Catanzaro, \u201cRetrieval meets long context large language models,\u201d _arXiv preprint arXiv:2310.03025_ , 2023. \n\n- [61] H. Trivedi, N. Balasubramanian, T.\n\nClaims:\n- The rag_survey paper discusses recursive retrieval techniques.\n- The rag_survey paper discusses multi-hop retrieval techniques.\n- Recursive retrieval uses a structured index to process data hierarchically.\n- Recursive retrieval involves summarizing sections before secondary retrieval.\n- Multi-hop retrieval is designed to extract interconnected information from graph-structured data sources.\n- The raptor paper addresses recursive summarization as a method to provide context.\n- The raptor paper notes that contiguous segmentation may lack semantic depth.\n- The raptor paper states that summarization techniques enable more focused engagement with content.\n- The lost_in_the_middle paper addresses the challenge of long contexts.\n- The lost_in_the_middle paper shows that precise knowledge access in long contexts is a distinct challenge compared to general perplexity evaluation.\n- The lost_in_the_middle paper discusses how language models use long-term context.\n- The graphrag paper addresses global summarization over entire text corpora.\n- The graphrag paper proposes a graph-based approach called GraphRAG.\n- GraphRAG is designed to handle questions that require understanding the whole dataset rather than just retrieving specific snippets.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The rag_survey paper discusses recursive retrieval techniques.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The rag_survey paper discusses multi-hop retrieval techniques.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval uses a structured index to process data hierarchically.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval involves summarizing sections before secondary retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Multi-hop retrieval is designed to extract interconnected information from graph-structured data sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The raptor paper addresses recursive summarization as a method to provide context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The raptor paper notes that contiguous segmentation may lack semantic depth.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The raptor paper states that summarization techniques enable more focused engagement with content.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The lost_in_the_middle paper addresses the challenge of long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The lost_in_the_middle paper shows that precise knowledge access in long contexts is a distinct challenge compared to general perplexity evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The lost_in_the_middle paper discusses how language models use long-term context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The graphrag paper addresses global summarization over entire text corpora.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The graphrag paper proposes a graph-based approach called GraphRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG is designed to handle questions that require understanding the whole dataset rather than just retrieving specific snippets.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 469,
+    "prompt_eval_count": 1391,
+    "total_duration": 5650790833
+  }
+}

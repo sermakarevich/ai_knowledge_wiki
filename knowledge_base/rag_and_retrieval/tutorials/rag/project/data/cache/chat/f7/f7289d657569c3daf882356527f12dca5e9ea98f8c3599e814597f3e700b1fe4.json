@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [lost_in_the_middle] Gautier Izacard and Edouard Grave. 2021. Leveraging passage retrieval with generative models for open domain question answering. In _Proc. of EACL_ .\n\n[1] [dpr] Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering. _ArXiv_ , abs/2007.01282.\n\n[2] [colbertv2] Gautier Izacard, Fabio Petroni, Lucas Hosseini, Nicola De Cao, Sebastian Riedel, and Edouard Grave. 2020. A memory efficient baseline for open domain question answering. _arXiv preprint arXiv:2012.15156_ .\n\nClaims:\n- The provided documents do not contain information regarding the 'HyDE paper'.\n- The provided documents do not contain information regarding the description of a contrastive encoder in the 'HyDE paper'.\n- The provided excerpts show that the Dense Passage Retrieval paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\n- The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\n- The provided excerpts do not explicitly label the citation of the 2020 paper as 'related work' within the body text.\n- The provided excerpts do not provide the context requested for the first part of the question.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain information regarding the 'HyDE paper'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided documents do not contain information regarding the description of a contrastive encoder in the 'HyDE paper'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts show that the Dense Passage Retrieval paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not explicitly label the citation of the 2020 paper as 'related work' within the body text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not provide the context requested for the first part of the question.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 261,
+    "prompt_eval_count": 378,
+    "total_duration": 2231915229
+  }
+}

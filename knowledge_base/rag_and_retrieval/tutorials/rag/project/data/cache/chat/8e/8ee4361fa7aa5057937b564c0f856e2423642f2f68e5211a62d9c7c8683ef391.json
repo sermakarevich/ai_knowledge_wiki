@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: The provided excerpts identify several papers and techniques that address multi-hop, multi-document, long-context, and recursive reasoning challenges:\n\n1.  **RAPTOR (2401.18059):** This paper specifically addresses the issue of semantic depth and connection in long texts by building a recursive tree structure. It introduces a novel approach of recursively embedding, clustering, and summarizing chunks of text to create a tree with differing levels of summarization. This allows the model to integrate information across lengthy documents at different levels of abstraction, improving performance on complex, multi-step reasoning tasks like the QuALITY benchmark [2401.18059]. It critiques traditional methods that retrieve only short contiguous chunks, which limit holistic understanding of the overall document context [2401.18059].\n\n2.  **GraphRAG (2404.16130):** This paper addresses \"global sensemaking\" over an entire corpus, which is distinct from standard vector RAG that focuses on explicit fact retrieval. It uses a knowledge graph structure where community detection partitions the graph into groups that are summarized in parallel. This approach enables the system to answer queries that require reading a large amount of material by synthesizing perspectives from multiple analysts and creating global summaries [2404.16130].\n\n3.  **RAG Survey (2312.10997):** This survey discusses specific techniques for handling complex queries:\n    *   **Recursive Retrieval:** Described as a process that refines the user query and breaks down problems into sub-problems, often using a structured index to process data hierarchically (e.g., summarizing sections before retrieval) [2312.10997].\n    *   **Multi-hop Retrieval:** Noted as a technique designed to delve deeper into graph-structured data sources to extract interconnected information, often used in conjunction with recursive retrieval [2312.10997].\n    *   **Adaptive Retrieval:** Methods like Flare and Self-RAG, which allow LLMs to determine when to retrieve information, are discussed as ways to enhance efficiency and relevance, particularly for complex scenarios where the model must actively judge its need for external knowledge [2312.10997].\n\n4.  **Lost in the Middle (2307.03172):** While not proposing a retrieval solution itself, this paper analyzes the challenge of long-context usage. It demonstrates that LLMs performance degrades significantly when relevant information is located in the middle of long input contexts, indicating that current models do not robustly make use of long contexts without specific architectural or prompting interventions [2307.03172].\n\n5.  **HotpotQA and MultiHop-RAG (2112.01488 / 2404.16130):** The corpus references datasets like HotpotQA and MultiHop-RAG as benchmarks specifically oriented toward multi-hop question answering and diverse, explainable reasoning [2112.01488, 2404.16130].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies all three specific papers mentioned in the reference answer (Lost in the Middle, RAPTOR, and Graph RAG) and accurately describes their relevance to multi-hop or multi-document reasoning.\"\n}",
+  "usage": {
+    "eval_count": 58,
+    "prompt_eval_count": 917,
+    "total_duration": 1399925826
+  }
+}

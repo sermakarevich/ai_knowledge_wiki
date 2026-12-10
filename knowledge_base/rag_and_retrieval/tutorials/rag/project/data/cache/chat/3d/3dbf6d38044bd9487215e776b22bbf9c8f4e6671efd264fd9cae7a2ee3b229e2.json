@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[hyde \u00a7**Precise Zero-Shot Dense Retrieval without Relevance Labels** > **References**]\n, Jonathan Chang, Mike Tian-Jian Jiang, Han Wang, Matteo Manica, Sheng Shen, Zheng Xin Yong, Harshit Pandey, Rachel Bawden, Thomas Wang, Trishala Neeraj, Jos Rozen, Abheesht Sharma, Andrea Santilli, Thibault F\u00e9vry, Jason Alan Fries, Ryan Teehan, Teven Le Scao, Stella Biderman, Leo Gao, Thomas Wolf, and Alexander M. Rush. 2022. Multitask prompted training enables zero-shot task generalization. In _The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022_ . OpenReview.net. \n\n- Yi Tay, Vinh Q\n\n[hyde \u00a7**Precise Zero-Shot Dense Retrieval without Relevance Labels** > **References**]\n Thibault F\u00e9vry, Jason Alan Fries, Ryan Teehan, Teven Le Scao, Stella Biderman, Leo Gao, Thomas Wolf, and Alexander M. Rush. 2022. Multitask prompted training enables zero-shot task generalization. In _The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022_ . OpenReview.net. \n\n- Yi Tay, Vinh Q. Tran, Mostafa Dehghani, Jianmo Ni, Dara Bahri, Harsh Mehta, Zhen Qin, Kai Hui, Zhe Zhao, Jai Prakash Gupta, Tal Schuster, William W. Cohen, and Donald Metzler. 2022\n\n[hyde \u00a7**Precise Zero-Shot Dense Retrieval without Relevance Labels** > **References**]\n Rusch, Marc Pickett, Kathleen S. Meier-Hellstern, Meredith Ringel Morris, Tulsee Doshi, Renelito Delos Santos, Toju Duke, Johnny Soraker, Ben Zevenbergen, Vinodkumar Prabhakaran, Mark Diaz, Ben Hutchinson, Kristen Olson, Alejandra Molina, Erin Hoffman-John, Josh Lee, Lora Aroyo, Ravi Rajakumar, Alena Butryna, Matthew Lamm, Viktoriya Kuzmina, Joe Fenton, Aaron Cohen, Rachel Bernstein, Ray Kurzweil, Blaise Aguera-Arcas, Claire Cui, Marian Croak, Ed H. Chi, and Quoc Le. 2022. Lamda: Language models\n\n[ragas \u00a7**Ragas: Automated Evaluation of Retrieval Augmented Generation** > **A Examples from WikiEval**]\n It was completed<br>in 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife of<br>Sayajirao Gaekwad III of Baroda State. It was built in Indo-Saracenic architecture style.<br>History. Chimnabai Clock Tower was built in 1896. The tower was named after Chimnabai<br>I (1864\u20131885), a queen and the first wife of Sayajirao Gaekwad III of Baroda State. It was<br>inaugurated by Mir Kamaluddin Hussainkhan, the last Nawab of Baroda. During the rule of<br>Gaekwad, it was a stoppage\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > A SELF-RAG DETAILS > A.1 REFLECTION TOKENS.]\n For the instances where the critic predicts **<mark>Retrieve</mark>** =Yes, we first retrieve passages using the input and the entire output as queries, to find passages that are relevant to the entire output. We then split output sentences using Spacy.<sup>7</sup> For each sentence, we run _C_ to predict whether the retrieval is necessary or not, given the input, preceding segments, and the initial retrieved passage. If _C_ predicts **<mark>Retrieve</mark>** =No, then do not insert any paragraph at the _t_ th segment. If _C_ predicts **<mark>Retrieve</mark>** =Yes, then we use the original input and the _t_ th segment as a retrieval query to find relevant passages\n\nQuestion: In the provided example output, what is the specific title of the generated summary?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1039,
+    "total_duration": 969344556
+  }
+}

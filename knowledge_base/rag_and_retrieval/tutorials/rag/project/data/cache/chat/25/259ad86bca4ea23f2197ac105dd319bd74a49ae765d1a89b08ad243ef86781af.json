@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents. The excerpts discuss the FEVER task in terms of classification (supports/refutes/not enough info), the use of BM25 vs. differentiable retrieval, and the equivalence of RAG models on FEVER, but none of them report a specific percentage of cases where the top retrieved document came from a gold article.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The excerpts discuss the FEVER task.\",\n    \"The FEVER task is discussed in terms of classification.\",\n    \"The classification categories mentioned are supports, refutes, and not enough info.\",\n    \"The excerpts discuss the use of BM25.\",\n    \"The excerpts discuss the use of differentiable retrieval.\",\n    \"The excerpts discuss the equivalence of RAG models on FEVER.\",\n    \"None of the provided documents report a specific percentage of cases where the top retrieved document came from a gold article.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 138,
+    "prompt_eval_count": 110,
+    "total_duration": 1496085706
+  }
+}

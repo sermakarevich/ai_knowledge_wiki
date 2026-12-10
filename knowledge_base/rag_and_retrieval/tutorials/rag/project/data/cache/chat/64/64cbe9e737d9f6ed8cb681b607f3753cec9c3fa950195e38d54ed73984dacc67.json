@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in the kind of external knowledge source they retrieve from in the following ways:\n\n*   **General Passage/Document Corpora:** Papers [2004.04906], [2112.01488], and [2212.10496] focus on retrieving from general corpora of passages or documents.\n    *   [2004.04906] discusses selecting \"candidate contexts\" from a corpus using sparse or dense representations.\n    *   [2112.01488] refers to encoding \"queries and documents\" for neural information retrieval.\n    *   [2212.10496] discusses dense retrieval systems generally, without specifying a unique domain, implying standard document retrieval.\n\n*   **Entire Text Collections / Holistic Document Context:** Papers [2401.18059] and [2404.16130] specifically address the limitation of retrieving only short chunks and instead focus on retrieving from or understanding **entire text collections** or **overall document context**.\n    *   [2401.18059] notes that existing methods retrieve \"short contiguous chunks,\" limiting holistic understanding, and introduces an approach to address this (implying retrieval of broader document context).\n    *   [2404.16130] explicitly states that RAG fails on \"global questions directed at an entire text collection,\" implying the need to retrieve from or process the whole collection rather than just fragments.\n\n*   **Private or Previously Unseen Document Collections:** Paper [2404.16130] also specifies that the external knowledge source can be **private and/or previously unseen document",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Papers [2004.04906], [2112.01488], and [2212.10496] focus on retrieving from general corpora of passages or documents.\",\n    \"Paper [2004.04906] discusses selecting candidate contexts from a corpus using sparse or dense representations.\",\n    \"Paper [2112.01488] refers to encoding queries and documents for neural information retrieval.\",\n    \"Paper [2212.10496] discusses dense retrieval systems generally without specifying a unique domain.\",\n    \"Paper [2212.10496] implies standard document retrieval.\",\n    \"Papers [2401.18059] and [2404.16130] address the limitation of retrieving only short chunks.\",\n    \"Papers [2401.18059] and [2404.16130] focus on retrieving from or understanding entire text collections or overall document context.\",\n    \"Paper [2401.18059] notes that existing methods retrieve short contiguous chunks.\",\n    \"Paper [2401.18059] states that retrieving short contiguous chunks limits holistic understanding.\",\n    \"Paper [2401.18059] introduces an approach to address the limitation of retrieving short contiguous chunks.\",\n    \"Paper [2404.16130] states that RAG fails on global questions directed at an entire text collection.\",\n    \"Paper [2404.16130] implies the need to retrieve from or process the whole collection rather than just fragments.\",\n    \"Paper [2404.16130] specifies that the external knowledge source can be private and/or previously unseen document collections.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 429,
+    "prompt_eval_count": 422,
+    "total_duration": 3472277523
+  }
+}

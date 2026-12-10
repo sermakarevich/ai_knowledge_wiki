@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **A Task Prompts**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **A Task Prompts**\n\nThe prompts for generating knowledge keywords as web search queries were illustrated in Table 7. \n\nTable 7: The few-shot prompt to GPT-3.5 Turbo for generating knowledge keywords as web search queries. \n\nExtract at most three keywords separated by comma from the following dialogues and questions as queries for the web search, including topic background within dialogues and main intent within questions. \n\nquestion: What is Henry Feilden\u2019s occupation? query: Henry Feilden, occupation \n\nquestion: In what city was Billy Carlson born? query: city, Billy Carlson, born \n\nquestion: What is the religion of John Gwynn? query: religion of John Gwynn \n\nquestion: What sport does Kiribati men\u2019s national basketball team play? query: sport, Kiribati men\u2019s national basketball team play \n\nTable 10: The few-shot prompt to GPT-3.5 Turbo as the evaluator. \n\nGiven a question, does the following document have exact information to answer the question? Answer yes or no only. \n\nQuestion: In what city was Abraham Raimbach born? Document: Bancroft was born on November 25, 1839 in New Ipswich, New Hampshire to James Bancroft and Sarah Kimball. At an early age he was cared for by Mr. and Mrs. Patch of Ashby, Massachusetts, the neighboring town. While not legally adopted, they named him Cecil Franklin Patch Bancroft, adding Franklin Patch after the son Mr. and Mrs. Patch had who recently died. He attended public schools in Ashby as well as the Appleton Academy in New Ipswich. He entered Dartmouth College in 1856 at the age of sixteen and graduated in 1860 near the top of his class. Bancroft continued his education as he began his career in teaching. He took classes at the Union Theological Seminary in New York City during the 186465 academic year. While there he was a member of the United States Christian Commission, traveling to support soldiers during the Civil War. He then transferred to the Andover Theological Seminary where he would graduate in 1867. \n\nAnswer: No. \n\nquestion: [question] query: \n\nThe prompts to instruct ChatGPT as the evaluator were illustrated in Table 8, Table 9, and Table 10 respectively. \n\nTable 8: The direct prompt to GPT-3.5 Turbo as the evaluator. \n\nGiven a question, does the following document have exact information to answer the\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the specific few-shot prompts used to configure GPT-3.5 Turbo for two key components of the CRAG framework: generating web search keywords and evaluating the relevance of retrieved documents. These prompts are part of the supplementary materials that explain the implementation mechanics of the corrective retrieval and evaluation processes described in the main text.",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 892,
+    "total_duration": 1638664413
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in Passage B (GraphRAG) in the following ways regarding the use of retrieved evidence:\n\n**RAG (Passage A):**\n*   **No Supervision on Evidence:** The RAG model is trained directly with claim-class pairs and explicitly **does not use supervision on retrieved evidence**. The authors note that this allows the model to be applicable to a wider range of tasks where retrieval supervision signals are unavailable [rag \u00a73.4].\n*   **Classification via Marginalization:** For FEVER classification, RAG re-generates the claim and classifies using the representation of the final hidden state, then **marginalizes across documents** to obtain class probabilities [rag \u00a7E].\n*   **No Evidence Extraction Sub-task:** While FEVER traditionally includes a sub-task for extracting sentences as evidence, the RAG paper states that directly tackling this task is not straightforward due to different Wikipedia dumps and leaves it for future work [rag \u00a7E].\n\n**GraphRAG (Passage B):**\n*   **Global Sensemaking and Summaries:** GraphRAG uses **summaries over large sections** of the data source as a form of \"self-memory\" to answer queries, particularly those requiring global sensemaking over the entire corpus [graphrag \u00a72.1].\n*   **Graph-Based Indexing:** It generates a **graph index** from the source data and applies **graph-based community detection** to create a thematic partitioning of the data, contrasting with vector RAG which relies on semantic similarity in vector space [graphrag \u00a72.1].\n*   **Incorporation into Prompt:** The retrieved records (summaries/communities) populate a prompt template passed to the LLM, where the generated answer uses the information in those retrieved records [",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies in GraphRAG.\",\n    \"The RAG model is trained directly with claim-class pairs.\",\n    \"The RAG model does not use supervision on retrieved evidence.\",\n    \"The lack of supervision on retrieved evidence allows the RAG model to be applicable to tasks where retrieval supervision signals are unavailable.\",\n    \"For FEVER classification, RAG re-generates the claim.\",\n    \"For FEVER classification, RAG classifies using the representation of the final hidden state.\",\n    \"For FEVER classification, RAG marginalizes across documents to obtain class probabilities.\",\n    \"FEVER traditionally includes a sub-task for extracting sentences as evidence.\",\n    \"The RAG paper states that directly tackling the evidence extraction task is not straightforward due to different Wikipedia dumps.\",\n    \"The RAG paper leaves the evidence extraction task for future work.\",\n    \"GraphRAG uses summaries over large sections of the data source as a form of self-memory.\",\n    \"GraphRAG uses self-memory to answer queries requiring global sensemaking over the entire corpus.\",\n    \"GraphRAG generates a graph index from the source data.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning of the data.\",\n    \"Vector RAG relies on semantic similarity in vector space.\",\n    \"GraphRAG contrasts with vector RAG by using graph-based community detection.\",\n    \"In GraphRAG, retrieved records populate a prompt template passed to the LLM.\",\n    \"In GraphRAG, the generated answer uses the information in the retrieved records.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 356,
+    "prompt_eval_count": 422,
+    "total_duration": 3192450511
+  }
+}

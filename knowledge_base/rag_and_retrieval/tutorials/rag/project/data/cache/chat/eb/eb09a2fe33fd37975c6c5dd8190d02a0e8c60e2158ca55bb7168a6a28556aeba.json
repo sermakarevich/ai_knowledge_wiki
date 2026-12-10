@@ -1,0 +1,27 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: ASQA\n\nDescription List:\n\n```\n{\"Description\": \"A dataset or task used to evaluate fluency and citation metrics in long-form generations with citations.\"}\n{\"Description\": \"ASQA is a dataset used for evaluating citation precision, fluency, and the effects of soft weights in Self-Rag.\"}\n{\"Description\": \"ASQA is a dataset combining factoid questions with longform answers, presented in the 2022 EMNLP proceedings by authors including Ivan Stelmakh and Ming-Wei Chang.\"}\n{\"Description\": \"ASQA is a dataset sampled for Self-RAG training, mentioned alongside other knowledge-intensive datasets.\"}\n{\"Description\": \"ASQA is a knowledge-intensive dataset used for training, containing 3,897 instances.\"}\n{\"Description\": \"ASQA is a dataset for open-domain question answering that requires accurate, engaging, and concise answers with proper citations from search results.\"}\n{\"Description\": \"A dataset used for long-form question answering tasks.\"}\n{\"Description\": \"ASQA is a 2022 dataset where factoid questions meet long-form answers, published as an arXiv preprint by I. Stelmakh et al.\"}\n```\n\n---Output---",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 32768,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "ASQA is a knowledge-intensive dataset designed for open-domain question answering tasks, specifically focusing on the generation of long-form answers. Published in the 2022 EMNLP proceedings and as an arXiv preprint by authors including Ivan Stelmakh and Ming-Wei Chang, the dataset is characterized by its unique combination of factoid questions with detailed, long-form responses. It contains 3,897 instances and is structured to require accurate, engaging, and concise answers that include proper citations from search results.\n\nThe primary utility of ASQA lies in its application for evaluating and training models in long-form generation with citations. It serves as a benchmark for assessing citation precision, fluency, and the effectiveness of soft weights in systems such as Self-RAG. In the context of Self-RAG, ASQA is utilized both as a training sample and as an evaluation metric to measure the quality of generated text and the accuracy of its sourcing.\n\nAs a resource for research in natural language processing, ASQA addresses the challenges of integrating factual accuracy with narrative fluency. By demanding that models provide well-cited, comprehensive answers to factoid queries, it facilitates the development of systems that can effectively synthesize information from diverse sources. The dataset is frequently mentioned alongside other knowledge-intensive benchmarks, highlighting its role in advancing the state of the art in citation-aware language generation and question answering systems.",
+  "usage": {
+    "eval_count": 281,
+    "prompt_eval_count": 686,
+    "total_duration": 3942803863
+  }
+}

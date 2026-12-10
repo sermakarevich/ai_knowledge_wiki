@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] information through a feedback loop. IRCoT [61] uses chain-of-thought to guide the retrieval process and refines the CoT with the obtained retrieval results. ToC [57] creates a clarification tree that systematically optimizes the ambiguous parts in the Query. It can be particularly useful in complex search scenarios where the user\u2019s needs are not entirely clear from the outset or where the information sought is highly specialized or nuanced. The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes.\n\nTo address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive\n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search, embodying \n\n[1] [rag_survey] generated answers. The entire retrieval and reasoning process is observable, while generation solely relying on long context remains a black box. Conversely, the expansion of context provides new opportunities for the development of RAG, enabling it to address more complex problems and integrative or summary questions that require reading a large amount of material to answer [49]. Developing new RAG methods in the context of super-long contexts is one of the future research trends.\n\nB. RAG Robustness\n\nThe presence of noise or contradictory information during retrieval can detrimentally affect RAG\u2019s output quality. This situation is figuratively referred to as \u201cMisinformation can be worse than no information at all\u201d. Improving RAG\u2019s resistance to such adversarial or counterfactual inputs is gaining research momentum and has become a key performance metric [48], [50], [82]. Cuconasu et al. [54] analyze which type of documents should be retrieved, evaluate the relevance of the documents to the prompt, \n\n[2] [rag_survey] which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106].\n\nC. Adaptive Retrieval\n\nAdaptive retrieval methods, exemplified by Flare [24] and Self-RAG [25], refine the RAG framework by enabling LLMs to actively determine the optimal moments and content for retrieval, thus enhancing the efficiency and relevance of the information sourced.\n\nThese methods are part of a broader trend wherein LLMs employ active judgment in their operations, as seen in model agents like AutoGPT, Toolformer, and GraphToolformer [107]\u2013[109]. Graph-Toolformer, for instance, divides its retrieval process into distinct steps where LLMs proactively use retrievers, apply Self-Ask techniques, and employ few-shot prompts to initiate search queries. This proactive stance allows LLMs to decide \n\n[3] [rag_survey] Investigating effectiveness and limitations of parametric and non-parametric memories,\u201d arXiv preprint arXiv:2212.10511 , 2022.\n\n[117] T. Nguyen, M. Rosenberg, X. Song, J. Gao, S. Tiwary, R. Majumder, and L. Deng, \u201cMs marco: A human-generated machine reading comprehension dataset,\u201d 2016.\n\n[118] Z. Yang, P. Qi, S. Zhang, Y. Bengio, W. W. Cohen, R. Salakhutdinov, and C. D. Manning, \u201cHotpotqa: A dataset for diverse, explainable multi-hop question answering,\u201d arXiv preprint arXiv:1809.09600 , 2018.\n\n[119] X. Ho, A.-K. D. Nguyen, S. Sugawara, and A. Aizawa, \u201cConstructing a multi-hop qa dataset for comprehensive evaluation of reasoning steps,\u201d arXiv preprint arXiv:2011.01060 , 2020.\n\n[120] H. Trivedi, N. Balasubramanian, T. Khot, and A. Sabharwal, \u201cMusique: Multihop questions via single-hop question composition,\u201d Transactions of the Association for Computational Linguistics , vol. 10, pp. 539\u2013554, 2022.\n\n[121] A. Fan, Y. Jernite, E. Perez, D. Grangier, J. Weston, and M. Auli, \u201cEli5: Long form question answering,\u201d arXiv preprint arXiv:1907.09190 , 2019.\n\n[122] T. Ko\u02c7cisk`y, J. \n\n[4] [raptor] retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\n1 INTRODUCTION\n\nLarge Language Models (LLMs) have emerged as transformative tools showing impressive performance on many tasks. With the growing size of LLMs, they can serve standalone as very effective knowledge stores, with facts encoded within their parameters (Petroni et al., 2019; Jiang et al., 2020; Talmor et al., 2020; Rae et al., 2021; Hoffmann et al., 2022; Chowdhery et al., 2022; Bubeck et al., 2023; Kandpal et al., 2023) and models can be further improved with fine-tuning on downstream tasks (Roberts et al., 2020). Nevertheless, even a large model does not contain sufficient domainspecific knowledge for particular tasks and \n\nClaims:\n- RAPTOR addresses recursive retrieval structures.\n- RAPTOR addresses global summarization.\n- RAPTOR proposes retrieval with recursive summaries.\n- RAPTOR aims to improve performance on tasks involving complex, multi-step reasoning.\n- RAPTOR aims to improve performance on multi-hop question answering.\n- IRCoT uses chain-of-thought to guide the retrieval process.\n- IRCoT refines reasoning with retrieval results.\n- IRCoT addresses the integration of reasoning and retrieval.\n- ToC creates a clarification tree.\n- ToC systematically optimizes ambiguous parts of a query.\n- ToC is useful for complex search scenarios.\n- ToC is useful for specialized information.\n- Flare is an adaptive retrieval method.\n- Self-RAG is an adaptive retrieval method.\n- Flare and Self-RAG allow LLMs to determine optimal moments for retrieval.\n- Flare and Self-RAG allow LLMs to determine optimal content for retrieval.\n- Flare and Self-RAG enhance efficiency and relevance.\n- Graph-Toolformer divides its retrieval process into distinct steps.\n- Graph-Toolformer uses LLMs to proactively use retrievers.\n- Graph-Toolformer applies Self-Ask techniques to initiate search queries.\n- HotpotQA is a dataset for diverse, explainable multi-hop question answering.\n- MuSiQue is a dataset for multihop questions via single-hop question composition.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"RAPTOR addresses recursive retrieval structures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR addresses global summarization.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"RAPTOR proposes retrieval with recursive summaries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR aims to improve performance on tasks involving complex, multi-step reasoning.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR aims to improve performance on multi-hop question answering.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"IRCoT refines reasoning with retrieval results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"IRCoT addresses the integration of reasoning and retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ToC creates a clarification tree.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ToC systematically optimizes ambiguous parts of a query.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ToC is useful for complex search scenarios.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ToC is useful for specialized information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Flare is an adaptive retrieval method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG is an adaptive retrieval method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Flare and Self-RAG allow LLMs to determine optimal moments for retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Flare and Self-RAG allow LLMs to determine optimal content for retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Flare and Self-RAG enhance efficiency and relevance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Graph-Toolformer divides its retrieval process into distinct steps.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Graph-Toolformer uses LLMs to proactively use retrievers.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Graph-Toolformer applies Self-Ask techniques to initiate search queries.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"HotpotQA is a dataset for diverse, explainable multi-hop question answering.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"MuSiQue is a dataset for multihop questions via single-hop question composition.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 668,
+    "prompt_eval_count": 1688,
+    "total_duration": 5517944505
+  }
+}

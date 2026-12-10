@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n in Figure 5. \n\n## _A. Iterative Retrieval_ \n\nIterative retrieval is a process where the knowledge base is repeatedly searched based on the initial query and the text generated so far, providing a more comprehensive knowledge \n\n\n\n<!-- page 11 -->\n11 \n\n\n\n<!-- Start of picture text -->\nITERATIVE RECURSIVE ADAPTIVE<br>Provide more context information Break down complex problems step by step Flexible and active control of retrieval and generation<br>Query<br>Query Query<br>Judge Retrieve On Demand<br>Retrieve Retrieve<br>Generate Iterate Generate Transformation /Query Retrieve<br>Times Decomposition<br>Generate Generate Transformation /Query<br>Decomposition<br>Judge Jupge<br>Juge<br>Max Times / Threshold Max Depth (Tree)/ Threshold<br>Generate Special Token /\n\n[excerpt 2]\n of subsequent answer generation by offering additional contextual references through multiple retrieval iterations. However, it may be affected by semantic discontinuity and the accumulation of irrelevant information. ITERRETGEN [14] employs a synergistic approach that leverages \u201cretrieval-enhanced generation\u201d alongside \u201cgenerationenhanced retrieval\u201d for tasks that necessitate the reproduction of specific information. The model harnesses the content required to address the input task as a contextual basis for retrieving pertinent knowledge, which in turn facilitates the generation of improved responses in subsequent iterations. \n\n## _B. Recursive Retrieval_ \n\nRecursive retrieval is often used in information retrieval and NLP to improve the depth and relevance of search results. The process involves iteratively refining search queries based on the results obtained from previous searches. Recursive Retrieval aims to enhance the\n\n[excerpt 3]\n the depth and relevance of search results. The process involves iteratively refining search queries based on the results obtained from previous searches. Recursive Retrieval aims to enhance the search experience by gradually converging on the most pertinent information through a feedback loop. IRCoT [61] uses chain-of-thought to guide the retrieval process and refines the CoT with the obtained retrieval results. ToC [57] creates a clarification tree that systematically optimizes the ambiguous parts in the Query. It can be particularly useful in complex search scenarios where the user\u2019s needs are not entirely clear from the outset or where the information sought is highly specialized or nuanced. The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. \n\nTo address specific\n\n[excerpt 4]\n The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. \n\nTo address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive \n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106]. \n\n## _C. Adaptive Retrieval_ \n\nAdaptive retrieval methods, exemplified by Flare [24] and Self-RAG",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Iterative retrieval, exemplified by ITERRETGEN [14], enhances answer generation through multiple retrieval iterations that leverage synergistic \"retrieval-enhanced generation\" and \"generation-enhanced retrieval,\" though it risks semantic discontinuity and irrelevant information accumulation. Recursive retrieval improves search depth and relevance by iteratively refining queries via feedback loops; methods like IRCoT [61] use chain-of-thought to guide retrieval, while ToC [57] employs clarification trees to optimize ambiguous queries, and the technique can be combined with multi-hop retrieval for hierarchical document processing or graph-structured data. Adaptive retrieval methods, such as Flare [24] and Self-RAG, further offer flexible control over the retrieval and generation processes.",
+  "usage": {
+    "eval_count": 149,
+    "prompt_eval_count": 720,
+    "total_duration": 21056762171
+  }
+}

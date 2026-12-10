@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two papers differ significantly in the scope and nature of their external knowledge sources:\n\n**RAG (2005.11401)** retrieves from a **static, limited corpus**, specifically Wikipedia. The system is constrained to a fixed set of pre-built documents. For example, in the FEVER task, it retrieves evidence sentences from Wikipedia articles, and in TriviaQA, it draws from a Wikipedia test set. The retrieval component works within this bounded document collection, and the paper even notes that retrieval from such static corpora can only return sub-optimal documents in terms of scope and diversity.\n\n**CRAG (2401.15884)** goes beyond a fixed corpus by integrating **large-scale web searches** as a strategic extension. It uses a public, accessible commercial web search API to generate URL links for rewritten queries, then navigates those web pages, transcribes their content, and refines the information into usable external knowledge. While CRAG still prefers authoritative and regulated sources like Wikipedia to mitigate biases and unreliable information, its retrieval mechanism is fundamentally open-ended and dynamic rather than confined to a pre-assembled document set.\n\nIn essence, RAG is limited to retrieving from a predetermined, static knowledge base (Wikipedia), whereas CRAG can dynamically search the broader web when it determines that its existing knowledge corpus is insufficient, making it a more flexible and expansive approach to sourcing external knowledge.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two papers differ in the scope of their external knowledge sources.\",\n    \"The two papers differ in the nature of their external knowledge sources.\",\n    \"RAG (2005.11401) retrieves from a static corpus.\",\n    \"RAG (2005.11401) retrieves from a limited corpus.\",\n    \"RAG (2005.11401) specifically uses Wikipedia as its corpus.\",\n    \"RAG (2005.11401) is constrained to a fixed set of pre-built documents.\",\n    \"In the FEVER task, RAG retrieves evidence sentences from Wikipedia articles.\",\n    \"In TriviaQA, RAG draws from a Wikipedia test set.\",\n    \"The RAG retrieval component works within a bounded document collection.\",\n    \"The RAG paper notes that retrieval from static corpora can return sub-optimal documents.\",\n    \"Retrieval from static corpora is sub-optimal in terms of scope.\",\n    \"Retrieval from static corpora is sub-optimal in terms of diversity.\",\n    \"CRAG (2401.15884) integrates large-scale web searches.\",\n    \"CRAG (2401.15884) uses web searches as a strategic extension beyond a fixed corpus.\",\n    \"CRAG uses a public, accessible commercial web search API.\",\n    \"CRAG generates URL links for rewritten queries using the web search API.\",\n    \"CRAG navigates the generated web pages.\",\n    \"CRAG transcribes the content of the navigated web pages.\",\n    \"CRAG refines the transcribed information into usable external knowledge.\",\n    \"CRAG prefers authoritative and regulated sources like Wikipedia.\",\n    \"CRAG prefers authoritative sources to mitigate biases.\",\n    \"CRAG prefers authoritative sources to mitigate unreliable information.\",\n    \"CRAG's retrieval mechanism is open-ended.\",\n    \"CRAG's retrieval mechanism is dynamic.\",\n    \"CRAG's retrieval mechanism is not confined to a pre-assembled document set.\",\n    \"RAG is limited to retrieving from a predetermined knowledge base.\",\n    \"RAG is limited to retrieving from a static knowledge base.\",\n    \"RAG's primary knowledge base is Wikipedia.\",\n    \"CRAG can dynamically search the broader web.\",\n    \"CRAG searches the web when it determines its existing knowledge corpus is insufficient.\",\n    \"CRAG is a more flexible approach to sourcing external knowledge than RAG.\",\n    \"CRAG is a more expansive approach to sourcing external knowledge than RAG.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 568,
+    "prompt_eval_count": 328,
+    "total_duration": 10593239414
+  }
+}

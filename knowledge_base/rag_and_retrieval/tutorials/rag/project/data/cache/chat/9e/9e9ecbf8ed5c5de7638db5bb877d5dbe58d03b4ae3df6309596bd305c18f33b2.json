@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [colbertv2] ### **5.2 Out-of-Domain Retrieval Quality** \n\nNext, we evaluate ColBERTv2 outside the training domain using BEIR (Thakur et al., 2021), Wikipedia Open QA retrieval as in Khattab et al. (2021b), and LoTTE. We compare against a wide range of recent and state-of-the-art retrieval systems from the literature. \n\n**BEIR.** We start with BEIR, reporting the quality of models that do not incorporate distillation from cross-encoders, namely, ColBERT (Khattab and Zaharia, 2020), DPR-MARCO (Xin et al., 2021), ANCE (Xiong et al., 2020), and MoDIR (Xin et al., 2021), as well as models that do utilize distillation, namely, TAS-B (Hofst\u00e4tter et al., 2021), SPLADEv2 (Formal et al., 2021a), and also RocketQAv2, which we test ourselves using the official checkpoint trained on MS MARCO. We divide the table into \u201csearch\u201d (i.e., natural queries and questions) and \u201csemantic relatednes\u201d (e.g., citationrelatedness and claim verification) tasks to reflect the nature of queries in each dataset.<sup>5</sup> \n\nTable 5a reports results with the official nDCG@10 metric. Among the models with- \n\n> 5Following Formal et al. (2021a), we conduct our evaluationg using the publicly-available datasets in BEIR. Refer to \u00a7E for details. \n\nout distillation, we see that the vanilla ColBERT model outperforms the single-vector systems DPR, ANCE, and MoDIR across all but three tasks. ColBERT often outpaces all three systems by large margins and, in fact, outperforms the TAS-B model, which utilizes distillation, on most datasets.\n\n[1] [raptor] <!-- page 8 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 2: **QuALITY and QASPER Performance With + Without RAPTOR:** Performance comparison across the QuALITY and QASPER datasets of various retrieval methods (SBERT, BM25, DPR) with and without RAPTOR. UnifiedQA-3B is used as the language model. RAPTOR outperforms baselines of each respective retrieval method for both datasets. \n\n|**Model**|**Accuracy (QuALITY)**|**Answer F1 (QASPER)**|\n|---|---|---|\n|**SBERT with RAPTOR**|**56.6%**|**36.70%**|\n|SBERT without RAPTOR|54.9%|36.23%|\n|**BM25 with RAPTOR**|**52.1%**|**27.00%**|\n|BM25 without RAPTOR|49.9%|26.47%|\n|**DPR with RAPTOR**|**54.7%**|**32.23%**|\n|DPR without RAPTOR|53.1%|31.70%|\n\n[2] [raptor] Likewise, in the QuALITY dataset as shown in Table 4, RAPTOR achieves an accuracy of 62.4%, which is a 2% and 5.1% improvement over DPR and BM25. Similar trends are observed when UnifiedQA is employed, with RAPTOR outperforming DPR and BM25 by 2.7% and 6.7%, respectively. \n\nFinally, in the NarrativeQA dataset, as presented in Table 6, RAPTOR excels across multiple metrics. For ROUGE-L, it surpasses BM25 and DPR by 7.3 and 2.7 points, respectively. In other metrics like BLEU-1, BLEU-4, and METEOR, RAPTOR outperforms BM25 and DPR by margins ranging from 1.7 to 5.8 and 0.7 to 2.1 points, respectively. \n\n> 2For the DPR experiments in Tables 1 and 2, we used the dpr-multiset-base model as opposed to dpr-single-nq-base which was used in rest of the experiments done earlier. This decision was based on the performance observed in Karpukhin et al. (2020), where dpr-multiset-base showed superior results. \n\n7\n\n[3] [raptor] **Comparison to State-of-the-art Systems** Building upon our controlled comparisons, we examine RAPTOR\u2019s performance relative to other state-of-the-art models. As shown in Table 5, RAPTOR with GPT-4 sets a new benchmark on QASPER, with a 55.7% F-1 score, surpassing the CoLT5 XL\u2019s score of 53.9%. \n\nTable 4: Comparison of accuracies on the QuALITY dev dataset for two different language models (GPT-3, UnifiedQA 3B) using various retrieval methods. RAPTOR outperforms the baselines of BM25 and DPR by at least 2.0% in accuracy. \n\n|**Model**|**GPT-3 Acc.**|**UnifiedQA Acc.**|\n|---|---|---|\n|BM25|57.3|49.9|\n|DPR|60.4|53.9|\n|**RAPTOR**|**62.4**|**56.6**|\n\n\n\nIn the QuALITY dataset, as shown in Table 7, RAPTOR paired with GPT-4 sets a new stateof-the-art with an accuracy of 82.6%, surpassing the previous best result of 62.3%. In particular, it outperforms CoLISA by 21.5% on QuALITY-HARD, which represents questions that humans took unusually long to correctly answer, requiring rereading parts of the text, difficult reasoning, or both. \n\nTable 5: Results on F-1 Match scores of various models on the QASPER dataset. \n\n|**Model**|**F-1 Match**|\n|---|---|\n|LongT5 XL (Guo et al.,2022)|53.1|\n|CoLT5 XL (Ainslie et al.,2023)|53.9|\n|**RAPTOR + GPT-4**|**55.7**|\n\n[4] [colbertv2] 8|37.1|36.5|38.0|43.7|**46.1**|\n|**Technology**|48.5|39.4|46.8|47.3|50.8|**53.6**|\n|**Lifestyle**|73.0|60.6|73.1|73.7|74.0|**76.9**|\n|**Pooled**|58.2|47.2|55.7|57.7|60.1|**63.4**|\n\n\n\n(b) \n\nTable 5: Zero-shot evaluation results. Sub-table (a) reports results on BEIR and sub-table (b) reports results on the Wikipedia Open QA and the test sets of the LoTTE benchmark. On BEIR, we test ColBERTv2 and RocketQAv2 and copy the results for ANCE, TAS-B, and ColBERT from Thakur et al. (2021), for MoDIR and DPRMSMARCO (DPR-M) from Xin et al. (2021), and for SPLADEv2 from Formal et al. (2021a).\n\nClaims:\n- The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\n- The ColBERTv2 paper explicitly evaluates ColBERTv2 on the BEIR benchmark.\n- The ColBERTv2 paper uses the BEIR benchmark for out-of-domain retrieval quality assessment.\n- The ColBERTv2 paper reports results using the nDCG@10 metric.\n- The ColBERTv2 paper compares ColBERTv2 against ColBERT.\n- The ColBERTv2 paper compares ColBERTv2 against DPR-MARCO.\n- The ColBERTv2 paper compares ColBERTv2 against ANCE.\n- The ColBERTv2 paper compares ColBERTv2 against MoDIR.\n- The ColBERTv2 paper compares ColBERTv2 against TAS-B.\n- The ColBERTv2 paper compares ColBERTv2 against SPLADEv2.\n- The ColBERTv2 paper compares ColBERTv2 against RocketQAv2.\n- The ColBERTv2 paper divides results into 'search' and 'semantic relatedness' tasks.\n- The provided excerpts for the RAPTOR paper do not mention an evaluation on the BEIR benchmark.\n- The RAPTOR excerpts focus on evaluations using the QuALITY dataset.\n- The RAPTOR excerpts focus on evaluations using the QASPER dataset.\n- The RAPTOR excerpts focus on evaluations using the NarrativeQA dataset.\n- The RAPTOR excerpts compare performance metrics such as Accuracy.\n- The RAPTOR excerpts compare performance metrics such as Answer F1.\n- The RAPTOR excerpts compare performance metrics such as ROUGE-L.\n- The RAPTOR excerpts compare performance metrics such as BLEU.\n- The RAPTOR excerpts compare performance metrics such as METEOR.\n- The ColBERTv2 paper includes specific BEIR benchmark results.\n- The provided RAPTOR excerpts do not contain any BEIR benchmark evaluations.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper explicitly evaluates ColBERTv2 on the BEIR benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper uses the BEIR benchmark for out-of-domain retrieval quality assessment.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper reports results using the nDCG@10 metric.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper compares ColBERTv2 against ColBERT.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper compares ColBERTv2 against DPR-MARCO.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper compares ColBERTv2 against ANCE.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper compares ColBERTv2 against MoDIR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper compares ColBERTv2 against TAS-B.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper compares ColBERTv2 against SPLADEv2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper compares ColBERTv2 against RocketQAv2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper divides results into 'search' and 'semantic relatedness' tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts for the RAPTOR paper do not mention an evaluation on the BEIR benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR excerpts focus on evaluations using the QuALITY dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR excerpts focus on evaluations using the QASPER dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR excerpts focus on evaluations using the NarrativeQA dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR excerpts compare performance metrics such as Accuracy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR excerpts compare performance metrics such as Answer F1.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR excerpts compare performance metrics such as ROUGE-L.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR excerpts compare performance metrics such as BLEU.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR excerpts compare performance metrics such as METEOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper includes specific BEIR benchmark results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided RAPTOR excerpts do not contain any BEIR benchmark evaluations.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 784,
+    "prompt_eval_count": 2140,
+    "total_duration": 6405673350
+  }
+}

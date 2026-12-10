@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.2 Retriever: DPR**]\n _document encoder_ [8], and **q** ( _x_ ) a query representation produced by a _query encoder_ , also based on BERTBASE. Calculating top-k( _p\u03b7_ ( _\u00b7|x_ )), the list of _k_ documents _z_ with highest prior probability _p\u03b7_ ( _z|x_ ), is a Maximum Inner Product Search (MIPS) problem, which can be approximately solved in sub-linear time [23]. We use a pre-trained bi-encoder from DPR to initialize our retriever and to build the document index. This retriever was trained to retrieve documents which contain answers to TriviaQA [24] questions and Natural Questions [29]. We refer to the document index as the _non-parametric memory_\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.4 Training**]\n BERT _d_ during training is costly as it requires the document index to be periodically updated as REALM does during pre-training [20]. We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERT _q_ and the BART generator. \n\n#### **2.5 Decoding** \n\nAt test time, RAG-Sequence and RAG-Token require different ways to approximate arg max _y p_ ( _y|x_ ). \n\n**RAG-Token** The RAG-Token model can be seen as a standard, autoregressive seq2seq generator with transition probability: _p_<sup>_\u2032_</sup> _\u03b8_<sup>(</sup><sup>_yi|x,\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **2 Methods** > **2.5 Decoding**]\n set of hypotheses _Y_ , some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis _y_ we run an additional forward pass for each document _z_ for which _y_ does not appear in the beam, multiply generator probability with _p\u03b7_ ( _z|x_ ) and then sum the probabilities across beams for the marginals. We refer to this decoding procedure as \u201cThorough Decoding.\u201d For longer output sequences, _|Y |_ can become large, requiring many forward passes. For more efficient decoding, we can make a further approximation that _p\u03b8_ ( _y|x, zi_ ) _\u2248_ 0 where _y_ was not generated during beam search from _x, zi_ . This avoids\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **6 Experiments: Question Answering** > **6.1 End-to-end QA System**]\n, we sample one positive and _m_ \u02dc _\u2212_ 1 negative passages from the top 100 passages returned by the retrieval system (BM25 or DPR) for each question. _m_ \u02dc is a hyper-parameter and we use _m_ \u02dc = 24 in all the experiments. The training objective is to maximize the marginal log-likelihood of all the correct answer spans in the positive passage (the answer string may appear multiple times in one passage), combined with the log-likelihood of the positive passage being selected. We use the batch size of 16 for large (NQ, TriviaQA, SQuAD) and 4 for small (TREC, WQ) datasets, and tune _k_ on the development set. For\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **6 Experiments: Question Answering** > **6.2 Results**]\n REALMNews are the same model but pretrained on Wikipedia and CC-News, respectively. _Single_ and _Multi_ denote that our Dense Passage Retriever (DPR) is trained using individual or combined training datasets (all except SQuAD). For WQ and TREC in the _Multi_ setting, we fine-tune the reader trained on NQ. \n\nsee that higher retriever accuracy typically leads to better final QA results: in all cases except SQuAD, answers extracted from the passages retrieved by DPR are more likely to be correct, compared to those from BM25. For large datasets like NQ and TriviaQA, models trained using multiple datasets (Multi) perform comparably to those trained using the individual training set (Single). Conversely, on smaller datasets like\n\nQuestion: What specific loss function does ColBERTv2 use to distill cross-encoder scores into the ColBERT architecture?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1076,
+    "total_duration": 646122584
+  }
+}

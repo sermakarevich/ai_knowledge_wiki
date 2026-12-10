@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the SELF-RAG (Passage B) context selection strategies in the following ways regarding the use of retrieved evidence:\n\n**RAG (Passage A):**\n*   **No Supervision on Evidence:** RAG explicitly states that it does **not** use supervision on retrieved evidence during training. The text notes, \"Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" arguing that this makes the model applicable to a wider range of tasks where retrieval supervision signals are unavailable [rag \u00a73.4 Fact Verification].\n*   **Direct Classification:** RAG maps FEVER class labels (supports, refutes, not enough info) to single output tokens and trains directly with claim-class pairs [rag \u00a73.4 Fact Verification].\n*   **Retrieval Mechanism:** RAG uses a dense retriever (initialized with DPR) or a BM25 retriever to fetch documents, but the generation/classification process does not rely on explicit critique tokens to evaluate the relevance or support of those specific retrieved passages during the training objective [rag \u00a74.5 Additional Results].\n\n**SELF-RAG (Passage B):**\n*   **Explicit Critique Tokens:** SELF-RAG uses specific reflection tokens (such as **ISREL**, **ISSUP**, and **ISUSE**) to evaluate the retrieved passages. The model predicts whether a passage is relevant (**ISREL**), whether the generated segment is supported by the passage (**ISSUP**), and the overall utility (**ISUSE**) [self_rag \u00a73.3 SELF-RAG INFERENCE].\n*   **Context Selection via Scoring:** SELF-RAG uses these critique tokens to rank and select the best context. It performs a segment-level beam search where the score of each segment is updated with a critic score",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from SELF-RAG context selection strategies regarding the use of retrieved evidence.\",\n    \"RAG does not use supervision on retrieved evidence during training.\",\n    \"RAG argues that not using supervision on retrieved evidence makes the model applicable to tasks where retrieval supervision signals are unavailable.\",\n    \"RAG maps FEVER class labels to single output tokens.\",\n    \"RAG trains directly with claim-class pairs.\",\n    \"RAG uses a dense retriever initialized with DPR to fetch documents.\",\n    \"RAG uses a BM25 retriever to fetch documents.\",\n    \"The RAG generation and classification process does not rely on explicit critique tokens to evaluate the relevance or support of retrieved passages during the training objective.\",\n    \"SELF-RAG uses specific reflection tokens to evaluate retrieved passages.\",\n    \"SELF-RAG uses the ISREL token to evaluate whether a passage is relevant.\",\n    \"SELF-RAG uses the ISSUP token to evaluate whether the generated segment is supported by the passage.\",\n    \"SELF-RAG uses the ISUSE token to evaluate the overall utility.\",\n    \"SELF-RAG uses critique tokens to rank and select the best context.\",\n    \"SELF-RAG performs a segment-level beam search.\",\n    \"In SELF-RAG, the score of each segment is updated with a critic score.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 296,
+    "prompt_eval_count": 422,
+    "total_duration": 87173726272
+  }
+}

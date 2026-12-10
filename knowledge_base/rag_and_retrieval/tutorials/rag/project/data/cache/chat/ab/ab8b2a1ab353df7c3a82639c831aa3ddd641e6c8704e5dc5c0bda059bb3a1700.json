@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > A SELF-RAG DETAILS > A.1 REFLECTION TOKENS.\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > A SELF-RAG DETAILS > A.1 REFLECTION TOKENS.\n<mark>S</mark> UP** =Fully Supported / **<mark>I</mark> S** **<mark>S</mark> UP** =Partially \n\n> 7https://spacy.io/ \n\n18 \n\n\n\n<!-- page 19 -->\nPreprint. \n\nSupported, then we sample it as the continuation. If there is more than one passage satisfying this criterion, we use the one with the highest retrieval score. If there are only **<mark>I</mark> S** **<mark>R</mark> EL** =Irrelevant or **<mark>I</mark> S** **<mark>S</mark> UP** =No Support passages, we randomly sample one passage. \n\n**Algorithm 3** _Mgen_ Data creation \n\n1: **Input** Input-output data _D_ = _X, Y_ 2: **for** ( _x, y_ ) _\u2208{X, Y }_ **do** 3: Given ( _x, y_ ) _C_ predicts **<mark>Retrieve</mark>** 4: **if** **<mark>Retrieve</mark>** is predicted **then** 5: Retrieve relevant passages **D** using _R_ given ( _x, y_ ) _\u25b7_ Retrieve passages 6: **for** _d \u2208_ **D do** 7: _C_ predicts **<mark>I</mark> S** **<mark>R</mark> EL** for each _d \u25b7_ Predict relevance of passages 8: _C_ predicts **<mark>I</mark> S** **<mark>S</mark> UP** for each ( _y, d_ ) _\u25b7_ Predict supports of outputs 9: _C_ predicts **<mark>I</mark> S** **<mark>U</mark> SE** for each _d \u25b7_ Predict overall utility ( _t_ = _T_ only) 10: Sample _d_ 11: **else if** **<mark>Retrieve</mark>** is not predicted **then** 12: _C_ predicts **<mark>I</mark> S** **<mark>U</mark> SE** given _x, y_ Add augmented ( _x, y, d, r_ ) to _Dgen_ \n\n**Training examples.** Table 4 show several training examples used for _M_ training. \n\nA.3 SELF-RAG INF\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the specific reflection tokens and the data creation algorithm used to train the Self-RAG model, which adaptively retrieves and critiques passages to improve factuality. It outlines the decision logic for selecting relevant passages based on support and utility scores, as well as the procedure for generating training examples that incorporate these self-reflective capabilities.",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 917,
+    "total_duration": 2406691301
+  }
+}

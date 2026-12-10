@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **rag_survey**: This paper discusses **Structural Index** methods, specifically **Hierarchical index structure** (arranging files in parent-child relationships with data summaries at nodes) and **Knowledge Graph index** (using KGs to maintain consistency and delineate connections between concepts) [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Indexing Optimization_].\n*   **graphrag**: This paper proposes **GraphRAG**, a graph-based approach that constructs a knowledge graph and partitions it into a **hierarchy of communities** to generate bottom-up summaries, enabling sensemaking over the entire corpus [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **1 Introduction**]. It also utilizes **self-reflection** (an iterative prompt engineering technique) during entity extraction to evaluate and improve outputs [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **A Entity and Relationship Extraction Approach** > **A.1 Entity Extraction**].\n*   **raptor**: This paper introduces **RAPTOR**, which uses a **tree structure** to capture high-level and low-level details by recursively clustering text chunks and generating summaries from the bottom up, allowing retrieval at different scales [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 1 INTRODUCTION].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"rag_survey discusses Structural Index methods.\",\n    \"rag_survey discusses Hierarchical index structure.\",\n    \"Hierarchical index structure arranges files in parent-child relationships.\",\n    \"Hierarchical index structure includes data summaries at nodes.\",\n    \"rag_survey discusses Knowledge Graph index.\",\n    \"Knowledge Graph index uses KGs to maintain consistency.\",\n    \"Knowledge Graph index uses KGs to delineate connections between concepts.\",\n    \"graphrag proposes GraphRAG.\",\n    \"GraphRAG is a graph-based approach.\",\n    \"GraphRAG constructs a knowledge graph.\",\n    \"GraphRAG partitions the knowledge graph into a hierarchy of communities.\",\n    \"GraphRAG generates bottom-up summaries.\",\n    \"GraphRAG enables sensemaking over the entire corpus.\",\n    \"graphrag utilizes self-reflection during entity extraction.\",\n    \"Self-reflection is an iterative prompt engineering technique.\",\n    \"Self-reflection is used to evaluate and improve outputs.\",\n    \"raptor introduces RAPTOR.\",\n    \"RAPTOR uses a tree structure.\",\n    \"RAPTOR captures high-level and low-level details.\",\n    \"RAPTOR recursively clusters text chunks.\",\n    \"RAPTOR generates summaries from the bottom up.\",\n    \"RAPTOR allows retrieval at different scales.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 280,
+    "prompt_eval_count": 364,
+    "total_duration": 2547574430
+  }
+}

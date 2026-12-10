@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address challenges related to multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of retrieving only short contiguous chunks, which limits holistic understanding of document context [raptor \u00a7Abstract]. It constructs a tree with differing levels of summarization to integrate information across lengthy documents at different levels of abstraction [raptor \u00a7Abstract]. The paper demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning, such as the QuALITY and NarrativeQA benchmarks [raptor \u00a7Abstract]. It specifically notes that upper nodes in the tree play a crucial role in handling thematic or multi-hop queries requiring broader understanding [raptor \u00a74.1].\n*   **GraphRAG**: This paper presents a \"GraphRAG Approach to Query-Focused Summarization,\" addressing the need for global summarization and query-focused retrieval [graphrag \u00a7Title]. It references and builds upon works related to multi-hop queries, such as MultiHop-RAG [graphrag \u00a7References].\n*   **RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**: This survey discusses **Recursive Retrieval**, which involves iteratively refining search queries to converge on pertinent information, and notes its use in complex search scenarios [rag_survey \u00a7B. Recursive Retrieval]. It also covers **Multi-hop retrieval**, designed to delve deeper into graph-structured data sources to extract interconnected information [rag_survey \u00a7B. Recursive Retrieval]. Additionally, it discusses **Hierarchical index structures** and **Knowledge Graph indexes** to enhance retrieval in multi-document environments and mitigate hallucinations [rag_survey \u00a7B. Indexing Optimization].\n*   **IRCoT (Inter",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursive abstractive processing for tree-organized retrieval.\",\n    \"RAPTOR addresses the limitation of retrieving only short contiguous chunks.\",\n    \"RAPTOR aims to improve the holistic understanding of document context.\",\n    \"RAPTOR constructs a tree with differing levels of summarization.\",\n    \"RAPTOR integrates information across lengthy documents at different levels of abstraction.\",\n    \"RAPTOR demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n    \"RAPTOR was evaluated on the QuALITY benchmark.\",\n    \"RAPTOR was evaluated on the NarrativeQA benchmark.\",\n    \"Upper nodes in the RAPTOR tree play a crucial role in handling thematic queries.\",\n    \"Upper nodes in the RAPTOR tree play a crucial role in handling multi-hop queries.\",\n    \"Upper nodes in the RAPTOR tree require broader understanding.\",\n    \"GraphRAG presents a GraphRAG Approach to Query-Focused Summarization.\",\n    \"GraphRAG addresses the need for global summarization.\",\n    \"GraphRAG addresses the need for query-focused retrieval.\",\n    \"GraphRAG references works related to multi-hop queries.\",\n    \"GraphRAG builds upon the work MultiHop-RAG.\",\n    \"The RAG Survey discusses Recursive Retrieval.\",\n    \"Recursive Retrieval involves iteratively refining search queries.\",\n    \"Recursive Retrieval aims to converge on pertinent information.\",\n    \"Recursive Retrieval is used in complex search scenarios.\",\n    \"The RAG Survey covers Multi-hop retrieval.\",\n    \"Multi-hop retrieval is designed to delve deeper into graph-structured data sources.\",\n    \"Multi-hop retrieval extracts interconnected information.\",\n    \"The RAG Survey discusses Hierarchical index structures.\",\n    \"The RAG Survey discusses Knowledge Graph indexes.\",\n    \"Hierarchical index structures and Knowledge Graph indexes enhance retrieval in multi-document environments.\",\n    \"Hierarchical index structures and Knowledge Graph indexes mitigate hallucinations.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 425,
+    "prompt_eval_count": 422,
+    "total_duration": 3714965618
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the paper, Ragas allows users to avoid relying on **ground truth human annotations** when evaluating RAG architectures. The framework provides a suite of metrics that can assess key dimensions of RAG systems\u2014such as the retrieval system's ability to identify relevant context passages, the LLM's faithfulness in exploiting those passages, and the overall quality of generation\u2014without requiring any ground truth human annotations. This enables faster evaluation cycles, which is particularly important given the rapid adoption of LLMs.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas allows users to avoid relying on ground truth human annotations when evaluating RAG architectures.\",\n    \"Ragas provides a suite of metrics for assessing RAG systems.\",\n    \"Ragas metrics assess the retrieval system's ability to identify relevant context passages.\",\n    \"Ragas metrics assess the LLM's faithfulness in exploiting context passages.\",\n    \"Ragas metrics assess the overall quality of generation.\",\n    \"Ragas metrics do not require ground truth human annotations.\",\n    \"Ragas enables faster evaluation cycles.\",\n    \"Faster evaluation cycles are important due to the rapid adoption of LLMs.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 142,
+    "prompt_eval_count": 138,
+    "total_duration": 7280394588
+  }
+}

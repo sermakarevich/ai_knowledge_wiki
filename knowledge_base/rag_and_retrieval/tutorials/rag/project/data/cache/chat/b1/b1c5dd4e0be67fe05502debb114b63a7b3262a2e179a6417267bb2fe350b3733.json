@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] , A., and Zhou, D. (2022). Self-consistency improves chain of thought reasoning in language models. _arXiv preprint arXiv:2203.11171_ . \n\n- Wang, Y., Lipka, N., Rossi, R. A., Siu, A., Zhang, R., and Derr, T. (2023b). Knowledge graph prompting for multi-document question answering. \n\n- Xu, Y. and Lapata, M. (2021). Text summarization with latent queries. _arXiv preprint arXiv:2106.00104_ . \n\n- Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W. W., Salakhutdinov, R., and Manning, C. D. (2018). HotpotQA: A dataset for diverse, explainable multi-hop question answering. In _Conference on Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n- Yao, J.-g., Wan, X., and Xiao, J. (2017). Recent advances in document summarization. _Knowledge and Information Systems_ , 53:297\u2013336. \n\n- Yao, L., Peng, J., Mao, C., and Luo, Y. (2023). Exploring large language models for knowledge graph completion. \n\n- Yates, A., Banko, M., Broadhead, M., Cafarella, M., Etzioni, O., and Soderland, S. (2007). TextRunner: Open information extraction on the web. In Carpenter, B., Stent, A., and Williams, J. D., editors, _Proceedings of Human Language Technologies: The Annual Conference of the North American Chapter of the Association for Computational Linguistics (NAACL-HLT)_ , pages 25\u201326, Rochester, New York, USA. Association for Computational Linguistics. \n\n- Yuan, X., Li, J., Wang, D., Chen, Y., Mao, X., Huang, L., Xue, H., Wang, W., Ren, K., and Wang, J. (2024). S-eval: Automatic and adaptive test generation for benchmarking safety evaluation of large language models. _arXiv preprint arXiv:2405.14191_ . \n\n- Zhang, J. (2023). Graph-toolformer: To empower llms with graph reasoning ability via prompt augmented by chatgpt. _arXiv\n\n[1] [rag_survey]  reasoning steps,\u201d _arXiv preprint arXiv:2011.01060_ , 2020. \n\n- [120] H. Trivedi, N. Balasubramanian, T. Khot, and A. Sabharwal, \u201cMusique: Multihop questions via single-hop question composition,\u201d _Transactions of the Association for Computational Linguistics_ , vol. 10, pp. 539\u2013554, 2022. \n\n- [121] A. Fan, Y. Jernite, E. Perez, D. Grangier, J. Weston, and M. Auli, \u201cEli5: Long form question answering,\u201d _arXiv preprint arXiv:1907.09190_ , 2019. \n\n- [122] T. Ko\u02c7cisk`y, J. Schwarz, P. Blunsom, C. Dyer, K. M. Hermann, G. Melis, and E. Grefenstette, \u201cThe narrativeqa reading comprehension challenge,\u201d _Transactions of the Association for Computational Linguistics_ , vol. 6, pp. 317\u2013328, 2018. \n\n- [123] K.-H. Lee, X. Chen, H. Furuta, J. Canny, and I. Fischer, \u201cA humaninspired reading agent with gist memory of very long contexts,\u201d _arXiv preprint arXiv:2402.09727_ , 2024. \n\n- [124] I. Stelmakh, Y. Luan, B. Dhingra, and M.-W. Chang, \u201cAsqa: Factoid questions meet long-form answers,\u201d _arXiv preprint arXiv:2204.06092_ , 2022. \n\n- [125] M. Zhong, D. Yin, T. Yu, A. Zaidi, M. Mutuma, R. Jha, A. H. Awadallah, A. Celikyilmaz, Y. Liu, X. Qiu _et al._ , \u201cQmsum: A new benchmark for query-based multi-domain meeting summarization,\u201d _arXiv preprint arXiv:2104.05938_ , 2021. \n\n- [126] P. Dasigi, K. Lo, I. Beltagy, A. Cohan, N. A. Smith, and M. Gardner,\n\n[2] [rag_survey]  CoT with the obtained retrieval results. ToC [57] creates a clarification tree that systematically optimizes the ambiguous parts in the Query. It can be particularly useful in complex search scenarios where the user\u2019s needs are not entirely clear from the outset or where the information sought is highly specialized or nuanced. The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. \n\nTo address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive \n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106]. \n\n## _C. Adaptive Retrieval_ \n\nAdaptive retrieval methods, exemplified by Flare [24] and Self-RAG [25], refine the RAG framework by enabling LLMs to actively determine the optimal moments and content for retrieval, thus enhancing the efficiency and relevance of the information sourced. \n\nThese methods are part of a broader trend wherein LLMs employ active judgment in their operations, as seen in model agents like AutoGPT, Toolformer, and GraphToolformer [107]\u2013[109]. Graph-Toolformer, for instance, divides its retrieval process into distinct steps where LLMs proactively use retrievers, apply Self-Ask techniques, and employ few-shot prompts to initiate search queries. This proactive stance allows LLMs to decide when to search for necessary information, akin to how an agent utilizes tools. \n\nWebGPT [110] integrates a reinforcement learning framework to train the GPT-3 model in autonomously using a search engine during text generation. It navigates this process using special tokens that facilitate actions such as search engine queries, browsing results, and citing references, thereby expanding GPT-3\u2019s capabilities through the use of external search engines. Flare automates timing retrieval by monitoring the confidence of the generation process, as indicated by the \n\n\n\n<!-- page 12 -->\n12 \n\nprobability of generated terms [24]. When the probability falls below a certain threshold would activates the retrieval system to collect relevant information, thus optimizing the retrieval cycle. Self-RAG [25] introduces \u201creflection tokens\u201d that allow the model to introspect its\n\nClaims:\n- HotpotQA is cited as a dataset for diverse, explainable multi-hop question answering.\n- Musique is cited for multihop questions via single-hop question composition.\n- Eli5 is cited for long form question answering.\n- The NarrativeQA Reading Comprehension Challenge is cited in the context of reading comprehension challenges.\n- A Human-Inspired Reading Agent with Gist Memory is cited for handling very long contexts.\n- ASQA is cited for factoid questions meeting long-form answers.\n- QMSum is cited as a benchmark for query-based multi-domain meeting summarization.\n- The title of the GraphRAG paper indicates a GraphRAG Approach to Query-Focused Summarization.\n- The GraphRAG paper title implies global summarization capabilities.\n- The survey describes recursive retrieval as involving a structured index to process and retrieve data in a hierarchical manner.\n- Recursive retrieval includes summarizing sections before secondary retrieval.\n- Multi-hop retrieval is described as designed to delve deeper into graph-structured data sources.\n- Multi-hop retrieval involves extracting interconnected information.\n- Graph-Toolformer is mentioned as an agent that divides retrieval into distinct steps.\n- Graph-Toolformer uses LLMs to proactively use retrievers.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"HotpotQA is cited as a dataset for diverse, explainable multi-hop question answering.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Musique is cited for multihop questions via single-hop question composition.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Eli5 is cited for long form question answering.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The NarrativeQA Reading Comprehension Challenge is cited in the context of reading comprehension challenges.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A Human-Inspired Reading Agent with Gist Memory is cited for handling very long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ASQA is cited for factoid questions meeting long-form answers.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"QMSum is cited as a benchmark for query-based multi-domain meeting summarization.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The title of the GraphRAG paper indicates a GraphRAG Approach to Query-Focused Summarization.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The GraphRAG paper title implies global summarization capabilities.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The survey describes recursive retrieval as involving a structured index to process and retrieve data in a hierarchical manner.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval includes summarizing sections before secondary retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Multi-hop retrieval is described as designed to delve deeper into graph-structured data sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Multi-hop retrieval involves extracting interconnected information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Graph-Toolformer is mentioned as an agent that divides retrieval into distinct steps.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Graph-Toolformer uses LLMs to proactively use retrievers.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 514,
+    "prompt_eval_count": 1978,
+    "total_duration": 7144614760
+  }
+}

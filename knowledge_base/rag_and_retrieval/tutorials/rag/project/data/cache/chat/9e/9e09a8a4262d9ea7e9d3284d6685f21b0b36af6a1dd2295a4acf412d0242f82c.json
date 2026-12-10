@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the corpus, the two papers take notably different stances on the retrieval step:\n\n**2312.10997 (RAG Survey)** is the paper that most directly addresses improving the retrieval step itself. It outlines a **pre-retrieval process** focused on optimizing both the indexing structure and the original query. Specific methods it catalogs include:\n\n- **Query-side improvements:** query rewriting, query transformation, and query expansion to make the user's question clearer and more suitable for retrieval.\n- **Index-side improvements:** enhancing data granularity, optimizing index structures, adding metadata, alignment optimization, and mixed retrieval to improve the quality of indexed content.\n- **Post-retrieval processing:** re-ranking retrieved chunks to place the most relevant content at the edges of the prompt, and context compression to select essential information and shorten the context before it reaches the LLM.\n\nThese are all techniques aimed at making the retrieval mechanism more effective, independent of how the final answer is generated.\n\n**2401.15884 (Corrective RAG)**, by contrast, explicitly positions itself as studying \"the scenarios where the retriever returns inaccurate results\" and designs \"corrective strategies for RAG to improve its robustness of generation.\" Its focus is on what to do *after* a bad retrieval has already occurred\u2014filtering irrelevant context, deciding whether retrieval was even necessary (as in Self-RAG's critic tokens), or anticipating when to retrieve in long-form generation. In other words, it treats the retrieval step as a given (and potentially flawed) input and concentrates on protecting the **generation** stage from its failures, rather than on improving the retrieval mechanism itself.\n\nSo, of the two papers in the corpus, the survey (2312.10997) is the one that systematically describes methods aimed at improving the retrieval step, while the Corrective RAG paper (2401.15884) is oriented toward mitigating the downstream effects of poor retrieval on answer quality.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer is factually incorrect regarding the corpus contents, as it discusses papers (2312.10997, 2401.15884) that are not the ones listed in the reference answer (2004.04906, 2112.01488, 2212.10496, 2401.18059, 2404.16130) and fails to identify the specific methods proposed by the correct papers.\"\n}",
+  "usage": {
+    "eval_count": 142,
+    "prompt_eval_count": 691,
+    "total_duration": 1885911420
+  }
+}

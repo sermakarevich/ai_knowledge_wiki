@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the HyDE paper, the contrastive encoder serves as a \"lossy compressor\" that encodes the hypothetical document into a dense vector, filtering out extra details while leveraging document-document similarity encoded in the inner-product during contrastive training to search against corpus embeddings [2212.10496].\n\nThe specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval paper (arXiv:2004.04906) is \"Leveraging passage retrieval with generative models for open domain question answering\" [2004.04906].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as a lossy compressor.\",\n    \"The contrastive encoder encodes the hypothetical document into a dense vector.\",\n    \"The contrastive encoder filters out extra details.\",\n    \"The contrastive encoder leverages document-document similarity encoded in the inner-product during contrastive training.\",\n    \"The contrastive encoder is used to search against corpus embeddings.\",\n    \"The HyDE paper is identified by arXiv ID 2212.10496.\",\n    \"Gautier Izacard and Edouard Grave authored a 2020 paper.\",\n    \"The 2020 paper by Gautier Izacard and Edouard Grave is cited in the references of the Dense Passage Retrieval paper.\",\n    \"The Dense Passage Retrieval paper is identified by arXiv ID 2004.04906.\",\n    \"The title of the 2020 paper by Gautier Izacard and Edouard Grave is 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The 2020 paper by Gautier Izacard and Edouard Grave is identified by arXiv ID 2004.04906.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 290,
+    "prompt_eval_count": 179,
+    "total_duration": 8565497474
+  }
+}

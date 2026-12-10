@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n*   **ColBERTv2:** The paper explicitly evaluates ColBERTv2 on the BEIR benchmark. It reports results using the **nDCG@10** metric [colbertv2 \u00a75]. The evaluation includes 13 diverse retrieval and semantic similarity tasks from BEIR, comparing ColBERTv2 against baselines such as BM25, DPR, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2 [colbertv2 \u00a71, \u00a75.2]. The paper notes that ColBERTv2 outperforms these baselines on most datasets, with specific advantages on tasks like NQ, TREC-COVID, and FiQA-2018 [colbertv2 \u00a75.2].\n*   **RAPTOR:** The provided excerpts **do not mention** the BEIR benchmark. The RAPTOR paper evaluates its performance on the **QuALITY**, **QASPER**, and **NarrativeQA** datasets [raptor \u00a72, \u00a74]. It compares RAPTOR against retrieval methods like SBERT, BM25, and DPR using metrics such as Accuracy, Answer F1, ROUGE, BLEU, and METEOR [raptor \u00a72, \u00a74].\n\nTherefore, the ColBERTv2 paper includes BEIR in its evaluation suite, while the RAPTOR paper (as described in the excerpts) does not.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The ColBERTv2 paper explicitly evaluates ColBERTv2 on the BEIR benchmark.\",\n    \"The ColBERTv2 paper reports results using the nDCG@10 metric.\",\n    \"The ColBERTv2 evaluation includes 13 diverse retrieval and semantic similarity tasks from BEIR.\",\n    \"The ColBERTv2 paper compares ColBERTv2 against BM25.\",\n    \"The ColBERTv2 paper compares ColBERTv2 against DPR.\",\n    \"The ColBERTv2 paper compares ColBERTv2 against ANCE.\",\n    \"The ColBERTv2 paper compares ColBERTv2 against MoDIR.\",\n    \"The ColBERTv2 paper compares ColBERTv2 against TAS-B.\",\n    \"The ColBERTv2 paper compares ColBERTv2 against SPLADEv2.\",\n    \"The ColBERTv2 paper compares ColBERTv2 against RocketQAv2.\",\n    \"The ColBERTv2 paper notes that ColBERTv2 outperforms the listed baselines on most datasets.\",\n    \"The ColBERTv2 paper notes specific advantages for ColBERTv2 on the NQ task.\",\n    \"The ColBERTv2 paper notes specific advantages for ColBERTv2 on the TREC-COVID task.\",\n    \"The ColBERTv2 paper notes specific advantages for ColBERTv2 on the FiQA-2018 task.\",\n    \"The provided excerpts of the RAPTOR paper do not mention the BEIR benchmark.\",\n    \"The RAPTOR paper evaluates its performance on the QuALITY dataset.\",\n    \"The RAPTOR paper evaluates its performance on the QASPER dataset.\",\n    \"The RAPTOR paper evaluates its performance on the NarrativeQA dataset.\",\n    \"The RAPTOR paper compares RAPTOR against SBERT.\",\n    \"The RAPTOR paper compares RAPTOR against BM25.\",\n    \"The RAPTOR paper compares RAPTOR against DPR.\",\n    \"The RAPTOR paper uses Accuracy as a metric.\",\n    \"The RAPTOR paper uses Answer F1 as a metric.\",\n    \"The RAPTOR paper uses ROUGE as a metric.\",\n    \"The RAPTOR paper uses BLEU as a metric.\",\n    \"The RAPTOR paper uses METEOR as a metric.\",\n    \"The ColBERTv2 paper includes BEIR in its evaluation suite.\",\n    \"The RAPTOR paper does not include BEIR in its evaluation suite as described in the excerpts.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 532,
+    "prompt_eval_count": 357,
+    "total_duration": 11436913530
+  }
+}

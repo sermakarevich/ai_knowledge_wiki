@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag]  X. L., Hall, D., Liang, P., Potts, C., and Zaharia, M. (2022). Demonstrate-search-predict: Composing retrieval and language models for knowledge-intensive nlp. _arXiv preprint arXiv:2212.14024_ . \n\n- Kim, D., Xie, L., and Ong, C. S. (2016). Probabilistic knowledge graph construction: Compositional and incremental approaches. In _Proceedings of the 25th ACM International on Conference on Information and Knowledge Management_ , CIKM \u201916, page 2257\u20132262, New York, NY, USA. Association for Computing Machinery. \n\n- Kim, G., Kim, S., Jeon, B., Park, J., and Kang, J. (2023). Tree of clarifications: Answering ambiguous questions with retrieval-augmented large language models. _arXiv preprint arXiv:2310.14696_ . \n\n- Klein, G., Moon, B., and Hoffman, R. R. (2006). Making sense of sensemaking 1: Alternative perspectives. _IEEE intelligent systems_ , 21(4):70\u201373. \n\n- Kosinski, M. (2024). Evaluating large language models in theory of mind tasks. _Proceedings of the National Academy of Sciences_ , 121(45):e2405460121. \n\n- Kuratov, Y., Bulatov, A., Anokhin, P., Sorokin, D., Sorokin, A., and Burtsev, M. (2024). In search of needles in a 11m haystack: Recurrent memory finds what llms miss. \n\n- LangChain (2024). Langchain graphs. https://langchain-graphrag _._ readthedocs _._ io/en/latest/. \n\n- Laskar, M. T. R., Hoque, E., and Huang, J. (2020). Query focused abstractive summarization via incorporating query relevance and transfer learning with transformer models. In _Advances in Artificial Intelligence: 33rd Canadian Conference on Artificial Intelligence, Canadian AI 2020, Ottawa, ON, Canada, May 13\u201315, 2020, Proceedings 33_ , pages 342\u2013348. Springer. \n\n- Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin\n\n[1] [raptor] uned for open-domain question answering; and **RAG (Retrieval-Augmented Generation)** (Lewis et al., 2020), which integrates pre-trained sequence-to-sequence models with a neural retriever. Min et al. (2021) introduced **Joint Passage Retrieval (JPR)** model which uses a treedecoding algorithm to handle passage diversity and relevance in multi-answer retrieval. **Dense Hierarchical Retrieval (DHR)** and **Hybrid Hierarchical Retrieval (HHR)** represent advancements in retrieval accuracy by combining document and passage level retrievals and integrating sparse and dense retrieval methods, respectively (Liu et al., 2021; Arivazhagan et al., 2023). \n\n> 1We will release the code of RAPTOR publicly here. \n\n2 \n\n\n\n<!-- page 3 -->\nPublished as a conference paper at ICLR 2024 \n\nDespite a diversity in methods, the retrieving components of models predominantly rely on standard approaches, i.e., chunking corpora and encoding with BERT-based retrievers. Although this approach is widely adopted, Nair et al. (2023) highlights a potential shortcoming: contiguous segmentation might not capture the complete semantic depth of the text. Reading extracted snippets from technical or scientific documents may lack important context making them difficult to read or even misleading. (Cohan & Goharian, 2017; Newman et al., 2023; Zhang et al., 2023). \n\n**Recursive summarization as Context** Summarization techniques provide a condensed view of documents, enabling more focused engagement with the content (Angelidis & Lapata, 2018). The summarization/snippet model by Gao et al. (2023) uses summarizations and snippets of passages, which improves correctness on most datasets but can sometimes be a lossy means of compression. The recursive-abstractive summarization model by Wu et al. (2021) employs task decomposition to summarize smaller text chunks, which are later integrated to form summaries of larger sections. While this method is effective for capturing broader themes, it can miss granular details. LlamaIndex (Liu, 2022) mitigates this issue by similarly summarizing adjacent text chunks but also retaining intermediate nodes thus storing varying levels of detail, keeping granular details. However, both methods, due to their reliance on adjacency for grouping or summarizing adjacent nodes, may still overlook distant interdependencies within the text, which we can find and group with RAPTOR.\n\n[2] [colbertv2] Transactions of the Association for Computational Linguistics_ , 7:452\u2013466. \n\n- Jinhyuk Lee, Mujeen Sung, Jaewoo Kang, and Danqi Chen. 2021a. Learning dense representations of phrases at scale. In _Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)_ , pages 6634\u20136647, Online. Association for Computational Linguistics. \n\n- Jinhyuk Lee, Alexander Wettig, and Danqi Chen. 2021b. Phrase retrieval learns passage retrieval, too. _arXiv preprint arXiv:2109.08133_ . \n\n- Kenton Lee, Ming-Wei Chang, and Kristina Toutanova. 2019. Latent retrieval for weakly supervised open domain question answering. In _Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics_ , pages 6086\u20136096, Florence, Italy. Association for Computational Linguistics. \n\n- Yue Li, Wenrui Ding, Chunlei Liu, Baochang Zhang, and Guodong Guo. 2021a. TRQ: Ternary Neural Networks With Residual Quantization. In _Proceedings of the AAAI Conference on Artificial Intelligence_ , volume 35, pages 8538\u20138546. \n\n- Zefan Li, Bingbing Ni, Teng Li, Xiaokang Yang, Wenjun Zhang, and Wen Gao. 2021b. Residual Quantization for Low Bit-width Neural Networks. _IEEE Transactions on Multimedia_ . \n\n- Jimmy Lin and Xueguang Ma. 2021. A Few Brief Notes on DeepImpact, COIL, and a Conceptual Framework for Information Retrieval Techniques. _arXiv preprint arXiv:2106.14807_ . \n\n\n\n<!-- page 13 -->\n- Sheng-Chieh Lin, Jheng-Hong Yang, and Jimmy Lin. 2020. Distilling Dense Representations for Ranking using Tightly-Coupled Teachers. _arXiv preprint arXiv:2010.11386_ . \n\n- Xiaorui Liu, Yao Li, Jiliang Tang, and Ming Yan. 2020. A double residual compression algorithm for efficient distributed learning. In _The 23rd International Conference on Artificial Intelligence and Statistics, AIST\n\nClaims:\n- RAPTOR proposes a method using hierarchical trees.\n- RAPTOR proposes a method using recursive abstractive processing.\n- RAPTOR addresses the shortcoming of contiguous segmentation.\n- RAPTOR groups text chunks into a tree structure.\n- RAPTOR captures broader themes and distant interdependencies.\n- RAPTOR does not rely solely on flat chunking.\n- GraphRAG proposes a graph-based approach for query-focused summarization.\n- GraphRAG uses a knowledge graph structure.\n- GraphRAG moves beyond standard retrieval methods.\n- Kuratov et al. (2024) is cited in the GraphRAG references.\n- Kuratov et al. (2024) proposes using recurrent memory.\n- Kuratov et al. (2024) uses a self-reflective or iterative loop mechanism.\n- Kuratov et al. (2024) aims to find information that standard LLMs miss.\n- Kuratov et al. (2024) is described as 'In search of needles in a 11m haystack'.\n- ColBERTv2 focuses on efficient retrieval via lightweight late interaction.\n- ColBERTv2 does not explicitly propose hierarchical or graph-based structural alternatives in the provided text.\n- RAG is mentioned as an existing method.\n- Dense Hierarchical Retrieval (DHR) is mentioned as an existing method.\n- RAPTOR is explicitly presented as a novel structural alternative in its related work section.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"RAPTOR proposes a method using hierarchical trees.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR proposes a method using recursive abstractive processing.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR addresses the shortcoming of contiguous segmentation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR groups text chunks into a tree structure.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR captures broader themes and distant interdependencies.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR does not rely solely on flat chunking.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG proposes a graph-based approach for query-focused summarization.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG uses a knowledge graph structure.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"GraphRAG moves beyond standard retrieval methods.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Kuratov et al. (2024) is cited in the GraphRAG references.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Kuratov et al. (2024) proposes using recurrent memory.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Kuratov et al. (2024) uses a self-reflective or iterative loop mechanism.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Kuratov et al. (2024) aims to find information that standard LLMs miss.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Kuratov et al. (2024) is described as 'In search of needles in a 11m haystack'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 focuses on efficient retrieval via lightweight late interaction.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"ColBERTv2 does not explicitly propose hierarchical or graph-based structural alternatives in the provided text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG is mentioned as an existing method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Dense Hierarchical Retrieval (DHR) is mentioned as an existing method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR is explicitly presented as a novel structural alternative in its related work section.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 636,
+    "prompt_eval_count": 2050,
+    "total_duration": 5422100604
+  }
+}

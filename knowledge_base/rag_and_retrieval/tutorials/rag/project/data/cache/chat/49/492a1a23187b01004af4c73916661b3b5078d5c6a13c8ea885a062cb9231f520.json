@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself:\n\n*   **ColBERTv2**: This paper proposes a retriever that advances the quality and space efficiency of multi-vector representations. It introduces a residual compression approach to reduce index sizes and explores improved supervision for multi-vector retrieval via distillation from a cross-encoder system [colbertv2 \u00a75.3 Efficiency] [colbertv2 \u00a76 Conclusion].\n*   **CRAG (Corrective Retrieval Augmented Generation)**: This paper proposes a method to self-correct the results of the retriever. It designs a lightweight retrieval evaluator to assess the quality of retrieved documents and integrates large-scale web searches as a strategic extension when the initial retrieval is deemed incorrect or ambiguous. It also uses a decompose-then-recompose algorithm to refine retrieved information [crag \u00a71 Introduction].\n*   **RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**: This survey outlines specific techniques for improving the retrieval step, including:\n    *   **Query Transformation**: Methods such as Query Rewrite, HyDE (constructing hypothetical documents), and Step-back Prompting to optimize the query for retrieval [rag_survey \u00a7C. Query Optimization].\n    *   **Query Routing**: Using metadata or semantic routers to direct queries to distinct RAG pipelines [rag_survey \u00a7C. Query Optimization].\n    *   **Fine-tuning Embedding Models**: Techniques such as LSR (LM-supervised Retriever), PROMPTAGATOR, LLM-Embedder, and REPLUG to align the retriever with the generator or enhance domain-specific retrieval capabilities [rag_survey \u00a7C. Query Optimization].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 proposes a retriever that advances the quality of multi-vector representations.\",\n    \"ColBERTv2 proposes a retriever that advances the space efficiency of multi-vector representations.\",\n    \"ColBERTv2 introduces a residual compression approach to reduce index sizes.\",\n    \"ColBERTv2 explores improved supervision for multi-vector retrieval via distillation from a cross-encoder system.\",\n    \"CRAG proposes a method to self-correct the results of the retriever.\",\n    \"CRAG designs a lightweight retrieval evaluator to assess the quality of retrieved documents.\",\n    \"CRAG integrates large-scale web searches as a strategic extension when initial retrieval is deemed incorrect or ambiguous.\",\n    \"CRAG uses a decompose-then-recompose algorithm to refine retrieved information.\",\n    \"The RAG Survey outlines specific techniques for improving the retrieval step.\",\n    \"The RAG Survey identifies Query Transformation as a technique for improving retrieval.\",\n    \"Query Rewrite is a method for Query Transformation.\",\n    \"HyDE is a method for Query Transformation that involves constructing hypothetical documents.\",\n    \"Step-back Prompting is a method for Query Transformation.\",\n    \"Query Transformation methods are used to optimize the query for retrieval.\",\n    \"The RAG Survey identifies Query Routing as a technique for improving retrieval.\",\n    \"Query Routing uses metadata or semantic routers to direct queries to distinct RAG pipelines.\",\n    \"The RAG Survey identifies Fine-tuning Embedding Models as a technique for improving retrieval.\",\n    \"LSR (LM-supervised Retriever) is a technique for fine-tuning embedding models.\",\n    \"PROMPTAGATOR is a technique for fine-tuning embedding models.\",\n    \"LLM-Embedder is a technique for fine-tuning embedding models.\",\n    \"REPLUG is a technique for fine-tuning embedding models.\",\n    \"Fine-tuning embedding models aligns the retriever with the generator.\",\n    \"Fine-tuning embedding models enhances domain-specific retrieval capabilities.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 428,
+    "prompt_eval_count": 388,
+    "total_duration": 14848144945
+  }
+}

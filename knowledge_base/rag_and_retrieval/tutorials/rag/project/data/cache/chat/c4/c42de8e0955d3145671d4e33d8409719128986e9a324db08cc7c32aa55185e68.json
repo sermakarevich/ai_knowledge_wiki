@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [crag] external knowledge is needed more than once, and when to retrieve should be concerned. Jiang et al.\n\n[1] [graphrag] an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections.\n\n[2] [crag] 4 to derive the relevant web knowledge, namely external knowledge. \n\n## **5 Experiments** \n\nWe conducted experiments to extensively\n\n[3] [crag] and employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge.\n\n[4] [crag] external knowledge for Incorrect, and combined knowledge for Ambiguous.\n\nClaims:\n- Crag retrieves from web knowledge.\n- Crag utilizes external knowledge derived from web sources.\n- GraphRAG retrieves from private document collections.\n- GraphRAG retrieves from previously unseen document collections.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Crag retrieves from web knowledge.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Crag utilizes external knowledge derived from web sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG retrieves from private document collections.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG retrieves from previously unseen document collections.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 121,
+    "prompt_eval_count": 232,
+    "total_duration": 1438613818
+  }
+}

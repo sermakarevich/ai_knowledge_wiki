@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Hierarchical Trees:** RAPTOR proposes a tree-based retrieval system that constructs a hierarchical structure by recursively clustering text chunks and generating summaries of those clusters [raptor \u00a71 INTRODUCTION]. This allows the system to retrieve information at different levels of abstraction, addressing the limitation of standard retrieval which only retrieves short, contiguous chunks [raptor \u00a71 INTRODUCTION].\n*   **Iterative Construction:** The tree is built from the bottom up through an iterative cycle of embedding, clustering, and summarization until further clustering is infeasible [raptor \u00a73 METHODS].\n*   **Retrieval Strategies:** It introduces specific retrieval strategies such as \"tree traversal\" (pruning and selecting nodes layer-by-layer) and \"collapsed tree\" (evaluating nodes collectively across all layers) to leverage this structure [raptor \u00a73 METHODS].\n\n**2. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n*   **Hierarchical Index Structure:** The survey describes a \"Hierarchical index structure\" where files are arranged in parent-child relationships with chunks linked to them, and data summaries stored at each node to aid in swift traversal and determine which chunks to extract [rag_survey \u00a7B. Indexing Optimization > 3) Structural Index].\n*   **Knowledge Graph Index:** The survey details the use of Knowledge Graphs (KG) to construct hierarchical structures that delineate connections between concepts and entities. It specifically mentions KGP, which builds an index between multiple documents using a KG consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity) to address retrieval and reasoning in multi-document environments [rag_survey \u00a7B. Indexing Optimization > 3) Structural Index].\n*   **\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention Self-RAG and From Local to Global, instead citing a survey paper which is not part of the reference answer's specific list of proposing papers.\"\n}",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 626,
+    "total_duration": 9591299484
+  }
+}

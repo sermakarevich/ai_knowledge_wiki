@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: Addresses holistic understanding of document context by using recursive abstractive processing to build a tree-organized retrieval structure, which improves performance on complex, multi-step reasoning tasks [raptor].\n*   **GraphRAG**: Proposes a graph-based approach to query-focused summarization (QFS) that addresses the failure of standard RAG on global questions directed at an entire text corpus [graphrag].\n*   **Lost in the Middle**: Analyzes how language models use long contexts, finding that performance degrades when relevant information is in the middle of the input, which is relevant to multi-document question answering [lost_in_the_middle].\n*   **HotpotQA**: Cited as a dataset designed for diverse, explainable multi-hop question answering, often used to evaluate retrieval and reasoning systems [rag_survey], [colbertv2], [graphrag].\n*   **MuSiQue**: Cited as a dataset for multi-hop questions via single-hop question composition, used for benchmarking multi-hop reasoning [rag_survey].\n*   **MultiHop-RAG**: Cited as a benchmark for retrieval-augmented generation specifically for multi-hop queries [graphrag].\n*   **IRCoT (Interleaving retrieval with chain-of-thought reasoning)**: Cited as a method that uses chain-of-thought to guide the retrieval process for knowledge-intensive multi-step questions [rag_survey].\n*   **Recursive Retrieval/Multi-hop Retrieval methods**: The excerpts describe recursive retrieval as involving structured indexes and hierarchical data processing (summarizing sections before retrieval), and multi-hop retrieval as delving into graph-structured data to extract interconnected information [rag_survey].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR addresses holistic understanding of document context.\",\n    \"RAPTOR uses recursive abstractive processing.\",\n    \"RAPTOR builds a tree-organized retrieval structure.\",\n    \"RAPTOR improves performance on complex, multi-step reasoning tasks.\",\n    \"GraphRAG proposes a graph-based approach to query-focused summarization.\",\n    \"GraphRAG addresses the failure of standard RAG on global questions directed at an entire text corpus.\",\n    \"Lost in the Middle analyzes how language models use long contexts.\",\n    \"Lost in the Middle finds that performance degrades when relevant information is in the middle of the input.\",\n    \"Lost in the Middle is relevant to multi-document question answering.\",\n    \"HotpotQA is a dataset designed for diverse, explainable multi-hop question answering.\",\n    \"HotpotQA is often used to evaluate retrieval and reasoning systems.\",\n    \"MuSiQue is a dataset for multi-hop questions via single-hop question composition.\",\n    \"MuSiQue is used for benchmarking multi-hop reasoning.\",\n    \"MultiHop-RAG is a benchmark for retrieval-augmented generation.\",\n    \"MultiHop-RAG is specifically for multi-hop queries.\",\n    \"IRCoT stands for Interleaving retrieval with chain-of-thought reasoning.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT is used for knowledge-intensive multi-step questions.\",\n    \"Recursive retrieval involves structured indexes.\",\n    \"Recursive retrieval involves hierarchical data processing.\",\n    \"Recursive retrieval involves summarizing sections before retrieval.\",\n    \"Multi-hop retrieval involves delving into graph-structured data.\",\n    \"Multi-hop retrieval involves extracting interconnected information.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 367,
+    "prompt_eval_count": 416,
+    "total_duration": 9081898269
+  }
+}

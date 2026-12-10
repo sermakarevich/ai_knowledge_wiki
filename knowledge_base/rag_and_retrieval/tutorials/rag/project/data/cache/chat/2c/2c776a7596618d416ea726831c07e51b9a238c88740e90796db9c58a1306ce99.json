@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **rag_survey** categorizes retrieval sources into unstructured data (text from corpora like Wikipedia), semi-structured data (PDFs), structured data (Knowledge Graphs), and LLM-generated content [rag_survey \u00a7A. Retrieval Source]. It notes that text is the mainstream source, with a trend toward using LLM-generated content for retrieval [rag_survey \u00a7A. Retrieval Source].\n*   **crag** utilizes two distinct types of external knowledge: \"internal knowledge\" derived from refining retrieved documents into knowledge strips, and \"external knowledge\" obtained via web searches (specifically using the Google Search API and Wikipedia) when initial retrieval is deemed incorrect [crag \u00a7B.3 Implementation Details].\n*   **graphrag** relies on a graph index built from source documents, specifically deriving an entity knowledge graph and pre-generating community summaries for groups of closely related entities [graphrag \u00a7Abstract].\n*   **rag** (the original RAG paper) primarily uses Wikipedia as the retrieval source for tasks like open-domain question answering and fact verification [rag \u00a73.4 Fact Verification].\n\nIn summary, while **rag** and **rag_survey** focus heavily on static text corpora (like Wikipedia) and structured/semi-structured data, **crag** actively incorporates live web search results as a corrective source, and **graphrag** uses a pre-computed entity knowledge graph and community summaries derived from the corpus.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the distinction between unstructured text and structured graph-based sources, but it fails to mention the specific aspect of using retrieval quality as a corrective mechanism for hallucinations, which is a key component of the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 571,
+    "total_duration": 1451903223
+  }
+}

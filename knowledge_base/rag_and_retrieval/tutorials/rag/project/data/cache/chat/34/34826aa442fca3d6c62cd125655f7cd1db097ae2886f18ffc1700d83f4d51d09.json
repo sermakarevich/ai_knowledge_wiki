@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What specific loss function does ColBERTv2 use to distill cross-encoder scores into the ColBERT architecture?\n\nPassage:\nv2 embeddings to _b_ = 2 bits per dimension in our evaluation. \n\n### **5.1 In-Domain Retrieval Quality** \n\nSimilar to related work, we train for IR tasks on MS MARCO Passage Ranking (Nguyen et al., 2016). Within the training domain, our development-set results are shown in Table 4, comparing ColBERTv2 with vanilla ColBERT as well as state-of-the-art single-vector systems. \n\nWhile ColBERT outperforms single-vector systems like RepBERT, ANCE, and even TAS-B, improvements in supervision such as distillation from cross-encoders enable systems like SPLADEv2, \n\n|Method|Officia<br>MRR@10|il Dev (7<br> R@50|i  k)<br> R@1k|Local<br> MRR@10|Eval (5<br> R@50|k)<br> R@1k|\n|---|---|---|---|---|---|---|\n|Mod|els without|Distillat|ion or S|pecial Pretr|aining||\n|RepBERT|30.4|-|94.3|-|-|-|\n|DPR|31.1|-|95.2|-|-|-|\n|ANCE|33.0|-|95.9|-|-|-|\n|LTRe|34.1|-|96.2|-|-|-|\n|ColBERT|36.0|82.9|96.8|36.7|-|-|\n|Mo|dels with D|istillatio|n or Sp|ecial Pretra|ining||\n|TAS-B|34.7|-|97.8|-|-|-|\n|SPLADEv2|36.8|-|97.9|37.9|84.9|98.0|\n|PAIR|37.9|86.4|98.2|-|-|-|\n|coCondenser|38.2|-|**98.4**|-|-|-|\n|RocketQAv2|38.8|86.2|98.1|39.8|85.8|97.9|\n|ColBERTv2|**39.7**|**86.8**|**98.4**|**40.8**|**86.3**|**98.3**|\n\n\n\nTable 4: In-domain performance on the development set of MS MARCO Passage Ranking as well the \u201cLocal Eval\u201d test set described by Khattab and Zaharia (2020). Dev-set results for baseline systems are from their respective papers: Zhan et al. (2020b), Xiong et al. (2020) for DPR and ANCE, Zhan et al. (2020a), Khattab and Zaharia (2020), Hofst\u00e4tter et al. (2021), Gao and Callan (2021), Ren et al. (2021a), Formal et al. (2021a), and Ren et al. (2021b). \n\nPAIR, and RocketQAv2 to achieve higher quality than vanilla ColBERT. These supervision gains challenge the value of fine-grained late interaction, and it is not inherently clear whether the stronger inductive biases of ColBERT-like models permit it to accept similar gains under distillation, especially when using compressed representations. Despite this, we find that with denoised supervision and residual compression, ColBERTv2 achieves the highest quality across all systems. As we discuss in \u00a75.3, it exhibits space footprint competitive with these single-vector models and much lower than vanilla ColBERT. \n\nBesides the official dev set, we evaluated ColBERTv2, SPLADEv2, and RocketQAv2 on the \u201cLocal Eval\u201d test set described by Khattab and Zaharia (2020) for MS MARCO\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 982,
+    "total_duration": 921367702
+  }
+}

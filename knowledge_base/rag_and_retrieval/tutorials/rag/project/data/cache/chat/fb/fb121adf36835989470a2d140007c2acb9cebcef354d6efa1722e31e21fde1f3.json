@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **E Llama-2 Performance**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **E Llama-2 Performance**\n\nWe evaluate Llama-2 (Touvron et al., 2023b) on multi-document QA with 20 total documents in each input context. The Llama tokenizer produces longer sequences than the tokenizers for our previously-studied models, so we discard 20 exam- \n\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents<br>(~4K tokens, randomly ordered)<br>75<br>70<br>65<br>60<br>55<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>claude-1.3 gpt-3.5-turbo-16k-0613<br>claude-1.3-100k mpt-30b-instruct<br>gpt-3.5-turbo-0613 longchat-13b-16k<br>Accuracy<br><!-- End of picture text -->\n\nFigure 14: Language model performance when randomizing the order of the distractors (rather than presenting them in order of decreasing relevance) and mentioning as such in the prompt. \n\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents<br>(~4K tokens, 500 question sample)<br>90<br>80<br>70<br>60<br>50<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>claude-1.3 mpt-30b-instruct<br>claude-1.3-100k longchat-13b-16k<br>gpt-3.5-turbo-0613 gpt-4-0613<br>gpt-3.5-turbo-16k-0613<br>Accuracy<br><!-- End of picture text -->\n\nFigure 15: Although GPT-4 has higher absolute performance than other models, its performance still degrades when relevant information occurs in the middle of the input context. \n\n\n\n<!-- page 16 -->\nples (out of 2655) that exceed Llama-2\u2019s maximum context length of 4096 tokens. We experiment with models of varying sizes (7B, 13B, and 70B parameters), with and without additional supervised fine-tuning and reinforcement learning from human feedback (\u201c-chat-\u201d models). The results are presented in Figure 16. \n\nComparing Llama-2 models of varying sizes, we find that only the larger models (13B and 70\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper investigates how language models utilize long input contexts, finding that performance often degrades when relevant information is located in the middle of the context. This section specifically evaluates the performance of Llama-2 models on multi-document question answering tasks to demonstrate this \"lost in the middle\" phenomenon across different model sizes.",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 886,
+    "total_duration": 1496780121
+  }
+}

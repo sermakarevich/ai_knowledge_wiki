@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.1 In-Domain Retrieval Quality**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.1 In-Domain Retrieval Quality**\n Tasks|(nDC|G@10)|||\n|**ArguAna**|23.3|41.4|41.5|41.8|42.7|45.1|**47.9**|46.3|\n|**C-FEVER**|18.4|17.6|19.8|20.6|22.8|18.0|**23.5**|17.6|\n|**FEVER**|77.1|58.9|66.9|68.0|70.0|67.6|**78.6**|**78.5**|\n|**Quora**|85.4|84.2|85.2|**85.6**|83.5|74.9|83.8|85.2|\n|**SCIDOCS**|14.5|10.8|12.2|12.4|14.9|13.1|**15.8**|15.4|\n|**SciFact**|67.1|47.8|50.7|50.2|64.3|56.8|**69.3**|**69.3**|\n\n\n\n(a) \n\n|Corpus|**ColBERT**|**BM25**|**ANCE**|**RocketQAv2**|**SPLADEv2**|**ColBERTv2**|\n|---|---|---|---|---|---|---|\n|OOD Wi|kipedia|Open|QA (S|uccess|@5)||\n|**NQ**-dev|65.7|44.6|-|-|65.6|**68.9**|\n|**TQ**-dev|72.6|67.6|-|-|74.7|**76.7**|\n|**SQuAD**-dev|60.0|50.6|-|-|60.4|**65.0**|\n|LoTTE Se|arch T|est Qu|eries (|Succes|s@5)||\n|**Writing**|74.7|60.3|74.4|78.0|77.1|**80.1**|\n|**Recreation**|68.5|56.5|64.7|72.1|69.0|**72.3**|\n|**Science**|\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents the in-domain retrieval quality results for ColBERTv2, comparing its performance against other state-of-the-art models like ColBERT, BM25, and SPLADEv2. The tables display nDCG@10 and Success@5 metrics across various benchmarks, including ArguAna, FEVER, and Quora, to demonstrate the model's effectiveness.",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 906,
+    "total_duration": 1647962412
+  }
+}

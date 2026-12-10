@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.1 Overview**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.1 Overview**\n\nOur dense passage retriever (DPR) uses a dense encoder _EP_ ( _\u00b7_ ) which maps any text passage to a _d_ - dimensional real-valued vectors and builds an index for all the _M_ passages that we will use for retrieval. \n\n> 3The ideal size and boundary of a text passage are functions of both the retriever and reader. We also experimented with natural paragraphs in our preliminary trials and found that using fixed-length passages performs better in both retrieval and final QA accuracy, as observed by Wang et al. (2019). \n\n> 4Exceptions include (Seo et al., 2019) and (Roberts et al., 2020), which _retrieves_ and _generates_ the answers, respectively. \n\n\n\n<!-- page 3 -->\nAt run-time, DPR applies a different encoder _EQ_ ( _\u00b7_ ) that maps the input question to a _d_ -dimensional vector, and retrieves _k_ passages of which vectors are the closest to the question vector. We define the similarity between the question and the passage using the dot product of their vectors: \n\n\n\nAlthough more expressive model forms for measuring the similarity between a question and a passage do exist, such as networks consisting of multiple layers of cross attentions, the similarity function needs to be decomposable so that the representations of the collection of passages can be precomputed. Most decomposable similarity functions are some transformations of Euclidean distance (L2). For instance, cosine is equivalent to inner product for unit vectors and the Mahalanobis distance is equivalent to L2 distance in a transformed space. Inner product search has been widely used and studied, as well as its connection to cosine similarity and L2 distance (Mussmann and Ermon, 2016; Ram and Gray, 2012). As our ablation study finds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose the simpler inner product function and improve the dense passage retriever by learning better encoders. \n\n**Encoders** Although in principle the question and passage encoders can be implemented by any neural networks, in this work we use two independent BERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS] token as the output, so _d_ = 768. \n\n**Inference** During inference time, we apply the passage encoder _EP_ to all the passages and index them using\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section introduces the Dense Passage Retriever (DPR) framework, which replaces traditional sparse retrieval methods with dense vector representations learned via a dual-encoder architecture. It details the system's core components, including the use of BERT encoders for questions and passages and the selection of inner product as the similarity metric to enable efficient precomputation of passage embeddings.",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 844,
+    "total_duration": 2153611243
+  }
+}

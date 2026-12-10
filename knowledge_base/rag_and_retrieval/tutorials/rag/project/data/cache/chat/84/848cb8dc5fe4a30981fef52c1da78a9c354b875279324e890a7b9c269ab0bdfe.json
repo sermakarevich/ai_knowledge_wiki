@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **B Impact of Compression**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **B Impact of Compression**\n\nOur residual compression approach (\u00a73.3) preserves approximately the same quality as the uncompressed embeddings. In particular, when applied to a vanilla ColBERT model on MS MARCO whose MRR@10 is 36.2% and Recall@50 is 82.1%, the quality of the model with 2-bit compression is 36.2% MRR@10 and 82.3% Recall@50. With 1-bit compression, the model achieves 35.5% MRR@10 and 81.6% Recall@50.<sup>7</sup> \n\nWe also tested the residual compression approach on late-interaction retrievers that conduct downstream tasks, namely, ColBERT-QA (Khattab et al., 2021b) for the NaturalQuestions opendomain QA task, and Baleen (Khattab et al., 2021a) for multi-hop reasoning on HoVer for claim verification. On the NQ dev set, ColBERT-QA\u2019s success@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same checkpoints of ColBERT-QA otherwise. \n\n> 7We contrast this with an early implementation of compression for ColBERT, which used binary representations as in BPR (Yamada et al., 2021a) without residual centroids, and achieves 34.8% (35.7%) MRR@10 and 80.5% (81.8%) Recall@50 with 1-bit (2-bit) binarization. Like the original ColBERT, this form of compression relied on a separate FAISS index for candidate generation. \n\n\n\n<!-- page 16 -->\n|Cluster ID|Most Common Tokens||Most Common Clusters Per Token|\n|---|---|---|---|\n|||Token|Clusters|\n||\u2018photos\u2019, \u2018photo\u2019, \u2018pictures\u2019,|\u2018photos\u2019|Photos-Photo, Photos-Pictures-Photo|\n|917|\u2018photographs\u2019, \u2018images\u2019,<br>\u2018hotorah\u2019 \u2018hotorah\u2019|\u2018photo\u2019|Photo-Image-Picture, Photo-Picture-Photograph, Photo-Picture-Photography|\n||pgpy, pgp|\u2018pictures\u2019|Pictures-Picture-Images,\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents empirical evidence supporting the residual compression mechanism introduced in the ColBERTv2 paper, demonstrating that aggressive bit-level compression preserves retrieval quality. The results show that applying 1-bit and 2-bit compression to models like ColBERT and ColBERT-QA yields minimal performance degradation on benchmarks such as MS MARCO and NaturalQuestions.",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 869,
+    "total_duration": 1779306237
+  }
+}

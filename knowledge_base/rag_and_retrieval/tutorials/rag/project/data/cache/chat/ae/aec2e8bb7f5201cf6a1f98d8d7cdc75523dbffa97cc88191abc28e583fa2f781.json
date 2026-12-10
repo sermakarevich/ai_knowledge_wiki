@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage from the paper 'Dense Passage Retrieval for Open-Domain Question Answering' (arXiv 2004.04906):\n\nemoyer. 2019a. A discrete hard EM approach for weakly supervised question answering. In _Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n- Sewon Min, Danqi Chen, Luke Zettlemoyer, and Hannaneh Hajishirzi. 2019b. Knowledge guided text retrieval and reading for open domain question answering. _ArXiv_ , abs/1911.03868. \n\n- Dan Moldovan, Marius Pas\u00b8ca, Sanda Harabagiu, and Mihai Surdeanu. 2003. Performance issues and error analysis in an open-domain question answering system. _ACM Transactions on Information Systems (TOIS)_ , 21(2):133\u2013154. \n\n- Stephen Mussmann and Stefano Ermon. 2016. Learning and inference via maximum inner product search. In _International Conference on Machine Learning (ICML)_ , pages 2587\u20132596. \n\n- Yixin Nie, Songhe Wang, and Mohit Bansal. 2019. Revealing the importance of semantic retrieval for machine reading at scale. In _Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n- Rodrigo Nogueira and Kyunghyun Cho. 2019. Passage re-ranking with BERT. _ArXiv_ , abs/1901.04085. \n\n- Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. 2019. Exploring the limits of transfer learning with a unified text-to-text transformer. _ArXiv_ , abs/1910.10683. \n\n- Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. 2016. SQuAD: 100,000+ questions for machine comprehension of text. In _Empirical Methods in Natural Language Processing (EMNLP)_ , pages 2383\u20132392. \n\n- Parikshit Ram and Alexander G Gray. 2012. Maximum inner-product search using cone trees. In _Proceedings of the 18th ACM SIGKDD international conference on Knowledge discovery and data mining_ , pages 931\u2013939. \n\n- Adam Roberts, Colin Raffel, and Noam Shazeer. 2020. How much knowledge can you pack into the parameters of a language model? _ArXiv_ , abs/2002.08910. \n\n- Stephen Robertson and Hugo Zaragoza. 2009. The probabilistic relevance framework: BM25 and beyond. _Foundations and Trends in Information Retrieval_ , 3(4):333\u2013389. \n\n   - Anshumali Shrivastava and Ping Li. 2014. Asymmetric LSH (ALSH) for sublinear time maximum inner product search (MIPS). In _Advances in Neural Information Processing Systems (NIPS)_ , pages 2321\u2013 2329. \n\n   - Ellen M Voorhees. 1999. The TREC-8 question answering track report. In _TREC_ , volume 99, pages 77\u201382. \n\n   - Shuohang Wang, Mo Yu, Xiaoxiao Guo, Zhiguo Wang, Tim Klinger, Wei Zhang, Shiyu Chang, Gerry Tesauro, Bowen Zhou, and Jing Jiang. 2018. R\u02c63: Reinforced ranker-reader for open-domain question answering. In _Conference on Artificial Intelligence (AAAI)_ . \n\n   - Zhiguo Wang, Patrick Ng, Xiaofei Ma, Ramesh Nallapati, and Bing Xiang. 2019. Multi-passage BERT: A globally normalized bert model for open-domain question answering. In _Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n   - Tomer Wolfson, Mor Geva, Ankit Gupta, Matt Gardner, Yoav Goldberg, Daniel Deutch, and Jonathan Berant. 2020. Break it down: A question understanding benchmark. _Transactions of the Association of Computational Linguistics (TACL)_ . \n\n   - Lee Xiong, Chenyan Xiong, Ye Li, Kwok-Fung Tan\n\nWrite ONE factoid question that is answerable using ONLY this passage, and that is specific to this paper (not a generic question about RAG in general). Give a short reference answer, and quote the exact sentence or phrase (<=300 characters, verbatim, no paraphrasing) from the passage above that supports the answer.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote": {
+            "description": "verbatim span (<=300 chars) from the passage that answers the question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"Which 2019 paper by Rodrigo Nogueira and Kyunghyun Cho is cited in the references for 'Dense Passage Retrieval for Open-Domain Question Answering'?\",\n  \"answer\": \"Passage re-ranking with BERT\",\n  \"quote\": \"Rodrigo Nogueira and Kyunghyun Cho. 2019. Passage re-ranking with BERT. _ArXiv_ , abs/1901.04085.\"\n}",
+  "usage": {
+    "eval_count": 114,
+    "prompt_eval_count": 1115,
+    "total_duration": 2241171778
+  }
+}

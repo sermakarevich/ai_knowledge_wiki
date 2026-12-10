@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] To put the results in context, we compare our proposed metrics (shown as _Ragas_ in Table 1) with two baseline methods. For the first method, shown as _GPT Score_ , we ask ChatGPT to assign a score between 0 and 10 for the three quality dimensions. To this end, we use a prompt that describes the meaning of the quality metric and then asks to score the given answer/context in line with that definition. For instance, for evaluating faithfulness, we used the following prompt:\n_Faithfulness measures the information consistency of the answer against the given context. Any claims that are made in the answer that cannot be deduced from context should be penalized. Given an answer and context, assign a score for faithfulness in the range 0-10. context_ : [context] _answer_ : [answer]\nTies, where the same score is assigned by the LLM to both answer candidates, were broken randomly. The second baseline, shown as _GPT Ranking_ , instead asks ChatGPT to select the preferred answer/-\n\n[1] **Automated evaluation of text generation systems** LLMs have also been leveraged to automatically evaluate other aspects of generated text fragments, beyond factuality. For instance, GPTScore (Fu et al., 2023) uses a prompt that specifies the considered aspect (e.g. fluency) and then scores passages based on the average probability of the generated tokens, according to a given autoregressive LM. This idea of using prompts was previously also considered by Yuan et al. (2021), although they used a smaller fine-tuned LM (i.e. BART) and did not observe a clear benefit from using prompts. Another approach directly asks ChatGPT to evaluate a particular aspect of the given answer by providing a score between 0 and 100, or by providing a rating on a 5-star scale (Wang et al., 2023a). Remarkably, strong results can be obtained in this way, although it comes with the limitation of being sensitive to the design of the prompt. Rather than scoring individual answers, some authors have also\n\n[2] To address these issues, in this paper we present Ragas<sup>1</sup> , a framework for the automated assessment\n> 1Ragas is available at https://github.com/ explodinggradients/ragas.\n<!-- page 2 -->\nof retrieval augmented generation systems. We focus on settings where reference answers may not be available, and where we want to estimate different proxies for correctness, in addition to the usefulness of the retrieved passages. The Ragas framework provides an integration with both llama-index and Langchain, the most widely used frameworks for building RAG solutions, thus enabling developers to easily integrate Ragas into their standard workflow.\n\n[3] _question_ : [question]\n_answer 1_ : [answer 1] _answer 2_ : [answer 2]\nThe results in Table 1 show that our proposed metrics are much closer aligned with the human judgements than the predictions from the two baselines. For faithfulness, the Ragas prediction are in general highly accurate. For answer relevance, the agreement is lower, but this is largely due to the fact that the differences between the two candidate answers are often very subtle. We found context relevance to be the hardest quality dimension to evaluate. In particular, we observed that ChatGPT often struggles with the task of selecting the sentences from the context that are crucial, especially for longer contexts.\n\n[4] - We have summarized the current assessment methods of RAG, covering 26 tasks, nearly 50 datasets, outlining the evaluation objectives and metrics, as well as the current evaluation benchmarks and tools. Additionally, we anticipate future directions for RAG, emphasizing potential enhancements to tackle current challenges.\nThe paper unfolds as follows: Section II introduces the main concept and current paradigms of RAG. The following three sections explore core components\u2014\"Retrieval\", \"Generation\" and \"Augmentation\", respectively. Section III focuses on optimization methods in retrieval,including indexing, query and embedding optimization. Section IV concentrates on postretrieval process and LLM fine-tuning in generation. Section V analyzes the three augmentation processes. Section VI focuses on RAG's downstream tasks and evaluation system. Section VII mainly discusses the challenges that RAG currently\n\nClaims:\n- The Ragas paper discusses limitations of using ChatGPT for evaluation.\n- One method of evaluation involves providing a score between 0 and 100.\n- One method of evaluation involves providing a 5-star rating.\n- The Ragas paper states that this evaluation method is sensitive to the design of the prompt.\n- The evaluation outcome depends heavily on how the prompt is crafted.\n- Sensitivity to prompt design makes the evaluation less robust.\n- Sensitivity to prompt design makes the evaluation potentially less reproducible across different prompt formulations.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The Ragas paper discusses limitations of using ChatGPT for evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One method of evaluation involves providing a score between 0 and 100.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One method of evaluation involves providing a 5-star rating.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Ragas paper states that this evaluation method is sensitive to the design of the prompt.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The evaluation outcome depends heavily on how the prompt is crafted.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Sensitivity to prompt design makes the evaluation less robust.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Sensitivity to prompt design makes the evaluation potentially less reproducible across different prompt formulations.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 240,
+    "prompt_eval_count": 1073,
+    "total_duration": 2426444296
+  }
+}

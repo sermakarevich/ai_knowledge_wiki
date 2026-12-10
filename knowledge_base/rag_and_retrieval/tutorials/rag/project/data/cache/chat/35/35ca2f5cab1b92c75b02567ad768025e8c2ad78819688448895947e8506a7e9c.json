@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric memory have so far been only investigated for extractive downstream tasks. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token\n\nSection: **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.5 Additional Results**\n\nChunk:\nRetrieval-Augmented Generation for Knowledge-Intensive NLP Tasks \u2014 **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.5 Additional Results**\n3|.|.|\n|RAG-Token|43.5|54.8|**46.5**|51.9|**17.9**|**22.6**|56.2|**49.4**|745|906|\n|RAG-Sequence|**44.0**|**55.8**|44.9|**53.4**|15.3|21.5|**57.2**|47.5|.|.|\n\n\n\nbetween these dates and use a template \u201cWho is {position}?\u201d (e.g. \u201cWho is the President of Peru?\u201d) to query our NQ RAG model with each index. RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and 2018 leaders). This shows we can update RAG\u2019s world knowledge by simply replacing its non-parametric memory. \n\n**Effect of Retrieving more documents** Models are trained with either 5 or 10 retrieved latent documents, and we do not observe significant differences in performance between them. We have the flexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Open-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved documents. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. \n\n\n\n<!-- Start of picture text -->\n44 80<br>56<br>43<br>70 54 RAG-Tok R-L<br>42 RAG-Tok B-1<br>41 60 RAG-Tok 52 RAG-Seq R-L<br>40 RAG-Tok 50 RAG-SeqFixed DPR 50 RAG-Seq B-1<br>39 RAG-Seq 40 BM25 48<br>10 20 30 40 50 10 20 30 40 50 10 20 30 40 50<br>K Retrieved Docs K Retrieved Docs K Retrieved Docs<br>NQ Exact Match<br>NQ Answer\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents additional experimental results for the proposed Retrieval-Augmented Generation (RAG) models, specifically analyzing their ability to update world knowledge by swapping non-parametric memory indices and evaluating the impact of varying the number of retrieved documents at test time. The accompanying table and figure compare the performance of RAG-Token and RAG-Sequence formulations against baselines like DPR and BM25 on open-domain QA and summarization tasks.",
+  "usage": {
+    "eval_count": 87,
+    "prompt_eval_count": 956,
+    "total_duration": 2400594381
+  }
+}

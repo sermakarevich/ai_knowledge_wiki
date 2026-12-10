@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the second passage in the following ways:\n\n**1. Use of Supervision on Retrieved Evidence**\n*   **RAG (Passage A):** The RAG model explicitly states that it **does not use supervision on retrieved evidence**. The authors note that this is a crucial distinction because, in many real-world applications, retrieval supervision signals are not available, making models that do not require such supervision applicable to a wider range of tasks [rag \u00a73.4 Fact Verification].\n*   **Passage B:** The second passage does not explicitly discuss the use of supervision on retrieved evidence for the FEVER task. Instead, it focuses on engineering lessons such as semantic caching, jailbreaks, and the importance of metadata and context size for retrieval accuracy [seven_failure_points \u00a76.2 RAG vs Finetuning].\n\n**2. Task Formulation and Output**\n*   **RAG (Passage A):** RAG treats FEVER as a **classification task** rather than a generation task. It maps FEVER class labels (supports, refutes, or not enough info) to **single output tokens** and trains directly with claim-class pairs [rag \u00a73.4 Fact Verification].\n*   **Passage B:** The second passage discusses RAG systems in the context of generating answers from included context, emphasizing the need to \"ask the LLM to generate an answer from the included context\" and the challenges of chunking and retrieval strategies for general RAG pipelines, rather than specific classification token mapping [seven_failure_points \u00a76.2 RAG vs Finetuning].\n\n**3. Retrieval Mechanism**\n*   **RAG (Passage A):** RAG uses a **dense retriever** (initialized with DPR) and learns to retrieve relevant\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 3,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but fails to mention the specific context selection strategies (reranking and compression) from Passage B required by the reference answer, instead discussing unrelated engineering lessons.\"\n}",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 560,
+    "total_duration": 825959800
+  }
+}

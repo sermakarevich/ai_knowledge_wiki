@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n token. The SPLADE family also piggybacks on the language modeling capacity acquired by BERT during pretraining. SPLADEv2 has been shown to be highly effective, within and across domains, and it is a central point of comparison in the experiments we report on in this paper. \n\n### **2.2 Vector Compression for Neural IR** \n\nThere has been a surge of recent interest in compressing representations for IR. Izacard et al. (2020) explore dimension reduction, product quantization (PQ), and passage filtering for single-vector retrievers. BPR (Yamada et al., 2021a) learns to directly hash embeddings to binary codes using a differentiable tanh function. JPQ (Zhan et al., 2021a) and\n\n[excerpt 2]\n lend themselves to residual compression. Techniques in the family of residual compression are well-studied (Barnes et al., 1996) and have previously been applied across several domains, including approximate nearest neighbor search (Wei et al., 2014; Ai et al., 2017), neural network parameter and activation quantization (Li et al., 2021b,a), and distributed deep learning (Chen et al., 2018; Liu et al., 2020). To the best of our knowledge, ColBERTv2 is the first approach to use residual compression for scalable neural IR. \n\n### **2.3 Improving the Quality of Single-Vector Representations** \n\nInstead of compressing multi-vector representations as we do, much recent work has focused on improving\n\n[excerpt 3]\n, with models like RocketQAv2 and SPLADEv2. \n\nOn the representational side, we focus on reducing the storage cost using residual compression, achieving strong gains in reducing footprint while largely preserving quality. Nonetheless, we have not exhausted the space of more sophisticated optimizations possible, and we would expect more sophisticated forms of residual compression and composing our approach with dropping tokens (Zhou and Devlin, 2021) to open up possibilities for further reductions in space footprint. \n\n\n\n<!-- page 11 -->\n## **References** \n\nStack Exchange Data Dump. \n\n- Liefu Ai, Junqing Yu, Zebin Wu, Yunfeng He, and Tao Guan. 2017. Optimized Residual Vector Quantization for Efficient Approximate Nearest Neighbor Search. _Multimedia\n\n[excerpt 4]\n expect more sophisticated forms of residual compression and composing our approach with dropping tokens (Zhou and Devlin, 2021) to open up possibilities for further reductions in space footprint. \n\n\n\n<!-- page 11 -->\n## **References** \n\nStack Exchange Data Dump. \n\n- Liefu Ai, Junqing Yu, Zebin Wu, Yunfeng He, and Tao Guan. 2017. Optimized Residual Vector Quantization for Efficient Approximate Nearest Neighbor Search. _Multimedia Systems_ , 23(2):169\u2013181. \n\n- S\u00f6ren Auer, Christian Bizer, Georgi Kobilarov, Jens Lehmann, Richard Cyganiak, and Zachary Ives. 2007. DBpedia: A Nucleus for a Web of\n\n[excerpt 5]\n, Jens Lehmann, Richard Cyganiak, and Zachary Ives. 2007. DBpedia: A Nucleus for a Web of Open Data. In _The semantic web_ , pages 722\u2013735. Springer. \n\n- Christopher F Barnes, Syed A Rizvi, and Nasser M Nasrabadi. 1996. Advances in Residual Vector Quantization: A Review. _IEEE transactions on image processing_ , 5(2):226\u2013262. \n\n- Alexander Bondarenko, Maik Fr\u00f6be, Meriem Beloucif, Lukas Gienapp, Yamen Ajjour, Alexander Panchenko, Chris Biemann, Benno Stein, Henning Wachsmuth, Martin Potthast, et\n\n[excerpt 6]\nprint arXiv:2002.10957_ . \n\n- Benchang Wei, Tao Guan, and Junqing Yu. 2014. Projected Residual Vector Quantization for ANN Search. _IEEE multimedia_ , 21(3):41\u201351. \n\n- Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Anthony Moi, Pierric Cistac, Tim Rault, Remi Louf, Morgan Funtowicz, Joe Davison, Sam Shleifer, Patrick von Platen, Clara Ma, Yacine Jernite, Julien Plu, Canwen Xu, Teven Le Scao, Sylvain Gugger, Mariama Drame, Quentin Lhoest",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "ColBERTv2 is the first approach to apply residual compression for scalable neural IR, a technique previously studied in domains such as approximate nearest neighbor search (Wei et al., 2014; Ai et al., 2017) and neural network quantization (Li et al., 2021a,b). While other methods like SPLADEv2, RocketQAv2, BPR (Yamada et al., 2021a), and JPQ (Zhan et al., 2021a) focus on improving single-vector representations or using different hashing and quantization techniques, ColBERTv2 reduces storage costs while preserving quality. The authors suggest that combining their approach with token dropping (Zhou and Devlin, 2021) and more sophisticated residual compression could further reduce space footprints.",
+  "usage": {
+    "eval_count": 176,
+    "prompt_eval_count": 1095,
+    "total_duration": 23699956141
+  }
+}

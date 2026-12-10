@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER fact verification task differs from the Self-RAG context selection strategies in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision on Retrieved Evidence:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** for the FEVER task, arguing that this makes the model applicable to a wider range of tasks where retrieval supervision signals are unavailable [rag \u00a73.4 Fact Verification]. In contrast, the Self-RAG approach involves a critic model that predicts whether retrieval is necessary for specific segments of the output and uses the input and preceding segments to determine if retrieval is needed [self_rag \u00a7A.1 REFLECTION TOKENS].\n2.  **Mechanism of Evidence Integration:** In the RAG FEVER task, the model retrieves evidence from Wikipedia and reasons over it to classify the claim (supports, refutes, or not enough info) without specific supervision on the retrieval process itself [rag \u00a73.4 Fact Verification]. In Self-RAG, the strategy is dynamic and segment-specific: if the critic predicts \"Retrieve=Yes,\" it uses the original input and the specific segment as a query to find relevant passages; if \"Retrieve=No,\" no paragraph is inserted [self_rag \u00a7A.1 REFLECTION TOKENS].\n\nThe excerpts do not provide a direct comparison of \"context selection strategies\" between the two papers, but they highlight that RAG (in the FEVER context) avoids supervision on retrieval, while Self-RAG actively decides on retrieval necessity per segment via a critic model.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task does not use supervision on retrieved evidence.\",\n    \"The RAG approach argues that avoiding supervision on retrieved evidence makes the model applicable to a wider range of tasks.\",\n    \"The RAG approach argues that avoiding supervision on retrieved evidence is useful where retrieval supervision signals are unavailable.\",\n    \"The Self-RAG approach involves a critic model.\",\n    \"The Self-RAG critic model predicts whether retrieval is necessary for specific segments of the output.\",\n    \"The Self-RAG critic model uses the input and preceding segments to determine if retrieval is needed.\",\n    \"In the RAG FEVER task, the model retrieves evidence from Wikipedia.\",\n    \"In the RAG FEVER task, the model reasons over retrieved evidence to classify the claim.\",\n    \"In the RAG FEVER task, the claim classification categories are supports, refutes, or not enough info.\",\n    \"In the RAG FEVER task, there is no specific supervision on the retrieval process itself.\",\n    \"The Self-RAG strategy for evidence integration is dynamic and segment-specific.\",\n    \"In Self-RAG, if the critic predicts 'Retrieve=Yes', the original input and the specific segment are used as a query.\",\n    \"In Self-RAG, if the critic predicts 'Retrieve=Yes', relevant passages are found using the query.\",\n    \"In Self-RAG, if the critic predicts 'Retrieve=No', no paragraph is inserted.\",\n    \"The provided excerpts do not provide a direct comparison of context selection strategies between the two papers.\",\n    \"RAG in the FEVER context avoids supervision on retrieval.\",\n    \"Self-RAG actively decides on retrieval necessity per segment via a critic model.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 373,
+    "prompt_eval_count": 365,
+    "total_duration": 3185495283
+  }
+}

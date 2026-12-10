@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the Ragas paper, the specific limitation associated with using ChatGPT to evaluate a particular aspect of an answer by providing a score between 0 and 100 (or a rating on a 5-star scale) is that **it is sensitive to the design of the prompt**. While strong results can be obtained through this approach, the outcome depends heavily on how the prompt is constructed.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The Ragas paper discusses limitations of using ChatGPT for evaluation.\",\n    \"One method of evaluation involves providing a score between 0 and 100.\",\n    \"One method of evaluation involves providing a rating on a 5-star scale.\",\n    \"The Ragas paper states that this evaluation method is sensitive to the design of the prompt.\",\n    \"Strong results can be obtained using this evaluation approach.\",\n    \"The outcome of the evaluation depends heavily on how the prompt is constructed.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 119,
+    "prompt_eval_count": 119,
+    "total_duration": 9083816467
+  }
+}

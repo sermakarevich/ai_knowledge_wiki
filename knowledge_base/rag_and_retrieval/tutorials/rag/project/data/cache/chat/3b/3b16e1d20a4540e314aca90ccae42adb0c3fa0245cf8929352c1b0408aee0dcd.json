@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] Some of these criteria are generic to vector RAG systems and not relevant to global sensemaking, such as \u201ccontext relevance\u201d, \u201cfaithfulness\u201d, and \u201canswer relevance\u201d (RAGAS, Es et al. 2023).\n\n[1] [ragas] _Answer Relevancy measures the degree to which a response directly addresses and is appropriate for a given question. It penalizes the present of redundant information or incomplete answers given a question._\n\nClaims:\n- The provided documents do not contain a definition for a metric called 'Directness' used in the Graph RAG paper.\n- The provided documents do not state what the Graph RAG study found regarding the performance of vector RAG on the 'Directness' metric.\n- The provided excerpts define 'Answer Relevancy' from the Ragas paper.\n- The provided excerpts mention that 'answer relevance' is a criterion generic to vector RAG systems.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain a definition for a metric called 'Directness' used in the Graph RAG paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided documents do not state what the Graph RAG study found regarding the performance of vector RAG on the 'Directness' metric.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts define 'Answer Relevancy' from the Ragas paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts mention that 'answer relevance' is a criterion generic to vector RAG systems.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 171,
+    "prompt_eval_count": 237,
+    "total_duration": 1617403002
+  }
+}

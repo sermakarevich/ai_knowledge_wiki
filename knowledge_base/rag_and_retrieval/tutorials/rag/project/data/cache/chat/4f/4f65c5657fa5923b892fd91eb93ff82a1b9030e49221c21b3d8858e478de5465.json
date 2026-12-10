@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts for **RAPTOR** [raptor \u00a74 EXPERIMENTS] list **QuALITY**, **QASPER**, and **NarrativeQA** as the evaluation datasets, but do not mention the BEIR benchmark. The excerpts for **ColBERTv2** [colbertv2 \u00a71 Introduction] state that the authors evaluate their model on \"13 diverse retrieval and semantic-similarity tasks from BEIR,\" but they do not provide a comparison to RAPTOR or mention RAPTOR's performance on BEIR. Therefore, a direct comparison of how the evaluation differs between the two papers regarding BEIR cannot be made from the text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The RAPTOR excerpts list QuALITY as an evaluation dataset.\",\n    \"The RAPTOR excerpts list QASPER as an evaluation dataset.\",\n    \"The RAPTOR excerpts list NarrativeQA as an evaluation dataset.\",\n    \"The RAPTOR excerpts do not mention the BEIR benchmark.\",\n    \"The ColBERTv2 excerpts state that the authors evaluate their model on 13 diverse retrieval and semantic-similarity tasks from BEIR.\",\n    \"The ColBERTv2 excerpts do not provide a comparison to RAPTOR.\",\n    \"The ColBERTv2 excerpts do not mention RAPTOR's performance on BEIR.\",\n    \"A direct comparison of how the evaluation differs between the two papers regarding BEIR cannot be made from the text.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 185,
+    "prompt_eval_count": 181,
+    "total_duration": 16772591711
+  }
+}

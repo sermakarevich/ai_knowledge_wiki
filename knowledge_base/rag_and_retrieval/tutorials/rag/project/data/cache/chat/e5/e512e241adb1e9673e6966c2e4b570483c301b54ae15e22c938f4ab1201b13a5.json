@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [ragas] We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs. \n\n## **1 Introduction** \n\nLanguage Models (LMs) capture a vast amount of knowledge about the world, which allows them to answer questions without accessing any external sources. This idea of LMs as repositories of knowledge emerged shortly after the introduction of BERT (Devlin et al., 2019) and became more firmly established with the introduction of ever larger LMs (Roberts et al., 2020). While the most recent Large Language Models (LLMs) capture enough knowledge to rival human performance across a wide variety of question answering benchmarks (Bubeck et al., 2023), the idea of using LLMs as knowledge bases still has two fundamental limitations. First, LLMs are not able to answer questions about events that have happened after they were trained. Second, even the largest models \n\n\n\n[1] [ragas] # Ragas: Automated Evaluation of Retrieval Augmented Generation\n\n<!-- page 1 -->\n# **Ragas: Automated Evaluation of Retrieval Augmented Generation** \n\n## **Shahul Es**<sup>_\u2020_</sup> **, Jithin James**<sup>_\u2020_</sup> **, Luis Espinosa-Anke**<sup>_\u2217\u2662_</sup> **, Steven Schockaert**<sup>_\u2217_</sup> \n\n> _\u2020_ Exploding Gradients \n\n> _\u2217_ CardiffNLP, Cardiff University, United Kingdom \n\n> _\u2662_ AMPLYFI, United Kingdom \n\nshahules786@gmail.com,jamesjithin97@gmail.com {espinosa-ankel,schockaerts1}@cardiff.ac.uk \n\n## **Abstract** \n\nWe introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs. \n\n## **1 Introduction** \n\n\n\n[2] [rag] This work offers several positive societal benefits over previous work: the fact that it is more strongly grounded in real factual knowledge (in this case Wikipedia) makes it \u201challucinate\u201d less with generations that are more factual, and offers more control and interpretability. RAG could be employed in a wide variety of scenarios with direct benefit to society, for example by endowing it with a medical index and asking it open-domain questions on that topic, or by helping people be more effective at their jobs. \n\nWith these advantages also come potential downsides: Wikipedia, or any potential external knowledge source, will probably never be entirely factual and completely devoid of bias. Since RAG can be employed as a language model, similar concerns as for GPT-2 [50] are valid here, although arguably to a lesser extent, including that it might be used to generate abuse, faked or misleading content in the news or on social media; to impersonate others; or to automate the production of spam/phishing content [54]. Advanced language models may also lead to the automation of various jobs in the coming decades [16]. In order to mitigate these risks, AI systems could be employed to fight against misleading content and automated spam/phishing. \n\n### **Acknowledgments** \n\nThe authors would like to thank the reviewers for their thoughtful and constructive feedback on this paper, as well as HuggingFace for their help in open-sourcing code to run RAG models. The authors would also like to thank Kyunghyun Cho and Sewon Min for productive discussions and advice. EP thanks supports from the NSF Graduate Research Fellowship. PL is supported by the FAIR PhD program. \n\n### **References** \n\n- [1] Payal Bajaj, Daniel Campos, Nick Craswell, Li Deng, Jianfeng Gao, Xiaodong Liu, Rangan Majumder, Andrew McNamara, Bhaskar Mitra, Tri Nguyen, Mir Rosenberg, Xia Song, Alina Stoica, Saurabh Tiwary, and Tong Wang. MS MARCO: A Human Generated MAchine Reading COmprehension Dataset. _arXiv:1611.09268 [cs]_ , November 2016. URL `http: //arxiv.org/abs/1611.09268` . arXiv: 1611.09268. \n\n\n\n[3] [ragas] We have highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused). To support the development of such a framework, we have introduced _WikiEval_ , a dataset which human judgements of these three different aspects. Finally, we have also described Ragas, our implementation of the three considered quality aspects. This framework is easy to use and can provide deverlopers of RAG systems with valuable insights, even in the absence of any ground truth. Our evaluation on WikiEval has shown that the predictions from Ragas are closely aligned with human predictions, especially for faithfulness and answer relevance. \n\n\n\n<!-- page 6 -->\n## **References** \n\n- Amos Azaria and Tom M. Mitchell. 2023. The internal state of an LLM knows when its lying. _CoRR_ , abs/2304.13734. \n\n- Sebastian Borgeaud, Arthur Mensch, Jordan Hoffmann, Trevor Cai, Eliza Rutherford, Katie Millican, George van den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan Clark, Diego de Las Casas, Aurelia Guy, Jacob Menick, Roman Ring, Tom Hennigan, Saffron Huang, Loren Maggiore, Chris Jones, Albin Cassirer, Andy Brock, Michela Paganini, Geoffrey Irving, Oriol Vinyals, Simon Osindero, Karen Simonyan, Jack W. Rae, Erich Elsen, and Laurent Sifre. 2022. Improving language models by retrieving from trillions of tokens. In _International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA_ , volume 162 of _Proceedings of Machine Learning Research_ , pages 2206\u20132240. PMLR. \n\n\n\n[4] [rag_survey] In addition to AI-focused vendors, traditional software and cloud service providers are expanding their offerings to include RAG-centric services. Weaviate\u2019s Verba<sup>11</sup> is designed for personal assistant applications, while Amazon\u2019s Kendra 12 offers intelligent enterprise search services, enabling users to browse various content repositories using built-in connectors. In the development of RAG technology, there is a clear trend towards different specialization directions, such as: 1) Customization - tailoring RAG to meet specific requirements. 2) Simplification - making RAG easier to use to reduce the \n\n> 11https://github.com/weaviate/Verba \n\n> 12https://aws.amazon.com/cn/kendra/ \n\n10https://github.com/inverse-scaling/prize \n\n\n\n<!-- page 16 -->\n16 \n\n\n\n<!-- Start of picture text -->\nRAG Ecosystem \u00bbRAG Prospect<br>Downstream Tasks Technology Stacks Challenges Modality Extension Ecosystem<br>Dialogue Question answering Langchain Llamalndex RAG in Long Context Length Image Customization<br>Sumtion Fact verification FlowiseAl AutoGen Hybrid Robustness Audio Simplification<br>Scaling-laws for RAG Video<br>The RAG Paradigm Production-ready RAG Code Specialization<br>Modular RAG<br>Naive RAG Advanced RAG \u00bbEvaluation of RAG<br>Evaluation Target<br>Retrieval Quality Generation Quality<br>Techniques for Better RAG<br>Chunk Optimization Iterative Retrieval Retriever Fine-tuning Evaluation Aspects<br>Query Transformation Recursive Retrieval Generator Fine-tuning Answer Relevance Noise Robustness<br>Negation Rejection<br>Context Selection Adaptive Retrieval Dual Fine-tuning Context Relevance<br>Information Integration<br>Answer Faithfulness Counterfactual Robustness<br> Key Issues of RAG<br>Evaluation Framework<br>What toretrieve When toretrieve How to useRetrreval Benchmarks CRUD RGB RECALL<br>Tools TruLens RAGAS ARES<br><!-- End of picture text -->\n\nFig. 6. Summary of RAG ecosystem \n\ninitial learning curve. 3) Specialization - optimizing RAG to better serve production environments. \n\n\n\nClaims:\n- Ragas allows users to avoid relying on ground truth human annotations.\n- Ragas is used for evaluating RAG architectures.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Ragas allows users to avoid relying on ground truth human annotations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas is used for evaluating RAG architectures.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 2305,
+    "total_duration": 1871805120
+  }
+}

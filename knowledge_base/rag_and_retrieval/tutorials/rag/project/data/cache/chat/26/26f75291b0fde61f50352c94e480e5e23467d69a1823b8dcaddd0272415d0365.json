@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **5.1 Experiment 1**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **5.1 Experiment 1**\n\nThe indexing process resulted in a graph consisting of 8,564 nodes and 20,691 edges for the Podcast dataset, and a larger graph of 15,754 nodes and 19,520 edges for the News dataset. Table 2 shows the number of community summaries at different levels of each graph community hierarchy. \n\n**Global approaches vs. vector RAG** . As shown in Figure 2 and Table 6, global approaches significantly outperformed conventional vector RAG ( **SS** ) in both comprehensiveness and diversity criteria across datasets. Specifically, global approaches achieved comprehensiveness win rates between 7283% (p _<_ .001) for Podcast transcripts and 72-80% (p _<_ .001) for News articles, while diversity win rates ranged from 75-82% (p _<_ .001) and 62-71% (p _<_ .01) respectively. Our use of directness as a validity test confirmed that vector RAG produces the most direct responses across all comparisons. \n\n**Empowerment** . Empowerment comparisons showed mixed results for both global approaches versus vector RAG ( **SS** ) and GraphRAG approaches versus source text summarization ( **TS** ). Using an LLM to analyze LLM reasoning for this measure indicated that the ability to provide specific exam- \n\n9 \n\n\n\n<!-- page 10 -->\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents the quantitative results of Experiment 1, comparing the performance of GraphRAG against conventional vector RAG and source text summarization methods. It details the scale of the constructed knowledge graphs and reports that global approaches significantly outperformed vector RAG in comprehensiveness and diversity, while vector RAG remained superior in directness.",
+  "usage": {
+    "eval_count": 69,
+    "prompt_eval_count": 717,
+    "total_duration": 1482911314
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe CRAG paper specifies that its web search query generation works by having ChatGPT rewrite the input into **queries composed of keywords**, explicitly designed to mimic the daily usage of a search engine. In other words, the type of text produced from the input question is a short, keyword-based search query rather than a full natural-language passage or a hypothetical document. These keyword queries are then submitted to a commercial web search API to retrieve URL links, from which content is transcribed and refined into external knowledge.\n\nRegarding the \"Reverse HyDE\" method referenced in the RAG survey, the available material does not provide a description of that technique or the specific type of text it generates from an input question (for example, whether it produces a hypothetical passage, a reformulated natural-language query, or something else). Without that detail, a precise side-by-side comparison of the two approaches in terms of the text type each produces cannot be fully drawn. What can be stated is that CRAG's mechanism is explicitly keyword-oriented and search-engine-mimicking, which would contrast with any method that generates a longer, passage-like or semantically expanded text from the question.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The CRAG paper specifies that its web search query generation uses ChatGPT.\",\n    \"ChatGPT rewrites the input into queries composed of keywords.\",\n    \"The generated queries are explicitly designed to mimic the daily usage of a search engine.\",\n    \"The text produced from the input question is a short, keyword-based search query.\",\n    \"The text produced is not a full natural-language passage.\",\n    \"The text produced is not a hypothetical document.\",\n    \"The keyword queries are submitted to a commercial web search API.\",\n    \"The web search API retrieves URL links.\",\n    \"Content is transcribed from the retrieved URLs.\",\n    \"The transcribed content is refined into external knowledge.\",\n    \"The available material does not provide a description of the Reverse HyDE method.\",\n    \"The available material does not specify the type of text Reverse HyDE generates from an input question.\",\n    \"It is unknown from the provided material whether Reverse HyDE produces a hypothetical passage.\",\n    \"It is unknown from the provided material whether Reverse HyDE produces a reformulated natural-language query.\",\n    \"A precise side-by-side comparison of CRAG and Reverse HyDE regarding text type cannot be fully drawn due to missing details.\",\n    \"CRAG's mechanism is explicitly keyword-oriented.\",\n    \"CRAG's mechanism is search-engine-mimicking.\",\n    \"CRAG's mechanism contrasts with methods that generate longer, passage-like text from a question.\",\n    \"CRAG's mechanism contrasts with methods that generate semantically expanded text from a question.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 339,
+    "prompt_eval_count": 270,
+    "total_duration": 9150293937
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **1 Introduction**]\n task admits controlled changes to the input context length (adding more key-value pairs) and the position of relevant information. Although some models perform the synthetic key-value retrieval task perfectly, other models struggle to simply retrieve matching tokens that occur in the middle of their input context and continue to exhibit a U-shaped performance curve. \n\nTo better understand why language models struggle to robustly access and use information in their input contexts, we study the role of model architecture (decoder-only vs. encoder-decoder), queryaware contextualization, and instruction fine-tuning (\u00a74). We find that: \n\n- Encoder-decoder models are relatively robust to changes in the position of relevant information within their input context, but only when evaluated on sequences within its trainingtime sequence length. When evaluated on sequences longer than those seen during\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **1 Introduction**]\n the position of relevant information within their input context, but only when evaluated on sequences within its trainingtime sequence length. When evaluated on sequences longer than those seen during training, we observe a U-shaped performance curve (\u00a74.1). \n\n- Query-aware contextualization (placing the query before _and_ after the documents or keyvalue pairs) enables near-perfect performance on the synthetic key-value task, but minimally changes trends in multi-document QA (\u00a74.2). \n\n- Even base language models (i.e., without instruction fine-tuning) show a U-shaped performance curve as we vary the position of relevant information in the input context. \n\nOur results indicate that prompting language \n\n\n\n<!-- page 3 -->\nmodels with longer input contexts is a trade-off\u2014 providing the language model with more\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **1 Introduction**]\n the open-domain QA setting. When retrieving from Wikipedia to answer queries from NaturalQuestions-Open, we find that model performance saturates long before retriever recall saturates, indicating that current models fail to effectively use additional retrieved documents\u2014using 50 documents instead of 20 retrieved documents only marginally improves performance ( _\u223c_ 1.5% for GPT-3.5-Turbo and _\u223c_ 1% for claude-1.3). \n\nOur analysis provides a better understanding of how language models use their input context and introduces new evaluation protocols for future longcontext models; to claim that a language model can robustly use information within long input contexts, it is necessary to show that its performance is minimally affected by the position of the relevant information in the\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **1 Introduction**]\n model can robustly use information within long input contexts, it is necessary to show that its performance is minimally affected by the position of the relevant information in the input context (e.g., minimal difference in best- and worst-case performance). To facilitate further work on understanding and improving how language models use their input context, we release our code and evaluation data.<sup>1</sup> \n\n## **2 Multi-Document Question Answering** \n\nOur goal is to better understand how language models use their input context. To this end, we analyze model performance on multi-document question answering, which requires models to find relevant information within an input context and use it to answer the question. In particular, we make controlled changes to the length of the input context and the position of the relevant information and measure\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE]\n standard LM. If retrieval is needed, the model generates: a critique token to evaluate the retrieved passage\u2019s relevance, the next response segment, and a critique token to evaluate if the information in the response segment is supported by the passage. Finally, a new critique token evaluates the overall utility of the response.<sup>4</sup> To generate each segment, SELF-RAG processes multiple passages in parallel and uses its own generated reflection tokens to enforce soft constraints (Section 3.3) or hard control (Algorithm 1) over the generated task output. For instance, in Figure 1 (right), the retrieved passages _d_ 1 is selected at the first time step since _d_ 2 does not provide direct evidence ( **<mark>I</mark> S** **<\n\nQuestion: How does the HyDE paper describe the nature of the documents generated by its generative model, and how does this contrast with the specific type of error (temporal mismatch) observed in the 'Lost in the Middle' paper's retrieval corpus?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.\n\nThe provided excerpts contain information from the \"Lost in the Middle\" paper and the \"SELF-RAG\" paper. They do not contain any excerpts from the \"HyDE\" paper, nor do they mention \"temporal mismatch\" as a specific type of error in the \"Lost in the Middle\" retrieval corpus.",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 1072,
+    "total_duration": 1548802094
+  }
+}

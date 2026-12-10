@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, the two passages take notably different approaches to evaluation:\n\n**Passage A (RAG evaluation overview [1])** takes a broad, taxonomy-driven approach to metrics. It catalogues standard, task-specific metrics such as EM and F1 scores for question answering, Accuracy for fact-checking, and BLEU/ROUGE for answer quality. Importantly, it highlights a significant gap: there is a \"notable paucity of research dedicated to evaluating the distinct characteristics of RAG models\" [1]. It further cautions that the metrics listed (Hit Rate, MRR, NDCG, BLEU, ROUGE/ROUGE-L) are \"traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" [1]. In short, Passage A frames evaluation as an area still lacking RAG-specific, standardized methodology.\n\n**Passage B (RAPTOR's evaluation [2])** takes a much more concrete, implementation-oriented approach. Rather than surveying a suite of general metrics, it focuses on a specific retrieval strategy (collapsed tree with a 2000-token limit, roughly equivalent to top-20 nodes) and tailors context length to model constraints (e.g., 400 tokens for UnifiedQA, which has a 512-token max context) [2]. It also incorporates a **qualitative study**\u2014using a 1500-word Cinderella fairytale with thematic, multi-hop questions\u2014to directly compare RAPTOR's retrieval process against Dense Passage Retrieval (DPR) methods [2].\n\n**Key differences summarized:**\n\n| Aspect | Passage A [1] | Passage B [2] |\n|---|---|---|\n| Scope | Broad survey of general metrics across RAG tasks | Specific, single-method evaluation (RAPTOR) |\n| Metric philosophy | Relies on inherited, task-specific metrics (EM, F1, BLEU, ROUGE) | Combines a token-based retrieval setup with a qualitative comparative study |\n| Gap awareness | Explicitly flags the lack of RAG-specific standards | Focuses on demonstrating practical benefits of a particular approach |\n| Evaluation type | Primarily quantitative (metric-based) | Mix of quantitative setup and qualitative analysis |\n\nIn essence, Passage A acknowledges that the field still depends on borrowed, traditional metrics and calls for more RAG-tailored evaluation, while Passage B exemplifies a practical, method-specific evaluation that blends quantitative constraints with qualitative comparison [1][2].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A takes a broad, taxonomy-driven approach to metrics.\",\n    \"Passage A catalogues standard, task-specific metrics.\",\n    \"Passage A lists EM and F1 scores for question answering.\",\n    \"Passage A lists Accuracy for fact-checking.\",\n    \"Passage A lists BLEU and ROUGE for answer quality.\",\n    \"Passage A highlights a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.\",\n    \"Passage A cautions that listed metrics are traditional measures.\",\n    \"Passage A states that listed metrics do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\",\n    \"Passage A frames evaluation as an area lacking RAG-specific, standardized methodology.\",\n    \"Passage B takes a concrete, implementation-oriented approach.\",\n    \"Passage B focuses on a specific retrieval strategy.\",\n    \"Passage B uses a collapsed tree with a 2000-token limit.\",\n    \"Passage B notes that the 2000-token limit is roughly equivalent to top-20 nodes.\",\n    \"Passage B tailors context length to model constraints.\",\n    \"Passage B uses 400 tokens for UnifiedQA.\",\n    \"UnifiedQA has a 512-token max context.\",\n    \"Passage B incorporates a qualitative study.\",\n    \"The qualitative study uses a 1500-word Cinderella fairytale.\",\n    \"The qualitative study uses thematic, multi-hop questions.\",\n    \"The qualitative study compares RAPTOR's retrieval process against Dense Passage Retrieval (DPR) methods.\",\n    \"Passage A has a broad scope of general metrics across RAG tasks.\",\n    \"Passage B has a specific, single-method evaluation of RAPTOR.\",\n    \"Passage A relies on inherited, task-specific metrics.\",\n    \"Passage B combines a token-based retrieval setup with a qualitative comparative study.\",\n    \"Passage A explicitly flags the lack of RAG-specific standards.\",\n    \"Passage B focuses on demonstrating practical benefits of a particular approach.\",\n    \"Passage A is primarily quantitative and metric-based.\",\n    \"Passage B is a mix of quantitative setup and qualitative analysis.\",\n    \"Passage A acknowledges that the field depends on borrowed, traditional metrics.\",\n    \"Passage A calls for more RAG-tailored evaluation.\",\n    \"Passage B exemplifies a practical, method-specific evaluation.\",\n    \"Passage B blends quantitative constraints with qualitative comparison.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 548,
+    "prompt_eval_count": 557,
+    "total_duration": 10116552066
+  }
+}

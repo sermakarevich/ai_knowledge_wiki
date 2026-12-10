@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **GraphRAG** proposes using the inherent **modularity** of knowledge graphs to partition them into nested modular communities. It recursively creates increasingly global summaries by using an LLM to summarize this community hierarchy, contrasting with approaches that use subgraphs or dynamic traversal for retrieval [graphrag \u00a72.2].\n*   **Retrieval-Augmented Generation for Large Language Models: A Survey** describes **Hierarchical index structures** where files are arranged in parent-child relationships with data summaries stored at each node to aid in swift traversal and determine which chunks to extract [rag_survey \u00a7B. Indexing Optimization].\n*   **Retrieval-Augmented Generation for Large Language Models: A Survey** also details **Knowledge Graph indexes** (specifically citing KGP) that build an index between multiple documents using nodes representing paragraphs/structures and edges indicating semantic/lexical similarity or structural relationships, transforming retrieval into instructions for the LLM [rag_survey \u00a7B. Indexing Optimization].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model identifies the correct concepts (hierarchical trees and knowledge graphs) but fails to name the specific papers (RAPTOR, From Local to Global, Self-RAG) required by the reference answer, instead citing a survey and a generic GraphRAG description.\"\n}",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 463,
+    "total_duration": 1408998762
+  }
+}

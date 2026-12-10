@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey]**\nThis paper comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG. Its specific methodologies and contributions include:\n*   **Evaluation Aspects and Metrics:** It categorizes evaluation into specific aspects such as Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness. It maps traditional metrics to these aspects, including Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L [rag_survey \u00a7C. Evaluation Aspects].\n*   **Benchmarks:** It highlights prominent benchmarks such as RGB, RECALL, and CRUD, which focus on appraising the essential abilities of RAG models [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n*   **Automated Tools:** It identifies state-of-the-art automated tools like RAGAS, ARES, and TruLens, which employ Large Language Models (LLMs) to adjudicate quality scores [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n*   **Task-Specific Metrics:** It notes that evaluations for specific downstream tasks, such as Question Answering, often rely on Exact Match (EM) and F1 scores, while fact-checking tasks hinge on Accuracy [rag_survey \u00a7B. Evaluation Target].\n\n**2. [seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System**]**\nThis paper focuses on identifying failure points through case studies and proposes methodologies for assessing system performance in specific domains:\n*   **",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper 'Retrieval-Augmented Generation for Large Language Models: A Survey' comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG.\",\n    \"The survey paper categorizes evaluation into specific aspects including Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness.\",\n    \"The survey paper maps traditional metrics to evaluation aspects, including Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L.\",\n    \"The survey paper highlights prominent RAG benchmarks such as RGB, RECALL, and CRUD.\",\n    \"The benchmarks RGB, RECALL, and CRUD focus on appraising the essential abilities of RAG models.\",\n    \"The survey paper identifies state-of-the-art automated tools for RAG evaluation, including RAGAS, ARES, and TruLens.\",\n    \"The automated tools RAGAS, ARES, and TruLens employ Large Language Models (LLMs) to adjudicate quality scores.\",\n    \"The survey paper notes that evaluations for Question Answering tasks often rely on Exact Match (EM) and F1 scores.\",\n    \"The survey paper notes that evaluations for fact-checking tasks hinge on Accuracy.\",\n    \"The paper 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' focuses on identifying failure points through case studies.\",\n    \"The paper 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' proposes methodologies for assessing system performance in specific domains.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 356,
+    "prompt_eval_count": 422,
+    "total_duration": 4961460362
+  }
+}

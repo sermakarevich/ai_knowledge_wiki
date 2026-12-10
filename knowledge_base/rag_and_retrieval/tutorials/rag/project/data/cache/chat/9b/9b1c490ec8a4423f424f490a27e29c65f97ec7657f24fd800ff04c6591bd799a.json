@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the **GraphRAG** approach processes source documents by using an LLM to build a graph index in two stages: first, it derives an **entity knowledge graph** from the source documents, and second, it pre-generates **community summaries** for groups of closely related entities [graphrag \u00a7Abstract].\n\nIn contrast, the **Dense Passage Retrieval (DPR)** approach (referenced in the RAG paper) is described as a **dense vector index** of Wikipedia accessed by a pre-trained neural retriever [rag \u00a71 Introduction]. The RAG paper notes that DPR uses retrieval supervision on datasets like Natural Questions and TriviaQA to initialize the retriever, which then finds top-K documents using Maximum Inner Product Search (MIPS) [rag \u00a71 Introduction].\n\nTherefore, the key difference in initial processing is that GraphRAG explicitly constructs an **entity knowledge graph** and hierarchical **community summaries** to handle global sensemaking, whereas DPR relies on a **dense vector index** for semantic similarity retrieval without the explicit graph-based entity extraction and community summarization steps described for GraphRAG [graphrag \u00a72.1] [rag \u00a71 Introduction].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG processes source documents using an LLM.\",\n    \"GraphRAG builds a graph index in two stages.\",\n    \"The first stage of GraphRAG derives an entity knowledge graph from source documents.\",\n    \"The second stage of GraphRAG pre-generates community summaries.\",\n    \"GraphRAG community summaries are generated for groups of closely related entities.\",\n    \"Dense Passage Retrieval (DPR) is referenced in the RAG paper.\",\n    \"DPR is described as a dense vector index of Wikipedia.\",\n    \"DPR is accessed by a pre-trained neural retriever.\",\n    \"DPR uses retrieval supervision on datasets like Natural Questions.\",\n    \"DPR uses retrieval supervision on datasets like TriviaQA.\",\n    \"Retrieval supervision is used to initialize the DPR retriever.\",\n    \"The DPR retriever finds top-K documents using Maximum Inner Product Search (MIPS).\",\n    \"GraphRAG explicitly constructs an entity knowledge graph.\",\n    \"GraphRAG explicitly constructs hierarchical community summaries.\",\n    \"GraphRAG uses entity knowledge graphs and community summaries to handle global sensemaking.\",\n    \"DPR relies on a dense vector index for semantic similarity retrieval.\",\n    \"DPR does not use explicit graph-based entity extraction steps.\",\n    \"DPR does not use community summarization steps.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 298,
+    "prompt_eval_count": 282,
+    "total_duration": 4323126528
+  }
+}

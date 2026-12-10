@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: The question references \"Passage A\" and \"Passage B\" without specifying which excerpts those correspond to, so I will address the most prominent contrast visible across the provided documents: the **survey's cataloging of traditional metrics** versus the **LLM-based automated evaluation approaches** proposed in the individual papers.\n\n**Survey approach (rag_survey):**\nThe survey maps a set of *traditional, task-specific* metrics\u2014Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, ROUGE/ROUGE-L\u2014onto seven evaluation aspects (Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, Counterfactual Robustness) [rag_survey \u00a7C. Evaluation Aspects, Table III]. It explicitly cautions that these are \"traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" [rag_survey \u00a7C. Evaluation Aspects]. It also lists benchmarks (RGB, RECALL, CRUD) and LLM-judged tools (RAGAS, ARES, TruLens) as part of the ecosystem [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\n**LLM-based / pairwise-comparison approach (ragas, graphrag):**\n- **Ragas** evaluates by having an LLM *compare two candidate answers or contexts* and measuring how often the model's preference matches human annotators, reporting accuracy on WikiEval. It benchmarks its own metrics against two GPT-based baselines (GPT Score, GPT Ranking) and finds its predictions \"much closer aligned with the human judgements\" [ragas \u00a75 Experiments].\n- **GraphRAG** uses LLM-based pairwise comparisons on dimensions such as comprehensiveness, diversity, directness, and empowerment, scoring winners 100 / losers 0 / ties 50, then applies non-parametric Wilcoxon signed-rank tests with Holm-Bonferroni correction [graphrag \u00a7F.2 Relative Assessment Metrics; \u00a7G Statistical Analysis]. It also notes alignment between LLM labels and claim-based labels (78 % for comprehensiveness, 69\u201370 % for diversity) [graphrag \u00a75.2 Experiment 2].\n\n**Key differences in approach:**\n\n| Dimension | Survey (traditional metrics) | Ragas / GraphRAG (LLM-based) |\n|---|---|---|\n| Metric type | Fixed, task-specific scores (BLEU, ROUGE, MRR, etc.) | LLM-judged pairwise preferences or relative scores |\n| Grounding | Compared against reference answers or gold labels | Compared against human annotator preferences or claim-based labels |\n| Standardization | Acknowledged as *not yet* mature or standardized [rag_survey \u00a7C] | Proposes new, task-specific prompts and scoring rubrics [ragas \u00a75; graphrag \u00a7F.2] |\n| Statistical treatment | Not detailed in the excerpt | Explicit non-parametric tests with multiple-comparison correction [graphrag \u00a7G] |\n| Scope | Broad taxonomy across many aspects | Focused on a small set of quality dimensions (faithfulness, answer relevance, context relevance; or comprehensiveness, diversity, directness, empowerment) |\n\nIn short, the survey treats evaluation metrics as a *catalog of existing, largely NLP-standard measures* mapped onto RAG-specific aspects, while the individual papers treat evaluation as an *LLM-mediated comparative judgment* that is validated against human preferences and analyzed with formal statistical tests.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model fails to identify the specific content of Passage A and Passage B as defined in the reference answer, instead hallucinating a comparison between a survey and specific papers (Ragas/GraphRAG) that do not match the reference's description of Passage A (retrieval models/storage) and Passage B (reference-free metrics).\"\n}",
+  "usage": {
+    "eval_count": 84,
+    "prompt_eval_count": 910,
+    "total_duration": 1717147621
+  }
+}

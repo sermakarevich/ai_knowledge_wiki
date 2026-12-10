@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **1 Introduction**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **1 Introduction**\n\nLarge language models (LLMs) have attracted increasing attention and exhibited impressive abilities to understand instructions and generate fluent language texts (Brown et al., 2020; Ouyang et al., 2022; Touvron et al., 2023a). Nevertheless, LLMs inevitably manifest hallucinations (Ji et al., 2023) due to their struggle with factual errors (Mallen et al., 2023; Min et al., 2023) and inability to secure the accuracy of generated texts solely by \n\n> * Equal contribution. \n\n> 1The code is available at github.com/HuskyInSalt/CRAG \n\n\n\n<!-- Start of picture text -->\nQ:  What is Henry  Q:  Who was the screenwriter<br>Feilden's occupation? for Death of a Batman?<br>Retriever<br>Accurate Documents Inaccurate Documents<br>Henry Feilden  Batman (1989 film):<br>(Conservative politician): of the murder of Bruce<br>Henry Master Feilden  Wayne's parents. When<br>was an Conservative  Hamm's script was<br>Party politician\u2026 rewritten, \u2026<br>Politician.\u2713 Hamm.\u2717<br>Generator Generator<br><!-- End of picture text -->\n\nFigure 1: The examples show that a low-quality retriever is prone to introducing a substantial amount of irrelevant information, impeding the generators from acquiring accurate knowledge and potentially misleading them. \n\nthe parametric knowledge they encapsulate (Zhang et al., 2023b; Muhlgay et al., 2023). \n\nPrior research has introduced the retrieval techniques to incorporate the knowledge relevant to input and augment generation, as exemplified by retrieval-augmented generation (RAG) (Lewis et al., 2020). In this framework, the input to models is augmented by prepending relevant documents that are retrieved from an external knowledge corpus (Guu et al., 2020). While RAG serves as a practicable complement to LLMs, its effectiveness is contingent upon the relevance and accuracy of the retrieved documents (Li et al., 2022; Tan et al., 2022). The heavy reliance of generation on the retrieved knowledge raises significant concerns about the model\u2019s behavior and performance in scenarios where retrieval may fail or return inaccurate results (Shi et al., 2023). As Figure 1 shows that a low-quality retriever is prone to introducing \n\n\n\n<!-- page 2 -->\na substantial amount of irrelevant information,\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk introduces the Corrective Retrieval Augmented Generation (CRAG) framework, which addresses the hallucination issues in large language models by improving the robustness of retrieval-augmented generation. It highlights the limitations of standard RAG systems when they retrieve inaccurate documents and proposes a corrective mechanism to ensure generation quality.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 902,
+    "total_duration": 1538587891
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **References**]\nor Ivgi, Uri Shaham, and Jonathan Berant. 2023. Efficient long-text understanding with short-text models. _Transactions of the Association for Computational Linguistics_ , 11:284\u2013299. \n\n- Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. 2021. Unsupervised dense information retrieval with contrastive learning. ArXiv:2112.09118. \n\n- Gautier Izacard and Edouard Grave. 2021. Leveraging passage retrieval with generative models \n\n\n\n<!-- page 12 -->\nfor open domain question answering. In _Proc. of EACL_ . \n\n- Nik\n\n[hyde \u00a7summary/L1]\nThe provided excerpts describe a unified approach to NLP that integrates a pre-trained retriever (using Maximum Inner Product Search and BERT-based encoders) with a sequence-to-sequence generator, fine-tuned end-to-end to handle diverse tasks such as open-domain question answering, fact checking, and dialogue. This architecture builds upon prior work like DPR, ORQA, and RAG, which demonstrated that dense retrieval can outperform sparse methods like TF-IDF and BM25, particularly when using inverse cloze tasks or joint fine-tuning. The text also introduces HyDE (Hypothetical Document Embeddings), a zero-shot dense retrieval method that uses an instruction-following language model (e.g., InstructGPT) to generate hypothetical documents, which are then encoded by an unsupervised contrastive encoder (e.g., Contriever) to retrieve real documents, achieving performance comparable to fine-tuned retrievers across tasks and languages without relevance labels. Additionally, the excerpts discuss compression techniques for dense retrieval, noting that residual compression applied to late-interaction models like ColBERT maintains high accuracy (e.g., ColBERT-QA success@5 drops only from 75.3% to 74.3% with 2-bit compression), while comparing these methods against other systems like DensePhrases and Baleen.\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **References**]\n2020. Poly-encoders: Architectures and pre-training strategies for fast and accurate multi-sentence scoring. In _International Conference on Learning Representations (ICLR)_ . \n\n- Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering. _ArXiv_ , abs/2007.01282. \n\n- Jeff Johnson, Matthijs Douze, and Herv\u00b4e J\u00b4egou. 2017. Billion-scale similarity search with GPUs. _ArXiv_ , abs/1702.08734. \n\n- Mandar Joshi, Eunsol Choi, Daniel Weld, and Luke Zettlemoyer. 2017. TriviaQA: A large scale\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > REFERENCES]\n/3524938.3525306. \n\n- Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. Unsupervised dense information retrieval with contrastive learning. _Transactions on Machine Learning Research_ , 2022a. URL https://openreview.net/ forum?id=jKN1pXi7b0. \n\n- Gautier Izacard, Patrick Lewis, Maria Lomeli, Lucas Hosseini, Fabio Petroni, Timo Schick, Jane Dwivedi-Yu, Armand Joulin, Sebastian Riedel, and Edouard Grave. Few-shot learning with retrieval augmented language models. _arXiv\n\n[raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > REFERENCES]\nandpal23a/kandpal23a.pdf. \n\n- Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih. Dense Passage Retrieval for Open-Domain Question Answering. In _Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)_ , pp. 6769\u20136781, Online, November 2020. Association for Computational Linguistics. doi: 10.18653/v1/2020.emnlp-main.550. URL https://aclanthology.org/2020. emnlp-main.550. \n\n- Daniel Khashabi, Sewon Min, Tushar\n\nQuestion: How does the HyDE paper describe the role of the contrastive encoder in its architecture, and which specific 2020 paper by Gautier Izacard and Edouard Grave is cited in the references of the Dense Passage Retrieval paper as related work on leveraging passage retrieval with generative models?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts:\n\n1.  **Role of the contrastive encoder in HyDE:** The HyDE paper describes the contrastive encoder (specifically citing **Contriever**) as the component that encodes the hypothetical documents generated by an instruction-following language model. These encoded hypothetical documents are then used to retrieve real documents, allowing the system to achieve performance comparable to fine-tuned retrievers without requiring relevance labels [hyde \u00a7summary/L1].\n\n2.  **Specific 2020 paper cited in DPR references:** The Dense Passage Retrieval paper cites the 2020 work by Gautier Izacard and Edouard Grave titled **\"Leveraging passage retrieval with generative models for open domain question answering\"** (ArXiv, abs/2007.01282) [dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **References**].",
+  "usage": {
+    "eval_count": 195,
+    "prompt_eval_count": 1216,
+    "total_duration": 22844439873
+  }
+}

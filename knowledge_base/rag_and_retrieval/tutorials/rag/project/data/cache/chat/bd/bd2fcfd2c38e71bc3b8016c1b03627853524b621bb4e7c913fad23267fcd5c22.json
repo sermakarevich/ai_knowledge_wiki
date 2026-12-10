@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [hyde] 142\ub9cc \ub144 \uc804\uc73c\uc778\uac04\uc740 \uc5b8\uc81c \ubd88\uc744 \uc0ac\uc6a9\ud588\ub294\uac00? \ub85c \uac70\uc2ac\ub7ec\uac04\ub2e4...instruction query generated document real document\n\nFigure 1: An illustration of the HyDE model. Documents snippets are shown. HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models.\n\nto human intent to follow instructions.\n\nWith these ingredients, we propose to pivot through Hypothetical Document Embeddings (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document is not real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an \n\n[1] [hyde] document is not real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder\u2019s dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding. We use this vector to search against the corpus embeddings. The most similar real documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks.\n\nHyDE appears unsupervised. No model is trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM.\n\nIn our experiments, we show HyDE \n\n[2] [hyde] simplicity. This unsupervised contrastive encoder will be shared by all incoming document corpus.\n\nTo build the query vector, we consider in addition an instruction following LM, InstructLM. It takes a query q and a textual instruction INST and follows them to perform the task specified by INST. For simplicity, denote,\n\nIn this section, we first formally define the problem of (zero-shot) dense retrieval. Then we will introduce how HyDE is designed to solve it.\n\nNow we can use g to map queries to \"hypothetical\" documents by sampling from g , setting INST\n\n\nto be \u201cwrite a paragraph that answers the question\u201d. The generated document is not real, can and is likely to be ungrounded factually (Brown et al., 2020; Thoppilan et al., 2022). We only require it to capture relevance pattern. This is done by generating documents, i.e. providing examples. Critically, here we offload relevance modeling from representation learning model to an NLG model \n\n[3] [hyde] the fine-tuned retriever. (To remind our readers, ContrieverFT is in-domain supervisedly fine-tuned for TREC DL19/20). The performance degradations remain small. On the other hand, we also observe the InstructGPT model able to further bring up the performance, especially on DL19. This suggests that there may still exist certain factors not captured by the fine-tuned encoder but only by the generative model.\n\n5.1 Effect of Different Generative Models\n\nIn Table 4, we show HyDE using other instruction-following language models. In particular, we consider a 52-billion Cohere model (command-xlarge-20221108) and a 11-billion FLAN model (FLAN-T5-xxl; Wei et al. (2022)).2 Generally, we observe that all\n\n2Model sizes are from https://crfm.stanford.edu/ helm/v1.0/?models.\n\n6 Conclusion\n\nAt the end of the paper, we encourage the readers to take a moment and reflect on the HyDE model. Compare it to some of the other recently seen retrievers or re-ranker. These other models probably differ in their architecture, training method, and/or task, but \n\n[4] [crag] generation on the retrieved knowledge raises significant concerns about the model\u2019s behavior and performance in scenarios where retrieval may fail or return inaccurate results (Shi et al., 2023). As Figure 1 shows that a low-quality retriever is prone to introducing\n\n\na substantial amount of irrelevant information, impeding the models from acquiring accurate knowledge and potentially misleading them, resulting in issues such as hallucinations (Zhang et al., 2023b). However, most conventional RAG approaches indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not (Rony et al., 2022). Furthermore, current methods mostly treat complete documents as reference knowledge both during retrieval and utilization. But a considerable portion of the text within these retrieved documents is often nonessential for generation, which should not have been equally referred to and involved in RAG.\n\nOn account of the above issues, this paper particularly studies the scenarios where the retriever returns inaccurate results. A \n\nClaims:\n- The HyDE paper describes the documents generated by its generative model as hypothetical.\n- The HyDE paper describes the documents generated by its generative model as not real.\n- The HyDE paper describes the documents generated by its generative model as likely to be ungrounded factually.\n- The HyDE paper states that generated documents may contain factual errors or hallucinated details.\n- The HyDE paper notes that generated documents are used to capture relevance patterns.\n- The HyDE paper states that the contrastive encoder acts as a lossy compressor.\n- The HyDE paper states that the contrastive encoder filters out extra details.\n- The provided excerpts do not contain information regarding the Lost in the Middle paper.\n- The provided excerpts do not contain information regarding the retrieval corpus of the Lost in the Middle paper.\n- The provided excerpts do not contain information regarding a specific type of error described as temporal mismatch.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The HyDE paper describes the documents generated by its generative model as hypothetical.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper describes the documents generated by its generative model as not real.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper describes the documents generated by its generative model as likely to be ungrounded factually.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper states that generated documents may contain factual errors or hallucinated details.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper notes that generated documents are used to capture relevance patterns.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper states that the contrastive encoder acts as a lossy compressor.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper states that the contrastive encoder filters out extra details.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain information regarding the Lost in the Middle paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain information regarding the retrieval corpus of the Lost in the Middle paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain information regarding a specific type of error described as temporal mismatch.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 365,
+    "prompt_eval_count": 1382,
+    "total_duration": 3306520816
+  }
+}

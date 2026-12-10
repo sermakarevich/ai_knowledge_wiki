@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\nReference answer: CRAG's self-correction mechanism is described as a lightweight, plug-and-play solution that incurs only modest computational overhead while significantly enhancing performance. In contrast, RAPTOR focuses on recursive abstractive processing for tree-organized retrieval. A key limitation acknowledged by CRAG is that fine-tuning an external retrieval evaluator is inevitable, and eliminating this dependency to equip LLMs with better internal retrieval evaluation capabilities is identified as future work.\nModel's answer: The self-correction mechanism in CRAG is characterized as a **lightweight, plug-and-play solution** that incurs only modest computational overhead. Because of its adaptive nature\u2014varying generation strategies based on input\u2014the overhead cannot be expressed as a single fixed value; instead, an estimated range is presented, measured via FLOPs prediction formulas and practical execution time on the PopQA dataset. The mechanism is designed to integrate into various RAG-based frameworks without imposing a significant computational burden while still delivering meaningful performance gains.\n\nIn contrast, RAPTOR's retrieval strategies center on building and querying a **hierarchical tree structure** through recursive clustering and summarization. Its computational demands are tied to constructing this multi-level tree and then performing retrieval across different subsets of layers (leaf nodes, upper summary layers, contiguous layer subsets, or full-tree search). The ablation studies showed that full-tree search, utilizing all layers, outperformed strategies restricted to specific layers, underscoring the value of the complete hierarchical structure. RAPTOR also situates itself among a broader set of retrieval approaches\u2014including Atlas, REALM, RAG, Joint Passage Retrieval, Dense Hierarchical Retrieval, and Hybrid Hierarchical Retrieval\u2014each with its own computational profile.\n\nWhile both systems aim to enhance retrieval-augmented generation, they address the problem from different angles: CRAG focuses on a self-correction loop that evaluates and adjusts retrieval actions (Correct, Incorrect, Ambiguous) with modest overhead, whereas RAPTOR invests in a structural, multi-level retrieval architecture that synthesizes information across varying degrees of abstraction.\n\nRegarding its specific limitation, CRAG explicitly acknowledges that **fine-tuning an external retrieval evaluator is inevitable** within its framework. The system depends on this external evaluator to estimate and trigger its three knowledge retrieval actions. The authors identify this as a clear constraint and note that eliminating the need for such an external evaluator\u2014instead equipping large language models with better built-in retrieval evaluation capabilities\u2014is a direction for future work.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model accurately captures all key points from the reference, including CRAG's lightweight nature, RAPTOR's hierarchical approach, and the specific limitation regarding the external evaluator.\"\n}",
+  "usage": {
+    "eval_count": 51,
+    "prompt_eval_count": 624,
+    "total_duration": 1194824347
+  }
+}

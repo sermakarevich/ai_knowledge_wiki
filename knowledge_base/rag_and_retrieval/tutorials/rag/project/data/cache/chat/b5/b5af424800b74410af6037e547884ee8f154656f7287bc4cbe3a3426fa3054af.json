@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\nModel|Generation|\n|---|---|---|---|\n|MS-<br>|define middle<br>ear|BART<br>RAG-T <br>RAG-S|?The middle ear is the part of the ear between the middle ear and the nose.<br> The middle ear is the portion of the ear internal to the eardrum.<br> The middle ear includes the tympanic cavity and the three ossicles.|\n|MARCO|what currency<br>needed in<br>scotland|BART<br>RAG-T <br>RAG-S|The currency needed in Scotland is Pound sterling.<br> Pound is the currency needed in Scotland.<br> The currency needed in Scotland is the pound sterling.|\n|||BART|?This state has the largest\n\n[excerpt 2]\n Pound is the currency needed in Scotland.<br> The currency needed in Scotland is the pound sterling.|\n|||BART|?This state has the largest number of counties in the U.S.|\n|Jeopardy<br>Question<br>|Washington|RAG-T <br>RAG-S|It\u2019s the only U.S. state named for a U.S. president<br> It\u2019s the state where you\u2019ll find Mount Rainier National Park|\n|Gener<br>-ation|The Divine<br>Comedy|BART<br>RAG-T <br>RAG-S|*This epic poem by Dante is divided into 3 parts: the Inferno, the Purgatorio & the Purgatorio<br> Dante\u2019s \"Inferno\" is the first part of this epic poem<br",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The provided excerpts present a comparison of text generation models\u2014BART, RAG-T, and RAG-S\u2014across various datasets, including MS-, MARCO, and Jeopardy. For the MARCO query regarding currency in Scotland, BART and RAG-S correctly identify \"Pound sterling,\" while RAG-T outputs \"Pound.\" In the Jeopardy dataset, RAG-T and RAG-S provide accurate clues for Washington state, such as it being the only U.S. state named for a president and home to Mount Rainier National Park. Additionally, the excerpts reference BART\u2019s generation of a fact about a state having the largest number of counties in the U.S. and Dante\u2019s *The Divine Comedy*, noting its division into three parts including the *Inferno* and *Purgatorio*.",
+  "usage": {
+    "eval_count": 169,
+    "prompt_eval_count": 380,
+    "total_duration": 19302323859
+  }
+}

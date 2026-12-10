@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[hyde \u00a7**Precise Zero-Shot Dense Retrieval without Relevance Labels** > **References**]\n, Jonathan Chang, Mike Tian-Jian Jiang, Han Wang, Matteo Manica, Sheng Shen, Zheng Xin Yong, Harshit Pandey, Rachel Bawden, Thomas Wang, Trishala Neeraj, Jos Rozen, Abheesht Sharma, Andrea Santilli, Thibault F\u00e9vry, Jason Alan Fries, Ryan Teehan, Teven Le Scao, Stella Biderman, Leo Gao, Thomas Wolf, and Alexander M. Rush. 2022. Multitask prompted training enables zero-shot task generalization. In _The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022_ . OpenReview.net. \n\n- Yi Tay, Vinh Q\n\n[hyde \u00a7**Precise Zero-Shot Dense Retrieval without Relevance Labels** > **References**]\n Thibault F\u00e9vry, Jason Alan Fries, Ryan Teehan, Teven Le Scao, Stella Biderman, Leo Gao, Thomas Wolf, and Alexander M. Rush. 2022. Multitask prompted training enables zero-shot task generalization. In _The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022_ . OpenReview.net. \n\n- Yi Tay, Vinh Q. Tran, Mostafa Dehghani, Jianmo Ni, Dara Bahri, Harsh Mehta, Zhen Qin, Kai Hui, Zhe Zhao, Jai Prakash Gupta, Tal Schuster, William W. Cohen, and Donald Metzler. 2022\n\n[hyde \u00a7**Precise Zero-Shot Dense Retrieval without Relevance Labels** > **References**]\n Rusch, Marc Pickett, Kathleen S. Meier-Hellstern, Meredith Ringel Morris, Tulsee Doshi, Renelito Delos Santos, Toju Duke, Johnny Soraker, Ben Zevenbergen, Vinodkumar Prabhakaran, Mark Diaz, Ben Hutchinson, Kristen Olson, Alejandra Molina, Erin Hoffman-John, Josh Lee, Lora Aroyo, Ravi Rajakumar, Alena Butryna, Matthew Lamm, Viktoriya Kuzmina, Joe Fenton, Aaron Cohen, Rachel Bernstein, Ray Kurzweil, Blaise Aguera-Arcas, Claire Cui, Marian Croak, Ed H. Chi, and Quoc Le. 2022. Lamda: Language models\n\n[ragas \u00a7**Ragas: Automated Evaluation of Retrieval Augmented Generation** > **5 Experiments**]\n the agreement between the metrics proposed in Section 3 and the human assessments from the proposed WikiEval dataset. Each WikiEval instance requires the model to compare two answers or two context fragments. We count how often the answer/context preferred by the model (i.e. with highest estimated faithfulness, answer relevance, or context relevance) coincides with the answer/context preferred by the human annotators. We report the results in terms of accuracy (i.e. the fraction of instances on which the model agrees with the annotators). \n\nTo put the results in context, we compare our proposed metrics (shown as _Ragas_ in Table 1) with two baseline methods. For the first method, shown as _GPT Score_ , we ask ChatGPT to assign a score between 0 and\n\n[ragas \u00a7**Ragas: Automated Evaluation of Retrieval Augmented Generation** > **6 Conclusions**]\n highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused). To support the development of such a framework, we have introduced _WikiEval_ , a dataset which human judgements of these three different aspects. Finally, we have also described Ragas, our implementation of the three considered quality aspects. This framework is easy to use and can provide deverlopers of RAG systems with valuable insights, even in the absence of any ground truth. Our evaluation on WikiEval has shown that the predictions from Ragas are\n\nQuestion: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the paper **Ragas: Automated Evaluation of Retrieval Augmented Generation** focuses on evaluating RAG systems.\n\nThe specific methodologies proposed for this assessment include:\n\n1.  **Three Quality Aspects:** The framework assesses:\n    *   **Faithfulness:** Whether the answer is grounded in the retrieved context.\n    *   **Answer Relevance:** Whether the answer addresses the question.\n    *   **Context Relevance:** Whether the retrieved context is sufficiently focused. [ragas \u00a76 Conclusions]\n\n2.  **WikiEval Dataset:** The authors introduced a dataset containing human judgments of the three aspects above to support the development of the evaluation framework. [ragas \u00a76 Conclusions]\n\n3.  **Agreement Measurement:** The methodology involves comparing the model's preferred answer or context fragment (based on the highest estimated faithfulness, answer relevance, or context relevance) against human annotator preferences. The results are reported as **accuracy**, defined as the fraction of instances where the model agrees with the annotators. [ragas \u00a75 Experiments]\n\n4.  **Comparison with Baselines:** The evaluation compares the proposed metrics against baseline methods, such as **GPT Score** (where ChatGPT assigns a score between 0 and [value cut off in excerpt]). [ragas \u00a75 Experiments]\n\nThe other excerpt, **Precise Zero-Shot Dense Retrieval without Relevance Labels** (HyDE), is listed in the references section of the Ragas paper but the provided text does not contain details about its methodology for evaluating or benchmarking RAG systems. [hyde \u00a7References]",
+  "usage": {
+    "eval_count": 341,
+    "prompt_eval_count": 1024,
+    "total_duration": 3825799886
+  }
+}

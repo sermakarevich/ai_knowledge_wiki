@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [colbertv2] KL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder.\n\nClaims:\n- ColBERTv2 uses KL-Divergence loss.\n- ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\n- The use of KL-Divergence loss in ColBERTv2 is described in section 2.4 of the ColBERTv2 paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\"results\": [{\"claim\": \"ColBERTv2 uses KL-Divergence loss.\", \"supported\": true}, {\"claim\": \"ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\", \"supported\": true}, {\"claim\": \"The use of KL-Divergence loss in ColBERTv2 is described in section 2.4 of the ColBERTv2 paper.\", \"supported\": false}]}",
+  "usage": {
+    "eval_count": 88,
+    "prompt_eval_count": 175,
+    "total_duration": 1079812786
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2112.01488] Luyu Gao, Zhuyun Dai, and Jamie Callan. 2021. COIL: Revisit exact lexical match in information retrieval with contextualized inverted list.\n\n[1] [2312.10997] The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256, 512) [88].\n\nClaims:\n- The provided excerpts do not contain information about the ColBERTv2 paper.\n- The provided excerpts do not contain information about a RAG survey.\n- The responder cannot answer how the approaches to document segmentation and context differ based on the given text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided excerpts do not contain information about the ColBERTv2 paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain information about a RAG survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The responder cannot answer how the approaches to document segmentation and context differ based on the given text.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 114,
+    "prompt_eval_count": 205,
+    "total_duration": 1298935857
+  }
+}

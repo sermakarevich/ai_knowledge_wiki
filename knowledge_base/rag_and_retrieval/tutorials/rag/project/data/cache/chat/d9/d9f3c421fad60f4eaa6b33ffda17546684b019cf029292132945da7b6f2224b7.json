@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the evaluation metrics 'Answer Relevance' (defined in the Ragas paper) and 'Directness' (used in the Graph RAG paper) differ in their primary focus, and what did the Graph RAG study find regarding the performance of vector RAG on the Directness metric?\nReference answer: Answer Relevance measures if a response directly addresses a question and penalizes redundancy, while Directness is used as a validity test for response style. The Graph RAG study found that vector RAG produced the most direct responses across all comparisons.\nModel's answer: ## Difference in Primary Focus\n\n**Answer Relevance (Ragas)** is defined as \"the degree to which a response directly addresses and is appropriate for a given question,\" and it \"penalizes the present of redundant information or incomplete answers given a question\" [ragas \u00a75 Experiments]. More broadly, it \"refers to the idea that the generated answer should address the actual question that was provided\" [ragas \u00a73 Evaluation Strategies]. Its focus is on the *completeness and appropriateness* of the answer relative to the question, penalizing both redundancy and incompleteness.\n\n**Directness (GraphRAG)** is used as a \"validity test\" criterion [graphrag \u00a75.1 Experiment 1]. The GraphRAG paper distinguishes its own evaluation criteria from the RAGAS criteria, noting that \"context relevance,\" \"faithfulness,\" and \"answer relevance\" are \"generic to vector RAG systems and not relevant to global sensemaking\" [graphrag \u00a72.4 RAG evaluation criteria]. Directness, by contrast, appears to focus specifically on whether the response is a *direct* answer (as opposed to a summary or indirect treatment), which is particularly relevant when comparing vector RAG (which retrieves and answers from specific passages) against global summarization approaches (which synthesize across many sources).\n\nIn short, Answer Relevance emphasizes that the answer *addresses the question* without redundancy or gaps, while Directness emphasizes that the response is a *straightforward, direct answer* rather than a broader summary or indirect treatment.\n\n## GraphRAG Finding on Vector RAG and Directness\n\nThe GraphRAG study found that \"vector RAG produces the most direct responses across all comparisons\" [graphrag \u00a75.1 Experiment 1]. This result is presented as a validity test, confirming that vector RAG's architecture (retrieving specific passages and generating a focused answer) naturally yields more direct responses than the global summarization approaches (GraphRAG community summaries or source-text summarization), which by design produce broader, more synthesized outputs.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies the primary focus of both metrics as described in the reference and accurately reports the Graph RAG study's finding that vector RAG produced the most direct responses.\"\n}",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 631,
+    "total_duration": 1153036219
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: Based on the provided excerpts, the two papers differ substantially in their relationship to the BEIR benchmark:\n\n**ColBERTv2** explicitly evaluates on BEIR as a core part of its out-of-domain retrieval quality assessment. Specifically, it:\n- Reports results using the **nDCG@10** metric on the official BEIR datasets [colbertv2 \u00a75.2].\n- Compares against a range of baselines (ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2), separating them into models with and without cross-encoder distillation [colbertv2 \u00a75.2].\n- Divides the evaluation into \"search\" (natural queries/questions) and \"semantic relatedness\" (citation-relatedness, claim verification) task categories [colbertv2 \u00a75.2].\n- Follows the evaluation protocol of Formal et al. (2021a) using publicly available BEIR datasets [colbertv2 \u00a75.2, footnote 5].\n- Reports per-dataset results, noting ColBERTv2 leads on six benchmarks (largest gains on NQ, TREC-COVID, FiQA-2018) while SPLADEv2 leads on five (largest gains on Climate-FEVER, HotPotQA) [colbertv2 \u00a75.2].\n\n**RAPTOR**, in contrast, does **not** evaluate on BEIR at all in the provided excerpts. Instead, it assesses retrieval performance on:\n- **NarrativeQA** (using ROUGE-L, BLEU-1, BLEU-4, METEOR) [raptor \u00a74, Table 1 & 6].\n- **QuALITY** (using Accuracy) [raptor \u00a74, Table 2 & 4].\n- **QASPER** (using F-1 Match) [raptor \u00a74, Table 2 & 3].\n\nMoreover, RAPTOR's evaluation framework is fundamentally different: it pairs retrieval with a **generative language model** (GPT-3, GPT-4, or UnifiedQA 3B) and measures end-to-end answer quality, whereas ColBERTv2 measures **pure retrieval quality** (nDCG@10) without a downstream generation step [raptor \u00a74, Table 3; colbertv2 \u00a75.2].\n\nIn summary, ColBERTv2 treats BEIR as a primary benchmark for out-of-domain retrieval quality, while the RAPTOR paper (as reflected in these excerpts) does not use BEIR and instead evaluates on long-document QA datasets with retrieval-augmented generation metrics.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that ColBERTv2 reports quantitative nDCG@10 scores on BEIR datasets while RAPTOR does not report BEIR metrics, aligning perfectly with the reference answer's core distinction.\"\n}",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 787,
+    "total_duration": 1367238545
+  }
+}

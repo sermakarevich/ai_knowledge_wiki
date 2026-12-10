@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers and methods address challenges related to long contexts, retrieval structures, and reasoning:\n\n*   **RAPTOR**: This paper proposes a recursive abstractive processing method for tree-organized retrieval. It addresses the challenge of models underutilizing long-range context and the diminishing performance associated with lengthy contexts by selecting relevant information through a recursive structure [raptor \u00a71 INTRODUCTION]. It also notes that using long contexts is expensive and slow, suggesting that selecting relevant information is crucial [raptor \u00a72 RELATED WORK].\n*   **Liu et al. (2023) and Sun et al. (2021)**: These works are cited as noting that models tend to underutilize long-range context and experience diminishing performance as context length increases, particularly when pertinent information is embedded within lengthy contexts [raptor \u00a72 RELATED WORK].\n*   **RETRO (Borgeaud et al., 2022; Wang et al., 2023)**: This method utilizes cross-chunked attention and chunkwise retrieval to generate text grounded on retrieved context, addressing the integration of retrieved information [raptor \u00a72 RELATED WORK].\n*   **Fusion-in-Decoder (FiD) (Izacard & Grave, 2022)**: This approach processes passages independently in the encoder, employing both DPR and BM25 for retrieval [raptor \u00a72 RELATED WORK].\n*   **Complex Sequential Question Answering (Khapra et al., 2018)**: This paper addresses learning to converse over linked question-answer pairs with a knowledge graph, which relates to multi-hop or sequential reasoning [rag_survey \u00a7REFERENCES].\n\nThe excerpts do not explicitly mention \"global summarization\" as a specific challenge addressed by a named paper, though RAPTOR involves abstractive processing [raptor \u00a71 INTRODUCTION",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a recursive abstractive processing method for tree-organized retrieval.\",\n    \"RAPTOR addresses the challenge of models underutilizing long-range context.\",\n    \"RAPTOR addresses the challenge of diminishing performance associated with lengthy contexts.\",\n    \"RAPTOR selects relevant information through a recursive structure.\",\n    \"RAPTOR notes that using long contexts is expensive.\",\n    \"RAPTOR notes that using long contexts is slow.\",\n    \"RAPTOR suggests that selecting relevant information is crucial.\",\n    \"Liu et al. (2023) noted that models tend to underutilize long-range context.\",\n    \"Liu et al. (2023) noted that models experience diminishing performance as context length increases.\",\n    \"Sun et al. (2021) noted that models tend to underutilize long-range context.\",\n    \"Sun et al. (2021) noted that models experience diminishing performance as context length increases.\",\n    \"Liu et al. (2023) and Sun et al. (2021) noted that performance diminishes when pertinent information is embedded within lengthy contexts.\",\n    \"RETRO utilizes cross-chunked attention.\",\n    \"RETRO utilizes chunkwise retrieval.\",\n    \"RETRO generates text grounded on retrieved context.\",\n    \"RETRO addresses the integration of retrieved information.\",\n    \"RETRO is associated with Borgeaud et al. (2022).\",\n    \"RETRO is associated with Wang et al. (2023).\",\n    \"Fusion-in-Decoder (FiD) processes passages independently in the encoder.\",\n    \"Fusion-in-Decoder (FiD) employs DPR for retrieval.\",\n    \"Fusion-in-Decoder (FiD) employs BM25 for retrieval.\",\n    \"Fusion-in-Decoder (FiD) is associated with Izacard & Grave (2022).\",\n    \"Khapra et al. (2018) addressed learning to converse over linked question-answer pairs with a knowledge graph.\",\n    \"Khapra et al. (2018) relates to multi-hop or sequential reasoning.\",\n    \"The provided excerpts do not explicitly mention 'global summarization' as a specific challenge addressed by a named paper.\",\n    \"RAPTOR involves abstractive processing.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 512,
+    "prompt_eval_count": 424,
+    "total_duration": 4072637418
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. Hierarchical and Knowledge Graph Structures**\n*   **KGP [91]**: Proposed a method of building an index between multiple documents using a Knowledge Graph (KG). This KG consists of nodes representing paragraphs or structures (pages, tables) and edges indicating semantic/lexical similarity or structural relationships, addressing retrieval and reasoning in multi-document environments [rag_survey \u00a7B. Indexing Optimization].\n*   **G-Retriever [84]**: Integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension. It employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval [rag_survey \u00a7A. Retrieval Source].\n*   **GraphRAG**: Focuses on the inherent modularity of graphs, partitioning them into nested modular communities. It recursively creates increasingly global summaries by using an LLM to create summaries spanning this community hierarchy, contrasting with approaches that use subgraphs or elements directly in prompts [graphrag \u00a72.2].\n*   **General Hierarchical Indexing**: The survey describes a \"Hierarchical index structure\" where files are arranged in parent-child relationships with chunks linked to them, and data summaries stored at each node to aid swift traversal and determine which chunks to extract [rag_survey \u00a7B. Indexing Optimization].\n\n**2. Self-Reflective and Iterative Loops**\n*   **SELF-RAG**: Introduces a method to train an arbitrary LM to learn to use retrieval *on-demand* and introduces controlled generation guided by reflection tokens. It enables the selection of the best possible model output via fine-grained self-reflection and filters out irrelevant passages through self-reflection without relying on external models at inference [self_rag \u00a72 Related",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"KGP proposes a method of building an index between multiple documents using a Knowledge Graph.\",\n    \"The KGP Knowledge Graph consists of nodes representing paragraphs or structures such as pages and tables.\",\n    \"The KGP Knowledge Graph uses edges to indicate semantic or lexical similarity.\",\n    \"The KGP Knowledge Graph uses edges to indicate structural relationships.\",\n    \"KGP addresses retrieval and reasoning in multi-document environments.\",\n    \"G-Retriever integrates Graph Neural Networks, LLMs, and RAG to enhance graph comprehension.\",\n    \"G-Retriever employs the Prize-Collecting Steiner Tree optimization problem for targeted graph retrieval.\",\n    \"GraphRAG focuses on the inherent modularity of graphs.\",\n    \"GraphRAG partitions graphs into nested modular communities.\",\n    \"GraphRAG recursively creates increasingly global summaries using an LLM.\",\n    \"GraphRAG creates summaries spanning a community hierarchy.\",\n    \"GraphRAG contrasts with approaches that use subgraphs or elements directly in prompts.\",\n    \"The survey describes a hierarchical index structure where files are arranged in parent-child relationships.\",\n    \"In the described hierarchical index structure, chunks are linked to files.\",\n    \"In the described hierarchical index structure, data summaries are stored at each node.\",\n    \"The described hierarchical index structure uses data summaries to aid swift traversal.\",\n    \"The described hierarchical index structure uses data summaries to determine which chunks to extract.\",\n    \"SELF-RAG introduces a method to train an arbitrary language model to use retrieval on-demand.\",\n    \"SELF-RAG introduces controlled generation guided by reflection tokens.\",\n    \"SELF-RAG enables the selection of the best possible model output via fine-grained self-reflection.\",\n    \"SELF-RAG filters out irrelevant passages through self-reflection.\",\n    \"SELF-RAG does not rely on external models at inference.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 398,
+    "prompt_eval_count": 422,
+    "total_duration": 26377609508
+  }
+}

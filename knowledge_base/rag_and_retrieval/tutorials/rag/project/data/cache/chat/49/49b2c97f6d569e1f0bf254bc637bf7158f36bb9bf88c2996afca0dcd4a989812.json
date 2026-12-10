@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER fact verification task differs from the Self-RAG context selection strategies in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision on Retrieved Evidence:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** for the FEVER task, arguing that this makes the model applicable to a wider range of tasks where retrieval supervision signals are unavailable [rag \u00a73.4 Fact Verification]. In contrast, the Self-RAG approach involves a critic model that predicts whether retrieval is necessary for specific segments of the output and uses the input and preceding segments to determine if retrieval is needed [self_rag \u00a7A.1 REFLECTION TOKENS].\n2.  **Mechanism of Evidence Integration:** In the RAG FEVER task, the model retrieves evidence from Wikipedia and reasons over it to classify the claim (supports, refutes, or not enough info) without specific supervision on the retrieval process itself [rag \u00a73.4 Fact Verification]. In Self-RAG, the strategy is dynamic and segment-specific: if the critic predicts \"Retrieve=Yes,\" it uses the original input and the specific segment as a query to find relevant passages; if \"Retrieve=No,\" no paragraph is inserted [self_rag \u00a7A.1 REFLECTION TOKENS].\n\nThe excerpts do not provide a direct comparison of \"context selection strategies\" between the two papers, but they highlight that RAG (in the FEVER context) avoids supervision on retrieval, while Self-RAG actively decides on retrieval necessity per segment via a critic model.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but fails to mention the specific context selection strategies (reranking and compression) from Passage B, instead describing Self-RAG's critic model which is not the focus of the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 503,
+    "total_duration": 1269543042
+  }
+}

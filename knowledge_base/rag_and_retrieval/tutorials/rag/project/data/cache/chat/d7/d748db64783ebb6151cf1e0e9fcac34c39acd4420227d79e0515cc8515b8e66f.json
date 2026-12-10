@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. GraphRAG**\n*   **Focus:** Evaluating \"global sensemaking\" over an entire corpus, rather than just explicit fact retrieval.\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** The paper proposes a method for dynamically generating evaluation benchmarks tailored to specific domains. It uses LLMs to infer potential users and their use cases to generate corpus-specific sensemaking queries [graphrag \u00a72.3].\n    *   **LLM-as-a-Judge:** The evaluation relies on LLMs to assess how well the RAG system answers the generated questions. It uses a comparative approach where the LLM compares generations from competing models to quantify relative performance, as there is no gold standard [graphrag \u00a72.4].\n    *   **Claim Verification:** Results are also validated using statistics derived from LLM-extracted statements of verifiable facts, or \"claims\" [graphrag \u00a72.4].\n\n**2. Ragas**\n*   **Focus:** Automated assessment of retrieval-augmented generation systems, particularly in settings where reference answers are not available.\n*   **Methodology:**\n    *   **Proxy Metrics:** The framework estimates different proxies for correctness and the usefulness of retrieved passages without relying on ground-truth answers [ragas \u00a71].\n    *   **Faithfulness Estimation:** It addresses the detection of hallucinations and factuality. For models without access to token probabilities (like ChatGPT/GPT-4), it utilizes methods such as **SelfCheckGPT**, which samples multiple answers to determine factual stability, as factual answers are more stable than hallucinated ones [ragas \u00a72].\n    *   **Integration:** It provides integration with standard RAG frameworks like",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG focuses on evaluating global sensemaking over an entire corpus.\",\n    \"GraphRAG does not focus solely on explicit fact retrieval.\",\n    \"GraphRAG proposes a method for dynamically generating evaluation benchmarks.\",\n    \"GraphRAG's benchmarking method is tailored to specific domains.\",\n    \"GraphRAG uses LLMs to infer potential users.\",\n    \"GraphRAG uses LLMs to infer use cases.\",\n    \"GraphRAG generates corpus-specific sensemaking queries.\",\n    \"GraphRAG's evaluation relies on LLMs to assess answer quality.\",\n    \"GraphRAG uses a comparative approach for evaluation.\",\n    \"GraphRAG compares generations from competing models to quantify relative performance.\",\n    \"GraphRAG's comparative approach is used because there is no gold standard.\",\n    \"GraphRAG validates results using statistics derived from LLM-extracted statements.\",\n    \"GraphRAG uses verifiable facts or claims for validation.\",\n    \"Ragas focuses on automated assessment of retrieval-augmented generation systems.\",\n    \"Ragas is designed for settings where reference answers are not available.\",\n    \"Ragas estimates proxies for correctness without relying on ground-truth answers.\",\n    \"Ragas estimates proxies for the usefulness of retrieved passages without relying on ground-truth answers.\",\n    \"Ragas addresses the detection of hallucinations.\",\n    \"Ragas addresses the detection of factuality.\",\n    \"Ragas utilizes methods such as SelfCheckGPT for models without access to token probabilities.\",\n    \"SelfCheckGPT samples multiple answers to determine factual stability.\",\n    \"SelfCheckGPT operates on the premise that factual answers are more stable than hallucinated ones.\",\n    \"Ragas provides integration with standard RAG frameworks.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 383,
+    "prompt_eval_count": 422,
+    "total_duration": 3501416752
+  }
+}

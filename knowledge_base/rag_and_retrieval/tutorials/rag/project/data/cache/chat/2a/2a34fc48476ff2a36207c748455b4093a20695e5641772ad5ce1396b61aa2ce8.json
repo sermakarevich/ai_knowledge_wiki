@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs as follows:\n\n*   **ColBERTv2:** The paper explicitly states that it evaluates ColBERTv2 on \"13 diverse retrieval and semantic-similarity tasks from BEIR\" as part of its out-of-domain benchmarks [colbertv2 \u00a71 Introduction]. It reports that ColBERTv2 achieves the highest quality on 22 of 28 out-of-domain tests, which include these BEIR tasks [colbertv2 \u00a71 Introduction].\n*   **RAPTOR:** The provided excerpts do not mention the BEIR benchmark. The RAPTOR paper reports experiments on the QASPER, NarrativeQA, and QuALITY datasets [raptor \u00a74 EXPERIMENTS].\n\nTherefore, the ColBERTv2 paper includes BEIR in its evaluation suite, while the provided excerpts from the RAPTOR paper do not indicate that BEIR was used.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The ColBERTv2 paper evaluates ColBERTv2 on 13 diverse retrieval and semantic-similarity tasks from BEIR.\",\n    \"The ColBERTv2 paper includes BEIR tasks as part of its out-of-domain benchmarks.\",\n    \"The ColBERTv2 paper reports that ColBERTv2 achieves the highest quality on 22 of 28 out-of-domain tests.\",\n    \"The 28 out-of-domain tests mentioned in the ColBERTv2 paper include BEIR tasks.\",\n    \"The provided excerpts from the RAPTOR paper do not mention the BEIR benchmark.\",\n    \"The RAPTOR paper reports experiments on the QASPER dataset.\",\n    \"The RAPTOR paper reports experiments on the NarrativeQA dataset.\",\n    \"The RAPTOR paper reports experiments on the QuALITY dataset.\",\n    \"The ColBERTv2 paper includes BEIR in its evaluation suite.\",\n    \"The provided excerpts from the RAPTOR paper do not indicate that BEIR was used.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 224,
+    "prompt_eval_count": 232,
+    "total_duration": 2311420669
+  }
+}

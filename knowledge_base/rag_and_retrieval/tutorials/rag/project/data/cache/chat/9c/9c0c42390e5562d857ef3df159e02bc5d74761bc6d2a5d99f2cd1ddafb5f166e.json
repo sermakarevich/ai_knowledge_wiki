@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **1 Introduction**]\n to greatly outperform BM25. Our empirical results also suggest that additional pretraining may not be needed. Second, we verify that, in the context of open-domain question answering, a higher retrieval precision indeed translates to a higher end-to-end QA accuracy. By applying a modern reader model to the top retrieved passages, we achieve comparable or better results on multiple QA datasets in the open-retrieval setting, compared to several, much complicated systems. \n\n## **2 Background** \n\nThe problem of open-domain QA studied in this paper can be described as follows. Given a factoid question, such as \u201c _Who first voiced Meg on Family Guy?_ \u201d or \u201c _Where was the 8th Dalai Lama born?_ \u201d, a system is required to answer it using a large corpus\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **D Joint Training of Retriever and Reader**]\n4 Run-time Efficiency** \n\nThe main reason that we require a retrieval component for open-domain QA is to reduce the number of candidate passages that the reader needs to consider, which is crucial for answering user\u2019s questions in real-time. We profiled the passage retrieval speed on a server with Intel Xeon CPU E5-2698 v4 @ 2.20GHz and 512GB memory. With the help of FAISS in-memory index for real-valued vectors<sup>10</sup> , DPR can be made incredibly efficient, processing 995.0 questions per second, returning top 100 passages per question. In contrast, BM25/Lucene (implemented in Java, using file index) processes 23.7 questions per second per CPU thread. \n\nOn the other hand,\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **1 Introduction**]\n the needs of improving retrieval. \n\n> _\u2217_ Equal contribution \n\n> 1The code and trained models have been released at https://github.com/facebookresearch/DPR. \n\n> 2For instance, the exact match score on SQuAD v1.1 drops from above 80% to less than 40% (Yang et al., 2019a). \n\nRetrieval in open-domain QA is usually implemented using TF-IDF or BM25 (Robertson and Zaragoza, 2009), which matches keywords efficiently with an inverted index and can be seen as representing the question and context in highdimensional, sparse vectors (with weighting). Conversely, the _dense_ , latent semantic encoding is _complementary_ to sparse representations by design. For example,\n\n[rag \u00a7summary/L1]\nThe provided excerpts detail methodologies and experimental setups for Retrieval-Augmented Generation (RAG) and Dense Passage Retrieval (DPR) in open-domain question answering (QA). Key technical implementations include splitting Wikipedia articles into 100-word chunks to create 21 million documents, using FAISS with Hierarchical Navigable Small World (HNSW) for MIPS indexing, and retrieving top-k documents (k \u2208 {5, 10} for training; 15 for RAG-Token and 50 for RAG-Sequence testing). The RAG framework treats QA as input-output pairs, minimizing negative log-likelihood, and demonstrates that generative models outperform extractive paradigms by leveraging parametric knowledge and non-verbatim clues. Experiments utilize datasets such as Natural Questions (79,168 train), TriviaQA (78,785 train), WebQuestions (3,417 train), CuratedTREC (1,353 train), MS-MARCO (153,726 train), and SearchQA (100K train), with specific preprocessing for TriviaQA (filtering via top 1000 documents) and CuratedTREC (regex-to-text conversion). Evaluation metrics include Q-BLEU-1, exact match, and human assessments of factuality and specificity, with results compared against baselines like T5-11B (11B parameters) and BART. Additional studies reference DPR\u2019s dual-encoder approach, which outperforms BM25 by 9\u201319% in top-20 retrieval accuracy, and other benchmarks like PopQA (1,399 rare entity queries), QASPER (5,049 questions), and QuALITY (approx. 5,000 token contexts), employing metrics such as FactScore, BLEU, ROUGE, and METEOR.\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.1 Open-domain Question Answering**]\n a correct answer being generated, which is not possible with standard extractive approaches, leading \n\n5 \n\n\n\n<!-- page 6 -->\nTable 1: Open-Domain QA Test Scores. For TQA, left column uses the standard test set for OpenDomain QA, right column uses the TQA-Wiki test set. See Appendix D for further details. \n\nTable 2: Generation and classification Test Scores. MS-MARCO SotA is [4], FEVER-3 is [68] and FEVER-2 is [57] *Uses gold context/evidence. Best model without gold access underlined. \n\n|Closed<br>Book|Model<br>T5-11B [52]<br>T5-11B+SSM[52]|NQ<br>34.5\n\nQuestion: Which specific retrieval system, fine-tuned on MS-MARCO, was used in the case study with Open-Domain QA?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1277,
+    "total_duration": 21357180938
+  }
+}

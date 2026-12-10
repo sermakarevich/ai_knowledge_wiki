@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe 2023\u20132024 papers in this corpus report retrieval-related metrics, but there is no information available here about a \"2026 Industry RAG Leaderboard,\" so a direct comparison to its top-performing systems cannot be made.\n\nWhat the 2023\u20132024 sources do report:\n\n- **Survey (Dec 2023):** A summary of metrics applicable to RAG evaluation aspects is provided, including Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L, mapped to dimensions such as Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness. The authors explicitly note that these are \"traditional measures\" and \"do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\"\n\n- **Corrective RAG (Jan 2024):** The retrieval evaluator's accuracy is assessed on the PopQA dataset. A lightweight T5-based retrieval evaluator is shown to significantly outperform ChatGPT (in base, chain-of-thought, and few-shot settings) at determining the overall quality of document retrieval results.\n\n- **Robustness findings (Dec 2023):** Research cited in the survey notes that including irrelevant documents can unexpectedly increase accuracy by over 30%, complicating straightforward accuracy-based comparisons.\n\nBecause no 2026 Industry RAG Leaderboard data, benchmark scores, or system rankings appear in any of the available sources, I cannot provide the specific numerical or qualitative comparison the question requests. If you can supply the leaderboard data, I'd be happy to draw that comparison.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The 2023\u20132024 papers in the corpus report retrieval-related metrics.\",\n    \"There is no information available in the corpus about a '2026 Industry RAG Leaderboard'.\",\n    \"A direct comparison to the top-performing systems of the 2026 Industry RAG Leaderboard cannot be made based on the available sources.\",\n    \"A survey from December 2023 provides a summary of metrics applicable to RAG evaluation aspects.\",\n    \"The metrics listed in the December 2023 survey include Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L.\",\n    \"The December 2023 survey maps these metrics to dimensions such as Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness.\",\n    \"The authors of the December 2023 survey note that the listed metrics are 'traditional measures'.\",\n    \"The authors of the December 2023 survey state that these metrics do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\",\n    \"The Corrective RAG paper from January 2024 assesses the retrieval evaluator's accuracy on the PopQA dataset.\",\n    \"The Corrective RAG paper from January 2024 shows that a lightweight T5-based retrieval evaluator significantly outperforms ChatGPT.\",\n    \"The T5-based retrieval evaluator outperformed ChatGPT in base, chain-of-thought, and few-shot settings at determining the overall quality of document retrieval results.\",\n    \"Research cited in the December 2023 survey notes that including irrelevant documents can unexpectedly increase accuracy by over 30%.\",\n    \"The finding that irrelevant documents can increase accuracy complicates straightforward accuracy-based comparisons.\",\n    \"No 2026 Industry RAG Leaderboard data appears in the available sources.\",\n    \"No benchmark scores for the 2026 Industry RAG Leaderboard appear in the available sources.\",\n    \"No system rankings for the 2026 Industry RAG Leaderboard appear in the available sources.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 497,
+    "prompt_eval_count": 408,
+    "total_duration": 10224045535
+  }
+}

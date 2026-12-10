@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. GraphRAG**\n*   **Methodology:** The paper proposes an **adaptive benchmarking procedure** that uses Large Language Models (LLMs) to generate queries representative of real-world usage [graphrag \u00a72.3]. Specifically, the LLM infers potential users and their use cases to create \"corpus-specific sensemaking queries\" [graphrag \u00a72.3].\n*   **Evaluation Criteria:** It relies on LLMs to evaluate how well the RAG system answers these generated questions, citing prior work that shows LLM evaluations can be competitive with human evaluations [graphrag \u00a72.4].\n\n**2. Ragas**\n*   **Methodology:** Ragas proposes a suite of metrics for automated assessment that evaluates different dimensions of RAG (retrieval relevance, LLM faithfulness, and generation quality) **without relying on ground truth human annotations** [ragas \u00a7Abstract].\n*   **Specific Approach:** It addresses the limitations of standard perplexity or short-extractive question answering by providing a framework for automated assessment that supports faster evaluation cycles [ragas \u00a71 Introduction].\n\n**3. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n*   **Methodology:** This survey comprehensively reviews and categorizes **downstream tasks, datasets, benchmarks, and evaluation methods** applicable to RAG [rag_survey \u00a7I. INTRODUCTION].\n*   **Scope:** It outlines evaluation objectives and metrics across nearly 50 datasets and 26 tasks, aiming to fill the gap in systematic synthesis regarding how to evaluate RAG systems [rag_survey \u00a7I. INTRODUCTION].\n\n**4. Seven Failure Points When Engineering a Retrieval Augmented Generation System**\n*",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG proposes an adaptive benchmarking procedure.\",\n    \"GraphRAG's benchmarking procedure uses Large Language Models (LLMs) to generate queries.\",\n    \"GraphRAG's generated queries are representative of real-world usage.\",\n    \"GraphRAG's LLM infers potential users to create queries.\",\n    \"GraphRAG's LLM infers use cases to create queries.\",\n    \"GraphRAG creates corpus-specific sensemaking queries.\",\n    \"GraphRAG relies on LLMs to evaluate how well the RAG system answers generated questions.\",\n    \"GraphRAG cites prior work showing LLM evaluations can be competitive with human evaluations.\",\n    \"Ragas proposes a suite of metrics for automated assessment.\",\n    \"Ragas evaluates retrieval relevance.\",\n    \"Ragas evaluates LLM faithfulness.\",\n    \"Ragas evaluates generation quality.\",\n    \"Ragas does not rely on ground truth human annotations.\",\n    \"Ragas addresses the limitations of standard perplexity.\",\n    \"Ragas addresses the limitations of short-extractive question answering.\",\n    \"Ragas provides a framework for automated assessment.\",\n    \"Ragas supports faster evaluation cycles.\",\n    \"The RAG Survey reviews downstream tasks applicable to RAG.\",\n    \"The RAG Survey reviews datasets applicable to RAG.\",\n    \"The RAG Survey reviews benchmarks applicable to RAG.\",\n    \"The RAG Survey reviews evaluation methods applicable to RAG.\",\n    \"The RAG Survey outlines evaluation objectives.\",\n    \"The RAG Survey outlines metrics across nearly 50 datasets.\",\n    \"The RAG Survey outlines metrics across 26 tasks.\",\n    \"The RAG Survey aims to fill the gap in systematic synthesis regarding how to evaluate RAG systems.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 384,
+    "prompt_eval_count": 421,
+    "total_duration": 6006418709
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [colbertv2] The intuition of this architecture is to align each query token with the most contextually relevant passage token, quantify these matches, and combine the partial scores across the query. We refer to Khattab and Zaharia (2020) for a more detailed treatment of late interaction. \n\nKL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder. We also employ in-batch negatives per GPU, where a cross-entropy loss is applied to the positive score of each query against all passages corresponding to other queries in the same batch.\n\n[1] [colbertv2] ### **3.1 Modeling** \n\nColBERTv2 adopts the late interaction architecture of ColBERT, depicted in Figure 1. Queries and passages are independently encoded with BERT (Devlin et al., 2019), and the output embeddings encoding each token are projected to a lower dimension. During offline indexing, every passage _d_ in the corpus is encoded into a set of vectors, and these \n\n\n\n<!-- page 4 -->\nvectors are stored. At search time, the query _q_ is encoded into a multi-vector representation, and its similarity to a passage _d_ is computed as the summation of query-side \u201cMaxSim\u201d operations, namely, the largest cosine similarity between each query token embedding and all passage token embeddings: \n\n\n\nwhere _Q_ is an matrix encoding the query with _N_ vectors and _D_ encodes the passage with _M_ vectors. The intuition of this architecture is to align each query token with the most contextually relevant passage token, quantify these matches, and combine the partial scores across the query.\n\n[2] [colbertv2] Our goal is to adopt a simple, uniform supervision scheme that selects challenging negatives and avoids rewarding false positives or penalizing false negatives. To this end, we start with a ColBERT model trained with triples as in Khattab et al. (2021b), using this to index the training passages with ColBERTv2 compression. \n\nFor each training query, we retrieve the top- _k_ passages. We feed each of those query\u2013passage pairs into a cross-encoder reranker.\n\n[3] [colbertv2] These supervision gains challenge the value of fine-grained late interaction, and it is not inherently clear whether the stronger inductive biases of ColBERT-like models permit it to accept similar gains under distillation, especially when using compressed representations. Despite this, we find that with denoised supervision and residual compression, ColBERTv2 achieves the highest quality across all systems. As we discuss in \u00a75.3, it exhibits space footprint competitive with these single-vector models and much lower than vanilla ColBERT. \n\nBesides the official dev set, we evaluated ColBERTv2, SPLADEv2, and RocketQAv2 on the \u201cLocal Eval\u201d test set described by Khattab and Zaharia (2020) for MS MARCO, which consists of 5000 queries disjoint with the training and the official dev sets. These queries are obtained from labeled 50k queries that are provided in the official MS MARCO Passage Ranking task as additional validation data.<sup>4</sup> On this test set, ColBERTv2 obtains 40.8% MRR@10, considerably outperforming the baselines, including RocketQAv2 which makes use of document titles in addition to the passage text unlike the other systems.\n\n[4] [colbertv2] While our contributions have made ColBERT\u2019s late interaction more efficient at storage costs, largescale distillation with hard negatives increases system complexity and accordingly increases training cost, when compared with the straightforward training paradigm of the original ColBERT model. While ColBERTv2 is efficient in terms of latency and storage at inference time, we suspect that under extreme resource constraints, simpler model designs like SPLADEv2 or RocketQAv2 could lend themselves to easier-to-optimize environments. We leave low-level systems optimizations of all systems to future work. Another worthwhile dimension for future exploration of tradeoffs is reranking architectures over various systems with \n\ncross-encoders, which are known to be expensive yet precise due to their highly expressive capacity. \n\n## **Research Limitations** \n\nWhile we evaluate ColBERTv2 on a wide range of tests, all of our benchmarks are in English and, in line with related work, our out-of-domain tests evaluate models that are trained on MS MARCO.\n\nClaims:\n- ColBERTv2 uses KL-Divergence loss.\n- ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\n- The use of KL-Divergence loss for distillation is described in section 3.1 Modeling of the ColBERTv2 paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ColBERTv2 uses KL-Divergence loss.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The use of KL-Divergence loss for distillation is described in section 3.1 Modeling of the ColBERTv2 paper.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 122,
+    "prompt_eval_count": 1083,
+    "total_duration": 1728062333
+  }
+}

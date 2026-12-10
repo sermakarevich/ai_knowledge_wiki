@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\nReference answer: CRAG's self-correction mechanism is described as a lightweight, plug-and-play solution that incurs only modest computational overhead while significantly enhancing performance. In contrast, RAPTOR focuses on recursive abstractive processing for tree-organized retrieval. A key limitation acknowledged by CRAG is that fine-tuning an external retrieval evaluator is inevitable, and eliminating this dependency to equip LLMs with better internal retrieval evaluation capabilities is identified as future work.\nModel's answer: Based on the provided excerpts, I can address part of your question but not all of it.\n\n**Regarding RAPTOR:** The provided excerpts do not mention RAPTOR or its retrieval strategies at all, so I cannot make a comparison between CRAG's computational overhead and RAPTOR's. I cannot answer this portion from the provided documents.\n\n**Regarding CRAG's computational overhead (what is available):** The paper reports that the self-correction mechanism incurs only modest computational overhead. Specifically, Table 6 shows predicted FLOPs per token on GPUs: RAG at 26.5 TFLOPs, CRAG at 27.2 TFLOPs, Self-RAG at 26.5\u2013132.4 TFLOPs, and Self-CRAG at 27.2\u201380.2 TFLOPs. Execution times per instance on PopQA were 0.363 s (RAG), 0.512 s (CRAG), 0.741 s (Self-RAG), and 0.908 s (Self-CRAG). The paper notes that \"the self-correction mechanism incurs only modest computational overhead while significantly enhancing performance, thereby validating its lightweight nature\" [crag \u00a75.8 Computational Overhead Analysis].\n\n**Regarding the limitation of the external evaluator:** CRAG explicitly acknowledges that \"fine-tuning an external retrieval evaluator is inevitable\" and states that \"How to eliminate this external evaluator and equip LLMs with better retrieval evaluation capabilities will be our future work\" [crag \u00a76 Conclusion & Limitation]. This is identified as a key limitation of the current approach.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies CRAG's modest computational overhead and the specific limitation regarding the external evaluator, but it fails to provide the comparison with RAPTOR's retrieval strategies as required by the reference answer, explicitly stating it cannot answer that part.\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 564,
+    "total_duration": 1312275010
+  }
+}

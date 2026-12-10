@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Comparison of RAG (FEVER) vs. GraphRAG on Use of Retrieved Evidence\n\n**RAG for FEVER (Passage A):**\nThe RAG approach to FEVER retrieves evidence from Wikipedia and feeds it as context to a generative model that classifies the claim (supports/refutes/not enough info). A critical design choice is that \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence\" [rag \u00a73.4 Fact Verification]. The model is trained directly with claim-class pairs, mapping labels to single output tokens, and the retrieved documents serve as raw context for the generator. The retriever is initialized from DPR, which was trained with retrieval supervision on other QA datasets, but the FEVER task itself does not provide supervision signals about which documents constitute good evidence [rag \u00a73.4 Fact Verification].\n\n**GraphRAG (Passage B):**\nThe GraphRAG approach uses a far more structured pipeline for context selection. Rather than using raw retrieved documents directly, it: (1) splits source documents into text chunks, (2) prompts an LLM to extract entities and relationships from each chunk, (3) builds communities of related entities, and (4) generates community-level summaries [graphrag \u00a73.1 GraphRAG Workflow]. The \"global answer\" is then produced \"using a final round of query-focused summarization over all community summaries reporting relevance to that query\" [graphrag \u00a72.4 RAG evaluation criteria]. Context relevance is explicitly listed as an evaluation criterion alongside faithfulness and answer relevance [graphrag \u00a72.4 RAG evaluation criteria].\n\n**Key Differences:**\n\n| Aspect | RAG (FEVER) | GraphRAG |\n|--------|-------------|----------|\n| Evidence form | Raw retrieved documents used as direct context | Processed entity/relationship summaries and community summaries |\n| Selection mechanism | Retriever (DPR-based) fetches documents; no supervision on which are relevant | Community-level relevance filtering; query-focused summarization over relevant communities |\n| Supervision on evidence | Explicitly **no** supervision on retrieved evidence [rag \u00a73.4] | Relevance is assessed at the community-summary level as part of the pipeline [graphrag \u00a72.4] |\n| Task framing | Classification (supports/refutes/not enough info) mapped to single tokens [rag \u00a73.4] | Global sensemaking / query-focused summarization [graphrag \u00a72.4] |\n\nIn summary, RAG for FEVER treats retrieved evidence as a flat set of documents passed to a generator with no training signal about evidence quality, whereas GraphRAG transforms retrieved content into a structured hierarchy of entities, relationships, and community summaries, selecting context at the community level based on query relevance before generating an answer.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to FEVER retrieves evidence from Wikipedia.\",\n    \"The RAG approach to FEVER feeds retrieved evidence as context to a generative model.\",\n    \"The generative model in the RAG approach classifies claims into supports, refutes, or not enough info.\",\n    \"The RAG approach for FEVER does not use supervision on retrieved evidence.\",\n    \"The RAG model is trained directly with claim-class pairs.\",\n    \"The RAG model maps labels to single output tokens.\",\n    \"Retrieved documents serve as raw context for the generator in the RAG approach.\",\n    \"The retriever in the RAG approach is initialized from DPR.\",\n    \"DPR was trained with retrieval supervision on other QA datasets.\",\n    \"The FEVER task does not provide supervision signals about which documents constitute good evidence.\",\n    \"The GraphRAG approach uses a structured pipeline for context selection.\",\n    \"GraphRAG splits source documents into text chunks.\",\n    \"GraphRAG prompts an LLM to extract entities and relationships from each chunk.\",\n    \"GraphRAG builds communities of related entities.\",\n    \"GraphRAG generates community-level summaries.\",\n    \"The GraphRAG global answer is produced using query-focused summarization over all community summaries.\",\n    \"The query-focused summarization in GraphRAG reports relevance to the query.\",\n    \"Context relevance is an evaluation criterion for GraphRAG.\",\n    \"Faithfulness is an evaluation criterion for GraphRAG.\",\n    \"Answer relevance is an evaluation criterion for GraphRAG.\",\n    \"RAG for FEVER uses raw retrieved documents as direct context.\",\n    \"GraphRAG uses processed entity and relationship summaries as context.\",\n    \"GraphRAG uses community summaries as context.\",\n    \"The RAG for FEVER selection mechanism uses a DPR-based retriever to fetch documents.\",\n    \"The RAG for FEVER selection mechanism has no supervision on which documents are relevant.\",\n    \"GraphRAG uses community-level relevance filtering for selection.\",\n    \"GraphRAG uses query-focused summarization over relevant communities for selection.\",\n    \"RAG for FEVER explicitly has no supervision on retrieved evidence.\",\n    \"GraphRAG assesses relevance at the community-summary level as part of the pipeline.\",\n    \"RAG for FEVER frames the task as classification.\",\n    \"RAG for FEVER maps classification labels to single tokens.\",\n    \"GraphRAG frames the task as global sensemaking.\",\n    \"GraphRAG frames the task as query-focused summarization.\",\n    \"RAG for FEVER treats retrieved evidence as a flat set of documents.\",\n    \"RAG for FEVER passes documents to a generator with no training signal about evidence quality.\",\n    \"GraphRAG transforms retrieved content into a structured hierarchy.\",\n    \"The GraphRAG hierarchy includes entities, relationships, and community summaries.\",\n    \"GraphRAG selects context at the community level based on query relevance.\",\n    \"GraphRAG generates an answer after selecting context.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 653,
+    "prompt_eval_count": 613,
+    "total_duration": 5166227698
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the paper **CRAG** (Corrective Retrieval Augmented Generation) proposes specific methods to improve the retrieval step itself.\n\nThe excerpts state that CRAG designs \"corrective strategies to improve the robustness of generation\" by addressing scenarios where \"the retriever returns inaccurate results\" [crag \u00a71 Introduction]. Specifically, it introduces a \"lightweight retrieval evaluator\" to estimate the relevance score of retrieved documents and triggers actions such as refining documents into \"more precise knowledge strips\" (involving knowledge decomposition, filter, and recomposition) or discarding them and resorting to web searches [crag \u00a74.1 Overview of Model Inference]. The paper explicitly contrasts its approach with others by stating it \"particularly studies the scenarios where the retriever returns inaccurate results\" and makes \"the first attempt to explore and design corrective strategies for RAG to improve its robustness of generation\" [crag \u00a72 Related Work].\n\nIn contrast, **GraphRAG** focuses on a different aspect of the retrieval/indexing pipeline by using a knowledge graph and community summaries to handle \"global sensemaking\" questions, which it argues are \"inherently a query-focused summarization (QFS) task, rather than an explicit retrieval task\" [graphrag \u00a7Abstract]. While it builds a graph index, its primary contribution is described as a method for \"query-focused summarization\" and \"global sensemaking\" rather than correcting the retrieval of specific relevant documents for fact-based questions [graphrag \u00a7Abstract].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper CRAG proposes methods to improve the retrieval step.\",\n    \"CRAG designs corrective strategies to improve the robustness of generation.\",\n    \"CRAG addresses scenarios where the retriever returns inaccurate results.\",\n    \"CRAG introduces a lightweight retrieval evaluator.\",\n    \"The lightweight retrieval evaluator estimates the relevance score of retrieved documents.\",\n    \"CRAG triggers actions based on the relevance score.\",\n    \"One action involves refining documents into more precise knowledge strips.\",\n    \"Refining documents involves knowledge decomposition.\",\n    \"Refining documents involves filtering.\",\n    \"Refining documents involves recomposition.\",\n    \"Another action involves discarding retrieved documents.\",\n    \"Another action involves resorting to web searches.\",\n    \"CRAG explicitly contrasts its approach with other methods.\",\n    \"CRAG studies scenarios where the retriever returns inaccurate results.\",\n    \"CRAG makes the first attempt to explore corrective strategies for RAG.\",\n    \"CRAG aims to improve the robustness of generation through corrective strategies.\",\n    \"GraphRAG focuses on a different aspect of the retrieval/indexing pipeline.\",\n    \"GraphRAG uses a knowledge graph.\",\n    \"GraphRAG uses community summaries.\",\n    \"GraphRAG handles global sensemaking questions.\",\n    \"GraphRAG argues global sensemaking questions are inherently a query-focused summarization task.\",\n    \"GraphRAG argues global sensemaking questions are not an explicit retrieval task.\",\n    \"GraphRAG builds a graph index.\",\n    \"GraphRAG's primary contribution is a method for query-focused summarization.\",\n    \"GraphRAG's primary contribution is a method for global sensemaking.\",\n    \"GraphRAG does not primarily focus on correcting the retrieval of specific relevant documents for fact-based questions.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 384,
+    "prompt_eval_count": 348,
+    "total_duration": 36769233390
+  }
+}

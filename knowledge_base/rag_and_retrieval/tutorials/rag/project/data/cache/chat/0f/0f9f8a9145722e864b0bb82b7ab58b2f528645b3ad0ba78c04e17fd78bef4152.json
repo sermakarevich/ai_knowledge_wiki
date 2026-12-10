@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **2 Background**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **2 Background**\n relevant texts, before applying the reader to extract the answer (Chen et al., 2017).<sup>4</sup> Formally speaking, a retriever _R_ : ( _q, C_ ) _\u2192CF_ is a function that takes as input a question _q_ and a corpus _C_ and returns a much smaller _filter set_ of texts _CF \u2282C_ , where _|CF |_ = _k \u226a|C|_ . For a fixed _k_ , a _retriever_ can be evaluated in isolation on _top-k retrieval accuracy_ , which is the fraction of questions for which _CF_ contains a span that answers the question. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper proposes a dense retrieval method that outperforms traditional sparse models like BM25 for open-domain question answering. This section formally defines the retriever component within the two-stage QA pipeline, specifying its function of selecting a small set of relevant passages from a large corpus for subsequent answer extraction.",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 437,
+    "total_duration": 1759830511
+  }
+}

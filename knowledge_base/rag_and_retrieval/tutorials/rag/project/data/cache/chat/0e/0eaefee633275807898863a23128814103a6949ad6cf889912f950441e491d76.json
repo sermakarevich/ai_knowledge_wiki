@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [colbertv2] KL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder.\n\n[1] [colbertv2] KL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture.\n\n[2] [colbertv2] 3 Efficiency** \n\nColBERTv2\u2019s residual compression approach significantly reduces index sizes compared to vanilla ColBERT.\n\n[3] [colbertv2] While ColBERT outperforms single-vector systems like RepBERT, ANCE, and even TAS-B, improvements in supervision such as distillation from cross-encoders enable systems like SPLADEv2, \n\n|Method|Officia<br>MRR@10|il Dev (7<br> R@50|i  k)<br> R@1k|Local<br> MRR@10|Eval (5<br>\n\n[4] [colbertv2] We have observed consistent gains for ColBERTv2 against existing state-of-the-art systems across many diverse settings.\n\nClaims:\n- ColBERTv2 uses the KL-Divergence loss.\n- The KL-Divergence loss is used to distill the cross-encoder's scores.\n- The scores are distilled into the ColBERT architecture.\n- This information is cited in the section 'KL-Divergence loss' of the ColBERTv2 paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ColBERTv2 uses the KL-Divergence loss.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The KL-Divergence loss is used to distill the cross-encoder's scores.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The scores are distilled into the ColBERT architecture.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This information is cited in the section 'KL-Divergence loss' of the ColBERTv2 paper.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 147,
+    "prompt_eval_count": 377,
+    "total_duration": 1644457715
+  }
+}

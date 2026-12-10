@@ -1,0 +1,27 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "In the CRAG paper, what upper and lower confidence thresholds were used on the PopQA dataset to trigger the retrieval evaluator's three actions?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "In the CRAG (Corrective Retrieval Augmented Generation) paper, the retrieval evaluator uses a confidence score to determine the quality of the retrieved documents. For the **PopQA** dataset (and generally in their experiments), the following thresholds were used to trigger the three actions:\n\n1.  **Corrective Action (Retrieve)**: Triggered when the confidence score is **below the lower threshold**.\n2.  **Corrective Action (Correct)**: Triggered when the confidence score is **between the lower and upper thresholds**.\n3.  **Corrective Action (Correct)**: *Wait, let's clarify the three actions.*\n\nActually, the CRAG paper defines **three** corrective actions based on the confidence score:\n1.  **Correct**: If the confidence is **high** (above the upper threshold), the retrieved documents are considered reliable and are used directly.\n2.  **Correct**: If the confidence is **medium** (between the lower and upper thresholds), the system performs a **web search** to retrieve additional, potentially more accurate information.\n3.  **Correct**: If the confidence is **low** (below the lower threshold), the system **discards** the retrieved documents and relies solely on the LLM's",
+  "usage": {
+    "eval_count": 256,
+    "prompt_eval_count": 40,
+    "total_duration": 4254915095
+  }
+}

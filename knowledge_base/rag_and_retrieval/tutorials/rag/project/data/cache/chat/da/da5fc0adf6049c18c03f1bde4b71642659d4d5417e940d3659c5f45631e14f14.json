@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: The two papers differ fundamentally in their approach to BEIR benchmark evaluation:\n\n**RAPTOR:** The RAPTOR paper does not include any evaluation on the BEIR benchmark. Its retrieval performance assessments are conducted on the **QuALITY**, **QASPER**, and **NarrativeQA** datasets, with comparisons made against retrieval methods such as SBERT, BM25, and DPR, as well as state-of-the-art systems like CoLT5 XL and LongT5 XL. No BEIR results are reported.\n\n**ColBERTv2:** In contrast, the ColBERTv2 paper dedicates a specific section (Section 5.2) to evaluating out-of-domain retrieval quality on the BEIR benchmark. Key aspects of this evaluation include:\n\n- **Comparisons:** ColBERTv2 is benchmarked against a broad set of systems, both with and without distillation from cross-encoders (e.g., ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2).\n- **Task categorization:** Results are split into \"Search\" tasks (natural queries and questions) and \"Semantic relatedness\" tasks (e.g., citation relatedness, claim verification).\n- **Metric:** Performance is reported using the official **nDCG@10** metric.\n- **Key findings:** ColBERTv2 achieves the best pooled BEIR score (63.4) among the compared systems, outperforming even distillation-based models like TAS-B on most datasets.\n- **Data sourcing:** Some results are tested directly by the authors, while others are copied from prior publications (Thakur et al., 2021; Xin et al., 2021; Formal et al., 2021a).\n\nIn summary, the primary difference is that RAPTOR does not evaluate on BEIR at all, relying instead on other multi-hop and long-document QA benchmarks, whereas ColBERTv2 provides a comprehensive, multi-dataset BEIR evaluation with detailed comparisons across a wide range of retrieval architectures.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that ColBERTv2 reports BEIR metrics and RAPTOR does not, but it fails to mention the specific qualitative analysis of the Cinderella story used by RAPTOR to illustrate its retrieval benefits, which is a key part of the reference answer's contrast.\"\n}",
+  "usage": {
+    "eval_count": 75,
+    "prompt_eval_count": 658,
+    "total_duration": 1422476423
+  }
+}

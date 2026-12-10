@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided corpus, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n1.  **RAPTOR** (Sarthi, P., Abdullah, S., Tuli, A., Khanna, S., Goldie, A., & Manning, C. D. (2024). *Raptor: Recursive abstractive processing for tree-organized retrieval.*)\n    *   **Relevance:** Addresses recursive retrieval structures and global summarization through tree-organized retrieval and recursive abstractive processing.\n\n2.  **MultiHop-RAG** (Tang, Y. and Yang, Y. (2024). *MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries.*)\n    *   **Relevance:** Specifically benchmarks RAG systems for multi-hop queries.\n\n3.  **CAIRE-COVID** (Su, D., Xu, Y., Yu, T., Siddique, F. B., Barezi, E. J., & Fung, P. (2020). *Caire-covid: A question answering and query-focused multi-document summarization system for covid-19 scholarly information management.*)\n    *   **Relevance:** Addresses multi-document summarization and question answering.\n\n4.  **HotpotQA** (Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W. W., Salakhutdinov, R., & Manning, C. D. (2018). *HotpotQA: A dataset for diverse, explainable multi-hop question answering.*)\n    *   **Relevance:** A foundational dataset for multi-hop question answering.\n\n5.  **MuSiQue** (Trivedi, H., Balasubramanian, N., Khot, T., & Sabharwal, A. (2022). *Musique: Multihop questions via single-hop question composition.*)\n    *   **Relevance:** A dataset designed for comprehensive evaluation of multi-hop reasoning steps.\n\n6.  **Knowledge Graph Prompting for Multi-Document Question Answering** (Wang, Y., Lipka, N., Rossi, R. A., Siu, A., Zhang, R., & Derr, T. (2023b). *Knowledge graph prompting for multi-document question answering.*)\n    *   **Relevance:** Addresses multi-document question answering using knowledge graphs.\n\n7.  **IRCoT** (Trivedi, H., Balasubramanian, N., Khot, T., & Sabharwal, A. (2022). *Interleaving retrieval with chain-of-thought reasoning for knowledge-intensive multi-step questions.*)\n    *   **Relevance:** Described in the text as using chain-of-thought to guide the retrieval process, fitting the recursive retrieval and multi-step reasoning category.\n\n8.  **KGP** (Referenced as [91] in the `rag_survey` text)\n    *   **Relevance:** Described as a method of building an index between multiple documents using Knowledge Graphs to address knowledge retrieval and reasoning problems in a multi-document environment.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR addresses recursive retrieval structures.\",\n    \"RAPTOR addresses global summarization.\",\n    \"RAPTOR uses tree-organized retrieval.\",\n    \"RAPTOR uses recursive abstractive processing.\",\n    \"RAPTOR was authored by Sarthi, P., Abdullah, S., Tuli, A., Khanna, S., Goldie, A., and Manning, C. D.\",\n    \"RAPTOR was published in 2024.\",\n    \"MultiHop-RAG benchmarks RAG systems for multi-hop queries.\",\n    \"MultiHop-RAG was authored by Tang, Y. and Yang, Y.\",\n    \"MultiHop-RAG was published in 2024.\",\n    \"CAIRE-COVID addresses multi-document summarization.\",\n    \"CAIRE-COVID addresses question answering.\",\n    \"CAIRE-COVID is a system for COVID-19 scholarly information management.\",\n    \"CAIRE-COVID was authored by Su, D., Xu, Y., Yu, T., Siddique, F. B., Barezi, E. J., and Fung, P.\",\n    \"CAIRE-COVID was published in 2020.\",\n    \"HotpotQA is a dataset for multi-hop question answering.\",\n    \"HotpotQA is described as a foundational dataset for multi-hop question answering.\",\n    \"HotpotQA was authored by Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W. W., Salakhutdinov, R., and Manning, C. D.\",\n    \"HotpotQA was published in 2018.\",\n    \"MuSiQue is a dataset for multi-hop reasoning.\",\n    \"MuSiQue is designed for comprehensive evaluation of multi-hop reasoning steps.\",\n    \"MuSiQue was authored by Trivedi, H., Balasubramanian, N., Khot, T., and Sabharwal, A.\",\n    \"MuSiQue was published in 2022.\",\n    \"Knowledge Graph Prompting for Multi-Document Question Answering addresses multi-document question answering.\",\n    \"Knowledge Graph Prompting for Multi-Document Question Answering uses knowledge graphs.\",\n    \"Knowledge Graph Prompting for Multi-Document Question Answering was authored by Wang, Y., Lipka, N., Rossi, R. A., Siu, A., Zhang, R., and Derr, T.\",\n    \"Knowledge Graph Prompting for Multi-Document Question Answering was published in 2023.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT fits the recursive retrieval and multi-step reasoning category.\",\n    \"IRCoT was authored by Trivedi, H., Balasubramanian, N., Khot, T., and Sabharwal, A.\",\n    \"IRCoT was published in 2022.\",\n    \"KGP is referenced as [91] in the rag_survey text.\",\n    \"KGP builds an index between multiple documents using Knowledge Graphs.\",\n    \"KGP addresses knowledge retrieval and reasoning problems in a multi-document environment.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 685,
+    "prompt_eval_count": 720,
+    "total_duration": 10257120985
+  }
+}

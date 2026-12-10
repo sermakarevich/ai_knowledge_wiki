@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Papers Proposing Structural or Iterative Alternatives to Flat Top-k Chunk Retrieval\n\n### Hierarchical / Tree-Organized Retrieval\n\n- **RAPTOR** (the raptor paper itself) proposes recursive abstractive processing that builds a tree of cluster summaries over text chunks, enabling retrieval at multiple levels of abstraction rather than a single flat chunk list [raptor \u00a72 Related Work].\n- **Hierarchical index structure** described in the survey: files are arranged in parent\u2013child relationships with data summaries stored at each node, aiding swift traversal and chunk selection [rag_survey \u00a7B. Indexing Optimization, 3) Structural Index].\n- **Dense Hierarchical Retrieval (DHR)** and **Hybrid Hierarchical Retrieval (HHR)** (Liu et al., 2021; Arivazhagan et al., 2023) combine document-level and passage-level retrievals, integrating sparse and dense methods [raptor \u00a72 Related Work].\n- **LlamaIndex** (Liu, 2022) summarizes adjacent text chunks while retaining intermediate nodes, storing varying levels of detail [raptor \u00a72 Related Work].\n- **Wu et al. (2021)** employ recursive-abstractive summarization, decomposing text into smaller chunks that are later integrated into summaries of larger sections [raptor \u00a72 Related Work].\n- **Small2Big** [90] uses sentences as the retrieval unit and supplies preceding/following sentences as broader context to the LLM [rag_survey \u00a7B. Indexing Optimization, 1) Chunking Strategy].\n\n### Knowledge-Graph-Based Retrieval\n\n- **KGP** [91] builds a multi-document index using a KG whose nodes represent paragraphs/structures (pages, tables) and edges encode semantic/lexical similarity or structural relationships, addressing retrieval and reasoning in multi-document settings [rag_survey \u00a7B. Indexing Optimization, 3) Structural Index].\n- **G-Retriever** [84] integrates Graph Neural Networks, LLMs, and RAG, using soft prompting and the Prize-Collecting Steiner Tree (PCST) optimization for targeted graph retrieval [rag_survey \u00a7A. Retrieval Source, Structured data].\n- The survey also discusses a general **Knowledge Graph index** approach that delineates connections between concepts and entities, reducing hallucination and transforming retrieval into LLM-comprehensible instructions [rag_survey \u00a7B. Indexing Optimization, 3) Structural Index].\n\n### Self-Reflective / Iterative Loops\n\n- **Selfmem** [17] iteratively creates an unbounded memory pool with a retrieval-enhanced generator, using a memory selector to choose outputs that serve as dual problems to the original question, thereby self-enhancing the generative model [rag_survey \u00a7A. Retrieval Source, LLMs-Generated Content].\n- **GenRead** [13] replaces the external retriever entirely with an LLM generator, finding that LLM-generated contexts often contain more accurate answers due to alignment with causal language-modeling pre-training [rag_survey \u00a7A. Retrieval Source, LLMs-Generated Content].\n- **SKR** [58] classifies incoming questions as known or unknown and applies retrieval enhancement selectively, creating a conditional/iterative retrieval loop [rag_survey \u00a7A. Retrieval Source, LLMs-Generated Content].\n\nThese works collectively move beyond a single flat top-k chunk lookup toward multi-level, graph-structured, or self-iterative retrieval paradigms.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes recursive abstractive processing.\",\n    \"RAPTOR builds a tree of cluster summaries over text chunks.\",\n    \"RAPTOR enables retrieval at multiple levels of abstraction.\",\n    \"RAPTOR does not use a single flat chunk list for retrieval.\",\n    \"A hierarchical index structure arranges files in parent\u2013child relationships.\",\n    \"Hierarchical index structures store data summaries at each node.\",\n    \"Hierarchical index structures aid swift traversal and chunk selection.\",\n    \"Dense Hierarchical Retrieval (DHR) combines document-level and passage-level retrievals.\",\n    \"Hybrid Hierarchical Retrieval (HHR) combines document-level and passage-level retrievals.\",\n    \"DHR and HHR integrate sparse and dense methods.\",\n    \"Liu et al. (2021) proposed Dense Hierarchical Retrieval (DHR).\",\n    \"Arivazhagan et al. (2023) proposed Hybrid Hierarchical Retrieval (HHR).\",\n    \"LlamaIndex summarizes adjacent text chunks.\",\n    \"LlamaIndex retains intermediate nodes.\",\n    \"LlamaIndex stores varying levels of detail.\",\n    \"LlamaIndex was proposed by Liu in 2022.\",\n    \"Wu et al. (2021) employ recursive-abstractive summarization.\",\n    \"Wu et al. (2021) decompose text into smaller chunks.\",\n    \"Wu et al. (2021) integrate smaller chunks into summaries of larger sections.\",\n    \"Small2Big uses sentences as the retrieval unit.\",\n    \"Small2Big supplies preceding sentences as broader context to the LLM.\",\n    \"Small2Big supplies following sentences as broader context to the LLM.\",\n    \"KGP builds a multi-document index using a Knowledge Graph.\",\n    \"In KGP, KG nodes represent paragraphs or structures such as pages and tables.\",\n    \"In KGP, KG edges encode semantic or lexical similarity.\",\n    \"In KGP, KG edges encode structural relationships.\",\n    \"KGP addresses retrieval in multi-document settings.\",\n    \"KGP addresses reasoning in multi-document settings.\",\n    \"G-Retriever integrates Graph Neural Networks.\",\n    \"G-Retriever integrates LLMs.\",\n    \"G-Retriever integrates RAG.\",\n    \"G-Retriever uses soft prompting.\",\n    \"G-Retriever uses the Prize-Collecting Steiner Tree (PCST) optimization.\",\n    \"G-Retriever uses PCST optimization for targeted graph retrieval.\",\n    \"A general Knowledge Graph index approach delineates connections between concepts and entities.\",\n    \"A general Knowledge Graph index approach reduces hallucination.\",\n    \"A general Knowledge Graph index approach transforms retrieval into LLM-comprehensible instructions.\",\n    \"Selfmem iteratively creates an unbounded memory pool.\",\n    \"Selfmem uses a retrieval-enhanced generator.\",\n    \"Selfmem uses a memory selector to choose outputs.\",\n    \"Selfmem uses selected outputs as dual problems to the original question.\",\n    \"Selfmem self-enhances the generative model.\",\n    \"GenRead replaces the external retriever entirely with an LLM generator.\",\n    \"GenRead finds that LLM-generated contexts often contain more accurate answers.\",\n    \"GenRead attributes accurate answers to alignment with causal language-modeling pre-training.\",\n    \"SKR classifies incoming questions as known or unknown.\",\n    \"SKR applies retrieval enhancement selectively.\",\n    \"SKR creates a conditional retrieval loop.\",\n    \"SKR creates an iterative retrieval loop.\",\n    \"The listed works move beyond a single flat top-k chunk lookup.\",\n    \"The listed works utilize multi-level retrieval paradigms.\",\n    \"The listed works utilize graph-structured retrieval paradigms.\",\n    \"The listed works utilize self-iterative retrieval paradigms.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 833,
+    "prompt_eval_count": 776,
+    "total_duration": 6867966523
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [crag]  RAG, CRAG, Self-CRAG, and Self-RAG about FLOPs per token on GPUs and executing time per instance. The upper bound of Self-CRAG is lower because only three passages are provided as input (correct, incorrect and ambiguous content). All the data in the table only represents a rough estimate of the generation phase, the retrieval and data-processing stages are not included. \n\nanism, rather than solely from the supplementary information obtained through web searches. To further demonstrate the effectiveness of the proposed self-correction mechanism, both RAG and Self-RAG were consistently supplemented with web search knowledge to ensure they had access to the same scope of the retrieved knowledge. The results in Table 5 show that consistently supplementing RAG or Self-RAG with web search knowledge can improve\n\n[1] [crag] AG on the PopQA dataset. It can be seen that the generation performance of Self-RAG and Self-CRAG dropped as the retrieval performance dropped, indicating that the generator relied heavily on the quality of the retriever. Furthermore, as the retrieval performance dropped, the generation performance of Self-CRAG dropped more slightly than that of Self-RAG. These results imply the superiority of Self-CRAG over Self-RAG on enhancing the robustness to retrieval performance. \n\n### **5.7 Consistent Supplementation of Web Search Knowledge** \n\nThis paper highlights the necessity of enhancing the retrieved context by incorporating additional information when the initial retrieval results are irrelevant and unreliable. Meanwhile, it is also crucial to confirm that the primary improvements in our method stem from the self-correction mech- \n\n\n\n<!-- page\n\n[2] [crag] Corrective Retrieval Augmented Generation (CRAG), proposed by Shi-Qi Yan, Jia-Chen Gu, Yun Zhu, and Zhen-Hua Ling from USTC, UCLA, and Google DeepMind, is a plug-and-play framework designed to improve the robustness of RAG systems by self-correcting retrieval results. CRAG employs a lightweight 0.77B T5-based retrieval evaluator to assess document relevance, triggering one of three actions\u2014Correct, Incorrect, or Ambiguous\u2014based on confidence thresholds. For \"Correct\" or \"Ambiguous\" cases, a decompose-then-recompose algorithm refines documents into relevant knowledge strips; for \"Incorrect\" or \"Ambiguous\" cases, it utilizes large-scale web searches (via Google Search API, preferring Wikipedia) to augment knowledge, with queries rewritten by ChatGPT. Experiments on four datasets, including PopQA, demonstrate that CRAG significantly outperforms baselines, achieving 84.3% accuracy on PopQA compared to 58.0% for ChatGPT, and ablation studies confirm that each component, including the Ambiguous action and knowledge refinement, contributes to improved performance across short- and long-form generation tasks.\n\n[3] [crag]  token on GPUs. Due to the adaptive nature of Self-RAG, which varies its generation strategies based on input, the computational overhead cannot be precisely determined. Therefore, we present an estimated range instead. Additionally, we conducted the experiments on PopQA to assess the average execution time per instance in practice, as detailed in Table 6. The findings indicate that the self-correction mechanism incurs only modest computational overhead \n\nwhile significantly enhancing performance, thereby validating its lightweight nature. \n\n## **6 Conclusion & Limitation** \n\nThis paper studies the problem where RAG-based approaches are challenged if retrieval goes wrong, thereby exposing inaccurate and misleading knowledge to generative LMs. Corrective Retrieval Augmented Generation is proposed to improve the robustness of generation. Essentially, a lightweight retrieval evaluator is to estimate and\n\n[4] [crag] .8|\n|Self-CRAG<br>49.0<br>61.8|\n|Self-RAG<br>29.0<br>54.9|\n|Self-RAG w. web<br>24.9<br>57.9|\n\n\n\nTable 5: Comparison results between CRAG, SelfCRAG and RAG, Self-RAG with the same input in terms of accuracy. \n\nretrieval performance. A part of accurate retrieval results were deliberately removed at random to imitate a low-quality retriever and evaluate how the performance changed. Figure 3 demonstrated the performance change of Self-RAG and SelfCRAG on the PopQA dataset. It can be seen that the generation performance of Self-RAG and Self-CRAG dropped as the retrieval performance dropped, indicating\n\nClaims:\n- The provided documents do not contain an answer to the question.\n- The provided excerpts discuss the computational overhead of CRAG.\n- The excerpts note that CRAG's computational overhead is modest.\n- The excerpts note that CRAG's computational overhead is lightweight.\n- The excerpts mention CRAG's reliance on a retrieval evaluator.\n- The retrieval evaluator is described as lightweight.\n- The retrieval evaluator is described as 0.77B T5-based.\n- The excerpts do not mention RAPTOR.\n- The excerpts do not mention RAPTOR's retrieval strategies.\n- The excerpts do not explicitly list a specific limitation regarding the external evaluator.\n- A comparison with RAPTOR cannot be derived from the text.\n- The specific limitation requested cannot be derived from the text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain an answer to the question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts discuss the computational overhead of CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts note that CRAG's computational overhead is modest.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts note that CRAG's computational overhead is lightweight.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts mention CRAG's reliance on a retrieval evaluator.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The retrieval evaluator is described as lightweight.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The retrieval evaluator is described as 0.77B T5-based.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not mention RAPTOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not mention RAPTOR's retrieval strategies.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not explicitly list a specific limitation regarding the external evaluator.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A comparison with RAPTOR cannot be derived from the text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific limitation requested cannot be derived from the text.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 368,
+    "prompt_eval_count": 1146,
+    "total_duration": 23686394866
+  }
+}

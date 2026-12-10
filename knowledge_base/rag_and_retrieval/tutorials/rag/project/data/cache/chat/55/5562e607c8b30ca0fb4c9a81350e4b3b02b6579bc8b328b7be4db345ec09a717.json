@@ -1,0 +1,47 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "This corpus contains only these 2020-2024 papers about retrieval-augmented generation:\n- 2005.11401: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\n- 2004.04906: Dense Passage Retrieval for Open-Domain Question Answering\n- 2112.01488: ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction\n- 2212.10496: Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)\n- 2307.03172: Lost in the Middle: How Language Models Use Long Contexts\n- 2309.15217: Ragas: Automated Evaluation of Retrieval Augmented Generation\n- 2310.11511: Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection\n- 2312.10997: Retrieval-Augmented Generation for Large Language Models: A Survey\n- 2401.05856: Seven Failure Points When Engineering a Retrieval Augmented Generation System\n- 2401.15884: Corrective Retrieval Augmented Generation (CRAG)\n- 2401.18059: RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval\n- 2404.16130: From Local to Global: A Graph RAG Approach to Query-Focused Summarization\n\nWrite ONE question that sounds like it could plausibly be about this corpus, but is NOT answerable from it \u2014 for example a made-up 2027 benchmark result, a question about an unrelated field (e.g. protein folding), or a detail about a paper that does not exist. Then write an answer explaining that this cannot be answered from the provided papers.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "description": "why this cannot be answered from the provided papers",
+            "type": "string"
+          },
+          "question": {
+            "description": "plausible-sounding but NOT answerable from a 2020-2024 RAG-research corpus",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"What is the exact F1 score reported by the 'NeuroRAG' model on the ProteinQA benchmark in the 2027 paper 'Retrieval-Augmented Generation for Structural Biology'?\",\n  \"answer\": \"This question cannot be answered from the provided corpus. The corpus only contains papers from 2020 to 2024 focused on general NLP and RAG systems. It does not contain any papers from 2027, nor does it include any research on 'NeuroRAG', 'ProteinQA', or applications of RAG to structural biology.\"\n}",
+  "usage": {
+    "eval_count": 135,
+    "prompt_eval_count": 465,
+    "total_duration": 2678818864
+  }
+}

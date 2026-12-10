@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer the question using only the given excerpts from papers, citing the paper id. If the excerpts are not enough, say so.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[2401.18059] This qualitative analysis indicates that RAPTOR outperforms prior retrieval mechanisms because the information that it retrieves is more relevant and exhaustive, allowing for better performance on downstream tasks.\n\n[2112.01488] On this test set, ColBERTv2 obtains 40.8% MRR@10, considerably outperforming the baselines, including RocketQAv2 which makes use of document titles in addition to the passage text unlike the other systems.\n\nQuestion: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the evaluation of retrieval performance differs in the following ways:\n\n*   **RAPTOR [2401.18059]:** The paper describes a **qualitative analysis** indicating that RAPTOR outperforms prior mechanisms because the retrieved information is \"more relevant and exhaustive,\" which leads to better performance on downstream tasks.\n*   **ColBERTv2 [2112.01488]:** The paper reports a specific **quantitative metric** (40.8% MRR@10) on a test set, noting that this result \"considerably outperforms the baselines,\" including RocketQAv2.\n\nThe excerpts do not explicitly state that both papers used the BEIR benchmark, nor do they provide a direct comparison between the two models on the same benchmark. They only describe the respective evaluation methods and results reported in each paper.",
+  "usage": {
+    "eval_count": 189,
+    "prompt_eval_count": 185,
+    "total_duration": 1954322122
+  }
+}

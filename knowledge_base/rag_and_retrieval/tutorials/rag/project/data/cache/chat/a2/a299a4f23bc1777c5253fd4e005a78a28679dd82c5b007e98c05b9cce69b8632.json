@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents. None of the excerpts mention \"Perplexity AI\" or describe any proprietary algorithms or internal data pipelines associated with that commercial product. The provided papers discuss open-source or research methods such as CRAG's retrieval evaluator (T5-large) [crag \u00a74.2], Dense Passage Retrieval with BERT encoders [dpr \u00a71], ColBERTv2's late-interaction scoring [colbertv2 \u00a75], and general RAG engineering practices [seven_failure_points \u00a76.2\u20136.3], but none of them reference Perplexity AI or its internal systems.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not mention Perplexity AI.\",\n    \"The provided documents do not describe proprietary algorithms associated with Perplexity AI.\",\n    \"The provided documents do not describe internal data pipelines associated with Perplexity AI.\",\n    \"The provided papers discuss CRAG's retrieval evaluator.\",\n    \"CRAG's retrieval evaluator uses T5-large.\",\n    \"The provided papers discuss Dense Passage Retrieval.\",\n    \"Dense Passage Retrieval uses BERT encoders.\",\n    \"The provided papers discuss ColBERTv2's late-interaction scoring.\",\n    \"The provided papers discuss general RAG engineering practices.\",\n    \"None of the provided papers reference Perplexity AI.\",\n    \"None of the provided papers reference Perplexity AI's internal systems.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 177,
+    "prompt_eval_count": 167,
+    "total_duration": 1866175600
+  }
+}

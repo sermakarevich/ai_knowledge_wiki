@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the paper **[crag]** discusses methods that focus on the retrieval step or the reliability of the retrieved context, rather than just the final generation:\n\n1.  **SelfRAG (Asai et al., 2024)**: This approach is described as being \"proposed to selectively retrieve knowledge and introduce a critic model to decide whether to retrieve.\" This focuses on the decision-making process of the retrieval step itself [crag \u00a7Advanced RAG].\n2.  **Yoran et al. (2024)**: This work \"designed an NLI model to identify the irrelevant context and improve robustness,\" which involves evaluating and filtering the retrieved context [crag \u00a7Advanced RAG].\n3.  **SAIL (Luo et al., 2023)**: This method is \"tuned on instructions to insert retrieved documents before instructions,\" focusing on how the retrieval output is integrated [crag \u00a7Advanced RAG].\n4.  **Toolformer (Schick et al., 2023)**: This model is \"pre-trained for calling APIs such as Wikipedia,\" which is a method for executing the retrieval action [crag \u00a7Advanced RAG].\n5.  **Jiang et al. (2023)**: This work focuses on \"decid[ing] when and what to retrieve in long-form generation,\" which is a strategy for the retrieval step [crag \u00a7Advanced RAG].\n\nThe paper **[raptor]** mentions that \"Retrieval methods have transitioned from traditional term-based techniques like TF-IDF,\" implying improvements to the retrieval component, but does not name a specific new method proposed in that excerpt [raptor \u00a7Retrieval Methods].\n\nThe **[crag]** paper itself proposes \"corrective strategies for RAG to improve its robustness of generation",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [crag] discusses methods that focus on the retrieval step.\",\n    \"The paper [crag] discusses methods that focus on the reliability of the retrieved context.\",\n    \"The paper [crag] discusses methods that focus on aspects other than just the final generation.\",\n    \"SelfRAG was proposed by Asai et al. in 2024.\",\n    \"SelfRAG is described as being proposed to selectively retrieve knowledge.\",\n    \"SelfRAG introduces a critic model to decide whether to retrieve.\",\n    \"SelfRAG focuses on the decision-making process of the retrieval step.\",\n    \"SelfRAG is discussed in section 'Advanced RAG' of the paper [crag].\",\n    \"Yoran et al. published a work in 2024.\",\n    \"Yoran et al. designed an NLI model to identify irrelevant context.\",\n    \"Yoran et al. designed an NLI model to improve robustness.\",\n    \"The work by Yoran et al. involves evaluating and filtering the retrieved context.\",\n    \"The work by Yoran et al. is discussed in section 'Advanced RAG' of the paper [crag].\",\n    \"SAIL was proposed by Luo et al. in 2023.\",\n    \"SAIL is tuned on instructions to insert retrieved documents before instructions.\",\n    \"SAIL focuses on how the retrieval output is integrated.\",\n    \"SAIL is discussed in section 'Advanced RAG' of the paper [crag].\",\n    \"Toolformer was proposed by Schick et al. in 2023.\",\n    \"Toolformer is pre-trained for calling APIs such as Wikipedia.\",\n    \"Toolformer is a method for executing the retrieval action.\",\n    \"Toolformer is discussed in section 'Advanced RAG' of the paper [crag].\",\n    \"Jiang et al. published a work in 2023.\",\n    \"The work by Jiang et al. focuses on deciding when and what to retrieve in long-form generation.\",\n    \"The work by Jiang et al. is a strategy for the retrieval step.\",\n    \"The work by Jiang et al. is discussed in section 'Advanced RAG' of the paper [crag].\",\n    \"The paper [raptor] mentions that retrieval methods have transitioned from traditional term-based techniques like TF-IDF.\",\n    \"The paper [raptor] implies improvements to the retrieval component.\",\n    \"The excerpt from the paper [raptor] does not name a specific new method proposed.\",\n    \"The statement about retrieval method transitions is found in section 'Retrieval Methods' of the paper [raptor].\",\n    \"The paper [crag] proposes corrective strategies for RAG.\",\n    \"The corrective strategies proposed by [crag] aim to improve the robustness of generation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 623,
+    "prompt_eval_count": 422,
+    "total_duration": 4992034473
+  }
+}

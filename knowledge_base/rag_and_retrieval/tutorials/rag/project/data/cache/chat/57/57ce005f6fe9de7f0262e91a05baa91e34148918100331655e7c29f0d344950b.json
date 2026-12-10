@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG approach to FEVER (Passage A) and the Self-RAG context selection strategy (Passage B) differ in several fundamental ways regarding retrieved evidence:\n\n1. **Supervision on retrieved evidence:** RAG explicitly does NOT use supervision on retrieved evidence for FEVER, training directly with claim-class pairs. Self-RAG, by contrast, trains a critic model to generate reflection tokens (ISREL, ISSUP, ISUSE) that explicitly evaluate the quality and relevance of retrieved passages, effectively providing a learned supervision signal over how retrieved evidence should be used.\n\n2. **Fixed vs. adaptive retrieval:** RAG employs a fixed retrieval step\u2014the dense retriever always fires and provides context for the classification token. Self-RAG dynamically decides whether to retrieve at each generation step by predicting a <Retrieve> token, allowing the model to skip retrieval when it deems it unnecessary.\n\n3. **Evaluation of evidence quality:** RAG uses retrieved passages passively as context without any mechanism to assess their relevance or utility. Self-RAG actively evaluates each retrieved passage using ISREL (is it relevant?), ISSUP (does it support the generated segment?), and ISUSE (is it useful overall?) tokens, then ranks and selects the best passage-continuation pair.\n\n4. **Selection mechanism:** RAG relies on a single retrieval step with no post-retrieval selection. Self-RAG processes K passages in parallel, generates K continuation candidates, and uses a weighted sum of critique token probabilities to score and select the optimal continuation, enabling soft re-ranking or hard constraints at inference.\n\nIn essence, RAG treats retrieved evidence as a fixed, un-evaluated input to a classification task, while Self-RAG treats retrieved evidence as something to be actively assessed, filtered, and selectively incorporated based on learned quality signals.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAG does not use supervision on retrieved evidence for FEVER.\",\n    \"RAG trains directly with claim-class pairs.\",\n    \"Self-RAG trains a critic model.\",\n    \"The Self-RAG critic model generates reflection tokens.\",\n    \"Self-RAG reflection tokens include ISREL, ISSUP, and ISUSE.\",\n    \"Self-RAG reflection tokens evaluate the quality of retrieved passages.\",\n    \"Self-RAG reflection tokens evaluate the relevance of retrieved passages.\",\n    \"Self-RAG provides a learned supervision signal over the use of retrieved evidence.\",\n    \"RAG employs a fixed retrieval step.\",\n    \"In RAG, the dense retriever always fires.\",\n    \"In RAG, the retriever provides context for the classification token.\",\n    \"Self-RAG dynamically decides whether to retrieve at each generation step.\",\n    \"Self-RAG predicts a <Retrieve> token to decide on retrieval.\",\n    \"Self-RAG allows the model to skip retrieval when deemed unnecessary.\",\n    \"RAG uses retrieved passages passively as context.\",\n    \"RAG has no mechanism to assess the relevance of retrieved passages.\",\n    \"RAG has no mechanism to assess the utility of retrieved passages.\",\n    \"Self-RAG actively evaluates each retrieved passage.\",\n    \"Self-RAG uses the ISREL token to determine if a passage is relevant.\",\n    \"Self-RAG uses the ISSUP token to determine if a passage supports the generated segment.\",\n    \"Self-RAG uses the ISUSE token to determine if a passage is useful overall.\",\n    \"Self-RAG ranks and selects the best passage-continuation pair.\",\n    \"RAG relies on a single retrieval step.\",\n    \"RAG has no post-retrieval selection mechanism.\",\n    \"Self-RAG processes K passages in parallel.\",\n    \"Self-RAG generates K continuation candidates.\",\n    \"Self-RAG uses a weighted sum of critique token probabilities to score continuations.\",\n    \"Self-RAG selects the optimal continuation based on scores.\",\n    \"Self-RAG enables soft re-ranking at inference.\",\n    \"Self-RAG enables hard constraints at inference.\",\n    \"RAG treats retrieved evidence as a fixed input.\",\n    \"RAG treats retrieved evidence as an un-evaluated input.\",\n    \"RAG uses retrieved evidence for a classification task.\",\n    \"Self-RAG treats retrieved evidence as something to be actively assessed.\",\n    \"Self-RAG treats retrieved evidence as something to be filtered.\",\n    \"Self-RAG selectively incorporates retrieved evidence based on learned quality signals.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 553,
+    "prompt_eval_count": 407,
+    "total_duration": 10555788650
+  }
+}

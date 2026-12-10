@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (arXiv 2404.16130):\ngbased matching with just-in-time community report generation before employing our map-reduce summarization mechanisms. This \u201croll-up\u201d approach could also be extended across multiple levels of the community hierarchy, as well as implemented as a more exploratory \u201cdrill down\u201d mechanism that follows the information scent contained in higher-level community summaries. \n\n_Broader impacts_ . As a mechanism for question answering over large document collections, there are risks to downstream sensemaking and decision-making tasks if the generated answers do not accurately represent the source data. System use should be accompanied by clear disclosures of AI use and the potential for errors in outputs. Compared to vector RAG, however, GraphRAG shows promise as a way to mitigate these downstream risks for questions of a global nature, which might otherwise be answered by samples of retrieved facts falsely presented as global summaries. \n\n## **7 Conclusion** \n\nWe have presented GraphRAG, a RAG approach that combines knowledge graph generation and query-focused summarization (QFS) to support human sensemaking over entire text corpora. Initial evaluations show substantial improvements over a vector RAG baseline for both the comprehensiveness and diversity of answers, as well as favorable comparisons to a global but graph-free approach using map-reduce source text summarization. For situations requiring many global queries over the same dataset, summaries of root-level communities in the entity-based graph index provide a data index that is both superior to vector RAG and achieves competitive performance to other global methods at a fraction of the token cost. \n\n## **Acknowledgements** \n\nWe would also like to thank the following people who contributed to the work: Alonso Guevara Fern\u00b4andez, Amber Hoak, Andr\u00b4es Morales Esquivel, Ben Cutler, Billie Rinaldi, Chris Sanchez, Chris Trevino, Christine Caggiano, David Tittsworth, Dayenne de Souza, Douglas Orbaker, Ed Clark, Gabriel Nieves-Ponce, Gaudy Blanco Meneses, Kate Lytvynets, Katy Smith, M\u00b4onica Carvajal, Nathan Evans, Richard Ortega, Rodrigo Racanicci, Sarah Smith, and Shane Solomon. \n\n## **References** \n\n- Achiam, J., Adler, S., Agarwal, S., Ahmad, L., Akkaya, I., Aleman, F. L., Almeida, D., Altenschmidt, J., Altman, S., Anadkat, S., et al. (2023). Gpt-4 technical report. _arXiv preprint arXiv:2303.08774_ . \n\n12 \n\n\n\n<!-- page 13 -->\n- Anil, R., Borgeaud, S., Wu, Y., Alayrac, J.-B., Yu, J., Soricut, R., Schalkwyk, J., Dai, A. M., Hauth, A., et al. (2023). Gemini: a family of highly capable multimodal models. _arXiv preprint arXiv:2312.11805_ . \n\n- Baek, J., Aji, A. F., and Saffari, A. (2023). Knowledge-augmented language model prompting for zero-shot knowledge graph question answering. _arXiv preprint arXiv:2306.04136_ . \n\n- Ban, T., Chen, L., Wang, X., and Chen, H. (2023). From query tools to causal architects: Harnessing large lan\n\nPassage B, from 'Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection' (arXiv 2310.11511):\nietary LM-based models on all tasks. While our method outperforms other baselines, on PopQA or Bio, powerful instruction-tuned LMs with retrieval (e.g., LLama2-chat, Alpaca) show large gains from their non-retrieval baselines. However, we found that these baselines provide limited solutions for tasks where we cannot simply copy or extract sub-strings of retrieved passages. On PubHealth and ARC-Challenge, baselines with retrieval do not improve performance notably from their noretrieval counterparts. We also observe that most baselines with retrieval struggle to improve citation accuracy. On ASQA, our model shows significantly higher citation precision and recall than all models except ChatGPT. Gao et al. (2023) found that ChatGPT consistently exhibits superior efficacy in this particular task, surpassing smaller LMs. Our SELF-RAG bridges this performance gap, even outperforming ChatGPT in citation precision, which measures whether the model-generated claim is fully supported by cited evidence. We also found that on the metrics for factual precision, SELF-RAG 7B occasionally outperforms our 13B due to the tendency of smaller SELF-RAG to often generate \n\n8 \n\n\n\n<!-- page 9 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\nPubHealth<br>PQA Med AS 70.5 1.00 1.0<br>(acc) (acc) (em) 0.99<br>0.5<br>SELF-RAG (50k) 45.5 73.5 32.1 70.0 0.99<br>Training 0.98 0.0<br>No Retriever  R 43.6 67.8 31.0 1 2 0.0 0.2 0.4 0.6<br>PopQA<br>No Critic  C 42.6 72.0 18.1 1.0 1.00<br>95<br>Test 0.8 0.75<br>No retrieval 24.7 73.0 \u2013 90 0.50<br>Hard constraints 28.3 72.6 \u2013 0.6<br>Retrieve top1Remove I S S UP 41.844.1 73.273.1 28.630.6 Weight for IsSupport1 2 0.0 Retrieval Threshold0.2 0.4 0.6 0.25<br>(a) Ablation (b) Customization (c) Retrieval<br>Precision Accuracy Frequency<br>Mauve Accuracy Frequency<br><!-- End of picture text -->\n\nFigure 3: **Analysis on SELF-RAG:** (a) **Ablation studies** for key components of SELF-RAG training and inference based on our 7B model. (b) **Effects of soft weights** on ASQA citation precision and Mauve (fluency). (c) **Retrieval frequency** and _normalized_ accuracy on PubHealth and PopQA. \n\nprecisely grounded yet shorter outputs. Llama2-FT7B, which is the baseline LM trained on the same instruction-output pairs as SELF-RAG without retrieval or self-reflection and is retrieval-augmented at test time only, lags behind SELF-RAG. This result indicates SELF-RAG gains are not solely from training data and demonstrate the effectiveness of SELF-RAG framework. \n\n### 5.2 ANALYSIS \n\n**Ablation studies.** We conduct a set of ablations of our framework to identify which factors play key roles. We evaluate two model variants trained differently than our model: _No Retriever_ trains an LM using the standard instruction-following method given instruction-output pairs, without retrieved passages; _No Critic_ trains an LM trained with input-output pairs that are always augmented with the top one retrieved document without reflection tokens. This is similar to SAIL (Luo et al., 2023), and we use our instruction-outp\n\nWrite ONE question that can only be answered by combining information from BOTH passages (a reader who only saw one of them could not fully answer it). Give a short reference answer, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How do the authors of GraphRAG and Self-RAG respectively characterize the limitations of standard retrieval-augmented generation (RAG) or baseline retrieval methods regarding the accuracy or nature of the information provided?\",\n  \"answer\": \"GraphRAG authors argue that vector RAG may answer global questions with samples of retrieved facts falsely presented as global summaries, whereas Self-RAG authors note that baselines with retrieval struggle to improve citation accuracy and provide limited solutions for tasks requiring more than simple extraction.\",\n  \"quote_a\": \"which might otherwise be answered by samples of retrieved facts falsely presented as global summaries.\",\n  \"quote_b\": \"We also observe that most baselines with retrieval struggle to improve citation accuracy.\"\n}",
+  "usage": {
+    "eval_count": 154,
+    "prompt_eval_count": 1779,
+    "total_duration": 3368562253
+  }
+}

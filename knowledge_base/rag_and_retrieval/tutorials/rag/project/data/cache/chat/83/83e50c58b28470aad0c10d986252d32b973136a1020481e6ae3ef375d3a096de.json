@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other excerpts (specifically regarding Self-RAG and the comparison to Thorne and Vlachos) in the following ways:\n\n1.  **Use of Retrieval Supervision:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** during training, as such signals are often unavailable in real-world applications [rag \u00a73.4]. In contrast, the state-of-the-art models it is compared against (such as the complex pipeline systems mentioned in [rag \u00a74.4] and the RoBERTa model from Thorne and Vlachos in [rag \u00a73.4]) are trained using **intermediate retrieval supervision** or are supplied with **gold evidence sentences** [rag \u00a73.4, \u00a74.4].\n2.  **Evidence Handling and Grounding:** While the RAG model retrieves its own evidence and classifies based on the representation of the final hidden state after re-generating the claim [rag \u00a7E], the Self-RAG analysis highlights a difference in how models rely on retrieved passages. Self-RAG significantly less frequently generates answers not included in the provided evidence (only 2% of correct predictions) compared to other models like Alpaca or Llama2-Chat, which generate plausible answers even when retrieved passages are not relevant [self_rag \u00a7C.1]. The RAG excerpts do not provide a specific percentage of grounding for FEVER but note that RAG retrieves its own evidence rather than relying on gold evidence [rag \u00a73.4].\n3.  **Task Scope:** The RAG approach focuses on the classification sub-task (3-way or 2-way) and notes that directly tackling the evidence extraction sub-task is not straightforward due to different Wikipedia dumps [rag \u00a7E]. The Self-RAG\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but fails to mention the specific context selection strategies (reranking and compression) from Passage B, instead discussing unrelated Self-RAG grounding statistics.\"\n}",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 560,
+    "total_duration": 1288889518
+  }
+}

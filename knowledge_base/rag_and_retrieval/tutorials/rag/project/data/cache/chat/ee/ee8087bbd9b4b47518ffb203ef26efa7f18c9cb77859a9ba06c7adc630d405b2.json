@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: The provided excerpts do not explicitly label any passages as \"Passage A\" or \"Passage B,\" so I cannot definitively determine which two specific passages you are referring to. However, interpreting the question as comparing the first two excerpts (GraphRAG and Self-RAG), here is how their evaluation approaches differ based on the provided text:\n\n**GraphRAG** [graphrag \u00a75.2, \u00a7G]:\n- Relies on **LLM-based pairwise comparisons** for metrics like comprehensiveness and diversity, where a winning condition receives 100, a losing condition 0, and ties 50.\n- Uses **claim-based metrics** alongside LLM labels, noting that ties were \"rare for the claim-based metrics\" and that results were \"sensitive to the choice of threshold\" for defining ties.\n- Applies **non-parametric statistical tests** (Wilcoxon signed-rank tests) with **Holm-Bonferroni correction** for multiple comparisons, after Shapiro-Wilk tests indicated non-normality.\n- Reports alignment between aggregated LLM labels and claim-based labels (78% for comprehensiveness, 69\u201370% for diversity).\n- Evaluates on **sensemaking questions** across two corpora of ~1 million tokens each.\n\n**Self-RAG** [self_rag \u00a75.2]:\n- Uses **citation precision** and **MAUVE scores** as key metrics, analyzing how adjusting the weight of the ISSUP critique token affects these.\n- Employs **human evaluation** (e.g., on PopQA) alongside automated metrics.\n- Analyzes an **efficiency-accuracy trade-off** by varying the adaptive retrieval threshold \u03b4 (larger \u03b4 \u2192 less retrieval) on PubHealth and PopQA.\n- Conducts **training scale analysis** (effect of training data scale on PopQA, PubHealth, ASQA).\n- Emphasizes **controllability at inference time** by adjusting parameter weights without additional training.\n\nIn summary, GraphRAG's approach is centered on **statistical pairwise LLM judgments with formal hypothesis testing**, while Self-RAG's approach focuses on **controllable generation parameters, citation-based metrics, and human-in-the-loop evaluation** to analyze trade-offs between retrieval frequency, faithfulness, and fluency.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer describes the evaluation methods of GraphRAG and Self-RAG, which do not match the reference answer's description of Passage A (comparing retrieval models/storage costs) and Passage B (Faithfulness/Answer Relevance metrics).\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 641,
+    "total_duration": 1391843677
+  }
+}

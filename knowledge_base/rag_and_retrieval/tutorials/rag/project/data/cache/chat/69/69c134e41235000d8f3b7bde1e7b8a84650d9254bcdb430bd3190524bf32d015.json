@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 5.2 ANALYSIS\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 5.2 ANALYSIS\n (Retrieve top 1) as in conventional RAG approaches causes a large drop in PopQA and ASQA, and removing **<mark>I</mark> S** **<mark>S</mark> UP** during the beam search results hurts performance on ASQA. This demonstrates the effectiveness of SELF-RAG\u2019s capabilities of carefully selecting generations based fine-grained multiple criterion, instead of naively using all of the top passages from the retrieval model or solely depending on relevance scores. \n\n**Effects of inference-time customization.** One key benefit of our proposed framework is that it enables us to control how much each critique type affects the final generation sampling. We analyze the effects of different parameter weights on the top of our 7B model during inference time on ASQA, where multiple evaluation aspects are considered. Figure 3b shows the effects of changing the weighting term for **<mark>I</mark> S** **<mark>S</mark> UP** , which criticizes how supported the output is by the text passage. As the figure shows, increasing the weight leads to positive effects on the models\u2019 citation precision since this puts more emphasis on whether model generation is supported by the evidence. On the \n\n9 \n\n\n\n<!-- page 10 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\n55<br>50 73 Pop Bio.<br>60<br>45<br>72 S & P 92.5 70.0<br>40<br>I S R EL 95.0 90.0<br>35 71 40 I S S UP 90.0 85.0<br>0 50 100 150 0 100 0 100<br>Num of training (k) Num of training (k) Num of training (k)<br>(d) Human evaluation on PopQA<br>(a) PopQA (b) PubHealth (c) ASQA (prec) and Bio generation.<br>Perfomance<br><!-- End of picture text -->\n\nFigure 4: **Training scale and Human analysis:** (a) (b) (c) **Training scale analysis** shows the effect of the training data scale on PopQA, PubHealth and ASQA (citation precision), respectively. (d) **Human analysis** on SELF-RAG outputs as well as reflection tokens. \n\ncontrary, a larger weight results in lower MAUVE scores: when generation gets longer and more fluent, there are often more claims that are not fully supported by citations, consistent with findings by Liu\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents an ablation study analyzing the impact of SELF-RAG's reflection tokens and inference-time parameter weights on model performance. It specifically examines how adjusting the weight of the \"IS_SUP\" critique token affects citation precision and fluency on the ASQA benchmark, demonstrating the framework's controllability.",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 944,
+    "total_duration": 1642805889
+  }
+}

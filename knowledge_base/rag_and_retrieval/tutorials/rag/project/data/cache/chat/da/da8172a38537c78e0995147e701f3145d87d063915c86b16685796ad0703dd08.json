@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts state that the \"GPT Score\" baseline method asks ChatGPT to assign a score between **0 and 10** (not 0 and 100) for quality dimensions such as faithfulness, answer relevance, or context relevance [ragas \u00a75 Experiments]. However, the excerpts do not list any specific limitations associated with this method; they only describe the methodology and the prompt used.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The provided excerpts state that the GPT Score baseline method asks ChatGPT to assign a score.\",\n    \"The GPT Score baseline method assigns a score between 0 and 10.\",\n    \"The GPT Score baseline method does not assign a score between 0 and 100.\",\n    \"The GPT Score baseline method evaluates quality dimensions such as faithfulness.\",\n    \"The GPT Score baseline method evaluates quality dimensions such as answer relevance.\",\n    \"The GPT Score baseline method evaluates quality dimensions such as context relevance.\",\n    \"The description of the GPT Score baseline method is found in ragas \u00a75 Experiments.\",\n    \"The provided excerpts do not list specific limitations associated with the GPT Score baseline method.\",\n    \"The provided excerpts describe the methodology of the GPT Score baseline method.\",\n    \"The provided excerpts describe the prompt used for the GPT Score baseline method.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 222,
+    "prompt_eval_count": 134,
+    "total_duration": 2070665326
+  }
+}

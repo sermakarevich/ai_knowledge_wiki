@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe specific limitation associated with using ChatGPT to evaluate a particular aspect of an answer by providing a score between 0 and 100 is that it is sensitive to the design of the prompt.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ChatGPT can be used to evaluate a particular aspect of an answer.\",\n    \"ChatGPT can provide a score between 0 and 100 when evaluating an answer.\",\n    \"Using ChatGPT to evaluate an answer has a specific limitation.\",\n    \"The specific limitation is that the evaluation is sensitive to the design of the prompt.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 89,
+    "prompt_eval_count": 79,
+    "total_duration": 7350256810
+  }
+}

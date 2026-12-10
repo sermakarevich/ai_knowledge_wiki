@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**]\n2019), which contains historical queries issued to the Google search engine, coupled with human-annotated answers extracted from Wikipedia. In particular, we take the 2655 queries where the annotated long answer is a paragraph (as opposed to a list or a table). We use passages (chunks of at most 100 tokens) from Wikipedia as documents within our input contexts. For each of the queries, we need a document that contains the answer and _k \u2212_ 1 distractor documents that do not contain the answer. To obtain a document that answers the question, we use the Wikipedia paragraph that contains the answer from the NaturalQuestions annotations. \n\nTo collect _k \u2212_ 1 distractor documents that do not contain the answer, we use a retrieval system (Contriever, fine-t\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**]\n we explored randomly ordering the _k \u2212_ 1 distractor documents and mentioning that the documents are randomly ordered in the task description, but found the same trends. See Appendix C for more details. \n\n\n\n<!-- page 4 -->\n|Input Context|\n|---|\n|Write a high-quality answer for the given question using only the provided search<br>results (some of which might be irrelevant).|\n|Document [1](Title: Asian Americans in science and technology) Prize in physics for<br>discovery of the subatomic particle J/\u03c8. Subrahmanyan Chandrasekhar shared...<br>**Document [2](Title: List of Nobel laureates in Physics) The first Nobel Prize in**<br>**Physics was awarded in 1901 to Wilhelm Conrad\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**]\n2](Title: List of Nobel laureates in Physics) The first Nobel Prize in**<br>**Physics was awarded in 1901 to Wilhelm Conrad R\u00f6ntgen, of Germany, who received...**<br>Document [3](Title: Scientist) and pursued through a unique method, was essentially<br>in place. Ram\u00f3n y Cajal won the Nobel Prize in 1906 for his remarkable...|\n|Question: who got the first nobel prize in physics<br>Answer:|\n|Desired Answer|\n|Wilhelm Conrad R\u00f6ntgen|\n\n\n\nFigure 2: Example of the multi-document question answering task, with an input context and the desired model answer. The document containing the answer is bolded within the input context here for clarity. \n\n\n\n<!--\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**]\n) ...<br>Document [2](Title: Asian Americans in science and  Document [2](Title: List of Nobel laureates in<br>technology) ... Physics) ...<br>Document [3](Title: Scientist) ... Document [3](Title: Scientist) ...<br>Document [4](Title: Norwegian Americans) ...<br>Question: who got the first nobel prize in physics Document [5](Title: Maria Goeppert Mayer) ...<br>Answer:<br>Question: who got the first nobel prize in physics<br>Desired Answer Answer:<br>Wilhelm Conrad R\u00f6ntgen<br>Desired Answer<br>Wilhelm Conrad R\u00f6ntgen<br><!-- End of picture text -->\n\nFigure 3: Modulating\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**]\n the order of the documents to change the position of the document that contains the answer (Figure 3). To modulate the input context length in this task, we increase or decrease the number of retrieved documents that do not contain the answer (Figure 4). \n\nFollowing Kandpal et al. (2022) and Mallen et al. (2023), we use accuracy as our primary evaluation metric, judging whether any of the correct answers (as taken from the NaturalQuestions annotations) appear in the predicted output. \n\n2Ambiguity in NaturalQuestions-Open means that a small number of distractor passages may contain a reasonable answer. We additionally run experiments on subset of unambiguous questions, finding similar results and conclusions; see Appendix A. \n\n3We also explored using random documents as\n\nQuestion: How do the papers differ in the kind of external knowledge source they retrieve from?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1095,
+    "total_duration": 975610547
+  }
+}

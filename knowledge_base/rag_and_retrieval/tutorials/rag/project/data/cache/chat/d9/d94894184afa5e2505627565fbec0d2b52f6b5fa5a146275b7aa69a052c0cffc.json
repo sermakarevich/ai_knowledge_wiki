@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach processes source documents by dividing them into text chunks and then utilizing **graph community summaries** at various levels (C0, C1, C2, C3) to answer queries [graphrag \u00a74.1.2]. Specifically, it uses a map-reduce approach to generate these summaries from the source texts [graphrag \u00a74.1.2].\n\nIn contrast, the Dense Passage Retrieval (DPR) approach involves splitting original passages into a pool of candidate passages for retrieval, where the system retrieves top-k passages (e.g., top-20 or top-100) that contain the answer [dpr \u00a75]. The excerpts do not explicitly detail the specific tokenization or chunking size for DPR's initial processing, but they indicate that DPR relies on retrieving specific passages from a candidate pool rather than generating hierarchical community summaries [dpr \u00a75].\n\nTherefore, the key difference described is that GraphRAG generates **community summaries** from chunks to answer queries, while DPR retrieves **specific passages** from a candidate pool based on relevance [graphrag \u00a74.1.2], [dpr \u00a75].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG processes source documents by dividing them into text chunks.\",\n    \"GraphRAG utilizes graph community summaries at levels C0, C1, C2, and C3 to answer queries.\",\n    \"GraphRAG uses a map-reduce approach to generate summaries from source texts.\",\n    \"Dense Passage Retrieval (DPR) involves splitting original passages into a pool of candidate passages.\",\n    \"DPR retrieves top-k passages that contain the answer.\",\n    \"DPR retrieval examples include top-20 or top-100 passages.\",\n    \"The provided excerpts do not explicitly detail the specific tokenization or chunking size for DPR's initial processing.\",\n    \"DPR relies on retrieving specific passages from a candidate pool.\",\n    \"DPR does not generate hierarchical community summaries.\",\n    \"GraphRAG generates community summaries from chunks to answer queries.\",\n    \"DPR retrieves specific passages from a candidate pool based on relevance.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 215,
+    "prompt_eval_count": 280,
+    "total_duration": 2102692379
+  }
+}

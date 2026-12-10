@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What specific loss function does ColBERTv2 use to distill cross-encoder scores into the ColBERT architecture?\n\nPassage:\n bio-medical, financial, and scientific domains. While the BEIR datasets provide a useful testbed, many capture broad semantic relatedness tasks\u2014like citations, counter arguments, or duplicate questions\u2013instead of natural search tasks, or else they focus on high-popularity entities like those in Wikipedia. In \u00a74, we introduce LoTTE, a new dataset for out-of-domain retrieval, exhibiting natural search queries over long-tail topics. \n\n## **3 ColBERTv2** \n\nWe now introduce ColBERTv2, which improves the quality of multi-vector retrieval models (\u00a73.2) while reducing their space footprint (\u00a73.3). \n\n### **3.1 Modeling** \n\nColBERTv2 adopts the late interaction architecture of ColBERT, depicted in Figure 1. Queries and passages are independently encoded with BERT (Devlin et al., 2019), and the output embeddings encoding each token are projected to a lower dimension. During offline indexing, every passage _d_ in the corpus is encoded into a set of vectors, and these \n\n\n\n<!-- page 4 -->\nvectors are stored. At search time, the query _q_ is encoded into a multi-vector representation, and its similarity to a passage _d_ is computed as the summation of query-side \u201cMaxSim\u201d operations, namely, the largest cosine similarity between each query token embedding and all passage token embeddings: \n\n\n\nwhere _Q_ is an matrix encoding the query with _N_ vectors and _D_ encodes the passage with _M_ vectors. The intuition of this architecture is to align each query token with the most contextually relevant passage token, quantify these matches, and combine the partial scores across the query. We refer to Khattab and Zaharia (2020) for a more detailed treatment of late interaction. \n\nKL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder. We also employ in-batch negatives per GPU, where a cross-entropy loss is applied to the positive score of each query against all passages corresponding to other queries in the same batch. We repeat this procedure once to refresh the index and thus the sampled negatives. \n\nDenoised training with hard negatives has been positioned in recent work as ways to bridge the gap between single-vector and interaction-based models, including late interaction architectures like ColBERT. Our results in \u00a75 reveal that such supervision can improve multi-vector models dramatically, resulting in state-of-the-art retrieval quality. \n\n### **3.2 Supervision** \n\nTraining a neural retriever typically requires _positive_ and _negative_ passages for each query in the training set. Khattab and Zaharia (2020) train ColBERT using the official _\u27e8_ q, d<sup>+</sup> , d<sup>_\u2212_</sup> _\u27e9_ triples of MS MARCO. For each query, a positive _d_<sup>+</sup> is human-annotated, and each negative _d_<sup>_\u2212_</sup> is sampled from unannotated BM25-retrieved passages. Subsequent work has identified several weaknesses in this standard supervision approach (see \u00a72.3). Our goal is to adopt a simple, uniform supervision scheme that selects challenging negatives and avoids rewarding false positives or penalizing false negatives. To this end, we start with a ColBERT model trained with triples as in Khattab et al. (2021b), using this to index the training passages with ColBERTv2 compression. \n\nFor each training query, we retrieve the top- _k_ passages. We feed each of those query\u2013passage pairs into a cross-encoder reranker. We use a 22M-parameter MiniLM\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "KL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder.",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 921,
+    "total_duration": 1157931022
+  }
+}

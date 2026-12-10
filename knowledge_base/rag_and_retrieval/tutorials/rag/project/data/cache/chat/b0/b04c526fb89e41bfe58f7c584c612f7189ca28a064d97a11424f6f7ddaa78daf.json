@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other passages (specifically CRAG and Self-RAG) in the following ways:\n\n**1. RAG (Passage A) Approach:**\n*   **No Supervision on Evidence:** RAG does not use supervision on retrieved evidence during training, unlike many other approaches. It directly trains with claim-class pairs and maps FEVER labels to single output tokens [rag \u00a73.4].\n*   **Marginalization over Documents:** For classification, RAG re-generates the claim and classifies using the representation of the final hidden state, then marginalizes across documents to obtain class probabilities [rag \u00a7Appendix E].\n*   **Retrieval Mechanism:** RAG uses a dense retriever (initialized with DPR) to retrieve documents. It does not explicitly filter or \"correct\" the retrieved documents based on a quality score before generation; instead, it relies on the model's ability to handle the retrieved context, noting that for FEVER, BM25 (word overlap) sometimes performs best because claims are entity-centric [rag \u00a74.5].\n\n**2. Context Selection Strategies in Other Passages (Passage B/C/D):**\n*   **CRAG (Corrective RAG):** Explicitly evaluates the quality of retrieved documents using a lightweight retrieval evaluator. It triggers different actions ({Correct, Incorrect, Ambiguous}) based on a confidence degree. If the retrieval is incorrect or ambiguous, it integrates large-scale web searches to broaden the spectrum of retrieved information. It also uses a \"decompose-then-recompose\" algorithm to eliminate redundant or non-essential contexts from retrieved documents [crag \u00a71].\n*   **Self-RAG:** Uses \"reflection tokens\" (specifically **<mark>ISREL</mark>** for relevance and",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies discussed in CRAG and Self-RAG.\",\n    \"RAG does not use supervision on retrieved evidence during training.\",\n    \"RAG directly trains with claim-class pairs.\",\n    \"RAG maps FEVER labels to single output tokens.\",\n    \"For classification, RAG re-generates the claim.\",\n    \"For classification, RAG classifies using the representation of the final hidden state.\",\n    \"For classification, RAG marginalizes across documents to obtain class probabilities.\",\n    \"RAG uses a dense retriever to retrieve documents.\",\n    \"The RAG dense retriever is initialized with DPR.\",\n    \"RAG does not explicitly filter retrieved documents based on a quality score before generation.\",\n    \"RAG does not explicitly correct retrieved documents based on a quality score before generation.\",\n    \"RAG relies on the model's ability to handle the retrieved context.\",\n    \"For the FEVER task, BM25 sometimes performs best.\",\n    \"BM25 is based on word overlap.\",\n    \"FEVER claims are entity-centric.\",\n    \"CRAG explicitly evaluates the quality of retrieved documents.\",\n    \"CRAG uses a lightweight retrieval evaluator.\",\n    \"CRAG triggers different actions based on a confidence degree.\",\n    \"The actions triggered by CRAG include Correct, Incorrect, and Ambiguous.\",\n    \"If retrieval is incorrect or ambiguous, CRAG integrates large-scale web searches.\",\n    \"Integrating web searches in CRAG broadens the spectrum of retrieved information.\",\n    \"CRAG uses a decompose-then-recompose algorithm.\",\n    \"The decompose-then-recompose algorithm eliminates redundant contexts from retrieved documents.\",\n    \"The decompose-then-recompose algorithm eliminates non-essential contexts from retrieved documents.\",\n    \"Self-RAG uses reflection tokens.\",\n    \"Self-RAG uses a specific reflection token for relevance.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 423,
+    "prompt_eval_count": 422,
+    "total_duration": 147086797626
+  }
+}

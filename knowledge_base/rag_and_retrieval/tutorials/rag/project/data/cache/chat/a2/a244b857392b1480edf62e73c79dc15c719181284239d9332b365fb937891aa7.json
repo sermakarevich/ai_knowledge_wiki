@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG approach to FEVER and the SELF-RAG context selection strategy differ in several important ways regarding how they handle retrieved evidence:\n\n**RAG's approach to FEVER:**\n- RAG does **not** use supervision on retrieved evidence. It retrieves its own evidence from Wikipedia and classifies the claim (supports/refutes/not enough info) by re-generating the claim, classifying using the final hidden state representation, and then marginalizing across documents to obtain class probabilities.\n- It does not explicitly assess whether the retrieved passages are relevant or irrelevant. Instead, it simply incorporates whatever documents it retrieves into the classification process.\n- Despite lacking retrieval supervision, RAG achieves accuracy within 2.7% of models that are given gold evidence sentences, and its top retrieved document matches a gold article in 71% of cases.\n\n**SELF-RAG's context selection strategy:**\n- SELF-RAG actively **critiques** the relevance of retrieved passages. When retrieved passages are not relevant, it explicitly generates a flag (ISREL=Irrelevant) indicating that the following answer may not be factually grounded.\n- It relies much more heavily on the retrieved evidence: only 2% of its correct answers are not included in the provided passages, compared to 15\u201320% for other instruction-tuned models (Alpaca, Llama2-Chat).\n- Other models in the comparison continue to generate plausible answers even when the retrieved passages are irrelevant, whereas SELF-RAG signals its uncertainty about grounding.\n\n**Key distinction:** RAG treats retrieved evidence as an implicit input to a classification function without explicitly evaluating its quality or relevance, while SELF-RAG incorporates a self-reflective mechanism that judges whether the retrieved context is actually relevant before relying on it, and explicitly flags when it is not. RAG's strength lies in not requiring any retrieval supervision at all, whereas SELF-RAG's strength lies in its ability to detect and signal when retrieved evidence is insufficient or irrelevant.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAG does not use supervision on retrieved evidence.\",\n    \"RAG retrieves its own evidence from Wikipedia.\",\n    \"RAG classifies claims into supports, refutes, or not enough info.\",\n    \"RAG classifies claims by re-generating the claim.\",\n    \"RAG classifies claims using the final hidden state representation.\",\n    \"RAG marginalizes across documents to obtain class probabilities.\",\n    \"RAG does not explicitly assess whether retrieved passages are relevant or irrelevant.\",\n    \"RAG incorporates retrieved documents into the classification process without explicit relevance assessment.\",\n    \"RAG achieves accuracy within 2.7% of models given gold evidence sentences.\",\n    \"RAG's top retrieved document matches a gold article in 71% of cases.\",\n    \"SELF-RAG actively critiques the relevance of retrieved passages.\",\n    \"SELF-RAG generates an ISREL=Irrelevant flag when retrieved passages are not relevant.\",\n    \"The ISREL=Irrelevant flag indicates that the following answer may not be factually grounded.\",\n    \"Only 2% of SELF-RAG's correct answers are not included in the provided passages.\",\n    \"15\u201320% of Alpaca's correct answers are not included in the provided passages.\",\n    \"15\u201320% of Llama2-Chat's correct answers are not included in the provided passages.\",\n    \"Alpaca and Llama2-Chat continue to generate plausible answers even when retrieved passages are irrelevant.\",\n    \"SELF-RAG signals uncertainty about grounding when retrieved passages are irrelevant.\",\n    \"RAG treats retrieved evidence as an implicit input to a classification function.\",\n    \"RAG does not explicitly evaluate the quality or relevance of retrieved evidence.\",\n    \"SELF-RAG incorporates a self-reflective mechanism to judge the relevance of retrieved context.\",\n    \"SELF-RAG explicitly flags when retrieved context is not relevant.\",\n    \"RAG does not require any retrieval supervision.\",\n    \"SELF-RAG can detect when retrieved evidence is insufficient or irrelevant.\",\n    \"SELF-RAG can signal when retrieved evidence is insufficient or irrelevant.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 458,
+    "prompt_eval_count": 445,
+    "total_duration": 10026154930
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER fact verification task differs from the context selection strategies discussed in the DPR excerpt in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision on Retrieved Evidence:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** for the FEVER task, noting that this allows the model to be applicable to a wider range of tasks where retrieval supervision signals are unavailable [rag \u00a73.4 Fact Verification]. In contrast, the DPR excerpt describes a dense passage retriever that maps questions to vectors to retrieve passages based on similarity (dot product), but it does not explicitly discuss whether supervision is applied to the retrieved evidence itself, only that the similarity function must be decomposable to allow precomputation of passage representations [dpr \u00a73.1 Overview].\n2.  **Task Focus:** The RAG approach treats FEVER as a **classification task** (mapping labels to single output tokens) coupled with entailment reasoning, rather than a generation task [rag \u00a73.4 Fact Verification]. The DPR excerpt focuses on the **retrieval mechanism** (mapping input questions to vectors to retrieve closest passages) without specifying the downstream task (e.g., classification vs. generation) or how the retrieved evidence is subsequently used for supervision [dpr \u00a73.1 Overview].\n\nIn summary, the key difference highlighted in the excerpts is that RAG explicitly avoids using supervision on the retrieved evidence for FEVER, while the DPR excerpt describes a retrieval method based on decomposable similarity functions without addressing the supervision strategy for the retrieved evidence.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach does not use supervision on retrieved evidence for the FEVER task.\",\n    \"The RAG approach notes that avoiding supervision on retrieved evidence allows applicability to tasks where retrieval supervision signals are unavailable.\",\n    \"The DPR excerpt describes a dense passage retriever that maps questions to vectors.\",\n    \"The DPR excerpt states that passages are retrieved based on similarity using a dot product.\",\n    \"The DPR excerpt does not explicitly discuss whether supervision is applied to the retrieved evidence itself.\",\n    \"The DPR excerpt states that the similarity function must be decomposable to allow precomputation of passage representations.\",\n    \"The RAG approach treats FEVER as a classification task.\",\n    \"The RAG approach couples the FEVER classification task with entailment reasoning.\",\n    \"The RAG approach maps labels to single output tokens for the FEVER task.\",\n    \"The DPR excerpt focuses on the retrieval mechanism.\",\n    \"The DPR excerpt does not specify the downstream task such as classification or generation.\",\n    \"The DPR excerpt does not specify how retrieved evidence is subsequently used for supervision.\",\n    \"The key difference highlighted is that RAG explicitly avoids using supervision on the retrieved evidence for FEVER.\",\n    \"The DPR excerpt describes a retrieval method based on decomposable similarity functions without addressing the supervision strategy for the retrieved evidence.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 289,
+    "prompt_eval_count": 367,
+    "total_duration": 2673627878
+  }
+}

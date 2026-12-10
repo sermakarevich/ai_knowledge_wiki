@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the survey excerpts in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision and Training:** The RAG approach explicitly states that it does **not** use supervision on retrieved evidence, mapping class labels directly to output tokens and training with claim-class pairs [rag \u00a74.4]. In contrast, the survey excerpts discuss strategies for integrating retrieval with generation, noting that the relevance, position, and number of retrieved documents significantly impact output quality, and that including irrelevant documents can unexpectedly increase accuracy [rag_survey \u00a7B].\n2.  **Handling of Evidence:** The RAG paper notes that directly tackling the sub-task of extracting sentences as evidence is not straightforward because FEVER uses a different Wikipedia dump, and they hope to address this in future work [rag \u00a74.4]. The survey excerpts, however, focus on the robustness of RAG to noise or contradictory information in the retrieved context, highlighting that \"misinformation can be worse than no information\" and emphasizing the need for specialized strategies to handle the integration of retrieved documents [rag_survey \u00a7B].\n3.  **Null Documents vs. Relevance:** The RAG paper experimented with a \"Null document\" mechanism to model cases where no useful information is retrieved but found it did not improve performance, suggesting the model learns to retrieve specific documents when retrieval is not beneficial [rag \u00a7F]. The survey excerpts discuss the analysis of which type of documents should be retrieved and their relevance to the prompt, finding that the inclusion of irrelevant documents can have counter-intuitive effects on accuracy [rag_survey \u00a7B].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A and the focus on relevance/noise in Passage B, but it misses the specific mention of 'reranking and compression' strategies cited in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 518,
+    "total_duration": 1307581155
+  }
+}

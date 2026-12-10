@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe question references \"Passage A\" and \"Passage B\" without specifying which excerpts those correspond to, so I will address the most prominent contrast visible across the provided documents: the **survey's cataloging of traditional metrics** versus the **LLM-based automated evaluation approaches** proposed in the individual papers.\n\n**Survey approach (rag_survey):**\nThe survey maps a set of *traditional, task-specific* metrics\u2014Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, ROUGE/ROUGE-L\u2014onto seven evaluation aspects (Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, Counterfactual Robustness) [rag_survey \u00a7C. Evaluation Aspects, Table III]. It explicitly cautions that these are \"traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" [rag_survey \u00a7C. Evaluation Aspects]. It also lists benchmarks (RGB, RECALL, CRUD) and LLM-judged tools (RAGAS, ARES, TruLens) as part of the ecosystem [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\n**LLM-based / pairwise-comparison approach (ragas, graphrag):**\n- **Ragas** evaluates by having an LLM *compare two candidate answers or contexts* and measuring how often the model's preference matches human annotators, reporting accuracy on WikiEval. It benchmarks its own metrics against two GPT-based baselines (GPT Score, GPT Ranking) and finds its predictions \"much closer aligned with the human judgements\" [ragas \u00a75 Experiments].\n- **GraphRAG** uses LLM-based pairwise comparisons on dimensions such as comprehensiveness, diversity, directness, and empowerment, scoring winners 100 / losers 0 / ties 50, then applies non-parametric Wilcoxon signed-rank tests with Holm-Bonferroni correction [graphrag \u00a7F.2 Relative Assessment Metrics; \u00a7G Statistical Analysis]. It also notes alignment between LLM labels and claim-based labels (78 % for comprehensiveness, 69\u201370 % for diversity) [graphrag \u00a75.2 Experiment 2].\n\n**Key differences in approach:**\n\n| Dimension | Survey (traditional metrics) | Ragas / GraphRAG (LLM-based) |\n|---|---|---|\n| Metric type | Fixed, task-specific scores (BLEU, ROUGE, MRR, etc.) | LLM-judged pairwise preferences or relative scores |\n| Grounding | Compared against reference answers or gold labels | Compared against human annotator preferences or claim-based labels |\n| Standardization | Acknowledged as *not yet* mature or standardized [rag_survey \u00a7C] | Proposes new, task-specific prompts and scoring rubrics [ragas \u00a75; graphrag \u00a7F.2] |\n| Statistical treatment | Not detailed in the excerpt | Explicit non-parametric tests with multiple-comparison correction [graphrag \u00a7G] |\n| Scope | Broad taxonomy across many aspects | Focused on a small set of quality dimensions (faithfulness, answer relevance, context relevance; or comprehensiveness, diversity, directness, empowerment) |\n\nIn short, the survey treats evaluation metrics as a *catalog of existing, largely NLP-standard measures* mapped onto RAG-specific aspects, while the individual papers treat evaluation as an *LLM-mediated comparative judgment* that is validated against human preferences and analyzed with formal statistical tests.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The question references 'Passage A' and 'Passage B' without specifying which excerpts those correspond to.\",\n    \"The answer addresses the contrast between the survey's cataloging of traditional metrics and LLM-based automated evaluation approaches.\",\n    \"The survey maps traditional, task-specific metrics onto seven evaluation aspects.\",\n    \"The traditional metrics mapped by the survey include Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L.\",\n    \"The seven evaluation aspects include Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness.\",\n    \"The survey cautions that traditional measures do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\",\n    \"The survey lists benchmarks RGB, RECALL, and CRUD as part of the ecosystem.\",\n    \"The survey lists LLM-judged tools RAGAS, ARES, and TruLens as part of the ecosystem.\",\n    \"Ragas evaluates by having an LLM compare two candidate answers or contexts.\",\n    \"Ragas measures how often the model's preference matches human annotators.\",\n    \"Ragas reports accuracy on WikiEval.\",\n    \"Ragas benchmarks its own metrics against GPT Score and GPT Ranking baselines.\",\n    \"Ragas finds its predictions are much closer aligned with human judgements than the baselines.\",\n    \"GraphRAG uses LLM-based pairwise comparisons on dimensions such as comprehensiveness, diversity, directness, and empowerment.\",\n    \"GraphRAG scores winners 100, losers 0, and ties 50.\",\n    \"GraphRAG applies non-parametric Wilcoxon signed-rank tests.\",\n    \"GraphRAG applies Holm-Bonferroni correction.\",\n    \"GraphRAG notes a 78% alignment between LLM labels and claim-based labels for comprehensiveness.\",\n    \"GraphRAG notes a 69\u201370% alignment between LLM labels and claim-based labels for diversity.\",\n    \"The survey uses fixed, task-specific scores such as BLEU, ROUGE, and MRR.\",\n    \"Ragas and GraphRAG use LLM-judged pairwise preferences or relative scores.\",\n    \"The survey approach is grounded by comparison against reference answers or gold labels.\",\n    \"The Ragas and GraphRAG approaches are grounded by comparison against human annotator preferences or claim-based labels.\",\n    \"The survey acknowledges that its metrics are not yet mature or standardized.\",\n    \"Ragas and GraphRAG propose new, task-specific prompts and scoring rubrics.\",\n    \"The survey excerpt does not detail statistical treatment.\",\n    \"GraphRAG uses explicit non-parametric tests with multiple-comparison correction.\",\n    \"The survey covers a broad taxonomy across many aspects.\",\n    \"Ragas and GraphRAG focus on a small set of quality dimensions.\",\n    \"The survey treats evaluation metrics as a catalog of existing, largely NLP-standard measures mapped onto RAG-specific aspects.\",\n    \"The individual papers treat evaluation as an LLM-mediated comparative judgment.\",\n    \"The individual papers validate their evaluation against human preferences.\",\n    \"The individual papers analyze their evaluation with formal statistical tests.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 720,
+    "prompt_eval_count": 787,
+    "total_duration": 6145911068
+  }
+}

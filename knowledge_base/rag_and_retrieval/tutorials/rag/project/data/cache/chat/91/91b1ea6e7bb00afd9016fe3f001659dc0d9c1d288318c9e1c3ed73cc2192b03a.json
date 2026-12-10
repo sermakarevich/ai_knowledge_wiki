@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Structural Alternative:** Proposes a **recursive tree structure** built by recursively embedding, clustering, and summarizing chunks of text. This creates a multi-layered tree representation with differing levels of summarization from the bottom up, allowing retrieval to integrate information across lengthy documents at different levels of abstraction [raptor \u00a7Abstract].\n*   **Iterative/Recursive Process:** The construction involves a cycle of embedding, clustering, and summarization that continues until further clustering becomes infeasible [raptor \u00a73 METHODS].\n*   **Retrieval Strategy:** Introduces **tree traversal** (pruning and selecting nodes layer-by-layer) and **collapsed tree** methods (evaluating nodes collectively across all layers) instead of just retrieving short contiguous chunks [raptor \u00a73 METHODS].\n\n**2. GraphRAG**\n*   **Structural Alternative:** Utilizes the inherent **modularity** of knowledge graphs to partition them into nested modular communities of closely related nodes [graphrag \u00a72.2].\n*   **Iterative/Recursive Process:** Recursively creates increasingly global summaries by using an LLM to create summaries spanning this community hierarchy [graphrag \u00a72.2].\n*   **Contrast with Standard RAG:** Contrasts with approaches that use subgraphs or dynamic traversal by focusing on this hierarchical community structure for global sensemaking [graphrag \u00a72.2].\n\n**3. RAG Survey (General Techniques)**\n*   **Structural Alternative:** Describes **Hierarchical index structures** where files are arranged in parent-child relationships with data summaries stored at each node to aid swift traversal [rag_survey \u00a7B. Indexing Optimization].\n*   **Structural Alternative:** Describes **Knowledge Graph index**",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a recursive tree structure built by recursively embedding, clustering, and summarizing chunks of text.\",\n    \"RAPTOR creates a multi-layered tree representation with differing levels of summarization from the bottom up.\",\n    \"RAPTOR allows retrieval to integrate information across lengthy documents at different levels of abstraction.\",\n    \"RAPTOR's construction involves a cycle of embedding, clustering, and summarization.\",\n    \"RAPTOR's construction process continues until further clustering becomes infeasible.\",\n    \"RAPTOR introduces tree traversal as a retrieval strategy.\",\n    \"RAPTOR's tree traversal involves pruning and selecting nodes layer-by-layer.\",\n    \"RAPTOR introduces collapsed tree methods as a retrieval strategy.\",\n    \"RAPTOR's collapsed tree methods evaluate nodes collectively across all layers.\",\n    \"RAPTOR's retrieval strategies replace the retrieval of short contiguous chunks.\",\n    \"GraphRAG utilizes the inherent modularity of knowledge graphs.\",\n    \"GraphRAG partitions knowledge graphs into nested modular communities of closely related nodes.\",\n    \"GraphRAG recursively creates increasingly global summaries.\",\n    \"GraphRAG uses an LLM to create summaries spanning a community hierarchy.\",\n    \"GraphRAG focuses on a hierarchical community structure for global sensemaking.\",\n    \"GraphRAG contrasts with approaches that use subgraphs or dynamic traversal.\",\n    \"The RAG Survey describes hierarchical index structures.\",\n    \"In hierarchical index structures, files are arranged in parent-child relationships.\",\n    \"In hierarchical index structures, data summaries are stored at each node.\",\n    \"Hierarchical index structures aid swift traversal.\",\n    \"The RAG Survey describes Knowledge Graph indexes.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 355,
+    "prompt_eval_count": 422,
+    "total_duration": 40852754520
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the specific retrieval system fine-tuned on MS MARCO and used in the out-of-domain (Open-Domain QA) evaluation is **ColBERTv2**.\n\nThe text states: \"As a further test of outof-domain generalization, we evaluate the **MS MARCO-trained ColBERTv2**, SPLADEv2, and vanilla ColBERT on retrieval for open-domain question answering...\" [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n\nAdditionally, the RAG paper mentions that its retriever is initialized using DPR's retriever, which uses retrieval supervision on Natural Questions and TriviaQA, but the specific system highlighted as being MS MARCO-trained and evaluated on Open-Domain QA in the context of the comparison with SPLADEv2 and vanilla ColBERT is ColBERTv2 [rag \u00a74.1 Open-domain Question Answering].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific retrieval system fine-tuned on MS MARCO and used in the out-of-domain evaluation is ColBERTv2.\",\n    \"The out-of-domain evaluation context is Open-Domain QA.\",\n    \"The text states that MS MARCO-trained ColBERTv2 is evaluated for open-domain question answering.\",\n    \"SPLADEv2 is evaluated for open-domain question answering.\",\n    \"Vanilla ColBERT is evaluated for open-domain question answering.\",\n    \"The evaluation of these systems is described as a test of out-of-domain generalization.\",\n    \"The RAG paper mentions that its retriever is initialized using DPR's retriever.\",\n    \"DPR's retriever uses retrieval supervision on Natural Questions.\",\n    \"DPR's retriever uses retrieval supervision on TriviaQA.\",\n    \"ColBERTv2 is highlighted as the system that is MS MARCO-trained and evaluated on Open-Domain QA in the context of comparison with SPLADEv2 and vanilla ColBERT.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 221,
+    "prompt_eval_count": 222,
+    "total_duration": 18968574965
+  }
+}

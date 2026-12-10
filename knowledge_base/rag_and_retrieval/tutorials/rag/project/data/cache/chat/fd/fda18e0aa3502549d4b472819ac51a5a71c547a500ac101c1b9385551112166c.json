@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the three papers differ in their external knowledge sources as follows:\n\n- **lost_in_the_middle** uses **search results** (described as \"provided search results (some of which might be irrelevant)\") drawn from a document set, with distractor passages from the NaturalQuestions dataset. The example documents shown are Wikipedia-style articles (e.g., \"Asian Americans in science and technology,\" \"List of Nobel laureates in Physics\") [lost_in_the_middle \u00a72.1].\n\n- **rag** uses a **static document index** of raw text, described as \"a large external memory for neural networks to attend to.\" The memory is \"comprised of raw text rather distributed representations,\" making it \"human-readable\" and \"human-writable, enabling us to dynamically update the model's memory by editing the document index.\" The retrieval index can be \"hot-swapped to update the model without requiring any retraining\" [rag \u00a75, \u00a76].\n\n- **crag** uses **both a static corpus and large-scale web search**. It retrieves from \"an accessible corpus containing a large amount of knowledge documents C = {d\u2081, ..., d_N}\" [crag \u00a73], and additionally integrates \"large-scale web searches (Piktus et al., 2021; Komeili et al., 2022) as a strategic extension of RAG\" when the static corpus is deemed insufficient, noting that \"retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity\" [crag \u00a74.5].\n\nIn summary, *lost_in_the_middle* and *rag* rely on a fixed set of documents (search results / a document index), while *crag* extends beyond a static corpus by also turning to open web search as a complementary knowledge source.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer discusses a completely different set of papers (lost_in_the_middle, rag, crag) than the specific arXiv IDs listed in the reference answer, failing to address the required comparison.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 642,
+    "total_duration": 1313687499
+  }
+}

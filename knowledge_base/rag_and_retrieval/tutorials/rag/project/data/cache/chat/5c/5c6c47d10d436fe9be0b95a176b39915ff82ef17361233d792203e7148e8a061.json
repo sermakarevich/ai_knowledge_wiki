@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag] For knowledge-intensive generation, we experiment with MS-MARCO [1] and Jeopardy question generation, and we find that our models generate responses that are more factual, specific, and diverse than a BART baseline. For FEVER [56] fact verification, we achieve results within 4.3% of state-of-the-art pipeline models which use strong retrieval supervision. Finally, we demonstrate that the non-parametric memory can be replaced to update the models\u2019 knowledge as the world changes.<sup>1</sup> \n\n### **2 Methods** \n\nWe explore RAG models, which use the input sequence _x_ to retrieve text documents _z_ and use them as additional context when generating the target sequence _y_ . As shown in Figure 1, our models leverage two components: (i) a retriever _p\u03b7_ ( _z|x_ ) with parameters _\u03b7_ that returns (top-K truncated) distributions over text passages given a query _x_ and (ii) a generator _p\u03b8_ ( _yi|x, z, y_ 1: _i\u2212_ 1) parametrized \n\n> 1Code to run experiments with RAG has been open-sourced as part of the HuggingFace Transformers Library [66] and can be found at `https://github.com/huggingface/transformers/blob/master/ examples/rag/` . An interactive demo of RAG models can be found at `https://huggingface.co/rag/` \n\n2 \n\n\n\n<!-- page 3 -->\nby _\u03b8_ that generates a current token based on a context of the previous _i \u2212_ 1 tokens _y_ 1: _i\u2212_ 1, the original input _x_ and a retrieved passage _z_ .\n\n[1] [rag] Evaluators are shown an answer and two generated questions, one from BART and one from RAG. They are then asked to pick one of four options\u2014quuestion A is better, question B is better, both are good, or neither is good. \n\n#### **3.4 Fact Verification** \n\nFEVER [56] requires classifying whether a natural language claim is supported or refuted by Wikipedia, or whether there is not enough information to decide. The task requires retrieving evidence from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unverifiable from Wikipedia alone. FEVER is a retrieval problem coupled with an challenging entailment reasoning task.\n\n[2] [rag] FEVER is a retrieval problem coupled with an challenging entailment reasoning task. It also provides an appropriate testbed for exploring the RAG models\u2019 ability to handle classification rather than generation. We map FEVER class labels (supports, refutes, or not enough info) to single output tokens and directly train with claim-class pairs. Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren\u2019t available, and models that do not require such supervision will be applicable to a wider range of tasks.\n\n[3] [ragas] ## **3 Evaluation Strategies** \n\nWe consider a standard RAG setting, where given a question _q_ , the system first retrieves some context _c_ ( _q_ ) and then uses the retrieved context to generate an answer _as_ ( _q_ ). When building a RAG system, \n\n\n\n<!-- page 3 -->\nwe usually do not have access to human-annotated datasets or reference answers. We therefore focus on metrics that are fully self-contained and reference-free. We focus in particular three quality aspects, which we argue are of central importance. First, **Faithfulness** refers to the idea that the answer should be grounded in the given context.\n\n[4] [crag] The heavy reliance of generation on the retrieved knowledge raises significant concerns about the model\u2019s behavior and performance in scenarios where retrieval may fail or return inaccurate results (Shi et al., 2023). As Figure 1 shows that a low-quality retriever is prone to introducing \n\n\n\n<!-- page 2 -->\na substantial amount of irrelevant information, impeding the models from acquiring accurate knowledge and potentially misleading them, resulting in issues such as hallucinations (Zhang et al., 2023b). However, most conventional RAG approaches indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not (Rony et al., 2022). Furthermore, current methods mostly treat complete documents as reference knowledge both during retrieval and utilization. But a considerable portion of the text within these retrieved documents is often nonessential for generation, which should not have been equally referred to and involved in RAG.\n\nClaims:\n- The RAG approach to the FEVER task differs from the context selection strategies discussed in other passages.\n- The RAG model is trained directly with claim-class pairs.\n- The RAG model does not use supervision on retrieved evidence.\n- Retrieval supervision signals are often unavailable in real-world applications.\n- The lack of reliance on retrieval supervision makes the RAG model applicable to a wider range of tasks.\n- The excerpts from Ragas and Crag discuss general RAG settings.\n- The excerpts from Ragas and Crag discuss concerns about retrieval quality.\n- Ragas focuses on evaluating whether the answer is grounded in the given context.\n- Ragas refers to this evaluation metric as Faithfulness.\n- Crag highlights that conventional RAG approaches indiscriminately incorporate retrieved documents.\n- Crag notes that conventional RAG approaches incorporate documents regardless of relevance.\n- Indiscriminate incorporation of retrieved documents can introduce irrelevant information.\n- Indiscriminate incorporation of retrieved documents can lead to hallucinations.\n- The specific RAG method for FEVER explicitly avoids relying on supervised signals from retrieved evidence during training.\n- The broader context selection discussions in other passages focus on the risks of indiscriminately using retrieved documents.\n- The broader context selection discussions in other passages focus on the need for the final answer to be faithful to the retrieved context.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The RAG approach to the FEVER task differs from the context selection strategies discussed in other passages.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The RAG model is trained directly with claim-class pairs.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG model does not use supervision on retrieved evidence.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Retrieval supervision signals are often unavailable in real-world applications.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The lack of reliance on retrieval supervision makes the RAG model applicable to a wider range of tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts from Ragas and Crag discuss general RAG settings.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts from Ragas and Crag discuss concerns about retrieval quality.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas focuses on evaluating whether the answer is grounded in the given context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas refers to this evaluation metric as Faithfulness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Crag highlights that conventional RAG approaches indiscriminately incorporate retrieved documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Crag notes that conventional RAG approaches incorporate documents regardless of relevance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Indiscriminate incorporation of retrieved documents can introduce irrelevant information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Indiscriminate incorporation of retrieved documents can lead to hallucinations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific RAG method for FEVER explicitly avoids relying on supervised signals from retrieved evidence during training.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The broader context selection discussions in other passages focus on the risks of indiscriminately using retrieved documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The broader context selection discussions in other passages focus on the need for the final answer to be faithful to the retrieved context.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 550,
+    "prompt_eval_count": 1311,
+    "total_duration": 4497557289
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, which comes from a single comprehensive RAG survey (all excerpts share the same source id=\"1\"), several papers and tools are highlighted as focusing on evaluating or benchmarking RAG systems:\n\n## Benchmarks\n\n- **RGB, RECALL, and CRUD** are identified as prominent benchmarks that focus on appraising the essential abilities of RAG models [1].\n- The survey itself introduces an up-to-date evaluation framework and benchmark for RAG assessment [1].\n\n## Automated Evaluation Tools (LLM-based)\n\n- **RAGAS [164], ARES [165], and TruLens** are described as state-of-the-art automated tools that employ Large Language Models to adjudicate quality scores [1]. These represent a newer paradigm where an LLM itself scores the RAG output rather than relying solely on string-matching metrics.\n\n## Task-Specific Metric-Based Evaluation\n\n- **RALLE [160]** is a tool designed for the automatic evaluation of RAG applications, basing its assessments on task-specific metrics [1].\n- The broader literature referenced in the survey uses:\n  - **EM and F1 scores** for question-answering evaluations [1]\n  - **Accuracy** for fact-checking tasks [1]\n  - **BLEU and ROUGE/ROUGE-L** for answer quality assessment [1]\n  - **Hit Rate, MRR, and NDCG** for retrieval-quality evaluation [1]\n\n## Key Methodological Note\n\nThe survey explicitly cautions that these metrics, while derived from related work, are \"traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects.\" It also notes that custom metrics tailored specifically to the nuances of RAG models have been developed in some evaluation studies, though they are not included in the survey's table [1]. Furthermore, the authors highlight a \"notable paucity of research dedicated to evaluating the distinct characteristics of RAG models,\" indicating that systematic, dedicated RAG evaluation methodology is still an open challenge [1].\n\nIn summary, the corpus points to a multi-layered evaluation landscape: standard IR and NLP metrics for specific components (retrieval, generation), LLM-as-judge tools for holistic quality scoring, and purpose-built benchmarks (RGB, RECALL, CRUD) targeting core RAG capabilities [1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context is from a single comprehensive RAG survey.\",\n    \"All excerpts in the context share the same source id=\\\"1\\\".\",\n    \"RGB is identified as a prominent benchmark for RAG models.\",\n    \"RECALL is identified as a prominent benchmark for RAG models.\",\n    \"CRUD is identified as a prominent benchmark for RAG models.\",\n    \"RGB, RECALL, and CRUD focus on appraising the essential abilities of RAG models.\",\n    \"The survey introduces an up-to-date evaluation framework for RAG assessment.\",\n    \"The survey introduces a benchmark for RAG assessment.\",\n    \"RAGAS is described as a state-of-the-art automated tool for RAG evaluation.\",\n    \"ARES is described as a state-of-the-art automated tool for RAG evaluation.\",\n    \"TruLens is described as a state-of-the-art automated tool for RAG evaluation.\",\n    \"RAGAS, ARES, and TruLens employ Large Language Models to adjudicate quality scores.\",\n    \"RAGAS, ARES, and TruLens represent a paradigm where an LLM scores the RAG output.\",\n    \"RALLE is a tool designed for the automatic evaluation of RAG applications.\",\n    \"RALLE bases its assessments on task-specific metrics.\",\n    \"EM scores are used for question-answering evaluations in the referenced literature.\",\n    \"F1 scores are used for question-answering evaluations in the referenced literature.\",\n    \"Accuracy is used for fact-checking tasks in the referenced literature.\",\n    \"BLEU is used for answer quality assessment in the referenced literature.\",\n    \"ROUGE is used for answer quality assessment in the referenced literature.\",\n    \"ROUGE-L is used for answer quality assessment in the referenced literature.\",\n    \"Hit Rate is used for retrieval-quality evaluation in the referenced literature.\",\n    \"MRR is used for retrieval-quality evaluation in the referenced literature.\",\n    \"NDCG is used for retrieval-quality evaluation in the referenced literature.\",\n    \"The survey cautions that the mentioned metrics are traditional measures.\",\n    \"The survey states that the mentioned metrics do not yet represent a mature approach for quantifying RAG evaluation aspects.\",\n    \"The survey states that the mentioned metrics do not yet represent a standardized approach for quantifying RAG evaluation aspects.\",\n    \"Custom metrics tailored to RAG models have been developed in some evaluation studies.\",\n    \"The custom metrics mentioned are not included in the survey's table.\",\n    \"The survey highlights a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.\",\n    \"Systematic, dedicated RAG evaluation methodology is described as an open challenge.\",\n    \"The corpus points to a multi-layered evaluation landscape.\",\n    \"Standard IR and NLP metrics are used for specific components like retrieval and generation.\",\n    \"LLM-as-judge tools are used for holistic quality scoring.\",\n    \"Purpose-built benchmarks like RGB, RECALL, and CRUD target core RAG capabilities.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 650,
+    "prompt_eval_count": 531,
+    "total_duration": 11374289485
+  }
+}

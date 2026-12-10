@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] query transformation method is to use prompt engineering to let LLM generate a query based on the original query for subsequent retrieval. HyDE [11] construct hypothetical documents (assumed answers to the original query). It focuses on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. Using the Step-back Prompting method [10], the original query is abstracted to generate a high-level concept question (step-back question). In the RAG system, both the step-back question and the original query are used for retrieval, and both the results are utilized as the basis for language model answer generation.\n\n3) Query Routing: Based on varying queries, routing to distinct RAG pipeline,which is suitable for a versatile RAG system designed to accommodate diverse scenarios.\n\nMetadata Router/ Filter . The first step involves extracting keywords (entity) from the query, followed by filtering based on the keywords and metadata within the chunks to \n\n[1] [rag_survey] summaries of paragraph, as well as introducing hypothetical questions. This method is also known as Reverse HyDE. Specifically, using LLM to generate questions that can be answered by the document, then calculating the similarity between the original question and the hypothetical question during retrieval to reduce the semantic gap between the question and the answer.\n\n3) Structural Index: One effective method for enhancing information retrieval is to establish a hierarchical structure for the documents. By constructing In structure, RAG system can expedite the retrieval and processing of pertinent data.\n\nHierarchical index structure . File are arranged in parentchild relationships, with chunks linked to them. Data summaries are stored at each node, aiding in the swift traversal of data and assisting the RAG system in determining which chunks to extract. This approach can also mitigate the illusion caused by block extraction issues.\n\nKnowledge Graph index . Utilize KG in constructing the hierarchical structure of \n\n[2] [crag] the form of HTML files, where content is split with special tokens like < p > and < /p > . Thus an extra segmentation like the knowledge refinement is not required, related knowledge paragraphs can be directly selected with the evaluator similar to internal knowledge. In this way, the accuracy of the search outcomes can be ensured without compromising the quality and relevance of the information used for generation.\n\nGenerator: As CRAG is a plug-and-play method, all generation models that can be utilized in RAG fit our approach as well. To be consistent with baselines for comparison, we adopted LLaMA2 (Touvron et al., 2023b) for the generation. We first introduced the LLaMA2-hf7b from huggingface to generate responses. Since Self-RAG (Asai et al., 2024) fine-tuned LLaMA2 and reached a new state-of-the-art performance on several tasks, we further utilized the launched model, SelfRAG-LLaMA2-7b , as a new generator to be consistent with \n\n[3] [crag] which should not have been equally referred to and involved in RAG.\n\nOn account of the above issues, this paper particularly studies the scenarios where the retriever returns inaccurate results. A method named C orrective R etrieval- A ugmented G eneration (CRAG) is proposed to self-correct the results of retriever and improve the utilization of documents for augmenting generation. A lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query. This serves as a crucial component in RAG, contributing to informative generation by reviewing and evaluating the relevance and reliability of the retrieved documents. A confidence degree is quantified based on which different knowledge retrieval actions of {Correct, Incorrect, Ambiguous} can be triggered. For the latter two actions, large-scale web searches (Piktus et al., 2021; Komeili et al., 2022) are integrated as a strategic extension, since retrieval from static and limited corpora can only return \n\n[4] [crag] generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on four datasets covering short- and long-form generation tasks show that CRAG can significantly improve the performance of RAG-based approaches.1\n\n1 Introduction\n\nLarge language models (LLMs) have attracted increasing attention and exhibited impressive abilities to understand instructions and generate fluent language texts (Brown et al., 2020; Ouyang et al., 2022; Touvron et al., 2023a). Nevertheless, LLMs inevitably manifest hallucinations \n\nClaims:\n- The provided documents do not contain sufficient information to answer the question.\n- The excerpts from [rag_survey] describe the Reverse HyDE method.\n- Reverse HyDE uses an LLM to generate questions that can be answered by the document.\n- Reverse HyDE uses these generated questions to calculate similarity during retrieval.\n- The excerpts from [crag] state that CRAG integrates large-scale web searches.\n- CRAG uses large-scale web searches as a strategic extension.\n- CRAG triggers web searches when the retrieval evaluator identifies 'Incorrect' or 'Ambiguous' actions.\n- The [crag] excerpts do not describe the specific method used to form web search queries.\n- The [crag] excerpts do not specify the type of text generated for web search queries.\n- It is not specified whether CRAG generates hypothetical answers, questions, or keywords for web search queries.\n- A direct comparison of the type of text generated for web search queries in CRAG versus Reverse HyDE cannot be made based solely on the provided texts.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain sufficient information to answer the question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The excerpts from [rag_survey] describe the Reverse HyDE method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Reverse HyDE uses an LLM to generate questions that can be answered by the document.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Reverse HyDE uses these generated questions to calculate similarity during retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts from [crag] state that CRAG integrates large-scale web searches.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG uses large-scale web searches as a strategic extension.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG triggers web searches when the retrieval evaluator identifies 'Incorrect' or 'Ambiguous' actions.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The [crag] excerpts do not describe the specific method used to form web search queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The [crag] excerpts do not specify the type of text generated for web search queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"It is not specified whether CRAG generates hypothetical answers, questions, or keywords for web search queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A direct comparison of the type of text generated for web search queries in CRAG versus Reverse HyDE cannot be made based solely on the provided texts.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 406,
+    "prompt_eval_count": 1312,
+    "total_duration": 3597847338
+  }
+}

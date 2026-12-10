@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the available information, the paper **2312.10997** (\"Retrieval-Augmented Generation for Large Language Models: A Survey\") is the one in the corpus that addresses methods to improve the retrieval step itself. It outlines several key approaches focused on retrieval rather than generation or evaluation:\n\n1. **Pre-retrieval process** \u2013 aimed at optimizing the indexing structure and the original query. Specific strategies include:\n   - Enhancing data granularity\n   - Optimizing index structures\n   - Adding metadata\n   - Alignment optimization\n   - Mixed retrieval\n   - Query rewriting, query transformation, and query expansion (referenced to works [7], [9]\u2013[11])\n\n2. **Post-retrieval process** \u2013 aimed at integrating retrieved context effectively with the query. Specific methods include:\n   - Re-ranking retrieved chunks to place the most relevant content at the edges of the prompt (implemented in frameworks such as LlamaIndex, LangChain, and HayStack, referenced as [12])\n   - Context compression \u2013 selecting essential information, emphasizing critical sections, and shortening the context to avoid information overload\n\n3. **Adaptive retrieval activation and search** \u2013 The survey also discusses **Self-RAG [25]**, which introduces \"reflection tokens\" (specifically \"retrieve\" and \"critic\" tokens) that allow the model to autonomously decide when to activate retrieval, eliminating the need for additional classifiers or NLI models. During the retrieval phase, Self-RAG conducts a **fragment-level beam search across multiple paragraphs** to derive the most coherent sequence, with critic scores used to update subdivision scores. The weights can be adjusted during inference, tailoring the model's retrieval behavior. This represents a method that directly improves how the retrieval step is executed and when it is triggered.\n\nIt is worth noting that 2312.10997 is a **survey** paper, meaning it catalogs and discusses existing methods rather than proposing entirely new ones. The specific methodological contributions are attributed to the works it cites (e.g., [7], [9]\u2013[11] for query optimization techniques, [12] for retrieval frameworks, and [25] for Self-RAG's adaptive retrieval mechanism). No other papers in the provided corpus excerpt are described as proposing novel retrieval-improvement methods.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Paper 2312.10997 is titled 'Retrieval-Augmented Generation for Large Language Models: A Survey'.\",\n    \"Paper 2312.10997 addresses methods to improve the retrieval step.\",\n    \"Paper 2312.10997 outlines approaches focused on retrieval rather than generation or evaluation.\",\n    \"The pre-retrieval process aims to optimize the indexing structure and the original query.\",\n    \"Pre-retrieval strategies include enhancing data granularity.\",\n    \"Pre-retrieval strategies include optimizing index structures.\",\n    \"Pre-retrieval strategies include adding metadata.\",\n    \"Pre-retrieval strategies include alignment optimization.\",\n    \"Pre-retrieval strategies include mixed retrieval.\",\n    \"Pre-retrieval strategies include query rewriting, query transformation, and query expansion.\",\n    \"Query rewriting, transformation, and expansion are referenced to works [7], [9]\u2013[11].\",\n    \"The post-retrieval process aims to integrate retrieved context effectively with the query.\",\n    \"Post-retrieval methods include re-ranking retrieved chunks.\",\n    \"Re-ranking places the most relevant content at the edges of the prompt.\",\n    \"Re-ranking is implemented in frameworks such as LlamaIndex, LangChain, and HayStack.\",\n    \"Re-ranking is referenced as work [12].\",\n    \"Post-retrieval methods include context compression.\",\n    \"Context compression involves selecting essential information.\",\n    \"Context compression involves emphasizing critical sections.\",\n    \"Context compression involves shortening the context to avoid information overload.\",\n    \"Paper 2312.10997 discusses Self-RAG [25].\",\n    \"Self-RAG introduces reflection tokens.\",\n    \"Self-RAG reflection tokens include 'retrieve' and 'critic' tokens.\",\n    \"Self-RAG allows the model to autonomously decide when to activate retrieval.\",\n    \"Self-RAG eliminates the need for additional classifiers or NLI models.\",\n    \"Self-RAG conducts a fragment-level beam search across multiple paragraphs during retrieval.\",\n    \"Self-RAG uses critic scores to update subdivision scores.\",\n    \"Self-RAG weights can be adjusted during inference.\",\n    \"Self-RAG tailors the model's retrieval behavior.\",\n    \"Paper 2312.10997 is a survey paper.\",\n    \"Paper 2312.10997 catalogs and discusses existing methods rather than proposing entirely new ones.\",\n    \"Methodological contributions in 2312.10997 are attributed to cited works.\",\n    \"Works [7], [9]\u2013[11] are attributed for query optimization techniques.\",\n    \"Work [12] is attributed for retrieval frameworks.\",\n    \"Work [25] is attributed for Self-RAG's adaptive retrieval mechanism.\",\n    \"No other papers in the provided corpus excerpt are described as proposing novel retrieval-improvement methods.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 650,
+    "prompt_eval_count": 525,
+    "total_duration": 12016901208
+  }
+}

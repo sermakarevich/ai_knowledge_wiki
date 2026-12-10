@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [dpr] ### **5.3 Qualitative Analysis** \n\nAlthough DPR performs better than BM25 in general, passages retrieved by these two methods differ qualitatively. Term-matching methods like BM25 are sensitive to highly selective keywords and phrases, while DPR captures lexical variations or semantic relationships better. See Appendix C for examples and more discussion.\n\n[1] [graphrag] ### **3.1.1 Source Documents** _\u2192_ **Text Chunks** \n\nTo start, the documents in the corpus are split into text chunks. The LLM extracts information from each chunk for downstream processing. Selecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of information that appears early in the chunk (Kuratov et al., 2024; Liu et al., 2023). See Section A.1 for prompts and examples of the recall-precision trade-offs.\n\n[2] [dpr] Table 2: Top-20 & Top-100 retrieval accuracy on test sets, measured as the percentage of top 20/100 retrieved passages that contain the answer. _Single_ and _Multi_ denote that our Dense Passage Retriever (DPR) was trained using individial or combined training datasets (all the datasets excluding SQuAD). See text for more details. \n\ntraditional retrieval methods, the effects of different training schemes and the run-time efficiency. \n\nThe DPR model used in our main experiments is trained using the in-batch negative setting (Section 3.2) with a batch size of 128 and one additional BM25 negative passage per question. We trained the question and passage encoders for up to 40 epochs for large datasets (NQ, TriviaQA, SQuAD) and 100 epochs for small datasets (TREC, WQ), with a learning rate of 10<sup>_\u2212_5</sup> using Adam, linear scheduling with warm-up and dropout rate 0 _._ 1. \n\nWhile it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. To this end, we train a _multi_ - dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup> In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup> and BM25+DPR, using a linear combination of their scores as the new ranking function. Specifically, we obtain two initial sets of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25( _q_ , _p_ ) + _\u03bb \u00b7_ sim( _q, p_ ) as the ranking function. We used _\u03bb_ = 1 _._ 1 based on the retrieval accuracy in the development set.\n\n[3] [rag_survey] These methodologies underscore the breadth of innovative data source utilization in RAG, striving to improve model performance and task effectiveness. \n\n_2) Retrieval Granularity:_ Another important factor besides the data format of the retrieval source is the granularity of the retrieved data. Coarse-grained retrieval units theoretically can provide more relevant information for the problem, but they may also contain redundant content, which could distract the retriever and language models in downstream tasks [50], [87]. On the other hand, fine-grained retrieval unit granularity increases the burden of retrieval and does not guarantee semantic integrity and meeting the required knowledge. Choosing \n\n\n\n<!-- page 8 -->\n8 \n\nthe appropriate retrieval granularity during inference can be a simple and effective strategy to improve the retrieval and downstream task performance of dense retrievers. \n\nIn text, retrieval granularity ranges from fine to coarse, including Token, Phrase, Sentence, Proposition, Chunks, Document. Among them, DenseX [30]proposed the concept of using propositions as retrieval units. Propositions are defined as atomic expressions in the text, each encapsulating a unique factual segment and presented in a concise, self-contained natural language format. This approach aims to enhance retrieval precision and relevance. On the Knowledge Graph (KG), retrieval granularity includes Entity, Triplet, and sub-Graph. The granularity of retrieval can also be adapted to downstream tasks, such as retrieving Item IDs [40]in recommendation tasks and Sentence pairs [38]. Detailed information is illustrated in Table I.\n\n[4] [seven_failure_points] ## **6.1 Chunking and Embeddings** \n\nChunking documents sounds trivial. However, the quality of chunking affects the retrieval process in many ways and in particular on the embeddings of the chunk then affects the similarity and matching of chunks to user queries. There are two ways of chunking: heuristics based (using punctuation, end of paragraph, etc.), and semantic chunking (using the semantics in the text to inform start-end of a chunk). Further research should explore the tradeoffs between these methods and their effects on critical downstream processes like embedding and similarity matching. A systematic evaluation framework comparing chunking techniques on metrics like query relevance and retrieval accuracy would benefit the field. \n\nEmbeddings represent another active research area, including generating embeddings for multimedia and multimodal chunks such as tables, figures, formulas, etc. Chunk embeddings are typically created once during system development or when a new document is indexed. Query preprocessing significantly impacts a RAG system\u2019s performance, particularly handling negative or ambiguous queries. Further research is needed on architectural patterns and approaches [5] to address the inherent limitations with embeddings (quality of a match is domain specific).\n\nClaims:\n- The Graph RAG approach describes its initial processing of source documents.\n- Graph RAG splits source documents into text chunks.\n- Graph RAG uses a Large Language Model (LLM) to extract information from each chunk.\n- The extracted information is used for downstream processing in Graph RAG.\n- The size of text chunks is a fundamental design decision in Graph RAG.\n- Chunk size in Graph RAG balances the cost of LLM calls against the recall of information.\n- The provided excerpts for Dense Passage Retrieval (DPR) do not describe the initial processing of text chunks.\n- The provided excerpts for Dense Passage Retrieval (DPR) do not describe document splitting.\n- The DPR excerpts focus on the training of the retriever model.\n- DPR training uses in-batch negatives.\n- DPR training uses specific datasets.\n- The DPR excerpts include a comparison of retrieval accuracy against BM25.\n- The DPR excerpts discuss qualitative differences in capturing semantic relationships versus term-matching.\n- The specific method for initial text chunk processing is only detailed for Graph RAG in the provided text.\n- The provided documents do not contain information regarding the specific initial text chunk processing method for DPR.\n- The DPR excerpts focus on model training and retrieval accuracy rather than document preprocessing.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The Graph RAG approach describes its initial processing of source documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Graph RAG splits source documents into text chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Graph RAG uses a Large Language Model (LLM) to extract information from each chunk.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The extracted information is used for downstream processing in Graph RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The size of text chunks is a fundamental design decision in Graph RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Chunk size in Graph RAG balances the cost of LLM calls against the recall of information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts for Dense Passage Retrieval (DPR) do not describe the initial processing of text chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts for Dense Passage Retrieval (DPR) do not describe document splitting.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpts focus on the training of the retriever model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR training uses in-batch negatives.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR training uses specific datasets.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpts include a comparison of retrieval accuracy against BM25.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpts discuss qualitative differences in capturing semantic relationships versus term-matching.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific method for initial text chunk processing is only detailed for Graph RAG in the provided text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided documents do not contain information regarding the specific initial text chunk processing method for DPR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The DPR excerpts focus on model training and retrieval accuracy rather than document preprocessing.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 541,
+    "prompt_eval_count": 1504,
+    "total_duration": 4505176262
+  }
+}

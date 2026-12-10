@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Papers Proposing Structural or Iterative Alternatives to Flat Top-K Chunk Retrieval\n\nBased on the provided excerpts, three papers explicitly propose alternatives to standard flat top-k chunk retrieval:\n\n### 1. RAPTOR (Tree-Organized Retrieval)\n**raptor** proposes \"Recursive Abstractive Processing for Tree-Organized Retrieval,\" building a hierarchical tree of summaries over the corpus. It explicitly critiques the standard approach: \"the retrieving components of models predominantly rely on standard approaches, i.e., chunking corpora and encoding with BERT-based retrievers,\" noting that \"contiguous segmentation might not capture the complete semantic depth of the text\" [raptor \u00a72 Related Work]. RAPTOR addresses this by recursively summarizing chunks into a tree structure, enabling retrieval at multiple levels of granularity and capturing \"distant interdependencies within the text\" that flat chunking misses [raptor \u00a72 Related Work]. It also discusses related hierarchical methods such as Dense Hierarchical Retrieval (DHR) and Hybrid Hierarchical Retrieval (HHR) [raptor \u00a72 Related Work].\n\n### 2. RAG Survey (Hierarchical & Knowledge-Graph Indexes)\n**rag_survey** describes two structural alternatives under its \"Structural Index\" section:\n\n- **Hierarchical index structure**: \"Files are arranged in parent-child relationships, with chunks linked to them. Data summaries are stored at each node, aiding in the swift traversal of data and assisting the RAG system in determining which chunks to extract.\" [rag_survey \u00a7B. Indexing Optimization]\n- **Knowledge Graph index**: It cites KGP [91], which \"proposed a method of building an index between multiple documents using KG. This KG consists of nodes (representing paragraphs or structures in the documents, such as pages and tables) and edges (indicating semantic/lexical similarity between paragraphs or relationships within the document structure), effectively addressing knowledge retrieval and reasoning problems in a multi-document environment.\" [rag_survey \u00a7B. Indexing Optimization]\n\nAdditionally, the survey mentions iterative/layered retrieval via \"recursive splits and sliding window methods, enabling layered retrieval by merging globally related information across multiple retrieval processes\" [rag_survey \u00a7B. Indexing Optimization].\n\n### 3. GraphRAG (Graph-Based Local-to-Global Retrieval)\n**graphrag** is titled \"From Local to Global: A GraphRAG Approach to Query-Focused Summarization,\" indicating a graph-structured retrieval paradigm that moves beyond flat chunk retrieval to a local-to-global hierarchy [graphrag \u00a7References].\n\n---\n\n**Note on self-reflective loops:** None of the provided excerpts explicitly describe a \"self-reflective loop\" mechanism (e.g., iterative query reformulation based on the model's own output). The closest iterative elements are RAPTOR's recursive summarization and the survey's mention of multi-query expansion and layered retrieval.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Three papers explicitly propose alternatives to standard flat top-k chunk retrieval.\",\n    \"The paper RAPTOR proposes Recursive Abstractive Processing for Tree-Organized Retrieval.\",\n    \"RAPTOR builds a hierarchical tree of summaries over the corpus.\",\n    \"RAPTOR critiques standard approaches that rely on chunking corpora and encoding with BERT-based retrievers.\",\n    \"RAPTOR notes that contiguous segmentation might not capture the complete semantic depth of the text.\",\n    \"RAPTOR recursively summarizes chunks into a tree structure.\",\n    \"RAPTOR enables retrieval at multiple levels of granularity.\",\n    \"RAPTOR captures distant interdependencies within the text that flat chunking misses.\",\n    \"RAPTOR discusses Dense Hierarchical Retrieval (DHR) as a related method.\",\n    \"RAPTOR discusses Hybrid Hierarchical Retrieval (HHR) as a related method.\",\n    \"The RAG Survey describes structural alternatives under its Structural Index section.\",\n    \"The RAG Survey describes a hierarchical index structure where files are arranged in parent-child relationships.\",\n    \"In the hierarchical index structure, chunks are linked to parent files.\",\n    \"In the hierarchical index structure, data summaries are stored at each node.\",\n    \"The hierarchical index structure aids in the swift traversal of data.\",\n    \"The hierarchical index structure assists the RAG system in determining which chunks to extract.\",\n    \"The RAG Survey describes a Knowledge Graph index.\",\n    \"The RAG Survey cites KGP as a method for building an index between multiple documents using a Knowledge Graph.\",\n    \"The KGP Knowledge Graph consists of nodes representing paragraphs or structures in documents.\",\n    \"The KGP Knowledge Graph nodes include pages and tables.\",\n    \"The KGP Knowledge Graph consists of edges indicating semantic or lexical similarity between paragraphs.\",\n    \"The KGP Knowledge Graph edges indicate relationships within the document structure.\",\n    \"The KGP method addresses knowledge retrieval and reasoning problems in a multi-document environment.\",\n    \"The RAG Survey mentions iterative or layered retrieval.\",\n    \"The RAG Survey mentions recursive splits and sliding window methods for layered retrieval.\",\n    \"Layered retrieval merges globally related information across multiple retrieval processes.\",\n    \"The paper GraphRAG is titled From Local to Global: A GraphRAG Approach to Query-Focused Summarization.\",\n    \"GraphRAG indicates a graph-structured retrieval paradigm.\",\n    \"GraphRAG moves beyond flat chunk retrieval to a local-to-global hierarchy.\",\n    \"None of the provided excerpts explicitly describe a self-reflective loop mechanism.\",\n    \"RAPTOR's recursive summarization is an iterative element.\",\n    \"The RAG Survey mentions multi-query expansion as an iterative element.\",\n    \"The RAG Survey mentions layered retrieval as an iterative element.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 590,
+    "prompt_eval_count": 630,
+    "total_duration": 5066902725
+  }
+}

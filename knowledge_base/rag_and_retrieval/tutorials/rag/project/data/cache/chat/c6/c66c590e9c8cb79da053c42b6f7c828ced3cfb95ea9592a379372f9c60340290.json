@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. rag_survey**\nThis paper comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG [rag_survey \u00a7I. INTRODUCTION]. Its specific methodologies and assessment frameworks include:\n*   **Evaluation Targets:** It distinguishes between **Retrieval Quality** and **Generation Quality** [rag_survey \u00a7VI. B. Evaluation Target].\n    *   *Retrieval Quality:* Uses standard information retrieval metrics such as **Hit Rate, MRR, and NDCG** [rag_survey \u00a7VI. B. Evaluation Target].\n    *   *Generation Quality:* Assesses the generator\u2019s capacity to synthesize coherent answers, focusing on **faithfulness, relevance, and non-harmfulness** for unlabeled content, and **accuracy** for labeled content [rag_survey \u00a7VI. B. Evaluation Target].\n*   **Evaluation Aspects:** It emphasizes three primary quality scores and four essential abilities [rag_survey \u00a7VI. C. Evaluation Aspects].\n    *   *Quality Scores:* **Context Relevance** (precision/specificity of retrieved context), **Answer Faithfulness** (consistency with retrieved context), and **Answer Relevance** (pertinence to the question) [rag_survey \u00a7VI. C. Evaluation Aspects].\n    *   *Required Abilities:* Includes **noise robustness** and other adaptability metrics [rag_survey \u00a7VI. C. Evaluation Aspects].\n*   **Tools and Benchmarks:** The paper summarizes evaluation benchmarks and tools, specifically mentioning **TruLens, RAGAS, ARES, CRUD RGB, and RECALL** [rag_survey \u00a7REFERENCES]. It also notes the use of task-specific metrics like **EM, F1, Accuracy, BLEU, and",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper rag_survey comprehensively reviews downstream tasks applicable to RAG.\",\n    \"The paper rag_survey comprehensively reviews datasets applicable to RAG.\",\n    \"The paper rag_survey comprehensively reviews benchmarks applicable to RAG.\",\n    \"The paper rag_survey comprehensively reviews evaluation methods applicable to RAG.\",\n    \"The paper rag_survey distinguishes between Retrieval Quality and Generation Quality.\",\n    \"Retrieval Quality evaluation uses standard information retrieval metrics.\",\n    \"Retrieval Quality evaluation uses the Hit Rate metric.\",\n    \"Retrieval Quality evaluation uses the MRR metric.\",\n    \"Retrieval Quality evaluation uses the NDCG metric.\",\n    \"Generation Quality evaluation assesses the generator\u2019s capacity to synthesize coherent answers.\",\n    \"Generation Quality evaluation for unlabeled content focuses on faithfulness.\",\n    \"Generation Quality evaluation for unlabeled content focuses on relevance.\",\n    \"Generation Quality evaluation for unlabeled content focuses on non-harmfulness.\",\n    \"Generation Quality evaluation for labeled content focuses on accuracy.\",\n    \"The paper rag_survey emphasizes three primary quality scores.\",\n    \"The paper rag_survey emphasizes four essential abilities.\",\n    \"One of the primary quality scores is Context Relevance.\",\n    \"Context Relevance measures the precision and specificity of retrieved context.\",\n    \"One of the primary quality scores is Answer Faithfulness.\",\n    \"Answer Faithfulness measures consistency with retrieved context.\",\n    \"One of the primary quality scores is Answer Relevance.\",\n    \"Answer Relevance measures pertinence to the question.\",\n    \"The required abilities include noise robustness.\",\n    \"The required abilities include other adaptability metrics.\",\n    \"The paper rag_survey summarizes evaluation benchmarks and tools.\",\n    \"The paper rag_survey mentions the tool TruLens.\",\n    \"The paper rag_survey mentions the tool RAGAS.\",\n    \"The paper rag_survey mentions the tool ARES.\",\n    \"The paper rag_survey mentions the tool CRUD RGB.\",\n    \"The paper rag_survey mentions the tool RECALL.\",\n    \"The paper rag_survey notes the use of the task-specific metric EM.\",\n    \"The paper rag_survey notes the use of the task-specific metric F1.\",\n    \"The paper rag_survey notes the use of the task-specific metric Accuracy.\",\n    \"The paper rag_survey notes the use of the task-specific metric BLEU.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 510,
+    "prompt_eval_count": 422,
+    "total_duration": 43388282667
+  }
+}

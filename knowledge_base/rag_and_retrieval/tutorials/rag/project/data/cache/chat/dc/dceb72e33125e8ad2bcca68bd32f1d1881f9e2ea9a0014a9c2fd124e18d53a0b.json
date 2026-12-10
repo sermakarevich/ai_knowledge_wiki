@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag_survey]\nSubsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process. In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106]. \n\n## _C.\n\n[rag_survey]\nTo address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together.\n\n[rag_survey]\nThe recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. \n\nTo address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together. Recursive \n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary.\n\n[graphrag]\nHotpotQA: A dataset for diverse, explainable multi-hop question answering. In _Conference on Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n- Yao, J.-g., Wan, X., and Xiao, J. (2017). Recent advances in document summarization. _Knowledge and Information Systems_ , 53:297\u2013336.\n\n[rag_survey]\neffectively addressing knowledge retrieval and reasoning problems in a multi-document environment. \n\n## _C.\n\nQuestion: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the following papers address these challenges:\n\n*   **[rag_survey]**: This paper discusses **recursive retrieval** and **multi-hop retrieval** techniques. It notes that recursive retrieval involves a structured index to process data hierarchically (e.g., summarizing sections before retrieval) and that both recursive and multi-hop retrieval are utilized together to address specific data scenarios [rag_survey \u00a7C]. It also mentions that these methods effectively address knowledge retrieval and reasoning problems in a **multi-document environment** [rag_survey \u00a7C].\n*   **[graphrag]**: This paper cites **HotpotQA**, which is described as a dataset for diverse, explainable **multi-hop question answering** [graphrag \u00a7References].",
+  "usage": {
+    "eval_count": 149,
+    "prompt_eval_count": 381,
+    "total_duration": 1904728340
+  }
+}

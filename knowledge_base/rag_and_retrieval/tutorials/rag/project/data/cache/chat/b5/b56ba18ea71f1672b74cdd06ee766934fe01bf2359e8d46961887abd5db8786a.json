@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, there is no specific title of a generated summary present. The JSON format template shown in the context only includes a placeholder field: `\"title\": <report title>` [1]. This is a structural template indicating where a title should go, not an actual generated summary with a concrete title.\n\nIf you are referring to a different example or document, could you clarify or provide the specific output you're asking about? I'd be happy to help identify the title if more context is available.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context does not contain a specific title for a generated summary.\",\n    \"The JSON format template in the context includes a placeholder field for a title.\",\n    \"The placeholder field is formatted as \\\"title\\\": <report title>.\",\n    \"The placeholder field indicates where a title should be located.\",\n    \"The placeholder field is not an actual generated summary with a concrete title.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 96,
+    "prompt_eval_count": 141,
+    "total_duration": 7361315395
+  }
+}

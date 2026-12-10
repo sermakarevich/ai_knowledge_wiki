@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in the DPR paper in the following ways:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Retrieved Evidence:** The RAG model is trained directly with claim-class pairs (mapping labels like \"supports,\" \"refutes,\" or \"not enough info\" to single output tokens). Crucially, it **does not use supervision on retrieved evidence**. The text notes that this is because retrieval supervision signals are often unavailable in real-world applications, making the model applicable to a wider range of tasks [rag \u00a73.4].\n*   **Task Definition:** It treats FEVER as a classification task coupled with retrieval, where the model must retrieve evidence from Wikipedia and reason over it to classify the claim [rag \u00a73.4].\n\n**DPR Context Selection Strategies (Passage B):**\n*   **Explicit Positive/Negative Selection:** The DPR approach explicitly defines positive passages (relevant to the question) and selects negative passages from a large pool. It discusses three types of negatives: random, BM25-based (top passages that match tokens but don't contain the answer), and \"Gold\" (positive passages paired with other questions) [dpr \u00a73.2].\n*   **In-Batch Negatives:** It utilizes a strategy of \"in-batch negatives,\" where passages from other questions in the same mini-batch are used as negative examples for a given question to boost the number of training examples and improve the dual-encoder model [dpr \u00a73.2].\n*   **Supervision via Ranking:** The goal is to learn a metric learning problem where relevant pairs have higher similarity than irrelevant ones, optimizing the loss function based on the negative log likelihood of the positive passage [dpr \u00a73.2].\n\nIn summary, the R\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision on retrieved evidence in Passage A, but it incorrectly characterizes Passage B as discussing DPR's training strategies (negatives, in-batch negatives) rather than the inference-time context selection strategies (reranking, compression) specified in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 560,
+    "total_duration": 11929112686
+  }
+}

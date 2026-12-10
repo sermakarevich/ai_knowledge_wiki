@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems:\n\n*   **[graphrag]** proposes an **adaptive benchmarking approach** for evaluating \"global sensemaking\" over an entire corpus. This methodology involves using an LLM to generate diverse, domain-tailored queries based on inferred user personas and use cases, rather than generating questions directly from the corpus. The evaluation relies on an LLM-as-a-judge to compare generations against criteria specific to global sensemaking, as well as statistics derived from LLM-extracted verifiable facts (\"claims\").\n*   **[rag_survey]** comprehensively reviews **evaluation methods, benchmarks, and tools** for RAG. It categorizes evaluation into **Retrieval Quality** (using metrics like Hit Rate, MRR, and NDCG) and **Generation Quality** (assessing faithfulness, relevance, non-harmfulness, and accuracy). It further identifies three primary quality scores: **Context Relevance**, **Answer Faithfulness**, and **Answer Relevance**. The paper also notes the use of standard NLP metrics like BLEU and ROUGE, as well as tools like RALLE for automatic evaluation.\n*   **[seven_failure_points]** discusses the lack of benchmarks for **failures occurring during implementation** in RAG systems. It highlights that while existing benchmarks focus on performance, there are no metrics for specific issues such as **query rewriting**, **document re-ranking**, or **effective content summarisation**. It also mentions that evaluating factual accuracy is a unique aspect of RAG due to the generative nature of LLMs.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [graphrag] proposes an adaptive benchmarking approach.\",\n    \"The [graphrag] approach is for evaluating global sensemaking over an entire corpus.\",\n    \"The [graphrag] methodology uses an LLM to generate diverse, domain-tailored queries.\",\n    \"The [graphrag] queries are based on inferred user personas and use cases.\",\n    \"The [graphrag] methodology does not generate questions directly from the corpus.\",\n    \"The [graphrag] evaluation relies on an LLM-as-a-judge.\",\n    \"The [graphrag] evaluation compares generations against criteria specific to global sensemaking.\",\n    \"The [graphrag] evaluation uses statistics derived from LLM-extracted verifiable facts.\",\n    \"The paper [rag_survey] comprehensively reviews evaluation methods for RAG.\",\n    \"The paper [rag_survey] comprehensively reviews benchmarks for RAG.\",\n    \"The paper [rag_survey] comprehensively reviews tools for RAG.\",\n    \"The [rag_survey] paper categorizes evaluation into Retrieval Quality and Generation Quality.\",\n    \"Retrieval Quality evaluation uses metrics like Hit Rate.\",\n    \"Retrieval Quality evaluation uses metrics like MRR.\",\n    \"Retrieval Quality evaluation uses metrics like NDCG.\",\n    \"Generation Quality evaluation assesses faithfulness.\",\n    \"Generation Quality evaluation assesses relevance.\",\n    \"Generation Quality evaluation assesses non-harmfulness.\",\n    \"Generation Quality evaluation assesses accuracy.\",\n    \"The [rag_survey] paper identifies Context Relevance as a primary quality score.\",\n    \"The [rag_survey] paper identifies Answer Faithfulness as a primary quality score.\",\n    \"The [rag_survey] paper identifies Answer Relevance as a primary quality score.\",\n    \"The [rag_survey] paper notes the use of the BLEU metric.\",\n    \"The [rag_survey] paper notes the use of the ROUGE metric.\",\n    \"The [rag_survey] paper notes the use of the RALLE tool for automatic evaluation.\",\n    \"The paper [seven_failure_points] discusses the lack of benchmarks for failures occurring during implementation in RAG systems.\",\n    \"The [seven_failure_points] paper highlights that existing benchmarks focus on performance.\",\n    \"The [seven_failure_points] paper states there are no metrics for query rewriting issues.\",\n    \"The [seven_failure_points] paper states there are no metrics for document re-ranking issues.\",\n    \"The [seven_failure_points] paper states there are no metrics for effective content summarisation issues.\",\n    \"The [seven_failure_points] paper mentions that evaluating factual accuracy is a unique aspect of RAG.\",\n    \"The [seven_failure_points] paper attributes the uniqueness of factual accuracy evaluation to the generative nature of LLMs.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 597,
+    "prompt_eval_count": 366,
+    "total_duration": 10733846420
+  }
+}

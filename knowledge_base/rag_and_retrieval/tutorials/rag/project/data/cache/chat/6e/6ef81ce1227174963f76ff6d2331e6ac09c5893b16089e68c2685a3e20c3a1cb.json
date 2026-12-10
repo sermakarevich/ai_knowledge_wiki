@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **KGP [91]**: Proposed a method of building an index between multiple documents using a Knowledge Graph (KG) to capture logical relationships between document content and structure, addressing retrieval and reasoning in multi-document environments [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _B. Indexing Optimization_].\n*   **ToC [57]**: Listed as using a \"Recursive\" inference strategy [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Retrieval Source_].\n*   **SKR [58]**: Listed as using an \"Adaptive\" inference strategy [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Retrieval Source_].\n*   **ITRG [59]**: Listed as using an \"Iterative\" inference strategy [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Retrieval Source_].\n*   **ITER-RETGEN [14]**: Listed as using an \"Iterative\" inference strategy [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _A. Retrieval Source_].\n*   **GraphRAG (implied by the section title)**: The excerpt from the paper titled \"From Local to Global: A GraphRAG Approach to Query-Focused Summarization\" discusses leveraging self-reflection in knowledge graph extraction, which serves as a structural alternative to flat retrieval [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **A Entity and Relationship Extraction Approach** > **A.2 Self-Reflection**",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"KGP [91] proposes a method for building an index between multiple documents.\",\n    \"KGP [91] uses a Knowledge Graph (KG) to build its index.\",\n    \"KGP [91] uses the Knowledge Graph to capture logical relationships between document content and structure.\",\n    \"KGP [91] addresses retrieval in multi-document environments.\",\n    \"KGP [91] addresses reasoning in multi-document environments.\",\n    \"KGP [91] is categorized under Indexing Optimization in the RAG survey.\",\n    \"ToC [57] uses a Recursive inference strategy.\",\n    \"ToC [57] is categorized under Retrieval Source in the RAG survey.\",\n    \"SKR [58] uses an Adaptive inference strategy.\",\n    \"SKR [58] is categorized under Retrieval Source in the RAG survey.\",\n    \"ITRG [59] uses an Iterative inference strategy.\",\n    \"ITRG [59] is categorized under Retrieval Source in the RAG survey.\",\n    \"ITER-RETGEN [14] uses an Iterative inference strategy.\",\n    \"ITER-RETGEN [14] is categorized under Retrieval Source in the RAG survey.\",\n    \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' discusses leveraging self-reflection in knowledge graph extraction.\",\n    \"The GraphRAG approach serves as a structural alternative to flat retrieval.\",\n    \"The GraphRAG discussion is located in the section 'A Entity and Relationship Extraction Approach'.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 353,
+    "prompt_eval_count": 422,
+    "total_duration": 24591489730
+  }
+}

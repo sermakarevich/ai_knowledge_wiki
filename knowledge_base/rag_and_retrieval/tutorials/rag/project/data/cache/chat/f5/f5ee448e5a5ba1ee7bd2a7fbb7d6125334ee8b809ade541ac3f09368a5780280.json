@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **B Impact of Compression**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **B Impact of Compression**\n917|\u2018photographs\u2019, \u2018images\u2019,<br>\u2018hotorah\u2019 \u2018hotorah\u2019|\u2018photo\u2019|Photo-Image-Picture, Photo-Picture-Photograph, Photo-Picture-Photography|\n||pgpy, pgp|\u2018pictures\u2019|Pictures-Picture-Images, Picture-Pictures-Artists, Pictures-Photo-Picture|\n||\u2018tornado\u2019, \u2018tornadoes\u2019, \u2018storm\u2019|\u2018tornado\u2019|Tornado-Hurricane-Storm, Tornadoes-Tornado-Blizzard|\n|216932|<br>\u2018hurricane\u2019, \u2018storms\u2019|\u2018tornadoes\u2019|Tornadoes-Tornado-Storms, Tornadoes-Tornado-Blizzard, Tornado-Hurricane-Storm|\n|||\u2018storm\u2019|Storm-Storms, Storm-Storms-Weather, Storm-Storms-Tempest|\n\n\n\nTable 6: Examples of clusters taken from all MS MARCO passages. We present the tokens that appear most frequently in the selected clusters as well as additional clusters the top tokens appear in. \n\n\n\n<!-- Start of picture text -->\nMS MARCO LoTTE Pooled (dev) LoTTE Lifestyle (dev)<br>250<br>probe<br>1<br>200 2<br>4<br>bits<br>150<br>2<br>1<br>100 candidates<br>probe x 2^14<br>probe x 2^12<br>50<br>38.50 38.75 39.00 39.25 39.50 39.75 68.0 68.5 69.0 69.5 74.0 74.5 75.0 75.5 76.0<br>MRR@10 Success@5 Success@5<br>Query Latency (ms)<br><!-- End of picture text -->\n\nFigure 3: Latency vs. retrieval quality with varying parameter configurations for three datasets of different collection sizes. We sweep a range of values for the number of centroids per vector (probe), the number of bits used for residual compression, and the number of candidates. Note that retrieval quality is measured in MRR@10 for MS MARCO and Success@5 for LoTTE datasets. Results toward the bottom right corner (higher quality, lower latency) are best. \n\n\n\n<!-- page 17 -->\nSimilarly, on the HoVer (Jiang et al., 2020) dev set, Baleen\u2019s\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This appendix section examines the trade-offs between retrieval quality and computational efficiency in ColBERTv2 by analyzing the impact of residual compression parameters. It presents empirical results from MS MARCO and LoTTE benchmarks, illustrating how varying the number of centroids, compression bits, and candidate counts affects latency and accuracy.",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 880,
+    "total_duration": 1592577052
+  }
+}

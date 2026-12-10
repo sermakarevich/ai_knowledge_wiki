@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the survey (Passage B) in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision on Evidence:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** for the FEVER task, mapping class labels directly to output tokens and training with claim-class pairs [rag \u00a7I Number of instances per dataset]. In contrast, the survey (Passage B) discusses strategies for handling **noise or contradictory information** during retrieval, noting that including irrelevant documents can unexpectedly increase accuracy and highlighting the need for specialized strategies to integrate retrieval with generation to handle such adversarial or counterfactual inputs [rag_survey \u00a7B. RAG Robustness].\n2.  **Handling of Irrelevant/Noisy Context:** The RAG paper focuses on the model's ability to handle classification without evidence supervision and notes that the top retrieved document is from a gold article in 71% of cases [rag \u00a74.4 Fact Verification]. The survey, however, emphasizes the challenge of **misinformation** and the detrimental effects of noise, stating that \"Misinformation can be worse than no information at all\" and that research is focused on improving resistance to such inputs [rag_survey \u00a7B. RAG Robustness].\n3.  **Null Document Mechanism:** The RAG paper explores adding a \"Null document\" mechanism to model cases where **no useful information could be retrieved**, predicting a logit for an empty document [rag \u00a7F Null Document Probabilities]. The survey does not describe a specific null document mechanism but rather discusses the general impact of irrelevant or contradictory documents on output quality [rag_survey \u00a7B. RAG Robustness].\n\nIn summary, the RAG approach for FEVER is characterized by the **absence of\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision on evidence in Passage A but fails to mention the specific context selection strategies (reranking and compression) discussed in Passage B, instead focusing on robustness and noise.\"\n}",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 560,
+    "total_duration": 8772914680
+  }
+}

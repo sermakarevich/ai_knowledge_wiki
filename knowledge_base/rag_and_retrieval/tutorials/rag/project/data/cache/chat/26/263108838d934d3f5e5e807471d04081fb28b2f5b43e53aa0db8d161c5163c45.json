@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.2 Baselines**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.2 Baselines**\n\nWe primarily compared CRAG with both approaches with and without retrieval, where the latter can be further split into standard RAG and latest advanced RAG, including: \n\n**Baselines without retrieval.** We evaluated some public LLMs, LLaMA2-7B,13B (Touvron et al., 2023b), instruction-tuned models, Alpaca-7B,13B (Dubois et al., 2023), and CoVE65 _B_ (Dhuliawala et al., 2024) which introduces iterative engineering \n\n3In this study, Google Search API is utilized for searching. \n\n\n\n<!-- page 7 -->\n|Method|PopQA<br>(Accuracy)|Bio<br>Pub<br>(FactScore)<br>(Accuracy)|ARC<br>(Accuracy)|\n|---|---|---|---|\n||_LMs trained_|_with propriety data_||\n|LLaMA2-c13_B_|20.0|55.9<br>49.4|38.4|\n|Ret-LLaMA2-c13_B_|51.8|79.9<br>52.1|37.9|\n|ChatGPT|29.3|71.8<br>70.1|**75.3**|\n|Ret-ChatGPT|50.8|-<br>54.7|**75.3**|\n|Perplexity.ai|-|71.2<br>-|-|\n||_Baselines_|_without retrieval_||\n|LLaMA27_B_|14.7|44.5<br>34.2|21.8|\n|Alpaca7_B_|23.6|45.8<br>49.8|45.0|\n|LLaMA213_B_|14.7|53.4<br>29.4|29.4|\n|Alpaca13_B_|24.4|50.2<br>55.5|54.9|\n|CoVE65_B_|-|71.2<br>-|-|\n||_Baseline_|_s with retrieval_||\n|LLaMA27_B_|38.2|78.0<br>30.0|48.0|\n|Alpaca7_B_|46.7|76.6<br>40.2|48.0|\n|SAIL|-|-<br>69.2|48.4|\n|LLaMA213_B_|45.7|77\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the experimental setup for evaluating the proposed Corrective Retrieval Augmented Generation (CRAG) framework, specifically listing the baseline models used for comparison. The baselines are categorized into those without retrieval, such as LLaMA2 and Alpaca, and those with retrieval, including standard RAG implementations and advanced methods like SAIL.",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 969,
+    "total_duration": 1546001805
+  }
+}

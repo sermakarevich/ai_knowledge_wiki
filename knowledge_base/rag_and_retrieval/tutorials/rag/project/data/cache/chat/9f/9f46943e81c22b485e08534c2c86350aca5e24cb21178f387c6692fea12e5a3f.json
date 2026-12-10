@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)' (arXiv 2212.10496):\ndel and the language generation process. We demonstrate in many cases, HyDE can be as effective as dense retrievers that learn to model numerical relevance scores. So, is numerical relevance just a statistical artifact of language understanding? Will a weak retriever theoretically suffice as the NLU & NLG models rapidly become stronger? Rushing to conclusions is not smart; more works need to be done to get answers. With this paper, we just want to raise these questions. \n\nConcretely in this paper, we introduce a new paradigm of interactions between LLM and dense encoder/retriever. We demonstrate (part of) relevance modeling and instruction understanding can be delegated to the more powerful and flexible LLM. As a consequence, the need for relevance labels is removed. We are excited to see how this can be generalized further to more sophisticated tasks like multi-hop retrieval/QA and conversational search. \n\nWe argue HyDE is also of practical use though not necessarily over the entire lifespan of a search system. At the very beginning of the life of the search system, serving queries using HyDE offers performance comparable to a fine-tuned model, which no other relevance-free model can offer. As the search log grows, a supervised dense retriever can be gradually rolled out. As the dense retriever grows stronger, more queries will be routed to it, with only less common and emerging ones going to HyDE backend. \n\n## **References** \n\n- Akari Asai, Timo Schick, Patrick Lewis, Xilun Chen, Gautier Izacard, Sebastian Riedel, Hannaneh Hajishirzi, and Wen-tau Yih. 2022. Task-aware retrieval with instructions. \n\n- Payal Bajaj, Daniel Campos, Nick Craswell, Li Deng, Jianfeng Gao, Xiaodong Liu, Rangan Majumder, Andrew McNamara, Bhaskar Mitra, Tri Nguyen, Mir Rosenberg, Xia Song, Alina Stoica, Saurabh Tiwary, and Tong Wang. 2016. Ms marco: A human generated machine reading comprehension dataset. \n\n- Michele Bevilacqua, Giuseppe Ottaviano, Patrick Lewis, Wen-tau Yih, Sebastian Riedel, and Fabio Petroni. 2022. Autoregressive search engines: Generating substrings as document identifiers. _CoRR_ , abs/2204.10628. \n\n- Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. 2020. Language models are few-shot learners. In _Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual_ . \n\n- Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de O\n\nPassage B, from 'Dense Passage Retrieval for Open-Domain Question Answering' (arXiv 2004.04906):\n and replace each gold passage with the corresponding passage in the candidate pool.<sup>7</sup> We discard the questions when the matching is failed due to different Wikipedia versions or pre-processing. Table 1 shows the number of questions in training/dev/test sets for all the datasets and the actual questions used for training the retriever. \n\n## **5 Experiments: Passage Retrieval** \n\nIn this section, we evaluate the retrieval performance of our Dense Passage Retriever (DPR), along with analysis on how its output differs from \n\n> 6We use the unfiltered TriviaQA version and discard the noisy evidence documents mined from Bing. \n\n> 7The improvement of using gold contexts over passages that contain answers is small. See Section 5.2 and Appendix A. \n\n\n\n<!-- page 5 -->\n|**Training**|**Retriever**|NQ|TriviaQA|**Top-20**<br>WQ|TREC|SQuAD|NQ|TriviaQA|**Top-10**<br>WQ|**0**<br>TREC|SQuAD|\n|---|---|---|---|---|---|---|---|---|---|---|---|\n|None|BM25|59.1|66.9|55.0|70.9|68.8|73.7|76.7|71.1|84.1|80.0|\n|Sil|DPR|78.4|79.4|73.2|79.8|63.2|85.4|**85.0**|81.4|89.1|77.2|\n|nge|BM25 + DPR|76.6|79.8|71.0|85.2|**71.5**|83.8|84.5|80.5|92.7|**81.3**|\n|Mli|DPR|**79.4**|78.8|**75.0**|**89.1**|51.6|**86.0**|84.7|**82.9**|93.9|67.6|\n|ut|BM25 + DPR|78.0|**79.9**|74.7|88.5|66.2|83.9|84.4|82.3|**94.1**|78.6|\n\n\n\nTable 2: Top-20 & Top-100 retrieval accuracy on test sets, measured as the percentage of top 20/100 retrieved passages that contain the answer. _Single_ and _Multi_ denote that our Dense Passage Retriever (DPR) was trained using individial or combined training datasets (all the datasets excluding SQuAD). See text for more details. \n\ntraditional retrieval methods, the effects of different training schemes and the run-time efficiency. \n\nThe DPR model used in our main experiments is trained using the in-batch negative setting (Section 3.2) with a batch size of 128 and one additional BM25 negative passage per question. We trained the question and passage encoders for up to 40 epochs for large datasets (NQ, TriviaQA, SQuAD) and 100 epochs for small datasets (TREC, WQ), with a learning rate of 10<sup>_\u2212_5</sup> using Adam, linear scheduling with warm-up and dropout rate 0 _._ 1. \n\nWhile it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. To this end, we train a _multi_ - dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup> In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup> and BM25+DPR, using a linear combination of their scores as the new ranking function. Specifically, we obtain two initial sets of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25( _q_ , _p_ ) + _\u03bb \u00b7_ sim( _q, p_ ) as the ranking function. We used _\u03bb_ = 1 _._ 1 based on the retrieval accuracy in the development set. \n\n### **5.1 Main Results** \n\nTable 2 compares different passage retrieval systems on five QA datasets, using the top- _k_ accuracy ( _k \u2208{_ 20 _,_ 100 _}_ ). With the exception of SQuAD, \n\nWrite ONE comparative question of the form 'how does <aspect> in paper A differ from <aspect> in paper B', where the aspect is something both passages actually describe (e.g. a method, a metric, a design choice). Give a short reference answer contrasting the two, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How does the training data requirement for the retrieval model in paper A differ from the training data requirement for the retrieval model in paper B?\",\n  \"answer\": \"Paper A (HyDE) removes the need for relevance labels by delegating relevance modeling to an LLM, whereas Paper B (DPR) requires training on datasets with gold passages and uses in-batch negatives.\",\n  \"quote_a\": \"As a consequence, the need for relevance labels is removed.\",\n  \"quote_b\": \"The DPR model used in our main experiments is trained using the in-batch negative setting (Section 3.2) with a batch size of 128 and one additional BM25 negative passage per question.\"\n}",
+  "usage": {
+    "eval_count": 156,
+    "prompt_eval_count": 1958,
+    "total_duration": 3180191382
+  }
+}

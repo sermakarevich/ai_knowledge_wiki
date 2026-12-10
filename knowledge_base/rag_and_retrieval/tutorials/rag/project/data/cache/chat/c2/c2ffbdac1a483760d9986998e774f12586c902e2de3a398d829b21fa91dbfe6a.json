@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] base for LLMs. This approach has been shown to enhance the robustness of subsequent answer generation by offering additional contextual references through multiple retrieval iterations. However, it may be affected by semantic discontinuity and the accumulation of irrelevant information. ITERRETGEN [14] employs a synergistic approach that leverages \"retrieval-enhanced generation\" alongside \"generationenhanced retrieval\" for tasks that necessitate the reproduction of specific information. The model harnesses the content required to address the input task as a contextual basis for retrieving pertinent knowledge, which in turn facilitates the generation of improved responses in subsequent iterations.\n\n[1] ## 5 CONCLUSION\nIn this paper, we have presented RAPTOR, a novel tree-based retrieval system that augments the parametric knowledge of large language models with contextual information at various levels of abstraction. By employing recursive clustering and summarization techniques, RAPTOR creates a hierarchical tree structure that is capable of synthesizing information across various sections of the retrieval corpora. During the query phase, RAPTOR leverages this tree structure for more effective retrieval. Our controlled experiments demonstrated that RAPTOR not only outperforms traditional retrieval methods but also sets new performance benchmarks on several question-answering tasks.\n9\n<!-- page 10 -->\nPublished as a conference paper at ICLR 2024\n\n[2] - [57] G. Kim, S. Kim, B. Jeon, J. Park, and J. Kang, \"Tree of clarifications: Answering ambiguous questions with retrieval-augmented large language models,\" _arXiv preprint arXiv:2310.14696_ , 2023.\n- [58] Y. Wang, P. Li, M. Sun, and Y. Liu, \"Self-knowledge guided retrieval augmentation for large language models,\" _arXiv preprint arXiv:2310.05002_ , 2023.\n- [59] Z. Feng, X. Feng, D. Zhao, M. Yang, and B. Qin, \"Retrievalgeneration synergy augmented large language models,\" _arXiv preprint arXiv:2310.05149_ , 2023.\n- [60] P. Xu, W. Ping, X. Wu, L. McAfee, C. Zhu, Z. Liu, S. Subramanian, E. Bakhturina, M. Shoeybi, and B. Catanzaro, \"Retrieval meets long context large language models,\" _arXiv preprint arXiv:2310.03025_ , 2023.\n- [61] H. Trivedi, N. Balasubramanian, T. Khot, and A. Sabharwal, \"Interleaving retrieval with chain-of-thought reasoning for knowledge-intensive multi-step questions,\" _arXiv preprint arXiv:2212.10509_ , 2022.\n\n[3] Adjustments in module arrangement and interaction, such as the Demonstrate-Search-Predict (DSP) [23] framework and the iterative Retrieve-Read-Retrieve-Read flow of ITERRETGEN [14], showcase the dynamic use of module outputs to bolster another module's functionality, illustrating a sophisticated understanding of enhancing module synergy. The flexible orchestration of Modular RAG Flow showcases the benefits of adaptive retrieval through techniques such as FLARE [24] and Self-RAG [25]. This approach transcends the fixed RAG retrieval process by evaluating the necessity of retrieval based on different scenarios. Another benefit of a flexible architecture is that the RAG system can more easily integrate with other technologies (such as fine-tuning or reinforcement learning) [26]. For example, this can involve fine-tuning the retriever for better retrieval results, fine-tuning the generator for more personalized outputs, or engaging in collaborative fine-tuning [27].\n\n[4] Given that language models struggle to retrieve and use relevant information in the multi-document question answering task, to what extent can language models even _retrieve_ from their input contexts? We study this question with a synthetic keyvalue retrieval task, which is designed to be a minimal testbed for the basic ability to retrieve matching tokens from the input context. In this task, models are given a collection of JSON-formatted key-value pairs and must return the value associated with a specific key. Similar to the multi-document QA task, the key-value retrieval task admits controlled changes to the input context length (adding more key-value pairs) and the position of relevant information. Although some models perform the synthetic key-value retrieval task perfectly, other models struggle to simply retrieve matching tokens that occur in the middle of their input context and continue to exhibit a U-shaped performance curve.\n\nClaims:\n- ITERRETGEN employs a synergistic approach.\n- ITERRETGEN combines retrieval-enhanced generation and generation-enhanced retrieval.\n- ITERRETGEN uses content required to address the input task as a contextual basis for retrieving knowledge.\n- Retrieved knowledge facilitates the generation of improved responses in subsequent iterations.\n- ITERRETGEN is operationalized through an iterative Retrieve-Read-Retrieve-Read flow.\n- The output of one module in ITERRETGEN bolsters the functionality of another module.\n- Generated intermediate responses serve as context to guide the next round of retrieval.\n- Generated intermediate responses serve as context to refine the next round of retrieval.\n- The retrieval process in ITERRETGEN creates a feedback loop.\n- The feedback loop in ITERRETGEN progressively improves the quality of the final answer.\n- The broader retrieval-generation pipeline enhances the robustness of subsequent answer generation.\n- The broader retrieval-generation pipeline offers additional contextual references through multiple retrieval iterations.\n- The broader retrieval-generation pipeline may be affected by semantic discontinuity.\n- The broader retrieval-generation pipeline may be affected by the accumulation of irrelevant information.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ITERRETGEN employs a synergistic approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ITERRETGEN combines retrieval-enhanced generation and generation-enhanced retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ITERRETGEN uses content required to address the input task as a contextual basis for retrieving knowledge.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Retrieved knowledge facilitates the generation of improved responses in subsequent iterations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ITERRETGEN is operationalized through an iterative Retrieve-Read-Retrieve-Read flow.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The output of one module in ITERRETGEN bolsters the functionality of another module.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Generated intermediate responses serve as context to guide the next round of retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Generated intermediate responses serve as context to refine the next round of retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The retrieval process in ITERRETGEN creates a feedback loop.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The feedback loop in ITERRETGEN progressively improves the quality of the final answer.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The broader retrieval-generation pipeline enhances the robustness of subsequent answer generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The broader retrieval-generation pipeline offers additional contextual references through multiple retrieval iterations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The broader retrieval-generation pipeline may be affected by semantic discontinuity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The broader retrieval-generation pipeline may be affected by the accumulation of irrelevant information.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 468,
+    "prompt_eval_count": 1297,
+    "total_duration": 4005757313
+  }
+}

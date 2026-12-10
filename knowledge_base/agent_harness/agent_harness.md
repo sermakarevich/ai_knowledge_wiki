@@ -4,38 +4,38 @@ Research on the **harness** — the deterministic scaffolding around an LLM that
 
 ## Papers
 
-- [[11-longcapharness/summary]] — Harnessing beats post-training for long context: a harnessing agent builds executable capability primitives that lift Llama3-8B ~64 points at a fraction of training cost.
-- [[13-nvidia-harness-hkust/summary]] — Pointer only: HKUST + NVIDIA on harness design for auto-research agents — the harness, not the model, decides whether research agents work. Placeholder until the full paper is distilled.
-- [[14-nvidia-context-mgmt/summary]] — Pointer only: NVIDIA on context-management co-design — compaction as part of model training rather than bolted on. Placeholder until the full paper is distilled.
-- [[15-nvidia-sandbox/summary]] — TimeTravelContainer live-forks a running container (processes, memory, filesystem) in 1–3s rootless on gVisor; clones chip-design sessions 84x faster with 70% less memory.
+- [[LongCapHarness/summary]] — Harnessing beats post-training for long context: a harnessing agent builds executable capability primitives that lift Llama3-8B ~64 points at a fraction of training cost.
+- [[NvidiaHkustAutoResearchHarness/summary]] — Pointer only: HKUST + NVIDIA on harness design for auto-research agents — the harness, not the model, decides whether research agents work. Placeholder until the full paper is distilled.
+- [[NvidiaContextMgmtCodesign/summary]] — Pointer only: NVIDIA on context-management co-design — compaction as part of model training rather than bolted on. Placeholder until the full paper is distilled.
+- [[TimeTravelContainerSandbox/summary]] — TimeTravelContainer live-forks a running container (processes, memory, filesystem) in 1–3s rootless on gVisor; clones chip-design sessions 84x faster with 70% less memory.
 - [[AI_Harness_Engineering/summary]] — Seven-layer harness model (Instruction, Tools, Memory, Execution, Policy, Observability, Evaluation) for production-grade agents.
-- [[AGENTIC_ENGINEERING_PATTERS]] — Practitioner guide: harness quality, review discipline, and reusable knowledge as the engineer's new core responsibilities.
-- [[AgentHarnessEngineering]] / [[AgentHarnessEngineering/summary]] — Two practitioners converge on: Agent = Model + Harness. Harness quality is the new competitive moat.
-- [[AgenticHarnessForCompilers]] — First agentic harness (llvm-autofix) for LLVM compiler bug repair; best model only 20% correctness, exposing reasoning gaps.
-- [[AutoHarness]] — LLM auto-synthesizes a code harness via Thompson-sampling tree search; Gemini-Flash+Harness beats Gemini-Pro.
-- [[AutoHarnessImprovingLLMAgents]] — Duplicate of AutoHarness; same paper on automatic harness synthesis.
-- [[BuildingEffectiveAICodingAgents]] — OPENDEV: open-source terminal coding agent with 5-layer safety, adaptive context compaction, multi-model routing.
-- [[ClaudeManagedAgents]] — Anthropic's production platform abstracts agent infrastructure; 10x faster deployment with self-evaluation loops.
+- [[AGENTIC_ENGINEERING_PATTERS/summary]] — Practitioner guide: harness quality, review discipline, and reusable knowledge as the engineer's new core responsibilities.
+- [[AgentHarnessEngineering/summary-alt]] / [[AgentHarnessEngineering/summary]] — Two practitioners converge on: Agent = Model + Harness. Harness quality is the new competitive moat.
+- [[AgenticHarnessForCompilers/summary]] — First agentic harness (llvm-autofix) for LLVM compiler bug repair; best model only 20% correctness, exposing reasoning gaps.
+- [[AutoHarness/summary]] — LLM auto-synthesizes a code harness via Thompson-sampling tree search; Gemini-Flash+Harness beats Gemini-Pro.
+- [[AutoHarnessImprovingLLMAgents/summary]] — Duplicate of AutoHarness; same paper on automatic harness synthesis.
+- [[BuildingEffectiveAICodingAgents/summary]] — OPENDEV: open-source terminal coding agent with 5-layer safety, adaptive context compaction, multi-model routing.
+- [[ClaudeManagedAgents/summary]] — Anthropic's production platform abstracts agent infrastructure; 10x faster deployment with self-evaluation loops.
 - [[ContextLanguageModels/summary]] — Give the model its working memory as an editable text file and it decides what to keep and drop itself, beating fixed compaction rules on web, coding and optimization tasks.
 - [[distill-predev-harness/summary]] — Frontier labs need compute burned but good harnesses cut tokens per job; why incentives work against efficient agent scaffolding.
-- [[ExternalizationInLLMAgents]] / [[ExternalizationInLLMAgents/summary]] — Survey: agent progress comes from externalizing memory, skills, and protocols into persistent runtime.
+- [[ExternalizationInLLMAgents/summary-alt]] / [[ExternalizationInLLMAgents/summary]] — Survey: agent progress comes from externalizing memory, skills, and protocols into persistent runtime.
 - [[FreehandTheBitterLessonComesToAgentHarnesses/summary]] — Minimal harness (work tool, own history, time/cost counter) beats heavy scaffolding for frontier models; scaffolding helps weak models and holds strong ones back.
 - [[HarnessLearningEnablesGeneralizableTestTimeAdaptation/summary]] — A learned second program rewrites the harness's built-in instructions after seeing practice mistakes; the rewriting skill generalizes to new question types.
 - [[HermesAgent/summary]] — Nous Research's self-hosted, provider-agnostic personal agent: ~54 tools, SQLite+FTS5 session store, plugin/skill extensibility, 200+ models via OpenRouter, MIT-licensed.
-- [[HowMuchLlmDoesASelfRevisingAgentActuallyNeed]] — Decomposing agent competence shows explicit world-model planning matters most; LLM's marginal contribution is small.
+- [[HowMuchLlmDoesASelfRevisingAgentActuallyNeed/summary]] — Decomposing agent competence shows explicit world-model planning matters most; LLM's marginal contribution is small.
 - [[LettingModelsManageTheirOwnContextWhereWeStand/summary]] — Lets the model itself decide when and what to compact instead of fixed harness rules; survey of where context self-management stands.
 - [[MetaHarness/summary]] — Outer-loop harness optimization: a coding-agent proposer gets full filesystem access to prior harnesses' source, scores, and raw execution traces (up to 10M tokens) and rewrites harness code; +7.7pp over ACE on text classification, +4.7pp on IMO-level math, #1 Haiku 4.5 harness on TerminalBench-2.
 - [[MtaAgentOpenRecipeForMultimodalDeepSearchAgents/summary]] — Open 32B agent trained on 21K multimodal multi-hop trajectories; beats GPT-5 and Gemini-2.5-Pro.
 - [[NativeEvolution/summary]] — Agents spontaneously explore and distill "World Knowledge" docs with no reward; ~20% accuracy gains with cross-model transfer.
-- [[NaturalLanguageAgentHarnesses]] — Formalizes harnesses as portable natural-language specs interpreted by a shared runtime.
+- [[NaturalLanguageAgentHarnesses/summary]] — Formalizes harnesses as portable natural-language specs interpreted by a shared runtime.
 - [[NemoClawLocalAgent/summary]] — NVIDIA's local agent: 120B model + sandbox + messaging on local GPU with interactive policy approval.
 - [[SemaClaw/summary]] — Multi-agent harness framework with DAG orchestration, PermissionBridge runtime safety checkpoints, and three-tier context + wiki-based long-term memory; harness improvements alone yielded +13.7pp task completion with model fixed.
 - [[SmallLanguageModelsAreTheFutureOfAgenticAi/summary]] — SLMs (<10B) match 30–70B LLMs on agent sub-tasks at 10–30x lower cost; 6-step migration algorithm.
 - [[SynthesizingMultiAgentHarnesses/summary]] — AgentFlow auto-synthesizes multi-agent harnesses via a typed graph DSL (roles, topology, tools, prompts, protocols) guided by runtime diagnostics; discovers 10 Chrome zero-days including 2 Critical CVEs.
-- [[TheEvolutionOfToolUseInLLMAgents]] — Survey unifying single→multi-tool orchestration across six dimensions; topology-aware planning is the frontier.
+- [[TheEvolutionOfToolUseInLLMAgents/summary]] — Survey unifying single→multi-tool orchestration across six dimensions; topology-aware planning is the frontier.
 - [[TheLastHarnessYoullEverBuild/summary]] — Two-level meta-learning system: inner loop (Worker/Evaluator/Evolution agents) iteratively improves a harness per task; outer loop optimizes the evolution protocol itself across tasks — zero human harness engineering.
 - [[ToolAttentionIsAllYouNeed/summary]] — MCP middleware scoring tools by Intent–Schema Overlap, state-gating, and lazy-loading full schemas only for top-k; cuts per-turn tool tokens 95% (47.3k→2.4k) on a 120-tool simulated benchmark.
-- [[TowardsEndToEndAutomationOfAIResearch]] — End-to-end AI research pipeline from ideation to manuscript; produced a paper that passed ICLR workshop review.
+- [[TowardsEndToEndAutomationOfAIResearch/summary]] — End-to-end AI research pipeline from ideation to manuscript; produced a paper that passed ICLR workshop review.
 - [[UltraLongHorizonAgenticScience/summary]] — ML-Master 2.0: Hierarchical Cognitive Caching memory runs 24h Kaggle ML tasks at 56.4% medal rate.
 - [[APracticalGuideToBuildingAgents/summary]] — OpenAI's practical guide covering agent definition, tool taxonomy (data/action/orchestration), single-vs-multi-agent orchestration patterns, and layered guardrails; start simple, add complexity only when needed.
 - [[BuildYourOwnAgentHarness/summary]] — iii framework decomposes the harness into ~13 independent WebSocket workers on a shared bus, each exposing capabilities via one `iii.trigger()` primitive; any layer is independently swappable.

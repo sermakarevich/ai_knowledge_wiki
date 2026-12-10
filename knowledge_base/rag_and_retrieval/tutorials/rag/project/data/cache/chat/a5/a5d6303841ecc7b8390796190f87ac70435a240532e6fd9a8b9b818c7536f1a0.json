@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe approach in the first part of the context (RAG survey) presents a broad survey of various evaluation metrics (like Accuracy, EM, Recall, Precision, etc.) and their applicability to different aspects of RAG (Context Relevance, Faithfulness, etc.), noting that these are traditional measures and not yet standardized. In contrast, the approach in the second part (CRAG paper) focuses on specific evaluation metrics (Accuracy and FactScore) chosen for particular datasets (PopQA, PubHealth, Arc-Challenge, Biography) to ensure comparability with previous studies, emphasizing the use of standard metrics for specific tasks rather than a comprehensive survey of applicable metrics.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The first part of the context is a RAG survey.\",\n    \"The RAG survey presents a broad survey of various evaluation metrics.\",\n    \"The RAG survey includes Accuracy as an evaluation metric.\",\n    \"The RAG survey includes EM as an evaluation metric.\",\n    \"The RAG survey includes Recall as an evaluation metric.\",\n    \"The RAG survey includes Precision as an evaluation metric.\",\n    \"The RAG survey discusses the applicability of metrics to different aspects of RAG.\",\n    \"The RAG survey mentions Context Relevance as an aspect of RAG.\",\n    \"The RAG survey mentions Faithfulness as an aspect of RAG.\",\n    \"The RAG survey notes that the mentioned metrics are traditional measures.\",\n    \"The RAG survey notes that the mentioned metrics are not yet standardized.\",\n    \"The second part of the context is the CRAG paper.\",\n    \"The CRAG paper focuses on specific evaluation metrics.\",\n    \"The CRAG paper uses Accuracy as an evaluation metric.\",\n    \"The CRAG paper uses FactScore as an evaluation metric.\",\n    \"The CRAG paper selects metrics for particular datasets.\",\n    \"The CRAG paper uses the PopQA dataset.\",\n    \"The CRAG paper uses the PubHealth dataset.\",\n    \"The CRAG paper uses the Arc-Challenge dataset.\",\n    \"The CRAG paper uses the Biography dataset.\",\n    \"The CRAG paper aims to ensure comparability with previous studies.\",\n    \"The CRAG paper emphasizes the use of standard metrics for specific tasks.\",\n    \"The CRAG paper does not provide a comprehensive survey of applicable metrics.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 360,
+    "prompt_eval_count": 171,
+    "total_duration": 9200668178
+  }
+}

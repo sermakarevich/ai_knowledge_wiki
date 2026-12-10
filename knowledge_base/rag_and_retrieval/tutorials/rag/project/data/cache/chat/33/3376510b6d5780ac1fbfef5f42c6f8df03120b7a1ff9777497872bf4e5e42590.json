@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other passages (specifically CRAG and Self-RAG) in the following ways regarding the use of retrieved evidence:\n\n**1. RAG (Passage A) Approach:**\n*   **No Supervision on Evidence:** RAG does not use supervision on retrieved evidence during training, unlike many other approaches. It directly trains with claim-class pairs and maps FEVER class labels to single output tokens [rag \u00a73.4].\n*   **Marginalization:** For classification, RAG re-generates the claim and classifies using the representation of the final hidden state, then marginalizes across documents to obtain class probabilities [rag \u00a7E].\n*   **Indiscriminate Use:** The CRAG paper notes that conventional RAG approaches \"indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not\" [crag \u00a71].\n*   **Whole Documents:** RAG treats complete documents as reference knowledge [crag \u00a71].\n\n**2. Context Selection Strategies in Other Passages (Passage B/C/D):**\n*   **CRAG (Corrective RAG):**\n    *   **Evaluation and Correction:** CRAG uses a lightweight retrieval evaluator to assess the quality of retrieved documents and triggers actions (Correct, Incorrect, Ambiguous) based on confidence [crag \u00a71].\n    *   **Decompose-then-Recompose:** It uses an algorithm to eliminate redundant contexts and refine retrieved information, ensuring only key insights are used, rather than treating the whole document as reference [crag \u00a71].\n    *   **Web Search Integration:** If retrieval is ambiguous or incorrect, it integrates large-scale web searches to broaden the spectrum of retrieved information [crag \u00a71].\n*   **Self-RAG",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies discussed in CRAG and Self-RAG.\",\n    \"RAG does not use supervision on retrieved evidence during training.\",\n    \"RAG directly trains with claim-class pairs.\",\n    \"RAG maps FEVER class labels to single output tokens.\",\n    \"For classification, RAG re-generates the claim.\",\n    \"For classification, RAG classifies using the representation of the final hidden state.\",\n    \"RAG marginalizes across documents to obtain class probabilities.\",\n    \"The CRAG paper states that conventional RAG approaches indiscriminately incorporate retrieved documents.\",\n    \"The CRAG paper states that conventional RAG approaches incorporate documents regardless of relevance.\",\n    \"RAG treats complete documents as reference knowledge.\",\n    \"CRAG uses a lightweight retrieval evaluator to assess the quality of retrieved documents.\",\n    \"CRAG triggers actions based on confidence levels.\",\n    \"The actions triggered by CRAG include Correct, Incorrect, and Ambiguous.\",\n    \"CRAG uses an algorithm to eliminate redundant contexts.\",\n    \"CRAG refines retrieved information to ensure only key insights are used.\",\n    \"CRAG does not treat the whole document as reference.\",\n    \"If retrieval is ambiguous or incorrect, CRAG integrates large-scale web searches.\",\n    \"CRAG uses web searches to broaden the spectrum of retrieved information.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 307,
+    "prompt_eval_count": 422,
+    "total_duration": 3030853332
+  }
+}

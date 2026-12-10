@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers that propose specific methods to improve the retrieval step (or the handling of retrieved documents) rather than just the generation or evaluation are:\n\n1.  **CRAG (Corrective Retrieval Augmented Generation)**: This paper proposes a \"plug-and-play method\" to improve the \"efficient utilization of retrieved documents\" and designs \"corrective strategies for RAG.\" Specifically, it introduces a **Retrieval Evaluator** to estimate relevance scores and triggers actions (Correct, Incorrect, Ambiguous) to refine, discard, or supplement retrieved documents before generation [crag \u00a71 Introduction] [crag \u00a74 CRAG].\n2.  **GraphRAG**: This paper proposes a graph-based approach that uses an LLM to build a **graph index** in two stages: deriving an entity knowledge graph from source documents and pre-generating community summaries. This method focuses on how information is indexed and retrieved (via community summaries) to answer global questions, contrasting with conventional vector RAG [graphrag \u00a7Abstract] [graphrag \u00a72.2 Using Knowledge Graphs with LLMs and RAG].\n\nOther papers mentioned in the excerpts focus on different aspects:\n*   **Self-RAG** is mentioned as proposing a critic model to decide *whether* to retrieve, but the CRAG excerpt distinguishes its own contribution as focusing on scenarios where the retriever returns *inaccurate* results and designing corrective strategies for those results [crag \u00a72 Related Work].\n*   **Yoran et al. (2024)** is mentioned as designing an NLI model to identify irrelevant context, which is a form of retrieval filtering/evaluation, but the primary focus of the provided text is on CRAG's corrective strategy and GraphRAG's indexing method [crag \u00a72 Related Work].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG proposes a plug-and-play method to improve the efficient utilization of retrieved documents.\",\n    \"CRAG designs corrective strategies for RAG.\",\n    \"CRAG introduces a Retrieval Evaluator to estimate relevance scores.\",\n    \"CRAG triggers actions labeled as Correct, Incorrect, or Ambiguous.\",\n    \"CRAG refines, discards, or supplements retrieved documents before generation.\",\n    \"GraphRAG proposes a graph-based approach.\",\n    \"GraphRAG uses an LLM to build a graph index in two stages.\",\n    \"The first stage of GraphRAG involves deriving an entity knowledge graph from source documents.\",\n    \"The second stage of GraphRAG involves pre-generating community summaries.\",\n    \"GraphRAG focuses on how information is indexed and retrieved via community summaries.\",\n    \"GraphRAG aims to answer global questions.\",\n    \"GraphRAG contrasts with conventional vector RAG.\",\n    \"Self-RAG proposes a critic model to decide whether to retrieve.\",\n    \"CRAG distinguishes its contribution by focusing on scenarios where the retriever returns inaccurate results.\",\n    \"CRAG designs corrective strategies for inaccurate retrieval results.\",\n    \"Yoran et al. (2024) designed an NLI model to identify irrelevant context.\",\n    \"The NLI model by Yoran et al. (2024) is a form of retrieval filtering or evaluation.\",\n    \"The provided text primarily focuses on CRAG's corrective strategy and GraphRAG's indexing method.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 331,
+    "prompt_eval_count": 413,
+    "total_duration": 26534173664
+  }
+}

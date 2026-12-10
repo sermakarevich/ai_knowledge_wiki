@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: The papers in the provided excerpts that specifically address multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures are [rag_survey] and [raptor].\n\n[rag_survey] discusses multi-hop retrieval techniques designed to delve into graph-structured data sources and extract interconnected information. It also highlights the development of RAG methods for super-long contexts to handle integrative or summary questions requiring the reading of large amounts of material. Additionally, it details recursive retrieval involving a structured index to process data hierarchically, including summarizing sections before performing retrieval.\n\n[raptor] explicitly addresses retrieval with recursive summaries, noting that this approach offers significant improvements over traditional retrieval-augmented LMs on tasks involving complex, multi-step reasoning and multi-document contexts.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention the other two specific papers required by the reference answer ('Lost in the Middle' and 'From Local to Global'), instead citing a generic survey.\"\n}",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 406,
+    "total_duration": 1165480113
+  }
+}

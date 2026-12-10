@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the two papers differ significantly in their use of the BEIR benchmark:\n\n**ColBERTv2** evaluates extensively on BEIR as part of its out-of-domain retrieval quality assessment (\u00a75.2). Specifically, it:\n- Reports results using the **nDCG@10** metric [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n- Compares against a wide range of systems, including ColBERT, DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2 [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n- Divides the evaluation into **\"search\"** (natural queries and questions) and **\"semantic relatedness\"** (e.g., citation-relatedness, claim verification) task categories [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n- Finds that ColBERTv2 has an advantage on six benchmarks and ties SPLADEv2 on two, with the largest improvements on NQ, TREC-COVID, and FiQA-2018, while SPLADEv2 leads on five benchmarks [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n- Contextualizes BEIR as a heterogeneous suite for \"zero-shot IR\" tasks spanning bio-medical, financial, and scientific domains, while noting that many of its datasets capture broad semantic relatedness rather than natural search [colbertv2 \u00a72.4 Out-of-Domain Evaluation in IR].\n\n**RAPTOR**, in contrast, does **not** evaluate on BEIR in the provided excerpts. Its experimental evaluation focuses on different benchmarks:\n- **NarrativeQA** (reporting ROUGE-L, BLEU-1, BLEU-4, and METEOR) [raptor \u00a74 EXPERIMENTS].\n- **QuALITY** (reporting accuracy on test set and hard subset) [raptor \u00a74 EXPERIMENTS].\n- **QASPER** (reporting F-1 scores) [raptor \u00a74 EXPERIMENTS].\n\nIn summary, ColBERTv2 uses BEIR as a central out-of-domain evaluation benchmark with detailed per-dataset comparisons, while RAPTOR's reported experiments do not include BEIR at all, instead relying on QA-focused datasets (NarrativeQA, QuALITY, QASPER) to demonstrate retrieval quality.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 evaluates on the BEIR benchmark.\",\n    \"ColBERTv2 uses BEIR for out-of-domain retrieval quality assessment.\",\n    \"ColBERTv2 reports results using the nDCG@10 metric on BEIR.\",\n    \"ColBERTv2 compares against ColBERT on BEIR.\",\n    \"ColBERTv2 compares against DPR-MARCO on BEIR.\",\n    \"ColBERTv2 compares against ANCE on BEIR.\",\n    \"ColBERTv2 compares against MoDIR on BEIR.\",\n    \"ColBERTv2 compares against TAS-B on BEIR.\",\n    \"ColBERTv2 compares against SPLADEv2 on BEIR.\",\n    \"ColBERTv2 compares against RocketQAv2 on BEIR.\",\n    \"ColBERTv2 divides BEIR evaluation into 'search' and 'semantic relatedness' task categories.\",\n    \"ColBERTv2 finds an advantage on six BEIR benchmarks.\",\n    \"ColBERTv2 ties SPLADEv2 on two BEIR benchmarks.\",\n    \"ColBERTv2 shows the largest improvements on NQ, TREC-COVID, and FiQA-2018.\",\n    \"SPLADEv2 leads on five BEIR benchmarks.\",\n    \"ColBERTv2 contextualizes BEIR as a heterogeneous suite for zero-shot IR tasks.\",\n    \"ColBERTv2 notes that many BEIR datasets capture broad semantic relatedness rather than natural search.\",\n    \"RAPTOR does not evaluate on the BEIR benchmark in the provided excerpts.\",\n    \"RAPTOR evaluates on the NarrativeQA benchmark.\",\n    \"RAPTOR reports ROUGE-L scores on NarrativeQA.\",\n    \"RAPTOR reports BLEU-1 scores on NarrativeQA.\",\n    \"RAPTOR reports BLEU-4 scores on NarrativeQA.\",\n    \"RAPTOR reports METEOR scores on NarrativeQA.\",\n    \"RAPTOR evaluates on the QuALITY benchmark.\",\n    \"RAPTOR reports accuracy on the QuALITY test set.\",\n    \"RAPTOR reports accuracy on the QuALITY hard subset.\",\n    \"RAPTOR evaluates on the QASPER benchmark.\",\n    \"RAPTOR reports F-1 scores on QASPER.\",\n    \"ColBERTv2 uses BEIR as a central out-of-domain evaluation benchmark.\",\n    \"RAPTOR relies on QA-focused datasets to demonstrate retrieval quality.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 518,
+    "prompt_eval_count": 545,
+    "total_duration": 4326517295
+  }
+}

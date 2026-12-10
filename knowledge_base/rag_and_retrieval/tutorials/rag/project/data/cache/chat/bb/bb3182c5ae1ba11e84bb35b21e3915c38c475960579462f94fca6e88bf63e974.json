@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. Knowledge Graphs and Hierarchical Structures**\n*   **GraphRAG (From Local to Global: A GraphRAG Approach to Query-Focused Summarization):** This paper proposes a GraphRAG approach that utilizes knowledge graphs to construct hierarchical structures for documents. It uses nodes to represent paragraphs or structures and edges to indicate semantic or lexical similarity, aiming to maintain consistency and reduce hallucinations by delineating connections between concepts [graphrag \u00a7References].\n*   **RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey):** This survey discusses \"Knowledge Graph index\" methods, such as **KGP**, which builds an index between multiple documents using a Knowledge Graph consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity) to address retrieval and reasoning in multi-document environments [rag_survey \u00a7B. Indexing Optimization]. It also mentions **RAPTOR**, which uses recursive abstractive processing for tree-organized retrieval [graphrag \u00a7References].\n*   **RAG Survey:** The survey also highlights **Small2Big**, a method where sentences are used as retrieval units, but preceding and following sentences are provided as context to the LLM, effectively creating a hierarchical or expanded context structure rather than a single flat chunk [rag_survey \u00a7B. Indexing Optimization].\n\n**2. Iterative and Self-Reflective Loops**\n*   **RAG Survey:** The survey describes **Selfmem**, which iteratively creates an unbounded memory pool with a retrieval-enhanced generator. It uses a memory selector to choose outputs that serve as dual problems to the original question, thereby self-enhancing the generative model through an iterative loop [rag_survey \u00a7A. Retrieval Source].\n*   **RAG Survey:**",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG proposes a GraphRAG approach that utilizes knowledge graphs to construct hierarchical structures for documents.\",\n    \"GraphRAG uses nodes to represent paragraphs or structures.\",\n    \"GraphRAG uses edges to indicate semantic or lexical similarity.\",\n    \"GraphRAG aims to maintain consistency and reduce hallucinations by delineating connections between concepts.\",\n    \"The RAG Survey discusses Knowledge Graph index methods.\",\n    \"KGP is a Knowledge Graph index method discussed in the RAG Survey.\",\n    \"KGP builds an index between multiple documents using a Knowledge Graph.\",\n    \"KGP's Knowledge Graph consists of nodes representing paragraphs or structures.\",\n    \"KGP's Knowledge Graph consists of edges representing semantic or lexical similarity.\",\n    \"KGP addresses retrieval and reasoning in multi-document environments.\",\n    \"The RAG Survey mentions RAPTOR.\",\n    \"RAPTOR uses recursive abstractive processing for tree-organized retrieval.\",\n    \"The RAG Survey highlights Small2Big.\",\n    \"Small2Big uses sentences as retrieval units.\",\n    \"Small2Big provides preceding and following sentences as context to the LLM.\",\n    \"Small2Big creates a hierarchical or expanded context structure rather than a single flat chunk.\",\n    \"The RAG Survey describes Selfmem.\",\n    \"Selfmem iteratively creates an unbounded memory pool with a retrieval-enhanced generator.\",\n    \"Selfmem uses a memory selector to choose outputs that serve as dual problems to the original question.\",\n    \"Selfmem self-enhances the generative model through an iterative loop.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 340,
+    "prompt_eval_count": 422,
+    "total_duration": 29015983577
+  }
+}

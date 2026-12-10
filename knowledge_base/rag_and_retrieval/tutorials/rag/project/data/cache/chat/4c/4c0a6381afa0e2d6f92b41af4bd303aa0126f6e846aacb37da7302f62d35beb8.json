@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: The provided materials do not contain any information about Perplexity AI, its proprietary algorithms, or its internal data pipelines for ranking search results. None of the referenced papers discuss Perplexity AI as a system or product.\n\nWhat the papers do describe are open-source or research-oriented RAG approaches:\n\n- **CRAG (Corrective Retrieval Augmented Generation)** trains a lightweight retrieval evaluator to assess the overall quality of retrieved documents for a given query and triggers different knowledge retrieval actions based on confidence levels. When retrieved results are deemed irrelevant, the system rewrites inputs into keyword-based queries using ChatGPT, then uses a commercial web search API to generate URL links. It prefers authoritative sources like Wikipedia to mitigate biases or unreliable information, transcribes web page content, and applies a knowledge refinement method to derive relevant external knowledge.\n\n- The **RAG survey** notes that CRAG's approach of using a confidence-based retrieval evaluator and triggering different actions is one trend in the field, alongside the introduction of small language models with specific functionalities into RAG pipelines.\n\n- The **failure-points paper** highlights fundamental challenges in RAG systems, including hallucinations (where the LLM produces a response that looks right but is incorrect), and discusses evaluation methods like OpenEvals, noting that automated evaluation can be more pessimistic than human raters in domain-specific settings.\n\nHowever, no details about Perplexity AI's proprietary ranking algorithms, internal data pipelines, or any comparison between Perplexity AI and these open-source methods are present in the available information. To answer that specific question, one would need access to Perplexity AI's own technical documentation or publications, which are not included here.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the provided documents do not contain information about Perplexity AI's proprietary algorithms or data pipelines. It explicitly states that the question is not answerable from the documents and avoids hallucinating specific details, instead summarizing what the documents *do* contain to provide context.\"\n}",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 451,
+    "total_duration": 1322277053
+  }
+}

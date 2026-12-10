@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR [63] / Raptor [63]:** This method uses recursive abstractive processing for tree-organized retrieval [rag_survey][graphrag]. It is described as creating increasingly global summaries by using an LLM to create summaries spanning a community hierarchy [graphrag].\n*   **G-Retriever [84]:** This approach integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension and question-answering capabilities, employing the Prize-Collecting Steiner Tree (PCST) optimization for targeted graph retrieval [rag_survey].\n*   **ToC [57]:** Listed in the comparison table with a \"Recursive\" tuning/inference process, utilizing a Search Engine and Wikipedia as sources [rag_survey].\n*   **IRCoT [61]:** Listed in the comparison table with a \"Recursive\" tuning/inference process, utilizing Wikipedia as a source [rag_survey].\n*   **Iter-RETGEN [14]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia as a source [rag_survey].\n*   **ITRG [59]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia as a source [rag_survey].\n*   **ARM-RAG [73]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing a dataset-base source [rag_survey].\n*   **GenRead [13]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing LLMs as a source [rag_survey].\n*   **KALMV [82]:** Listed in the comparison table with an \"Iterative\" inference process for Knowledge Graph (KG) retrieval (Triplet granularity) [rag_survey].\n*   **RoG [83]:** Listed in the comparison table with an \"Iterative\" inference process for Knowledge Graph (KG) retrieval (Triplet granularity) [rag_survey].\n*   **1-PAGER [68]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia and Document granularity [rag_survey].\n*   **DSP [23]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia and Document granularity [rag_survey].\n*   **CoQ [51]:** Listed in the comparison table with an \"Iterative\" inference process, utilizing Wikipedia and Chunk granularity [rag_survey].\n*   **Self-RAG [25]:** Listed in the comparison table with an \"Adaptive\" inference process (a form of self-reflection/selection), utilizing Wikipedia and Chunk granularity [rag_survey].\n*   **SKR [58]:** Listed in the comparison table with an \"Adaptive\" inference process, applying retrieval enhancement selectively by classifying questions as known or unknown [rag_survey].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and Self-RAG but fails to identify 'From Local to Global' (Graph RAG), instead listing numerous other papers not mentioned in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 57,
+    "prompt_eval_count": 874,
+    "total_duration": 1445806775
+  }
+}

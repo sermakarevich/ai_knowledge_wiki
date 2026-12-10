@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the corpus, several papers propose alternatives to standard flat top-*k* chunk retrieval. They cluster into two broad families: **knowledge-graph structures** and **iterative / self-reflective loops**.\n\n### Knowledge-graph / hierarchical-structure alternatives\n\n- **GraphRAG** [2]: This is the most prominent structural alternative in the corpus. Rather than retrieving a flat set of semantically similar chunks, GraphRAG has an LLM build a two-stage graph index: first an **entity knowledge graph** derived from the source documents, then **pregenerated community summaries** for all groups of related entities. This graph structure lets the system answer *global* sense-making questions (e.g., \"What are the main themes in the dataset?\") that canonical vector-RAG, which retrieves the top-*k* nearest records in embedding space, cannot handle [2]. The corpus explicitly contrasts GraphRAG with what it calls \"vector RAG,\" i.e., the family of conventional approaches that rely on embedding similarity and a fixed number of retrieved records [2].\n\n### Iterative / self-reflective loop alternatives\n\n- **ITERRETGEN [14]**: Referenced in the modular-orchestration discussion, this system employs an **iterative Retrieve-Read-Retrieve-Read flow**, where the output of one reading step feeds back into the next retrieval step, allowing the system to progressively refine its context [1].\n\n- **Self-RAG [25]** and **FLARE [24]**: Both are cited as examples of **adaptive retrieval**, a paradigm in which the system *evaluates the necessity of retrieval* for each turn rather than blindly fetching top-*k* chunks. Self-RAG in particular uses LLM-generated special tokens to decide whether to retrieve, making it a self-reflective control loop [1].\n\n- **Iterative, recursive, and adaptive retrieval (Fig. 5)**: The corpus describes three additional augmentation processes beyond \"once retrieval\": (1) *iterative retrieval*, alternating retrieval and generation for richer context at each step; (2) *recursive retrieval*, decomposing a query into sub-problems and solving them through successive retrieve-and-generate cycles; and (3) *adaptive retrieval*, where the system autonomously decides *whether* to retrieve and *when* to stop, often via LLM-generated control tokens [1].\n\n- **DSP (Demonstrate-Search-Predict) [23]**: Cited as a framework that orchestrates module interactions dynamically, using the output of one module to bolster another, rather than a single flat retrieval-then-generate pipeline [1].\n\n### What is *not* in the corpus\n\nThe sources do not explicitly discuss **hierarchical tree** structures (e.g., RAPTOR-style recursive summarization trees) as a retrieval alternative. The closest structural proposal is GraphRAG's community-summary hierarchy over a knowledge graph [2].\n\n### Practical framing\n\nThe corpus notes that RAG's chunk-and-retrieve design offers pragmatic advantages\u2014easy knowledge updates, per-chunk access control\u2014while acknowledging that \"optimal strategies for chunk embedding, retrieval, and contextual fusion remain active research\" [3]. The structural and iterative alternatives above are presented as ways to go beyond the limitations of a single flat top-*k* lookup while preserving those operational benefits.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies Self-RAG and a Graph RAG approach (GraphRAG) but fails to identify RAPTOR, which is explicitly listed in the reference answer as a key paper proposing hierarchical tree structures.\"\n}",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 926,
+    "total_duration": 1378860620
+  }
+}

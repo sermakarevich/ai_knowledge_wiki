@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**Role of the contrastive encoder in HyDE:**\n\nThe HyDE paper describes the contrastive encoder as performing the second step of its two-stage pipeline. Specifically, it states: \"we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder's dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding.\" The resulting vector is then used to search against corpus embeddings, and \"the retrieval leverages document-document similarity encoded in the inner-product during contrastive training.\" Notably, \"the query-document similarity score is no longer explicitly modeled nor computed\" \u2014 instead, the task is recast as document-document similarity. [hyde \u00a71 Introduction]\n\n**Regarding the 2020 Izacard and Grave paper in the Dense Passage Retrieval paper's references:**\n\nI cannot answer this from the provided documents. The excerpts contain the Dense Passage Retrieval paper (Karpukhin et al., 2020) only as a *citation entry* within the reference lists of ColBERTv2 and HyDE, but the actual references section of the Dense Passage Retrieval paper itself is not included in the provided excerpts. The 2020 Izacard and Grave paper that does appear in the provided excerpts \u2014 \"A memory efficient baseline for open domain question answering\" (arXiv:2012.15156) \u2014 is listed in the **ColBERTv2** references, not in the Dense Passage Retrieval paper's references. [colbertv2 \u00a7References]",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as performing the second step of its two-stage pipeline.\",\n    \"The HyDE paper states that an unsupervised contrastive encoder is used to encode a document into an embedding vector.\",\n    \"The HyDE paper states that the encoder's dense bottleneck serves as a lossy compressor.\",\n    \"The HyDE paper states that extra hallucinated details are filtered out from the embedding.\",\n    \"The resulting embedding vector is used to search against corpus embeddings.\",\n    \"The HyDE paper states that retrieval leverages document-document similarity encoded in the inner-product during contrastive training.\",\n    \"The HyDE paper states that the query-document similarity score is no longer explicitly modeled nor computed.\",\n    \"The HyDE paper states that the task is recast as document-document similarity.\",\n    \"The provided excerpts contain the Dense Passage Retrieval paper (Karpukhin et al., 2020) only as a citation entry within the reference lists of ColBERTv2 and HyDE.\",\n    \"The actual references section of the Dense Passage Retrieval paper is not included in the provided excerpts.\",\n    \"The 2020 Izacard and Grave paper titled 'A memory efficient baseline for open domain question answering' appears in the provided excerpts.\",\n    \"The 2020 Izacard and Grave paper is listed in the ColBERTv2 references.\",\n    \"The 2020 Izacard and Grave paper is not listed in the Dense Passage Retrieval paper's references within the provided excerpts.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 342,
+    "prompt_eval_count": 372,
+    "total_duration": 3049576928
+  }
+}

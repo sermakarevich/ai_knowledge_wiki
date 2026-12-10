@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Write a plausible, concrete answer to the question as if you already knew it. Two to four sentences, no citations, no hedging.",
+          "role": "system"
+        },
+        {
+          "content": "You are preparing a synthetic answer for a dense search engine. Using ONLY the information implied by the question, write the two-to-four-sentence passage a real answer would look like, in plain prose. Do not cite, do not hedge, do not say 'I cannot answer'.\n\nQuestion: How do the papers differ in the kind of external knowledge source they retrieve from?\n\nSynthetic answer:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0.5
+    }
+  },
+  "response": "The papers differ primarily in the nature of the external data they query, ranging from static, curated knowledge bases like Wikipedia to dynamic, unstructured web corpora. Some studies focus on retrieving from specialized, domain-specific databases with structured entities, while others rely on general-purpose search engines that return raw text snippets. This distinction affects the type of reasoning required, as structured sources demand entity matching, whereas unstructured sources necessitate semantic understanding and context integration.",
+  "usage": {
+    "eval_count": 90,
+    "prompt_eval_count": 125,
+    "total_duration": 50403874595
+  }
+}

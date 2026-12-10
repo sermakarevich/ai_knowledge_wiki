@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.1 Tasks, Datasets and Metrics**]\nFactScore (Min et al., 2023) was adopted as the evaluation metric for Biography. Readers can refer to Appendix B.1 for more details. The same metrics are used because our proposed method is comparable to previous studies, since we used the same retrieval results as previous work. The difference lies in that our motivation is to improve the retrieval quality by correcting the retrieval results that the system judges to be of low quality. This can be analogous to RAG\u2019s augmentation to standalone parameterized language models and we further augment RAG with corrective strategies.\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > 4 EXPERIMENTS > 5.2 ANALYSIS]\nFigure 3b shows the effects of changing the weighting term for **<mark>I</mark> S** **<mark>S</mark> UP** , which criticizes how supported the output is by the text passage. As the figure shows, increasing the weight leads to positive effects on the models\u2019 citation precision since this puts more emphasis on whether model generation is supported by the evidence. On the \n\n9 \n\n\n\n<!-- page 10 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\n55<br>50 73 Pop Bio.<br>60<br>45<br>72 S & P 92.5 70.0<br>40<br>I S R EL 95.0 90.0<br>35 71 40 I S S UP 90.0 85.0<br>0 50 100 150 0 100 0 100<br>Num of training (k) Num of training (k) Num of training (k)<br>(d) Human evaluation on PopQA<br>(a) PopQA (b) PubHealth (c) ASQA (prec) and Bio generation.<br>Perfomance<br><!-- End of picture text -->\n\nFigure 4: **Training scale and Human analysis:** (a) (b) (c) **Training scale analysis** shows the effect of the training data scale on PopQA, PubHealth and ASQA (citation precision), respectively. (d) **Human analysis** on SELF-RAG outputs as well as reflection tokens.\n\n[dpr \u00a7**Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.1 Overview**]\n> 3The ideal size and boundary of a text passage are functions of both the retriever and reader. We also experimented with natural paragraphs in our preliminary trials and found that using fixed-length passages performs better in both retrieval and final QA accuracy, as observed by Wang et al. (2019). \n\n> 4Exceptions include (Seo et al., 2019) and (Roberts et al., 2020), which _retrieves_ and _generates_ the answers, respectively. \n\n\n\n<!-- page 3 -->\nAt run-time, DPR applies a different encoder _EQ_ ( _\u00b7_ ) that maps the input question to a _d_ -dimensional vector, and retrieves _k_ passages of which vectors are the closest to the question vector.\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **4 LoTTE: Long-Tail, Cross-Domain Retrieval Evaluation**]\nAppendix D reports on the breakdown of constituent communities per topic, the construction procedure of LoTTE as well as licensing considerations, and relevant statistics. Figures 5 and 6 quantitatively compare the search and forum queries. \n\n## **5 Evaluation** \n\nWe now evaluate ColBERTv2 on passage retrieval tasks, testing its quality within the training domain (\u00a75.1) as well as outside the training domain in zero-shot settings (\u00a75.2). Unless otherwise stated, we compress ColBERTv2 embeddings to _b_ = 2 bits per dimension in our evaluation. \n\n### **5.1 In-Domain Retrieval Quality** \n\nSimilar to related work, we train for IR tasks on MS MARCO Passage Ranking (Nguyen et al., 2016).\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**]\nTo modulate the input context length in this task, we increase or decrease the number of retrieved documents that do not contain the answer (Figure 4). \n\nFollowing Kandpal et al. (2022) and Mallen et al. (2023), we use accuracy as our primary evaluation metric, judging whether any of the correct answers (as taken from the NaturalQuestions annotations) appear in the predicted output. \n\n2Ambiguity in NaturalQuestions-Open means that a small number of distractor passages may contain a reasonable answer.\n\nQuestion: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1166,
+    "total_duration": 1040602323
+  }
+}

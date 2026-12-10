@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n 1 dominates the posterior when \u201cA Farewell to Arms\u201d is generated. Intriguingly, after the first token of each book is generated, the document posterior flattens. This observation suggests that the generator can complete the titles without depending on specific documents. In other words, the model\u2019s parametric knowledge is sufficient to complete the titles. We find evidence for this hypothesis by feeding the BART-only baseline with the partial decoding <mark>`\"The Sun` .</mark> BART completes the generation <mark>`\"The Sun Also Rises\"`</mark> `is a` <mark>`novel`</mark> `by` <mark>`this`</mark> `a` <mark>`uthor`</mark> `of` <mark>`\"The Sun\n\n[excerpt 2]\n> `by` <mark>`this`</mark> `a` <mark>`uthor`</mark> `of` <mark>`\"The Sun Also Rises\"`</mark> indicating the title \"The Sun Also Rises\" is stored in BART\u2019s parameters. Similarly, BART will complete the partial decoding <mark>`\"The Sun Also Rises\"`</mark> `is a` <mark>`novel`</mark> `by` <mark>`this`</mark> `a` <mark>`uthor`</mark> `of \"A` with <mark>`\"The Sun Also Rises\"`</mark> `is a` <mark>`novel`</mark> `by` <mark>`this`</mark> `a`\n\n[excerpt 3]\n3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does not require. \n\n6 \n\n\n\n<!-- page 7 -->\n\n\n<!-- Start of picture text -->\nDocument 1 : his works are considered classics of American Doc 1<br>literature ... His wartime experiences formed the basis for his novel Doc 2<br>\u201dA Farewell to Arms\u201d  (1929) ... Doc 3<br>Document 2 : ... artists of the 1920s \u201dLost Generation\u201d expatriate Doc 4<br>community. His debut novel,  \u201dThe Sun Also Rises\u201d , was published<br>in 1926.\n\n[excerpt 4]\n -->\nDocument 1 : his works are considered classics of American Doc 1<br>literature ... His wartime experiences formed the basis for his novel Doc 2<br>\u201dA Farewell to Arms\u201d  (1929) ... Doc 3<br>Document 2 : ... artists of the 1920s \u201dLost Generation\u201d expatriate Doc 4<br>community. His debut novel,  \u201dThe Sun Also Rises\u201d , was published<br>in 1926. Doc 5<br>BOS \u201d TheSunAlsoR ises \u201d is a novelbythisauthorof \u201d AFarewell toArms\u201d<br><!-- End of picture text -->\n\nFigure 2: RAG-Token document posterior _p_ ( _zi|x, yi, y\u2212i_\n\n[excerpt 5]\n>View tool guide<br>Select an option<br>Subject : Hemingway<br>Note: Some questions are Sentence A is more<br>control questions. We require Sentence A : \"The Sun Also Rises\" is a novel by this author of \"A true<br>good accuracy on our control Farewell to Arms\" Sentence B is more 2<br>questions to accept true<br>responses. Sentence B: This author of \"The Sun Also Rises\" was born in Both sentences are<br>Indicate which one of the Havana, Cuba, the son of Spanish immigrants true<br>following sentences is more Both sentences are<br>factually true with respect to completely untrue<br>the subject. Using the<br>internet to check whether<br>the sentences are true is<br>encour",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Experiments demonstrate that BART\u2019s parametric knowledge is sufficient to complete titles like \"The Sun Also Rises\" and \"A Farewell to Arms\" without relying on specific retrieved documents, as evidenced by the flattening of the document posterior after the first token and successful completions of partial decodings. In a 3-way classification task regarding Hemingway, RAG scores are within 4.3% of state-of-the-art models that require complex pipelines and intermediate retrieval supervision, while RAG does not. The analysis includes specific document excerpts noting that \"A Farewell to Arms\" (1929) was based on wartime experiences and \"The Sun Also Rises\" (1926) was the author\u2019s debut novel, alongside control questions verifying facts such as the author\u2019s birth in Havana, Cuba.",
+  "usage": {
+    "eval_count": 168,
+    "prompt_eval_count": 894,
+    "total_duration": 2353310959
+  }
+}

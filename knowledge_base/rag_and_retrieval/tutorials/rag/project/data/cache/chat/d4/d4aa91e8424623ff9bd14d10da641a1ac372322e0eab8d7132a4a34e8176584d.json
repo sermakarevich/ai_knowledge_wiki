@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: The papers across the four groups differ in the type of external knowledge source they retrieve from, reflecting a progression from a single, well-defined corpus to increasingly diverse and structured knowledge representations:\n\n**Group 0 (2004.04906, 2005.11401, 2112.01488):** These papers retrieve from **Wikipedia** specifically. The Retrieval-Augmented Generation paper (2005.11401) uses a Wikipedia dump as its retrieval corpus for the FEVER fact-verification task, and the ColBERTv2 paper (2112.01488) works within retrieval benchmarks grounded in Wikipedia-based text corpora.\n\n**Group 1 (2212.10496, 2307.03172, 2309.15217):** These papers retrieve from **general documents or text passages** drawn from various text corpora. For example, 2212.10496 works with scientific paper passages (SciFact), 2307.03172 uses retrieved documents in a multi-document QA setup, and 2309.15217 evaluates retrieval from large text corpora. The common thread is unstructured text passages rather than a single named source.\n\n**Group 2 (2310.11511, 2312.10997, 2401.05856):** The survey paper 2312.10997 highlights a **broad taxonomy of retrieval sources**, including:\n- **Text** (Wikipedia, datasets like FactoW, search engines)\n- **Semi-structured data** (e.g., PDF documents)\n- **Structured data** (Knowledge Graphs)\n- **LLMs-Generated Content** (exploiting the LLM's own internal knowledge)\n\nThis group represents the widest range of source types, acknowledging that retrieval sources have evolved beyond plain text.\n\n**Group 3 (2401.15884, 2401.18059, 2404.16130):** These papers retrieve from **knowledge graphs** specifically. Paper 2404.16130 employs a GraphRAG approach that extracts entities, relationships, and claims from text to construct knowledge graphs, which then serve as the retrieval backbone. This is consistent with industry tools like Neo4J's GraphRAG ecosystem and NebulaGraph's graph-based RAG.\n\n**In summary**, the key differences lie in specificity and structure: Group 0 is anchored to a single well-known corpus (Wikipedia); Group 1 generalizes to arbitrary text passages; Group 2 encompasses the full spectrum of source types (text, semi-structured, structured, and LLM-generated); and Group 3 narrows focus to structured knowledge graphs as the primary retrieval source. This progression reflects the broader evolution of RAG systems from simple text retrieval toward more structured and diverse knowledge representations.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the distinction between unstructured text and structured knowledge graphs, but it incorrectly categorizes papers 2401.15884 and 2401.05856 as using knowledge graphs, whereas the reference states they focus on document quality/relevance for hallucination correction, and it misses the specific mention of hierarchical representations for 2401.18059.\"\n}",
+  "usage": {
+    "eval_count": 107,
+    "prompt_eval_count": 923,
+    "total_duration": 1823026609
+  }
+}

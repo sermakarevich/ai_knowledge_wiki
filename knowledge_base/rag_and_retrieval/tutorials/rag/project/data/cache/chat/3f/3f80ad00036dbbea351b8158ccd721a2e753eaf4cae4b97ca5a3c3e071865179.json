@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\nReference answer: Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\nModel's answer: Based on the provided excerpts, the GraphRAG approach processes source documents by dividing them into text chunks and then utilizing **graph community summaries** at various levels (C0, C1, C2, C3) to answer queries [graphrag \u00a74.1.2]. Specifically, it uses a map-reduce approach to generate these summaries from the source texts [graphrag \u00a74.1.2].\n\nIn contrast, the Dense Passage Retrieval (DPR) approach involves splitting original passages into a pool of candidate passages for retrieval, where the system retrieves top-k passages (e.g., top-20 or top-100) that contain the answer [dpr \u00a75]. The excerpts do not explicitly detail the specific tokenization or chunking size for DPR's initial processing, but they indicate that DPR relies on retrieving specific passages from a candidate pool rather than generating hierarchical community summaries [dpr \u00a75].\n\nTherefore, the key difference described is that GraphRAG generates **community summaries** from chunks to answer queries, while DPR retrieves **specific passages** from a candidate pool based on relevance [graphrag \u00a74.1.2], [dpr \u00a75].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Graph RAG processes chunks to build a structure (though it incorrectly specifies 'community summaries' instead of the reference's 'entities and relationships/knowledge graph') and contrasts this with DPR's retrieval of passages, but it fails to mention the specific mechanism of using chunks as positive/negative examples for training a similarity-based model as required by the reference.\"\n}",
+  "usage": {
+    "eval_count": 94,
+    "prompt_eval_count": 433,
+    "total_duration": 1824361447
+  }
+}

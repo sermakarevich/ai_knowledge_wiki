@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ## III. RETRIEVAL\nIn the context of RAG, it is crucial to efficiently retrieve relevant documents from the data source. There are several key issues involved, such as the retrieval source, retrieval granularity, pre-processing of the retrieval, and selection of the corresponding embedding model.\n\n[1] When trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever. In addition to in-domain quality, we seek a retriever that generalizes \"zeroshot\" to domain-specific corpora and long-tail topics, ones that are often under-represented in large public training sets. To this end, we evaluate ColBERTv2 on a wide array of _out-of-domain_ benchmarks. These include three Wikipedia Open-QA retrieval tests and 13 diverse retrieval and semanticsimilarity tasks from BEIR (Thakur et al., 2021). In addition, we introduce a new benchmark, dubbed **LoTTE** , for <u>Long-Tail Topic-stratified Evaluation</u> for IR that features 12 domain-specific search tests, spanning StackExchange communities and using queries from GooAQ (Khashabi et al., 2021). LoTTE focuses on relatively long-tail topics in its passages, unlike the Open-QA tests and many of the BEIR tasks, and evaluates models on their capacity to answer natural search queries with a practical intent,\n\n[2] - [160] Y. Hoshi, D. Miyashita, Y. Ng, K. Tatsuno, Y. Morioka, O. Torii, and J. Deguchi, \"Ralle: A framework for developing and evaluating retrieval-augmented large language models,\" _arXiv preprint arXiv:2308.10633_ , 2023.\n- [161] J. Liu, \"Building production-ready rag applications,\" https://www.ai. engineer/summit/schedule/building-production-ready-rag-applications, 2023.\n- [162] I. Nguyen, \"Evaluating rag part i: How to evaluate document retrieval,\" https://www.deepset.ai/blog/rag-evaluation-retrieval, 2023.\n- [163] Q. Leng, K. Uhlenhuth, and A. Polyzotis, \"Best practices for llm evaluation of rag applications,\" https://www.databricks.com/blog/ LLM-auto-eval-best-practices-RAG, 2023.\n- [164] S. Es, J. James, L. Espinosa-Anke, and S. Schockaert, \"Ragas: Automated evaluation of retrieval augmented generation,\" _arXiv preprint arXiv:2309.15217_ , 2023.\n\n[3] - We have summarized the current assessment methods of RAG, covering 26 tasks, nearly 50 datasets, outlining the evaluation objectives and metrics, as well as the current evaluation benchmarks and tools. Additionally, we anticipate future directions for RAG, emphasizing potential enhancements to tackle current challenges.\nThe paper unfolds as follows: Section II introduces the main concept and current paradigms of RAG. The following three sections explore core components\u2014\"Retrieval\", \"Generation\" and \"Augmentation\", respectively. Section III focuses on optimization methods in retrieval,including indexing, query and embedding optimization. Section IV concentrates on postretrieval process and LLM fine-tuning in generation. Section V analyzes the three augmentation processes. Section VI focuses on RAG's downstream tasks and evaluation system. Section VII mainly discusses the challenges that RAG currently\n\n[4] ### **4 Results**  \n#### **4.1 Open-domain Question Answering**\nTable 1 shows results for RAG along with state-of-the-art models. On all four open-domain QA tasks, RAG sets a new state of the art (only on the T5-comparable split for TQA). RAG combines the generation flexibility of the \"closed-book\" (parametric only) approaches and the performance of \"open-book\" retrieval-based approaches. Unlike REALM and T5+SSM, RAG enjoys strong results without expensive, specialized \"salient span masking\" pre-training [20]. It is worth noting that RAG's retriever is initialized using DPR's retriever, which uses retrieval supervision on Natural Questions and TriviaQA. RAG compares favourably to the DPR QA system, which uses a BERT-based \"crossencoder\" to re-rank documents, along with an extractive reader. RAG demonstrates that neither a re-ranker nor extractive reader is necessary for state-of-the-art performance.\n\nClaims:\n- The assistant does not have information about a 'Temporal-Contextual Retrieval' model.\n- The assistant does not have information about a '2027 Open-Domain QA benchmark'.\n- The assistant does not have information about a paper titled 'Advancing RAG with Temporal Awareness'.\n- None of the provided sources contain references to the 'Temporal-Contextual Retrieval' model.\n- None of the provided sources contain references to the '2027 Open-Domain QA benchmark'.\n- None of the provided sources contain references to the paper 'Advancing RAG with Temporal Awareness'.\n- The sources discuss RAG evaluation in the context of open-domain QA.\n- The sources mention results on TQA.\n- The sources mention results on Natural Questions.\n- The sources mention results on WebQuestions.\n- The sources discuss retrieval benchmarks such as BEIR.\n- The sources discuss retrieval benchmarks such as LoTTE.\n- The sources discuss various 2023-era RAG evaluation frameworks.\n- Nothing in the provided context matches the specific model described by the user.\n- Nothing in the provided context matches the specific benchmark described by the user.\n- Nothing in the provided context matches the specific paper described by the user.\n- The information requested is not present in the provided context.\n- The assistant has no knowledge of a 2027 paper or model.\n- A 2027 paper or model would be beyond the assistant's training data.\n- The assistant cannot provide the F1 score requested by the user.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The assistant does not have information about a 'Temporal-Contextual Retrieval' model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The assistant does not have information about a '2027 Open-Domain QA benchmark'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The assistant does not have information about a paper titled 'Advancing RAG with Temporal Awareness'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the provided sources contain references to the 'Temporal-Contextual Retrieval' model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the provided sources contain references to the '2027 Open-Domain QA benchmark'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the provided sources contain references to the paper 'Advancing RAG with Temporal Awareness'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources discuss RAG evaluation in the context of open-domain QA.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources mention results on TQA.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources mention results on Natural Questions.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources mention results on WebQuestions.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The sources discuss retrieval benchmarks such as BEIR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources discuss retrieval benchmarks such as LoTTE.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources discuss various 2023-era RAG evaluation frameworks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Nothing in the provided context matches the specific model described by the user.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Nothing in the provided context matches the specific benchmark described by the user.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Nothing in the provided context matches the specific paper described by the user.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The information requested is not present in the provided context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The assistant has no knowledge of a 2027 paper or model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A 2027 paper or model would be beyond the assistant's training data.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The assistant cannot provide the F1 score requested by the user.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 667,
+    "prompt_eval_count": 1378,
+    "total_duration": 5273654176
+  }
+}

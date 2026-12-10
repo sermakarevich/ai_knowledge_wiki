@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the HyDE paper describes the contrastive encoder as serving as a **\"lossy compressor\"** that outputs dense vectors where \"extra (hallucinated) details are filtered out from the embedding\" [hyde \u00a71 Introduction]. It also notes that the encoder captures **document-document similarity** encoded in the inner-product during contrastive training, allowing the system to search against corpus embeddings without explicitly modeling query-document similarity [hyde \u00a71 Introduction].\n\nRegarding the second part of your question, the provided excerpts **do not contain** information about a specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the *Dense Passage Retrieval* paper. The excerpts only mention \"Izacard et al., 2021\" in the context of the Contriever model and unsupervised contrastive learning [hyde \u00a71 Introduction], [hyde \u00a72 Related Works], [hyde \u00a74.1 Setup]. They do not discuss the reference list of the *Dense Passage Retrieval* paper (Karpukhin et al., 2020) or cite a 2020 Izacard/Grave paper.\n\nI cannot answer this from the provided documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as a lossy compressor.\",\n    \"The contrastive encoder outputs dense vectors.\",\n    \"Extra hallucinated details are filtered out from the embedding.\",\n    \"The encoder captures document-document similarity.\",\n    \"Document-document similarity is encoded in the inner-product during contrastive training.\",\n    \"The system can search against corpus embeddings without explicitly modeling query-document similarity.\",\n    \"The provided excerpts do not contain information about a specific 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The provided excerpts do not discuss the reference list of the Dense Passage Retrieval paper.\",\n    \"The provided excerpts do not cite a 2020 Izacard/Grave paper.\",\n    \"The excerpts mention Izacard et al., 2021 in the context of the Contriever model.\",\n    \"The excerpts mention Izacard et al., 2021 in the context of unsupervised contrastive learning.\",\n    \"The answer cannot be derived from the provided documents.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 242,
+    "prompt_eval_count": 299,
+    "total_duration": 3809956770
+  }
+}

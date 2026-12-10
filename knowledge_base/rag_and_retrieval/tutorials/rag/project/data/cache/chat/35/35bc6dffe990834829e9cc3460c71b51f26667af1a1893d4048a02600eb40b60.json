@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [ragas]  highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused). To support the development of such a framework, we have introduced _WikiEval_ , a dataset which human judgements of these three different aspects. Finally, we have also described Ragas, our implementation of the three considered quality aspects. This framework is easy to use and can provide deverlopers of RAG systems with valuable insights, even in the absence of any ground truth. Our evaluation on WikiEval has shown that the predictions from Ragas are\n\n[1] [ragas]  den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan Clark, Diego de Las Casas, Aurelia Guy, Jacob Menick, Roman Ring, Tom Hennigan, Saffron Huang, Loren Maggiore, Chris Jones, Albin Cassirer, Andy Brock, Michela Paganini, Geoffrey Irving, Oriol Vinyals, Simon Osindero, Karen Simonyan, Jack W. Rae, Erich Elsen, and Laurent Sifre. 2022. Improving language models by retrieving from trillions of tokens. In _International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA_ , volume 162 of _\n\n[2] [ragas] , Varun Chandrasekaran, Ronen Eldan, Johannes Gehrke, Eric Horvitz, Ece Kamar, Peter Lee, Yin Tat Lee, Yuanzhi Li, Scott Lundberg, et al. 2023. Sparks of artificial general intelligence: Early experiments with gpt-4. _arXiv preprint arXiv:2303.12712_ . \n\n- Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of deep bidirectional transformers for language understanding. In _Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)_ , pages \n\n[3] [ragas] 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)_ , pages 4171\u20134186, Minneapolis, Minnesota. Association for Computational Linguistics. \n\n- Jinlan Fu, See-Kiong Ng, Zhengbao Jiang, and Pengfei Liu. 2023. Gptscore: Evaluate as you desire. _CoRR_ , abs/2302.04166. \n\n- Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Mingwei Chang. 2020. Retrieval augmented language model pre-training. In _International conference on machine learning_ , pages 3929\u20133938. PMLR. \n\n- Ziwei\n\n[4] [rag_survey]  that allow the model to introspect its outputs. These tokens come in two varieties: \u201cretrieve\u201d and \u201ccritic\u201d. The model autonomously decides when to activate retrieval, or alternatively, a predefined threshold may trigger the process. During retrieval, the generator conducts a fragment-level beam search across multiple paragraphs to derive the most coherent sequence. Critic scores are used to update the subdivision scores, with the flexibility to adjust these weights during inference, tailoring the model\u2019s behavior. Self-RAG\u2019s design obviates the need for additional classifiers or reliance on Natural Language Inference (NLI) models, thus streamlining the decision-making process for when to engage retrieval mechanisms and improving the model\u2019s autonomous judgment capabilities in generating accurate responses. \n\n## VI. TASK AND EVALUATION \n\nThe rapid advancement\n\nClaims:\n- The provided documents do not contain an answer to the question.\n- The provided excerpts are from the Ragas paper.\n- The Ragas paper defines answer relevance as assessing whether the answer addresses the question.\n- The provided excerpts do not contain information regarding a Graph RAG paper.\n- The provided excerpts do not contain information regarding a metric called Directness.\n- The provided excerpts do not contain findings regarding the performance of vector RAG on the Directness metric.\n- One of the provided excerpts is from a survey on Retrieval-Augmented Generation.\n- The survey excerpt does not mention Graph RAG.\n- The survey excerpt does not mention the Directness metric.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain an answer to the question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts are from the Ragas paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Ragas paper defines answer relevance as assessing whether the answer addresses the question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain information regarding a Graph RAG paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain information regarding a metric called Directness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain findings regarding the performance of vector RAG on the Directness metric.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One of the provided excerpts is from a survey on Retrieval-Augmented Generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey excerpt does not mention Graph RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey excerpt does not mention the Directness metric.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 298,
+    "prompt_eval_count": 1057,
+    "total_duration": 2769810342
+  }
+}

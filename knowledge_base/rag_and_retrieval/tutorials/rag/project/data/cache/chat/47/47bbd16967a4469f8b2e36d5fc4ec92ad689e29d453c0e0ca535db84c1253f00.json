@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] Komeili et al., 2022) are integrated as a strategic extension of RAG. Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine. The prompt for rewriting is shown in Appendix A. In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links\n\n[1] Figure 2 and Algorithm 1 present an overview of CRAG at inference, which designs corrective strategies to improve the robustness of generation. Given an input query and the retrieved documents from any retriever, a lightweight retrieval evaluator is constructed to estimate the relevance score of retrieved documents to the input query (Section 4.2). The relevance score is quantified into a total of three confidence degrees and then triggered the corresponding actions: {Correct, Incorrect, Ambiguous} (Section 4.3). If the action Correct is triggered, the retrieved documents will be refined into more precise knowledge strips. This refinement operation involves knowledge decomposition, filter, and recomposition (Section 4.4). If the action Incorrect is triggered, the retrieved documents will be discarded. Instead, web searches are resorted to and regarded as complementary knowledge sources for corrections (Section 4.5). Eventually, when it cannot confidently make a correct or incorrect\n\n[2] This paper studies the problem where RAG-based approaches are challenged if retrieval goes wrong, thereby exposing inaccurate and misleading knowledge to generative LMs. Corrective Retrieval Augmented Generation is proposed to improve the robustness of generation. Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately. With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents. Experiments extensively demonstrate its adaptability to RAG-based approaches as well as generalizability across short- and long-form generation tasks. While we primarily proposed to improve the RAG framework from a corrective perspective and CRAG can be seamlessly coupled with various RAG-based approaches, fine-tuning an external retrieval evaluator is inevitable. How to eliminate this external evaluator\n\n[3] # Corrective Retrieval Augmented Generation (CRAG)\n<!-- page 1 -->\n\n[4] Figure 1: An illustration of the HyDE model. Documents snippets are shown. HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models.\nto human intent to follow instructions.\n\nClaims:\n- The specific term 'Reverse HyDE' is not explicitly present in the provided sources.\n- CRAG rewrites input into queries composed of keywords.\n- CRAG uses ChatGPT to generate these keyword-based queries.\n- CRAG's keyword queries are designed to mimic the daily usage of search engines.\n- CRAG feeds keyword-based queries into a public and accessible commercial web search API.\n- CRAG uses the web search API to generate URL links.\n- CRAG generates short, keyword-style search queries.\n- HyDE stands for Hypothetical Document Embeddings.\n- HyDE generates document snippets from an input question.\n- HyDE's generated document snippets are essentially full hypothetical answer passages.\n- HyDE uses the generated passage to retrieve semantically similar documents.\n- HyDE produces lengthy, prose-like document fragments.\n- CRAG produces short, keyword-based search queries consisting of a few words or phrases.\n- CRAG's queries are designed to be passed to a web search engine.\n- HyDE produces a full hypothetical document passage of paragraph length.\n- HyDE's passages are designed to be used as an embedding lookup key against a document corpus.\n- In RAG survey literature, the keyword-query-generation strategy is sometimes contrasted with HyDE.\n- The keyword-query-generation strategy is sometimes referred to as the inverse or 'reverse' of the HyDE idea.\n- The 'reverse' HyDE idea involves generating a concise retrieval key rather than an expansive hypothetical answer.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The specific term 'Reverse HyDE' is not explicitly present in the provided sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG rewrites input into queries composed of keywords.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG uses ChatGPT to generate these keyword-based queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG's keyword queries are designed to mimic the daily usage of search engines.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG feeds keyword-based queries into a public and accessible commercial web search API.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG uses the web search API to generate URL links.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG generates short, keyword-style search queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HyDE stands for Hypothetical Document Embeddings.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"HyDE generates document snippets from an input question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"HyDE's generated document snippets are essentially full hypothetical answer passages.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"HyDE uses the generated passage to retrieve semantically similar documents.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"HyDE produces lengthy, prose-like document fragments.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"CRAG produces short, keyword-based search queries consisting of a few words or phrases.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG's queries are designed to be passed to a web search engine.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HyDE produces a full hypothetical document passage of paragraph length.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"HyDE's passages are designed to be used as an embedding lookup key against a document corpus.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"In RAG survey literature, the keyword-query-generation strategy is sometimes contrasted with HyDE.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The keyword-query-generation strategy is sometimes referred to as the inverse or 'reverse' of the HyDE idea.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The 'reverse' HyDE idea involves generating a concise retrieval key rather than an expansive hypothetical answer.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 631,
+    "prompt_eval_count": 874,
+    "total_duration": 4878856196
+  }
+}

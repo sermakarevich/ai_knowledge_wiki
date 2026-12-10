@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR** proposes a **hierarchical tree** structure. It recursively embeds, clusters, and summarizes text chunks to construct a tree from the bottom up, allowing retrieval at different levels of abstraction rather than just retrieving short contiguous chunks [raptor \u00a7ABSTRACT].\n*   **GraphRAG** proposes a **knowledge graph** approach. It constructs a knowledge graph where nodes are entities and edges are relationships, then partitions the graph into a hierarchy of communities to generate summaries for global sensemaking, addressing the limitations of vector RAG for queries requiring global understanding [graphrag \u00a71 Introduction].\n*   **SELF-RAG** proposes an **iterative, self-reflective** approach. It trains a language model to retrieve on-demand and use \"reflection tokens\" to self-evaluate generation quality and relevance, allowing for controlled generation and filtering of irrelevant passages without relying on external models at inference [self_rag \u00a72 RELATED WORK].\n*   **rag_survey** describes **hierarchical index structures** and **knowledge graph indexes** as methods to enhance retrieval by establishing parent-child relationships or delineating connections between concepts, which aids in swift traversal and reduces hallucinations compared to flat retrieval [rag_survey \u00a7B. Indexing Optimization].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies all three papers mentioned in the reference (RAPTOR, GraphRAG/From Local to Global, and Self-RAG) and accurately describes their structural or iterative approaches, while also providing additional relevant context from the corpus.\"\n}",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 517,
+    "total_duration": 1638076797
+  }
+}

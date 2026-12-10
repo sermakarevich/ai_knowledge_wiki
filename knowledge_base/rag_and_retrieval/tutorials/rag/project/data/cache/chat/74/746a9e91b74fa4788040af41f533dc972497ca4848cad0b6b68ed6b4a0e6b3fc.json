@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts discuss the computational overhead of CRAG compared to RAG and Self-RAG (specifically in [crag \u00a75.8]), but they do not mention \"RAPTOR\" or any retrieval strategies associated with it. Additionally, while the excerpts describe the \"lightweight retrieval evaluator\" as a core component [crag \u00a71], they do not explicitly list specific limitations acknowledged by the authors regarding that evaluator, other than implying it is lightweight and plug-and-play.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The provided excerpts discuss the computational overhead of CRAG compared to RAG.\",\n    \"The provided excerpts discuss the computational overhead of CRAG compared to Self-RAG.\",\n    \"The discussion of computational overhead is located in section 5.8 of the CRAG document.\",\n    \"The provided excerpts do not mention RAPTOR.\",\n    \"The provided excerpts do not mention retrieval strategies associated with RAPTOR.\",\n    \"The excerpts describe a lightweight retrieval evaluator as a core component.\",\n    \"The description of the lightweight retrieval evaluator is located in section 1 of the CRAG document.\",\n    \"The excerpts do not explicitly list specific limitations acknowledged by the authors regarding the lightweight retrieval evaluator.\",\n    \"The excerpts imply the lightweight retrieval evaluator is lightweight.\",\n    \"The excerpts imply the lightweight retrieval evaluator is plug-and-play.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 201,
+    "prompt_eval_count": 144,
+    "total_duration": 2867563956
+  }
+}

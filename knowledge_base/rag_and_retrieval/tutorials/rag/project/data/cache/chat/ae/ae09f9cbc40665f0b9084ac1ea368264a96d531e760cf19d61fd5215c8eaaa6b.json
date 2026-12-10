@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in Self-RAG (Passage B) in the following ways regarding the use of retrieved evidence:\n\n**1. Supervision on Retrieved Evidence**\n*   **RAG (Passage A):** The RAG model is trained **without** supervision on retrieved evidence. The text explicitly states, \"Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" noting that this allows the model to be applicable to tasks where retrieval supervision signals are unavailable [rag \u00a73.4].\n*   **Self-RAG (Passage B):** The Self-RAG framework explicitly trains a critic model to evaluate the relevance and support of retrieved passages. It generates reflection tokens such as **ISREL** (to evaluate the retrieved passage\u2019s relevance) and **ISSUP** (to evaluate if the information in the response segment is supported by the passage) [self_rag \u00a73].\n\n**2. Mechanism of Integration**\n*   **RAG (Passage A):** RAG maps FEVER class labels (supports, refutes, not enough info) to single output tokens and directly trains with claim-class pairs, treating it as a classification task coupled with retrieval [rag \u00a73.4].\n*   **Self-RAG (Passage B):** Self-RAG uses an adaptive, on-demand retrieval strategy where the model first decodes a retrieval token to determine if retrieval is necessary. If retrieval occurs, it processes multiple passages in parallel and uses its own generated reflection tokens to enforce soft constraints or hard control over the generated output, ensuring the output is consistent with the retrieved evidence [self_rag \u00a73].\n\n**3. Goal Regarding Evidence**\n*   **RAG (Passage A):** The goal is to handle classification without relying on specific",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies in Self-RAG.\",\n    \"The RAG model is trained without supervision on retrieved evidence.\",\n    \"The RAG approach allows the model to be applicable to tasks where retrieval supervision signals are unavailable.\",\n    \"Self-RAG trains a critic model to evaluate the relevance of retrieved passages.\",\n    \"Self-RAG trains a critic model to evaluate the support of retrieved passages.\",\n    \"Self-RAG generates a reflection token called ISREL to evaluate a retrieved passage's relevance.\",\n    \"Self-RAG generates a reflection token called ISSUP to evaluate if response information is supported by a passage.\",\n    \"RAG maps FEVER class labels to single output tokens.\",\n    \"RAG treats the FEVER task as a classification task coupled with retrieval.\",\n    \"Self-RAG uses an adaptive, on-demand retrieval strategy.\",\n    \"Self-RAG decodes a retrieval token to determine if retrieval is necessary.\",\n    \"Self-RAG processes multiple passages in parallel if retrieval occurs.\",\n    \"Self-RAG uses generated reflection tokens to enforce soft constraints or hard control over the generated output.\",\n    \"Self-RAG ensures the output is consistent with the retrieved evidence.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 273,
+    "prompt_eval_count": 422,
+    "total_duration": 70379766229
+  }
+}

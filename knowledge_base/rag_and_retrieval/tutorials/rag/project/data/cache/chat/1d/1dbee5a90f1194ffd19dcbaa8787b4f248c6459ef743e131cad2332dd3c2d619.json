@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n*   **ColBERTv2:** The paper explicitly states that it evaluates ColBERTv2 on \"13 diverse retrieval and semantic-similarity tasks from BEIR\" as part of its out-of-domain (zero-shot) evaluation. It notes that BEIR datasets like TREC-COVID use \"pooling-based annotation\" of documents retrieved by systems submitted at the time of the competition [colbertv2 \u00a75.2], [colbertv2 \u00a75.2].\n*   **RAPTOR:** The provided excerpts **do not mention** the BEIR benchmark. The RAPTOR excerpts focus on evaluations using the NarrativeQA, QuALITY, and UnifiedQA datasets [raptor \u00a7Table 1], [raptor \u00a7QuALITY], [raptor \u00a7NarrativeQA].\n\nTherefore, the ColBERTv2 paper includes BEIR in its evaluation suite, while the provided RAPTOR excerpts do not report results on BEIR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\",\n    \"The ColBERTv2 paper evaluates ColBERTv2 on 13 diverse retrieval and semantic-similarity tasks from BEIR.\",\n    \"The ColBERTv2 paper describes the BEIR evaluation as part of its out-of-domain (zero-shot) evaluation.\",\n    \"The ColBERTv2 paper notes that BEIR datasets like TREC-COVID use pooling-based annotation.\",\n    \"The pooling-based annotation in BEIR datasets involves documents retrieved by systems submitted at the time of the competition.\",\n    \"The provided RAPTOR excerpts do not mention the BEIR benchmark.\",\n    \"The provided RAPTOR excerpts focus on evaluations using the NarrativeQA dataset.\",\n    \"The provided RAPTOR excerpts focus on evaluations using the QuALITY dataset.\",\n    \"The provided RAPTOR excerpts focus on evaluations using the UnifiedQA dataset.\",\n    \"The ColBERTv2 paper includes BEIR in its evaluation suite.\",\n    \"The provided RAPTOR excerpts do not report results on BEIR.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 245,
+    "prompt_eval_count": 259,
+    "total_duration": 8262297877
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage from the paper 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (arXiv 2401.18059):\n\nhumble girl, is magically transformed into a beautiful princess, capturing the attention and admiration of the Prince and others at the ball.\u201d This answer only takes into account the first portion of the story, up until Cinderella first meets the prince. In contrast, given RAPTOR\u2019s context, GPT-4 outputs \u201cThe central theme of the story is transformation and overcoming adversity, as Cinderella, with the help of her Fairy Godmother, transforms from a mistreated and downtrodden girl into a beautiful and confident young woman who ultimately finds happiness and love with the Prince.\u201d This is a more complete answer, demonstrating a comprehensive understanding of the story. \n\nThis qualitative analysis indicates that RAPTOR outperforms prior retrieval mechanisms because the information that it retrieves is more relevant and exhaustive, allowing for better performance on downstream tasks. \n\nWe also created a 2600-word story along with questions about its narrative and theme. An excerpt from the story is present below and the full PDF of this story is linked here. For questions like \u201cWhat is the central theme of the story?\u201d, an upper-level node is retrieved which includes the sentence: \u201cThis story is about the power of human connection... inspiring and uplifting each other as they pursued their passions.\u201d This summary, not explicitly present in the original text, almost directly answers the question. \n\n### **Excerpt from \u201dThe Eager Writer\u201d:** \n\n\u201dEthan\u2019s passion for writing had always been a part of him. As a child, he would often scribble stories and poems in his notebook, and as he grew older, his love for writing only intensified. His evenings were often spent in the dim light of his room, typing away at his laptop. He had recently taken a job as a content writer for an online marketing firm to pay the bills, but his heart still longed for the world of storytelling. However, like many aspiring writers, he struggled to find a foothold in the industry. He took a job as a content writer for an online marketing firm, but it was growing increasingly evident to him that this was not the path he wanted to pursue. It was during this time that he stumbled upon the Pathways app. The app offered a platform for people in similar professions to connect and share knowledge, and he saw it as an opportunity to finally connect with others who shared his passion for writing. Ethan saw an opportunity to meet others who shared his passion and could offer guidance and mentorship. He quickly signed up and was surprised by the number of writers he found on the platform, from well establish professionals to beginners just starting out in the business.\u201d \n\n## H NARRATIVEQA EVALUATION SCRIPT \n\nWe made several modifications to AllenNLP\u2019s evaluation script<sup>3</sup> to better fit our evaluation needs: \n\n- **Added Smoothing:** Smoothing was incorporated to handle cases where BLEU score is zero, due to no n-gram matches occurring in the reference text. A BLEU score of zero skews the results, leading to an overly harsh evaluation for rare or n\n\nWrite ONE factoid question that is answerable using ONLY this passage, and that is specific to this paper (not a generic question about RAG in general). Give a short reference answer, and quote the exact sentence or phrase (<=300 characters, verbatim, no paraphrasing) from the passage above that supports the answer.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote": {
+            "description": "verbatim span (<=300 chars) from the passage that answers the question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"What specific modification was made to AllenNLP's evaluation script to handle cases where the BLEU score is zero?\",\n  \"answer\": \"Smoothing was incorporated.\",\n  \"quote\": \"Smoothing was incorporated to handle cases where BLEU score is zero, due to no n-gram matches occurring in the reference text.\"\n}",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 762,
+    "total_duration": 1681058360
+  }
+}

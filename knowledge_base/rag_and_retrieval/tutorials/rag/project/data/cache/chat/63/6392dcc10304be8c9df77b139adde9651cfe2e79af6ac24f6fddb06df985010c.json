@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\nReference answer: CRAG's self-correction mechanism is described as a lightweight, plug-and-play solution that incurs only modest computational overhead while significantly enhancing performance. In contrast, RAPTOR focuses on recursive abstractive processing for tree-organized retrieval. A key limitation acknowledged by CRAG is that fine-tuning an external retrieval evaluator is inevitable, and eliminating this dependency to equip LLMs with better internal retrieval evaluation capabilities is identified as future work.\nModel's answer: Based on the provided excerpts, I can only partially answer this question.\n\n**Regarding the comparison with RAPTOR:** I cannot answer this from the provided documents. The excerpts contain no mention of RAPTOR or its retrieval strategies, so no comparison can be drawn.\n\n**Regarding CRAG's acknowledged limitation about its external evaluator:** The CRAG paper explicitly states in its Conclusion that \"fine-tuning an external retrieval evaluator is inevitable\" and identifies as future work the goal of \"eliminat[ing] this external evaluator and equip[ping] LLMs with better retrieval evaluation capabilities\" [crag \u00a76 Conclusion & Limitation].\n\nAdditionally, the paper notes that the retrieval evaluator is a lightweight model (0.77B parameters) compared to Self-RAG's critic model (LLaMA-2 7B) [crag \u00a74.2 Retrieval Evaluator], and that the Ambiguous action was specifically designed to \"mitigate the dependence on the accuracy of the retrieval evaluator\" [crag \u00a74.3 Action Trigger, Discussion]. The computational overhead analysis shows CRAG incurs only modest additional cost (27.2 TFLOPs per token vs. 26.5 for RAG, and 0.512s vs. 0.363s execution time per instance on PopQA) [crag \u00a75.8 Computational Overhead Analysis, Table 6].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the specific limitation regarding the external evaluator and the modest computational overhead, but it fails to provide the comparison with RAPTOR's retrieval strategies (recursive abstractive processing) required by the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 510,
+    "total_duration": 1204780879
+  }
+}

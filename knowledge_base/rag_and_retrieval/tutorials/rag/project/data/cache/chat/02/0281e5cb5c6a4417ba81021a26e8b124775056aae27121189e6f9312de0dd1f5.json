@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Scope:** ColBERTv2 explicitly evaluates on BEIR as part of its out-of-domain retrieval quality assessment [colbertv2 \u00a75.2].\n*   **Metrics:** It reports results using the **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Comparisons:** It compares against a wide range of models, including those without distillation (ColBERT, DPR-MARCO, ANCE, MoDIR) and those with distillation (TAS-B, SPLADEv2, RocketQAv2) [colbertv2 \u00a75.2].\n*   **Findings:** ColBERTv2 finds that models decomposing scoring into term-level interactions (ColBERTv2 and SPLADEv2) are almost always the strongest among distillation-based models. ColBERTv2 has an advantage over SPLADEv2 on six benchmarks, with the largest improvements on NQ, TREC-COVID, and FiQA-2018 [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Scope:** The provided excerpts for RAPTOR **do not mention** an evaluation on the BEIR benchmark.\n*   **Benchmarks Used:** RAPTOR\u2019s experiments focus on the **QASPER**, **NarrativeQA**, and **QuALITY** datasets [raptor \u00a74 EXPERIMENTS].\n*   **Metrics:** RAPTOR reports metrics such as **Accuracy**, **Answer F1**, **ROUGE-L**, **BLEU-1**, **BLEU-4**, and **METEOR** [raptor \u00a74 EXPERIMENTS].\n\nIn summary, the",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 evaluates on the BEIR benchmark.\",\n    \"ColBERTv2's evaluation on BEIR is part of its out-of-domain retrieval quality assessment.\",\n    \"ColBERTv2 reports results using the nDCG@10 metric.\",\n    \"ColBERTv2 compares against models without distillation.\",\n    \"ColBERTv2 compares against models with distillation.\",\n    \"ColBERT, DPR-MARCO, ANCE, and MoDIR are models without distillation compared in ColBERTv2.\",\n    \"TAS-B, SPLADEv2, and RocketQAv2 are models with distillation compared in ColBERTv2.\",\n    \"ColBERTv2 finds that models decomposing scoring into term-level interactions are almost always the strongest among distillation-based models.\",\n    \"ColBERTv2 has an advantage over SPLADEv2 on six benchmarks.\",\n    \"The largest improvements of ColBERTv2 over SPLADEv2 are on NQ, TREC-COVID, and FiQA-2018.\",\n    \"The provided excerpts for RAPTOR do not mention an evaluation on the BEIR benchmark.\",\n    \"RAPTOR's experiments focus on the QASPER dataset.\",\n    \"RAPTOR's experiments focus on the NarrativeQA dataset.\",\n    \"RAPTOR's experiments focus on the QuALITY dataset.\",\n    \"RAPTOR reports the Accuracy metric.\",\n    \"RAPTOR reports the Answer F1 metric.\",\n    \"RAPTOR reports the ROUGE-L metric.\",\n    \"RAPTOR reports the BLEU-1 metric.\",\n    \"RAPTOR reports the BLEU-4 metric.\",\n    \"RAPTOR reports the METEOR metric.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 374,
+    "prompt_eval_count": 422,
+    "total_duration": 3302325305
+  }
+}

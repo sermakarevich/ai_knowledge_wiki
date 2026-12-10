@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ in their specific criteria and the nature of the tasks they assess:\n\n**Passage A (GraphRAG)** focuses on **global sensemaking** and uses a head-to-head comparison approach with an LLM evaluator to judge relative performance based on three specific criteria:\n*   **Comprehensiveness:** How much detail the answer provides to cover all aspects of the question [graphrag \u00a73.3].\n*   **Diversity:** How varied and rich the answer is in providing different perspectives and insights [graphrag \u00a73.3].\n*   **Empowerment:** How well the answer helps the reader understand and make informed judgments about the topic [graphrag \u00a73.3].\nThe evaluation involves generating corpus-specific questions that require high-level understanding without needing specific low-level facts [graphrag \u00a73.2].\n\n**Passage B (Ragas)** focuses on **Retrieval Augmented Generation (RAG)** quality and evaluates three dimensions using human annotations and automated metrics:\n*   **Faithfulness:** The information consistency of the answer against the given context, penalizing claims not deducible from the context [ragas \u00a75].\n*   **Answer Relevance:** How well the answer addresses the question, assessed by comparing complete vs. incomplete answers [ragas \u00a74].\n*   **Context Relevance:** The relevance of the provided context to the question, assessed by adding related but less relevant information to the context [ragas \u00a74].\nThe evaluation compares model preferences against human annotator preferences in pairwise comparisons [ragas \u00a75].\n\nIn summary, Passage A evaluates the **quality of synthesized global summaries** (comprehensiveness, diversity, empowerment), while Passage B evaluates the **accuracy and relevance of retrieved information and generated answers** (faithfulness, answer relevance, context",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes the GraphRAG approach.\",\n    \"Passage B describes the Ragas approach.\",\n    \"GraphRAG focuses on global sensemaking.\",\n    \"GraphRAG uses a head-to-head comparison approach for evaluation.\",\n    \"GraphRAG uses an LLM evaluator to judge relative performance.\",\n    \"GraphRAG evaluation includes the criterion of comprehensiveness.\",\n    \"Comprehensiveness measures how much detail the answer provides to cover all aspects of the question.\",\n    \"GraphRAG evaluation includes the criterion of diversity.\",\n    \"Diversity measures how varied and rich the answer is in providing different perspectives and insights.\",\n    \"GraphRAG evaluation includes the criterion of empowerment.\",\n    \"Empowerment measures how well the answer helps the reader understand and make informed judgments about the topic.\",\n    \"GraphRAG evaluation involves generating corpus-specific questions.\",\n    \"GraphRAG questions require high-level understanding.\",\n    \"GraphRAG questions do not require specific low-level facts.\",\n    \"Ragas focuses on Retrieval Augmented Generation (RAG) quality.\",\n    \"Ragas evaluates three dimensions.\",\n    \"Ragas uses human annotations for evaluation.\",\n    \"Ragas uses automated metrics for evaluation.\",\n    \"Ragas evaluation includes the dimension of faithfulness.\",\n    \"Faithfulness measures the information consistency of the answer against the given context.\",\n    \"Faithfulness penalizes claims not deducible from the context.\",\n    \"Ragas evaluation includes the dimension of answer relevance.\",\n    \"Answer relevance measures how well the answer addresses the question.\",\n    \"Answer relevance is assessed by comparing complete vs. incomplete answers.\",\n    \"Ragas evaluation includes the dimension of context relevance.\",\n    \"Context relevance measures the relevance of the provided context to the question.\",\n    \"Context relevance is assessed by adding related but less relevant information to the context.\",\n    \"Ragas evaluation compares model preferences against human annotator preferences.\",\n    \"Ragas evaluation uses pairwise comparisons.\",\n    \"Passage A evaluates the quality of synthesized global summaries.\",\n    \"Passage B evaluates the accuracy and relevance of retrieved information and generated answers.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 471,
+    "prompt_eval_count": 422,
+    "total_duration": 3981539435
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. Ragas (Ragas: Automated Evaluation of Retrieval Augmented Generation)**\n*   **Focus:** Automated assessment of retrieval-augmented generation systems, particularly in settings where reference answers are not available.\n*   **Methodology:**\n    *   Proposes a framework for estimating proxies for correctness and the usefulness of retrieved passages without relying on ground-truth reference answers [ragas \u00a71 Introduction].\n    *   Addresses the limitations of standard perplexity-based evaluations, which are not predictive of downstream performance and require access to LM probabilities (unavailable for closed models like GPT-4) [ragas \u00a71 Introduction].\n    *   Integrates with popular RAG frameworks like `llama-index` and `Langchain` to enable developers to incorporate evaluation into their standard workflows [ragas \u00a71 Introduction].\n    *   Discusses strategies for estimating faithfulness, such as using LLMs to detect hallucinations, though it notes that standard prompting strategies often struggle with this task [ragas \u00a72 Related Work].\n\n**2. GraphRAG (From Local to Global: A GraphRAG Approach to Query-Focused Summarization)**\n*   **Focus:** Evaluating RAG systems for \"global sensemaking\" over an entire corpus, rather than just explicit fact retrieval.\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** Proposes a method for dynamically generating evaluation benchmarks tailored to specific domains. It uses LLMs to infer potential users and their use cases to generate corpus-specific sensemaking queries, ensuring relevance and diversity [graphrag \u00a72.3 Adaptive benchmarking for RAG Evaluation].\n    *   **LLM-as-a-Judge:** Uses LLMs to evaluate how well the",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas focuses on the automated assessment of retrieval-augmented generation systems.\",\n    \"Ragas is designed for settings where reference answers are not available.\",\n    \"Ragas proposes a framework for estimating proxies for correctness.\",\n    \"Ragas proposes a framework for estimating the usefulness of retrieved passages.\",\n    \"Ragas does not rely on ground-truth reference answers for its evaluation framework.\",\n    \"Standard perplexity-based evaluations are not predictive of downstream performance.\",\n    \"Standard perplexity-based evaluations require access to language model probabilities.\",\n    \"Access to language model probabilities is unavailable for closed models like GPT-4.\",\n    \"Ragas integrates with the llama-index framework.\",\n    \"Ragas integrates with the Langchain framework.\",\n    \"Ragas enables developers to incorporate evaluation into standard workflows.\",\n    \"Ragas discusses strategies for estimating faithfulness.\",\n    \"Ragas suggests using LLMs to detect hallucinations.\",\n    \"Standard prompting strategies often struggle with detecting hallucinations.\",\n    \"GraphRAG focuses on evaluating RAG systems for global sensemaking over an entire corpus.\",\n    \"GraphRAG's evaluation focus extends beyond explicit fact retrieval.\",\n    \"GraphRAG proposes a method for dynamically generating evaluation benchmarks.\",\n    \"GraphRAG's benchmarking method is tailored to specific domains.\",\n    \"GraphRAG uses LLMs to infer potential users.\",\n    \"GraphRAG uses LLMs to infer use cases.\",\n    \"GraphRAG generates corpus-specific sensemaking queries.\",\n    \"GraphRAG's query generation aims to ensure relevance and diversity.\",\n    \"GraphRAG uses LLMs to evaluate system performance.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 364,
+    "prompt_eval_count": 422,
+    "total_duration": 3463634825
+  }
+}

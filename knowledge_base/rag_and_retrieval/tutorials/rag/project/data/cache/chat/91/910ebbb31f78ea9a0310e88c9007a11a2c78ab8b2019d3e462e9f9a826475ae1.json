@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to handling document segmentation and context in retrieval differ between the ColBERTv2 paper and the RAG survey?\nReference answer: The ColBERTv2 paper focuses on late interaction retrieval using token-level representations and references methods like COIL for exact lexical matching, whereas the RAG survey discusses chunking strategies (fixed tokens, recursive splits) and metadata attachments to optimize indexing and retrieval granularity for LLMs.\nModel's answer: # Document Segmentation and Context in Retrieval: ColBERTv2 vs. the RAG Survey\n\n## Document Segmentation\n\n**ColBERTv2** operates at the **passage level**, treating documents as collections of passages rather than monolithic units. Each passage carries its own set of multi-vector embeddings (one vector per token within the passage), and retrieval is organized around \"passage embeddings\" and \"passage IDs.\" The scoring pipeline\u2014candidate generation via probe centroids, max-reduction of scores per passage ID, and full ranking using the complete embedding set\u2014treats each passage as the atomic retrieval unit. Notably, the specific mechanics of how documents are initially split into passages (chunk size, overlap strategy) are not detailed in the paper's description.\n\n**The RAG survey**, by contrast, frames document segmentation as a deliberate, multi-step **indexing** procedure: raw data in diverse formats is first cleaned and converted to uniform plain text, then **chunked** specifically to accommodate the context-length limitations of language models. These chunks are encoded into vector representations and stored in a vector database. The survey explicitly elevates \"retrieval granularity\" to a key design issue, emphasizing that the size and structure of chunks directly affect retrieval effectiveness. During retrieval, the system computes similarity between a single query vector and the vectors of these chunks, selecting the top *K* most similar ones.\n\n**Key difference:** ColBERTv2's segmentation is implicit in its passage-level, multi-vector architecture and is tightly coupled to its scoring mechanism (MaxSim over token-level vectors). The RAG survey treats segmentation as an explicit, configurable preprocessing step whose parameters (chunk size, overlap) are a first-class design decision, and it uses a single-vector-per-chunk representation for similarity search.\n\n## Context Handling\n\n**ColBERTv2** preserves fine-grained contextual information through its **multi-vector, late-interaction** design. Rather than collapsing a query or passage into a single vector, it assigns a vector to every token, so the interaction between query and passage content is computed token-by-token at a later stage of the pipeline. This allows the model to capture nuanced, position-specific relationships between query terms and passage content. To manage the storage cost of this richer representation, ColBERTv2 compresses embeddings to **2 bits per dimension**, keeping the system practical for large-scale retrieval.\n\n**The RAG survey** addresses context from a broader, system-level perspective. It highlights that modern LLMs can now handle contexts exceeding 200,000 tokens, which raises the question of whether RAG is still necessary. The survey argues RAG remains essential for **efficiency** (chunked, on-demand retrieval is faster than feeding massive contexts), **verifiability** (easy tracing back to source documents), and **observability** (the retrieval-and-reasoning pipeline is transparent, unlike a black-box long-context generation). It also notes that expanded context windows open new opportunities for RAG to tackle integrative or summary questions requiring large amounts of material. In practice, the survey describes RAG as gathering relevant documents based on a query and combining them with the original question to form a comprehensive prompt for the LLM, with approaches like CRAG adding a lightweight evaluator that makes context-aware decisions about retrieval quality.\n\n**Key difference:** ColBERTv2's context handling is an **architectural and representational** choice\u2014multi-vector token-level encoding with late interaction\u2014focused on how query-passage similarity is computed. The RAG survey's context discussion is **systemic and strategic**, concerned with how much context to feed to the LLM, why selective retrieval remains preferable to dumping entire documents into a prompt, and how context-length advances reshape the role of retrieval in the pipeline.\n\n## Summary\n\n| Dimension | ColBERTv2 | RAG Survey |\n|---|---|---|\n| **Segmentation unit** | Passage (implicit, tied to multi-vector scoring) | Chunk (explicit, configurable preprocessing step) |\n| **Representation** | Multi-vector (one per token), 2-bit compressed | Single vector per chunk |\n| **Context granularity** | Token-level, fine-grained interaction | Chunk-level, top-*K* similarity selection |\n| **Context philosophy** | Late interaction preserves token-level nuance | Selective retrieval for efficiency, verifiability, observability |\n| **Design focus** | How to score query\u2013passage relevance | How to structure the retrieval pipeline and manage LLM context |\n\nIn essence, ColBERTv2's approach is a **modeling** solution to context and segmentation\u2014baking fine-grained, token-level context into the retrieval scoring itself\u2014while the RAG survey treats segmentation and context as **pipeline-level** concerns, emphasizing practical trade-offs in chunking strategy, retrieval granularity, and the interplay between retrieval and generation.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model's answer correctly identifies the core differences: ColBERTv2's token-level late interaction and multi-vector representation versus the RAG survey's focus on explicit chunking strategies and system-level context management for LLMs, fully covering the points in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 1181,
+    "total_duration": 1637992216
+  }
+}

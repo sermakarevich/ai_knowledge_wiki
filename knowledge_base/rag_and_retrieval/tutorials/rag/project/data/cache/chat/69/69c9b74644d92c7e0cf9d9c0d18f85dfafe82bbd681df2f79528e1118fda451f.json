@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the two approaches differ in their initial processing of source documents as follows:\n\n**DPR (as a standard/vector RAG approach):** The excerpts describe the standard retrieval paradigm that DPR falls under as \"chunking corpora and encoding with BERT-based retrievers\" [raptor \u00a72 Related Work]. In this approach, \"the retrieval process returns a set number of records that are semantically similar to the query,\" using \"text embeddings, retrieving records closest to the query in vector space where closeness corresponds to semantic similarity\" [graphrag \u00a72.1 RAG Approaches and Systems]. DPR is specifically noted as a retrieval source for open-domain question-answering tasks using Wikipedia Dump [rag_survey \u00a7A. Retrieval Source].\n\n**GraphRAG:** In contrast, \"GraphRAG leverages summaries over large sections of the data source as a form of 'self-memory'\u2026 These summaries are generated in parallel and iteratively aggregated into global summaries\" [graphrag \u00a72 Background]. Rather than simply chunking and encoding, GraphRAG builds a hierarchical structure of summaries that enables \"global sensemaking over the entire data corpus,\" which distinguishes it from vector RAG [graphrag \u00a72.1 RAG Approaches and Systems].\n\nIn summary, DPR's initial processing involves segmenting text into chunks and encoding them for vector-similarity retrieval, while GraphRAG's initial processing involves generating parallel summaries over large sections of the corpus and iteratively aggregating them into global summaries, preserving broader semantic context rather than relying on contiguous segmentation [raptor \u00a72 Related Work; graphrag \u00a72 Background].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"DPR is described as a standard or vector RAG approach.\",\n    \"The standard retrieval paradigm involves chunking corpora.\",\n    \"The standard retrieval paradigm involves encoding with BERT-based retrievers.\",\n    \"The retrieval process returns a set number of records.\",\n    \"The returned records are semantically similar to the query.\",\n    \"The approach uses text embeddings.\",\n    \"The approach retrieves records closest to the query in vector space.\",\n    \"Closeness in vector space corresponds to semantic similarity.\",\n    \"DPR is noted as a retrieval source for open-domain question-answering tasks.\",\n    \"DPR uses the Wikipedia Dump as a retrieval source.\",\n    \"GraphRAG leverages summaries over large sections of the data source.\",\n    \"GraphRAG uses summaries as a form of 'self-memory'.\",\n    \"GraphRAG summaries are generated in parallel.\",\n    \"GraphRAG summaries are iteratively aggregated into global summaries.\",\n    \"GraphRAG builds a hierarchical structure of summaries.\",\n    \"GraphRAG enables global sensemaking over the entire data corpus.\",\n    \"GraphRAG is distinguished from vector RAG by its use of hierarchical summaries.\",\n    \"DPR's initial processing involves segmenting text into chunks.\",\n    \"DPR's initial processing involves encoding chunks for vector-similarity retrieval.\",\n    \"GraphRAG's initial processing involves generating parallel summaries over large sections of the corpus.\",\n    \"GraphRAG's initial processing involves iteratively aggregating summaries into global summaries.\",\n    \"GraphRAG preserves broader semantic context.\",\n    \"GraphRAG does not rely on contiguous segmentation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 363,
+    "prompt_eval_count": 373,
+    "total_duration": 3146389139
+  }
+}

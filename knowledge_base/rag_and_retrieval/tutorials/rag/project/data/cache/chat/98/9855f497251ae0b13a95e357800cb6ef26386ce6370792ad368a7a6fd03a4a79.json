@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **Podcast transcripts**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **Podcast transcripts**\n 28 25 21 21 SS 50 33 38 35 29 31 SS 50 47 57 49 50 50 SS 50 54 59 55 55 54<br>TS 80 50 44 41 38 36 TS 67 50 53 45 44 40 TS 53 50 58 50 50 48 TS 46 50 55 53 52 52<br>C0 72 56 50 52 54 52 C0 62 47 50 40 41 41 C0 43 42 50 42 45 44 C0 41 45 50 48 48 47<br>C1 75 59 48 50 58 55 C1 65 55 60 50 50 50 C1 51 50 58 50 52 51 C1 45 47 52 50 49 49<br>C2 79 62 46 42 50 59 C2 71 56 59 50 50 51 C2 50 50 55 48 50 50 C2 45 48 52 51 50 49<br>C3 79 64 48 45 41 50 C3 69 60 59 50 49 50 C3 50 52 56 49 50 50 C3 46 48 53 51 51 50<br>Comprehensiveness Diversity Empowerment Directness<br><!-- End of picture text -->\n\nFigure 2: Head-to-head win rate percentages of (row condition) over (column condition) across two datasets, four metrics, and 125 questions per comparison (each repeated five times and averaged). The overall winner per dataset and metric is shown in bold. Self-win rates were not computed but are shown as the expected 50% for reference. All Graph RAG conditions outperformed na\u00a8\u0131ve RAG on comprehensiveness and diversity. Conditions C1-C3 also showed slight improvements in answer comprehensiveness and diversity over TS (global text summarization without a graph index). \n\nTable 2: Number of context units (community summaries for **C0-C3** and text chunks for **TS** ), corresponding token counts, and percentage of the maximum token count. Map-reduce summarization\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk presents the quantitative evaluation results for the GraphRAG system, specifically comparing its performance against naive RAG and text summarization baselines on podcast transcript datasets. It details the head-to-head win rates across metrics like comprehensiveness and diversity, demonstrating that GraphRAG conditions consistently outperform standard retrieval methods on global questions.",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 1061,
+    "total_duration": 1728719326
+  }
+}

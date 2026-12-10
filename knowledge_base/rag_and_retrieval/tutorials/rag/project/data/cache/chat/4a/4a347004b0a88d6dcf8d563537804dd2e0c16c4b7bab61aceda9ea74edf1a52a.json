@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach differs from the Dense Passage Retrieval (DPR) approach in the initial processing of text chunks as follows:\n\n*   **GraphRAG:** Uses an LLM to build a graph index in two stages. First, it derives an **entity knowledge graph** from the source documents. Second, it pregenerates **community summaries** for groups of closely related entities [graphrag \u00a7Abstract]. This process involves generating a graph index from the source data and applying graph-based community detection to create a thematic partitioning of the data [graphrag \u00a72.1].\n*   **DPR:** The excerpts describe DPR as a bi-encoder architecture that calculates the top-k documents with the highest prior probability using a Maximum Inner Product Search (MIPS) problem [rag \u00a72.2]. In the context of RAPTOR (which compares against DPR), DPR is described as a method that retrieves information, but unlike RAPTOR\u2019s tree-based retrieval which chooses nodes from different layers, DPR is implied to rely on standard chunking and encoding approaches that may not capture the complete semantic depth or hierarchical structure as effectively for thematic, multi-hop questions [raptor \u00a73 Methods]. The RAPTOR paper notes that standard retrieval components (like DPR) predominantly rely on chunking corpora and encoding with BERT-based retrievers, which may lack important context compared to recursive summarization or tree-based structures [raptor \u00a72 Related Work].\n\nIn summary, GraphRAG initially processes text by extracting entities and building a knowledge graph with community summaries, whereas DPR (as a baseline retrieval method) relies on encoding chunks (typically via BERT-based bi-encoders) to find semantically similar records without the explicit graph-based entity extraction and community summarization steps described for GraphRAG.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG uses an LLM to build a graph index.\",\n    \"GraphRAG builds the graph index in two stages.\",\n    \"GraphRAG derives an entity knowledge graph from source documents.\",\n    \"GraphRAG pregenerates community summaries for groups of closely related entities.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning of the data.\",\n    \"DPR is described as a bi-encoder architecture.\",\n    \"DPR calculates the top-k documents with the highest prior probability.\",\n    \"DPR uses a Maximum Inner Product Search (MIPS) problem.\",\n    \"DPR is described as a method that retrieves information.\",\n    \"RAPTOR uses tree-based retrieval that chooses nodes from different layers.\",\n    \"DPR is implied to rely on standard chunking and encoding approaches.\",\n    \"DPR may not capture complete semantic depth as effectively as RAPTOR for thematic, multi-hop questions.\",\n    \"DPR may not capture hierarchical structure as effectively as RAPTOR for thematic, multi-hop questions.\",\n    \"Standard retrieval components like DPR predominantly rely on chunking corpora.\",\n    \"Standard retrieval components like DPR use BERT-based retrievers for encoding.\",\n    \"Standard retrieval components like DPR may lack important context compared to recursive summarization.\",\n    \"Standard retrieval components like DPR may lack important context compared to tree-based structures.\",\n    \"GraphRAG initially processes text by extracting entities.\",\n    \"GraphRAG initially processes text by building a knowledge graph.\",\n    \"GraphRAG initially processes text by creating community summaries.\",\n    \"DPR relies on encoding chunks to find semantically similar records.\",\n    \"DPR does not use explicit graph-based entity extraction steps.\",\n    \"DPR does not use community summarization steps.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 391,
+    "prompt_eval_count": 405,
+    "total_duration": 16558470428
+  }
+}

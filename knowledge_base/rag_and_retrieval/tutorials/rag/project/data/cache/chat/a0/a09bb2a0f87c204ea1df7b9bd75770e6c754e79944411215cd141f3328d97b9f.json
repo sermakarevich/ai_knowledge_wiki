@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the specific retrieval system fine-tuned on MS MARCO (referred to as MS MARCO Passage Ranking) that is evaluated in the context of open-domain question answering is **ColBERTv2**.\n\nThe excerpts state that \"MS MARCO-trained ColBERTv2... [is evaluated] on retrieval for open-domain question answering\" [colbertv2 \u00a75.2] and that \"When trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever\" [colbertv2 \u00a71].\n\nI cannot answer this from the provided documents regarding a specific \"case study\" label, but ColBERTv2 is the system explicitly described as being trained on MS MARCO and evaluated for open-domain QA in the text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific retrieval system fine-tuned on MS MARCO is referred to as MS MARCO Passage Ranking.\",\n    \"The system evaluated in the context of open-domain question answering is ColBERTv2.\",\n    \"The excerpts state that MS MARCO-trained ColBERTv2 is evaluated on retrieval for open-domain question answering.\",\n    \"The excerpts state that when trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever.\",\n    \"The provided documents do not contain a specific 'case study' label for this system.\",\n    \"ColBERTv2 is explicitly described in the text as being trained on MS MARCO.\",\n    \"ColBERTv2 is explicitly described in the text as being evaluated for open-domain QA.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 178,
+    "prompt_eval_count": 204,
+    "total_duration": 1720363101
+  }
+}

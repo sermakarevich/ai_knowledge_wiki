@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > I ANALYSIS OF DIFFERENT LAYERS ON RAPTOR\u2019S PERFORMANCE\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > I ANALYSIS OF DIFFERENT LAYERS ON RAPTOR\u2019S PERFORMANCE\n layers|-|-|**83.3**|\n\n\n\nTable 16: Performance of RAPTOR when querying different layers of the tree for Story 4. \n\n|**Layers Queried / Start Layer**|**Layer 0 (Leaf Nodes)**|**Layer 1**|\n|---|---|---|\n|1 layer|**94.7**|84.2|\n|2 layers|-|89.4|\n\n\n\nTable 17: Performance of RAPTOR when querying different layers of the tree for Story 5. \n\n|**Layers Queried / Start Layer**|**Layer 0 (Leaf Nodes)**|**Layer 1**|\n|---|---|---|\n|1 layer|57.9|47.3|\n|2 layers|-|**68.4**|\n\n\n\nI.2 WHICH LAYERS DO RETRIEVED NODES COME FROM ? \n\nWe further conduct an ablation study across all three datasets and across three different retrievers with RAPTOR with the collapsed tree retrieval to examine the layers from which the retrieved nodes originate. We observe that between 18.5% to 57% of the retrieved nodes come from non-leaf nodes. As illustrated in Figure 7, the retrieval pattern across layers reveals the importance of RAPTOR\u2019s multi-layered tree structure. Notably, a significant percentage of the nodes retrieved by RAPTOR using the DPR retriever for the NarrativeQA dataset come from the first and second layers of the tree, as opposed to the leaf nodes. This pattern is consistent across the other datasets and retrievers, albeit with varying percentages. \n\nTable 18: Percentage of nodes from non-leaf nodes across different datasets and retrievers \n\n|**Dataset**|**DPR**|**SBERT**|**BM25**|\n|---|---|---|---|\n|NarrativeQA|57.36%|36.78%|34.96%|\n|Quality|32.28%|24.41%|32.36%|\n|Qasper|22.93%|18.49%|22.76%|\n\n\n\n22 \n\n\n\n<!-- page 23 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 19: Percentage of nodes from different layers with DPR as the retriever \n\n|**Layer**|**NarrativeQA**|**Quality**|**Qasper**|\n|---|---|---|---|\n|0|42.64\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents ablation studies analyzing how RAPTOR's performance varies when querying different layers of its hierarchical tree structure. It further details an investigation into the origin of retrieved nodes, demonstrating that a significant portion comes from non-leaf nodes across various datasets and retrievers.",
+  "usage": {
+    "eval_count": 54,
+    "prompt_eval_count": 909,
+    "total_duration": 1509834303
+  }
+}

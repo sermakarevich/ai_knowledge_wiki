@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n**Overview of training.** Algorithm 2 provides a high-level overview of our training. \n\n**Full list of seed datasets.** To sample diverse input-output pairs, we sample instances of the OpenInstruct (Wang et al., 2023) dataset. In particular, we use their ShareGPT, GPT-4 Alpaca, Alpaca, OpenAssistant, and FLAN subsets subsets. We also sample instances from a couple of knowledgeintensive datasets, Natural Questions (Kwiatkowski et al., 2019), Wizard of Wikipedia (Dinan et al., 2019) and FEVER (Thorne et al., 2018) from the KILT benchmark (Petroni et al., 2021), ASQA (Stelmakh\n\n[excerpt 2]\n ShareGPT, GPT-4 Alpaca, Alpaca, OpenAssistant, and FLAN subsets subsets. We also sample instances from a couple of knowledgeintensive datasets, Natural Questions (Kwiatkowski et al., 2019), Wizard of Wikipedia (Dinan et al., 2019) and FEVER (Thorne et al., 2018) from the KILT benchmark (Petroni et al., 2021), ASQA (Stelmakh et al., 2022) and multiple QA datasets including ARC-Easy and OpenBookQA (Mihaylov et al., 2018). Table 3 shows the full list of training instances, and in total, we use 145,619 instances. \n\n**Performance of the Crit\n\n[excerpt 3]\n|---|---|---|---|\n|GPT-4 Alpaca|Instruction-following|Open-Instruct|26,168|\n|Stanford Alpaca|Instruction-following|Open-Instruct|25,153|\n|FLAN-V2|Instruction-following|Open-Instruct|17,817|\n|ShareGPT|Instruction-following|Open-Instruct|13,406|\n|Open Assistant 1|Instruction-following|Open-Instruct|9,464|\n|Wizard of Wikipedia|Knowledge-intensive|KILT|17,367|\n|Natural Questions|Knowledge-intensive|KILT|15,535|\n|FEVER|Knowledge-intensive|KILT|9,966|\n|OpenBoookQA|Knowledge-intensive|HF Dataset|4,699\n\n[excerpt 4]\n-Instruct|17,817|\n|ShareGPT|Instruction-following|Open-Instruct|13,406|\n|Open Assistant 1|Instruction-following|Open-Instruct|9,464|\n|Wizard of Wikipedia|Knowledge-intensive|KILT|17,367|\n|Natural Questions|Knowledge-intensive|KILT|15,535|\n|FEVER|Knowledge-intensive|KILT|9,966|\n|OpenBoookQA|Knowledge-intensive|HF Dataset|4,699|\n|Arc-Easy|Knowledge-intensive|HF Dataset|2,147|\n|ASQA|Knowledge-intensive|ASQA|3,897|\n\n\n\nTable 3: The generator LM _M_ training data statistics. \n\n|base LM|**Retrieve**|**ISSUP**|**",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The training process utilizes a total of 145,619 instances sampled from diverse instruction-following and knowledge-intensive datasets, including OpenInstruct subsets (GPT-4 Alpaca with 26,168 instances, Stanford Alpaca with 25,153, FLAN-V2 with 17,817, ShareGPT with 13,406, and Open Assistant 1 with 9,464), KILT benchmark datasets (Wizard of Wikipedia with 17,367, Natural Questions with 15,535, and FEVER with 9,966), and other sources such as ASQA (3,897), OpenBookQA (4,699), and ARC-Easy (2,147).",
+  "usage": {
+    "eval_count": 174,
+    "prompt_eval_count": 788,
+    "total_duration": 19446749321
+  }
+}

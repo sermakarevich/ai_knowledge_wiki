@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. Ragas (Es et al., 2023)**\n*   **Methodology:** Proposes a framework for **reference-free evaluation** of RAG pipelines. It introduces a suite of metrics to evaluate three specific dimensions without relying on ground truth human annotations:\n    *   **Faithfulness:** Measures the information consistency of the answer against the given context (penalizing claims not deducible from context).\n    *   **Answer Relevance:** Measures the degree to which a response directly addresses the question, penalizing redundant or incomplete information.\n    *   **Context Relevance:** Evaluates whether the retrieved context is sufficiently focused.\n*   **Implementation:** Uses LLMs (e.g., ChatGPT) to score these dimensions. It integrates with frameworks like `llama-index` and `Langchain`. The paper also introduces **WikiEval**, a dataset with human judgments used to validate that Ragas predictions align with human assessments [ragas \u00a71 Introduction], [ragas \u00a75 Experiments], [ragas \u00a76 Conclusions].\n\n**2. GraphRAG (Edge et al., 2024)**\n*   **Methodology:** Proposes an **adaptive benchmarking** approach for RAG evaluation, specifically for \"global sensemaking\" queries.\n    *   **LLM-as-a-Judge:** Uses LLMs to compare generations from competing models to quantify relative performance on specific criteria.\n    *   **Claim Verification:** Validates results using statistics derived from LLM-extracted statements of verifiable facts (\"claims\").\n    *   **Criteria Design:** Designs specific evaluation criteria for global sensemaking questions, noting that generic vector RAG criteria (like those in Ragas) may not be",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas was proposed by Es et al. in 2023.\",\n    \"Ragas proposes a framework for reference-free evaluation of RAG pipelines.\",\n    \"Ragas introduces a suite of metrics to evaluate RAG pipelines without relying on ground truth human annotations.\",\n    \"Ragas evaluates the dimension of Faithfulness.\",\n    \"Faithfulness measures the information consistency of the answer against the given context.\",\n    \"Faithfulness penalizes claims not deducible from the context.\",\n    \"Ragas evaluates the dimension of Answer Relevance.\",\n    \"Answer Relevance measures the degree to which a response directly addresses the question.\",\n    \"Answer Relevance penalizes redundant or incomplete information.\",\n    \"Ragas evaluates the dimension of Context Relevance.\",\n    \"Context Relevance evaluates whether the retrieved context is sufficiently focused.\",\n    \"Ragas uses LLMs to score its evaluation dimensions.\",\n    \"ChatGPT is an example of an LLM used in Ragas.\",\n    \"Ragas integrates with the llama-index framework.\",\n    \"Ragas integrates with the Langchain framework.\",\n    \"The Ragas paper introduces a dataset called WikiEval.\",\n    \"WikiEval contains human judgments.\",\n    \"WikiEval is used to validate that Ragas predictions align with human assessments.\",\n    \"GraphRAG was proposed by Edge et al. in 2024.\",\n    \"GraphRAG proposes an adaptive benchmarking approach for RAG evaluation.\",\n    \"GraphRAG's benchmarking approach is specifically for global sensemaking queries.\",\n    \"GraphRAG uses an LLM-as-a-Judge methodology.\",\n    \"GraphRAG uses LLMs to compare generations from competing models.\",\n    \"GraphRAG quantifies relative performance on specific criteria using LLM comparisons.\",\n    \"GraphRAG validates results using statistics derived from LLM-extracted statements of verifiable facts.\",\n    \"GraphRAG designs specific evaluation criteria for global sensemaking questions.\",\n    \"GraphRAG notes that generic vector RAG criteria may not be suitable for global sensemaking.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 455,
+    "prompt_eval_count": 422,
+    "total_duration": 25073241391
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (SELF-RAG)** focuses on **controllable inference-time parameters** and **adaptive retrieval thresholds** to balance specific generation qualities.\n*   It analyzes the effects of weighting specific critique types (e.g., `ISSUP` for support) on metrics like **citation precision** and **MAUVE scores** (fluency/length) [self_rag \u00a75.2 ANALYSIS].\n*   It evaluates the trade-off between **efficiency and accuracy** by adjusting the probability threshold ($\\delta$) for when retrieval occurs, measuring the impact on overall accuracy and retrieval frequency [self_rag \u00a75.2 ANALYSIS].\n*   It also considers **training scale** effects on performance across datasets like PopQA, PubHealth, and ASQA [self_rag \u00a7Figure 4].\n\n**Passage B (Ragas)** focuses on **automated LLM-based scoring** of specific quality dimensions and **alignment with human judgment**.\n*   It defines metrics for **Faithfulness**, **Answer Relevance**, and **Context Relevance** by prompting an LLM (gpt-3.5-turbo-16k) to extract statements and verify them against context [ragas \u00a73 Evaluation Strategies].\n*   It evaluates the **agreement** between these automated metrics and human annotators by comparing preferred answers/contexts in pairwise comparisons, reporting accuracy as the fraction of instances where the model agrees with humans [ragas \u00a75 Experiments].\n*   It compares its proposed metrics against baselines like **GPT Score** (0-10 scale) and **GPT Ranking** to demonstrate closer alignment with human judgments [ragas \u00a75 Experiments].\n\nIn summary, Passage A evaluates how internal model parameters and retrieval frequency affect output quality",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes the SELF-RAG approach.\",\n    \"Passage B describes the Ragas approach.\",\n    \"SELF-RAG focuses on controllable inference-time parameters.\",\n    \"SELF-RAG focuses on adaptive retrieval thresholds.\",\n    \"SELF-RAG aims to balance specific generation qualities.\",\n    \"SELF-RAG analyzes the effects of weighting specific critique types.\",\n    \"ISSUP is a critique type related to support in SELF-RAG.\",\n    \"SELF-RAG evaluates citation precision.\",\n    \"SELF-RAG evaluates MAUVE scores.\",\n    \"MAUVE scores measure fluency and length.\",\n    \"SELF-RAG evaluates the trade-off between efficiency and accuracy.\",\n    \"SELF-RAG adjusts the probability threshold (delta) for retrieval occurrence.\",\n    \"SELF-RAG measures the impact of the retrieval threshold on overall accuracy.\",\n    \"SELF-RAG measures the impact of the retrieval threshold on retrieval frequency.\",\n    \"SELF-RAG considers the effects of training scale on performance.\",\n    \"SELF-RAG performance is evaluated on the PopQA dataset.\",\n    \"SELF-RAG performance is evaluated on the PubHealth dataset.\",\n    \"SELF-RAG performance is evaluated on the ASQA dataset.\",\n    \"Ragas focuses on automated LLM-based scoring.\",\n    \"Ragas focuses on alignment with human judgment.\",\n    \"Ragas defines a metric for Faithfulness.\",\n    \"Ragas defines a metric for Answer Relevance.\",\n    \"Ragas defines a metric for Context Relevance.\",\n    \"Ragas uses gpt-3.5-turbo-16k to extract statements.\",\n    \"Ragas uses gpt-3.5-turbo-16k to verify statements against context.\",\n    \"Ragas evaluates the agreement between automated metrics and human annotators.\",\n    \"Ragas compares preferred answers in pairwise comparisons.\",\n    \"Ragas compares preferred contexts in pairwise comparisons.\",\n    \"Ragas reports accuracy as the fraction of instances where the model agrees with humans.\",\n    \"Ragas compares its metrics against the GPT Score baseline.\",\n    \"GPT Score uses a 0-10 scale.\",\n    \"Ragas compares its metrics against the GPT Ranking baseline.\",\n    \"Ragas demonstrates closer alignment with human judgments compared to baselines.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 501,
+    "prompt_eval_count": 422,
+    "total_duration": 6792713005
+  }
+}

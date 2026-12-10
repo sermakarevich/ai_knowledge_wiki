@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ## **3 Dense Passage Retriever (DPR)**\nWe focus our research in this work on improving the _retrieval_ component in open-domain QA. Given a collection of _M_ text passages, the goal of our dense passage retriever (DPR) is to index all the passages in a low-dimensional and continuous space, such that it can retrieve efficiently the top _k_ passages relevant to the input question for the reader at run-time. Note that _M_ can be very large (e.g., 21 million passages in our experiments, described in Section 4.1) and _k_ is usually small, such as 20\u2013100.\n\n[1] ## **5 Experiments: Passage Retrieval**\nIn this section, we evaluate the retrieval performance of our Dense Passage Retriever (DPR), along with analysis on how its output differs from\n> 6We use the unfiltered TriviaQA version and discard the noisy evidence documents mined from Bing.\n> 7The improvement of using gold contexts over passages that contain answers is small. See Section 5.2 and Appendix A.\n<!-- page 5 -->\n|**Training**|**Retriever**|NQ|TriviaQA|**Top-20**<br>WQ|TREC|SQuAD|NQ|TriviaQA|**Top-10**<br>WQ|**0**<br>TREC|SQuAD|\n|---|---|---|---|---|---|---|---|---|---|---|---|\n|None|BM25|59.1|66.9|55.0|70.9|68.8|73.7|76.7|71.1|84.1|80.0|\n|Sil|DPR|78.4|79.4|73.2|79.8|63.2|85.4|**85.0**|81.4|89.1|77.2|\n|nge|BM25 + DPR|76.6|79.8|71.0|85.2|**71.5**|83.8|84.5|80.5|92.7|**81.3**|\n|Mli|DPR|**79.4**|78.8|**75.0**|**89.1**|51.6|**86.0**|84.7|**82.9**|93.9|67.6|\n|ut|BM25 + DPR|78.0|**79.9**|74.7|88.5|66.2|83.9|84.4|82.3|**94.1**|78.6|\n\n[2] ### **3.1.1 Source Documents** _\u2192_ **Text Chunks**\nTo start, the documents in the corpus are split into text chunks. The LLM extracts information from each chunk for downstream processing. Selecting the size of the chunk is a fundamental design decision; longer text chunks require fewer LLM calls for such extraction (which reduces cost) but suffer from degraded recall of information that appears early in the chunk (Kuratov et al., 2024; Liu et al., 2023). See Section A.1 for prompts and examples of the recall-precision trade-offs.\n\n[3] ## G QUALITATIVE ANALYSIS\nTo qualitatively examine RAPTOR's retrieval process, we test it on thematic, multi-hop questions about a 1500-word version of the fairytale Cinderella. We compare the context retrieved by RAPTOR with the context retrieved by Dense Passage Retrieval (DPR). Figure 4 in the main paper details the retrieval process within RAPTOR's tree structure for two questions. The nodes that RAPTOR selects for each question are highlighted, while the leaf nodes that DPR selects for the same question are indicated with arrows. This comparison illustrates the advantage of RAPTOR's tree structure. RAPTOR selects nodes from different layers depending on the level of granularity required by the\n18\n<!-- page 19 -->\nPublished as a conference paper at ICLR 2024\n**Algorithm 2** Collapsed Tree Algorithm\n\n[4] Retrieved documents are then re-ranked to maximise the likelihood that the chunk with the answer is located near the top. The next stage is the Consolidator which is responsible for processing the chunks. This stage is needed to overcome the limitations of large language models 1) token limit and 2) rate limit. Services such as OpenAI have hard limits on the amount of text to include in a prompt. This restricts the number of chunks to include in a prompt to extract out an answer and a reduction strategy is needed to chain prompts to obtain an answer. These online services also restrict the number of tokens to use within a time frame restricting the latency of a system. Software engineers need to consider these tradeoffs when designing a RAG system.\n<!-- page 3 -->\nSeven Failure Points When Engineering a Retrieval Augmented Generation System\nCAIN 2024, April 2024, Lisbon, Portugal\n<!-- Start of picture text -->\n\nClaims:\n- The provided sources do not explicitly use the term 'Graph RAG'.\n- The sources describe a chunking and LLM-extraction pipeline.\n- The sources describe RAPTOR's tree structure.\n- The described approaches contrast with Dense Passage Retrieval (DPR).\n- DPR takes a pre-existing collection of text passages.\n- DPR indexes passages directly in a low-dimensional continuous vector space.\n- DPR enables efficient retrieval of top-k passages relevant to a query at run-time.\n- DPR works with passages as fixed units.\n- DPR retrieves at the 'leaf' level.\n- Individual passages are the atomic unit of retrieval in DPR.\n- The Graph RAG-style approach begins by splitting corpus documents into text chunks.\n- The Graph RAG-style approach uses an LLM to extract structured information from each chunk.\n- Selecting the chunk size is described as a fundamental design decision in the Graph RAG-style approach.\n- Longer chunks in the Graph RAG-style approach reduce the number of LLM calls.\n- Longer chunks in the Graph RAG-style approach reduce cost.\n- Longer chunks in the Graph RAG-style approach suffer from degraded recall of information appearing early in the chunk.\n- DPR does not involve an extraction step.\n- DPR directly encodes passages into a vector space.\n- RAPTOR builds a tree structure over the text.\n- RAPTOR allows selection of nodes from different layers depending on the required granularity.\n- DPR selects only leaf-level passages.\n- RAPTOR provides hierarchical, multi-granularity retrieval.\n- DPR's flat passage-indexing approach does not provide hierarchical, multi-granularity retrieval.\n- The Graph RAG-style approach builds a higher-level structure over extractions.\n- The Graph RAG-style approach enables retrieval at multiple levels of abstraction.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided sources do not explicitly use the term 'Graph RAG'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources describe a chunking and LLM-extraction pipeline.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources describe RAPTOR's tree structure.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The described approaches contrast with Dense Passage Retrieval (DPR).\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR takes a pre-existing collection of text passages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR indexes passages directly in a low-dimensional continuous vector space.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR enables efficient retrieval of top-k passages relevant to a query at run-time.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR works with passages as fixed units.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR retrieves at the 'leaf' level.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Individual passages are the atomic unit of retrieval in DPR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Graph RAG-style approach begins by splitting corpus documents into text chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Graph RAG-style approach uses an LLM to extract structured information from each chunk.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Selecting the chunk size is described as a fundamental design decision in the Graph RAG-style approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Longer chunks in the Graph RAG-style approach reduce the number of LLM calls.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Longer chunks in the Graph RAG-style approach reduce cost.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Longer chunks in the Graph RAG-style approach suffer from degraded recall of information appearing early in the chunk.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR does not involve an extraction step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR directly encodes passages into a vector space.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR builds a tree structure over the text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR allows selection of nodes from different layers depending on the required granularity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR selects only leaf-level passages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR provides hierarchical, multi-granularity retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR's flat passage-indexing approach does not provide hierarchical, multi-granularity retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Graph RAG-style approach builds a higher-level structure over extractions.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Graph RAG-style approach enables retrieval at multiple levels of abstraction.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 803,
+    "prompt_eval_count": 1565,
+    "total_duration": 6322025833
+  }
+}

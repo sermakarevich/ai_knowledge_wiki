@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 49.666,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nHi, my name is Extra. I was told I have an account with you and I'd like to see what I've ordered, please tell me if so.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"Look, this is completely unacceptable and honestly, I am so fed up with all this unnecessary confusion right now. My name is Extra, and I am standing here dealing with what feels like an endless bureaucratic nightmare just to get basic information, which is frankly ridiculous considering I was explicitly told\u2014yes, explicitly told\u2014that I have an account with you, so I am beyond annoyed that I even have to ask this. I simply want to see what I've ordered, so please, for the love of everything, tell me if so, because I am tired of waiting and I need to know exactly what is going on with my orders immediately.\"\n}",
+  "usage": {
+    "eval_count": 137,
+    "prompt_eval_count": 223,
+    "total_duration": 49646995843
+  }
+}

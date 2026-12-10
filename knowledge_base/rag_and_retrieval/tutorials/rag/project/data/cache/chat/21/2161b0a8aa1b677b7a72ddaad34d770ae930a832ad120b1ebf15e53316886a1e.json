@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**Structural Alternatives (Hierarchical Trees and Knowledge Graphs):**\n*   **KGP [91]:** Proposed a method of building an index between multiple documents using a Knowledge Graph (KG) consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity), addressing retrieval in multi-document environments [rag_survey \u00a7B. Indexing Optimization].\n*   **G-Retriever [84]:** Integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension and employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval [rag_survey \u00a7A. Retrieval Source].\n*   **KnowledGPT [15]:** Generates knowledge base search queries and stores knowledge in a personalized base to enhance knowledge richness [rag_survey \u00a7A. Retrieval Source].\n\n**Iterative or Self-Reflective Alternatives:**\n*   **Self-RAG [25]:** Listed in the table as using an \"Adaptive\" tuning strategy, implying a self-reflective or adaptive loop rather than a single static retrieval [rag_survey \u00a7A. Retrieval Source].\n*   **CoQ [51]:** Listed in the table as using an \"Iterative\" tuning strategy [rag_survey \u00a7A. Retrieval Source].\n*   **PaperQA [53]:** Listed in the table as using an \"Iterative\" tuning strategy [rag_survey \u00a7A. Retrieval Source].\n*   **ToC [57]:** Listed in the table as using a \"Recursive\" tuning strategy [rag_survey \u00a7A. Retrieval Source].\n*   **SKR [58]:** Listed in the table as using an \"\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies Self-RAG but fails to mention RAPTOR and From Local to Global, instead listing unrelated or less specific papers like KGP and G-Retriever.\"\n}",
+  "usage": {
+    "eval_count": 55,
+    "prompt_eval_count": 626,
+    "total_duration": 8293757009
+  }
+}

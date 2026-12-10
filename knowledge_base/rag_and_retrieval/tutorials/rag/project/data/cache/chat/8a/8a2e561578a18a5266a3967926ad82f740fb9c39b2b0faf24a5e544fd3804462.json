@@ -1,0 +1,55 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "Passage A, from 'Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)' (arXiv 2212.10496):\n<br>\uc778\uac04\uc740 \uc5b8\uc81c \ubd88\uc744 \uc0ac\uc6a9\ud588\ub294\uac00? \ub85c \uac70\uc2ac\ub7ec\uac04\ub2e4...<br>instruction query generated document real document<br><!-- End of picture text -->\n\nFigure 1: An illustration of the HyDE model. Documents snippets are shown. HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models. \n\nto human intent to follow instructions. \n\nWith these ingredients, we propose to pivot through Hypothetical <u>Document Embeddings</u> (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document **is not** real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder\u2019s dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding. We use this vector to search against the corpus embeddings. The most similar _real_ documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks. \n\nHyDE appears unsupervised. **No** model is trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM. \n\nIn our experiments, we show HyDE using InstructGPT (Ouyang et al., 2022) and Contriever (Izacard et al., 2021) as backbone models significantly outperforms the previous state-of-the-art Contrieveronly zero-shot no-relevance system on 11 queries \n\nsets, covering tasks like Web Search, Question Answering, Fact Verification and languages like Swahili, Korean, Japanese. \n\n## **2 Related Works** \n\n**Dense Retrieval** (Lee et al., 2019; Karpukhin et al., 2020) has been extensively studied after the emergence of pre-trained Transformer language models (Devlin et al., 2019). Researchers studied the metric learning problems, such as training loss (Karpukhin et al., 2020) and negative sampling (Xiong et al., 2021; Qu et al., 2021), and also introduced distillation (Qu et al., 2021; Lin et al., 2021b; Hofst\u00e4tter et al., 2021). Later works studied the second stage pre-training of language model specifically for retrieval (Izacard et al., 2021; Gao and Callan, 2021; Lu et al., 2021; Gao and Callan, 2022; Liu and Shao, 202\n\nPassage B, from 'Lost in the Middle: How Language Models Use Long Contexts' (arXiv 2307.03172):\n we use a Wikipedia dump from late 2018 as our retrieval corpus. However, this standard Wikipedia dump has a small amount of temporal mismatch with the NaturalQuestions annotations. \n\nFor example, consider the question \u201cwhat nfl team does robert griffin iii play for\u201d. The NaturalQuestions annotated answer is \u201ccurrently a free agent\u201d. However, the Wikipedia retrieval corpus contains the information that he plays for the \u201cBaltimore Ravens\u201d, since he was released from the team between the Wikipedia dump\u2019s timestamp and the NaturalQuestions annotation process. \n\nWe use the ambiguity annotations of Min et al. (2020) to create a subset unambiguous questions. Experiments on this unambiguous subset of the data show similar results and conclusions as the experiments on the full questions collection (Figure 12). \n\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents<br>(~4K tokens, unambiguous questions)<br>75<br>70<br>65<br>60<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>claude-1.3 gpt-3.5-turbo-16k-0613<br>claude-1.3-100k mpt-30b-instruct<br>gpt-3.5-turbo-0613 longchat-13b-16k<br>Accuracy<br><!-- End of picture text -->\n\nFigure 12: Language model performance on a unambiguous subset of questions. \n\n## **B Random Distractors in Multi-Document QA** \n\nWe also run multi-document question answering experiments with random Wikipedia documents as distractors, which allows us to ablate the impact of retrieved distractors (hard negatives). Note that in this setting, the the document containing the answer can often be identified with simple heuristics (e.g., lexical overlap with the query). Figure 13 presents the results of this experiment. Although all models have higher absolute accuracy in this setting, they surprisingly still struggle to reason over their entire input context, indicating that their performance degradation is not solely due to an inability to identify relevant documents. \n\n## **C Randomizing Distractor Order in Multi-Document QA** \n\nOur prompt instructs the language model to use the provided search results to answer the question. There may be a prior in the pre-training or instruction fine-tuning data to treat search results as sorted by decreasing relevance (i.e., the documents near the beginning of the input context are more likely to be useful than those at the end). To validate that our conclusions are not simply a byproduct of this bias, we run experiments with the modified instruction \u201cWrite a high-quality answer for the given question using only the provided search results (some of which might be irrelevant). The search results are ordered randomly.\u201d In addition, we randomly shuffle the _k \u2212_ 1 distractor documents. \n\n\n\n<!-- page 15 -->\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents<br>(~4K tokens, random distractors)<br>80<br>75<br>70<br>65<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>claude-1.3 gpt-3.5-turbo-16k-0613<br>claude-1.3-100k mpt-30b-instruct<br>gpt-3.5-turbo-0613 longchat-13b-16k<br>Accuracy<br><!-- End of picture text -->\n\nFigure 13: Language model performance on multidocu\n\nWrite ONE question that can only be answered by combining information from BOTH passages (a reader who only saw one of them could not fully answer it). Give a short reference answer, and quote a verbatim supporting span (<=300 characters) from each passage.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "quote_a": {
+            "description": "verbatim span (<=300 chars) from passage A",
+            "type": "string"
+          },
+          "quote_b": {
+            "description": "verbatim span (<=300 chars) from passage B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "quote_a",
+          "quote_b"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"How does the HyDE paper describe the nature of the documents generated by its generative model, and how does this contrast with the specific type of error (temporal mismatch) observed in the 'Lost in the Middle' paper's retrieval corpus?\",\n  \"answer\": \"HyDE describes its generated documents as hypothetical, not real, and potentially containing factual errors (hallucinations) that are filtered out by the encoder. In contrast, the 'Lost in the Middle' paper identifies a specific type of error in its real-world retrieval corpus: temporal mismatch, where the corpus contains outdated information (e.g., a player's team status) relative to the question annotations.\",\n  \"quote_a\": \"the generated document **is not** real, can contain factual errors but is like a relevant document\",\n  \"quote_b\": \"this standard Wikipedia dump has a small amount of temporal mismatch with the NaturalQuestions annotations\"\n}",
+  "usage": {
+    "eval_count": 195,
+    "prompt_eval_count": 1662,
+    "total_duration": 3736915372
+  }
+}

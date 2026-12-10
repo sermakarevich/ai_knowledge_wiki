@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other passages (specifically the CRAG paper, which addresses issues with standard RAG) in the following ways:\n\n**1. Use of Supervision Signals**\n*   **RAG (Passage A):** The RAG model is trained **without supervision on retrieved evidence**. The text states, \"Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" noting that this makes the model applicable to real-world scenarios where such signals are unavailable [rag \u00a73.4 Fact Verification].\n*   **CRAG/Context Selection (Passage B):** The CRAG approach explicitly designs a \"lightweight retrieval evaluator\" to assess the quality and relevance of retrieved documents, triggering actions like \"Correct,\" \"Incorrect,\" or \"Ambiguous\" based on this evaluation [crag \u00a71 Introduction]. This implies a strategy that actively judges and potentially corrects the retrieved context, whereas the base RAG described in Passage A relies on the model's ability to marginalize over documents without explicit external evaluation of their quality during training.\n\n**2. Handling of Irrelevant or Low-Quality Documents**\n*   **RAG (Passage A):** RAG handles the potential for irrelevant documents by **marginalizing across documents** to obtain class probabilities. It also experimented with a \"Null document\" mechanism to model cases where no useful information is retrieved, but found that the model learned to retrieve specific documents for unanswerable questions, making the null mechanism unnecessary [rag \u00a74.4 Fact Verification] [rag \u00a7F Null Document Probabilities].\n*   **CRAG/Context Selection (Passage B):** The CRAG approach argues that standard RAG \"indiscriminately incorporate[s] the retrieved documents, regardless of whether these\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but mischaracterizes Passage B as discussing CRAG's retrieval evaluator rather than the specific reranking and compression strategies mentioned in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 560,
+    "total_duration": 14429885331
+  }
+}

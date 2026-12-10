@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.\n\nSection: **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **A Examples from WikiEval**\n\nChunk:\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **A Examples from WikiEval**\nRobert Oppenheimer in the film.<br>_Low_<br>_Faithfulness_:<br>James<br>Cameron directed the film Op-<br>penheimer. Tom Cruise stars as J.<br>Robert Oppenheimer in the film.|\n\n\n\nTable 2: Example from WikiEval, showing answers with high and low faithfulness. \n\n|**Question**|**Answer**|\n|---|---|\n|When is the scheduled|_High answer relevance_: The PSLV-C56 mission is scheduled to be launched on Sunday, 30|\n|launch date and time for|July 2023 at 06:30 IST / 01:00 UTC. It will be launched from the Satish Dhawan Space|\n|the PSLV-C56 mission,<br>and where will it be<br>launched from?|Centre, Sriharikota, Andhra Pradesh, India.<br>_Low answer relevance_: The scheduled launch date and time for the PSLV-C56 mission have<br>not been provided.The PSLV-C56 mission is an important space mission for India. It aims to<br>launch a satellite into orbit to study weather patterns.|\n\n\n\nTable 3: Example from WikiEval, showing answers with high and low answer relevance. \n\n|**Question**|**Context**|\n|---|---|\n|When was the Chimnabai<br>Clock Tower completed,<br>and who was it named af-<br>ter?|_High context relevance_: The Chimnabai Clock Tower, also known as the Raopura Tower, is<br>a clock tower situated in the Raopura area of Vadodara, Gujarat, India. It was completed<br>in 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife of<br>Sayajirao Gaekwad III of Baroda State.|\n||_Low context relevance_: The Chimnabai Clock Tower, also known as the Raopura Tower, is<br>a clock tower situated in the Raopura area of Vadodara, Gujarat, India. It was completed<br>in 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife of<br>Sayajirao Gaekwad III of Baroda State. It was built in Indo-Saracenic architecture style.<br>History. Chimnabai\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines, which assesses dimensions like faithfulness and relevance without ground truth annotations. This section presents specific examples from the WikiEval dataset to illustrate how the framework distinguishes between high and low quality responses across faithfulness, answer relevance, and context relevance.",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 898,
+    "total_duration": 1480691276
+  }
+}

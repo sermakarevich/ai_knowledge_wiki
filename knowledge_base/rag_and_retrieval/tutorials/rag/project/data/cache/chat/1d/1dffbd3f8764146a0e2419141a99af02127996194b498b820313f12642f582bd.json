@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **F Token Counts**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **F Token Counts**\n\u00b1_294.7|7729|\n|MPT-30B|1499.7_\u00b1_88.5|1907|2962.4_\u00b1_158.4|3730|4426.9_\u00b1_230.5|5475|\n|GPT-3.5-Turbo|1475.6_\u00b1_86.5|1960|2946.2_\u00b1_155.1|3920|4419.2_\u00b1_226.5|6101|\n|Claude-1.3|1475.6_\u00b1_86.5|1960|2946.2_\u00b1_155.1|3920|4419.2_\u00b1_226.5|6101|\n\n\n\nTable 3: Token count statistics for each of the evaluated models on each of the document question answering settings. \n\n||75 KV pair|s|140 KV pai|rs|300 KV pai|rs|\n|---|---|---|---|---|---|---|\n||avg_\u00b1_stdev|max|avg_\u00b1_stdev|max|avg_\u00b1_stdev|max|\n|LongChat-13B (16K)|5444.5_\u00b1_19.1|5500|10072.4_\u00b1_24.1|10139|21467.3_\u00b1_35.9|21582|\n|MPT-30B|4110.5_\u00b1_23.8|4187|7600.9_\u00b1_31.1|7687|16192.4_\u00b1_46.6|16319|\n|GPT-3.5-Turbo|3768.7_\u00b1_25.6|3844|6992.8_\u00b1_34.1|7088|14929.4_\u00b1_50.7|15048|\n|Claude-1.3|3768.7_\u00b1_25.6|3844|6992.8_\u00b1_34.1|7088|14929.4_\u00b1_50.7|15048|\n\n\n\nTable 4: Token count statistics for each of the evaluated models on each of the key-value (KV) retrieval settings. \n\n\n\n<!-- page 18 -->\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper \"Lost in the Middle\" investigates how language models utilize long input contexts, finding that performance degrades when relevant information is positioned in the middle of the context. This appendix section provides the specific token count statistics for the models evaluated in the study, detailing the average and maximum context lengths used in both multi-document question answering and key-value retrieval tasks.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 927,
+    "total_duration": 1702155323
+  }
+}

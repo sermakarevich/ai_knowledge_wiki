@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, the following researched/systems focus on evaluating or benchmarking RAG systems with the following specific methodologies:\n\n1.  **Ragas**: Proposes a framework for the **automated assessment** of RAG systems, specifically designed for settings where **reference answers may not be available**. It uses LLMs to estimate proxies for **faithfulness** and the **usefulness of retrieved passages**. It integrates with popular frameworks like Langchain and llama-index.\n2.  **GraphRAG**: Proposes an **adaptive benchmarking** approach for evaluating **global sensemaking** over an entire corpus. Instead of focusing solely on explicit fact retrieval, it uses LLMs to generate **personas** and create **corpus-specific queries** that test the system's ability to synthesize and summarize information across the whole dataset.\n3.  **RAG Survey**: Summarizes existing evaluation benchmarks such as **RGB**, **RECALL**, and **CRUD**, which appraise essential RAG abilities. It also highlights automated tools like **RAGAS**, **ARES**, and **TruLens** that employ LLMs to adjudicate quality scores. It notes that standard metrics (Accuracy, Faithfulness, Answer Relevance) are traditional measures and not yet a standardized approach.\n4.  **Seven Failure Points**: Emphasizes that **testing performance characteristics are only possible at runtime** due to unknown inputs. It mentions **G-Evals** as a promising offline evaluation technique, noting that it is premised on having access to labeled question and answer pairs.\n5.  **RAPTOR**: Details specific modifications to the **AllenNLP evaluation script** for the NarrativeQA dataset. These include adding **smoothing** to BLEU scores to prevent zero scores for rare phrases, modifying **BLEU-4 weighting** to be evenly distributed across n-gram levels, and improving **METEOR calculation** by tokenizing before mapping.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas proposes a framework for the automated assessment of RAG systems.\",\n    \"Ragas is designed for settings where reference answers may not be available.\",\n    \"Ragas uses LLMs to estimate proxies for faithfulness.\",\n    \"Ragas uses LLMs to estimate the usefulness of retrieved passages.\",\n    \"Ragas integrates with the Langchain framework.\",\n    \"Ragas integrates with the llama-index framework.\",\n    \"GraphRAG proposes an adaptive benchmarking approach for evaluating global sensemaking.\",\n    \"GraphRAG evaluates global sensemaking over an entire corpus.\",\n    \"GraphRAG uses LLMs to generate personas.\",\n    \"GraphRAG uses LLMs to create corpus-specific queries.\",\n    \"GraphRAG queries test the system's ability to synthesize information across the whole dataset.\",\n    \"GraphRAG queries test the system's ability to summarize information across the whole dataset.\",\n    \"The RAG Survey summarizes the evaluation benchmark RGB.\",\n    \"The RAG Survey summarizes the evaluation benchmark RECALL.\",\n    \"The RAG Survey summarizes the evaluation benchmark CRUD.\",\n    \"The RAG Survey highlights the automated tool RAGAS.\",\n    \"The RAG Survey highlights the automated tool ARES.\",\n    \"The RAG Survey highlights the automated tool TruLens.\",\n    \"The RAG Survey notes that RAGAS, ARES, and TruLens employ LLMs to adjudicate quality scores.\",\n    \"The RAG Survey identifies Accuracy as a traditional measure.\",\n    \"The RAG Survey identifies Faithfulness as a traditional measure.\",\n    \"The RAG Survey identifies Answer Relevance as a traditional measure.\",\n    \"The RAG Survey notes that standard metrics are not yet a standardized approach.\",\n    \"The Seven Failure Points paper emphasizes that testing performance characteristics are only possible at runtime.\",\n    \"The Seven Failure Points paper states that testing performance characteristics is due to unknown inputs.\",\n    \"The Seven Failure Points paper mentions G-Evals as a promising offline evaluation technique.\",\n    \"The Seven Failure Points paper notes that G-Evals is premised on having access to labeled question and answer pairs.\",\n    \"RAPTOR details modifications to the AllenNLP evaluation script.\",\n    \"RAPTOR's modifications are for the NarrativeQA dataset.\",\n    \"RAPTOR adds smoothing to BLEU scores.\",\n    \"RAPTOR's smoothing prevents zero scores for rare phrases.\",\n    \"RAPTOR modifies BLEU-4 weighting to be evenly distributed across n-gram levels.\",\n    \"RAPTOR improves METEOR calculation by tokenizing before mapping.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 560,
+    "prompt_eval_count": 438,
+    "total_duration": 4724681825
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [dpr] Our _Dense Passage Retriever_ (DPR) is exceptionally strong. It not only outperforms BM25 by a large margin (65.2% vs. 42.9% in Top-5 accuracy), but also results in a substantial improvement on the end-to-end QA accuracy compared to ORQA (41.5% vs. 33.3%) in the open Natural Questions setting (Lee et al., 2019; Kwiatkowski et al., 2019).\n\n[1] [rag] RAG-Token\n\n[2] [colbertv2] As a further test of outof-domain generalization, we evaluate the MS MARCO-trained ColBERTv2, SPLADEv2, and vanilla ColBERT on retrieval for open-domain question answering, similar to the out-of-domain setting of Khattab et al. (2021b).\n\n[3] [colbertv2] When trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever.\n\nClaims:\n- The specific retrieval system fine-tuned on MS MARCO is referred to as MS MARCO Passage Ranking.\n- The system evaluated in the context of open-domain question answering is ColBERTv2.\n- The excerpts state that MS MARCO-trained ColBERTv2 is evaluated on retrieval for open-domain question answering.\n- The excerpts state that when trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever.\n- The provided documents do not contain a specific 'case study' label for this system.\n- ColBERTv2 is explicitly described in the text as being trained on MS MARCO.\n- ColBERTv2 is explicitly described in the text as being evaluated for open-domain QA.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The specific retrieval system fine-tuned on MS MARCO is referred to as MS MARCO Passage Ranking.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The system evaluated in the context of open-domain question answering is ColBERTv2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts state that MS MARCO-trained ColBERTv2 is evaluated on retrieval for open-domain question answering.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts state that when trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided documents do not contain a specific 'case study' label for this system.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 is explicitly described in the text as being trained on MS MARCO.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 is explicitly described in the text as being evaluated for open-domain QA.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 283,
+    "prompt_eval_count": 437,
+    "total_duration": 2373996072
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts:\n\n1.  **Role of the Contrastive Encoder in HyDE:** The HyDE paper describes the contrastive encoder as a **\"lossy compressor\"** that outputs dense vectors. In this process, **\"extra details are filtered and left out from the vector.\"** The encoder serves to ground the hypothetical document vector to the actual corpus and real documents by leveraging document-document similarity encoded during contrastive training [hyde \u00a71 Introduction] [hyde \u00a73.2 HyDE].\n\n2.  **Cited 2020 Paper by Izacard and Grave:** The specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval paper is **\"Leveraging passage retrieval with generative models for open domain question answering\"** (ArXiv: abs/2007.01282) [dpr \u00a7References].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as a lossy compressor.\",\n    \"The contrastive encoder outputs dense vectors.\",\n    \"Extra details are filtered and left out from the vector during the compression process.\",\n    \"The contrastive encoder grounds the hypothetical document vector to the actual corpus.\",\n    \"The contrastive encoder grounds the hypothetical document vector to real documents.\",\n    \"The contrastive encoder leverages document-document similarity.\",\n    \"Document-document similarity is encoded during contrastive training.\",\n    \"The Dense Passage Retrieval paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The cited 2020 paper has the ArXiv identifier abs/2007.01282.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 208,
+    "prompt_eval_count": 231,
+    "total_duration": 15844907595
+  }
+}

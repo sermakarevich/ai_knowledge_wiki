@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n of the text. Reading extracted snippets from technical or scientific documents may lack important context making them difficult to read or even misleading. (Cohan & Goharian, 2017; Newman et al., 2023; Zhang et al., 2023). \n\n**Recursive summarization as Context** Summarization techniques provide a condensed view of documents, enabling more focused engagement with the content (Angelidis & Lapata, 2018). The summarization/snippet model by Gao et al. (2023) uses summarizations and snippets of passages, which improves correctness on most datasets but can sometimes be a lossy means of compression. The recursive-abstractive summarization model by Wu et al. (2021) employs task decomposition to summarize smaller text chunks, which are later\n\n[excerpt 2]\n** Summarization techniques provide a condensed view of documents, enabling more focused engagement with the content (Angelidis & Lapata, 2018). The summarization/snippet model by Gao et al. (2023) uses summarizations and snippets of passages, which improves correctness on most datasets but can sometimes be a lossy means of compression. The recursive-abstractive summarization model by Wu et al. (2021) employs task decomposition to summarize smaller text chunks, which are later integrated to form summaries of larger sections. While this method is effective for capturing broader themes, it can miss granular details. LlamaIndex (Liu, 2022) mitigates this issue by similarly summarizing adjacent text chunks but also retaining intermediate nodes thus storing varying levels of detail, keeping",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Summarization techniques offer a condensed view of documents to facilitate focused engagement (Angelidis & Lapata, 2018), though reading extracted snippets from technical texts can lack context and be misleading (Cohan & Goharian, 2017; Newman et al., 2023; Zhang et al., 2023). The summarization/snippet model by Gao et al. (2023) improves correctness on most datasets but may result in lossy compression, while the recursive-abstractive model by Wu et al. (2021) uses task decomposition to summarize smaller chunks for broader themes, potentially missing granular details. LlamaIndex (Liu, 2022) addresses this by summarizing adjacent chunks while retaining intermediate nodes to preserve varying levels of detail.",
+  "usage": {
+    "eval_count": 172,
+    "prompt_eval_count": 397,
+    "total_duration": 17220565150
+  }
+}

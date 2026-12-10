@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [lost_in_the_middle] Armand Joulin, and Edouard Grave. 2021. Unsupervised dense information retrieval with contrastive learning. ArXiv:2112.09118.\n\nGautier Izacard and Edouard Grave. 2021. Leveraging passage retrieval with generative models\n\n\n\nfor open domain question answering. In Proc. of EACL .\n\nNikhil Kandpal, Haikang Deng, Adam Roberts, Eric Wallace, and Colin Raffel. 2022. Large language models struggle to learn long-tail knowledge. ArXiv:2211.08411.\n\nUrvashi Khandelwal, He He, Peng Qi, and Dan Jurafsky. 2018. Sharp nearby, fuzzy far away: How neural language models use context. In Proc. of ACL .\n\nKalpesh Krishna, Yapei Chang, John Wieting, and Mohit Iyyer. 2022. RankGen: Improving text generation with large ranking models. In Proc. of EMNLP .\n\nTom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin, Kenton Lee, Kristina Toutanova, Llion Jones, Matthew Kelcey, Ming-Wei Chang, Andrew M. Dai, Jakob Uszkoreit, Quoc Le, and Slav Petrov. 2019. Natural Questions: A benchmark for question answering research. Transactions of the \n\n[1] [hyde] teaching an effective dense retriever with balanced topic aware sampling. In Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval ,\n\n\nSIGIR \u201921, page 113\u2013122, New York, NY, USA. Association for Computing Machinery.\n\nGautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. 2021. Towards unsupervised dense information retrieval with contrastive learning. CoRR , abs/2112.09118.\n\nJeff Johnson, Matthijs Douze, and Herv\u00e9 J\u00e9gou. 2017. Billion-scale similarity search with gpus. CoRR , abs/1702.08734.\n\nVladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih. 2020. Dense passage retrieval for open-domain question answering. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP) , pages 6769\u2013 6781, Online. Association for Computational Linguistics.\n\nHyunji Lee, Sohee Yang, Hanseok Oh, and Minjoon Seo. 2022. Generative multi-hop retrieval.\n\nKenton Lee, Ming-Wei Chang, and Kristina Toutanova. 2019. Latent retrieval for weakly supervised \n\n[2] [lost_in_the_middle] models beyond a fixed-length context. In Proc. of ACL .\n\nMicha\u0142 Daniluk, Tim Rockt\u00e4schel, Johannes Welbl, and Sebastian Riedel. 2017. Frustratingly short attention spans in neural language modeling. In Proc. of ICLR .\n\nTri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and Christopher R\u00e9. 2022. FlashAttention: Fast and memory-efficient exact attention with IOawareness. ArXiv:2205.14135.\n\nHermann Ebbinghaus. 1913. Memory: A contribution to experimental psychology. H. A. Ruger & C. E. Bussenius, Trans.\n\nAlbert Gu, Karan Goel, and Christopher R\u00e9. 2022. Efficiently modeling long sequences with structured state spaces. In Proc. of ICLR .\n\nMaor Ivgi, Uri Shaham, and Jonathan Berant. 2023. Efficient long-text understanding with short-text models. Transactions of the Association for Computational Linguistics , 11:284\u2013299.\n\nGautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. 2021. Unsupervised dense information retrieval with contrastive learning. ArXiv:2112.09118.\n\nGautier Izacard and Edouard Grave. 2021. Leveraging passage retrieval with generative models\n\n\n\nfor open domain question answering. In \n\n[3] [hyde] trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM.\n\nIn our experiments, we show HyDE using InstructGPT (Ouyang et al., 2022) and Contriever (Izacard et al., 2021) as backbone models significantly outperforms the previous state-of-the-art Contrieveronly zero-shot no-relevance system on 11 queries\n\nsets, covering tasks like Web Search, Question Answering, Fact Verification and languages like Swahili, Korean, Japanese.\n\n2 Related Works\n\nDense Retrieval (Lee et al., 2019; Karpukhin et al., 2020) has been extensively studied after the emergence of pre-trained Transformer language models (Devlin et al., 2019). Researchers studied the metric learning problems, such as training loss (Karpukhin et al., 2020) and negative sampling (Xiong et al., 2021; Qu et al., 2021), and also introduced distillation (Qu et al., 2021; Lin et al., 2021b; Hofst\u00e4tter et al., 2021). Later works studied the second stage pre-training of language model \n\n[4] [hyde] document is not real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder\u2019s dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding. We use this vector to search against the corpus embeddings. The most similar real documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks.\n\nHyDE appears unsupervised. No model is trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM.\n\nIn our experiments, we show HyDE \n\nClaims:\n- The contrastive encoder is used to encode the hypothetical document into an embedding vector.\n- The hypothetical document is generated by the generative model.\n- The paper expects the encoder's dense bottleneck to serve as a lossy compressor.\n- The lossy compressor filters out extra details from the embedding.\n- The extra details filtered out are hallucinated details.\n- The filtering of details facilitates retrieval via document-document similarity.\n- Gautier Izacard and Edouard Grave authored a paper in 2020.\n- The 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\n- The 2020 paper has the ArXiv identifier 2007.01282.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The contrastive encoder is used to encode the hypothetical document into an embedding vector.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The hypothetical document is generated by the generative model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper expects the encoder's dense bottleneck to serve as a lossy compressor.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The lossy compressor filters out extra details from the embedding.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The extra details filtered out are hallucinated details.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The filtering of details facilitates retrieval via document-document similarity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Gautier Izacard and Edouard Grave authored a paper in 2020.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The 2020 paper has the ArXiv identifier 2007.01282.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 323,
+    "prompt_eval_count": 1776,
+    "total_duration": 3183341811
+  }
+}

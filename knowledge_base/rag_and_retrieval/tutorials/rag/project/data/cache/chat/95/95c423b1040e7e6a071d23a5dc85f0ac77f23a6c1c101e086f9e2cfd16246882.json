@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. Ragas: Automated Evaluation of Retrieval Augmented Generation**\n*   **Focus:** This paper presents **Ragas**, a framework for the automated assessment of retrieval-augmented generation systems, specifically targeting settings where reference answers may not be available [ragas \u00a71 Introduction].\n*   **Methodology:**\n    *   It estimates different proxies for correctness and the usefulness of retrieved passages without relying on reference answers [ragas \u00a71 Introduction].\n    *   It addresses the limitations of standard evaluations (such as perplexity or short extractive QA) which may not predict downstream performance or are inaccessible for closed models like ChatGPT/GPT-4 [ragas \u00a71 Introduction].\n    *   It integrates with widely used frameworks like `llama-index` and `Langchain` to allow developers to incorporate evaluation into their standard workflows [ragas \u00a71 Introduction].\n    *   It discusses methods for estimating faithfulness, including analyzing token probabilities (e.g., BARTScore) and using LLMs to detect hallucinations, while noting that some methods requiring access to hidden states are unsuitable for API-based models [ragas \u00a72 Related Work].\n\n**2. From Local to Global: A GraphRAG Approach to Query-Focused Summarization**\n*   **Focus:** This paper proposes an approach for **adaptive benchmarking** to evaluate global sensemaking over an entire corpus, contrasting with standard benchmarks that focus on explicit fact retrieval [graphrag \u00a72.3 Adaptive benchmarking for RAG Evaluation].\n*   **Methodology:**\n    *   **Adaptive Benchmarking:** It dynamically generates evaluation benchmarks tailored to specific domains or use cases [graphrag \u00a72.3 Adaptive benchmarking for RAG Evaluation].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas is a framework for the automated assessment of retrieval-augmented generation systems.\",\n    \"Ragas targets settings where reference answers may not be available.\",\n    \"Ragas estimates proxies for correctness without relying on reference answers.\",\n    \"Ragas estimates proxies for the usefulness of retrieved passages without relying on reference answers.\",\n    \"Standard evaluations such as perplexity may not predict downstream performance.\",\n    \"Standard evaluations such as short extractive QA may not predict downstream performance.\",\n    \"Standard evaluations are inaccessible for closed models like ChatGPT and GPT-4.\",\n    \"Ragas integrates with the llama-index framework.\",\n    \"Ragas integrates with the Langchain framework.\",\n    \"Ragas allows developers to incorporate evaluation into standard workflows.\",\n    \"Ragas discusses methods for estimating faithfulness.\",\n    \"Ragas analyzes token probabilities to estimate faithfulness.\",\n    \"BARTScore is a method for analyzing token probabilities.\",\n    \"Ragas uses LLMs to detect hallucinations.\",\n    \"Methods requiring access to hidden states are unsuitable for API-based models.\",\n    \"The paper 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' proposes an approach for adaptive benchmarking.\",\n    \"Adaptive benchmarking evaluates global sensemaking over an entire corpus.\",\n    \"Standard benchmarks focus on explicit fact retrieval.\",\n    \"Adaptive benchmarking dynamically generates evaluation benchmarks.\",\n    \"Adaptive benchmarking tailors evaluation benchmarks to specific domains or use cases.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 331,
+    "prompt_eval_count": 420,
+    "total_duration": 39793783924
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: I cannot answer this from the provided documents. None of the excerpts mention \"Perplexity AI\" or describe any proprietary algorithms or internal data pipelines associated with that commercial product. The provided papers discuss open-source or research methods such as CRAG's retrieval evaluator (T5-large) [crag \u00a74.2], Dense Passage Retrieval with BERT encoders [dpr \u00a71], ColBERTv2's late-interaction scoring [colbertv2 \u00a75], and general RAG engineering practices [seven_failure_points \u00a76.2\u20136.3], but none of them reference Perplexity AI or its internal systems.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the provided documents do not contain information about Perplexity AI's proprietary algorithms or data pipelines. It explicitly states that the question is not answerable from the documents and avoids hallucinating specific details, which is the correct behavior for an unanswerable question based on the given context.\"\n}",
+  "usage": {
+    "eval_count": 80,
+    "prompt_eval_count": 239,
+    "total_duration": 1281348655
+  }
+}

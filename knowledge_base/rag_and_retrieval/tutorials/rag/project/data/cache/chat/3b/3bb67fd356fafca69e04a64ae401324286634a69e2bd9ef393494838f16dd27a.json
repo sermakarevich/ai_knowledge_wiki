@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\nReference answer: Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\nModel's answer: Based on the provided excerpts, the initial processing of text chunks differs between the two approaches as follows:\n\n**GraphRAG**\n*   **Chunking:** The corpus is split into fixed text chunks (e.g., 600-token chunks with 100-token overlaps) [graphrag].\n*   **Processing Goal:** An LLM is used to derive an entity knowledge graph from the source documents by extracting entities, relationships, and claims from these chunks [graphrag]. This involves prompt engineering techniques such as self-reflection to improve extraction quality [graphrag]. The graph index is then used for community detection and summarization [graphrag].\n\n**Dense Passage Retrieval (DPR)**\n*   **Chunking:** DPR uses \"passages\" rather than explicit \"chunks,\" with a specified length of 100 tokens [dpr].\n*   **Processing Goal:** The passages are embedded using dense vector representations. The system trains a discriminator to match queries to these passages for retrieval. The focus is on creating an efficient index (e.g., using FAISS) to retrieve top-K passages based on semantic similarity, rather than extracting a knowledge graph for summarization [dpr].\n\nIn summary, GraphRAG processes chunks to extract structured knowledge (entities and relationships) for graph-based summarization, whereas DPR processes fixed-length passages to create dense embeddings for direct semantic retrieval [graphrag] [dpr].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Graph RAG uses LLMs to extract entities and relationships from chunks to build a knowledge graph, while DPR uses passages directly for training a retrieval model based on similarity, matching the reference answer's core distinctions.\"\n}",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 484,
+    "total_duration": 1269129102
+  }
+}

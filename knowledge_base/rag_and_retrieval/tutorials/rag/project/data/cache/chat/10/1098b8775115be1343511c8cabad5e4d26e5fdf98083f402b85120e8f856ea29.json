@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**1. RAPTOR (Sarthi et al., 2024)**\n*   **Multi-hop/Multi-document Reasoning:** The paper explicitly targets \"thematic questions that require integrating knowledge from multiple parts of a text\" and \"complex, multi-step reasoning\" [raptor \u00a7ABSTRACT]. It addresses the limitation of traditional retrieval methods that retrieve only short contiguous chunks, which limits holistic understanding [raptor \u00a71 INTRODUCTION].\n*   **Recursive Retrieval Structures:** RAPTOR introduces a novel approach of \"recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up\" [raptor \u00a7ABSTRACT]. This creates a \"structured, multi-layered tree representation\" that allows nodes to be grouped based on semantic similarity rather than just order [raptor \u00a73 METHODS].\n*   **Global Summarization/Long Contexts:** The method is designed to integrate information across \"lengthy documents at different levels of abstraction\" [raptor \u00a7ABSTRACT]. It specifically mentions handling tasks like understanding an entire book (e.g., NarrativeQA) and improves performance on the QuALITY benchmark, which involves complex reasoning [raptor \u00a71 INTRODUCTION; raptor \u00a74.1 CONTRIBUTION OF THE TREE STRUCTURE].\n\n**2. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n*   **Recursive Retrieval:** The survey defines and discusses \"Recursive Retrieval\" as a technique used to improve depth and relevance by iteratively refining search queries or processing data in a hierarchical manner [rag_survey \u00a7B. Recursive Retrieval].\n*   **Hierarchical/Global Summarization:**\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention the other two specific papers required by the reference answer ('Lost in the Middle' and 'From Local to Global').\"\n}",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 636,
+    "total_duration": 1633431687
+  }
+}

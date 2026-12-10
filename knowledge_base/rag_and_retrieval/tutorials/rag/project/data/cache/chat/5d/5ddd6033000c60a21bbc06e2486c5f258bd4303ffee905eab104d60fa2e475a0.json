@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in the specific datasets and domains used for evaluation, which implies different external knowledge sources:\n\n*   **DPR** retrieves from and is evaluated on open-domain question answering datasets, specifically **Natural Questions**, **WebQuestions**, and **CuratedTREC** [dpr \u00a75.2 Ablation Study on Model Training].\n*   **ColBERTv2** evaluates retrieval quality on **LoTTE** (Long-Tail, Cross-Domain Retrieval Evaluation), which includes **forum queries** and long-tail search queries [colbertv2 \u00a74 LoTTE: Long-Tail, Cross-Domain Retrieval Evaluation].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The papers differ in the specific datasets used for evaluation.\",\n    \"The papers differ in the domains used for evaluation.\",\n    \"The differences in datasets and domains imply different external knowledge sources.\",\n    \"DPR retrieves from open-domain question answering datasets.\",\n    \"DPR is evaluated on open-domain question answering datasets.\",\n    \"DPR uses the Natural Questions dataset.\",\n    \"DPR uses the WebQuestions dataset.\",\n    \"DPR uses the CuratedTREC dataset.\",\n    \"ColBERTv2 evaluates retrieval quality on the LoTTE dataset.\",\n    \"LoTTE stands for Long-Tail, Cross-Domain Retrieval Evaluation.\",\n    \"LoTTE includes forum queries.\",\n    \"LoTTE includes long-tail search queries.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 176,
+    "prompt_eval_count": 177,
+    "total_duration": 1794867787
+  }
+}

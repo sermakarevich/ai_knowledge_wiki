@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n**Difference in Primary Focus:**\n\n*   **Answer Relevance (Ragas):** This metric focuses on whether the generated answer is directly pertinent to the posed question and effectively addresses the core inquiry [rag_survey \u00a7C. Evaluation Aspects]. It is defined as assessing if the answer addresses the question [ragas \u00a76 Conclusions].\n*   **Directness (GraphRAG):** This metric is used as a validity test to measure the \"directness\" of the response, with the study noting that vector RAG produces the most direct responses across all comparisons [graphrag \u00a75.1 Experiment 1]. While the provided excerpts do not offer a formal definition of \"Directness\" distinct from \"Answer Relevance,\" they indicate it is a specific criterion used to evaluate the style or validity of the response in the context of global sensemaking, distinct from the generic \"answer relevance\" often associated with vector RAG systems [graphrag \u00a72.4 RAG evaluation criteria].\n\n**GraphRAG Study Findings on Vector RAG and Directness:**\n\nThe GraphRAG study found that **vector RAG produces the most direct responses** across all comparisons when using directness as a validity test [graphrag \u00a75.1 Experiment 1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance (Ragas) focuses on whether the generated answer is directly pertinent to the posed question.\",\n    \"Answer Relevance (Ragas) focuses on whether the generated answer effectively addresses the core inquiry.\",\n    \"Answer Relevance (Ragas) is defined as assessing if the answer addresses the question.\",\n    \"Directness (GraphRAG) is used as a validity test to measure the directness of the response.\",\n    \"The GraphRAG study notes that vector RAG produces the most direct responses across all comparisons.\",\n    \"The provided excerpts do not offer a formal definition of Directness distinct from Answer Relevance.\",\n    \"Directness is a specific criterion used to evaluate the style or validity of the response in the context of global sensemaking.\",\n    \"Directness is distinct from the generic answer relevance often associated with vector RAG systems.\",\n    \"The GraphRAG study found that vector RAG produces the most direct responses across all comparisons when using directness as a validity test.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 225,
+    "prompt_eval_count": 292,
+    "total_duration": 3250696554
+  }
+}

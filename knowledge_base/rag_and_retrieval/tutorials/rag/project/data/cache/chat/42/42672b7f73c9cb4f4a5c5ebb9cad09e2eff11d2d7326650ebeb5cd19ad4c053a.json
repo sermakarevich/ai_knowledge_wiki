@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, I cannot answer the part of the question regarding the retrieval strategies discussed in **RAPTOR**, as RAPTOR is not mentioned in the documents.\n\nHowever, regarding the computational overhead of CRAG and its limitations:\n\n*   **Computational Overhead:** The computational overhead of CRAG is higher than standard RAG but lower than Self-RAG. Specifically, CRAG requires **27.2 TFLOPs per token** and **0.512 seconds** executing time per instance, compared to RAG's 26.5 TFLOPs and 0.363 seconds [crag \u00a7Table 6]. Self-CRAG has a higher upper bound of computational cost (27.2 ~ 80.2 TFLOPs) and time (0.908 seconds) compared to Self-RAG (26.5 ~ 132.4 TFLOPs and 0.741 seconds), with the text noting that Self-CRAG's upper bound is lower because only three passages are provided as input [crag \u00a7Table 6].\n*   **Limitation regarding External Evaluator:** CRAG acknowledges that **fine-tuning an external retrieval evaluator is inevitable** for the method to work, and eliminating this external evaluator to equip LLMs with better internal retrieval evaluation capabilities is identified as future work [crag \u00a76 Conclusion & Limitation].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR is not mentioned in the provided documents.\",\n    \"The computational overhead of CRAG is higher than standard RAG.\",\n    \"The computational overhead of CRAG is lower than Self-RAG.\",\n    \"CRAG requires 27.2 TFLOPs per token.\",\n    \"CRAG has an executing time of 0.512 seconds per instance.\",\n    \"RAG requires 26.5 TFLOPs per token.\",\n    \"RAG has an executing time of 0.363 seconds per instance.\",\n    \"Self-CRAG has a computational cost upper bound of 80.2 TFLOPs.\",\n    \"Self-CRAG has a computational cost lower bound of 27.2 TFLOPs.\",\n    \"Self-CRAG has an executing time of 0.908 seconds.\",\n    \"Self-RAG has a computational cost upper bound of 132.4 TFLOPs.\",\n    \"Self-RAG has a computational cost lower bound of 26.5 TFLOPs.\",\n    \"Self-RAG has an executing time of 0.741 seconds.\",\n    \"Self-CRAG's upper bound of computational cost is lower than Self-RAG's upper bound.\",\n    \"The lower upper bound of Self-CRAG is because only three passages are provided as input.\",\n    \"CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable for the method to work.\",\n    \"Eliminating the external evaluator to equip LLMs with better internal retrieval evaluation capabilities is identified as future work for CRAG.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 357,
+    "prompt_eval_count": 332,
+    "total_duration": 3033092280
+  }
+}

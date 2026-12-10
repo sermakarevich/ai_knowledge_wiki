@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\n\nPassage:\n than BM25. \n\n|**Retriever**|**GPT-3 F-1 Match**|**GPT-4 F-1 Match**|**UnifiedQA F-1 Match**|\n|---|---|---|---|\n|Title + Abstract|25.2|22.2|17.5|\n|BM25|46.6|50.2|26.4|\n|DPR|51.3|53.0|32.1|\n|**RAPTOR**|**53.1**|**55.7**|**36.6**|\n\n\n\n**Comparison to State-of-the-art Systems** Building upon our controlled comparisons, we examine RAPTOR\u2019s performance relative to other state-of-the-art models. As shown in Table 5, RAPTOR with GPT-4 sets a new benchmark on QASPER, with a 55.7% F-1 score, surpassing the CoLT5 XL\u2019s score of 53.9%. \n\nTable 4: Comparison of accuracies on the QuALITY dev dataset for two different language models (GPT-3, UnifiedQA 3B) using various retrieval methods. RAPTOR outperforms the baselines of BM25 and DPR by at least 2.0% in accuracy. \n\n|**Model**|**GPT-3 Acc.**|**UnifiedQA Acc.**|\n|---|---|---|\n|BM25|57.3|49.9|\n|DPR|60.4|53.9|\n|**RAPTOR**|**62.4**|**56.6**|\n\n\n\nIn the QuALITY dataset, as shown in Table 7, RAPTOR paired with GPT-4 sets a new stateof-the-art with an accuracy of 82.6%, surpassing the previous best result of 62.3%. In particular, it outperforms CoLISA by 21.5% on QuALITY-HARD, which represents questions that humans took unusually long to correctly answer, requiring rereading parts of the text, difficult reasoning, or both. \n\nTable 5: Results on F-1 Match scores of various models on the QASPER dataset. \n\n|**Model**|**F-1 Match**|\n|---|---|\n|LongT5 XL (Guo et al.,2022)|53.1|\n|CoLT5 XL (Ainslie et al.,2023)|53.9|\n|**RAPTOR + GPT-4**|**55.7**|\n\n\n\nFor the NarrativeQA dataset, as represented in **RAPTOR + GPT-4 55.7** Table 6, RAPTOR paired with UnifiedQA sets a new state-of-the-art METEOR score. When compared to the recursively summarizing model by Wu et al. (2021), which also employs UnifiedQA, RAPTOR outperforms it on all metrics. While Wu et al. (2021) rely solely on the summary in the top root node of the tree structure, RAPTOR benefits from its intermediate layers and clustering approaches, which allows it to capture a range of information, from general themes to specific details, contributing to its overall strong performance. \n\n### 4.1 CONTRIBUTION OF THE TREE STRUCTURE \n\nWe examine the contribution of each layer of nodes to RAPTOR\u2019s retrieval capabilities. We hypothesized that upper nodes play a crucial role in handling thematic or multi-hop queries requiring a broader understanding of the text. \n\n8 \n\n\n\n<!-- page 9 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 6: Performance comparison on the NarrativeQA dataset across multiple models, focusing on four metrics: ROUGE-L, BLEU-1, BLEU-4, and METEOR. RAPTOR, when paired with\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "In the QuALITY dataset, as shown in Table 7, RAPTOR paired with GPT-4 sets a new stateof-the-art with an accuracy of 82.6%, surpassing the previous best result of 62.3%. In particular, it outperforms CoLISA by 21.5% on QuALITY-HARD, which represents questions that humans took unusually long to correctly answer, requiring rereading parts of the text, difficult reasoning, or both.\nWhile Wu et al. (2021) rely solely on the summary in the top root node of the tree structure, RAPTOR benefits from its intermediate layers and clustering approaches, which allows it to capture a range of information, from general themes to specific details, contributing to its overall strong performance.\nWe hypothesized that upper nodes play a crucial role in handling thematic or multi-hop queries requiring a broader understanding of the text.",
+  "usage": {
+    "eval_count": 192,
+    "prompt_eval_count": 949,
+    "total_duration": 2100983937
+  }
+}

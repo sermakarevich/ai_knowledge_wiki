@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nColBERTv2 uses the KL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture [colbertv2 \u00a7KL-Divergence loss].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 uses the KL-Divergence loss.\",\n    \"The KL-Divergence loss is used to distill the cross-encoder's scores.\",\n    \"The scores are distilled into the ColBERT architecture.\",\n    \"This information is cited in the section 'KL-Divergence loss' of the ColBERTv2 paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 87,
+    "prompt_eval_count": 75,
+    "total_duration": 1307675948
+  }
+}

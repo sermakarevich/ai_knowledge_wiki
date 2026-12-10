@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, **Advanced RAG** [rag_survey] and **CRAG** [crag] propose specific methods to improve the retrieval step.\n\n**Advanced RAG** employs \"pre-retrieval and post-retrieval strategies\" to enhance retrieval quality, including \"fine-grained segmentation,\" \"sliding window approach,\" \"incorporation of metadata,\" and query optimization techniques like \"query rewriting, query transformation, and query expansion\" [rag_survey]. Additionally, the text describes advanced retrieval paradigms such as **Iterative Retrieval** (alternating between retrieval and generation), **Recursive Retrieval** (refining queries based on previous results), and **Adaptive Retrieval** (autonomously determining when to retrieve) [rag_survey].\n\n**CRAG** proposes a \"lightweight retrieval evaluator\" to assess the quality of retrieved documents and triggers specific retrieval actions: if the retrieval is \"Incorrect,\" it resorts to \"web searches\" as a complementary knowledge source, and if \"Correct,\" it refines documents using a \"decompose-then-recompose algorithm\" [crag].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Advanced RAG proposes specific methods to improve the retrieval step.\",\n    \"CRAG proposes specific methods to improve the retrieval step.\",\n    \"Advanced RAG employs pre-retrieval strategies to enhance retrieval quality.\",\n    \"Advanced RAG employs post-retrieval strategies to enhance retrieval quality.\",\n    \"Advanced RAG includes fine-grained segmentation.\",\n    \"Advanced RAG includes a sliding window approach.\",\n    \"Advanced RAG includes the incorporation of metadata.\",\n    \"Advanced RAG includes query optimization techniques.\",\n    \"Advanced RAG query optimization includes query rewriting.\",\n    \"Advanced RAG query optimization includes query transformation.\",\n    \"Advanced RAG query optimization includes query expansion.\",\n    \"Advanced RAG describes Iterative Retrieval as an advanced retrieval paradigm.\",\n    \"Iterative Retrieval involves alternating between retrieval and generation.\",\n    \"Advanced RAG describes Recursive Retrieval as an advanced retrieval paradigm.\",\n    \"Recursive Retrieval involves refining queries based on previous results.\",\n    \"Advanced RAG describes Adaptive Retrieval as an advanced retrieval paradigm.\",\n    \"Adaptive Retrieval involves autonomously determining when to retrieve.\",\n    \"CRAG proposes a lightweight retrieval evaluator.\",\n    \"The CRAG retrieval evaluator assesses the quality of retrieved documents.\",\n    \"CRAG triggers specific retrieval actions based on the evaluator's assessment.\",\n    \"If CRAG retrieval is assessed as Incorrect, it resorts to web searches.\",\n    \"Web searches serve as a complementary knowledge source in CRAG when retrieval is Incorrect.\",\n    \"If CRAG retrieval is assessed as Correct, it refines documents.\",\n    \"CRAG uses a decompose-then-recompose algorithm to refine documents when retrieval is Correct.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 370,
+    "prompt_eval_count": 265,
+    "total_duration": 10396786572
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] POWELL { tuple ~~d~~ elimiter } FED { tuple ~~d~~ elimiter } Jerome Powell is the Chair of the Federal Reserve and will answer questions at a press conference { tuple ~~d~~ elimiter } 9) { completion ~~d~~ elimiter }\n\n...More examples...\n\n---RealData---\n\n\nEntity ~~t~~ ypes: { entity ~~t~~ ypes } Input:\n\n{ input ~~t~~ ext }\n\nOutput:\n\n\nE.2 Community Summary Generation\n\n---Role---\nYouareanAIassistantthathelpsahumananalysttoperformgeneralinformationdiscovery.Information\ndiscoveryistheprocessofidentifyingandassessingrelevantinformationassociatedwithcertain\nentities(e.g.,organizationsandindividuals)withinanetwork.\n\n\n21\n\n\n---Goal---\n\n\nWriteacomprehensivereportofacommunity,givenalistofentitiesthatbelongtothecommunityaswell\nastheirrelationshipsandoptionalassociatedclaims.Thereportwillbeusedtoinformdecision-makers\naboutinformationassociatedwiththecommunityandtheirpotentialimpact.Thecontentofthisreport\nincludesanoverviewofthecommunity\u2019skeyentities,theirlegalcompliance,technicalcapabilities,\nreputation,andnoteworthyclaims.\n\n\n---ReportStructure---\n\n\nThereportshouldincludethefollowingsections:\n\n\n-TITLE:community\u2019snamethatrepresentsitskeyentities-titleshouldbeshortbutspecific.When\npossible,includerepresentativenamedentitiesinthetitle.\n\n\n-SUMMARY:Anexecutivesummaryofthecommunity\u2019soverallstructure,howitsentitiesarerelatedtoeach\nother,andsignificantinformationassociatedwithitsentities.\n\n\n-IMPACTSEVERITYRATING:afloatscorebetween0-10thatrepresentstheseverityofIMPACTposedby\nentitieswithinthecommunity.IMPACTisthescoredimportanceofacommunity.\n\n\n-RATINGEXPLANATION:GiveasinglesentenceexplanationoftheIMPACTseverityrating.\n-DETAILEDFINDINGS:Alistof5-10keyinsightsaboutthecommunity.Eachinsightshouldhaveashort\nsummaryfollowedbymultipleparagraphsofexplanatorytextgroundedaccordingtothegroundingrules\nbelow.Becomprehensive.\n\n\nReturn output as a well-formed JSON-formatted string with the following format: {{\n\n\"title\": <report ~~t~~ itle>, \"summary\": <executive ~~s~~ ummary>, \"rating\": <impact ~~s~~ everity ~~r~~ ating>, \"rating ~~e~~ xplanation\": <rating ~~e~~ xplanation>, \"findings\": [ {{ \"summary\":<insight ~~1 s~~ ummary>, \"explanation\": <insight ~~1 e~~ xplanation> }} , {{ \"summary\":<insight ~~2 s~~ ummary>, \"explanation\": <insight ~~2 e~~ xplanation> }} ] }}\n\n---GroundingRules---\n\n\nPointssupportedbydatashouldlisttheirdatareferencesasfollows:\n\n\n\"Thisisanexamplesentencesupportedbymultipledatareferences[Data:<datasetname>(recordids);\n<datasetname>(recordids)].\"\n\n\nDonotlistmorethan5recordidsinasinglereference.Instead,listthetop5mostrelevantrecord\nidsandadd\"+more\"toindicatethattherearemore.\n\n\nForexample:\n\"PersonXistheownerofCompanyYandsubjecttomanyallegationsofwrongdoing[Data:Reports(1),\nEntities(5,7);Relationships(23);Claims(7,2,34,64,46,+more)].\"\n\n\nwhere1,5,7,23,2,34,46,and64representtheid(nottheindex)oftherelevantdatarecord.\n\n\nDonotincludeinformationwherethesupportingevidenceforitisnotprovided.\n\n\n---Example---\n\n\nInput:\n\n\nEntities\n\nid,entity,description\n5,VERDANTOASISPLAZA,VerdantOasisPlazaisthelocationoftheUnityMarch\n\n\n6,HARMONYASSEMBLY,HarmonyAssemblyisanorganizationthatisholdingamarchatVerdantOasisPlaza\n\n\nRelationships\n\n\nid,source,target,description\n\n\n37,VERDANTOASISPLAZA,UNITYMARCH,VerdantOasisPlazaisthelocationoftheUnityMarch\n38,VERDANTOASISPLAZA,HARMONYASSEMBLY,HarmonyAssemblyisholdingamarchatVerdantOasisPlaza\n39,VERDANTOASISPLAZA,UNITYMARCH,TheUnityMarchistakingplaceatVerdantOasisPlaza\n40,VERDANTOASISPLAZA,TRIBUNESPOTLIGHT,TribuneSpotlightisreportingontheUnitymarchtakingplaceat\nVerdantOasisPlaza\n\n\n41,VERDANTOASISPLAZA,BAILEYASADI,BaileyAsadiisspeakingatVerdantOasisPlazaaboutthemarch\n43,HARMONYASSEMBLY,UNITYMARCH,HarmonyAssemblyisorganizingtheUnityMarch\n\n\nOutput:\n\n\n22\n\n\n{{\n\n\"title\": \"Verdant Oasis Plaza and Unity March\", \"summary\": \"The community revolves around the Verdant Oasis Plaza, which is the location of the Unity March. The plaza has relationships with the Harmony Assembly, Unity March, and Tribune Spotlight, all \n\n[1] [lost_in_the_middle] evaluation metric, judging whether any of the correct answers (as taken from the NaturalQuestions annotations) appear in the predicted output.\n\n2Ambiguity in NaturalQuestions-Open means that a small number of distractor passages may contain a reasonable answer. We additionally run experiments on subset of unambiguous questions, finding similar results and conclusions; see Appendix A.\n\n3We also explored using random documents as distractors, see Appendix B for more details.\n\n4Since there might be a prior over \u201csearch results\u201d appearing in ranked order, we explored randomly ordering the k \u2212 1 distractor documents and mentioning that the documents are randomly ordered in the task description, but found the same trends. See Appendix C for more details.\n\n\n|Input Context|\n|---|\n|Write a high-quality answer for the given question using only the provided searchresults (some of which might be irrelevant).|\n|Document [1](Title: Asian Americans in science and technology) Prize in physics fordiscovery of the subatomic particle J/\u03c8. Subrahmanyan Chandrasekhar shared...Document [2](Title: List \n\n[2] [graphrag] completion ~~d~~ elimiter }\n\n---Examples---\n\n\nEntity ~~t~~ ypes: ORGANIZATION,PERSON\n\nInput:\n\n\nTheFedisscheduledtomeetonTuesdayandWednesday,withthecentralbankplanningtoreleaseits\nlatestpolicydecisiononWednesdayat2:00p.m.ET,followedbyapressconferencewhereFedChair\nJeromePowellwilltakequestions.InvestorsexpecttheFederalOpenMarketCommitteetoholdits\nbenchmarkinterestratesteadyinarangeof5.25%-5.5%.\n\n\nOutput:\n\n\n(\"entity\" { tuple ~~d~~ elimiter } FED { tuple ~~d~~ elimiter } ORGANIZATION { tuple delimiter } The Fed is the Federal Reserve, which is setting interest rates on Tuesday and Wednesday)\n\n{ record ~~d~~ elimiter }\n\n(\"entity\" { tuple ~~d~~ elimiter } JEROME POWELL { tuple ~~d~~ elimiter } PERSON { tuple delimiter } Jerome Powell is the chair of the Federal Reserve)\n\n{ record ~~d~~ elimiter }\n\n(\"entity\" { tuple ~~d~~ elimiter } FEDERAL OPEN MARKET COMMITTEE { tuple delimiter } ORGANIZATION { tuple ~~d~~ elimiter } The Federal Reserve committee makes key decisions about interest rates and the growth of the United States money supply)\n\n{ record ~~d~~ elimiter }\n\n(\"relationship\" { tuple ~~d~~ elimiter } JEROME POWELL { tuple ~~d~~ elimiter } FED { tuple ~~d~~ elimiter } Jerome Powell is the Chair of the Federal Reserve and will answer questions at a press conference { \n\n[3] [rag] the first token of each book is generated, the document posterior flattens. This observation suggests that the generator can complete the titles without depending on specific documents. In other words, the model\u2019s parametric knowledge is sufficient to complete the titles. We find evidence for this hypothesis by feeding the BART-only baseline with the partial decoding \"The Sun . BART completes the generation \"The Sun Also Rises\" is a novel by this a uthor of \"The Sun Also Rises\" indicating the title \"The Sun Also Rises\" is stored in BART\u2019s parameters. Similarly, BART will complete the partial decoding \"The Sun Also Rises\" is a novel by this a uthor of \"A with \"The Sun Also Rises\" is a novel by this a uthor of \"A Farewell to Arms\" . This example shows how parametric and non-parametric memories work together \u2014the non-parametric component helps to guide the generation, drawing out specific knowledge \n\n[4] [lost_in_the_middle] the provided searchresults (some of which might be irrelevant).|\n|Document [1](Title: Asian Americans in science and technology) Prize in physics fordiscovery of the subatomic particle J/\u03c8. Subrahmanyan Chandrasekhar shared...Document [2](Title: List of Nobel laureates in Physics) The first Nobel Prize inPhysics was awarded in 1901 to Wilhelm Conrad R\u00f6ntgen, of Germany, who received...Document [3](Title: Scientist) and pursued through a unique method, was essentiallyin place. Ram\u00f3n y Cajal won the Nobel Prize in 1906 for his remarkable...|\n|Question: who got the first nobel prize in physicsAnswer:|\n|Desired Answer|\n|Wilhelm Conrad R\u00f6ntgen|\n\nFigure 2: Example of the multi-document question answering task, with an input context and the desired model answer. The document containing the answer is bolded within the input context here for clarity.\n\n\nInput Context Input ContextWrite a high-quality answer for the given question  Write a high-quality answer for the given questionusing only the provided search results (some of  using only the provided search results \n\nClaims:\n- The answer references GraphRAG.\n- The reference is to section E.2.\n- The section is titled Community Summary Generation.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The answer references GraphRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The reference is to section E.2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The section is titled Community Summary Generation.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 91,
+    "prompt_eval_count": 2279,
+    "total_duration": 1898514974
+  }
+}

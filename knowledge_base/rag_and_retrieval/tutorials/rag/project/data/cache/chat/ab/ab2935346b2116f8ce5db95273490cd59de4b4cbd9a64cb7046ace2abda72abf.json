@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [hyde] The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks. \n\nHyDE appears unsupervised. **No** model is trained in HyDE: both the generative model and the contrastive encoder remain intact.\n\n[1] [hyde] \ub85c \uac70\uc2ac\ub7ec\uac04\ub2e4...<br>instruction query generated document real document<br><!-- End of picture text -->\n\nFigure 1: An illustration of the HyDE model. Documents snippets are shown. HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models. \n\nto human intent to follow instructions. \n\nWith these ingredients, we propose to pivot through Hypothetical <u>Document Embeddings</u> (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1).\n\n[2] [ragas] Lost in the middle: How language models use long contexts. \n\n- Alex Mallen, Akari Asai, Victor Zhong, Rajarshi Das, Daniel Khashabi, and Hannaneh Hajishirzi. 2023. When not to trust language models: Investigating effectiveness of parametric and non-parametric memories. In _Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)_ , pages 9802\u20139822, Toronto, Canada.\n\n[3] [hyde] **No** model is trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM. \n\nIn our experiments, we show HyDE using InstructGPT (Ouyang et al., 2022) and Contriever (Izacard et al., 2021) as backbone models significantly outperforms the previous state-of-the-art Contrieveronly zero-shot no-relevance system on 11 queries \n\nsets, covering tasks like Web Search, Question Answering, Fact Verification and languages like Swahili, Korean, Japanese. \n\n## **2 Related Works** \n\n**Dense Retrieval** (Lee et al., 2019; Karpukhin et al., 2020) has been extensively studied after the emergence of pre-trained Transformer language models (Devlin et al., 2019). Researchers studied the metric learning problems, such as training loss (Karpukhin et al., 2020) and negative sampling (Xiong et al., 2021; Qu et al., 2021), and also introduced distillation (Qu et al., 2021; Lin et al., 2021b; Hofst\u00e4tter et al., 2021).\n\n[4] [lost_in_the_middle] # Lost in the Middle: How Language Models Use Long Contexts\n\n<!-- page 1 -->\n# **Lost in the Middle: How Language Models Use Long Contexts** \n\n**Nelson F. Liu**<sup>1</sup><sup>_\u2217_</sup> **Kevin Lin**<sup>2</sup> **John Hewitt**<sup>1</sup> **Ashwin Paranjape**<sup>3</sup> **Michele Bevilacqua**<sup>3</sup> **Fabio Petroni**<sup>3</sup> **Percy Liang**<sup>1</sup> 1Stanford University 2University of California, Berkeley 3Samaya AI nfliu@cs.stanford.edu \n\n## **Abstract** \n\nWhile recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models.\n\nClaims:\n- The provided documents do not contain the answer to the question.\n- The provided excerpts from the HyDE paper describe the process of generating hypothetical documents.\n- The HyDE paper describes pivoting retrieval into a document-document similarity task.\n- The provided excerpts from the HyDE paper do not describe the specific nature of the generated documents.\n- The provided excerpts from the HyDE paper do not describe the characteristics of the generated documents.\n- The provided excerpts from the HyDE paper do not state whether the generated documents are factually accurate.\n- The provided excerpts from the HyDE paper do not state whether the generated documents are hallucinated.\n- The provided excerpts from the HyDE paper do not state whether the generated documents are stylistically similar to real documents.\n- The provided excerpts from the 'Lost in the Middle' paper discuss performance degradation based on the position of relevant information in long contexts.\n- The 'Lost in the Middle' paper discusses the difference between information at the beginning/end versus the middle of contexts.\n- The provided excerpts from the 'Lost in the Middle' paper do not mention a 'temporal mismatch' error.\n- The provided excerpts from the 'Lost in the Middle' paper do not mention specific details about the retrieval corpus's error types.\n- The contrast requested in the question cannot be established using only the provided text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain the answer to the question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the HyDE paper describe the process of generating hypothetical documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The HyDE paper describes pivoting retrieval into a document-document similarity task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the HyDE paper do not describe the specific nature of the generated documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the HyDE paper do not describe the characteristics of the generated documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the HyDE paper do not state whether the generated documents are factually accurate.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the HyDE paper do not state whether the generated documents are hallucinated.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the HyDE paper do not state whether the generated documents are stylistically similar to real documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the 'Lost in the Middle' paper discuss performance degradation based on the position of relevant information in long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The 'Lost in the Middle' paper discusses the difference between information at the beginning/end versus the middle of contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the 'Lost in the Middle' paper do not mention a 'temporal mismatch' error.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the 'Lost in the Middle' paper do not mention specific details about the retrieval corpus's error types.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrast requested in the question cannot be established using only the provided text.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 501,
+    "prompt_eval_count": 1300,
+    "total_duration": 4286053590
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the paper, the two specific consequences of improper chunk sizing in the Index process are:\n\n1. **Chunks that are too long:** They suffer from degraded recall of information that appears early in the chunk. While longer chunks do reduce the number of LLM calls needed for extraction (thereby reducing cost), this comes at the expense of the model's ability to accurately retrieve and represent information located at the beginning of the chunk.\n\n2. **Chunks that are too small:** They require more LLM calls for information extraction, increasing cost, and may not capture sufficient context within a single chunk to provide a complete and meaningful representation of the source material.\n\nThe paper frames this as a fundamental **recall-precision trade-off**: the chunk size must be deliberately chosen as a design decision, balancing the cost of additional LLM calls against the risk of losing or diluting relevant information within each chunk. The optimal choice depends on the types of questions expected, the structure of the content, and the application domain.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper identifies two specific consequences of improper chunk sizing in the Index process.\",\n    \"Chunks that are too long suffer from degraded recall of information that appears early in the chunk.\",\n    \"Longer chunks reduce the number of LLM calls needed for extraction.\",\n    \"Reducing the number of LLM calls reduces cost.\",\n    \"Using longer chunks comes at the expense of the model's ability to accurately retrieve information located at the beginning of the chunk.\",\n    \"Using longer chunks comes at the expense of the model's ability to accurately represent information located at the beginning of the chunk.\",\n    \"Chunks that are too small require more LLM calls for information extraction.\",\n    \"Requiring more LLM calls for information extraction increases cost.\",\n    \"Chunks that are too small may not capture sufficient context within a single chunk.\",\n    \"Lack of sufficient context in small chunks prevents providing a complete and meaningful representation of the source material.\",\n    \"The paper frames the impact of chunk sizing as a fundamental recall-precision trade-off.\",\n    \"Chunk size must be deliberately chosen as a design decision.\",\n    \"Choosing chunk size involves balancing the cost of additional LLM calls against the risk of losing or diluting relevant information.\",\n    \"The optimal chunk size choice depends on the types of questions expected.\",\n    \"The optimal chunk size choice depends on the structure of the content.\",\n    \"The optimal chunk size choice depends on the application domain.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 316,
+    "prompt_eval_count": 241,
+    "total_duration": 8449566472
+  }
+}

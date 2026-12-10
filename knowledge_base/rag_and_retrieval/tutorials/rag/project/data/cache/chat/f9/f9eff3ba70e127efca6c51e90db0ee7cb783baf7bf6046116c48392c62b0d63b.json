@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG approach to FEVER and the SELF-RAG context selection strategy differ in several important ways regarding how they handle retrieved evidence:\n\n**RAG's approach to FEVER:**\nRAG retrieves its own evidence from Wikipedia using only the claim as input, without any supervision on the retrieval process. For classification, it re-generates the claim, classifies using the representation of the final hidden state, and then marginalizes across the retrieved documents to obtain class probabilities. Notably, RAG does not explicitly evaluate whether the retrieved documents are relevant or useful\u2014it simply uses whatever evidence it retrieves. Despite lacking retrieval supervision, RAG still achieves strong results: the top retrieved document comes from a gold article in 71% of cases, and a gold article appears in the top 10 in 90% of cases.\n\n**SELF-RAG's approach to context selection:**\nSELF-RAG, by contrast, incorporates an explicit self-critique mechanism for evaluating retrieved passages. It assesses whether the retrieved context is actually relevant and generates a signal (ISREL=Irrelevant) when passages are not relevant, indicating that the following answer may not be factually grounded. This self-reflection process significantly reduces the frequency of generating answers that are not grounded in the provided evidence\u2014only 2% of SELF-RAG's correct predictions are not included in the provided passages, compared to 15\u201320% for other instruction-tuned models that continue to generate plausible answers even when the retrieved passages are irrelevant.\n\n**Key distinction:**\nThe fundamental difference lies in the treatment of evidence quality. RAG treats retrieved documents as a fixed input to be marginalized over, without an explicit mechanism to judge their relevance. SELF-RAG, on the other hand, actively critiques the relevance of retrieved passages and signals when they are insufficient, thereby reducing reliance on potentially ungrounded or irrelevant evidence. RAG's strength is its simplicity and lack of need for retrieval supervision, while SELF-RAG's strength is its ability to self-assess and flag when retrieved context is inadequate.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAG retrieves evidence from Wikipedia using only the claim as input.\",\n    \"RAG's retrieval process lacks supervision.\",\n    \"RAG re-generates the claim for classification.\",\n    \"RAG classifies using the representation of the final hidden state.\",\n    \"RAG marginalizes across retrieved documents to obtain class probabilities.\",\n    \"RAG does not explicitly evaluate whether retrieved documents are relevant or useful.\",\n    \"RAG uses whatever evidence it retrieves without filtering.\",\n    \"In 71% of cases, the top retrieved document for RAG comes from a gold article.\",\n    \"In 90% of cases, a gold article appears in the top 10 retrieved documents for RAG.\",\n    \"SELF-RAG incorporates an explicit self-critique mechanism for evaluating retrieved passages.\",\n    \"SELF-RAG assesses whether retrieved context is relevant.\",\n    \"SELF-RAG generates an ISREL=Irrelevant signal when passages are not relevant.\",\n    \"The ISREL=Irrelevant signal indicates that the following answer may not be factually grounded.\",\n    \"SELF-RAG's self-reflection process reduces the frequency of generating answers not grounded in provided evidence.\",\n    \"Only 2% of SELF-RAG's correct predictions are not included in the provided passages.\",\n    \"15\u201320% of correct predictions for other instruction-tuned models are not included in the provided passages.\",\n    \"Other instruction-tuned models continue to generate plausible answers even when retrieved passages are irrelevant.\",\n    \"RAG treats retrieved documents as a fixed input to be marginalized over.\",\n    \"RAG lacks an explicit mechanism to judge the relevance of retrieved documents.\",\n    \"SELF-RAG actively critiques the relevance of retrieved passages.\",\n    \"SELF-RAG signals when retrieved passages are insufficient.\",\n    \"SELF-RAG reduces reliance on potentially ungrounded or irrelevant evidence.\",\n    \"RAG's strength is its simplicity.\",\n    \"RAG does not require retrieval supervision.\",\n    \"SELF-RAG's strength is its ability to self-assess retrieved context.\",\n    \"SELF-RAG flags when retrieved context is inadequate.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 463,
+    "prompt_eval_count": 458,
+    "total_duration": 11740132032
+  }
+}

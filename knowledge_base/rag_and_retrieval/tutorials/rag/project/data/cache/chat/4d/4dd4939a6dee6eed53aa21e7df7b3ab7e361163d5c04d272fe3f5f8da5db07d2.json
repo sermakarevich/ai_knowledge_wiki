@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [ragas]  answer, rank each answer based on Answer Relevancy._ \n\n_question_ : [question] \n\n_answer 1_ : [answer 1] _answer 2_ : [answer 2] \n\nThe results in Table 1 show that our proposed metrics are much closer aligned with the human judgements than the predictions from the two baselines. For faithfulness, the Ragas prediction are in general highly accurate. For answer relevance, the agreement is lower, but this is largely due to the fact that the differences between the two candidate answers are often very subtle. We found context relevance to be the hardest quality dimension to evaluate. In particular, we observed that ChatGPT often struggles with the task of selecting the sentences from the context that are crucial, especially for longer contexts. \n\n## **6 Conclusions** \n\nWe have highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused). To support the development of such a framework, we have introduced _WikiEval_ , a\n\n[1] [ragas]  the cases. Disagreements were resolved after a discussion between the annotators. \n\n**Faithfulness** To obtain human judgements about faithfulness, we first used ChatGPT to answer the question without access to any additional context. We then asked the annotators to judge which of the two answers was the most faithful (i.e. the standard one or the one generated without context), given the question and corresponding Wikipedia page. \n\n**Answer relevance** We first used ChatGPT to obtain candidate answers with lower answer relevance, using the following prompt: \n\n_Answer the given question in an incomplete manner._ \n\n_question:_ [question] \n\nWe then asked human annotators to compare this answer, and indicate which of the two answers had the highest answer relevance. \n\n**Context relevance** To measure this aspect, we first added additional sentences to the context by scraping back-links to the corresponding Wikipedia page. In this way, we were able to add information to the context that was related but less relevant for \n\n\n\n<!-- page 5 -->\n||**Faith.**|**Ans. Rel.**|**Cont. Rel.**|\n|---|---|---|---|\n|Ragas|**0.95**|**0.78**|**0.\n\n[2] [ragas] ** LLMs have also been leveraged to automatically evaluate other aspects of generated text fragments, beyond factuality. For instance, GPTScore (Fu et al., 2023) uses a prompt that specifies the considered aspect (e.g. fluency) and then scores passages based on the average probability of the generated tokens, according to a given autoregressive LM. This idea of using prompts was previously also considered by Yuan et al. (2021), although they used a smaller fine-tuned LM (i.e. BART) and did not observe a clear benefit from using prompts. Another approach directly asks ChatGPT to evaluate a particular aspect of the given answer by providing a score between 0 and 100, or by providing a rating on a 5-star scale (Wang et al., 2023a). Remarkably, strong results can be obtained in this way, although it comes with the limitation of being sensitive to the design of the prompt. Rather than scoring individual answers, some authors have also focused on using an LLM to select the best answer among a number of candidates (Wang et al., 2023b), typically to compare the performance of different LLMs. However, care is needed with this approach, as\n\n[3] [ragas]  to the context that was related but less relevant for \n\n\n\n<!-- page 5 -->\n||**Faith.**|**Ans. Rel.**|**Cont. Rel.**|\n|---|---|---|---|\n|Ragas|**0.95**|**0.78**|**0.70**|\n|GPT Score|0.72|0.52|0.63|\n|GPT Ranking|0.54|0.40|0.52|\n\n\n\nTable 1: Agreement with human annotators in pairwise comparisons of faithfulness, answer relevance and context relevance, using the WikEval dataset (accuracy). \n\nanswering the question. For the few pages without any back-links, we instead used ChatGPT to complete the given context. \n\n## **5 Experiments** \n\nTable 1 analyses the agreement between the metrics proposed in Section 3 and the human assessments from the proposed WikiEval dataset. Each WikiEval instance requires the model to compare two answers or two context fragments. We count how often the answer/context preferred by the model (i.e. with highest estimated faithfulness, answer relevance, or context relevance) coincides with the answer/context preferred by the human annotators. We report the results in terms\n\n[4] [ragas] s that are only available through APIs. \n\nWhile the usefulness of retrieval-augmented strategies is clear, their implementation requires a significant amount of tuning, as the overall performance will be affected by the retrieval model, the considered corpus, the LM, or the prompt formulation, among others. Automated evaluation of retrieval-augmented systems is thus paramount. In practice, RAG systems are often evaluated in terms of the language modelling task itself, i.e. by measuring perplexity on some reference corpus. However, such evaluations are not always predictive of downstream performance (Wang et al., 2023c). Moreover, this evaluation strategy relies on the LM probabilities, which are not accessible for some closed models (e.g. ChatGPT and GPT-4). Question answering is another common evaluation task, but usually only datasets with short extractive answers are considered, which may not be representative of how the system will be used. \n\nTo address these issues, in this paper we present Ragas<sup>1</sup> , a framework for the automated assessment \n\n> 1Ragas is available at https://github.com/ explodinggradients/ragas. \n\n\n\n<!-- page 2 -->\nof retrieval augmented generation systems. We focus on settings where reference answers may not be\n\nClaims:\n- The provided excerpts discuss using ChatGPT to evaluate a particular aspect of an answer.\n- The evaluation method involves providing a score between 0 and 100.\n- A specific limitation of this method is that it is sensitive to the design of the prompt.\n- This limitation is cited in section 2 (Related Work) of the ragas document.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided excerpts discuss using ChatGPT to evaluate a particular aspect of an answer.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The evaluation method involves providing a score between 0 and 100.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A specific limitation of this method is that it is sensitive to the design of the prompt.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This limitation is cited in section 2 (Related Work) of the ragas document.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 154,
+    "prompt_eval_count": 1461,
+    "total_duration": 16986574748
+  }
+}

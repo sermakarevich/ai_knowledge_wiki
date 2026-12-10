@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the survey paper itself summarizes several papers and tools that focus on evaluating or benchmarking RAG systems. The specific methodologies and frameworks proposed by these works are detailed in **Table IV** and the surrounding text:\n\n**Benchmarks (Focus on appraising essential abilities):**\n*   **RGB**: Evaluates Retrieval Quality and Generation Quality. It assesses Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness using metrics such as Accuracy and Exact Match (EM) [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **RECALL**: Focuses on Generation Quality, specifically Counterfactual Robustness, using the Reappearance Rate (R-Rate) as a metric [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **CRUD**: Evaluates Retrieval Quality and Generation Quality for Knowledge-intensive QA, Error Correction, and Summarization. It uses metrics including ROUGE-L, BertScore, and RAGQuestEval [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n\n**Automated Tools (Employ LLMs to adjudicate quality scores):**\n*   **RAGAS**: Evaluates Retrieval Quality and Generation Quality by assessing Context Relevance, Faithfulness, and Answer Relevance. It utilizes Cosine Similarity for Answer Relevance and customized metrics for other aspects [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **ARES**: Similar to RAGAS, it evaluates Context Relevance, Faithfulness, and Answer Relevance, using Accuracy as the quantitative metric for all three aspects [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The survey paper summarizes papers and tools that focus on evaluating or benchmarking RAG systems.\",\n    \"The methodologies and frameworks of these works are detailed in Table IV and surrounding text.\",\n    \"RGB is a benchmark that evaluates Retrieval Quality and Generation Quality.\",\n    \"RGB assesses Noise Robustness.\",\n    \"RGB assesses Negative Rejection.\",\n    \"RGB assesses Information Integration.\",\n    \"RGB assesses Counterfactual Robustness.\",\n    \"RGB uses Accuracy as a metric.\",\n    \"RGB uses Exact Match (EM) as a metric.\",\n    \"RECALL is a benchmark that focuses on Generation Quality.\",\n    \"RECALL specifically focuses on Counterfactual Robustness.\",\n    \"RECALL uses the Reappearance Rate (R-Rate) as a metric.\",\n    \"CRUD is a benchmark that evaluates Retrieval Quality and Generation Quality.\",\n    \"CRUD is used for Knowledge-intensive QA.\",\n    \"CRUD is used for Error Correction.\",\n    \"CRUD is used for Summarization.\",\n    \"CRUD uses ROUGE-L as a metric.\",\n    \"CRUD uses BertScore as a metric.\",\n    \"CRUD uses RAGQuestEval as a metric.\",\n    \"RAGAS is an automated tool that employs LLMs to adjudicate quality scores.\",\n    \"RAGAS evaluates Retrieval Quality and Generation Quality.\",\n    \"RAGAS assesses Context Relevance.\",\n    \"RAGAS assesses Faithfulness.\",\n    \"RAGAS assesses Answer Relevance.\",\n    \"RAGAS utilizes Cosine Similarity for Answer Relevance.\",\n    \"RAGAS utilizes customized metrics for aspects other than Answer Relevance.\",\n    \"ARES is an automated tool that employs LLMs to adjudicate quality scores.\",\n    \"ARES evaluates Context Relevance.\",\n    \"ARES evaluates Faithfulness.\",\n    \"ARES evaluates Answer Relevance.\",\n    \"ARES uses Accuracy as the quantitative metric for Context Relevance.\",\n    \"ARES uses Accuracy as the quantitative metric for Faithfulness.\",\n    \"ARES uses Accuracy as the quantitative metric for Answer Relevance.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 467,
+    "prompt_eval_count": 422,
+    "total_duration": 3999533028
+  }
+}

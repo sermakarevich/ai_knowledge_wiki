@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts discuss the computational overhead of CRAG compared to RAG, Self-RAG, and CRAG itself (Table 6 and Section 5.8), and they mention the limitation of requiring a fine-tuned external retrieval evaluator (Section 6). However, the excerpts do not contain any information regarding **RAPTOR** or its retrieval strategies.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain information regarding RAPTOR.\",\n    \"The provided documents do not contain information regarding RAPTOR's retrieval strategies.\",\n    \"The provided excerpts discuss the computational overhead of CRAG compared to RAG.\",\n    \"The provided excerpts discuss the computational overhead of CRAG compared to Self-RAG.\",\n    \"The provided excerpts discuss the computational overhead of CRAG compared to CRAG itself.\",\n    \"The discussion of computational overhead is found in Table 6.\",\n    \"The discussion of computational overhead is found in Section 5.8.\",\n    \"The provided excerpts mention the limitation of requiring a fine-tuned external retrieval evaluator.\",\n    \"The mention of the limitation regarding the fine-tuned external retrieval evaluator is found in Section 6.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 174,
+    "prompt_eval_count": 120,
+    "total_duration": 2609708471
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n selecting the passage from a small number of retrieved candidates has been shown to work well (Wang et al., 2019, 2018; Lin et al., 2018). \n\nSpecifically, let **P** _i \u2208_ R<sup>_L\u00d7h_</sup> (1 _\u2264 i \u2264 k_ ) be a BERT (base, uncased in our experiments) representation for the _i_ -th passage, where _L_ is the maximum length of the passage and _h_ the hidden dimension. The probabilities of a token being the starting/ending positions of an answer span and a passage being selected are defined as: \n\n\n\n\n\nwhere **P**<sup>**\u02c6**</sup> = [ **P**<sup\n\n[excerpt 2]\n> (1 _\u2264 i \u2264 k_ ) be a BERT (base, uncased in our experiments) representation for the _i_ -th passage, where _L_ is the maximum length of the passage and _h_ the hidden dimension. The probabilities of a token being the starting/ending positions of an answer span and a passage being selected are defined as: \n\n\n\n\n\nwhere **P**<sup>**\u02c6**</sup> = [ **P**<sup>[CLS]</sup> 1 _, . . . ,_ **P**<sup>[CLS]</sup> _k_ ] _\u2208_ R<sup>_h\u00d7k_</sup> and **w** start _,_ **w** end _,_ **w** selected _",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The approach involves selecting a passage from a small number of retrieved candidates, a method shown to be effective by Wang et al. (2019, 2018) and Lin et al. (2018). In this framework, each passage $i$ (where $1 \\le i \\le k$) is represented by a BERT (base, uncased) vector $\\mathbf{P}_i \\in \\mathbb{R}^{L \\times h}$, with $L$ denoting the maximum passage length and $h$ the hidden dimension. The model defines probabilities for a token being the starting or ending position of an answer span and for a passage being selected, utilizing parameters $\\mathbf{P}^{\\hat{}} \\in \\mathbb{R}^{h \\times k}$ (composed of $[\\mathbf{P}^{[CLS]}_1, \\dots, \\mathbf{P}^{[CLS]}_k]$) and weight vectors $\\mathbf{w}_{start}$, $\\mathbf{w}_{end}$, and $\\mathbf{w}_{selected}$.",
+  "usage": {
+    "eval_count": 239,
+    "prompt_eval_count": 378,
+    "total_duration": 23395989685
+  }
+}

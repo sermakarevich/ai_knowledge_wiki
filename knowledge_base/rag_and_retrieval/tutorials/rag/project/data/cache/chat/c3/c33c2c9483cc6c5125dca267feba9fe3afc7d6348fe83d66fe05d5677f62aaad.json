@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n or more passages in the corpus. Assume that our collection contains _D_ documents, _d_ 1 _, d_ 2 _, \u00b7 \u00b7 \u00b7 , dD_ . We first split each of the documents into text passages of equal lengths as the basic retrieval units<sup>3</sup> and get _M_ total passages in our corpus _C_ = _{p_ 1 _, p_ 2 _, . . . , pM }_ , where each passage _pi_ can be viewed as a sequence of tokens _w_ 1<sup>(</sup><sup>_i_)</sup><sup>_, w_</sup> 2<sup>(</sup><sup>_i_)</sup><sup>_, \u00b7 \u00b7 \u00b7, w_\n\n[excerpt 2]\n released in DrQA (Chen et al., 2017) to extract the clean, text-portion of articles from the Wikipedia dump. This step removes semi-structured data, such as tables, infoboxes, lists, as well as the disambiguation pages. We then split each article into multiple, disjoint text blocks of 100 words as _passages_ , serving as our basic retrieval units, following (Wang et al., 2019), which results in 21,015,324 passages in the end.<sup>5</sup> Each passage is also prepended with the title of the Wikipedia article where the passage is from, along with an [SEP] token. \n\n### **4.2 Question Answering Datasets** \n\nWe use the same\n\n[excerpt 3]\n, each representative of corpora that users may encounter in their real-world activities: \n\n**Podcast transcripts** . Public transcripts of _Behind the Tech with Kevin Scott_ , a podcast featuring conversations between Microsoft CTO Kevin Scott and various thought leaders in science and technology (Scott, 2024). This corpus was divided into 1669 _\u00d7_ 600-token text chunks, with 100-token overlaps between chunks ( _\u223c_ 1 million tokens). \n\n**News articles** . A benchmark dataset comprised of news articles published from September 2013 to December 2023 in a range of categories, including entertainment, business, sports, technology, health, and science (Tang and Yang, 2024). The corpus is divided into 3197 _\u00d7_ 600\n\n[excerpt 4]\n This corpus was divided into 1669 _\u00d7_ 600-token text chunks, with 100-token overlaps between chunks ( _\u223c_ 1 million tokens). \n\n**News articles** . A benchmark dataset comprised of news articles published from September 2013 to December 2023 in a range of categories, including entertainment, business, sports, technology, health, and science (Tang and Yang, 2024). The corpus is divided into 3197 _\u00d7_ 600-token text chunks, with 100-token overlaps between chunks ( _\u223c_ 1.7 million tokens). \n\n### **4.1.2 Conditions** \n\nWe compared six conditions including GraphRAG at four different graph community levels ( **C0** , **C1** , **",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The text describes corpus preparation for retrieval-augmented generation, detailing the creation of 21,015,324 passages from Wikipedia articles using DrQA (Chen et al., 2017) by splitting text into 100-word blocks and prepending article titles. It also outlines specific real-world corpora: podcast transcripts from *Behind the Tech with Kevin Scott* (Scott, 2024), divided into 1,669 chunks of 600 tokens with 100-token overlaps (approx. 1 million tokens), and news articles from September 2013 to December 2023 (Tang and Yang, 2024), divided into 3,197 chunks of 600 tokens with 100-token overlaps (approx. 1.7 million tokens). These datasets are used to evaluate conditions including GraphRAG at community levels C0 and C1.",
+  "usage": {
+    "eval_count": 203,
+    "prompt_eval_count": 755,
+    "total_duration": 2663685260
+  }
+}

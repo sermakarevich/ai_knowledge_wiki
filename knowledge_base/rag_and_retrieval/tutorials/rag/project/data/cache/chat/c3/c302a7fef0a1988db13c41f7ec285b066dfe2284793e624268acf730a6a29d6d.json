@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe specific title referenced in the provided example output is **\"The Sun Also Rises.\"** In the example, BART completes a partial decoding to produce the phrase *\"The Sun Also Rises\" is a novel by this author of \"A Farewell to Arms\"*, demonstrating that the title \"The Sun Also Rises\" is stored in BART's parametric memory. The title \"A Farewell to Arms\" also appears as part of the generated output in the first example.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The specific title referenced in the provided example output is \\\"The Sun Also Rises.\\\"\",\n    \"In the example, BART completes a partial decoding to produce the phrase \\\"The Sun Also Rises\\\" is a novel by this author of \\\"A Farewell to Arms\\\".\",\n    \"The example demonstrates that the title \\\"The Sun Also Rises\\\" is stored in BART's parametric memory.\",\n    \"The title \\\"A Farewell to Arms\\\" appears as part of the generated output in the first example.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 123,
+    "prompt_eval_count": 134,
+    "total_duration": 9947781957
+  }
+}

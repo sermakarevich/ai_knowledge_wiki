@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. Structural Alternatives (Hierarchical Trees and Knowledge Graphs)**\n\n*   **KGP [91]**: Proposed a method of building an index between multiple documents using a Knowledge Graph (KG). This KG consists of nodes representing paragraphs or structures (pages, tables) and edges indicating semantic/lexical similarity or structural relationships, addressing retrieval and reasoning in multi-document environments [rag_survey \u00a7B. Indexing Optimization > 3) Structural Index].\n*   **RAPTOR [63]**: Listed in the table of retrieval sources with a \"Recursive\" retrieval strategy, implying a structural or hierarchical approach rather than a single flat pass [rag_survey \u00a7A. Retrieval Source].\n*   **ToC [57]**: Listed in the table of retrieval sources with a \"Recursive\" retrieval strategy [rag_survey \u00a7A. Retrieval Source].\n*   **IRCoT [61]**: Listed in the table of retrieval sources with a \"Recursive\" retrieval strategy [rag_survey \u00a7A. Retrieval Source].\n*   **GraphRAG (From Local to Global)**: Uses a graph-based approach where entities and relationships are extracted to form a knowledge graph. It utilizes community detection (Leiden algorithm) to create hierarchical clusters (Level 0 and Level 1) for query-focused summarization, moving beyond flat chunk retrieval [graphrag \u00a7A Entity and Relationship Extraction Approach; \u00a7B Example Community Detection].\n\n**2. Iterative Alternatives (Self-Reflective Loops and Iterative Retrieval)**\n\n*   **GraphRAG (From Local to Global)**: Employs a **self-reflection** prompt engineering technique during entity extraction. After initial extraction, the LLM is prompted to evaluate its output for completeness and \"glean",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"KGP proposes a method of building an index between multiple documents using a Knowledge Graph.\",\n    \"The KGP Knowledge Graph consists of nodes representing paragraphs or structures such as pages and tables.\",\n    \"The KGP Knowledge Graph uses edges to indicate semantic or lexical similarity.\",\n    \"The KGP Knowledge Graph uses edges to indicate structural relationships.\",\n    \"KGP addresses retrieval and reasoning in multi-document environments.\",\n    \"RAPTOR is listed in the table of retrieval sources with a 'Recursive' retrieval strategy.\",\n    \"ToC is listed in the table of retrieval sources with a 'Recursive' retrieval strategy.\",\n    \"IRCoT is listed in the table of retrieval sources with a 'Recursive' retrieval strategy.\",\n    \"GraphRAG uses a graph-based approach where entities and relationships are extracted to form a knowledge graph.\",\n    \"GraphRAG utilizes community detection to create hierarchical clusters.\",\n    \"GraphRAG uses the Leiden algorithm for community detection.\",\n    \"GraphRAG creates Level 0 and Level 1 hierarchical clusters.\",\n    \"GraphRAG uses hierarchical clusters for query-focused summarization.\",\n    \"GraphRAG moves beyond flat chunk retrieval.\",\n    \"GraphRAG employs a self-reflection prompt engineering technique during entity extraction.\",\n    \"In GraphRAG, the LLM is prompted to evaluate its output for completeness after initial extraction.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 301,
+    "prompt_eval_count": 422,
+    "total_duration": 16440291669
+  }
+}

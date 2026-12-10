@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\nReference answer: Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\nModel's answer: Based on the provided excerpts, the GraphRAG approach differs from standard retrieval methods (which the excerpts associate with vector RAG and dense retrieval concepts) in its initial processing of text chunks as follows:\n\n**GraphRAG Approach:**\n*   **Entity Knowledge Graph Construction:** Instead of simply retrieving chunks based on semantic similarity, GraphRAG uses an LLM to derive an **entity knowledge graph** from the source documents [graphrag \u00a7Abstract].\n*   **Community Detection and Summarization:** It applies graph-based community detection to create a thematic partitioning of the data and pre-generates **community summaries** for groups of closely related entities [graphrag \u00a7Abstract].\n*   **Hierarchical Indexing:** The approach builds a hierarchical structure where summaries are generated in parallel and iteratively aggregated into global summaries, leveraging this graph index for query-focused summarization [graphrag \u00a72.1].\n\n**Dense Passage Retrieval (DPR) / Vector RAG Approach:**\n*   **Vector Embeddings:** The excerpts describe conventional RAG (often utilizing dense retrieval techniques like DPR) as using **text embeddings** to retrieve records closest to the query in vector space, where closeness corresponds to semantic similarity [graphrag \u00a72.1].\n*   **Chunking and Encoding:** The RAPTOR excerpt notes that standard retrieval components predominantly rely on **chunking corpora** and encoding them with BERT-based retrievers (a method associated with dense retrieval like DPR) [raptor \u00a72 Related Work].\n*   **Local Retrieval:** This method works well for queries that can be answered with information localized within a small set of retrieved records, rather than requiring global sensemaking over the entire corpus [graphrag \u00a71 Introduction].\n\nIn summary, while DPR-based approaches focus on **embedding chunks for semantic similarity retrieval**, GraphRAG focuses on **extracting entities to\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Graph RAG uses an LLM to extract entities and build a graph, but it fails to mention that DPR uses the chunks directly as positive/negative examples for training a retrieval model based on similarity functions, instead describing DPR only as a retrieval method using embeddings.\"\n}",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 575,
+    "total_duration": 27843489032
+  }
+}

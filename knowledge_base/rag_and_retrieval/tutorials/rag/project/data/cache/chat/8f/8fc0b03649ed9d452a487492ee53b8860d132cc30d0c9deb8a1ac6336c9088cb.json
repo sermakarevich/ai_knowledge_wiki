@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n_ ) that maps the input question to a _d_ -dimensional vector, and retrieves _k_ passages of which vectors are the closest to the question vector. We define the similarity between the question and the passage using the dot product of their vectors: \n\n\n\nAlthough more expressive model forms for measuring the similarity between a question and a passage do exist, such as networks consisting of multiple layers of cross attentions, the similarity function needs to be decomposable so that the representations of the collection of passages can be precomputed. Most decomposable similarity functions are some transformations of Euclidean distance (L2). For instance, cosine is equivalent to inner product for unit vectors and the Mahalanobis distance is equivalent to L2 distance in a transformed space. Inner product search has been widely used and studied\n\n[excerpt 2]\n inner product for unit vectors and the Mahalanobis distance is equivalent to L2 distance in a transformed space. Inner product search has been widely used and studied, as well as its connection to cosine similarity and L2 distance (Mussmann and Ermon, 2016; Ram and Gray, 2012). As our ablation study finds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose the simpler inner product function and improve the dense passage retriever by learning better encoders. \n\n**Encoders** Although in principle the question and passage encoders can be implemented by any neural networks, in this work we use two independent BERT (Devlin et al., 2019) networks (base, uncased) and take the representation\n\n[excerpt 3]\n derive its embedding _vq_ = _EQ_ ( _q_ ) and retrieve the top _k_ passages with embeddings closest to _vq_ . \n\n### **3.2 Training** \n\nTraining the encoders so that the dot-product similarity (Eq. (1)) becomes a good ranking function for retrieval is essentially a _metric learning_ problem (Kulis, 2013). The goal is to create a vector space such that relevant pairs of questions and passages will have smaller distance (i.e., higher simi- \n\nlarity) than the irrelevant ones, by learning a better embedding function. \n\nLet _D_ = _{\u27e8qi, p_<sup>+</sup> _i_<sup>_, p\u2212_</sup> _i,_ \n\n[excerpt 4]\n good ranking function for retrieval is essentially a _metric learning_ problem (Kulis, 2013). The goal is to create a vector space such that relevant pairs of questions and passages will have smaller distance (i.e., higher simi- \n\nlarity) than the irrelevant ones, by learning a better embedding function. \n\nLet _D_ = _{\u27e8qi, p_<sup>+</sup> _i_<sup>_, p\u2212_</sup> _i,_ 1<sup>_, \u00b7 \u00b7 \u00b7, p_</sup> _i,n_<sup>_\u2212\u27e9}_</sup> _i_<sup>_m_</sup> =1<sup>bethe</sup> training data that consists of _m_ instances. Each instance contains one question\n\n[excerpt 5]\n \u00d7d_ ) matrix of question and passage embeddings in a batch of size _B_ . **S** = **QP**<sup>_T_</sup> is a ( _B \u00d7 B_ ) matrix of similarity scores, where each row of which corresponds to a question, paired with _B_ passages. In this way, we reuse computation and effectively train on _B_<sup>2</sup> ( _qi_ , _pj_ ) question/passage pairs in each batch. Any ( _qi_ , _pj_ ) pair is a positive example when _i_ = _j_ , and negative otherwise. This creates _B_ training instances in each batch, where there are _B \u2212_ 1 \n\n\n\n<!-- page 4 -->\nnegative passages for each\n\n[excerpt 6]\n uses two encoder function enc _q_ and enc _d_ to map them into _d_ dimension vectors **vq** _,_ **vd** , whose inner product is used as similarity measurement. \n\n\n\nFor zero-shot retrieval, we consider _L_ query sets _Q_ 1 _, Q_ 2 _, ..., QL_ and their corresponding search corpus, document sets _D_ 1 _, D_ 2 _, ..., DL_ . Denote the _j_ -th query from _i_ -th set query set _Qi_ as q _ij_ . We need to fully define mapping _functions_ enc _q_ and enc _d_ without access to any query set _Qi_ , document set _Di_ , or any relevance judgment _rij_\n\n[excerpt 7]\n Q_ 2 _, ..., QL_ and their corresponding search corpus, document sets _D_ 1 _, D_ 2 _, ..., DL_ . Denote the _j_ -th query from _i_ -th set query set _Qi_ as q _ij_ . We need to fully define mapping _functions_ enc _q_ and enc _d_ without access to any query set _Qi_ , document set _Di_ , or any relevance judgment _rij_ . \n\nThe difficulty of zero-shot dense retrieval lies precisely in Equation 1: it requires learning of two embedding functions (for query and document respectively) into the _same_ embedding space where inner product captures _relevance_ . Without relevance judgments/scores to fit, learning becomes intractable.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "This dense passage retrieval framework maps questions and passages into a $d$-dimensional vector space using two independent BERT (base, uncased) encoders, selecting the top $k$ passages based on inner product similarity, which is chosen over other decomposable metrics like cosine or Mahalanobis distance due to comparable performance and computational efficiency. Training is formulated as a metric learning problem to maximize the similarity of relevant question-passage pairs relative to irrelevant ones, utilizing a batch size of $B$ to generate $B^2$ training instances where each question is paired with $B-1$ negative passages. The approach extends to zero-shot retrieval, defining mapping functions $enc_q$ and $enc_d$ for query sets $Q_i$ and document sets $D_i$ without access to relevance judgments, a task that remains intractable without pre-defined relevance scores to fit the shared embedding space.",
+  "usage": {
+    "eval_count": 184,
+    "prompt_eval_count": 1220,
+    "total_duration": 2982423054
+  }
+}

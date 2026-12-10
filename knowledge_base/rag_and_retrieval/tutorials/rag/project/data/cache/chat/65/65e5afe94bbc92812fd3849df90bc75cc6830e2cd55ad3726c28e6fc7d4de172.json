@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: In the FEVER task analysis, what percentage of cases had the top retrieved document from a gold article?\n\nPassage:\n2) and the triplet loss. We negate L2 similarity scores before applying softmax and change signs of question-topositive and question-to-negative similarities when applying the triplet loss on dot product scores. The margin value of the triplet loss is set to 1. Table 6 summarizes the results. All these additional experiments are conducted using the same hyperparameters tuned for the baseline (DP, NLL). \n\nNote that the retrieval accuracy for our \u201cbaseline\u201d settings reported in Table 5 (Gold) and Table 6 (DP, NLL) is slightly better than those reported in Table 3. This is due to a better hyper-parameter setting used in these analysis experiments, which is documented in our code release. \n\n## **C Qualitative Analysis** \n\nAlthough DPR performs better than BM25 in general, the retrieved passages of these two retrievers actually differ qualitatively. Methods like BM25 are sensitive to highly selective keywords and phrases, but cannot capture lexical variations or semantic relationships well. In contrast, DPR excels at semantic representation, but might lack sufficient capacity to represent salient phrases which appear rarely. Table 7 illustrates this phenomenon with two examples. In the first example, the top scoring passage from BM25 is irrelevant, even though keywords such as _England_ and _Ireland_ appear multiple times. In comparison, DPR is able to return \n\n||**Top-1**|**Top-5**|**Top-20**|**Top-100**|\n|---|---|---|---|---|\n|Gold|44.9|66.8|78.1|85.0|\n|Dist. Sup.|43.9|65.3|77.1|84.4|\n\n\n\nTable 5: Retrieval accuracy on the development set of Natural Questions, trained on passages that match the gold context (Gold) or the top BM25 passage that contains the answer (Dist. Sup.). \n\n|**Sim **|**Loss**||**Retrieva**|**l Accur**|**acy**|\n|---|---|---|---|---|---|\n|||Top-1|Top-5|Top-20|Top-100|\n|DP|NLL|**44.9**|**66.8**|**78.1**|**85.0**|\n||Triplet|41.6|65.0|77.2|84.5|\n|L2|NLL|43.5|64.7|76.1|83.1|\n||Triplet|42.2|66.0|**78.1**|84.9|\n\n\n\nTable 6: Retrieval Top- _k_ accuracy on the development set of Natural Questions using different similarity and loss functions. \n\nthe correct answer, presumably by matching _\u201cbody of water\u201d_ with semantic neighbors such as _sea_ and _channel_ , even though no lexical overlap exists. The second example is one where BM25 does better. The salient phrase _\u201cThoros of Myr\u201d_ is critical, and DPR is unable to capture it. \n\n## **D Joint Training of Retriever and Reader** \n\nWe fix the passage encoder in our joint-training scheme while allowing only the question encoder to receive backpropagation signal from the combined (retriever + reader) loss function. This allows us to leverage the HNSW-based FAISS index for efficient low-latency retrieving, without reindexing the passages during model updates. Our loss function largely follows ORQA\u2019s approach, which uses log probabilities of positive passages selected from the retriever model, and correct spans and passages selected from the reader model. Since the passage encoder is fixed, we could use larger amount of retrieved passages when calculating the retriever loss. Specifically, we get top 100 passages for each question in a mini-batch and use the method similar to\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 943,
+    "total_duration": 863450818
+  }
+}

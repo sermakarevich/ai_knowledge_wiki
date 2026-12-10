@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the HyDE paper, the contrastive encoder is used to encode the hypothetical document into an embedding vector. It is expected to serve as a \"lossy compressor,\" where the encoder\u2019s dense bottleneck filters out extra (hallucinated) details from the embedding. The retrieval process leverages document-document similarity encoded in the inner-product during contrastive training.\n\nThe specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval paper is titled \"Leveraging passage retrieval with generative models for open domain question answering.\"",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper states that a contrastive encoder is used to encode hypothetical documents.\",\n    \"The contrastive encoder encodes hypothetical documents into embedding vectors.\",\n    \"The contrastive encoder is expected to serve as a lossy compressor.\",\n    \"The encoder's dense bottleneck filters out extra details from the embedding.\",\n    \"The extra details filtered out by the encoder are described as hallucinated.\",\n    \"The retrieval process leverages document-document similarity.\",\n    \"Document-document similarity is encoded in the inner-product.\",\n    \"The inner-product encoding occurs during contrastive training.\",\n    \"The Dense Passage Retrieval paper cites a specific 2020 paper.\",\n    \"The cited 2020 paper is authored by Gautier Izacard and Edouard Grave.\",\n    \"The title of the cited 2020 paper is 'Leveraging passage retrieval with generative models for open domain question answering.'\"\n  ]\n}",
+  "usage": {
+    "eval_count": 211,
+    "prompt_eval_count": 159,
+    "total_duration": 7854673412
+  }
+}

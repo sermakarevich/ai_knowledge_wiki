@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the DPR paper (Passage B) in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision on Retrieved Evidence:** The RAG paper explicitly states that for the FEVER task, it **does not use supervision on retrieved evidence**. The authors note that in many real-world applications, retrieval supervision signals are not available, and models that do not require such supervision are applicable to a wider range of tasks [rag \u00a73.4 Fact Verification].\n2.  **Training Objective:** RAG maps FEVER class labels (supports, refutes, or not enough info) to single output tokens and directly trains with claim-class pairs, treating it as a classification task where the model retrieves its own evidence without explicit supervision on which evidence is correct [rag \u00a73.4 Fact Verification].\n3.  **Contrast with DPR's Approach:** The DPR paper (Passage B) describes a training setup for retrieval where **positive examples are available explicitly** (e.g., passages relevant to a question given in a QA dataset) and negative examples are selected from the pool [dpr \u00a73.2 Training]. It emphasizes optimizing a loss function based on the negative log likelihood of the positive passage, relying on explicit positive/negative pairs (including \"Gold\" positives and various negatives) to learn the embedding function [dpr \u00a73.2 Training].\n\nIn summary, RAG for FEVER avoids using explicit supervision signals for the retrieved evidence during training, whereas the DPR approach relies on explicit positive and negative passage pairs to train the retriever [rag \u00a73.4 Fact Verification; dpr \u00a73.2 Training].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but incorrectly characterizes Passage B as relying on explicit positive/negative pairs for training rather than discussing reranking and compression strategies for context selection as specified in the reference.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 532,
+    "total_duration": 1425130075
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. Ragas: Automated Evaluation of Retrieval Augmented Generation**\n*   **Focus:** This paper presents **Ragas**, a framework for the automated assessment of retrieval-augmented generation systems, specifically addressing settings where reference answers may not be available [ragas \u00a71 Introduction].\n*   **Methodology:**\n    *   It estimates different proxies for **correctness** and the **usefulness of retrieved passages** [ragas \u00a71 Introduction].\n    *   It addresses the limitation of standard perplexity-based evaluations, which are not predictive of downstream performance and require access to LM probabilities (unavailable for closed models like ChatGPT/GPT-4) [ragas \u00a71 Introduction].\n    *   It integrates with **llama-index** and **Langchain** to allow developers to easily incorporate evaluation into their standard workflows [ragas \u00a71 Introduction].\n    *   It discusses methods for estimating **faithfulness** and detecting hallucinations, noting that while some methods rely on token probabilities or hidden states (unsuitable for API-only models), others like **SelfCheckGPT** sample multiple answers to check for stability, as factual answers are more stable [ragas \u00a72 Related Work].\n\n**2. Retrieval-Augmented Generation for Large Language Models: A Survey**\n*   **Focus:** This survey comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG, noting that current research often lacks systematic analysis of how to evaluate RAG [rag_survey \u00a7I. INTRODUCTION].\n*   **Methodology:**\n    *   It summarizes current assessment methods covering **26 tasks** and nearly **50 datasets** [rag_survey \u00a7I. INTRODUCTION].\n    *   It outlines **evaluation",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts discuss papers that focus on evaluating or benchmarking RAG systems.\",\n    \"The provided excerpts discuss papers that propose specific methodologies for RAG evaluation.\",\n    \"The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' presents a framework named Ragas.\",\n    \"Ragas is a framework for the automated assessment of retrieval-augmented generation systems.\",\n    \"Ragas addresses settings where reference answers may not be available.\",\n    \"Ragas estimates proxies for correctness.\",\n    \"Ragas estimates proxies for the usefulness of retrieved passages.\",\n    \"Standard perplexity-based evaluations are not predictive of downstream performance.\",\n    \"Standard perplexity-based evaluations require access to LM probabilities.\",\n    \"Access to LM probabilities is unavailable for closed models like ChatGPT and GPT-4.\",\n    \"Ragas integrates with llama-index.\",\n    \"Ragas integrates with Langchain.\",\n    \"Ragas allows developers to incorporate evaluation into standard workflows.\",\n    \"Ragas discusses methods for estimating faithfulness.\",\n    \"Ragas discusses methods for detecting hallucinations.\",\n    \"Some faithfulness estimation methods rely on token probabilities.\",\n    \"Some faithfulness estimation methods rely on hidden states.\",\n    \"Methods relying on token probabilities or hidden states are unsuitable for API-only models.\",\n    \"SelfCheckGPT samples multiple answers to check for stability.\",\n    \"SelfCheckGPT operates on the premise that factual answers are more stable.\",\n    \"The paper 'Retrieval-Augmented Generation for Large Language Models: A Survey' reviews downstream tasks applicable to RAG.\",\n    \"The survey reviews datasets applicable to RAG.\",\n    \"The survey reviews benchmarks applicable to RAG.\",\n    \"The survey reviews evaluation methods applicable to RAG.\",\n    \"Current research often lacks systematic analysis of how to evaluate RAG.\",\n    \"The survey summarizes current assessment methods covering 26 tasks.\",\n    \"The survey summarizes current assessment methods covering nearly 50 datasets.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 432,
+    "prompt_eval_count": 422,
+    "total_duration": 43022662605
+  }
+}

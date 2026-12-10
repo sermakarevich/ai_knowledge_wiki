@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the paper, Ragas allows users to avoid relying on **ground truth human annotations** (or human-annotated datasets/reference answers) when evaluating RAG architectures [ragas \u00a7Abstract] [ragas \u00a73 Evaluation Strategies].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas allows users to avoid relying on ground truth human annotations.\",\n    \"Ragas allows users to avoid relying on human-annotated datasets.\",\n    \"Ragas allows users to avoid relying on reference answers.\",\n    \"The avoidance of these annotations applies to the evaluation of RAG architectures.\",\n    \"This information is stated in the Abstract of the Ragas paper.\",\n    \"This information is stated in Section 3 (Evaluation Strategies) of the Ragas paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 114,
+    "prompt_eval_count": 86,
+    "total_duration": 1385734756
+  }
+}

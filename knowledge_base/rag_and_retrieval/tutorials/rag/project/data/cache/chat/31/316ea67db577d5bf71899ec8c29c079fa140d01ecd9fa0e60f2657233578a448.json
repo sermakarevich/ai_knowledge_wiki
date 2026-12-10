@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **RAG Survey:** Describes RAG generally as retrieving relevant document chunks from **external knowledge bases** or **external databases** [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > I. INTRODUCTION]. It also mentions that Modular RAG can integrate **web search** (via hybrid retrieval strategies) and **model weights** (via Recite-Read) [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _C. Modular RAG_].\n*   **CRAG (Corrective Retrieval Augmented Generation):** Specifically leverages **web search** to retrieve content from **web pages** as external knowledge [crag \u00a7**Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.4 Ablation Study**]. It contrasts this with standard RAG approaches that typically feed original retrieved documents (implied to be from a static database) directly to the generator [crag \u00a7**Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.4 Ablation Study**].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that some papers use web search or general databases, but it fails to mention the specific distinction between flat/unstructured text chunks and structured hierarchical/graph-based representations, which is a key part of the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 504,
+    "total_duration": 1729387726
+  }
+}

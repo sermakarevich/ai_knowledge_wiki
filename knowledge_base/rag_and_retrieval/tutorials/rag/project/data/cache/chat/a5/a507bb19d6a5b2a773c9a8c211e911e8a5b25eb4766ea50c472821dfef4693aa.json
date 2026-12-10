@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] _3) Structural Index:_ One effective method for enhancing information retrieval is to establish a hierarchical structure for the documents. By constructing In structure, RAG system can expedite the retrieval and processing of pertinent data. \n_Hierarchical index structure_ . File are arranged in parentchild relationships, with chunks linked to them. Data summaries are stored at each node, aiding in the swift traversal of data and assisting the RAG system in determining which chunks to extract. This approach can also mitigate the illusion caused by block extraction issues. \n_Knowledge Graph index_ . Utilize KG in constructing the hierarchical structure of documents contributes to maintaining consistency. It delineates the connections between different concepts and entities, markedly reducing the potential for illusions. Another advantage is the transformation of the information retrieval process into instructions that LLM can comprehend, thereby enhancing the accuracy of knowledge retrieval and enabling LLM to generate contextually coherent responses, thus improving the overall efficiency of the RAG system. To capture the logical relationship between document content and structure, KGP [91] proposed a method of building an index between multiple documents using KG\n\n[1] [graphrag] _Self-reflection_ is a prompt engineering technique where the LLM generates an answer, and is then prompted to evaluate its output for correctness, clarity, or completeness, then finally generate an improved response based on that evaluation (Huang et al., 2023; Madaan et al., 2024; Shinn et al., 2024; Wang et al., 2022). We leverage self-reflection in knowledge graph extraction, and explore ways how removing self-reflection affects performance and cost. After entities are extracted from a chunk, we provide the extracted entities back to the LLM, prompting it to \u201cglean\u201d any entities that it may have missed. This is a multi-stage process in which we first ask the LLM to assess whether all entities were extracted, using a logit bias of 100 to force a yes/no decision. If the LLM responds that entities were missed, then a continuation indicating that \u201cMANY entities were missed in the last extraction\u201d encourages the LLM to detect these missing entities.\n\n[2] [graphrag] In this paper, we present **GraphRAG** \u2013 a graph-based RAG approach that enables sensemaking over the entirety of a large text corpus. GraphRAG first uses an LLM to construct a knowledge graph, where nodes correspond to key entities in the corpus and edges represent relationships between those entities. Next, it partitions the graph into a hierarchy of communities of closely related entities, before using an LLM to generate community-level summaries. These summaries are generated in a bottom-up manner following the hierarchical structure of extracted communities, with summaries at higher levels of the hierarchy recursively incorporating lower-level summaries.\n\n[3] [raptor] To assess the effectiveness of the clustering mechanism in our RAPTOR approach, we conducted an ablation study on the QuALITY dataset. This study compares RAPTOR\u2019s performance with a balanced tree-style encoding and summarization of contiguous chunks, in contrast to our standard clustering method. In contrast, the alternative setup involved creating a balanced tree by recursively encoding and summarizing contiguous text chunks. We determined the window size for this setup based on the average cluster size observed in RAPTOR, which is approximately 6.7 nodes. Hence, we chose a window size of 7 nodes. The collapsed tree approach was applied for retrieval in both models.\n\n[4] [raptor] To address this, we design an indexing and retrieval system that uses a tree structure to capture both high-level and low-level details about a text. As shown in Figure 1, our system, RAPTOR, clusters chunks of text, generates text summaries of those clusters, and then repeats, generating a tree from the bottom up. This structure enables RAPTOR to load into an LLM\u2019s context chunks representing the text at different levels so that it can effectively and efficiently answer questions at different levels. Figure 1: **Tree construction process:** RAPTOR recursively clusters chunks of text based on their vector embeddings and generates text summaries of those clusters, constructing a tree from the bottom up. Nodes clustered together are siblings; a parent node contains the text summary of that cluster. Our main contribution is the idea of using text summarization to allow retrieval augmentation of context at different scales, and to show its effectiveness in experiments on collections of long documents.\n\nClaims:\n- rag_survey discusses Structural Index methods.\n- rag_survey discusses Hierarchical index structure.\n- Hierarchical index structure arranges files in parent-child relationships.\n- Hierarchical index structure includes data summaries at nodes.\n- rag_survey discusses Knowledge Graph index.\n- Knowledge Graph index uses KGs to maintain consistency.\n- Knowledge Graph index uses KGs to delineate connections between concepts.\n- graphrag proposes GraphRAG.\n- GraphRAG is a graph-based approach.\n- GraphRAG constructs a knowledge graph.\n- GraphRAG partitions the knowledge graph into a hierarchy of communities.\n- GraphRAG generates bottom-up summaries.\n- GraphRAG enables sensemaking over the entire corpus.\n- graphrag utilizes self-reflection during entity extraction.\n- Self-reflection is an iterative prompt engineering technique.\n- Self-reflection is used to evaluate and improve outputs.\n- raptor introduces RAPTOR.\n- RAPTOR uses a tree structure.\n- RAPTOR captures high-level and low-level details.\n- RAPTOR recursively clusters text chunks.\n- RAPTOR generates summaries from the bottom up.\n- RAPTOR allows retrieval at different scales.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"rag_survey discusses Structural Index methods.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"rag_survey discusses Hierarchical index structure.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Hierarchical index structure arranges files in parent-child relationships.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Hierarchical index structure includes data summaries at nodes.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"rag_survey discusses Knowledge Graph index.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Knowledge Graph index uses KGs to maintain consistency.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Knowledge Graph index uses KGs to delineate connections between concepts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"graphrag proposes GraphRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG is a graph-based approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG constructs a knowledge graph.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG partitions the knowledge graph into a hierarchy of communities.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG generates bottom-up summaries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG enables sensemaking over the entire corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"graphrag utilizes self-reflection during entity extraction.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-reflection is an iterative prompt engineering technique.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-reflection is used to evaluate and improve outputs.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"raptor introduces RAPTOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR uses a tree structure.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR captures high-level and low-level details.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR recursively clusters text chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR generates summaries from the bottom up.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR allows retrieval at different scales.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 610,
+    "prompt_eval_count": 1202,
+    "total_duration": 4845654882
+  }
+}

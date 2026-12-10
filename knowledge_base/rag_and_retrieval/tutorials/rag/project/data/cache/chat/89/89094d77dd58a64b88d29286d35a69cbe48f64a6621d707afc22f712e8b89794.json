@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other passages in the following ways regarding the use of retrieved evidence:\n\n1.  **Lack of Supervision on Evidence:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** during training. The text notes that \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" arguing that this makes the model applicable to a wider range of tasks where retrieval supervision signals are not available [rag \u00a73.4 Fact Verification].\n2.  **Retrieval Mechanism:** RAG uses a **learned dense retriever** to find relevant documents. The text highlights that while a word-overlap-based BM25 retriever performed best on FEVER (likely due to the entity-centric nature of the claims), differentiable (learned) retrieval improved results on other tasks [rag \u00a74.5 Additional Results].\n3.  **Evidence Quality/Relevance:** The RAG paper analyzes the quality of retrieved evidence by calculating the overlap between top retrieved documents and gold evidence annotations, finding that a gold article is present in the top 10 retrieved articles in **90% of cases** [rag \u00a74.4 Fact Verification].\n4.  **Contrast with Other Strategies:**\n    *   **SELF-RAG:** Unlike RAG's reliance on a fixed retrieval step followed by generation, SELF-RAG uses **reflection tokens** (such as `IS_REL=Irrelevant`) to critique the relevance of retrieved passages. If passages are not relevant, SELF-RAG indicates that the answer may not be factually grounded, whereas other models continue to generate plausible answers [self_rag \u00a7C.1 ANALYSIS].\n    *   **Ragas:** The Ragas framework focuses on evaluating **Fa\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but fails to explicitly mention the specific context selection strategies (reranking and compression) from Passage B required by the reference answer, instead discussing unrelated frameworks like SELF-RAG and Ragas.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 560,
+    "total_duration": 10957033977
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [self_rag] ### Table 7: Examples of outputs. \n\n25 \n\n\n\n<!-- page 26 -->\nPreprint. \n\n### **Instructions** \n\nGiven an instruction, please make a judgment on whether finding some external documents from the web (e.g., Wikipedia) helps to generate a better response. Please answer [Yes] or [No] and write an explanation. \n\n### **Demonstrations** \n\n**Instruction** Give three tips for staying healthy. **Need retrieval?** [Yes] \n\n**Explanation** There might be some online sources listing three tips for staying healthy or some reliable sources to explain the effects of different behaviors on health. So retrieving documents is helpful to improve the response to this query. \n\n**Instruction** Describe a time when you had to make a difficult decision. **Need retrieval?** [No] \n\n**Explanation** This instruction is asking about some personal experience and thus it does not require one to find some external documents. \n\n**Instruction** Write a short story in third person narration about a protagonist who has to make an important career decision. **Need retrieval?** [No] **Explanation** This instruction asks us to write a short story, which does not require external evidence to verify.\n\n[1] [rag_survey] - [126] P. Dasigi, K. Lo, I. Beltagy, A. Cohan, N. A. Smith, and M. Gardner, \u201cA dataset of information-seeking questions and answers anchored in research papers,\u201d _arXiv preprint arXiv:2105.03011_ , 2021.\n\n[2] [graphrag] Mining knowledge from text using information extraction. _SIGKDD Explor. Newsl._ , 7(1):3\u201310. \n\n- NebulaGraph (2024). Nebulagraph launches industry-first graph rag: Retrieval-augmented generation with llm based on knowledge graphs. https://www _._ nebula-graph _._ io/posts/graph-RAG.\n\n[3] [graphrag] - Etzioni, O., Cafarella, M., Downey, D., Kok, S., Popescu, A.-M., Shaked, T., Soderland, S., Weld, D. S., and Yates, A. (2004). Web-scale information extraction in knowitall: (preliminary results). In _Proceedings of the 13th International Conference on World Wide Web_ , WWW \u201904, page 100\u2013110, New York, NY, USA.\n\n[4] [graphrag] 14 \n\n\n\n<!-- page 15 -->\n- Metropolitansky, D. and Larson, J. (2025). Towards effective extraction and evaluation of factual claims. \n\n- Microsoft (2023). The impact of large language models on scientific discovery: a preliminary study using gpt-4.\n\nClaims:\n- self_rag suggests retrieving from general web sources\n- self_rag cites Wikipedia as an example of external documents\n- graphrag focuses on retrieving from knowledge graphs\n- graphrag references 'Retrieval-augmented generation with llm based on knowledge graphs'\n- rag_survey does not specify a particular type of external knowledge source in the provided text\n- rag_survey lists a reference to a dataset of questions and answers anchored in research papers",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"self_rag suggests retrieving from general web sources\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"self_rag cites Wikipedia as an example of external documents\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"graphrag focuses on retrieving from knowledge graphs\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"graphrag references 'Retrieval-augmented generation with llm based on knowledge graphs'\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"rag_survey does not specify a particular type of external knowledge source in the provided text\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"rag_survey lists a reference to a dataset of questions and answers anchored in research papers\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 205,
+    "prompt_eval_count": 750,
+    "total_duration": 2204500842
+  }
+}

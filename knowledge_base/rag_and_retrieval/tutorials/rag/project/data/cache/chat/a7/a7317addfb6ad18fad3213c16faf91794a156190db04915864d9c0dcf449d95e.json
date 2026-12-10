@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step:\n\n1.  **Retrieval-Augmented Generation for Large Language Models: A Survey** [rag_survey \u00a7C. Adaptive Retrieval]\n    *   This survey highlights **Flare** and **Self-RAG** as adaptive retrieval methods that refine the RAG framework by enabling LLMs to actively determine the optimal moments and content for retrieval.\n    *   **Flare** automates the timing of retrieval by monitoring the confidence of the generation process (specifically the probability of generated terms) and activating the retrieval system when this probability falls below a certain threshold [rag_survey \u00a7C. Adaptive Retrieval].\n    *   **Self-RAG** introduces \u201creflection tokens\u201d (specifically \u201cretrieve\u201d and \u201ccritic\u201d tokens) that allow the model to introspect its outputs and autonomously decide when to activate retrieval, or use a predefined threshold to trigger the process [rag_survey \u00a7C. Adaptive Retrieval].\n    *   It also mentions **WebGPT**, which integrates a reinforcement learning framework to train GPT-3 to autonomously use a search engine during text generation using special tokens for actions like search engine queries [rag_survey \u00a7C. Adaptive Retrieval].\n    *   Additionally, it references **Graph-Toolformer**, which divides the retrieval process into distinct steps where LLMs proactively use retrievers and employ few-shot prompts to initiate search queries [rag_survey \u00a7C. Adaptive Retrieval].\n\n2.  **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** [rag \u00a75 Related Work]\n    *   This paper discusses **Learned Retrieval**, noting that prior work optimizes the retrieval module to aid in specific downstream tasks using techniques such as search, reinforcement learning, or a latent variable approach [rag \u00a75\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer lists papers and methods (Flare, Self-RAG, WebGPT, etc.) that are not present in the reference answer, which specifically identifies Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, and From Local to Global.\"\n}",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 656,
+    "total_duration": 1428097380
+  }
+}

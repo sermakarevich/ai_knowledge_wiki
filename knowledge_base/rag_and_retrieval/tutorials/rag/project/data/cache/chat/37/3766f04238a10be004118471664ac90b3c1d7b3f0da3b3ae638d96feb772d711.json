@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2307.03172] While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question\n\n[1] [2401.18059] Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel ap\n\n[2] [2404.16130] The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text co\n\nClaims:\n- Paper [2307.03172] analyzes the performance of language models on tasks requiring identifying relevant information in long input contexts.\n- Paper [2307.03172] explicitly mentions multi-document question answering.\n- Paper [2401.18059] addresses the limitation of retrieving only short contiguous chunks.\n- Paper [2401.18059] states that retrieving only short contiguous chunks limits holistic understanding of the overall document context.\n- Paper [2401.18059] introduces a novel approach to improve holistic understanding of document context.\n- Paper [2404.16130] notes that Retrieval-Augmented Generation (RAG) fails on global questions directed at an entire text corpus.\n- Paper [2404.16130] highlights the challenge of handling broader document contexts rather than just local chunks.\n- None of the provided excerpts explicitly mention recursive retrieval structures as a primary topic.\n- None of the provided excerpts explicitly mention global summarization as a primary topic.\n- Paper [2401.18059] discusses the need for holistic understanding of documents.\n- Paper [2404.16130] discusses the need for global understanding of documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Paper [2307.03172] analyzes the performance of language models on tasks requiring identifying relevant information in long input contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2307.03172] explicitly mentions multi-document question answering.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] addresses the limitation of retrieving only short contiguous chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] states that retrieving only short contiguous chunks limits holistic understanding of the overall document context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] introduces a novel approach to improve holistic understanding of document context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2404.16130] notes that Retrieval-Augmented Generation (RAG) fails on global questions directed at an entire text corpus.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2404.16130] highlights the challenge of handling broader document contexts rather than just local chunks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the provided excerpts explicitly mention recursive retrieval structures as a primary topic.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the provided excerpts explicitly mention global summarization as a primary topic.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2401.18059] discusses the need for holistic understanding of documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Paper [2404.16130] discusses the need for global understanding of documents.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 474,
+    "prompt_eval_count": 532,
+    "total_duration": 3725010600
+  }
+}

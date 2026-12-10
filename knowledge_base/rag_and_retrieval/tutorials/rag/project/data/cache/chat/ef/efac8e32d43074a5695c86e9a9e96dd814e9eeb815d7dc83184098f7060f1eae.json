@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.2 Training**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **3 Dense Passage Retriever (DPR)** > **3.2 Training**\n same mini-batch and one BM25 negative passage. In particular, re-using gold passages from the same batch as negatives can make the computation efficient while achieving great performance. We discuss this approach below. \n\n**In-batch negatives** Assume that we have _B_ questions in a mini-batch and each one is associated with a relevant passage. Let **Q** and **P** be the ( _B \u00d7d_ ) matrix of question and passage embeddings in a batch of size _B_ . **S** = **QP**<sup>_T_</sup> is a ( _B \u00d7 B_ ) matrix of similarity scores, where each row of which corresponds to a question, paired with _B_ passages. In this way, we reuse computation and effectively train on _B_<sup>2</sup> ( _qi_ , _pj_ ) question/passage pairs in each batch. Any ( _qi_ , _pj_ ) pair is a positive example when _i_ = _j_ , and negative otherwise. This creates _B_ training instances in each batch, where there are _B \u2212_ 1 \n\n\n\n<!-- page 4 -->\nnegative passages for each question. \n\nThe trick of in-batch negatives has been used in the full batch setting (Yih et al., 2011) and more recently for mini-batch (Henderson et al., 2017; Gillick et al., 2019). It has been shown to be an effective strategy for learning a dual-encoder model that boosts the number of training examples. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces Dense Passage Retrieval (DPR), a dual-encoder framework that learns dense embeddings for questions and passages to improve open-domain question answering retrieval. This section details the training methodology, specifically explaining how in-batch negatives are utilized to efficiently generate multiple negative examples per question within a mini-batch.",
+  "usage": {
+    "eval_count": 63,
+    "prompt_eval_count": 648,
+    "total_duration": 1823104743
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: Based on the provided context, the following researched/systems focus on evaluating or benchmarking RAG systems with the following specific methodologies:\n\n1.  **Ragas**: Proposes a framework for the **automated assessment** of RAG systems, specifically designed for settings where **reference answers may not be available**. It uses LLMs to estimate proxies for **faithfulness** and the **usefulness of retrieved passages**. It integrates with popular frameworks like Langchain and llama-index.\n2.  **GraphRAG**: Proposes an **adaptive benchmarking** approach for evaluating **global sensemaking** over an entire corpus. Instead of focusing solely on explicit fact retrieval, it uses LLMs to generate **personas** and create **corpus-specific queries** that test the system's ability to synthesize and summarize information across the whole dataset.\n3.  **RAG Survey**: Summarizes existing evaluation benchmarks such as **RGB**, **RECALL**, and **CRUD**, which appraise essential RAG abilities. It also highlights automated tools like **RAGAS**, **ARES**, and **TruLens** that employ LLMs to adjudicate quality scores. It notes that standard metrics (Accuracy, Faithfulness, Answer Relevance) are traditional measures and not yet a standardized approach.\n4.  **Seven Failure Points**: Emphasizes that **testing performance characteristics are only possible at runtime** due to unknown inputs. It mentions **G-Evals** as a promising offline evaluation technique, noting that it is premised on having access to labeled question and answer pairs.\n5.  **RAPTOR**: Details specific modifications to the **AllenNLP evaluation script** for the NarrativeQA dataset. These include adding **smoothing** to BLEU scores to prevent zero scores for rare phrases, modifying **BLEU-4 weighting** to be evenly distributed across n-gram levels, and improving **METEOR calculation** by tokenizing before mapping.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies Ragas and Seven Failure Points as in the reference, but it incorrectly claims that GraphRAG, RAG Survey, and RAPTOR are papers in the corpus that focus on evaluating/benchmarking RAG systems, which contradicts the reference answer that explicitly states Ragas is the primary work and implies the others are not the specific contributions dedicated to this topic in the same way.\"\n}",
+  "usage": {
+    "eval_count": 100,
+    "prompt_eval_count": 664,
+    "total_duration": 1924221814
+  }
+}

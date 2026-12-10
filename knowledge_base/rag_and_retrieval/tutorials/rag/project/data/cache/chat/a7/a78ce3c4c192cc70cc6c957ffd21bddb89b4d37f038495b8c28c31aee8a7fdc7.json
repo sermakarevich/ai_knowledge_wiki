@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the GraphRAG approach and the Dense Passage Retrieval (DPR) approach differ in their initial processing of text chunks as follows:\n\n**GraphRAG**\nGraphRAG splits source documents into text chunks and then uses a Large Language Model (LLM) to extract specific structured information from each chunk. Specifically, the LLM is prompted to identify **entities** and the **relationships** between them, as well as to generate short descriptions for these entities and relationships [graphrag \u00a73.1.1] [graphrag \u00a73.1.2]. This process creates an entity knowledge graph index rather than relying solely on vector embeddings of the raw text [graphrag \u00a7Abstract] [graphrag \u00a72.1].\n\n**Dense Passage Retrieval (DPR)**\nThe provided excerpts describe DPR as a method that relies on **standard approaches** such as chunking corpora and encoding them with BERT-based retrievers to create dense vector representations [raptor \u00a72 Related Work]. In the context of the RAPTOR paper, which compares against DPR, DPR is characterized as a method that retrieves passages based on embedding similarity without the hierarchical or graph-based summarization steps used by GraphRAG [raptor \u00a73 Methods] [raptor \u00a72 Related Work]. The DPR paper itself focuses on training a dense passage retriever to match questions to passages, typically using individual or combined training datasets to optimize retrieval accuracy [dpr \u00a75 Experiments: Passage Retrieval].\n\nIn summary, while both methods involve chunking text, GraphRAG explicitly uses an LLM to extract entities and relationships to build a graph index from the chunks, whereas DPR (as described in the related work sections) relies on encoding chunks into dense vectors for similarity-based retrieval.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG splits source documents into text chunks.\",\n    \"GraphRAG uses a Large Language Model (LLM) to extract structured information from text chunks.\",\n    \"The LLM in GraphRAG is prompted to identify entities.\",\n    \"The LLM in GraphRAG is prompted to identify relationships between entities.\",\n    \"The LLM in GraphRAG generates short descriptions for entities.\",\n    \"The LLM in GraphRAG generates short descriptions for relationships.\",\n    \"GraphRAG creates an entity knowledge graph index.\",\n    \"GraphRAG does not rely solely on vector embeddings of raw text.\",\n    \"DPR relies on standard approaches such as chunking corpora.\",\n    \"DPR encodes chunks with BERT-based retrievers.\",\n    \"DPR creates dense vector representations of chunks.\",\n    \"DPR retrieves passages based on embedding similarity.\",\n    \"DPR does not use hierarchical summarization steps.\",\n    \"DPR does not use graph-based summarization steps.\",\n    \"The DPR paper focuses on training a dense passage retriever.\",\n    \"The DPR retriever matches questions to passages.\",\n    \"DPR uses individual or combined training datasets to optimize retrieval accuracy.\",\n    \"Both GraphRAG and DPR involve chunking text.\",\n    \"GraphRAG uses an LLM to extract entities and relationships to build a graph index.\",\n    \"DPR relies on encoding chunks into dense vectors for similarity-based retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 322,
+    "prompt_eval_count": 401,
+    "total_duration": 3017321383
+  }
+}

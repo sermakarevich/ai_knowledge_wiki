@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the HyDE paper describes the contrastive encoder as performing a **document-document similarity task** [hyde \u00a71 Introduction]. It is part of the backbone of HyDE, where the retrieval task is decomposed into a generative task (performed by an instruction-following language model) and this similarity task (performed by the contrastive encoder) [hyde \u00a71 Introduction]. The excerpts note that HyDE uses **Contriever** (or mContriever) as the contrastive encoder [hyde \u00a71 Introduction] [hyde \u00a7A.1.8 Mr.TyDi].\n\nRegarding the second part of your question, the provided excerpts from the *Dense Passage Retrieval* (DPR) paper do not contain a reference list or a specific citation to a 2020 paper by Gautier Izacard and Edouard Grave. The excerpts only mention that Dense Retrieval has been extensively studied after the emergence of pre-trained Transformer language models, citing Lee et al., 2019; Karpukhin et al., 2020 [hyde \u00a72 Related Works]. Therefore, I cannot answer which specific 2020 paper by Izacard and Grave is cited in the DPR references from the provided documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as performing a document-document similarity task.\",\n    \"The contrastive encoder is part of the backbone of HyDE.\",\n    \"In HyDE, the retrieval task is decomposed into a generative task and a similarity task.\",\n    \"The generative task in HyDE is performed by an instruction-following language model.\",\n    \"The similarity task in HyDE is performed by the contrastive encoder.\",\n    \"HyDE uses Contriever as the contrastive encoder.\",\n    \"HyDE uses mContriever as the contrastive encoder.\",\n    \"The provided excerpts from the Dense Passage Retrieval (DPR) paper do not contain a reference list.\",\n    \"The provided excerpts from the Dense Passage Retrieval (DPR) paper do not contain a specific citation to a 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The excerpts state that Dense Retrieval has been extensively studied after the emergence of pre-trained Transformer language models.\",\n    \"The excerpts cite Lee et al., 2019 regarding the study of Dense Retrieval.\",\n    \"The excerpts cite Karpukhin et al., 2020 regarding the study of Dense Retrieval.\",\n    \"The provided documents do not identify which specific 2020 paper by Izacard and Grave is cited in the DPR references.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 310,
+    "prompt_eval_count": 306,
+    "total_duration": 2889573981
+  }
+}

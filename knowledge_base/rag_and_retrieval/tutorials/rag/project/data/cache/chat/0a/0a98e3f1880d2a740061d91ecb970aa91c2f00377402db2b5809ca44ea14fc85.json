@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.\n\n[1] ## **6 LESSONS AND FUTURE RESEARCH DIRECTIONS**\nThe lessons learned from the three case studies are shown in Table 2. We present our findings for the research question: _What are the key considerations when engineering a RAG system?_ Based on our takeaways we identified multiple potential research areas linked to RAG as follows:\n\n[2] ### **Acknowledgments**\nThe authors would like to thank the reviewers for their thoughtful and constructive feedback on this paper, as well as HuggingFace for their help in open-sourcing code to run RAG models. The authors would also like to thank Kyunghyun Cho and Sewon Min for productive discussions and advice. EP thanks supports from the NSF Graduate Research Fellowship. PL is supported by the FAIR PhD program.\n\n[3] ## VI. TASK AND EVALUATION\nThe rapid advancement and growing adoption of RAG in the field of NLP have propelled the evaluation of RAG models to the forefront of research in the LLMs community. The primary objective of this evaluation is to comprehend and optimize the performance of RAG models across diverse application scenarios.This chapter will mainly introduce the main downstream tasks of RAG, datasets, and how to evaluate RAG systems.\n\n[4] ## VII. DISCUSSION AND FUTURE PROSPECTS\nDespite the considerable progress in RAG technology, several challenges persist that warrant in-depth research.This chapter will mainly introduce the current challenges and future research directions faced by RAG.\n\nClaims:\n- Ragas allows users to avoid human annotations when evaluating RAG architectures.\n- The authors posit that Ragas can contribute to faster evaluation cycles of RAG architectures.\n- Faster evaluation cycles are especially important given the fast adoption of LLMs.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Ragas allows users to avoid human annotations when evaluating RAG architectures.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The authors posit that Ragas can contribute to faster evaluation cycles of RAG architectures.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Faster evaluation cycles are especially important given the fast adoption of LLMs.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 114,
+    "prompt_eval_count": 442,
+    "total_duration": 1375173564
+  }
+}

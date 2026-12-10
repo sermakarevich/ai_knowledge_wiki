@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the retrieval accuracy metrics reported in the 2023-2024 papers within this corpus compare to the top-performing systems on the 2026 Industry RAG Leaderboard?\n\nPassage:\n to be more intelligent than one that clings to limited knowledge and is incapable of seeking external knowledge. Since retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches (Piktus et al., 2021; Komeili et al., 2022) are integrated as a strategic extension of RAG. Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine. The prompt for rewriting is shown in Appendix A. In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links \n\nfor every query. 3 Considering that knowledge from large-scale web searches could introduce biases or unreliable information, authoritative and regulated web pages like Wikipedia are preferred, which can significantly help mitigate these issues. Moreover, we utilize the URL links to navigate web pages, transcribe their content, and employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge. \n\n## **5 Experiments** \n\nWe conducted experiments to extensively demonstrate CRAG\u2019s adaptability to RAG-based approaches and its generalizability across both shortand long-form generation tasks. \n\n### **5.1 Tasks, Datasets and Metrics** \n\nCRAG was evaluated on four datasets, including **PopQA** (Mallen et al., 2023) ( _short_ -form generation), **Biography** (Min et al., 2023) ( _long_ -form generation), **PubHealth** (Zhang et al., 2023a) ( _trueor-false_ question), and **Arc-Challenge** (Bhakthavatsalam et al., 2021) ( _multiple-choice_ question). Following previous work, accuracy was adopted as the evaluation metric for PopQA, PubHealth, and Arc-Challenge. FactScore (Min et al., 2023) was adopted as the evaluation metric for Biography. Readers can refer to Appendix B.1 for more details. The same metrics are used because our proposed method is comparable to previous studies, since we used the same retrieval results as previous work. The difference lies in that our motivation is to improve the retrieval quality by correcting the retrieval results that the system judges to be of low quality. This can be analogous to RAG\u2019s augmentation to standalone parameterized language models and we further augment RAG with corrective strategies. \n\n### **5.2 Baselines** \n\nWe primarily compared CRAG with both approaches with and without retrieval, where the latter can be further split into standard RAG and latest advanced RAG, including: \n\n**Baselines without retrieval.** We evaluated some public LLMs, LLaMA2-7B,13B (Touvron et al., 2023b), instruction-tuned models, Alpaca-7B,13B (Dubois et al., 2023), and CoVE65 _B_ (Dhuliawala et al., 2024) which introduces iterative engineering \n\n3In this study, Google Search API is utilized for searching. \n\n\n\n<!-- page 7 -->\n|Method|PopQA<br>(Accuracy)|Bio<br>Pub<br>(FactScore)<br>(Accuracy)|ARC<br>(Accuracy)|\n|---|---|---|---|\n||_LMs trained_|_with propriety data_||\n|LLaMA2-c13_B_|20.0|55.9<br>49.4|38.4|\n|Ret-LLaMA2-c13_B_|51.8|79.9<br>52.1|37.9|\n|ChatGPT|29.3|71.8<br>70.1|**75.3**|\n|Ret-ChatGPT|50.8|-<br>54.7|**75.\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 974,
+    "total_duration": 845965957
+  }
+}

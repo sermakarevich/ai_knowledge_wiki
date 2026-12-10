@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the CRAG paper does not describe a method for generating web search queries from the input question using a technique analogous to \"Reverse HyDE.\" Instead, CRAG utilizes the **Google Search API** to search for relevant URLs, with the top-k set to 5, and preferentially adds pages from Wikipedia [crag \u00a7B.3 Implementation Details]. The text does not specify that CRAG generates hypothetical questions or text from the input question to perform this search.\n\nIn contrast, the RAG survey describes **Reverse HyDE** as a method where an LLM is used to **generate questions** that can be answered by a document, and then the similarity between the original question and these hypothetical questions is calculated during retrieval to reduce the semantic gap [rag_survey \u00a7B. Indexing Optimization].\n\nTherefore, the provided documents do not contain information indicating that CRAG generates text (such as hypothetical questions) from the input question for web search queries in the manner described by Reverse HyDE; CRAG is described as using a standard search API.\n\nI cannot answer this from the provided documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The CRAG paper does not describe a method for generating web search queries from the input question using a technique analogous to Reverse HyDE.\",\n    \"CRAG utilizes the Google Search API to search for relevant URLs.\",\n    \"CRAG sets the top-k parameter to 5.\",\n    \"CRAG preferentially adds pages from Wikipedia.\",\n    \"The provided text does not specify that CRAG generates hypothetical questions or text from the input question to perform its search.\",\n    \"The RAG survey describes Reverse HyDE as a method where an LLM is used to generate questions.\",\n    \"In Reverse HyDE, the generated questions are those that can be answered by a document.\",\n    \"Reverse HyDE calculates the similarity between the original question and these hypothetical questions during retrieval.\",\n    \"Reverse HyDE aims to reduce the semantic gap.\",\n    \"The provided documents do not contain information indicating that CRAG generates text from the input question for web search queries in the manner described by Reverse HyDE.\",\n    \"CRAG is described as using a standard search API.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 236,
+    "prompt_eval_count": 264,
+    "total_duration": 36407962341
+  }
+}

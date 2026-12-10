@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers and methods specifically address the challenges of multi-hop or multi-document reasoning, long contexts, and recursive retrieval structures:\n\n*   **Recursive Retrieval and Multi-Hop Techniques:** The survey [rag_survey \u00a7B] discusses **Recursive Retrieval** as a method to improve depth and relevance by iteratively refining queries. It specifically mentions **IRCoT** [61], which uses chain-of-thought to guide retrieval, and **ToC** [57], which creates a clarification tree to optimize ambiguous queries. The text also contrasts recursive retrieval with **multi-hop retrieval**, noting that the latter is designed to delve deeper into graph-structured data sources to extract interconnected information [rag_survey \u00a7B].\n*   **Multi-Document Question Answering (QA) and Long Contexts:** The paper [lost_in_the_middle \u00a7B] addresses the challenge of reasoning over entire input contexts in multi-document QA settings, noting that models struggle to reason over their full context even when distractors are present. Additionally, [lost_in_the_middle \u00a7G] provides full results for multi-document QA tasks with varying numbers of documents, analyzing performance based on the position of the answer document within the context.\n*   **Specific Multi-Hop Benchmarks and Methods:** The reference list in [graphrag] cites **MultiHop-RAG** (Tang and Yang, 2024), which benchmarks retrieval-augmented generation for multi-hop queries, and **HotpotQA** (Yang et al., 2018), a dataset for diverse, explainable multi-hop question answering. It also references **IRCoT** (Trivedi et al., 2022) for interleaving retrieval with chain-of-thought reasoning for knowledge-intensive multi-step questions.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies 'Lost in the Middle' but fails to explicitly name 'RAPTOR' or 'From Local to Global' as the specific papers addressing recursive retrieval and global summarization, instead citing a survey and benchmarks.\"\n}",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 619,
+    "total_duration": 1292702500
+  }
+}

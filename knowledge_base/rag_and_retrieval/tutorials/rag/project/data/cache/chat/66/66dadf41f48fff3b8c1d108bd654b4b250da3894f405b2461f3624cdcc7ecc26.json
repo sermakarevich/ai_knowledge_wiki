@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [unknown] Sub question: What was the reported F1 score for the 'Temporal-Contextual Retrieval' model on the 2027 Open-Domain QA benchmark in the paper 'Advancing RAG with Temporal Awareness'?\nResponse: The provided information does not contain any reference to a 'Temporal-Contextual Retrieval' model, a '2027 Open-Domain QA benchmark,' or a paper titled 'Advancing RAG with Temporal Awareness.' The available materials discuss the Corrective Retrieval Augmented Generation (CRAG) framework, its evaluation on datasets such as PopQA, Biography, PubHealth, and Arc-Challenge, and its computational overhead analysis. No F1 score for the model or benchmark you described is reported in the available information.\n\n[1] [crag] ### **5.5 Accuracy of the Retrieval Evaluator** \n\nThe quality of the retrieval evaluator significantly determined the performance of the entire system. Given the document retrieval results, we assessed whether the retrieval evaluator can accurately determine the overall quality of these results. The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4. The prompts of _ChatGPT_ , _ChatGPT-CoT_ , and _ChatGPT-few-shot_ used in our experiments can be referred to in Appendix A. Results reveal that the lightweight T5-based retrieval evaluator significantly outperformed the competitive ChatGPT in all settings.\n\n[2] [crag] ### **B.1 Tasks, Datasets and Metrics** \n\nCRAG was evaluated on four datasets, which are in public domain and licensed for research purposes, including: \n\n**PopQA** (Mallen et al., 2023) is a _short_ -form generation task. Generally, only one entity of factual knowledge is expected to be answered for each single question. In our experiments, we exactly followed the setting in Self-RAG (Asai et al., 2024) which evaluated methods on a long-tail subset consisting of 1,399 rare entity queries whose monthly Wikipedia page views are less than 100. Accuracy was adopted as the evaluation metric. **Biography** (Min et al., 2023) is a _long_ -form generation task that is tasked to generate a detailed biography about a certain entity. Following previous work, FactScore (Min et al., 2023) was adopted to evaluate the generated biographies. \n\n**PubHealth** (Zhang et al., 2023a) is a task in health care domain consisting of true-or-false questions. Claims are represented about health with factual information, and the model is tasked to verify the authenticity and give the judgment. Accuracy was adopted as the evaluation metric. \n\n**Arc-Challenge** (Bhakthavatsalam et al., 2021) is a multiple-choice question task about some daily commonsense science phenomena. Given a scientific event that occurs in daily life, the model is required to select the correct description among 3 or 4 optional choices. Accuracy was adopted as the evaluation metric as well.\n\n[3] [crag] ### **5.8 Computational Overhead Analysis** \n\nTo illustrate that our self-correction mechanism serves as a lightweight, plug-and-play solution for various RAG-based frameworks, we measured the computational overhead. FLOPs prediction formulas in Narayanan et al. (2021) were employed, with the results presented in Table 6 which shows the predicted FLOPs per token on GPUs. Due to the adaptive nature of Self-RAG, which varies its generation strategies based on input, the computational overhead cannot be precisely determined. Therefore, we present an estimated range instead. Additionally, we conducted the experiments on PopQA to assess the average execution time per instance in practice, as detailed in Table 6. The findings indicate that the self-correction mechanism incurs only modest computational overhead \n\nwhile significantly enhancing performance, thereby validating its lightweight nature.\n\nClaims:\n- Information about a 'Temporal-Contextual Retrieval' model is not available in the referenced materials.\n- Information about a '2027 Open-Domain QA benchmark' is not available in the referenced materials.\n- Information about a paper titled 'Advancing RAG with Temporal Awareness' is not available in the referenced materials.\n- The available information pertains to the Corrective Retrieval Augmented Generation (CRAG) framework.\n- The available information includes the evaluation of the CRAG framework on the PopQA dataset.\n- The available information includes the evaluation of the CRAG framework on the Biography dataset.\n- The available information includes the evaluation of the CRAG framework on the PubHealth dataset.\n- The available information includes the evaluation of the CRAG framework on the Arc-Challenge dataset.\n- The available information includes a computational overhead analysis of the CRAG framework.\n- No F1 score for the described model is reported in the available information.\n- No F1 score for the described benchmark is reported in the available information.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Information about a 'Temporal-Contextual Retrieval' model is not available in the referenced materials.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Information about a '2027 Open-Domain QA benchmark' is not available in the referenced materials.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Information about a paper titled 'Advancing RAG with Temporal Awareness' is not available in the referenced materials.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available information pertains to the Corrective Retrieval Augmented Generation (CRAG) framework.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available information includes the evaluation of the CRAG framework on the PopQA dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available information includes the evaluation of the CRAG framework on the Biography dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available information includes the evaluation of the CRAG framework on the PubHealth dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available information includes the evaluation of the CRAG framework on the Arc-Challenge dataset.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The available information includes a computational overhead analysis of the CRAG framework.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No F1 score for the described model is reported in the available information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"No F1 score for the described benchmark is reported in the available information.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 408,
+    "prompt_eval_count": 1109,
+    "total_duration": 3513935725
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.2 Baselines**]\n** We evaluated the standard RAG (Lewis et al., 2020) where an LM generates output given the query prepended with the top retrieved documents using the same retriever as in our system. Here we adopted several public instruction-tuned LLMs, including LLaMA27B, 13B (Touvron et al., 2023b), Alpaca-7B,13B (Dubois et al., 2023), as well as LLaMA2-7B instruction-tuned in Self-RAG (Asai et al., 2024). \n\n**Advanced RAG.** (1) SAIL (Luo et al., 2023) that instruction-tuned an LM on the Alpaca instructiontuning data with top\n\n[hyde \u00a7**Precise Zero-Shot Dense Retrieval without Relevance Labels** > **4 Experiments** > **4.3 Low Resource Retrieval**]\n the two are fine-tuned on MS-MARCO and ANCE also involves some sophisticated hard negative techniques. Contriever<sup>FT</sup> shows performance advantages on FiQA and DBPedia. These involve retrieval of financial posts or entities respectively. We believe the performance difference can be attributed to the \n\n\n\n<!-- page 6 -->\n||Swahili|Korean|Japanese|Bengali|\n|---|---|---|---|---|\n|_w/o relevance ju_|_dgement_||||\n|BM25|38.9|28.5|21.2|**41.8**|\n|mContriever|38.3|22.3|19.5|35.3|\n|HyDE|**41.7**|\n\n[hyde \u00a7**Precise Zero-Shot Dense Retrieval without Relevance Labels** > **4 Experiments** > **4.2 Web Search**]\n on MS-MARCO and there, all the fine-tuned models are richly _supervised_ . On TREC DL19, HyDE shows comparable map and ndcg@10 to Contriever<sup>FT</sup> and best recall@1k. On DL20, HyDE gets around 10% lower map and ndcg@10 than Contriever<sup>FT</sup> and similar recall@1k. The ANCE model shows better ndcg@10 numbers than HyDE but lower recall, suggesting it may be biased to a subset of queries and/or relevant documents. \n\n### **4.3 Low Resource Retrieval** \n\nIn Table 2, we show retrieval results on lowresource tasks from BEIR. Similar to web search, Hy\n\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **4 CRAG** > **4.3 Action Trigger**]\n. Since the retrieval evaluator is not confident in its judgment, both types of processed knowledge in Correct and Incorrect are combined to complement each other. Implementing such a moderating and soft strategy can significantly contribute to strengthening the robustness and resilience of the system, fostering a more adaptable framework for optimal performance. \n\n**Discussion** Preliminary experiments of employing only the Correct and Incorrect actions show that the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator. The reason might be the distinct knowledge switch for all input cases, regardless of the level of confidence in their judgment. The design of the Ambiguous action \n\n\n\n<!-- page 6 -->\nsignificantly helps to mitigate the dependence on the accuracy of the retrieval evaluator. \n\n### **4.4 Knowledge Refinement** \n\nGiven a retrieved relevant document\n\n[crag \u00a7**Corrective Retrieval Augmented Generation** > **4 CRAG** > **4.4 Knowledge Refinement**]\n of information, and the filtering is based on the segments. Then, the retrieval evaluator finetuned in Section 4.2 is employed to calculate the relevance score of each knowledge strip. Based on these scores, irrelevant knowledge strips are filtered out, while relevant ones are recomposed via concatenation in order, namely internal knowledge. \n\n### **4.5 Web Search** \n\nIt would be more intelligent if a system itself could determine that its existing knowledge corpus could not solve the problem well and turn to additional external knowledge for help. On the contrary, even if a system knows that the existing knowledge cannot solve the problem, but still sticks to the limited knowledge corpus, it will only give a fabricated fact in the end, which is called hallucination.. Therefore, it is extremely important to seek complementary\n\nQuestion: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1094,
+    "total_duration": 1000618045
+  }
+}

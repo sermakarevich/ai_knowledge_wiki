@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe available material does not contain information comparing CRAG's computational overhead to the retrieval strategies discussed in RAPTOR.\n\nRegarding the specific limitation CRAG acknowledges about its external evaluator: the paper explicitly states that **fine-tuning an external retrieval evaluator is inevitable** within the current CRAG framework. The authors identify eliminating this external evaluator and equipping LLMs with better intrinsic retrieval evaluation capabilities as their future work. In other words, CRAG's self-correction mechanism currently depends on a separately trained evaluator to discriminate among its three retrieval actions (Correct, Incorrect, and Ambiguous), and removing that dependency remains an open challenge.\n\nTo partially mitigate the sensitivity to the evaluator's accuracy, CRAG introduces an **Ambiguous** action. This is triggered when the retrieval quality is hard to distinguish and the evaluator gives an intermediate score\u2014essentially when the evaluator is not confident in its judgment. In this case, both types of processed knowledge (from the Correct and Incorrect pathways) are combined to complement each other. This moderating strategy reduces the system's dependence on the evaluator making a perfectly binary call, strengthening robustness and resilience.\n\nAdditionally, CRAG's self-correction mechanism is notably flexible with respect to the underlying LLM generator. CRAG maintained competitive performance when the base model was switched from SelfRAG-LLaMA2-7b to LLaMA2-hf-7b (scoring 54.9 versus 59.8), whereas SelfRAG's performance dropped significantly under the same swap, even falling below standard RAG on several benchmarks. The key distinction is that SelfRAG requires instruction-tuning with human- or LLM-annotated data to learn the output of special critic tokens, while CRAG imposes no such requirement, allowing it to be paired with more advanced LLMs as they become available without additional fine-tuning.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The available material does not contain information comparing CRAG's computational overhead to the retrieval strategies discussed in RAPTOR.\",\n    \"The CRAG paper states that fine-tuning an external retrieval evaluator is inevitable within the current CRAG framework.\",\n    \"CRAG authors identify eliminating the external evaluator as future work.\",\n    \"CRAG authors identify equipping LLMs with better intrinsic retrieval evaluation capabilities as future work.\",\n    \"CRAG's self-correction mechanism currently depends on a separately trained evaluator.\",\n    \"The external evaluator discriminates among three retrieval actions: Correct, Incorrect, and Ambiguous.\",\n    \"Removing the dependency on the external evaluator remains an open challenge for CRAG.\",\n    \"CRAG introduces an Ambiguous action to mitigate sensitivity to the evaluator's accuracy.\",\n    \"The Ambiguous action is triggered when the retrieval quality is hard to distinguish.\",\n    \"The Ambiguous action is triggered when the evaluator gives an intermediate score.\",\n    \"The Ambiguous action is triggered when the evaluator is not confident in its judgment.\",\n    \"When the Ambiguous action is triggered, knowledge from the Correct and Incorrect pathways is combined.\",\n    \"Combining knowledge from the Correct and Incorrect pathways allows them to complement each other.\",\n    \"The Ambiguous action strategy reduces the system's dependence on the evaluator making a perfectly binary call.\",\n    \"The Ambiguous action strategy strengthens the system's robustness and resilience.\",\n    \"CRAG's self-correction mechanism is flexible with respect to the underlying LLM generator.\",\n    \"CRAG maintained competitive performance when the base model was switched from SelfRAG-LLaMA2-7b to LLaMA2-hf-7b.\",\n    \"CRAG scored 54.9 when using the SelfRAG-LLaMA2-7b base model.\",\n    \"CRAG scored 59.8 when using the LLaMA2-hf-7b base model.\",\n    \"SelfRAG's performance dropped significantly when the base model was switched from SelfRAG-LLaMA2-7b to LLaMA2-hf-7b.\",\n    \"SelfRAG's performance fell below standard RAG on several benchmarks after the model swap.\",\n    \"SelfRAG requires instruction-tuning with human- or LLM-annotated data.\",\n    \"SelfRAG uses instruction-tuning to learn the output of special critic tokens.\",\n    \"CRAG does not require instruction-tuning with human- or LLM-annotated data.\",\n    \"CRAG can be paired with more advanced LLMs without additional fine-tuning.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 563,
+    "prompt_eval_count": 417,
+    "total_duration": 10608736675
+  }
+}

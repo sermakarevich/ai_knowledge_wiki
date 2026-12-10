@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Several papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n## Hierarchical Tree Approaches\n\n**RAPTOR (2401.18059)** is the most direct proposal of a tree-organized alternative. It introduces a recursive abstractive processing pipeline that builds a tree of document summaries, then performs retrieval by searching across all nodes simultaneously (the \"collapsed tree\" approach). This allows the system to retrieve information at the correct level of granularity for a given question, rather than being locked into a fixed ratio of high-level thematic content versus granular details. The paper notes that this collapsed tree approach consistently outperforms strict tree traversal, though it requires cosine similarity search across all nodes (mitigated by fast k-NN libraries like FAISS).\n\n**The RAG Survey (2312.10997)** describes a **hierarchical index structure** where files are arranged in parent-child relationships, chunks are linked to nodes, and data summaries are stored at each level to aid swift traversal and help the system determine which chunks to extract. This is presented as a way to mitigate the \"illusion\" caused by block extraction issues.\n\n## Knowledge Graph\u2013Based Retrieval\n\nThe same survey (2312.10997) highlights several KG-based alternatives:\n\n- **KGP [91]** builds a multi-document index using a knowledge graph whose nodes represent paragraphs, pages, or tables, and whose edges encode semantic/lexical similarity or structural relationships, addressing retrieval and reasoning in multi-document settings.\n- **G-Retriever [84]** integrates Graph Neural Networks with LLMs and RAG, using soft prompting and the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval, enhancing graph comprehension and question-answering.\n- **KnowledGPT [15]** generates knowledge-base search queries and stores knowledge in a personalized base to enrich the RAG model.\n\n## Iterative / Self-Reflective Loops\n\nThe survey (2312.10997) also covers iterative, self-enhancing retrieval strategies:\n\n- **Selfmem [17]** iteratively creates an unbounded memory pool with a retrieval-enhanced generator, using a memory selector to choose outputs that serve as \"dual problems\" to the original question, thereby self-enhancing the generative model across iterations.\n- **GenRead [13]** replaces the external retriever entirely with an LLM generator, finding that LLM-generated contexts often contain more accurate answers due to alignment with causal language modeling objectives.\n- **SKR [58]** classifies incoming questions as known or unknown and applies retrieval enhancement selectively, reducing unnecessary retrieval steps.\n\n## Chunking and Granularity Considerations\n\n**2401.05856** (Seven Failure Points) does not itself propose a structural alternative but flags chunking quality as a critical failure point, distinguishing between heuristic-based and semantic chunking, and calls for systematic evaluation of how chunking choices affect embedding quality and downstream similarity matching. The survey (2312.10997) complements this by noting that retrieval granularity ranges from token to document level, and that **DenseX [30]** proposes using *propositions*\u2014atomic, self-contained factual expressions\u2014as the retrieval unit to improve precision.\n\nIn summary, the corpus presents a spectrum of alternatives: tree-organized retrieval (RAPTOR), knowledge-graph-indexed retrieval (KGP, G-Retriever), and iterative self-reflective loops (Selfmem, GenRead, SKR), all of which move beyond a single flat top-k chunk search.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention Self-RAG and From Local to Global, which are explicitly required by the reference answer, instead citing other papers not in the reference.\"\n}",
+  "usage": {
+    "eval_count": 57,
+    "prompt_eval_count": 1005,
+    "total_duration": 1513196977
+  }
+}

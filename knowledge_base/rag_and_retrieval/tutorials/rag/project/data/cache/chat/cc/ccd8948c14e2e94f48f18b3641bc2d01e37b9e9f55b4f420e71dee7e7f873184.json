@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided context does not contain two separately labeled passages (\"Passage A\" and \"Passage B\"). However, it does describe two distinct approaches to evaluation metrics that can be contrasted:\n\n**The Ragas approach (proposed metrics):**\n- Uses automated, formula-based metrics to estimate quality dimensions such as faithfulness, answer relevance, or context relevance.\n- In the evaluation setup, each instance requires comparing two answers or two context fragments, and the metric determines which one has the highest estimated score.\n- Agreement with human annotators is measured by counting how often the model's preferred answer/context (the one with the highest estimated score) coincides with the human annotators' preference, reported as accuracy.\n\n**The baseline approaches (GPT Score and GPT Ranking):**\n- **GPT Score:** Asks ChatGPT to assign a numerical score between 0 and 10 for a given quality dimension, using a prompt that defines the metric (e.g., faithfulness as \"information consistency of the answer against the given context\"). Ties (where both candidates receive the same score) are broken randomly.\n- **GPT Ranking:** Asks ChatGPT to directly select the preferred answer or context, again using a prompt that includes a definition of the quality metric (e.g., answer relevancy as \"the degree to which a response directly addresses and is appropriate for a given question\").\n\n**Key differences:**\n1. **Mechanism:** Ragas relies on automated, deterministic scoring formulas, while the baselines rely on an LLM (ChatGPT) to either produce a numeric score or make a direct preference choice.\n2. **Tie handling:** The GPT Score baseline explicitly breaks ties randomly, whereas the Ragas metrics produce distinct numerical estimates that naturally differentiate candidates.\n3. **Prompting dependency:** The baselines depend on carefully crafted prompts that define the quality dimension and instruct the LLM on how to score or rank, while the Ragas metrics are computed algorithmically without such prompt-based instructions.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context does not contain two separately labeled passages named Passage A and Passage B.\",\n    \"The context describes two distinct approaches to evaluation metrics.\",\n    \"The Ragas approach uses automated, formula-based metrics.\",\n    \"The Ragas approach estimates quality dimensions such as faithfulness.\",\n    \"The Ragas approach estimates quality dimensions such as answer relevance.\",\n    \"The Ragas approach estimates quality dimensions such as context relevance.\",\n    \"In the Ragas evaluation setup, each instance requires comparing two answers or two context fragments.\",\n    \"The Ragas metric determines which candidate has the highest estimated score.\",\n    \"Agreement with human annotators in the Ragas approach is measured by counting how often the model's preferred candidate coincides with the human annotators' preference.\",\n    \"The agreement metric in the Ragas approach is reported as accuracy.\",\n    \"The baseline approaches include GPT Score and GPT Ranking.\",\n    \"The GPT Score baseline asks ChatGPT to assign a numerical score between 0 and 10.\",\n    \"The GPT Score baseline uses a prompt that defines the metric.\",\n    \"The GPT Score baseline defines faithfulness as the information consistency of the answer against the given context.\",\n    \"The GPT Score baseline breaks ties randomly when both candidates receive the same score.\",\n    \"The GPT Ranking baseline asks ChatGPT to directly select the preferred answer or context.\",\n    \"The GPT Ranking baseline uses a prompt that includes a definition of the quality metric.\",\n    \"The GPT Ranking baseline defines answer relevancy as the degree to which a response directly addresses and is appropriate for a given question.\",\n    \"Ragas relies on automated, deterministic scoring formulas.\",\n    \"The baseline approaches rely on an LLM (ChatGPT) to produce a numeric score or make a direct preference choice.\",\n    \"The GPT Score baseline explicitly breaks ties randomly.\",\n    \"Ragas metrics produce distinct numerical estimates that naturally differentiate candidates.\",\n    \"The baseline approaches depend on carefully crafted prompts that define the quality dimension.\",\n    \"The baseline approaches use prompts to instruct the LLM on how to score or rank.\",\n    \"Ragas metrics are computed algorithmically without prompt-based instructions.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 482,
+    "prompt_eval_count": 454,
+    "total_duration": 9614790546
+  }
+}

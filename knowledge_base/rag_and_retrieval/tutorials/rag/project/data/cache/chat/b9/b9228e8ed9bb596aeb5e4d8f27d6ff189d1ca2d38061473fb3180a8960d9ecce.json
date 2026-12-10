@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address multi-hop/multi-document reasoning, long-context handling, global summarization, or recursive retrieval structures:\n\n## Multi-Hop / Multi-Document Reasoning\n\n- **HotpotQA** (Yang et al., 2018): \"A dataset for diverse, explainable multi-hop question answering.\" Cited in both [rag_survey \u00a7REFERENCES] (ref. [118]) and [graphrag \u00a7References].\n- **MuSiQue** (Trivedi et al., 2022): \"Multihop questions via single-hop question composition.\" [rag_survey \u00a7REFERENCES] (ref. [120]).\n- **2WikiMultiHopQA** (Ho et al., 2020): \"Constructing a multi-hop qa dataset for comprehensive evaluation of reasoning steps.\" [rag_survey \u00a7REFERENCES] (ref. [119]).\n- **Knowledge graph prompting for multi-document question answering** (Wang et al., 2023b). [graphrag \u00a7References].\n\n## Long-Context / Long-Form Handling\n\n- **ELI5** (Fan et al., 2019): \"Long form question answering.\" [rag_survey \u00a7REFERENCES] (ref. [121]).\n- **NarrativeQA** (Ko\u010disk\u00fd et al., 2018): \"The narrativeqa reading comprehension challenge.\" [rag_survey \u00a7REFERENCES] (ref. [122]).\n- **Gist Memory** (Lee et al., 2024): \"A human-inspired reading agent with gist memory of very long contexts.\" [rag_survey \u00a7REFERENCES] (ref. [123]).\n- **ASQA** (Stelmakh et al., 2022): \"Factoid questions meet long-form answers.\" [rag_survey \u00a7REFERENCES] (ref. [124]).\n\n## Global / Query-Focused Summarization\n\n- **GraphRAG** (the paper itself): Addresses \"query-focused summarization\" and \"global sensemaking,\" producing a \"global answer\" via \"a final round of query-focused summarization over all community summaries.\" [graphrag \u00a72.4 RAG evaluation criteria].\n- **Text summarization with latent queries** (Xu & Lapata, 2021). [graphrag \u00a7References].\n- **Recent advances in document summarization** (Yao et al., 2017). [graphrag \u00a7References].\n- **QMSum** (Zhong et al., 2021): \"A new benchmark for query-based multi-domain meeting summarization.\" [rag_survey \u00a7REFERENCES] (ref. [125]).\n\n## Recursive / Tree-Organized Retrieval Structures\n\n- **RAPTOR** (the paper itself): \"Recursive Abstractive Processing for Tree-Organized Retrieval,\" which builds hierarchical tree structures over documents for retrieval. [raptor \u00a7REFERENCES] (title and Appendix A on scalability of the tree-building process).\n- **Recursively Summarizing Books with Human Feedback** (Wu et al., 2021). [raptor \u00a7References].\n- **Generate rather than retrieve** (Yu et al., 2022): \"Large Language Models are strong context generators.\" [raptor \u00a7References].\n\nThese papers collectively span the spectrum from multi-hop QA benchmarks, through long-context reading comprehension, to hierarchical/recursive retrieval and global summarization approaches.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"HotpotQA is a dataset for diverse, explainable multi-hop question answering.\",\n    \"HotpotQA was published by Yang et al. in 2018.\",\n    \"HotpotQA is cited in the references of rag_survey as reference [118].\",\n    \"HotpotQA is cited in the references of graphrag.\",\n    \"MuSiQue involves multihop questions via single-hop question composition.\",\n    \"MuSiQue was published by Trivedi et al. in 2022.\",\n    \"MuSiQue is cited in the references of rag_survey as reference [120].\",\n    \"2WikiMultiHopQA is a multi-hop QA dataset for comprehensive evaluation of reasoning steps.\",\n    \"2WikiMultiHopQA was published by Ho et al. in 2020.\",\n    \"2WikiMultiHopQA is cited in the references of rag_survey as reference [119].\",\n    \"The paper 'Knowledge graph prompting for multi-document question answering' was published by Wang et al. in 2023b.\",\n    \"The paper 'Knowledge graph prompting for multi-document question answering' is cited in the references of graphrag.\",\n    \"ELI5 is a dataset for long form question answering.\",\n    \"ELI5 was published by Fan et al. in 2019.\",\n    \"ELI5 is cited in the references of rag_survey as reference [121].\",\n    \"NarrativeQA is a reading comprehension challenge.\",\n    \"NarrativeQA was published by Ko\u010disk\u00fd et al. in 2018.\",\n    \"NarrativeQA is cited in the references of rag_survey as reference [122].\",\n    \"Gist Memory is a human-inspired reading agent with gist memory of very long contexts.\",\n    \"Gist Memory was published by Lee et al. in 2024.\",\n    \"Gist Memory is cited in the references of rag_survey as reference [123].\",\n    \"ASQA involves factoid questions meeting long-form answers.\",\n    \"ASQA was published by Stelmakh et al. in 2022.\",\n    \"ASQA is cited in the references of rag_survey as reference [124].\",\n    \"GraphRAG addresses query-focused summarization.\",\n    \"GraphRAG addresses global sensemaking.\",\n    \"GraphRAG produces a global answer via a final round of query-focused summarization over all community summaries.\",\n    \"The paper 'Text summarization with latent queries' was published by Xu & Lapata in 2021.\",\n    \"The paper 'Text summarization with latent queries' is cited in the references of graphrag.\",\n    \"The paper 'Recent advances in document summarization' was published by Yao et al. in 2017.\",\n    \"The paper 'Recent advances in document summarization' is cited in the references of graphrag.\",\n    \"QMSum is a benchmark for query-based multi-domain meeting summarization.\",\n    \"QMSum was published by Zhong et al. in 2021.\",\n    \"QMSum is cited in the references of rag_survey as reference [125].\",\n    \"RAPTOR stands for Recursive Abstractive Processing for Tree-Organized Retrieval.\",\n    \"RAPTOR builds hierarchical tree structures over documents for retrieval.\",\n    \"The paper 'Recursively Summarizing Books with Human Feedback' was published by Wu et al. in 2021.\",\n    \"The paper 'Recursively Summarizing Books with Human Feedback' is cited in the references of raptor.\",\n    \"The paper 'Generate rather than retrieve' was published by Yu et al. in 2022.\",\n    \"The paper 'Generate rather than retrieve' states that Large Language Models are strong context generators.\",\n    \"The paper 'Generate rather than retrieve' is cited in the references of raptor.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 864,
+    "prompt_eval_count": 770,
+    "total_duration": 6660976290
+  }
+}

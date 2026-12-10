@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.3 Results**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.3 Results**\nability across diverse scenarios. \n\n_Third, the proposed method exhibited greater flexibility in replacing the underlying LLM generator._ It can be seen that CRAG still showed competitive performance when the underlying LLMs was changed from _SelfRAG-LLaMA2-7b_ to _LLaMA2-hf-7b_ , while the performance of SelfRAG dropped significantly, even underperforming the standard RAG on several benchmarks. The reason for these results is that Self-RAG needs to be instruction-tuned using human or LLM annotated data to learn to output special critic tokens as needed, while this ability is not learned in common LLMs. CRAG does not have any requirements for this ability. As you can imagine, when more advanced LLMs are available in the future, they can be coupled with CRAG easily, while additional instruction tuning is still necessary for Self-RAG. \n\n||LLaMA2-hf-7b SelfRAG-LLaMA2-7b|\n|---|---|\n|CRAG|54.9<br>59.8|\n|w/o. Correct|53.2<br>58.3|\n|w/o. Incorrect|54.4<br>59.5|\n|w/o. Ambiguous|54.0<br>59.0|\n|Self-CRAG|49.0<br>61.8|\n|w/o. Correct|43.6<br>59.6|\n|w/o. Incorrect|47.7<br>60.8|\n|w/o. Ambiguous|48.1<br>61.5|\n\n\n\nTable 2: Ablation study for removing each single action on the PopQA dataset in terms of accuracy. \n\n|L<br>CRAG|LaMA2-hf-7b SelfRAG-LLaMA2-7b<br>54.9<br>59.8|\n|---|---|\n|w/o. refinement|49.8<br>54.2|\n|w/o. rewriting|51.7<br>56.2|\n|w/o. selection|50.9<br>58.6|\n|Self-CRAG|49.0<br>61.8|\n|w/o. refinement|35.9<br>52.2|\n|w/o. rewriting|37.2<br>58.4|\n|w/o. selection|24.9<br>57.9|\n\n\n\nTable 3: Abl\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents ablation study results demonstrating that CRAG maintains competitive performance when paired with different underlying LLMs, unlike Self-RAG which requires specific instruction tuning for critic tokens. The accompanying tables quantify the impact of removing individual corrective actions and refinement steps on the PopQA dataset, highlighting the contribution of each component to the overall robustness of the generation process.",
+  "usage": {
+    "eval_count": 73,
+    "prompt_eval_count": 937,
+    "total_duration": 1720705570
+  }
+}

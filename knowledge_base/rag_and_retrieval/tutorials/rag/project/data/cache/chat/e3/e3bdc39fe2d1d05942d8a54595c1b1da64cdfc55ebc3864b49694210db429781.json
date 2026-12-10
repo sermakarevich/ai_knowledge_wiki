@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Difference in Primary Focus\n\n**Answer Relevance (Ragas)** is defined as \"the degree to which a response directly addresses and is appropriate for a given question,\" and it \"penalizes the present of redundant information or incomplete answers given a question\" [ragas \u00a75 Experiments]. More broadly, it \"refers to the idea that the generated answer should address the actual question that was provided\" [ragas \u00a73 Evaluation Strategies]. Its focus is on the *completeness and appropriateness* of the answer relative to the question, penalizing both redundancy and incompleteness.\n\n**Directness (GraphRAG)** is used as a \"validity test\" criterion [graphrag \u00a75.1 Experiment 1]. The GraphRAG paper distinguishes its own evaluation criteria from the RAGAS criteria, noting that \"context relevance,\" \"faithfulness,\" and \"answer relevance\" are \"generic to vector RAG systems and not relevant to global sensemaking\" [graphrag \u00a72.4 RAG evaluation criteria]. Directness, by contrast, appears to focus specifically on whether the response is a *direct* answer (as opposed to a summary or indirect treatment), which is particularly relevant when comparing vector RAG (which retrieves and answers from specific passages) against global summarization approaches (which synthesize across many sources).\n\nIn short, Answer Relevance emphasizes that the answer *addresses the question* without redundancy or gaps, while Directness emphasizes that the response is a *straightforward, direct answer* rather than a broader summary or indirect treatment.\n\n## GraphRAG Finding on Vector RAG and Directness\n\nThe GraphRAG study found that \"vector RAG produces the most direct responses across all comparisons\" [graphrag \u00a75.1 Experiment 1]. This result is presented as a validity test, confirming that vector RAG's architecture (retrieving specific passages and generating a focused answer) naturally yields more direct responses than the global summarization approaches (GraphRAG community summaries or source-text summarization), which by design produce broader, more synthesized outputs.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance (Ragas) is defined as the degree to which a response directly addresses and is appropriate for a given question.\",\n    \"Answer Relevance (Ragas) penalizes the presence of redundant information.\",\n    \"Answer Relevance (Ragas) penalizes incomplete answers.\",\n    \"Answer Relevance (Ragas) refers to the idea that the generated answer should address the actual question provided.\",\n    \"Answer Relevance (Ragas) focuses on the completeness and appropriateness of the answer relative to the question.\",\n    \"Directness (GraphRAG) is used as a validity test criterion.\",\n    \"The GraphRAG paper distinguishes its evaluation criteria from RAGAS criteria.\",\n    \"The GraphRAG paper states that context relevance, faithfulness, and answer relevance are generic to vector RAG systems.\",\n    \"The GraphRAG paper states that context relevance, faithfulness, and answer relevance are not relevant to global sensemaking.\",\n    \"Directness (GraphRAG) focuses on whether the response is a direct answer.\",\n    \"Directness (GraphRAG) distinguishes direct answers from summaries or indirect treatments.\",\n    \"Directness (GraphRAG) is relevant when comparing vector RAG against global summarization approaches.\",\n    \"Vector RAG retrieves and answers from specific passages.\",\n    \"Global summarization approaches synthesize across many sources.\",\n    \"Answer Relevance emphasizes that the answer addresses the question without redundancy or gaps.\",\n    \"Directness emphasizes that the response is a straightforward, direct answer rather than a broader summary or indirect treatment.\",\n    \"The GraphRAG study found that vector RAG produces the most direct responses across all comparisons.\",\n    \"The finding that vector RAG produces the most direct responses is presented as a validity test.\",\n    \"Vector RAG's architecture naturally yields more direct responses than global summarization approaches.\",\n    \"Global summarization approaches produce broader, more synthesized outputs by design.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 426,
+    "prompt_eval_count": 464,
+    "total_duration": 3597956730
+  }
+}

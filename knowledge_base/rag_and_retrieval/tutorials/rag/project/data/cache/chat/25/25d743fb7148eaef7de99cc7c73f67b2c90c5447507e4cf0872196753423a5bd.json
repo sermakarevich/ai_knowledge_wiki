@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [unknown] Sub question: What specific type of human input does Ragas allow users to avoid when evaluating RAG architectures?\nResponse: The provided information does not contain any details about Ragas or the specific type of human input it allows users to avoid when evaluating RAG architectures. The available material focuses on the RAG model's performance in abstractive question answering, its broader societal impact, generation diversity, retrieval ablations, and index hot-swapping capabilities, but does not discuss Ragas as an evaluation tool or framework. I'm unable to provide a specific answer to this question based on the information at hand.\n\n[1] [unknown] Sub question: What specific type of human input does Ragas allow users to avoid when evaluating RAG architectures?\nResponse: Ragas allows users to avoid relying on **ground truth human annotations** when evaluating RAG architectures. The framework is specifically designed as a reference-free evaluation tool, meaning it can assess key dimensions of RAG systems\u2014such as faithfulness, answer relevance, and context relevance\u2014without requiring human-annotated reference answers or ground truth labels. This is a significant advantage, as it enables faster evaluation cycles for RAG pipelines, which is especially valuable given the rapid adoption of LLMs.\n\n[2] [unknown] Sub question: What specific type of human input does Ragas allow users to avoid when evaluating RAG architectures?\nResponse: Based on the available information, RAGAS is described as an automated tool that employs LLMs to adjudicate quality scores. This means it allows users to avoid the need for **manual human evaluation and quality scoring** \u2014 the process of having humans directly assess and assign quality judgments to RAG model outputs. By leveraging LLMs to perform this adjudication automatically, RAGAS removes the requirement for human-provided quality scores in the evaluation process, making the assessment of RAG architectures more scalable and systematic.\n\n[3] [unknown] Sub question: What specific type of human input does Ragas allow users to avoid when evaluating RAG architectures?\nResponse: The provided information does not contain any details about Ragas or the specific type of human input it allows users to avoid when evaluating RAG architectures. The available material focuses on the CRAG (Corrective Retrieval Augmented Generation) framework, including its retrieval evaluator, confidence-based actions (Correct, Incorrect, Ambiguous), and the decompose-then-recompose algorithm, but does not address Ragas or its role in reducing human input during RAG evaluation.\n\n[4] [rag] #### **4.2 Abstractive Question Answering** \n\nAs shown in Table 2, RAG-Sequence outperforms BART on Open MS-MARCO NLG by 2.6 Bleu points and 2.6 Rouge-L points. RAG approaches state-of-the-art model performance, which is impressive given that (i) those models access gold passages with specific information required to generate the reference answer , (ii) many questions are unanswerable without the gold passages, and (iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers from our models. Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART. Later, we also show that RAG generations are more diverse than BART generations (see \u00a74.5).\n\nClaims:\n- Ragas allows users to avoid relying on ground truth human annotations when evaluating RAG architectures.\n- Ragas is designed as a reference-free evaluation tool.\n- Ragas can assess the faithfulness of RAG systems.\n- Ragas can assess the answer relevance of RAG systems.\n- Ragas can assess the context relevance of RAG systems.\n- Ragas assesses RAG systems without requiring human-annotated reference answers.\n- Ragas assesses RAG systems without requiring ground truth labels.\n- Ragas employs LLMs to automatically adjudicate quality scores.\n- Ragas removes the need for manual human evaluation.\n- Ragas removes the need for manual human quality scoring.\n- Ragas makes the assessment of RAG architectures more scalable.\n- Ragas makes the assessment of RAG architectures more systematic.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Ragas allows users to avoid relying on ground truth human annotations when evaluating RAG architectures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas is designed as a reference-free evaluation tool.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas can assess the faithfulness of RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas can assess the answer relevance of RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas can assess the context relevance of RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas assesses RAG systems without requiring human-annotated reference answers.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas assesses RAG systems without requiring ground truth labels.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas employs LLMs to automatically adjudicate quality scores.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas removes the need for manual human evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas removes the need for manual human quality scoring.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas makes the assessment of RAG architectures more scalable.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas makes the assessment of RAG architectures more systematic.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 385,
+    "prompt_eval_count": 916,
+    "total_duration": 3382324968
+  }
+}

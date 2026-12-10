@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the two papers differ in their use of the BEIR benchmark as follows:\n\n*   **ColBERTv2:** The paper explicitly states that it evaluates ColBERTv2 on \"13 diverse retrieval and semantic-similarity tasks from BEIR\" as part of its out-of-domain evaluation [colbertv2 \u00a71 Introduction]. It notes that ColBERTv2 achieved the highest quality on 22 of 28 out-of-domain tests, which include these BEIR tasks [colbertv2 \u00a71 Introduction].\n*   **RAPTOR:** The provided excerpts do **not** mention the BEIR benchmark. Instead, RAPTOR evaluates its performance on three specific question-answering datasets: NarrativeQA, QASPER, and QuALITY [raptor \u00a74 EXPERIMENTS].\n\nTherefore, ColBERTv2 uses BEIR for out-of-domain retrieval evaluation, while the provided RAPTOR excerpts describe evaluation on long-document QA datasets (NarrativeQA, QASPER, QuALITY) rather than BEIR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 evaluates on 13 diverse retrieval and semantic-similarity tasks from BEIR.\",\n    \"ColBERTv2 uses BEIR for out-of-domain evaluation.\",\n    \"ColBERTv2 achieved the highest quality on 22 of 28 out-of-domain tests.\",\n    \"The provided RAPTOR excerpts do not mention the BEIR benchmark.\",\n    \"RAPTOR evaluates its performance on the NarrativeQA dataset.\",\n    \"RAPTOR evaluates its performance on the QASPER dataset.\",\n    \"RAPTOR evaluates its performance on the QuALITY dataset.\",\n    \"NarrativeQA is a long-document question-answering dataset.\",\n    \"QASPER is a long-document question-answering dataset.\",\n    \"QuALITY is a long-document question-answering dataset.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 188,
+    "prompt_eval_count": 256,
+    "total_duration": 27790554592
+  }
+}

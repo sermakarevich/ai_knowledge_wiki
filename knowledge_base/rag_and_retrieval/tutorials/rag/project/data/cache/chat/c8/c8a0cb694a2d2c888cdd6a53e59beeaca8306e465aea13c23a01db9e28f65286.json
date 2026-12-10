@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided excerpts identify several papers and techniques that address multi-hop, multi-document, long-context, and recursive reasoning challenges:\n\n1.  **RAPTOR (2401.18059):** This paper specifically addresses the issue of semantic depth and connection in long texts by building a recursive tree structure. It introduces a novel approach of recursively embedding, clustering, and summarizing chunks of text to create a tree with differing levels of summarization. This allows the model to integrate information across lengthy documents at different levels of abstraction, improving performance on complex, multi-step reasoning tasks like the QuALITY benchmark [2401.18059]. It critiques traditional methods that retrieve only short contiguous chunks, which limit holistic understanding of the overall document context [2401.18059].\n\n2.  **GraphRAG (2404.16130):** This paper addresses \"global sensemaking\" over an entire corpus, which is distinct from standard vector RAG that focuses on explicit fact retrieval. It uses a knowledge graph structure where community detection partitions the graph into groups that are summarized in parallel. This approach enables the system to answer queries that require reading a large amount of material by synthesizing perspectives from multiple analysts and creating global summaries [2404.16130].\n\n3.  **RAG Survey (2312.10997):** This survey discusses specific techniques for handling complex queries:\n    *   **Recursive Retrieval:** Described as a process that refines the user query and breaks down problems into sub-problems, often using a structured index to process data hierarchically (e.g., summarizing sections before retrieval) [2312.10997].\n    *   **Multi-hop Retrieval:** Noted as a technique designed to delve deeper into graph-structured data sources to extract interconnected information, often used in conjunction with recursive retrieval [2312.10997].\n    *   **Adaptive Retrieval:** Methods like Flare and Self-RAG, which allow LLMs to determine when to retrieve information, are discussed as ways to enhance efficiency and relevance, particularly for complex scenarios where the model must actively judge its need for external knowledge [2312.10997].\n\n4.  **Lost in the Middle (2307.03172):** While not proposing a retrieval solution itself, this paper analyzes the challenge of long-context usage. It demonstrates that LLMs performance degrades significantly when relevant information is located in the middle of long input contexts, indicating that current models do not robustly make use of long contexts without specific architectural or prompting interventions [2307.03172].\n\n5.  **HotpotQA and MultiHop-RAG (2112.01488 / 2404.16130):** The corpus references datasets like HotpotQA and MultiHop-RAG as benchmarks specifically oriented toward multi-hop question answering and diverse, explainable reasoning [2112.01488, 2404.16130].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR (2401.18059) addresses the issue of semantic depth and connection in long texts.\",\n    \"RAPTOR (2401.18059) builds a recursive tree structure.\",\n    \"RAPTOR (2401.18059) introduces a novel approach of recursively embedding, clustering, and summarizing chunks of text.\",\n    \"RAPTOR (2401.18059) creates a tree with differing levels of summarization.\",\n    \"RAPTOR (2401.18059) allows the model to integrate information across lengthy documents at different levels of abstraction.\",\n    \"RAPTOR (2401.18059) improves performance on complex, multi-step reasoning tasks like the QuALITY benchmark.\",\n    \"RAPTOR (2401.18059) critiques traditional methods that retrieve only short contiguous chunks.\",\n    \"RAPTOR (2401.18059) states that retrieving only short contiguous chunks limits holistic understanding of the overall document context.\",\n    \"GraphRAG (2404.16130) addresses 'global sensemaking' over an entire corpus.\",\n    \"GraphRAG (2404.16130) is distinct from standard vector RAG which focuses on explicit fact retrieval.\",\n    \"GraphRAG (2404.16130) uses a knowledge graph structure.\",\n    \"GraphRAG (2404.16130) uses community detection to partition the graph into groups.\",\n    \"GraphRAG (2404.16130) summarizes the partitioned groups in parallel.\",\n    \"GraphRAG (2404.16130) enables the system to answer queries that require reading a large amount of material.\",\n    \"GraphRAG (2404.16130) synthesizes perspectives from multiple analysts.\",\n    \"GraphRAG (2404.16130) creates global summaries.\",\n    \"The RAG Survey (2312.10997) discusses specific techniques for handling complex queries.\",\n    \"The RAG Survey (2312.10997) describes Recursive Retrieval as a process that refines the user query.\",\n    \"The RAG Survey (2312.10997) describes Recursive Retrieval as a process that breaks down problems into sub-problems.\",\n    \"The RAG Survey (2312.10997) notes that Recursive Retrieval often uses a structured index to process data hierarchically.\",\n    \"The RAG Survey (2312.10997) notes that Recursive Retrieval may involve summarizing sections before retrieval.\",\n    \"The RAG Survey (2312.10997) notes Multi-hop Retrieval is a technique designed to delve deeper into graph-structured data sources.\",\n    \"The RAG Survey (2312.10997) notes Multi-hop Retrieval extracts interconnected information.\",\n    \"The RAG Survey (2312.10997) notes Multi-hop Retrieval is often used in conjunction with recursive retrieval.\",\n    \"The RAG Survey (2312.10997) discusses Adaptive Retrieval methods like Flare and Self-RAG.\",\n    \"The RAG Survey (2312.10997) states that Adaptive Retrieval allows LLMs to determine when to retrieve information.\",\n    \"The RAG Survey (2312.10997) states that Adaptive Retrieval enhances efficiency and relevance.\",\n    \"The RAG Survey (2312.10997) states that Adaptive Retrieval is useful for complex scenarios where the model must actively judge its need for external knowledge.\",\n    \"Lost in the Middle (2307.03172) analyzes the challenge of long-context usage.\",\n    \"Lost in the Middle (2307.03172) does not propose a retrieval solution itself.\",\n    \"Lost in the Middle (2307.03172) demonstrates that LLMs performance degrades significantly when relevant information is located in the middle of long input contexts.\",\n    \"Lost in the Middle (2307.03172) indicates that current models do not robustly make use of long contexts without specific architectural or prompting interventions.\",\n    \"The corpus references HotpotQA as a benchmark oriented toward multi-hop question answering.\",\n    \"The corpus references HotpotQA as a benchmark oriented toward diverse, explainable reasoning.\",\n    \"The corpus references MultiHop-RAG as a benchmark oriented toward multi-hop question answering.\",\n    \"The corpus references MultiHop-RAG as a benchmark oriented toward diverse, explainable reasoning.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 1083,
+    "prompt_eval_count": 703,
+    "total_duration": 14002735984
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\nReference answer: The ColBERTv2 paper explicitly reports quantitative nDCG@10 scores across multiple BEIR datasets (e.g., DBPedia, FiQA, NQ) to demonstrate its superiority over baselines like SPLADEv2 and DPR. In contrast, the RAPTOR passage provided does not report BEIR metrics; instead, it uses a qualitative analysis of a specific narrative story (Cinderella) to illustrate that RAPTOR retrieves more exhaustive context, leading to better downstream generation by GPT-4 compared to DPR.\nModel's answer: Based on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Metric:** The paper explicitly states it reports results using the **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Scope:** It evaluates ColBERTv2 against a wide range of recent and state-of-the-art retrieval systems, including those with and without distillation (e.g., DPR, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2) [colbertv2 \u00a75.2].\n*   **Task Categorization:** The evaluation divides the BEIR tasks into **\u201csearch\u201d** (natural queries and questions) and **\u201csemantic relatedness\u201d** (e.g., citation-relatedness and claim verification) to reflect the nature of the queries [colbertv2 \u00a75.2].\n*   **Comparison Focus:** It compares the performance of late-interaction models (ColBERTv2, SPLADEv2) against single-vector models, noting that term-level interaction models are almost always the strongest [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Metric:** The provided excerpts for RAPTOR **do not mention the BEIR benchmark**. Instead, the excerpts detail evaluations on the **QuALITY**, **QASPER**, and **NarrativeQA** datasets [raptor \u00a74].\n*   **Metrics Used:** For the datasets mentioned, RAPTOR reports **Accuracy** (for QuALITY), **Answer F1** (for QASPER), and **ROUGE-L, BLEU-1, BLEU-4, and METEOR** (for NarrativeQA) [raptor \u00a74].\n*   **Comparison Focus:** The RAPTOR excerpts compare performance\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that ColBERTv2 uses nDCG@10 on BEIR and that RAPTOR does not report BEIR metrics, but it fails to mention the specific qualitative analysis of the Cinderella story used by RAPTOR to illustrate its advantages, which is a key part of the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 83,
+    "prompt_eval_count": 611,
+    "total_duration": 36106660953
+  }
+}

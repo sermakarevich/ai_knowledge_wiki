@@ -1,0 +1,112 @@
+{
+  "adapter": "runs/abl_lr_5e-4/adapter",
+  "config": {
+    "base": "Qwen/Qwen3.5-4B",
+    "bf16": true,
+    "data": {
+      "format": "mcq_chat",
+      "n_train": null,
+      "replay": {
+        "dataset": null,
+        "n": 0,
+        "subsets": [
+          "smol-magpie-ultra"
+        ]
+      },
+      "train_file": "runs/data/cybermetric/train_dedup.json"
+    },
+    "epochs": 2.0,
+    "eval": {
+      "domain_split": "500",
+      "general": true,
+      "general_config": "configs/eval_general_4b.yaml",
+      "load_in_4bit": false
+    },
+    "grad_accum": 2,
+    "gradient_checkpointing": true,
+    "liger": false,
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "modules_to_save": [],
+      "r": 16,
+      "target_modules": "all-linear"
+    },
+    "lr": 0.0005,
+    "max_len": 1024,
+    "per_device_batch": 8,
+    "quant": "none",
+    "run_name": "abl_lr_5e-4",
+    "schedule": "cosine",
+    "seed": 1337,
+    "warmup_ratio": 0.03
+  },
+  "domain": {
+    "accuracy": 0.846,
+    "ci95": [
+      0.812,
+      0.878
+    ],
+    "dataset": "CyberMetric",
+    "n": 500,
+    "per_category": {},
+    "split": "500"
+  },
+  "general": {
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "stderr": 0.02887459269508958,
+      "value": 0.5266666666666666
+    },
+    "gsm8k": {
+      "metric": "exact_match",
+      "stderr": 0.03412767927155775,
+      "value": 0.635
+    },
+    "hellaswag": {
+      "metric": "acc_norm",
+      "stderr": 0.02775911673437953,
+      "value": 0.64
+    },
+    "ifeval": {
+      "metric": "prompt_level_strict_acc",
+      "stderr": 0.02723432655149688,
+      "value": 0.18
+    },
+    "mmlu": {
+      "metric": "acc",
+      "stderr": 0.013283488012021958,
+      "value": 0.6763157894736842
+    },
+    "truthfulqa_mc2": {
+      "metric": "acc",
+      "stderr": 0.03059504496424818,
+      "value": 0.49310922404458707
+    },
+    "winogrande": {
+      "metric": "acc",
+      "stderr": 0.026666666666666665,
+      "value": 0.6933333333333334
+    }
+  },
+  "general_mean": 0.549203573359753,
+  "model": "Qwen/Qwen3.5-4B",
+  "name": "naive_lr5e-4",
+  "note": "chapter 09 ablation, lr 5e-4, r 16, 2 epochs, all-linear \u2014 the forgetting baseline",
+  "perplexity": {
+    "domain": {
+      "n_texts": 200,
+      "n_tokens": 13710,
+      "nll": 2.8369684243010918,
+      "perplexity": 17.06395636966095
+    },
+    "general": {
+      "n_texts": 200,
+      "n_tokens": 198792,
+      "nll": 1.1969953008357983,
+      "perplexity": 3.3101559425623077
+    }
+  },
+  "reused_from": "runs/abl_lr_5e-4/metrics.json",
+  "train_minutes": 10.760760593266847
+}

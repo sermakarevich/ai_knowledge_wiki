@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the papers differ in the specific datasets and domains used for evaluation, which implies different external knowledge sources:\n\n*   **DPR** retrieves from and is evaluated on open-domain question answering datasets, specifically **Natural Questions**, **WebQuestions**, and **CuratedTREC** [dpr \u00a75.2 Ablation Study on Model Training].\n*   **ColBERTv2** evaluates retrieval quality on **LoTTE** (Long-Tail, Cross-Domain Retrieval Evaluation), which includes **forum queries** and long-tail search queries [colbertv2 \u00a74 LoTTE: Long-Tail, Cross-Domain Retrieval Evaluation].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model fails to address the core distinction between unstructured text chunks and structured/graph-based representations, instead incorrectly focusing on evaluation datasets.\"\n}",
+  "usage": {
+    "eval_count": 44,
+    "prompt_eval_count": 398,
+    "total_duration": 1098053961
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [ragas] The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines, and presents a suite of metrics to assess retrieval and generation quality without ground truth annotations. This section reports the experimental results comparing these proposed metrics against baselines and human judgments across dimensions such as faithfulness, answer relevance, and context relevance.\n\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **5 Experiments**\n2] \n\nThe results in Table 1 show that our proposed metrics are much closer aligned with the human judgements than the predictions from the two baselines. For faithfulness, the Ragas prediction are in general highly accurate. For answer relevance, the agreement is lower, but this is largely due to the fact that the differences between the two candidate answers are often very subtle. We found context relevance to be the hardest quality dimension to evaluate. In particular, we observed that ChatGPT often struggles with the task of selecting the sentences from the context that are crucial, especially for longer contexts. \n\n\n\n[1] [ragas] The document introduces Ragas, a framework designed for the reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. It addresses the challenge of assessing multiple dimensions of RAG systems, such as retrieval relevance and generation faithfulness, without relying on ground truth human annotations.\n\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 Ragas: Automated Evaluation of Retrieval Augmented Generation\n\n<!-- page 1 -->\n\n\n[2] [ragas] The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines, and includes an appendix with illustrative examples from the WikiEval dataset. This specific chunk presents a sample entry from Table 4, which demonstrates the difference between high and low context relevance in RAG answers.\n\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **A Examples from WikiEval**\nin 1896 and named in memory of Chimnabai I (1864\u20131885), a queen and the first wife of<br>Sayajirao Gaekwad III of Baroda State. It was built in Indo-Saracenic architecture style.<br>History. Chimnabai Clock Tower was built in 1896. The tower was named after Chimnabai<br>I (1864\u20131885), a queen and the first wife of Sayajirao Gaekwad III of Baroda State. It was<br>inaugurated by Mir Kamaluddin Hussainkhan, the last Nawab of Baroda. During the rule of<br>Gaekwad, it was a stoppage for horse drawn trams. The clock tower was erected at the cost<br>of 25,000 (equivalent to 9.2 million or USD 120,000 in 2023).|\n\n\n\nTable 4: Example from WikiEval, showing answers with high and low context relevance. \n\n\n\n\n[3] [ragas] The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines, and presents the WikiEval dataset as a benchmark for validating its metrics. This section details the methodology for collecting human annotations on faithfulness, answer relevance, and context relevance, which are then used to measure the agreement between Ragas and human judgments.\n\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **4 The WikiEval Dataset**\n agreed in around 90% of the cases. Disagreements were resolved after a discussion between the annotators. \n\n**Faithfulness** To obtain human judgements about faithfulness, we first used ChatGPT to answer the question without access to any additional context. We then asked the annotators to judge which of the two answers was the most faithful (i.e. the standard one or the one generated without context), given the question and corresponding Wikipedia page. \n\n**Answer relevance** We first used ChatGPT to obtain candidate answers with lower answer relevance, using the following prompt: \n\n_Answer the given question in an incomplete manner._ \n\n_question:_ [question] \n\nWe then asked human annotators to compare this answer, and indicate which of the two answers had the highest answer relevance. \n\n**Context relevance** To measure this aspect, we first added additional sentences to the context by scraping back-links to the corresponding Wikipedia page. In this way, we were able to add information to the context that was related but less relevant for \n\n\n\n<!-- page 5 -->\n||**Faith.**|**Ans. Rel.**|**Cont. Rel.**|\n|---|---|---|---|\n|Ragas|**0.95**|**0.78**|**0.70**|\n|GPT Score|0.72|0.52|0.63|\n|GPT Ranking|0.54|0.40|0.52|\n\n\n\nTable 1: Agreement with human annotators in pairwise comparisons of faithfulness, answer relevance and context relevance, using the WikEval dataset (accuracy). \n\nanswering the question. For the few pages without any back-links, we instead used ChatGPT to complete the given context. \n\n\n\n[4] [ragas] The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines, which are designed to mitigate LLM hallucinations by incorporating external knowledge. This section outlines the fundamental limitations of standalone LLMs, such as outdated knowledge and poor memorization of rare facts, to justify the adoption of RAG systems. It further explains that while RAG is a standard solution, its complex implementation necessitates automated evaluation methods that go beyond simple perplexity metrics.\n\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **1 Introduction**\n\nLanguage Models (LMs) capture a vast amount of knowledge about the world, which allows them to answer questions without accessing any external sources. This idea of LMs as repositories of knowledge emerged shortly after the introduction of BERT (Devlin et al., 2019) and became more firmly established with the introduction of ever larger LMs (Roberts et al., 2020). While the most recent Large Language Models (LLMs) capture enough knowledge to rival human performance across a wide variety of question answering benchmarks (Bubeck et al., 2023), the idea of using LLMs as knowledge bases still has two fundamental limitations. First, LLMs are not able to answer questions about events that have happened after they were trained. Second, even the largest models \n\nstruggle to memorise knowledge that is only rarely mentioned in the training corpus (Kandpal et al., 2022; Mallen et al., 2023). The standard solution to these issues is to rely on _Retrieval Augmented Generation (RAG)_ (Lee et al., 2019; Lewis et al., 2020; Guu et al., 2020). Answering a question then essentially involves retrieving relevant passages from a corpus and feeding these passages, along with the original question, to the LM. While initial approaches relied on specialised LMs for retrieval-augmented language modelling (Khandelwal et al., 2020; Borgeaud et al., 2022), recent work has suggested that simply adding retrieved documents to the input of a standard LM can also work well (Khattab et al., 2022; Ram et al., 2023; Shi et al., 2023), thus making it possible to use retrievalaugmented strategies in combination with LLMs that are only available through APIs. \n\nWhile the usefulness of retrieval-augmented strategies is clear, their implementation requires a significant amount of tuning, as the overall performance will be affected by the retrieval model, the considered corpus, the LM, or the prompt formulation, among others. Automated evaluation of retrieval-augmented systems is thus paramount. In practice, RAG systems are often evaluated in terms of the language modelling task itself, i.e. by measuring perplexity on some reference corpus. However, such evaluations are not always predictive of downstream performance (Wang et al., 2023c). Moreover, this evaluation strategy relies on the LM probabilities, which are not accessible for some closed models (e.g\n\nClaims:\n- Ragas allows users to avoid ground truth human annotations when evaluating RAG architectures.\n- Ragas allows users to avoid ground truth annotations when evaluating RAG architectures.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Ragas allows users to avoid ground truth human annotations when evaluating RAG architectures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas allows users to avoid ground truth annotations when evaluating RAG architectures.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 80,
+    "prompt_eval_count": 1903,
+    "total_duration": 2225725789
+  }
+}

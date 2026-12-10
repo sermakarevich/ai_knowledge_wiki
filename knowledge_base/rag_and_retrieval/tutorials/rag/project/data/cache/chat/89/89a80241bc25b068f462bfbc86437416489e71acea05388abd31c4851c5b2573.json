@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\nReference answer: CRAG's self-correction mechanism is described as a lightweight, plug-and-play solution that incurs only modest computational overhead while significantly enhancing performance. In contrast, RAPTOR focuses on recursive abstractive processing for tree-organized retrieval. A key limitation acknowledged by CRAG is that fine-tuning an external retrieval evaluator is inevitable, and eliminating this dependency to equip LLMs with better internal retrieval evaluation capabilities is identified as future work.\nModel's answer: Regarding the comparison with RAPTOR, the provided information does not contain any discussion of RAPTOR or its retrieval strategies, so a direct comparison of computational overhead between CRAG's self-correction mechanism and RAPTOR cannot be made from the available material.\n\nAs for the specific limitation CRAG acknowledges regarding its external evaluator, the paper explicitly states that **fine-tuning an external retrieval evaluator is inevitable** for the CRAG framework. While CRAG is designed to be plug-and-play and can be seamlessly coupled with various RAG-based approaches, it still requires a lightweight retrieval evaluator to estimate and trigger its three knowledge retrieval actions (Correct, Incorrect, and Ambiguous). The authors identify as future work the goal of **eliminating this external evaluator entirely** and instead equipping LLMs with better built-in retrieval evaluation capabilities. This is presented as a key limitation of the current approach, as the system's performance depends on the accuracy of this separately fine-tuned evaluator, even though the Ambiguous action design helps mitigate that dependence.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the specific limitation regarding the external evaluator but fails to provide the comparison with RAPTOR, explicitly stating that the information is missing rather than answering the question as required by the reference.\"\n}",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 426,
+    "total_duration": 1219112654
+  }
+}

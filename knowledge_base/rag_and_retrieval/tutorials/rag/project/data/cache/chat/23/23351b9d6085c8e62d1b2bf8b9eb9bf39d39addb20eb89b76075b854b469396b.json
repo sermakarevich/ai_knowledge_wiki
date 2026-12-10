@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **3.2 Query Process**]\n of large language models to answer real time questions from documents opens up new application domains where question and answering is new capability. Thus, RAG systems are difficult to test as no data exists and needs to be experimentally discovered through either a) synthetic data generation, or b) piloting the system with minimal testing. \n\n## **4 CASE STUDIES** \n\nThis study conducted three case studies to discover the challenges that arise when implementing RAG systems. A summary of each of the case studies is shown in Table 1. All scripts, data, and examples of each of the failure points for the BioASQ case study are available online<sup>5</sup> . The other two case studies have been excluded due to confidentiality concerns. \n\non a robust data processing pipeline to handle uploaded documents\n\n[seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **4.2 AI Tutor**]\n including PDF documents, videos, and text documents. As part of the Index process, videos are transcribed using the deep learning model Whisper [17] before being chunked. The AI Tutor was developed between August 2023 to November 2023 for a pilot in a unit with 200 students that commenced the 30th of October 2023. Our intention is to present the lessons learned during implementation and present a followup findings at the conclusion of the pilot. This RAG pipeline includes a rewriter to generalise queries. We implemented a chat interface where previous dialogue between the user and the AI Tutor was used as part of the context for each question. The rewriter considers this context and rewrites the query to resolve ambiguous requests such as \u2018Explain this concept further.\u2019 \n\n##\n\n[seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **6.1 Chunking and Embeddings**]\n the chunk then affects the similarity and matching of chunks to user queries. There are two ways of chunking: heuristics based (using punctuation, end of paragraph, etc.), and semantic chunking (using the semantics in the text to inform start-end of a chunk). Further research should explore the tradeoffs between these methods and their effects on critical downstream processes like embedding and similarity matching. A systematic evaluation framework comparing chunking techniques on metrics like query relevance and retrieval accuracy would benefit the field. \n\nEmbeddings represent another active research area, including generating embeddings for multimedia and multimodal chunks such as tables, figures, formulas, etc. Chunk embeddings are typically created once during system development or when a new document is indexed. Query preprocessing significantly impacts a RAG system\u2019s performance, particularly handling negative or ambiguous\n\n[seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **6.2 RAG vs Finetuning**]\nA RAG system requires calibrating chunk size,<br>embedding strategy, chunking strategy, retrieval<br>strategy, consolidation strategy, context size, and<br>prompts.|Cognitive Reviewer,<br>AI Tutor, BioASQ|\n|FP2, FP4|RAG pipelines created by assembling bespoke solu-<br>tions are suboptima.|End-to-end training enhances domain adaptation<br>in RAG systems [18].|BioASQ, AI Tutor|\n|FP2-7|Testing performance characteristics are only possi-<br>ble at runtime.|Offline evaluation techniques such as G-Evals [14]<br>look promising but are premised on having access<br>to labelledquestion and answerpairs.|Cognitive Reviewer,<br>AI\n\n[seven_failure_points \u00a7**Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **6.2 RAG vs Finetuning**]\n the context to ask the LLM to generate an answer from the included context. This facilitates continuously updating the knowledge with new documents and also gives the control over what chunks the user is able to access. However, optimal strategies for chunk embedding, retrieval, and contextual fusion remain active research. Further work should systematically compare finetuning and RAG paradigms across factors including accuracy, latency, operating costs, and robustness. \n\n## **6.3 Testing and Monitoring RAG systems** \n\nSoftware engineering best practices are still emerging for RAG systems. Software testing and test case generation are one of the areas for refinement. RAG systems require questions and answers that are application specific often unavailable when indexing unstructured documents. Emerging work has considered using LLMs for generating questions from multiple documents [4\n\nQuestion: According to the paper, what are the two specific consequences of choosing chunk sizes that are too small or too long in the Index process?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1062,
+    "total_duration": 874181690
+  }
+}

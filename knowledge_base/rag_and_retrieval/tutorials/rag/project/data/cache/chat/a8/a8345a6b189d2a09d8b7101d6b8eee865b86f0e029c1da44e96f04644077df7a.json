@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers focus on evaluating or benchmarking RAG systems and propose specific methodologies:\n\n**1. rag_survey**\n*   **Focus:** This survey comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods for RAG. It notes that current research often lacks systematic analysis of how to evaluate RAG and aims to fill this gap by summarizing evaluation objectives, metrics, and tools [rag_survey \u00a7I. INTRODUCTION].\n*   **Methodologies Proposed/Summarized:**\n    *   **Evaluation Aspects:** It identifies specific metrics for evaluation aspects such as Retrieval Quality, Generation Quality, Answer Relevance, Context Relevance, Answer Faithfulness, and robustness to noise and counterfactuals [rag_survey \u00a7E. Production-Ready RAG].\n    *   **Benchmarks:** It highlights prominent benchmarks such as **RGB**, **RECALL**, and **CRUD**, which focus on appraising the essential abilities of RAG models [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n    *   **Automated Tools:** It discusses state-of-the-art automated tools like **RAGAS**, **ARES**, and **TruLens**, which employ LLMs to adjudicate quality scores [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n    *   **Custom Metrics:** It acknowledges that while traditional measures are common, custom metrics tailored to the nuances of RAG models have been developed in some studies, though they are not standardized [rag_survey \u00a7C. Evaluation Aspects].\n\n**2. graphrag**\n*   **Focus:** This paper proposes an approach for evaluating \"global sensemaking\" over an entire corpus, moving beyond standard vector RAG benchmarks that focus on explicit fact retrieval [graphrag \u00a72.3 Adaptive benchmarking for RAG Evaluation].\n*   **Methodologies",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The rag_survey paper comprehensively reviews downstream tasks for RAG.\",\n    \"The rag_survey paper comprehensively reviews datasets for RAG.\",\n    \"The rag_survey paper comprehensively reviews benchmarks for RAG.\",\n    \"The rag_survey paper comprehensively reviews evaluation methods for RAG.\",\n    \"The rag_survey paper notes that current RAG research often lacks systematic analysis of evaluation methods.\",\n    \"The rag_survey paper aims to fill the gap in systematic RAG evaluation analysis.\",\n    \"The rag_survey paper summarizes evaluation objectives for RAG.\",\n    \"The rag_survey paper summarizes evaluation metrics for RAG.\",\n    \"The rag_survey paper summarizes evaluation tools for RAG.\",\n    \"The rag_survey paper identifies Retrieval Quality as a specific metric for evaluation.\",\n    \"The rag_survey paper identifies Generation Quality as a specific metric for evaluation.\",\n    \"The rag_survey paper identifies Answer Relevance as a specific metric for evaluation.\",\n    \"The rag_survey paper identifies Context Relevance as a specific metric for evaluation.\",\n    \"The rag_survey paper identifies Answer Faithfulness as a specific metric for evaluation.\",\n    \"The rag_survey paper identifies robustness to noise as a specific metric for evaluation.\",\n    \"The rag_survey paper identifies robustness to counterfactuals as a specific metric for evaluation.\",\n    \"The rag_survey paper highlights RGB as a prominent benchmark for RAG.\",\n    \"The rag_survey paper highlights RECALL as a prominent benchmark for RAG.\",\n    \"The rag_survey paper highlights CRUD as a prominent benchmark for RAG.\",\n    \"The RGB, RECALL, and CRUD benchmarks focus on appraising the essential abilities of RAG models.\",\n    \"The rag_survey paper discusses RAGAS as a state-of-the-art automated tool for RAG evaluation.\",\n    \"The rag_survey paper discusses ARES as a state-of-the-art automated tool for RAG evaluation.\",\n    \"The rag_survey paper discusses TruLens as a state-of-the-art automated tool for RAG evaluation.\",\n    \"RAGAS, ARES, and TruLens employ LLMs to adjudicate quality scores.\",\n    \"The rag_survey paper acknowledges that custom metrics tailored to RAG models have been developed in some studies.\",\n    \"The rag_survey paper states that custom RAG metrics are not standardized.\",\n    \"The graphrag paper proposes an approach for evaluating global sensemaking over an entire corpus.\",\n    \"The graphrag paper moves beyond standard vector RAG benchmarks.\",\n    \"Standard vector RAG benchmarks focus on explicit fact retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 547,
+    "prompt_eval_count": 422,
+    "total_duration": 4526589520
+  }
+}

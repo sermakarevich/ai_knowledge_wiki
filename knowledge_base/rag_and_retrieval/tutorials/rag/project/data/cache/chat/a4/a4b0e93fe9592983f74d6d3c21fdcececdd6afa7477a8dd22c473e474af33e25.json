@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the corpus, several papers and method families propose structural or iterative alternatives to the standard flat top-k chunk retrieval paradigm:\n\n## Knowledge-Graph\u2013Based Structural Retrieval\n\n- **KGP [91]** is highlighted as a prominent example. It builds a Knowledge Graph index across multiple documents, where **nodes** represent paragraphs or structural units (pages, tables) and **edges** encode semantic/lexical similarity or structural relationships. This effectively turns retrieval into a graph-traversal problem, capturing hierarchical and relational structure that flat chunk retrieval misses [1].\n\n- More broadly, the corpus notes that on a Knowledge Graph, retrieval granularity can be set at the level of **Entity, Triplet, or sub-Graph**, which are all structurally richer than a flat chunk [1]. The retrieval source has also expanded from plain text to include semi-structured (PDF) and structured (KG) data [1].\n\n## Proposition / Hierarchy-Based Granularity\n\n- **DenseX [30]** proposes using **propositions** as retrieval units\u2014defined as atomic, self-contained factual expressions. This is a finer-grained structural alternative to arbitrary chunk splitting, aiming to improve retrieval precision and relevance [1].\n\n- The corpus also lists a continuum of retrieval granularities (Token \u2192 Phrase \u2192 Sentence \u2192 Proposition \u2192 Chunks \u2192 Document), and notes that granularity can be adapted to the downstream task (e.g., **Item IDs** in recommendation tasks [40], **Sentence pairs** [38]) [1].\n\n## Iterative / Self-Reflective Retrieval Loops\n\nThe corpus (Fig. 5) describes three retrieval-augmentation processes beyond a single flat top-k pass [1]:\n\n1. **Iterative retrieval** \u2013 alternates between retrieval and generation steps, so that each generation cycle can request richer, more targeted context from the knowledge base (a self-reflective loop).\n2. **Recursive retrieval** \u2013 decomposes a complex query into sub-problems, solving each through successive retrieval-and-generation cycles, thereby refining the answer progressively.\n3. **Adaptive retrieval** \u2013 lets the system (often via LLM-generated special tokens) autonomously decide *whether* to retrieve and *when to stop*, rather than always performing a fixed top-k lookup.\n\nA concrete method, **CoG [29]**, is listed in the corpus's summary table as using an **iterative** retrieval process with phrase-level granularity over text sources such as Wikipedia [1].\n\n## Standard Pipeline (for contrast)\n\nSource [2] (Figure 1) outlines the conventional indexing \u2192 query pipeline (Chunker \u2192 Database; Query Rewriter \u2192 Retriever \u2192 Reranker \u2192 Consolidator \u2192 Reader) and marks common failure points, but it describes the *flat* top-k paradigm rather than proposing a structural alternative [2].\n\n---\n\n**In short:** Within the provided corpus, **KGP [91]** (KG/hierarchical index), **DenseX [30]** (proposition-level units), and the **iterative / recursive / adaptive retrieval** paradigms (with **CoG [29]** as a concrete iterative example) are the papers and approaches that move beyond standard flat top-k chunk retrieval [1][2]. If you need a deeper dive into any of these methods, let me know.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"KGP [91] is highlighted as a prominent example of structural retrieval.\",\n    \"KGP [91] builds a Knowledge Graph index across multiple documents.\",\n    \"In KGP [91], nodes represent paragraphs or structural units such as pages and tables.\",\n    \"In KGP [91], edges encode semantic or lexical similarity.\",\n    \"In KGP [91], edges encode structural relationships.\",\n    \"KGP [91] turns retrieval into a graph-traversal problem.\",\n    \"KGP [91] captures hierarchical and relational structure.\",\n    \"Flat chunk retrieval misses hierarchical and relational structure.\",\n    \"The corpus notes that retrieval granularity on a Knowledge Graph can be set at the Entity level.\",\n    \"The corpus notes that retrieval granularity on a Knowledge Graph can be set at the Triplet level.\",\n    \"The corpus notes that retrieval granularity on a Knowledge Graph can be set at the sub-Graph level.\",\n    \"Entity, Triplet, and sub-Graph granularities are structurally richer than a flat chunk.\",\n    \"The retrieval source has expanded from plain text to include semi-structured data.\",\n    \"The retrieval source has expanded from plain text to include structured data.\",\n    \"DenseX [30] proposes using propositions as retrieval units.\",\n    \"Propositions are defined as atomic, self-contained factual expressions.\",\n    \"Propositions are a finer-grained structural alternative to arbitrary chunk splitting.\",\n    \"DenseX [30] aims to improve retrieval precision and relevance.\",\n    \"The corpus lists a continuum of retrieval granularities including Token, Phrase, Sentence, Proposition, Chunks, and Document.\",\n    \"Retrieval granularity can be adapted to the downstream task.\",\n    \"Item IDs are used as retrieval granularity in recommendation tasks [40].\",\n    \"Sentence pairs are used as retrieval granularity in specific tasks [38].\",\n    \"The corpus describes three retrieval-augmentation processes beyond a single flat top-k pass.\",\n    \"Iterative retrieval alternates between retrieval and generation steps.\",\n    \"Iterative retrieval allows each generation cycle to request richer, more targeted context.\",\n    \"Recursive retrieval decomposes a complex query into sub-problems.\",\n    \"Recursive retrieval solves sub-problems through successive retrieval-and-generation cycles.\",\n    \"Recursive retrieval refines the answer progressively.\",\n    \"Adaptive retrieval allows the system to autonomously decide whether to retrieve.\",\n    \"Adaptive retrieval allows the system to autonomously decide when to stop retrieving.\",\n    \"Adaptive retrieval often uses LLM-generated special tokens.\",\n    \"Adaptive retrieval avoids always performing a fixed top-k lookup.\",\n    \"CoG [29] is listed in the corpus's summary table.\",\n    \"CoG [29] uses an iterative retrieval process.\",\n    \"CoG [29] uses phrase-level granularity.\",\n    \"CoG [29] uses text sources such as Wikipedia.\",\n    \"Source [2] outlines a conventional indexing and query pipeline.\",\n    \"The pipeline in Source [2] includes a Chunker and Database for indexing.\",\n    \"The pipeline in Source [2] includes a Query Rewriter, Retriever, Reranker, Consolidator, and Reader.\",\n    \"Source [2] marks common failure points in the pipeline.\",\n    \"Source [2] describes the flat top-k paradigm.\",\n    \"Source [2] does not propose a structural alternative to flat top-k retrieval.\",\n    \"KGP [91] moves beyond standard flat top-k chunk retrieval.\",\n    \"DenseX [30] moves beyond standard flat top-k chunk retrieval.\",\n    \"Iterative, recursive, and adaptive retrieval paradigms move beyond standard flat top-k chunk retrieval.\",\n    \"CoG [29] is a concrete example of an iterative retrieval approach.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 833,
+    "prompt_eval_count": 725,
+    "total_duration": 12817970239
+  }
+}

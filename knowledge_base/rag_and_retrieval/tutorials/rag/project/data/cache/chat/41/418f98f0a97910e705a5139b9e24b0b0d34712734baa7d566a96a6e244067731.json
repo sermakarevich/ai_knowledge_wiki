@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Difference in Primary Focus\n\n**Answer Relevance (Ragas):** This metric measures \"the degree to which a response directly addresses and is appropriate for a given question,\" and it explicitly \"penalizes the present of redundant information or incomplete answers given a question\" [ragas \u00a75 Experiments]. The survey paper frames it similarly: \"Answer Relevance requires that the generated answers are directly pertinent to the posed questions, effectively addressing the core inquiry\" [rag_survey \u00a7C. Evaluation Aspects]. Its primary focus is therefore on the *appropriateness and completeness* of the answer relative to the question, with a penalty for extraneous or missing content.\n\n**Directness (GraphRAG):** In the GraphRAG study, Directness is listed alongside Comprehensiveness, Diversity, and Empowerment as a criterion for evaluating RAG-generated answers to *global sensemaking* questions [graphrag \u00a72.4 RAG evaluation criteria]. It is specifically described as a \"validity test\" [graphrag \u00a75.1 Experiment 1], suggesting its focus is on whether the response gets straight to the point without unnecessary elaboration or digression\u2014i.e., the *conciseness and immediacy* of the answer rather than its completeness or penalty for redundancy.\n\nIn summary, Answer Relevance (Ragas) emphasizes that the answer *covers* the question adequately (penalizing both redundancy and incompleteness), while Directness (GraphRAG) emphasizes that the answer *immediately and plainly* addresses the query, serving as a check that the response is not overly diffuse.\n\n## GraphRAG Finding on Vector RAG and Directness\n\nThe GraphRAG study found that \"vector RAG produces the most direct responses across all comparisons\" [graphrag \u00a75.1 Experiment 1]. This is corroborated by the Directness scores in their results table, where the source-text summarization baseline (SS) scores 50 and the GraphRAG community-level approaches (C0\u2013C3) score in the range of 35\u201340, indicating that the simpler vector RAG baseline outperforms the more elaborate GraphRAG approaches on this particular criterion [graphrag \u00a75.1 Experiment 1, table].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance (Ragas) measures the degree to which a response directly addresses and is appropriate for a given question.\",\n    \"Answer Relevance (Ragas) penalizes the presence of redundant information.\",\n    \"Answer Relevance (Ragas) penalizes incomplete answers.\",\n    \"The survey paper states that Answer Relevance requires generated answers to be directly pertinent to posed questions.\",\n    \"The survey paper states that Answer Relevance requires answers to effectively address the core inquiry.\",\n    \"The primary focus of Answer Relevance (Ragas) is the appropriateness and completeness of the answer relative to the question.\",\n    \"Directness (GraphRAG) is listed as a criterion for evaluating RAG-generated answers to global sensemaking questions.\",\n    \"Directness (GraphRAG) is listed alongside Comprehensiveness, Diversity, and Empowerment.\",\n    \"Directness (GraphRAG) is described as a validity test.\",\n    \"The focus of Directness (GraphRAG) is on whether the response gets straight to the point without unnecessary elaboration or digression.\",\n    \"Directness (GraphRAG) emphasizes the conciseness and immediacy of the answer.\",\n    \"Directness (GraphRAG) does not primarily focus on completeness or penalty for redundancy.\",\n    \"Answer Relevance (Ragas) emphasizes that the answer covers the question adequately.\",\n    \"Answer Relevance (Ragas) penalizes both redundancy and incompleteness.\",\n    \"Directness (GraphRAG) emphasizes that the answer immediately and plainly addresses the query.\",\n    \"Directness (GraphRAG) serves as a check that the response is not overly diffuse.\",\n    \"The GraphRAG study found that vector RAG produces the most direct responses across all comparisons.\",\n    \"In the GraphRAG results table, the source-text summarization baseline (SS) scores 50 on Directness.\",\n    \"In the GraphRAG results table, the GraphRAG community-level approaches (C0\u2013C3) score in the range of 35\u201340 on Directness.\",\n    \"The simpler vector RAG baseline outperforms the more elaborate GraphRAG approaches on the Directness criterion.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 483,
+    "prompt_eval_count": 499,
+    "total_duration": 3928551323
+  }
+}

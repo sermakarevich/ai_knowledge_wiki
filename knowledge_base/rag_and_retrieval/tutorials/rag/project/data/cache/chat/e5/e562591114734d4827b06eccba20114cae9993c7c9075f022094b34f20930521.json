@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n|70,096|8,886|10,570|\n\n\n\nTable 1: Number of questions in each QA dataset. The two columns of **Train** denote the original training examples in the dataset and the actual questions used for training DPR after filtering. See text for more details. \n\nas well as various Web sources and is intended for open-domain QA from unstructured corpora. **SQuAD v1.1** (Rajpurkar et al., 2016) is a popular benchmark dataset for reading comprehension. Annotators were presented with a Wikipedia paragraph, and asked to write questions that could be answered from the given text. Although SQuAD has been used previously for open-domain QA research, it is not ideal because many questions lack context in absence of the provided\n\n[excerpt 2]\n well as various Web sources and is intended for open-domain QA from unstructured corpora. **SQuAD v1.1** (Rajpurkar et al., 2016) is a popular benchmark dataset for reading comprehension. Annotators were presented with a Wikipedia paragraph, and asked to write questions that could be answered from the given text. Although SQuAD has been used previously for open-domain QA research, it is not ideal because many questions lack context in absence of the provided paragraph. We still include it in our experiments for providing a fair comparison to previous work and we will discuss more in Section 5.1. \n\n**Selection of positive passages** Because only pairs of questions and answers are provided in TREC, WebQuestions and TriviaQA<sup>6</\n\n[excerpt 3]\n improved further in some cases by combining DPR with BM25 in both single- and multi-dataset settings. \n\nWe conjecture that the lower performance on SQuAD is due to two reasons. First, the annotators wrote questions after seeing the passage. As a result, there is a high lexical overlap between passages and questions, which gives BM25 a clear advantage. Second, the data was collected from only 500+ Wikipedia articles and thus the distribution of training examples is extremely biased, as argued previously by Lee et al. (2019). \n\n### **5.2 Ablation Study on Model Training** \n\nTo understand further how different model training options affect the results, we conduct several additional experiments and discuss our findings below. \n\n\n\n<!-- page 6 -->\n**Sample efficiency** We explore",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The study evaluates DPR on datasets including SQuAD v1.1 (Rajpurkar et al., 2016), TREC, WebQuestions, and TriviaQA, noting that SQuAD is suboptimal for open-domain QA due to high lexical overlap between questions and passages and a biased distribution from only 500+ Wikipedia articles, which favors BM25. Table 1 reports training set sizes of 70,096, 8,886, and 10,570 questions, while the text highlights that combining DPR with BM25 can improve performance and discusses ablation studies on model training options.",
+  "usage": {
+    "eval_count": 139,
+    "prompt_eval_count": 562,
+    "total_duration": 17829504106
+  }
+}

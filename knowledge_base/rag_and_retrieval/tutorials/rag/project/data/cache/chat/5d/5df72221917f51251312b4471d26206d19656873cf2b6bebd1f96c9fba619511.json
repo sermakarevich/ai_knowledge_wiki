@@ -1,0 +1,27 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: WebQuestions\n\nDescription List:\n\n```\n{\"Description\": \"WebQuestions is a dataset used to evaluate RAG models. RAG achieves state-of-the-art results on this open question answering task.\"}\n{\"Description\": \"WebQuestions (WQ) is a small open-domain QA dataset used for evaluation, with models initialized using the NQ RAG model.\"}\n{\"Description\": \"WebQuestions is a dataset used for open-domain question answering, where RAG sets a new state of the art.\"}\n{\"Description\": \"WebQuestions is a dataset used for open-domain QA, where RAG trains on multiple annotation examples to improve accuracy.\"}\n{\"Description\": \"A question answering dataset consisting of questions selected using the Google Suggest API, with answers being entities in Freebase.\"}\n{\"Description\": \"WebQuestions is a dataset where retrieval performance improves modestly with more training examples.\"}\n{\"Description\": \"WebQuestions is a smaller dataset used to test the cross-dataset generalization capability of the DPR model.\"}\n{\"Description\": \"WebQuestions (WQ) is a small dataset used for evaluating question answering models, where the multidataset setting has a clear advantage.\"}\n```\n\n---Output---",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 32768,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "WebQuestions, also known as WQ, is a small-scale, open-domain question answering dataset primarily utilized for evaluating the performance of Retrieval-Augmented Generation (RAG) and Dense Passage Retrieval (DPR) models. The dataset consists of questions selected using the Google Suggest API, with the corresponding answers being entities within the Freebase knowledge base. Due to its manageable size, WebQuestions serves as a standard benchmark for assessing model accuracy and retrieval capabilities in open-domain settings.\n\nIn the context of RAG models, WebQuestions is a key evaluation metric where RAG has achieved state-of-the-art results. Models are often initialized using parameters from the Natural Questions (NQ) RAG model to leverage pre-trained knowledge. Performance on this dataset improves modestly as the number of training examples increases, indicating that training on multiple annotation examples enhances accuracy. Furthermore, evaluations on WebQuestions demonstrate that a multidataset training setting provides a clear advantage over single-dataset approaches, suggesting that exposure to diverse data sources improves overall question answering performance.\n\nAdditionally, WebQuestions is employed to test the cross-dataset generalization capabilities of retrieval models, particularly the DPR model. By using this smaller dataset for evaluation, researchers can measure how well models trained on larger corpora transfer their learning to different but related question answering tasks. The consistent use of WebQuestions across various studies highlights its importance as a reliable benchmark for measuring the efficacy of retrieval and generation components in modern question answering systems.",
+  "usage": {
+    "eval_count": 294,
+    "prompt_eval_count": 680,
+    "total_duration": 17149766119
+  }
+}

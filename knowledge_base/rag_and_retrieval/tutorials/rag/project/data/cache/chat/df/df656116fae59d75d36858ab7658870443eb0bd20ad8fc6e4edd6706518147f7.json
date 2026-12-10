@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer the question using only the given excerpts from papers, citing the paper id. If the excerpts are not enough, say so.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[2112.01488] We thus primarily used results and models from the rich recent literature on these problems, with models like RocketQAv2 and SPLADEv2.\n\n[2309.15217] We therefore focus on metrics that are fully self-contained and reference-free. We focus in particular three quality aspects, which we argue are of central importance.\n\nQuestion: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the approaches differ in their reliance on external references and the specific focus of the evaluation:\n\n*   **Passage A ([2112.01488])** relies on established results and models from existing literature (specifically citing RocketQAv2 and SPLADEv2) to address the problems, implying an approach grounded in prior work and specific model implementations.\n*   **Passage B ([2309.15217])** explicitly focuses on metrics that are \"fully self-contained and reference-free,\" prioritizing specific quality aspects that are argued to be of central importance, rather than relying on external references or specific named models.\n\nTherefore, Passage A uses existing models and literature, while Passage B uses self-contained, reference-free metrics.",
+  "usage": {
+    "eval_count": 163,
+    "prompt_eval_count": 153,
+    "total_duration": 2181470926
+  }
+}

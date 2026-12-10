@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers differ in their external knowledge sources as follows:\n\n*   **RAG** retrieves from a **document index** comprised of **raw text**, which is described as a large external memory that is human-readable and human-writable [rag \u00a75 Related Work].\n*   **CRAG** integrates **large-scale web searches** as a strategic extension, specifically using a commercial web search API to generate URL links and navigate web pages, with a preference for authoritative sources like **Wikipedia** to mitigate bias [crag \u00a74.5 Web Search].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAG retrieves from a document index.\",\n    \"The RAG document index is comprised of raw text.\",\n    \"The RAG document index is described as a large external memory.\",\n    \"The RAG document index is human-readable.\",\n    \"The RAG document index is human-writable.\",\n    \"CRAG integrates large-scale web searches.\",\n    \"CRAG uses a commercial web search API.\",\n    \"CRAG generates URL links using the web search API.\",\n    \"CRAG navigates web pages using the web search API.\",\n    \"CRAG has a preference for authoritative sources.\",\n    \"Wikipedia is an example of an authoritative source preferred by CRAG.\",\n    \"CRAG prefers authoritative sources to mitigate bias.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 172,
+    "prompt_eval_count": 151,
+    "total_duration": 1852944136
+  }
+}

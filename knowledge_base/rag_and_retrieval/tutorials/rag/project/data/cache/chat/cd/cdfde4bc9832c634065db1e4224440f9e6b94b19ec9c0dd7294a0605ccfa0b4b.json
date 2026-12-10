@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: The two approaches differ fundamentally in how they handle retrieved evidence:\n\n**RAG on FEVER (Passage A):** The RAG paper explicitly states that \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence\" [rag \u00a73.4 Fact Verification]. The model simply retrieves documents and uses them as context for classification, mapping FEVER labels (supports/refutes/not enough info) to single output tokens and training with claim-class pairs. There is no mechanism to evaluate, filter, or correct the quality of the retrieved documents\u2014they are incorporated as-is into the generation/classification process. The rationale given is practical: \"retrieval supervision signals aren't available\" in many real-world settings [rag \u00a73.4 Fact Verification].\n\n**CRAG (Passage B):** In contrast, CRAG is specifically designed to address the problem that \"most conventional RAG approaches indiscriminately incorporate the retrieved documents, regardless of whether these documents are relevant or not\" [crag \u00a71 Introduction]. It introduces a lightweight retrieval evaluator that assesses the \"overall quality of retrieved documents for a query\" and quantifies a confidence degree to trigger corrective actions of {Correct, Incorrect, Ambiguous} [crag \u00a71 Introduction]. When retrieval is judged incorrect or ambiguous, CRAG integrates large-scale web searches as a \"strategic extension\" to broaden the retrieved information [crag \u00a71 Introduction]. Additionally, a \"decompose-then-recompose algorithm\" is applied to \"optimize the extraction of key insights and minimize the inclusion of non-essential elements\" [crag \u00a71 Introduction].\n\n**Summary of the key difference:** RAG for FEVER uses retrieved evidence passively and without any quality assessment or filtering, while CRAG actively evaluates, corrects, and refines retrieved documents before they inform generation\u2014treating poor retrieval as a failure mode to be detected and remediated rather than simply accepting whatever the retriever returns.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Passage A (RAG) does not use supervision on retrieved evidence while Passage B (CRAG) actively evaluates and refines documents, which aligns perfectly with the reference answer's distinction between passive use and active refinement strategies.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 571,
+    "total_duration": 1358545488
+  }
+}

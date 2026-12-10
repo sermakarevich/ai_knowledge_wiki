@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in other passages (specifically those describing SELF-RAG and CRAG) in the following ways regarding the use of retrieved evidence:\n\n**1. RAG (FEVER Task) Approach:**\n*   **Indiscriminate Use:** The RAG model for FEVER does not explicitly filter or critique the relevance of individual retrieved documents before using them for classification. It retrieves documents and uses the representation of the final hidden state to classify the claim [rag \u00a7Details on FEVER].\n*   **No Relevance Critique:** Unlike systems that generate critique tokens to evaluate relevance, the FEVER RAG approach relies on the retrieval mechanism to find evidence, noting that it does not use supervision on retrieved evidence [rag \u00a73.4 Fact Verification].\n*   **Marginalization:** It marginalizes across documents to obtain class probabilities, implying that all retrieved documents contribute to the final decision without an explicit \"relevance\" gate [rag \u00a7Details on FEVER].\n\n**2. Context Selection Strategies (SELF-RAG and CRAG):**\n*   **Explicit Relevance Critique:** SELF-RAG employs a specific \"Relevant\" ($IS_{REL}$) critique token to determine whether retrieved evidence provides useful information. If the evidence is deemed \"Irrelevant,\" the model indicates that the answer may not be factually grounded and can choose not to use it [self_rag \u00a7Relevant ( I S R El )].\n*   **Dynamic Retrieval Decision:** SELF-RAG dynamically decides *when* to retrieve based on a \"Retrieve\" token, allowing it to skip retrieval if factual grounding is unnecessary [self_rag \u00a7Adaptive retrieval with threshold].\n*   **Filtering Irrelevant Information:** CRAG highlights that conventional RAG approaches \"indiscriminately incorporate the",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from the context selection strategies of SELF-RAG and CRAG.\",\n    \"The RAG model for FEVER does not explicitly filter the relevance of individual retrieved documents before using them.\",\n    \"The RAG model for FEVER does not critique the relevance of individual retrieved documents before using them.\",\n    \"The RAG model for FEVER uses the representation of the final hidden state to classify the claim.\",\n    \"The FEVER RAG approach does not use supervision on retrieved evidence.\",\n    \"The FEVER RAG approach marginalizes across documents to obtain class probabilities.\",\n    \"In the FEVER RAG approach, all retrieved documents contribute to the final decision.\",\n    \"The FEVER RAG approach does not use an explicit relevance gate.\",\n    \"SELF-RAG employs a specific 'Relevant' critique token.\",\n    \"The 'Relevant' critique token in SELF-RAG is denoted as $IS_{REL}$.\",\n    \"SELF-RAG uses the 'Relevant' critique token to determine whether retrieved evidence provides useful information.\",\n    \"If evidence is deemed 'Irrelevant' in SELF-RAG, the model indicates that the answer may not be factually grounded.\",\n    \"If evidence is deemed 'Irrelevant' in SELF-RAG, the model can choose not to use it.\",\n    \"SELF-RAG dynamically decides when to retrieve based on a 'Retrieve' token.\",\n    \"SELF-RAG can skip retrieval if factual grounding is unnecessary.\",\n    \"CRAG highlights that conventional RAG approaches indiscriminately incorporate retrieved information.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 350,
+    "prompt_eval_count": 422,
+    "total_duration": 9125040179
+  }
+}

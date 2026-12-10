@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **[2404.16130]**: This paper proposes **GraphRAG**, which utilizes a knowledge graph index and applies graph-based community detection to create a thematic partitioning. It recursively creates increasingly global summaries using an LLM to summarize this community hierarchy, contrasting with standard flat chunk retrieval [2404.16130].\n*   **[2312.10997]**: This survey paper discusses several structural and iterative approaches:\n    *   It describes **Hierarchical Index Structures** (such as those implemented by **RAPTOR** [63] and **ToC** [57]) where files are arranged in parent-child relationships with data summaries stored at each node to aid in swift traversal and determine which chunks to extract [2312.10997].\n    *   It details **Knowledge Graph Indexes** used by methods like **G-Retriever** [84] and **RoG** [83], which construct hierarchical structures or use graph neural networks to transform retrieval into instructions for LLMs, enhancing consistency and reducing hallucinations [2312.10997].\n    *   It categorizes **Iterative Retrieval** methods (e.g., **Iter-RetGen** [14], **1-Pager** [68], **DSP** [23]) that involve alternating between retrieval and generation steps to refine the user query or provide more comprehensive knowledge, as opposed to a single \"once\" retrieval step [2312.10997].\n*   **[2310.11511]**: This paper introduces **Self-RAG**, which implements a **self-reflective loop**. Unlike standard RAG that retrieves once, Self-RAG trains an LM to reflect on its generation process, determining on-demand if retrieval is helpful, evaluating the relevance of retrieved passages, and generating critique tokens to select the best output in terms of factuality and quality [2310.11511].\n*   **[2401.18059]**: This paper presents **RAPTOR**, which uses a recursive tree-based approach (tree-organized retrieval) to build hierarchical structures for information retrieval, addressing the limitations of contiguous segmentation in standard chunking methods [2401.18059].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Paper [2404.16130] proposes GraphRAG.\",\n    \"GraphRAG utilizes a knowledge graph index.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning.\",\n    \"GraphRAG recursively creates increasingly global summaries using an LLM.\",\n    \"GraphRAG summarizes a community hierarchy.\",\n    \"GraphRAG contrasts with standard flat chunk retrieval.\",\n    \"Paper [2312.10997] is a survey paper.\",\n    \"Paper [2312.10997] discusses structural and iterative approaches.\",\n    \"Paper [2312.10997] describes Hierarchical Index Structures.\",\n    \"RAPTOR [63] implements Hierarchical Index Structures.\",\n    \"ToC [57] implements Hierarchical Index Structures.\",\n    \"In Hierarchical Index Structures, files are arranged in parent-child relationships.\",\n    \"In Hierarchical Index Structures, data summaries are stored at each node.\",\n    \"Hierarchical Index Structures aid in swift traversal.\",\n    \"Hierarchical Index Structures help determine which chunks to extract.\",\n    \"Paper [2312.10997] details Knowledge Graph Indexes.\",\n    \"G-Retriever [84] uses Knowledge Graph Indexes.\",\n    \"RoG [83] uses Knowledge Graph Indexes.\",\n    \"Methods using Knowledge Graph Indexes construct hierarchical structures.\",\n    \"Methods using Knowledge Graph Indexes use graph neural networks to transform retrieval into instructions for LLMs.\",\n    \"Knowledge Graph Indexes enhance consistency.\",\n    \"Knowledge Graph Indexes reduce hallucinations.\",\n    \"Paper [2312.10997] categorizes Iterative Retrieval methods.\",\n    \"Iter-RetGen [14] is an Iterative Retrieval method.\",\n    \"1-Pager [68] is an Iterative Retrieval method.\",\n    \"DSP [23] is an Iterative Retrieval method.\",\n    \"Iterative Retrieval methods involve alternating between retrieval and generation steps.\",\n    \"Iterative Retrieval methods refine the user query.\",\n    \"Iterative Retrieval methods provide more comprehensive knowledge.\",\n    \"Iterative Retrieval contrasts with a single 'once' retrieval step.\",\n    \"Paper [2310.11511] introduces Self-RAG.\",\n    \"Self-RAG implements a self-reflective loop.\",\n    \"Standard RAG retrieves once.\",\n    \"Self-RAG trains an LM to reflect on its generation process.\",\n    \"Self-RAG determines on-demand if retrieval is helpful.\",\n    \"Self-RAG evaluates the relevance of retrieved passages.\",\n    \"Self-RAG generates critique tokens to select the best output.\",\n    \"Self-RAG selects output based on factuality and quality.\",\n    \"Paper [2401.18059] presents RAPTOR.\",\n    \"RAPTOR uses a recursive tree-based approach.\",\n    \"RAPTOR uses tree-organized retrieval.\",\n    \"RAPTOR builds hierarchical structures for information retrieval.\",\n    \"RAPTOR addresses the limitations of contiguous segmentation in standard chunking methods.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 695,
+    "prompt_eval_count": 558,
+    "total_duration": 11354441091
+  }
+}

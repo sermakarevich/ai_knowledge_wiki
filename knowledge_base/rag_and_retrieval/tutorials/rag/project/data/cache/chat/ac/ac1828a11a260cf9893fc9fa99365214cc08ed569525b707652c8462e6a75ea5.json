@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 3 METHODS\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 3 METHODS\n the unique aspects of our clustering approach is the use of soft clustering, where nodes can belong to multiple clusters without requiring a fixed number of clusters. This flexibility is essential because individual text segments often contain information relevant to various topics, thereby warranting their inclusion in multiple summaries. \n\nOur clustering algorithm is based on Gaussian Mixture Models (GMMs), an approach that offers both flexibility and a probabilistic framework. GMMs assume that data points are generated from a mixture of several Gaussian distributions. \n\n3 \n\n\n\n<!-- page 4 -->\nPublished as a conference paper at ICLR 2024 \n\nGiven a set of _N_ text segments, each represented as a _d_ -dimensional dense vector embedding, the likelihood of a text vector, **x** , given its membership in the _k_<sup>_th_</sup> Gaussian distribution, is denoted by _P_ ( **x** _|k_ ) = _N_ ( **x** ; _\u00b5k,_ **\u03a3** _k_ ). The overall probability distribution is a weighted combination _P_ ( **x** ) = \ufffd _Kk_ =1<sup>_\u03c0kN_(</sup><sup>**x**;</sup><sup>_\u00b5k,_</sup><sup>**\u03a3**</sup><sup>_k_), where</sup><sup>_\u03c0k_signifies the mixture weight for the</sup><sup>_k_thGaussian distribution.</sup> \n\nThe high dimensionality of vector embeddings presents a challenge for traditional GMMs, as distance metrics may behave poorly when used to measure similarity in high-dimensional spaces (Aggarwal et al., 2001). To mitigate this, we employ Uniform Manifold Approximation and Projection (UMAP), a manifold learning technique for dimensionality reduction (McInnes et al., 2018). The number of nearest neighbors parameter, _n_ _~~n~~ eighbors_ , in UMAP determines the balance between the preservation of local and global structures. Our algorithm varies _n_ _~~n~~ eighbors_ to create a hierarchical clustering structure: it first identifies global clusters and then performs local clustering within these global clusters. This two-step clustering process captures a broad spectrum of relationships among the text data, from broad themes to specific details. \n\nShould a local cluster\u2019s combined context ever exceed the summarization model\u2019s token threshold, our algorithm recursively applies clustering within the cluster, ensuring that the context remains within the token threshold. \n\nTo determine the optimal number\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The RAPTOR model constructs a hierarchical tree of text summaries by recursively embedding, clustering, and summarizing chunks to enable retrieval across different levels of abstraction. This section details the specific clustering methodology used to build that tree, explaining how Gaussian Mixture Models and UMAP dimensionality reduction are applied to group text segments into soft clusters.",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 859,
+    "total_duration": 1597213412
+  }
+}

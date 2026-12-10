@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the two passages address the role of retrieved evidence in fundamentally different ways:\n\n**FEVER task (Passage A \u2013 [rag]):** The RAG approach to FEVER explicitly **does not use supervision on retrieved evidence**. The paper states: \"Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren't available, and models that do not require such supervision will be applicable to a wider range of tasks\" [rag \u00a73.4 Fact Verification]. Instead, the model maps FEVER class labels (supports, refutes, not enough info) to single output tokens and \"directly train[s] with claim-class pairs\" [rag \u00a73.4 Fact Verification]. The retrieved Wikipedia evidence serves as context for the model to reason over, but the training signal is the classification label itself, not the quality or selection of the retrieved passages.\n\n**Context selection strategies (Passage B \u2013 [rag_survey]):** The survey, by contrast, treats the quality and relevance of retrieved evidence as a **central concern** of the pipeline. It highlights that \"the retrieval phase often struggles with precision and recall, leading to the selection of misaligned or irrelevant chunks, and the missing of crucial information\" [rag_survey \u00a7A. Naive RAG]. It further notes that \"determining the significance and relevance of various passages\" adds complexity, and that \"a single retrieval based on the original query may not suffice to acquire adequate context information\" [rag_survey \u00a7A. Naive RAG]. Advanced RAG addresses these issues through \"pre-retrieval and post-retrieval strategies,\" \"a sliding window approach, fine-grained segmentation, and the incorporation of metadata\" [rag_survey \u00a7B. Advanced RAG]. Additionally, the survey raises the robustness concern that \"the presence of noise or contradictory information during retrieval can detrimentally affect RAG's output quality,\" noting that \"Misinformation can be worse than no information at all\" [rag_survey \u00a7B. RAG Robustness].\n\n**Key difference:** In the FEVER setting, RAG deliberately **decouples training from retrieval quality**, relying on the model's ability to reason over whatever evidence is retrieved without needing retrieval-specific supervision. In the survey's discussion, the **quality, relevance, and selection of retrieved evidence are treated as first-order problems** that require dedicated strategies (segmentation, metadata, re-ranking, robustness checks) to ensure the context provided to the generator is accurate and sufficient.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two passages address the role of retrieved evidence in fundamentally different ways.\",\n    \"Passage A discusses the FEVER task.\",\n    \"Passage A describes a RAG approach to FEVER.\",\n    \"The RAG approach to FEVER in Passage A does not use supervision on retrieved evidence.\",\n    \"Most other approaches to FEVER use supervision on retrieved evidence.\",\n    \"Retrieval supervision signals are often unavailable in real-world applications.\",\n    \"Models that do not require retrieval supervision are applicable to a wider range of tasks.\",\n    \"The model in Passage A maps FEVER class labels to single output tokens.\",\n    \"The FEVER class labels include supports, refutes, and not enough info.\",\n    \"The model in Passage A is trained directly with claim-class pairs.\",\n    \"Retrieved Wikipedia evidence serves as context for the model to reason over in Passage A.\",\n    \"The training signal in Passage A is the classification label itself.\",\n    \"The training signal in Passage A is not the quality or selection of retrieved passages.\",\n    \"Passage B is a survey.\",\n    \"Passage B treats the quality and relevance of retrieved evidence as a central concern.\",\n    \"The retrieval phase often struggles with precision and recall according to Passage B.\",\n    \"Struggles in retrieval lead to the selection of misaligned or irrelevant chunks according to Passage B.\",\n    \"Struggles in retrieval lead to the missing of crucial information according to Passage B.\",\n    \"Determining the significance and relevance of various passages adds complexity according to Passage B.\",\n    \"A single retrieval based on the original query may not suffice to acquire adequate context information according to Passage B.\",\n    \"Advanced RAG addresses retrieval issues through pre-retrieval and post-retrieval strategies.\",\n    \"Advanced RAG uses a sliding window approach.\",\n    \"Advanced RAG uses fine-grained segmentation.\",\n    \"Advanced RAG incorporates metadata.\",\n    \"The presence of noise or contradictory information during retrieval can detrimentally affect RAG's output quality according to Passage B.\",\n    \"Misinformation can be worse than no information at all according to Passage B.\",\n    \"In the FEVER setting, RAG decouples training from retrieval quality.\",\n    \"In the FEVER setting, the model relies on its ability to reason over retrieved evidence without retrieval-specific supervision.\",\n    \"In the survey's discussion, the quality of retrieved evidence is treated as a first-order problem.\",\n    \"In the survey's discussion, the relevance of retrieved evidence is treated as a first-order problem.\",\n    \"In the survey's discussion, the selection of retrieved evidence is treated as a first-order problem.\",\n    \"Dedicated strategies are required to ensure the context provided to the generator is accurate and sufficient according to Passage B.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 600,
+    "prompt_eval_count": 562,
+    "total_duration": 4943457050
+  }
+}

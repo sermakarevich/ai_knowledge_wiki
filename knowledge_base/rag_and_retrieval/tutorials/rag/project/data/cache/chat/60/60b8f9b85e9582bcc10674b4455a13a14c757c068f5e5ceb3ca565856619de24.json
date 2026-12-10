@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. GraphRAG**\n*   **Structural Alternative (Knowledge Graphs & Hierarchies):** GraphRAG proposes generating a graph index from source data and applying graph-based community detection to create a thematic partitioning. It recursively creates increasingly global summaries by using an LLM to summarize spanning this community hierarchy, contrasting with approaches that rely on standard chunking or simple hierarchical indexing [graphrag \u00a72.1].\n*   **Iterative/Recursive Process:** The method involves iteratively aggregating summaries into global summaries, leveraging the inherent modularity of graphs to partition them into nested modular communities [graphrag \u00a72.2].\n\n**2. RAPTOR**\n*   **Structural Alternative (Hierarchical Trees):** RAPTOR employs recursive-abstractive summarization to build a tree-organized retrieval structure. It summarizes smaller text chunks and integrates them to form summaries of larger sections, retaining intermediate nodes to store varying levels of detail. This allows the model to find and group distant interdependencies within the text, which standard contiguous segmentation might miss [raptor \u00a72].\n\n**3. RAG Survey (General RAG Systems)**\n*   **Structural Alternative (Hierarchical & Knowledge Graph Indexes):** The survey describes \"Structural Index\" methods, including hierarchical index structures where files are arranged in parent-child relationships with data summaries stored at each node to aid swift traversal. It also highlights Knowledge Graph indexes that delineate connections between concepts and entities, transforming retrieval into instructions that LLMs can comprehend to enhance accuracy and reduce hallucinations [rag_survey \u00a7B. Indexing Optimization].\n\n**4. Other Cited Works (Contextual References)**\n*   **LlamaIndex:** Mentioned in the RAPTOR excerpt as a method that mitigates lossy compression",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG proposes generating a graph index from source data.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning.\",\n    \"GraphRAG recursively creates increasingly global summaries.\",\n    \"GraphRAG uses an LLM to summarize spanning a community hierarchy.\",\n    \"GraphRAG contrasts with approaches that rely on standard chunking.\",\n    \"GraphRAG contrasts with approaches that rely on simple hierarchical indexing.\",\n    \"GraphRAG involves iteratively aggregating summaries into global summaries.\",\n    \"GraphRAG leverages the inherent modularity of graphs to partition them into nested modular communities.\",\n    \"RAPTOR employs recursive-abstractive summarization to build a tree-organized retrieval structure.\",\n    \"RAPTOR summarizes smaller text chunks and integrates them to form summaries of larger sections.\",\n    \"RAPTOR retains intermediate nodes to store varying levels of detail.\",\n    \"RAPTOR allows the model to find and group distant interdependencies within the text.\",\n    \"Standard contiguous segmentation might miss distant interdependencies within the text.\",\n    \"The RAG Survey describes 'Structural Index' methods.\",\n    \"The RAG Survey describes hierarchical index structures where files are arranged in parent-child relationships.\",\n    \"In hierarchical index structures, data summaries are stored at each node to aid swift traversal.\",\n    \"The RAG Survey highlights Knowledge Graph indexes that delineate connections between concepts and entities.\",\n    \"Knowledge Graph indexes transform retrieval into instructions that LLMs can comprehend.\",\n    \"Knowledge Graph indexes enhance accuracy and reduce hallucinations.\",\n    \"LlamaIndex is mentioned in the RAPTOR excerpt.\",\n    \"LlamaIndex is described as a method that mitigates lossy compression.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 371,
+    "prompt_eval_count": 422,
+    "total_duration": 3116186367
+  }
+}

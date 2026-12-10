@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, the following researched/systems propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR** (from the `[raptor]` context): Proposes a **hierarchical tree structure** where text chunks are recursively clustered and summarized to create a tree from the bottom up, allowing retrieval at different levels of abstraction.\n*   **G-Retriever** (from the `[rag_survey]` context): Integrates **Knowledge Graphs (KGs)** and Graph Neural Networks (GNNs) to enhance graph comprehension and uses the Prize-Collecting Steiner Tree optimization for targeted graph retrieval.\n*   **KnowledGPT** (from the `[rag_survey]` context): Uses **Knowledge Bases/Graphs** to generate search queries and store knowledge in a personalized base.\n*   **KGP** (from the `[rag_survey]` context): Proposes building an index between multiple documents using a **Knowledge Graph** consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity).\n*   **Selfmem** (from the `[rag_survey]` context): Uses an **iterative/self-reflective loop** where it creates an unbounded memory pool and uses a memory selector to choose outputs that serve as dual problems to the original question, self-enhancing the generative model.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a hierarchical tree structure.\",\n    \"RAPTOR recursively clusters text chunks.\",\n    \"RAPTOR summarizes text chunks to create a tree.\",\n    \"RAPTOR creates its tree structure from the bottom up.\",\n    \"RAPTOR allows retrieval at different levels of abstraction.\",\n    \"G-Retriever integrates Knowledge Graphs.\",\n    \"G-Retriever integrates Graph Neural Networks.\",\n    \"G-Retriever uses Knowledge Graphs and Graph Neural Networks to enhance graph comprehension.\",\n    \"G-Retriever uses the Prize-Collecting Steiner Tree optimization.\",\n    \"G-Retriever uses the Prize-Collecting Steiner Tree optimization for targeted graph retrieval.\",\n    \"KnowledGPT uses Knowledge Bases or Graphs to generate search queries.\",\n    \"KnowledGPT stores knowledge in a personalized base.\",\n    \"KGP proposes building an index between multiple documents.\",\n    \"KGP uses a Knowledge Graph for its index.\",\n    \"The KGP Knowledge Graph consists of nodes and edges.\",\n    \"KGP nodes represent paragraphs or structures.\",\n    \"KGP edges represent semantic or lexical similarity.\",\n    \"Selfmem uses an iterative or self-reflective loop.\",\n    \"Selfmem creates an unbounded memory pool.\",\n    \"Selfmem uses a memory selector to choose outputs.\",\n    \"Selfmem outputs serve as dual problems to the original question.\",\n    \"Selfmem self-enhances the generative model.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 322,
+    "prompt_eval_count": 321,
+    "total_duration": 3046893785
+  }
+}

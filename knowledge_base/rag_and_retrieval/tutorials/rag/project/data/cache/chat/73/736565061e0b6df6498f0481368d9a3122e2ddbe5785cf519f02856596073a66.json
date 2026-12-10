@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\n\nPassage:\n an analysis of the effect of training data size. We conduct the ablation studies on three datasets, PopQA, PubHealth, and ASQA. On ASQA, we evaluate models on sampled 150 instances and exclude ablations involving adaptive or no retrieval processes. \n\nWe show in Table 3a the ablation results. The top part of the table shows results for training ablations, and the bottom part is for inference ablations. We see that all components play important roles. We also observe a large performance gap between SELF-RAG and No Retriever or Critic baselines across tasks, indicating that training an LM with those models largely contributes to the performance gain of SELF-RAG. Using the top passages regardless of their relevance (Retrieve top 1) as in conventional RAG approaches causes a large drop in PopQA and ASQA, and removing **<mark>I</mark> S** **<mark>S</mark> UP** during the beam search results hurts performance on ASQA. This demonstrates the effectiveness of SELF-RAG\u2019s capabilities of carefully selecting generations based fine-grained multiple criterion, instead of naively using all of the top passages from the retrieval model or solely depending on relevance scores. \n\n**Effects of inference-time customization.** One key benefit of our proposed framework is that it enables us to control how much each critique type affects the final generation sampling. We analyze the effects of different parameter weights on the top of our 7B model during inference time on ASQA, where multiple evaluation aspects are considered. Figure 3b shows the effects of changing the weighting term for **<mark>I</mark> S** **<mark>S</mark> UP** , which criticizes how supported the output is by the text passage. As the figure shows, increasing the weight leads to positive effects on the models\u2019 citation precision since this puts more emphasis on whether model generation is supported by the evidence. On the \n\n9 \n\n\n\n<!-- page 10 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\n55<br>50 73 Pop Bio.<br>60<br>45<br>72 S & P 92.5 70.0<br>40<br>I S R EL 95.0 90.0<br>35 71 40 I S S UP 90.0 85.0<br>0 50 100 150 0 100 0 100<br>Num of training (k) Num of training (k) Num of training (k)<br>(d) Human evaluation on PopQA<br>(a) PopQA (b) PubHealth (c) ASQA (prec) and Bio generation.<br>Perfomance<br><!-- End of picture text -->\n\nFigure 4: **Training scale and Human analysis:** (a) (b) (c) **Training scale analysis** shows the effect of the training data scale on PopQA, PubHealth and ASQA (citation precision), respectively. (d) **Human analysis** on SELF-RAG outputs as well as reflection tokens. \n\ncontrary, a larger weight results in lower MAUVE scores: when generation gets longer and more fluent, there are often more claims that are not fully supported by citations, consistent with findings by Liu et al. (2023a). Our framework lets practitioners choose and customize models\u2019 behaviors at test time by adjusting such parameters without requiring additional training. \n\n**Efficiency and accuracy trade-off.** Using our framework, practitioners can adjust how often retrieval occurs using the token probability of reward tokens. We evaluate how this adaptive threshold affects overall accuracy and frequency of retrieval, and we evaluate the performance with varying numbers of threshold _\u03b4_ (larger _\u03b4_ results in less retrieval) on PubHealth and PopQA. Figure 3c shows that the model\u2019s retrieval frequencies dramatically change on both datasets. as _\u03b4_ varies. On one hand, performance deterioration by retrieving less is smaller on\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 938,
+    "total_duration": 877888323
+  }
+}

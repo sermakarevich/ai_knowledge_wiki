@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe approach to evaluation metrics in Passage A (the RAG survey) differs from Passage B (the CRAG paper) in scope and purpose. Passage A provides a comprehensive categorization of various metrics (such as Accuracy, BLEU, and ROUGE) mapped to specific RAG evaluation aspects like faithfulness and context relevance. It notes that these are traditional measures that lack standardization and highlights the use of LLM-based automated tools (like RAGAS and ARES) to adjudicate quality. In contrast, Passage B adopts a focused, pragmatic approach by selecting specific, established metrics (Accuracy for most tasks and FactScore for biography generation) primarily to ensure direct comparability with previous studies and baselines, rather than exploring a wide range of evaluation dimensions.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A is a RAG survey.\",\n    \"Passage B is the CRAG paper.\",\n    \"The approach to evaluation metrics in Passage A differs from Passage B in scope.\",\n    \"The approach to evaluation metrics in Passage A differs from Passage B in purpose.\",\n    \"Passage A provides a comprehensive categorization of various metrics.\",\n    \"Passage A maps metrics to specific RAG evaluation aspects.\",\n    \"Accuracy is a metric mentioned in Passage A.\",\n    \"BLEU is a metric mentioned in Passage A.\",\n    \"ROUGE is a metric mentioned in Passage A.\",\n    \"Faithfulness is an RAG evaluation aspect mentioned in Passage A.\",\n    \"Context relevance is an RAG evaluation aspect mentioned in Passage A.\",\n    \"Passage A notes that the mentioned metrics are traditional measures.\",\n    \"Passage A notes that the mentioned metrics lack standardization.\",\n    \"Passage A highlights the use of LLM-based automated tools to adjudicate quality.\",\n    \"RAGAS is an LLM-based automated tool mentioned in Passage A.\",\n    \"ARES is an LLM-based automated tool mentioned in Passage A.\",\n    \"Passage B adopts a focused approach to evaluation metrics.\",\n    \"Passage B adopts a pragmatic approach to evaluation metrics.\",\n    \"Passage B selects specific, established metrics.\",\n    \"Passage B uses Accuracy for most tasks.\",\n    \"Passage B uses FactScore for biography generation.\",\n    \"Passage B selects metrics primarily to ensure direct comparability with previous studies.\",\n    \"Passage B selects metrics primarily to ensure direct comparability with baselines.\",\n    \"Passage B does not explore a wide range of evaluation dimensions.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 375,
+    "prompt_eval_count": 190,
+    "total_duration": 3463685603
+  }
+}

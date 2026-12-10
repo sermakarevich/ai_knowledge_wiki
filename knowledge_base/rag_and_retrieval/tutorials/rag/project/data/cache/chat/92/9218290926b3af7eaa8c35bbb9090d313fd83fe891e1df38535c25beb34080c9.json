@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (GraphRAG)** focuses on **claim-based metrics** derived from decomposing answers into factual claims. It defines two specific metrics:\n1.  **Comprehensiveness**: Measured as the average number of unique factual claims extracted from the answers.\n2.  **Diversity**: Measured by clustering the claims for each answer and calculating the average number of clusters.\nThis approach relies on an LLM-based method (Claimify) to identify and decompose sentences into self-contained factual claims [graphrag \u00a71].\n\n**Passage B (RAG Survey)** describes a **task-specific metric** approach where evaluations center on established metrics suitable for specific downstream tasks. Examples include:\n*   **EM and F1 scores** for question answering.\n*   **Accuracy** for fact-checking tasks.\n*   **BLEU and ROUGE** for general answer quality.\nThis approach utilizes tools like RALLE that base assessments on these task-specific metrics rather than a unified claim-decomposition framework [rag_survey \u00a7B].\n\n*(Note: The excerpts labeled [ragas] and [crag] also describe evaluation approaches, such as faithfulness scoring on a 0-10 scale and accuracy for multiple-choice tasks, but the primary contrast in the provided text between a \"claim extraction\" approach and a \"task-specific metric\" approach is found in [graphrag] and [rag_survey].)*",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes the GraphRAG approach.\",\n    \"Passage B describes the RAG Survey approach.\",\n    \"GraphRAG focuses on claim-based metrics.\",\n    \"GraphRAG metrics are derived from decomposing answers into factual claims.\",\n    \"GraphRAG defines a metric called Comprehensiveness.\",\n    \"Comprehensiveness is measured as the average number of unique factual claims extracted from answers.\",\n    \"GraphRAG defines a metric called Diversity.\",\n    \"Diversity is measured by clustering the claims for each answer.\",\n    \"Diversity is calculated as the average number of clusters.\",\n    \"GraphRAG relies on an LLM-based method to identify and decompose sentences into claims.\",\n    \"The LLM-based method used by GraphRAG is called Claimify.\",\n    \"The RAG Survey describes a task-specific metric approach.\",\n    \"The RAG Survey evaluation centers on metrics suitable for specific downstream tasks.\",\n    \"EM and F1 scores are used for question answering in the RAG Survey approach.\",\n    \"Accuracy is used for fact-checking tasks in the RAG Survey approach.\",\n    \"BLEU and ROUGE are used for general answer quality in the RAG Survey approach.\",\n    \"The RAG Survey approach utilizes tools like RALLE.\",\n    \"RALLE bases assessments on task-specific metrics.\",\n    \"The RAG Survey approach does not use a unified claim-decomposition framework.\",\n    \"The excerpts labeled [ragas] describe evaluation approaches.\",\n    \"The excerpts labeled [crag] describe evaluation approaches.\",\n    \"The [ragas] approach includes faithfulness scoring on a 0-10 scale.\",\n    \"The [crag] approach includes accuracy for multiple-choice tasks.\",\n    \"The primary contrast between a claim extraction approach and a task-specific metric approach is found in [graphrag] and [rag_survey].\"\n  ]\n}",
+  "usage": {
+    "eval_count": 414,
+    "prompt_eval_count": 347,
+    "total_duration": 3558930754
+  }
+}

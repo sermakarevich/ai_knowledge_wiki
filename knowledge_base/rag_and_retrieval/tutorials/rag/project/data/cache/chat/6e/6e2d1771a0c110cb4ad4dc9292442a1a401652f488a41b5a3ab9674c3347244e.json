@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **G Statistical Analysis**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **G Statistical Analysis**\n.001**|71.76|28.24|-6.3|**_<_0.001**|\n||C1<br>|SS<br>|75.44<br>|24.56<br>|-7.45<br>|**_<_0.001**<br>|74.72<br>|25.28<br>|-7.78<br>|**_<_0.001**<br>|\n||C2|SS|77.76|22.24|-8.17|**_<_0.001**|79.2|20.8|-8.34|**_<_0.001**|\n|**Comprehensiveness**|C3|SS|78.96|21.04|-8.12|**_<_0.001**|79.44|20.56|-8.44|**_<_0.001**|\n||TS|SS|8312|1688|-885|**_<_0001**|796|204|-827|**_<_0001**|\n||C0|C1|.<br>53.2|.<br>46.8|.<br>-1.96|**.**<br>0.389|.<br>51.92|.<br>48.08|.<br>-0.45|**.**<br>0.777|\n||C0|C2|50.24|49.76|-0.23|1|53.68|46.32|-1.54|0.371|\n||C1|C2|51.52|48.48|-1.62|0.633|57.76|42.24|-4.01|**_<_0.001**|\n||C0|C3|49.12|50.88|-0.56|1|52.16|47.84|-0.86|0.777|\n||C1|C3|50.32|49.68|-0.66|1|55.12|44.88|-2.94|**0.016**|\n||C2|C3|52.24|47.76|-1.97|0.389|58.64|41.36|-3.68|**0.002**|\n||C0|TS|50.24|49.76|-0.11|1|46.88|53.12|-1\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This statistical analysis section presents pairwise comparison results for the comprehensiveness metric, evaluating the performance of different community levels (C0-C3) and the total summary (TS) against a baseline. The data quantifies the significance of differences in user preference scores, demonstrating that higher-level community summaries and the total summary yield statistically significant improvements over lower-level components.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 1050,
+    "total_duration": 2343820503
+  }
+}

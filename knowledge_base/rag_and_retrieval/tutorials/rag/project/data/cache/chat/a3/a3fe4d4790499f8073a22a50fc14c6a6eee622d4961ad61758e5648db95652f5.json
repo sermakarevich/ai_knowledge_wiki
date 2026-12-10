@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided context, I can address the differences between RAG's approach to FEVER and the context selection strategies discussed alongside it, though I should note that the context does not explicitly label passages as \"Passage A\" and \"Passage B.\" I'll interpret \"Passage A\" as the RAG FEVER approach and \"Passage B\" as the retrieve-and-edit context selection strategies, both drawn from the same source.\n\n## RAG's Approach to FEVER (Passage A)\n\nRAG treats FEVER as a **retrieval-plus-classification** task. Specifically:\n\n- It retrieves evidence from Wikipedia and then reasons over that evidence to classify a claim as supported, refuted, or not enough information [1].\n- Crucially, RAG **does not use supervision on retrieved evidence**. It is supplied with only the claim and retrieves its own evidence, then maps class labels to single output tokens trained directly with claim-class pairs [1].\n- The system aggregates content from **several** pieces of retrieved content and learns **latent retrieval** of evidence documents [1].\n- In performance, RAG achieves an accuracy within 2.7% of a model (Thorne and Vlachos) that is given the gold evidence sentence directly, despite having to find its own evidence [1].\n- The top retrieved document is from a gold article in 71% of cases, and a gold article appears in the top 10 in 90% of cases [1].\n\n## Context Selection / Retrieve-and-Edit Strategies (Passage B)\n\nThe retrieve-and-edit approaches differ in several respects:\n\n- They retrieve a **similar training input-output pair** for a given input and then **edit** that retrieved item to produce the final output [1].\n- The emphasis is on **lightly editing a single retrieved item** rather than aggregating across multiple documents [1].\n- They retrieve **related training pairs** rather than evidence documents [1].\n- These approaches have been successful in domains like Machine Translation and Semantic Parsing [1].\n\n## Key Differences in Use of Retrieved Evidence\n\n| Aspect | RAG (FEVER) | Retrieve-and-Edit |\n|--------|-------------|-------------------|\n| **What is retrieved** | Evidence documents (e.g., Wikipedia articles) | Related training input-output pairs |\n| **How evidence is used** | Aggregated across several documents for classification | A single item is lightly edited to form the output |\n| **Supervision** | No supervision on retrieved evidence; trained on claim-class pairs | Implied use of the retrieved pair as a starting point |\n| **Retrieval type** | Latent retrieval learned end-to-end | Retrieval of similar training examples |\n| **Output mode** | Classification (single-token label) | Generation (edited text) |\n\nIn summary, RAG's FEVER approach treats retrieved evidence as **multiple supporting documents to be reasoned over** for a classification decision, without needing gold-evidence supervision [1]. In contrast, the retrieve-and-edit context selection strategies treat a retrieved item as a **template to be minimally edited**, focusing on a single similar example rather than aggregating diverse evidence [1].\n\n---\n\n*I should note that the context provided does not include a source explicitly labeled as a separate \"Passage B\" beyond the retrieve-and-edit paragraph within the same collection. If you were referring to the **Ragas** paper (automated evaluation of RAG systems) as Passage B, that source focuses on evaluation metrics rather than a context selection strategy for FEVER, so a direct comparison of evidence-use strategies would be less straightforward. Please let me know if you meant a different pairing, and I can refine the answer.*\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Passage A (RAG) does not use supervision on retrieved evidence, but it fails to identify the specific context selection strategies (reranking and compression) mentioned in the reference for Passage B, instead describing a different 'retrieve-and-edit' approach.\"\n}",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 949,
+    "total_duration": 1500622239
+  }
+}

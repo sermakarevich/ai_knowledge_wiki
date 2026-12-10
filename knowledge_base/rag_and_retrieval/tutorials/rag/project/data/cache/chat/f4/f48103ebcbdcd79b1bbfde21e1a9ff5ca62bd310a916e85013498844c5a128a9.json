@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: ## Comparison of RAG's FEVER Approach vs. Survey Context Selection Strategies\n\nThe two passages describe fundamentally different roles for retrieved evidence:\n\n**RAG's FEVER approach (Passage A):**\nThe RAG paper treats FEVER as a **classification** task rather than a generation task. They map class labels (supports, refutes, not enough info) to single output tokens and train directly with claim-class pairs [rag \u00a73.4]. Critically, they state: \"unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" arguing that \"in many real-world applications, retrieval supervision signals aren't available\" [rag \u00a73.4]. The retrieved Wikipedia evidence serves as context for an entailment reasoning step that produces a discrete label, not a generated passage.\n\n**Survey's context selection strategies (Passage B):**\nThe survey frames retrieval as feeding **generation**: the top-K most similar chunks are \"used as the expanded context in prompt\" and the LLM \"formulat[es] a response\" from them [rag_survey \u00a7A. Naive RAG]. Retrieved evidence is the primary source from which the output is composed. The survey highlights that retrieval quality (precision, recall, misaligned chunks) directly determines output quality, and warns that models may \"overly rely on augmented information, leading to outputs that simply echo retrieved content without adding insightful or synthesized information\" [rag_survey \u00a7A. Naive RAG]. Advanced RAG then adds pre-retrieval and post-retrieval strategies, sliding windows, fine-grained segmentation, and metadata to improve what gets selected [rag_survey \u00a7B. Advanced RAG].\n\n**Key differences regarding retrieved evidence:**\n\n| Aspect | RAG (FEVER) | Survey (Naive/Advanced RAG) |\n|--------|-------------|----------------------------|\n| Role of evidence | Context for a **classification** decision (single token output) | Context from which a **generated response** is composed |\n| Supervision on evidence | Explicitly **not used** [rag \u00a73.4] | Retrieval quality is a **central concern**; misaligned chunks degrade output [rag_survey \u00a7A] |\n| Risk profile | Misclassification due to insufficient/irrelevant evidence | Hallucination, redundancy, incoherence, or mere echoing of retrieved text [rag_survey \u00a7A] |\n| Optimization focus | Entailment reasoning over evidence | Selecting the *right* chunks (precision/recall) and integrating them coherently [rag_survey \u00a7A, \u00a7B] |\n\nIn short, the RAG paper's FEVER setup uses retrieved evidence as input to a reasoning/classification step and deliberately avoids supervising the retrieval component, whereas the survey's strategies treat retrieved evidence as the generative substrate whose selection quality and integration fidelity are the primary engineering challenges.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Passage A explicitly states RAG does not use supervision on retrieved evidence for FEVER, while Passage B discusses strategies to refine and select retrieved documents, fully aligning with the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 60,
+    "prompt_eval_count": 761,
+    "total_duration": 1387785181
+  }
+}

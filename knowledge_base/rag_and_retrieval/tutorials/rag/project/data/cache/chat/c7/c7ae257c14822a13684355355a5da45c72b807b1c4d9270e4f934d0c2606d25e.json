@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Software engineers are increasingly adding semantic search capabilities to applications using a strategy known as Retrieval Augmented Generation (RAG). A RAG system involves finding documents that semantically match a query and then passing the documents to a large language model (LLM) such as ChatGPT to extract the right answer using an LLM. RAG systems aim to: a) reduce the problem of hallucinated responses from LLMs, b) link sources/references to generated responses, and c) remove the need for annotating documents with meta-data. However, RAG systems suffer from limitations inherent to information retrieval systems and from reliance on LLMs. In this paper, we present an experience report on the failure points of RAG systems from three case studies from separate domains: research, education, and biomedical. We share the lessons learned and present 7 failure points to consider when designing a RAG system. The two key takeaways arising from our work are: 1) validation of a RAG system is only feasible during operation, and 2) the robustness of a RAG system evolves rather than designed in at the start. We conclude with a list of potential research directions on RAG systems for the so\n\nSection: **Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **4.3 Biomedical Question and Answer**\n\nChunk:\nSeven Failure Points When Engineering a Retrieval Augmented Generation System \u2014 **Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **4.3 Biomedical Question and Answer**\n\nThe previous case studies focused on documents with smaller content sizes. To explore the issues at a larger scale we created a RAG system using the BioASQ [10] dataset comprised of questions, links to document, and answers. The answers to questions were one of yes/no, text summarisation, factoid, or list. This dataset was prepared by biomedical experts and contains domain specific question and answer pairs. We downloaded 4017 open access documents from the BioASQ dataset and had a total of 1000 questions. All documents were indexed and the questions asked against the RAG system. The generated questions were then evaluated using the \n\n5https://figshare.com/s/fbf7805b5f20d7f7e356 \n\n\n\n<!-- page 4 -->\nCAIN 2024, April 2024, Lisbon, Portugal \n\nScott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek \n\n|**Case Study**|**Domain**|**Doc Types**|**Dataset Size**|**RAG Stages**|**SampleQuestions**|\n|---|---|---|---|---|---|\n|Cognitive<br>Reviewer*|Research|PDFs|(Any size)|Chunker, Rewriter, Re-<br>triever, Reader|What are the key points covered in<br>thispaper?|\n|AI Tutor*|Education|Videos, HTML,<br>PDF|38|Chunker, Rewriter,<br>Retriever, Reader|What were the topics covered in<br>week 6?|\n|BioASQ|Biomedical|Scientific PDFs|4017|Chunker,<br>Retriever,<br>Reader|Define pseudotumor cerebri. How<br>is it treated?|\n\n\n\n**Table 1: A summary of the RAG case studies presented in this paper. Case studies marked with a * are running systems currently** \n\n**in use.** \n\nOpenEvals technique implemented by OpenAI<sup>6</sup> . From the generated questions we manually inspected 40 issues and all issues that the OpenEvals flagged as inaccurate. We found that the automated evaluation was more pessimistic than a human rater for this domain. However, one threat to validity with this finding is that BioASQ is a domain specific dataset and the reviewers were not experts i.e. the large language model may know more than a non-expert.\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This paper presents an experience report on the failure points of Retrieval Augmented Generation (RAG) systems, drawing from three case studies in research, education, and biomedical domains. The specific section details the third case study, which utilized the BioASQ dataset to evaluate RAG performance on large-scale biomedical question answering.",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 926,
+    "total_duration": 1794523119
+  }
+}

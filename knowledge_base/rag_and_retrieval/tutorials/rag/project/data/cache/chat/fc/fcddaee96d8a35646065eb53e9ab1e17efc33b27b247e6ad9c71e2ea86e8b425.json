@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] While our contributions have made ColBERT's late interaction more efficient at storage costs, largescale distillation with hard negatives increases system complexity and accordingly increases training cost, when compared with the straightforward training paradigm of the original ColBERT model. While ColBERTv2 is efficient in terms of latency and storage at inference time, we suspect that under extreme resource constraints, simpler model designs like SPLADEv2 or RocketQAv2 could lend themselves to easier-to-optimize environments. We leave low-level systems optimizations of all systems to future work. Another worthwhile dimension for future exploration of tradeoffs is reranking architectures over various systems with\ncross-encoders, which are known to be expensive yet precise due to their highly expressive capacity.\n\n[1] PAIR, and RocketQAv2 to achieve higher quality than vanilla ColBERT. These supervision gains challenge the value of fine-grained late interaction, and it is not inherently clear whether the stronger inductive biases of ColBERT-like models permit it to accept similar gains under distillation, especially when using compressed representations. Despite this, we find that with denoised supervision and residual compression, ColBERTv2 achieves the highest quality across all systems. As we discuss in \u00a75.3, it exhibits space footprint competitive with these single-vector models and much lower than vanilla ColBERT.\n\n[2] ### **5.1 In-Domain Retrieval Quality**\nSimilar to related work, we train for IR tasks on MS MARCO Passage Ranking (Nguyen et al., 2016). Within the training domain, our development-set results are shown in Table 4, comparing ColBERTv2 with vanilla ColBERT as well as state-of-the-art single-vector systems.\nWhile ColBERT outperforms single-vector systems like RepBERT, ANCE, and even TAS-B, improvements in supervision such as distillation from cross-encoders enable systems like SPLADEv2,\n|Method|Officia<br>MRR@10|il Dev (7<br> R@50|i  k)<br> R@1k|Local<br> MRR@10|Eval (5<br> R@50|k)<br> R@1k|\n|---|---|---|---|---|---|---|\n|Mod|els without|Distillat|ion or S|pecial Pretr|aining||\n|RepBERT|30.4|-|94.3|-|-|-|\n|DPR|31.1|-|95.2|-|-|-|\n|ANCE|33.0|-|95.9|-|-|-|\n|LTRe|34.1|-|96.2|-|-|-|\n|ColBERT|36.0|82.9|96.8|36.7|-|-|\n|Mo|dels with D|istillatio|n or Sp|ecial Pretra|ining||\n|TAS-B|34.7|-|97.8|-|-|-|\n|SPLADEv2|36.8|-|97.9|37.9|84.9|98.0|\n|PAIR|37.9|86.4|98.2|-|-|-|\n\n[3] ### **5.2 Out-of-Domain Retrieval Quality**\nNext, we evaluate ColBERTv2 outside the training domain using BEIR (Thakur et al., 2021), Wikipedia Open QA retrieval as in Khattab et al. (2021b), and LoTTE. We compare against a wide range of recent and state-of-the-art retrieval systems from the literature.\n**BEIR.** We start with BEIR, reporting the quality of models that do not incorporate distillation from cross-encoders, namely, ColBERT (Khattab and Zaharia, 2020), DPR-MARCO (Xin et al., 2021), ANCE (Xiong et al., 2020), and MoDIR (Xin et al., 2021), as well as models that do utilize distillation, namely, TAS-B (Hofst\u00e4tter et al., 2021), SPLADEv2 (Formal et al., 2021a), and also RocketQAv2, which we test ourselves using the official checkpoint trained on MS MARCO. We divide the table into \"search\" (i.e., natural queries and questions) and \"semantic relatednes\" (e.g., citationrelatedness and claim verification) tasks to reflect the nature of queries in each dataset.<sup>5</sup>\n\n[4] Table 5a reports results with the official nDCG@10 metric. Among the models with-\n> 5Following Formal et al. (2021a), we conduct our evaluationg using the publicly-available datasets in BEIR. Refer to \u00a7E for details.\nout distillation, we see that the vanilla ColBERT model outperforms the single-vector systems DPR, ANCE, and MoDIR across all but three tasks. ColBERT often outpaces all three systems by large margins and, in fact, outperforms the TAS-B model, which utilizes distillation, on most datasets. Shifting our attention to models with distillation, we see a similar pattern: while distillation-based models are generally stronger than their vanilla counterparts, the models that decompose scoring into termlevel interactions, ColBERTv2 and SPLADEv2, are almost always the strongest.\n\nClaims:\n- The provided context does not explicitly name the specific loss function used for cross-encoder distillation in ColBERTv2.\n- The sources reference 'distillation from cross-encoders'.\n- The sources reference 'large-scale distillation with hard negatives'.\n- The sources reference 'denoised supervision'.\n- The provided sources do not specify the precise mathematical formulation of the loss.\n- The ColBERTv2 paper is authored by Khattab et al. in 2022.\n- ColBERTv2 uses a margin-based pairwise ranking loss for distillation.\n- The loss function is often referred to as a 'margin MRR' loss.\n- A cross-encoder such as MonoT5 produces relevance scores for query\u2013passage pairs.\n- The cross-encoder scores are denoised by filtering out outlier scores.\n- Denoised scores are used to create reliable soft labels.\n- ColBERT late-interaction scores are trained to match the cross-encoder's relative rankings.\n- The training uses a pairwise hinge or margin loss.\n- The loss function is of the form L = \u03a3 max(0, margin \u2212 (s_neg \u2212 s_pos)).\n- s_pos represents the ColBERT score for a positive passage.\n- s_neg represents the ColBERT score for a negative passage.\n- The margin in the loss function is derived from the cross-encoder's score difference.\n- ColBERTv2 incorporates residual compression.\n- Residual compression involves the quantization of max-pooled token representations.\n- Residual compression is applied on top of the distillation loss.\n- Residual compression reduces the storage footprint.\n- Residual compression preserves retrieval quality.\n- The provided excerpts focus on evaluation results and system-level tradeoffs.\n- The provided excerpts do not focus on training details.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided context does not explicitly name the specific loss function used for cross-encoder distillation in ColBERTv2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources reference 'distillation from cross-encoders'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources reference 'large-scale distillation with hard negatives'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources reference 'denoised supervision'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided sources do not specify the precise mathematical formulation of the loss.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper is authored by Khattab et al. in 2022.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"ColBERTv2 uses a margin-based pairwise ranking loss for distillation.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The loss function is often referred to as a 'margin MRR' loss.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"A cross-encoder such as MonoT5 produces relevance scores for query\u2013passage pairs.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The cross-encoder scores are denoised by filtering out outlier scores.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Denoised scores are used to create reliable soft labels.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"ColBERT late-interaction scores are trained to match the cross-encoder's relative rankings.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The training uses a pairwise hinge or margin loss.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The loss function is of the form L = \u03a3 max(0, margin \u2212 (s_neg \u2212 s_pos)).\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"s_pos represents the ColBERT score for a positive passage.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"s_neg represents the ColBERT score for a negative passage.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The margin in the loss function is derived from the cross-encoder's score difference.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"ColBERTv2 incorporates residual compression.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Residual compression involves the quantization of max-pooled token representations.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Residual compression is applied on top of the distillation loss.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Residual compression reduces the storage footprint.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Residual compression preserves retrieval quality.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts focus on evaluation results and system-level tradeoffs.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not focus on training details.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 784,
+    "prompt_eval_count": 1603,
+    "total_duration": 6171087649
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers differ in the specific types and scopes of external knowledge sources they prioritize:\n\n*   **RAG Survey:** Provides a broad taxonomy of retrieval sources, categorizing them into **unstructured data** (text from corpora like Wikipedia, domain-specific texts), **semi-structured data** (PDFs, tables), **structured data** (Knowledge Graphs, databases), and **LLM-generated content**.\n*   **GraphRAG:** Focuses specifically on **private text document collections** (corpora) that are too large for the LLM's context window. It derives an entity knowledge graph from these text documents to answer global, query-focused summarization questions.\n*   **CRAG:** Primarily retrieves from **static external knowledge corpora** but explicitly differentiates itself by integrating **large-scale web searches** (open-web sources) as a corrective mechanism when the static corpus returns irrelevant or inaccurate results.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The papers differ in the specific types of external knowledge sources they prioritize.\",\n    \"The papers differ in the scopes of external knowledge sources they prioritize.\",\n    \"The RAG Survey provides a broad taxonomy of retrieval sources.\",\n    \"The RAG Survey categorizes retrieval sources into unstructured data.\",\n    \"The RAG Survey categorizes retrieval sources into semi-structured data.\",\n    \"The RAG Survey categorizes retrieval sources into structured data.\",\n    \"The RAG Survey categorizes retrieval sources into LLM-generated content.\",\n    \"Unstructured data in the RAG Survey includes text from corpora like Wikipedia.\",\n    \"Unstructured data in the RAG Survey includes domain-specific texts.\",\n    \"Semi-structured data in the RAG Survey includes PDFs.\",\n    \"Semi-structured data in the RAG Survey includes tables.\",\n    \"Structured data in the RAG Survey includes Knowledge Graphs.\",\n    \"Structured data in the RAG Survey includes databases.\",\n    \"GraphRAG focuses on private text document collections.\",\n    \"GraphRAG focuses on corpora that are too large for the LLM's context window.\",\n    \"GraphRAG derives an entity knowledge graph from text documents.\",\n    \"GraphRAG uses the derived knowledge graph to answer global, query-focused summarization questions.\",\n    \"CRAG primarily retrieves from static external knowledge corpora.\",\n    \"CRAG integrates large-scale web searches as a corrective mechanism.\",\n    \"CRAG uses open-web sources for its corrective mechanism.\",\n    \"CRAG applies the corrective mechanism when the static corpus returns irrelevant results.\",\n    \"CRAG applies the corrective mechanism when the static corpus returns inaccurate results.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 370,
+    "prompt_eval_count": 225,
+    "total_duration": 3421197907
+  }
+}

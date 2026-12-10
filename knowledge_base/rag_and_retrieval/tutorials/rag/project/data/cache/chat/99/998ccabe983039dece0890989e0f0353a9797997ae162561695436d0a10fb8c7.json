@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, several papers and works specifically address multi-hop/multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n**Multi-hop / Multi-document Reasoning:**\n- **HotpotQA** (Yang et al., 2018) \u2013 described as \"a dataset for diverse, explainable multi-hop question answering\" [rag_survey \u00a7REFERENCES, ref 118; graphrag \u00a7References].\n- **MuSiQue** (Trivedi et al., 2022) \u2013 \"Multihop questions via single-hop question composition\" [rag_survey \u00a7REFERENCES, ref 120].\n- **2WikiMultiHopQA** (Ho et al., 2020) \u2013 \"Constructing a multi-hop qa dataset for comprehensive evaluation of reasoning steps\" [rag_survey \u00a7REFERENCES, ref 119].\n- **Knowledge graph prompting for multi-document question answering** (Wang et al., 2023b) [graphrag \u00a7References].\n\n**Long Contexts:**\n- **Gist Memory** (Lee et al., 2024) \u2013 \"A human-inspired reading agent with gist memory of very long contexts\" [rag_survey \u00a7REFERENCES, ref 123].\n- **Eli5** (Fan et al., 2019) \u2013 \"Long form question answering\" [rag_survey \u00a7REFERENCES, ref 121].\n- **NarrativeQA** (Ko\u010disk\u00fd et al., 2018) \u2013 \"The narrativeqa reading comprehension challenge\" [rag_survey \u00a7REFERENCES, ref 122].\n\n**Global Summarization:**\n- **GraphRAG** (the graphrag paper itself) \u2013 \"From Local to Global: A GraphRAG Approach to Query-Focused Summarization,\" which produces a \"global answer\" via \"a final round of query-focused summarization over all community summaries\" [graphrag \u00a72.4 RAG evaluation criteria].\n- **QMSum** (Zhong et al., 2021) \u2013 \"A new benchmark for query-based multi-domain meeting summarization\" [rag_survey \u00a7REFERENCES, ref 125].\n\n**Recursive Retrieval Structures:**\n- The **rag_survey** itself describes recursive retrieval as involving \"a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary. Subsequently, a secondary retrieval within the document refines the search\" [rag_survey \u00a7B. Recursive Retrieval].\n- **ToC** [57] is noted for creating \"a clarification tree that systematically optimizes the ambiguous parts in the Query\" in complex search scenarios [rag_survey \u00a7B. Recursive Retrieval].\n- **Graph-Toolformer** (Zhang, 2023) \u2013 \"To empower llms with graph reasoning ability via prompt augmented by chatgpt,\" which \"divides its retrieval process into distinct steps where LLMs proactively use retrievers\" [rag_survey \u00a7C. Adaptive Retrieval; graphrag \u00a7References].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"HotpotQA was published by Yang et al. in 2018.\",\n    \"HotpotQA is described as a dataset for diverse, explainable multi-hop question answering.\",\n    \"MuSiQue was published by Trivedi et al. in 2022.\",\n    \"MuSiQue involves multihop questions via single-hop question composition.\",\n    \"2WikiMultiHopQA was published by Ho et al. in 2020.\",\n    \"2WikiMultiHopQA is a dataset constructed for comprehensive evaluation of reasoning steps.\",\n    \"Wang et al. published a paper on knowledge graph prompting for multi-document question answering in 2023.\",\n    \"Gist Memory was published by Lee et al. in 2024.\",\n    \"Gist Memory is described as a human-inspired reading agent with gist memory of very long contexts.\",\n    \"Eli5 was published by Fan et al. in 2019.\",\n    \"Eli5 is described as a long form question answering dataset.\",\n    \"NarrativeQA was published by Ko\u010disk\u00fd et al. in 2018.\",\n    \"NarrativeQA is described as a reading comprehension challenge.\",\n    \"GraphRAG is a paper that proposes an approach to query-focused summarization.\",\n    \"GraphRAG produces a global answer via a final round of query-focused summarization over all community summaries.\",\n    \"QMSum was published by Zhong et al. in 2021.\",\n    \"QMSum is a benchmark for query-based multi-domain meeting summarization.\",\n    \"The rag_survey describes recursive retrieval as involving a structured index to process and retrieve data in a hierarchical manner.\",\n    \"Recursive retrieval may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary.\",\n    \"Recursive retrieval involves a secondary retrieval within the document to refine the search.\",\n    \"ToC creates a clarification tree that systematically optimizes the ambiguous parts in the Query.\",\n    \"ToC is noted for use in complex search scenarios.\",\n    \"Graph-Toolformer was published by Zhang in 2023.\",\n    \"Graph-Toolformer aims to empower LLMs with graph reasoning ability via prompts augmented by ChatGPT.\",\n    \"Graph-Toolformer divides its retrieval process into distinct steps where LLMs proactively use retrievers.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 525,
+    "prompt_eval_count": 696,
+    "total_duration": 4573606664
+  }
+}

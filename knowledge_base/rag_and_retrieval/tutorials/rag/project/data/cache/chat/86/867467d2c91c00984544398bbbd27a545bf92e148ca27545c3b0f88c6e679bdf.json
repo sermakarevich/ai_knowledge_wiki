@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer the question briefly from your own knowledge. If you do not know or are not sure, say so plainly.",
+          "role": "system"
+        },
+        {
+          "content": "How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "GraphRAG differs from Dense Passage Retrieval (DPR) in its initial processing by structuring text into a knowledge graph rather than relying solely on vector embeddings.\n\n*   **DPR:** Treats text chunks as independent units. It encodes each chunk into a dense vector embedding and retrieves them based on semantic similarity to the query. It does not explicitly model relationships between chunks.\n*   **GraphRAG:** First extracts entities and relationships from the text chunks to build a knowledge graph. It then clusters these entities into communities and generates summaries for each community. Retrieval can involve traversing this graph structure or retrieving community summaries, allowing it to capture global, multi-hop relationships that DPR\u2019s local, chunk-based retrieval often misses.\n\nIn short, DPR processes chunks as isolated vectors, while GraphRAG processes chunks to build an interconnected graph of entities and communities.",
+  "usage": {
+    "eval_count": 177,
+    "prompt_eval_count": 75,
+    "total_duration": 2397367522
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts:\n\n1.  **Role of the contrastive encoder in HyDE:** The HyDE paper describes the contrastive encoder as serving as a \"lossy compressor\" that filters out extra (hallucinated) details from the embedding of the hypothetical document. It encodes the generated document into an embedding vector to identify a neighborhood in the corpus embedding space, allowing for the retrieval of similar real documents based on vector similarity [hyde \u00a71 Introduction].\n\n2.  **Specific 2020 paper cited in DPR:** The Dense Passage Retrieval (DPR) paper cites the 2020 paper by Gautier Izacard and Edouard Grave titled \"Leveraging passage retrieval with generative models for open domain question answering\" [dpr \u00a7References].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as a lossy compressor.\",\n    \"The contrastive encoder in HyDE filters out hallucinated details from the embedding of the hypothetical document.\",\n    \"The contrastive encoder in HyDE encodes the generated document into an embedding vector.\",\n    \"The embedding vector in HyDE is used to identify a neighborhood in the corpus embedding space.\",\n    \"HyDE retrieves similar real documents based on vector similarity.\",\n    \"The DPR paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 165,
+    "prompt_eval_count": 202,
+    "total_duration": 1930156050
+  }
+}

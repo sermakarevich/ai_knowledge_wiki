@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, there is no specific title of a generated summary shown. The sources describe the **format and structure** of the output (e.g., a JSON template with a `\"title\"` field described as `<report title>`), but they do not include an actual completed example output with a concrete, specific title [2].\n\nThe context only provides:\n- The summarization prompt template [1],\n- The expected JSON output structure with placeholder fields like `\"title\": <report title>` [2],\n- General guidance on grounding rules, formatting, and self-assessment during generation [2][3].\n\nIf you are looking for a specific title from a particular example (e.g., \"Figure 2\" referenced in the context [3]), that content is not included in the provided sources. Could you clarify which example you are referring to, or provide the additional context?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context does not show a specific title of a generated summary.\",\n    \"The sources describe the format and structure of the output.\",\n    \"The output format includes a JSON template.\",\n    \"The JSON template contains a 'title' field.\",\n    \"The 'title' field is described as '<report title>'.\",\n    \"The sources do not include an actual completed example output with a concrete title.\",\n    \"The context provides the summarization prompt template.\",\n    \"The context provides the expected JSON output structure.\",\n    \"The JSON output structure contains placeholder fields.\",\n    \"The context provides general guidance on grounding rules.\",\n    \"The context provides general guidance on formatting.\",\n    \"The context provides general guidance on self-assessment during generation.\",\n    \"The context references 'Figure 2'.\",\n    \"The content of 'Figure 2' is not included in the provided sources.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 206,
+    "prompt_eval_count": 219,
+    "total_duration": 8047000020
+  }
+}

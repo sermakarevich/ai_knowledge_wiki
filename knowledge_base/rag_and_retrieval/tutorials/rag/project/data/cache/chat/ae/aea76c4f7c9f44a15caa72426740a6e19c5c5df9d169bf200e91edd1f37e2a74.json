@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **F Implementation & Hyperparameters**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **F Implementation & Hyperparameters**\nBERT, RocketQAv2, and ColBERTv2 to 300 tokens on BEIR and LoTTE. Formal et al. (2021a) selected maximum sequence length 256 for SPLADEv2 both on MS MARCO and on BEIR for both queries and documents, and we retained this default when testing their system on LoTTE. Unless otherwise stated, we keep the default query maximum sequence length for ColBERTv2 and RocketQAv2, which is 32 tokens. For the ArguAna test in BEIR, as the queries are themselves long documents, we set the maximum query length used by ColBERTv2 and RocketQAv2 to 300. For Climate-FEVER, as the queries are relatively long sentence claims, we set the maximum query length used by ColBERTv2 to 64. \n\nWe use the open source BEIR implementation<sup>11</sup> and SPLADEv2 evaluation<sup>12</sup> code as the basis for our evaluations of SPLADEv2 and ANCE as well as for BM25 on LoTTE. We use the Anserini (Yang et al., 2018a) toolkit for BM25 on the Wikipedia Open-QA retrieval tests as in Khattab et al. (2021b). We use the implementation developed by the RocketQAv2 authors for evaluating RocketQAv2.<sup>13</sup> \n\n> 10https://github.com/facebookresearch/DPR/blob/ main/dpr/data/qa_validation.py \n\n> 11https://github.com/UKPLab/beir \n\n> 12https://github.com/naver/splade \n\n9https://github.com/facebookresearch/faiss \n\n> 13https://github.com/PaddlePaddle/RocketQA \n\n\n\n<!-- page 20 -->\n|Topic|Communities|# Passages|# Search queries|# Forum queries|\n|---|---|---|---|---|\n||ell.stackexchange.com|108143|433|1196|\n||literature.stackexchange.com|4778|7|58|\n|Writing|writing.stackexchange.com|29330|23|163|\n||linguistics.stackexchange.com|12302|22|116|\n||worldbuilding.stackexchange.com|122519|12|470|\n||rpg.stackexchange.com|89066|91|621|\n||boardgames.stackexchange.com|20340|67|179|\n|Recreation|scifi.stackexchange.com|102561|343\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the implementation specifics and hyperparameter configurations used to evaluate ColBERTv2 against baseline models like BERT, RocketQAv2, and SPLADEv2. It specifies the maximum sequence lengths applied to queries and documents across various benchmarks, including BEIR, LoTTE, and MS MARCO, to ensure consistent comparison. The text also identifies the open-source codebases and toolkits utilized for running these evaluations.",
+  "usage": {
+    "eval_count": 87,
+    "prompt_eval_count": 915,
+    "total_duration": 1776976636
+  }
+}

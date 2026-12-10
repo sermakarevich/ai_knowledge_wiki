@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\n\nPassage:\n), long-form generation (Biography), and closed-set tasks (PubHealth, ArcChallenge). These results verified the consistent effectiveness of CRAG. Its versatility across a spectrum of tasks underscores its robust capabilities and generalizability across diverse scenarios. \n\n_Third, the proposed method exhibited greater flexibility in replacing the underlying LLM generator._ It can be seen that CRAG still showed competitive performance when the underlying LLMs was changed from _SelfRAG-LLaMA2-7b_ to _LLaMA2-hf-7b_ , while the performance of SelfRAG dropped significantly, even underperforming the standard RAG on several benchmarks. The reason for these results is that Self-RAG needs to be instruction-tuned using human or LLM annotated data to learn to output special critic tokens as needed, while this ability is not learned in common LLMs. CRAG does not have any requirements for this ability. As you can imagine, when more advanced LLMs are available in the future, they can be coupled with CRAG easily, while additional instruction tuning is still necessary for Self-RAG. \n\n||LLaMA2-hf-7b SelfRAG-LLaMA2-7b|\n|---|---|\n|CRAG|54.9<br>59.8|\n|w/o. Correct|53.2<br>58.3|\n|w/o. Incorrect|54.4<br>59.5|\n|w/o. Ambiguous|54.0<br>59.0|\n|Self-CRAG|49.0<br>61.8|\n|w/o. Correct|43.6<br>59.6|\n|w/o. Incorrect|47.7<br>60.8|\n|w/o. Ambiguous|48.1<br>61.5|\n\n\n\nTable 2: Ablation study for removing each single action on the PopQA dataset in terms of accuracy. \n\n|L<br>CRAG|LaMA2-hf-7b SelfRAG-LLaMA2-7b<br>54.9<br>59.8|\n|---|---|\n|w/o. refinement|49.8<br>54.2|\n|w/o. rewriting|51.7<br>56.2|\n|w/o. selection|50.9<br>58.6|\n|Self-CRAG|49.0<br>61.8|\n|w/o. refinement|35.9<br>52.2|\n|w/o. rewriting|37.2<br>58.4|\n|w/o. selection|24.9<br>57.9|\n\n\n\nTable 3: Ablation study for removing each knowledge utilization operation on the PopQA in terms of accuracy. \n\n### **5.4 Ablation Study** \n\n**The impact of each triggered action.** To further verify the effectiveness of triggered actions designed in the retrieval evaluator, ablation tests for removing each single action in the proposed method were conducted as shown in Table 2. Evaluations on the PopQA dataset were conducted to demonstrate the performance change in terms of accuracy. Specifically, when the action Correct or Incorrect was removed, it was merged with Ambiguous so that the proportion that originally triggered Correct or Incorrect would trigger Ambiguous. On the other hand, when the action Ambiguous was removed, there was only one threshold against which all input queries clearly triggered Correct or Incorrect. From these results, it can be seen that there was a performance drop no matter which action was removed, illustrating that each action contributed to improving the robustness of generation. To further illustrate the study, experiments are also conducted by triggering only one action once, and the results shown in the appendix also prove the consistency. \n\n\n\n<!-- page 9 -->\n||Accuracy|\n|---|---|\n|Our Retrieval Evaluator(T5-based)|84.3|\n|\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 976,
+    "total_duration": 863012135
+  }
+}

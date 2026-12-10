@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER fact verification task differs from the context selection strategies discussed in the DPR excerpt in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision on Retrieved Evidence:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** for the FEVER task, noting that this allows the model to be applicable to a wider range of tasks where retrieval supervision signals are unavailable [rag \u00a73.4 Fact Verification]. In contrast, the DPR excerpt describes a dense passage retriever that maps questions to vectors to retrieve passages based on similarity (dot product), but it does not explicitly discuss whether supervision is applied to the retrieved evidence itself, only that the similarity function must be decomposable to allow precomputation of passage representations [dpr \u00a73.1 Overview].\n2.  **Task Focus:** The RAG approach treats FEVER as a **classification task** (mapping labels to single output tokens) coupled with entailment reasoning, rather than a generation task [rag \u00a73.4 Fact Verification]. The DPR excerpt focuses on the **retrieval mechanism** (mapping input questions to vectors to retrieve closest passages) without specifying the downstream task (e.g., classification vs. generation) or how the retrieved evidence is subsequently used for supervision [dpr \u00a73.1 Overview].\n\nIn summary, the key difference highlighted in the excerpts is that RAG explicitly avoids using supervision on the retrieved evidence for FEVER, while the DPR excerpt describes a retrieval method based on decomposable similarity functions without addressing the supervision strategy for the retrieved evidence.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but fails to mention the specific context selection strategies (reranking and compression) from Passage B, instead describing the retrieval mechanism (DPR) which is not the focus of the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 69,
+    "prompt_eval_count": 505,
+    "total_duration": 1234351662
+  }
+}

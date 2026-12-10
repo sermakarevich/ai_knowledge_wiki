@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers in the corpus that propose structural or iterative alternatives to standard flat top-k chunk retrieval are:\n\n*   **RAPTOR**: Proposes a tree-based retrieval system that recursively clusters text chunks and generates summaries to create a hierarchical tree structure, allowing retrieval at different levels of abstraction.\n*   **G-Retriever**: Integrates Graph Neural Networks (GNNs) and uses the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval, leveraging graph structures.\n*   **KGP**: Proposes building an index between multiple documents using Knowledge Graphs (KGs) to capture logical relationships and structure.\n*   **Selfmem**: Uses an iterative approach to create an unbounded memory pool with a retrieval-enhanced generator, self-enhancing the model through iterative loops.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The corpus contains papers that propose structural or iterative alternatives to standard flat top-k chunk retrieval.\",\n    \"RAPTOR proposes a tree-based retrieval system.\",\n    \"RAPTOR recursively clusters text chunks.\",\n    \"RAPTOR generates summaries to create a hierarchical tree structure.\",\n    \"RAPTOR allows retrieval at different levels of abstraction.\",\n    \"G-Retriever integrates Graph Neural Networks (GNNs).\",\n    \"G-Retriever uses the Prize-Collecting Steiner Tree (PCST) optimization problem.\",\n    \"G-Retriever uses PCST for targeted graph retrieval.\",\n    \"G-Retriever leverages graph structures.\",\n    \"KGP proposes building an index between multiple documents using Knowledge Graphs (KGs).\",\n    \"KGP uses Knowledge Graphs to capture logical relationships and structure.\",\n    \"Selfmem uses an iterative approach.\",\n    \"Selfmem creates an unbounded memory pool.\",\n    \"Selfmem uses a retrieval-enhanced generator.\",\n    \"Selfmem self-enhances the model through iterative loops.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 235,
+    "prompt_eval_count": 203,
+    "total_duration": 3784764306
+  }
+}

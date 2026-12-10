@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, here is the answer:\n\n**Computational Overhead Comparison**\nThe excerpts do not provide a direct comparison of the computational overhead between CRAG\u2019s self-correction mechanism and RAPTOR\u2019s retrieval strategies.\n*   **CRAG:** The paper states that the self-correction mechanism incurs \"only modest computational overhead\" while significantly enhancing performance, validating its lightweight nature [crag \u00a75.8]. Specifically, Table 6 shows that Self-CRAG has a predicted FLOPs per token range of 27.2 to 80.2 and an average execution time of 0.908 seconds per instance [crag \u00a75.8].\n*   **RAPTOR:** The paper focuses on the scalability of the *tree-building process*, noting that both token expenditure and build time scale linearly with document length [raptor \u00a7A]. It does not provide specific FLOPs or execution time metrics for the retrieval phase that would allow for a direct comparison with CRAG\u2019s generation-phase overhead.\n\n**CRAG\u2019s Acknowledged Limitation**\nCRAG acknowledges that \"fine-tuning an external retrieval evaluator is inevitable\" [crag \u00a76]. The authors note that while CRAG can be coupled with various RAG approaches, it currently requires this external evaluator, and their future work aims to \"eliminate this external evaluator and equip LLMs with better retrieval evaluation capabilities\" [crag \u00a76].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts do not provide a direct comparison of the computational overhead between CRAG\u2019s self-correction mechanism and RAPTOR\u2019s retrieval strategies.\",\n    \"The CRAG paper states that the self-correction mechanism incurs only modest computational overhead.\",\n    \"The CRAG paper states that the self-correction mechanism significantly enhances performance.\",\n    \"The CRAG paper validates the lightweight nature of the self-correction mechanism.\",\n    \"Table 6 in the CRAG paper shows that Self-CRAG has a predicted FLOPs per token range of 27.2 to 80.2.\",\n    \"Table 6 in the CRAG paper shows that Self-CRAG has an average execution time of 0.908 seconds per instance.\",\n    \"The RAPTOR paper focuses on the scalability of the tree-building process.\",\n    \"The RAPTOR paper notes that token expenditure scales linearly with document length.\",\n    \"The RAPTOR paper notes that build time scales linearly with document length.\",\n    \"The RAPTOR paper does not provide specific FLOPs metrics for the retrieval phase.\",\n    \"The RAPTOR paper does not provide specific execution time metrics for the retrieval phase.\",\n    \"The lack of specific metrics in the RAPTOR paper prevents a direct comparison with CRAG\u2019s generation-phase overhead.\",\n    \"CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable.\",\n    \"CRAG can be coupled with various RAG approaches.\",\n    \"CRAG currently requires an external evaluator.\",\n    \"CRAG authors state that future work aims to eliminate the external evaluator.\",\n    \"CRAG authors state that future work aims to equip LLMs with better retrieval evaluation capabilities.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 371,
+    "prompt_eval_count": 337,
+    "total_duration": 17167767047
+  }
+}

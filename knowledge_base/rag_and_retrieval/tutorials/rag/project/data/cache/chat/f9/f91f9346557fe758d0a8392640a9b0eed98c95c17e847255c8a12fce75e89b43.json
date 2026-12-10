@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n1.  **RAPTOR**\n    *   **Recursive Retrieval Structures & Global Summarization:** RAPTOR proposes a tree-organized retrieval structure where nodes are clustered and parent nodes contain text summaries of those clusters, allowing for retrieval at different levels of abstraction [raptor \u00a71 INTRODUCTION].\n    *   **Long Contexts & Multi-Document Reasoning:** The model integrates information across lengthy documents and demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning [raptor \u00a7ABSTRACT]. It specifically outperforms current retrieval augmentation on tasks requiring full-text processing of long documents, such as QASPER (NLP papers) and NarrativeQA (books and movies) [raptor \u00a71 INTRODUCTION].\n    *   **Recursive Summaries:** Controlled experiments show that retrieval using recursive summaries offers significant improvements over traditional retrieval-augmented language models [raptor \u00a7ABSTRACT].\n\n2.  **RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n    *   **Recursive Retrieval:** This survey defines recursive retrieval as a method using a structured index to process data hierarchically, which may include summarizing sections of lengthy documents or PDFs before performing retrieval based on that summary [rag_survey \u00a7B. Recursive Retrieval].\n    *   **Multi-hop Retrieval:** It distinguishes recursive retrieval from multi-hop retrieval, noting that multi-hop retrieval is designed to delve deeper into graph-structured data sources to extract interconnected information [rag_survey \u00a7B. Recursive Retrieval].\n    *   **Adaptive Retrieval:** The survey also highlights adaptive retrieval methods (exemplified by Flare and Self-RAG) that allow",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a tree-organized retrieval structure.\",\n    \"In RAPTOR, nodes are clustered.\",\n    \"In RAPTOR, parent nodes contain text summaries of their clusters.\",\n    \"RAPTOR allows for retrieval at different levels of abstraction.\",\n    \"RAPTOR integrates information across lengthy documents.\",\n    \"RAPTOR demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning.\",\n    \"RAPTOR outperforms current retrieval augmentation on tasks requiring full-text processing of long documents.\",\n    \"QASPER is a dataset involving NLP papers.\",\n    \"NarrativeQA is a dataset involving books and movies.\",\n    \"Controlled experiments show that retrieval using recursive summaries offers significant improvements over traditional retrieval-augmented language models.\",\n    \"The RAG Survey defines recursive retrieval as a method using a structured index to process data hierarchically.\",\n    \"Recursive retrieval may include summarizing sections of lengthy documents or PDFs before performing retrieval.\",\n    \"The RAG Survey distinguishes recursive retrieval from multi-hop retrieval.\",\n    \"Multi-hop retrieval is designed to delve deeper into graph-structured data sources.\",\n    \"Multi-hop retrieval extracts interconnected information.\",\n    \"The RAG Survey highlights adaptive retrieval methods.\",\n    \"Flare is an example of an adaptive retrieval method.\",\n    \"Self-RAG is an example of an adaptive retrieval method.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 305,
+    "prompt_eval_count": 422,
+    "total_duration": 2756167067
+  }
+}

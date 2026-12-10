@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [crag] 1) This paper studies the scenarios where the retriever returns inaccurate results and, to the best of our knowledge, makes the first attempt to design corrective strategies for RAG to improve its robustness. 2) A plug-and-play method named CRAG is proposed to improve the ability of automatic self-correction and efficient utilization of retrieved documents.\n\n[1] [graphrag] Other techniques (Wang et al., 2023b) use the knowledge graph to enhance retrieval, where at query time an LLM-based agent dynamically traverses a graph with nodes representing document elements (e.g., passages, tables) and edges encoding lexical and semantical similarity or structural relationships.\n\n[2] [colbertv2] We introduced ColBERTv2, a retriever that advances the quality and space efficiency of multivector representations. We hypothesized that cluster centroids capture context-aware semantics of the token-level representations and proposed a residual representation that leverages these patterns to dramatically reduce the footprint of multi-vector systems _off-the-shelf_ . We then explored improved supervision for multi-vector retrieval and found that their quality improves considerably upon distillation from a cross-encoder system.\n\n[3] [rag_survey] _Query Rewrite_ .The original queries are not always optimal for LLM retrieval, especially in real-world scenarios. Therefore, we can prompt LLM to rewrite the queries. In addition to using LLM for query rewriting, specialized smaller language models, such as RRR (Rewrite-retrieve-read) [7]. The implementation of the query rewrite method in the Taobao, known as BEQUE [9] has notably enhanced recall effectiveness for long-tail queries, resulting in a rise in GMV. \nAnother query transformation method is to use prompt engineering to let LLM generate a query based on the original query for subsequent retrieval. HyDE [11] construct hypothetical documents (assumed answers to the original query). It focuses on embedding similarity from answer to answer rather than seeking embedding similarity for the problem or query. Using the Step-back Prompting method [10], the original query is abstracted to generate a high-level concept question (step-back question). In the RAG system, both the step-back question and the original query are used for retrieval, and both the results are utilized\n\nClaims:\n- ColBERTv2 proposes a retriever that advances the quality of multivector representations.\n- ColBERTv2 proposes a retriever that advances the space efficiency of multivector representations.\n- ColBERTv2 introduces a residual representation to reduce the footprint of multi-vector systems.\n- ColBERTv2 explores improved supervision for multi-vector retrieval through distillation from a cross-encoder system.\n- GraphRAG describes techniques that use knowledge graphs to enhance retrieval.\n- GraphRAG utilizes an LLM-based agent to dynamically traverse a graph.\n- In GraphRAG, graph nodes represent document elements.\n- In GraphRAG, graph edges encode similarity or structural relationships.\n- The RAG Survey outlines query optimization methods that directly impact the retrieval step.\n- The RAG Survey mentions query rewriting as a method to impact the retrieval step.\n- Query rewriting can use LLMs or specialized models like RRR.\n- The RAG Survey mentions HyDE as a method to impact the retrieval step.\n- HyDE constructs hypothetical documents to focus on answer-to-answer embedding similarity.\n- The RAG Survey mentions Step-back Prompting as a method to impact the retrieval step.\n- Step-back Prompting abstracts the query to a high-level concept for retrieval.\n- CRAG focuses on corrective strategies for RAG when the retriever returns inaccurate results.\n- The excerpt describes CRAG as a method to improve automatic self-correction.\n- The excerpt describes CRAG as a method to improve efficient utilization of retrieved documents.\n- The excerpt does not explicitly detail a new mechanism for the retrieval process itself in CRAG.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ColBERTv2 proposes a retriever that advances the quality of multivector representations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 proposes a retriever that advances the space efficiency of multivector representations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 introduces a residual representation to reduce the footprint of multi-vector systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 explores improved supervision for multi-vector retrieval through distillation from a cross-encoder system.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG describes techniques that use knowledge graphs to enhance retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"GraphRAG utilizes an LLM-based agent to dynamically traverse a graph.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In GraphRAG, graph nodes represent document elements.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In GraphRAG, graph edges encode similarity or structural relationships.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG Survey outlines query optimization methods that directly impact the retrieval step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG Survey mentions query rewriting as a method to impact the retrieval step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Query rewriting can use LLMs or specialized models like RRR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG Survey mentions HyDE as a method to impact the retrieval step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HyDE constructs hypothetical documents to focus on answer-to-answer embedding similarity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG Survey mentions Step-back Prompting as a method to impact the retrieval step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Step-back Prompting abstracts the query to a high-level concept for retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG focuses on corrective strategies for RAG when the retriever returns inaccurate results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpt describes CRAG as a method to improve automatic self-correction.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpt describes CRAG as a method to improve efficient utilization of retrieved documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpt does not explicitly detail a new mechanism for the retrieval process itself in CRAG.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 657,
+    "prompt_eval_count": 860,
+    "total_duration": 5035065722
+  }
+}

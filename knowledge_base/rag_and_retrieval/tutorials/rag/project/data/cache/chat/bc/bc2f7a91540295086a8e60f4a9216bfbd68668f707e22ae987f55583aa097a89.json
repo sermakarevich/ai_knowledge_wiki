@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2212.10496] a document-document similarity task performed by a contrastive encoder\n\n[1] [2004.04906] Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering.\n\nClaims:\n- The provided excerpts do not contain sufficient information to answer the question.\n- Excerpt [2212.10496] mentions a document-document similarity task performed by a contrastive encoder.\n- Excerpt [2212.10496] does not identify the mentioned task as the HyDE paper.\n- Excerpt [2212.10496] does not describe the specific role of the contrastive encoder within the HyDE architecture.\n- Excerpt [2004.04906] provides the citation for the 2020 paper by Gautier Izacard and Edouard Grave.\n- The 2020 paper by Gautier Izacard and Edouard Grave is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\n- Excerpt [2004.04906] does not state that the 2020 paper is cited in the references of the 'Dense Passage Retrieval' paper.\n- Excerpt [2004.04906] does not link the citation to the HyDE paper.\n- The excerpts do not confirm the relationship between HyDE, the contrastive encoder, and the specific citation in the Dense Passage Retrieval paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided excerpts do not contain sufficient information to answer the question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2212.10496] mentions a document-document similarity task performed by a contrastive encoder.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2212.10496] does not identify the mentioned task as the HyDE paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2212.10496] does not describe the specific role of the contrastive encoder within the HyDE architecture.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2004.04906] provides the citation for the 2020 paper by Gautier Izacard and Edouard Grave.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The 2020 paper by Gautier Izacard and Edouard Grave is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2004.04906] does not state that the 2020 paper is cited in the references of the 'Dense Passage Retrieval' paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2004.04906] does not link the citation to the HyDE paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not confirm the relationship between HyDE, the contrastive encoder, and the specific citation in the Dense Passage Retrieval paper.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 440,
+    "prompt_eval_count": 398,
+    "total_duration": 3432983308
+  }
+}

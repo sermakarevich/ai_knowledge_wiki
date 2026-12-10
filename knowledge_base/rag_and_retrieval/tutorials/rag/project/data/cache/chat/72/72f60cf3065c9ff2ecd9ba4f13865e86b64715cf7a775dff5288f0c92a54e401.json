@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address multi-hop/multi-document reasoning, long-context handling, global summarization, or recursive retrieval structures:\n\n## Multi-Hop / Multi-Document Reasoning\n\n- **HotpotQA** (Yang et al., 2018): \"A dataset for diverse, explainable multi-hop question answering.\" Cited in both [rag_survey \u00a7REFERENCES] (ref. [118]) and [graphrag \u00a7References].\n- **MuSiQue** (Trivedi et al., 2022): \"Multihop questions via single-hop question composition.\" [rag_survey \u00a7REFERENCES] (ref. [120]).\n- **2WikiMultiHopQA** (Ho et al., 2020): \"Constructing a multi-hop qa dataset for comprehensive evaluation of reasoning steps.\" [rag_survey \u00a7REFERENCES] (ref. [119]).\n- **Knowledge graph prompting for multi-document question answering** (Wang et al., 2023b). [graphrag \u00a7References].\n\n## Long-Context / Long-Form Handling\n\n- **ELI5** (Fan et al., 2019): \"Long form question answering.\" [rag_survey \u00a7REFERENCES] (ref. [121]).\n- **NarrativeQA** (Ko\u010disk\u00fd et al., 2018): \"The narrativeqa reading comprehension challenge.\" [rag_survey \u00a7REFERENCES] (ref. [122]).\n- **Gist Memory** (Lee et al., 2024): \"A human-inspired reading agent with gist memory of very long contexts.\" [rag_survey \u00a7REFERENCES] (ref. [123]).\n- **ASQA** (Stelmakh et al., 2022): \"Factoid questions meet long-form answers.\" [rag_survey \u00a7REFERENCES] (ref. [124]).\n\n## Global / Query-Focused Summarization\n\n- **GraphRAG** (the paper itself): Addresses \"query-focused summarization\" and \"global sensemaking,\" producing a \"global answer\" via \"a final round of query-focused summarization over all community summaries.\" [graphrag \u00a72.4 RAG evaluation criteria].\n- **Text summarization with latent queries** (Xu & Lapata, 2021). [graphrag \u00a7References].\n- **Recent advances in document summarization** (Yao et al., 2017). [graphrag \u00a7References].\n- **QMSum** (Zhong et al., 2021): \"A new benchmark for query-based multi-domain meeting summarization.\" [rag_survey \u00a7REFERENCES] (ref. [125]).\n\n## Recursive / Tree-Organized Retrieval Structures\n\n- **RAPTOR** (the paper itself): \"Recursive Abstractive Processing for Tree-Organized Retrieval,\" which builds hierarchical tree structures over documents for retrieval. [raptor \u00a7REFERENCES] (title and Appendix A on scalability of the tree-building process).\n- **Recursively Summarizing Books with Human Feedback** (Wu et al., 2021). [raptor \u00a7References].\n- **Generate rather than retrieve** (Yu et al., 2022): \"Large Language Models are strong context generators.\" [raptor \u00a7References].\n\nThese papers collectively span the spectrum from multi-hop QA benchmarks, through long-context reading comprehension, to hierarchical/recursive retrieval and global summarization approaches.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG (as the paper itself) but fails to explicitly identify 'Lost in the Middle' (2307.03172), which is a key paper in the reference answer for addressing long-context challenges.\"\n}",
+  "usage": {
+    "eval_count": 74,
+    "prompt_eval_count": 984,
+    "total_duration": 1631365328
+  }
+}

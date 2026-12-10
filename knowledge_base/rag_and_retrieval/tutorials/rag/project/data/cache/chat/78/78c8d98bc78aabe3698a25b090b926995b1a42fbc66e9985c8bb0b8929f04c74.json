@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: The papers in the corpus that propose specific methods to improve the retrieval step are:\n\n1.  **[crag]**: This paper proposes **CRAG (Corrective Retrieval Augmented Generation)**. It introduces a \"lightweight retrieval evaluator\" to assess the relevance of retrieved documents. Based on this evaluation, it triggers corrective actions such as refining the retrieved documents (knowledge decomposition, filtering, and recomposition) or discarding them and using web search as a complementary source. This directly targets the scenario where the initial retrieval step returns inaccurate results.\n\n2.  **[rag_survey]**: This section details several specific methods for improving the retrieval process, including:\n    *   **Query Transformation**: Techniques like **Query Rewrite** (using LLMs or specialized models like RRR), **HyDE** (Hypothetical Document Embeddings), and **Step-back Prompting** to generate better queries for retrieval.\n    *   **Query Routing**: Methods like **Metadata Router/Filter** and **Semantic Router** to direct queries to the most appropriate retrieval pipeline.\n    *   **Fine-tuning Embedding Models**: Approaches such as **LSR (LM-supervised Retriever)**, **PROMPTAGATOR**, **LLM-Embedder**, and **REPLUG**, which use LLMs to generate supervision signals or reward signals to fine-tune the retriever for better alignment and domain-specific performance.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies HyDE but misses the other four specific papers listed in the reference (DPR, ColBERTv2, RAPTOR, From Local to Global) and instead lists papers not in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 562,
+    "total_duration": 1327979623
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (rag_survey)**\nThe survey notes that the metrics used for evaluating Retrieval-Augmented Generation (RAG) are **traditional measures** derived from related work. It explicitly states that these metrics \"do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" [rag_survey \u00a7C. Evaluation Aspects]. The survey lists specific traditional metrics such as Accuracy, EM, Recall, Precision, BLEU, and ROUGE, and acknowledges that while custom metrics have been developed in some studies, the listed ones are standard but not fully tailored to RAG nuances [rag_survey \u00a7C. Evaluation Aspects].\n\n**Passage B (self_rag)**\nIn contrast, the Self-RAG paper describes a framework that enables **inference-time customization** of evaluation criteria. It uses specific \"critique types\" (reflection tokens) such as **IS_SUP** (whether the output is supported by the text passage) and **IS_REL** (relevance). The approach allows practitioners to adjust the **weighting terms** for these critique types during inference to control how much each aspect affects the final generation [self_rag \u00a75.2 ANALYSIS]. For example, increasing the weight of IS_SUP improves citation precision but may lower MAUVE scores, demonstrating a trade-off that can be managed without additional training [self_rag \u00a75.2 ANALYSIS]. This represents a more dynamic, model-integrated approach to evaluating and optimizing generation quality compared to the static, traditional metrics cited in the survey.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A is from a document titled rag_survey.\",\n    \"Passage B is from a document titled self_rag.\",\n    \"The rag_survey states that RAG evaluation metrics are traditional measures derived from related work.\",\n    \"The rag_survey states that RAG evaluation metrics do not yet represent a mature approach.\",\n    \"The rag_survey states that RAG evaluation metrics do not yet represent a standardized approach.\",\n    \"The rag_survey lists Accuracy as a traditional metric.\",\n    \"The rag_survey lists EM as a traditional metric.\",\n    \"The rag_survey lists Recall as a traditional metric.\",\n    \"The rag_survey lists Precision as a traditional metric.\",\n    \"The rag_survey lists BLEU as a traditional metric.\",\n    \"The rag_survey lists ROUGE as a traditional metric.\",\n    \"The rag_survey acknowledges that custom metrics have been developed in some studies.\",\n    \"The rag_survey states that the listed standard metrics are not fully tailored to RAG nuances.\",\n    \"The self_rag paper describes a framework that enables inference-time customization of evaluation criteria.\",\n    \"The self_rag framework uses specific critique types.\",\n    \"The self_rag framework uses reflection tokens as critique types.\",\n    \"IS_SUP is a critique type in the self_rag framework.\",\n    \"IS_SUP indicates whether the output is supported by the text passage.\",\n    \"IS_REL is a critique type in the self_rag framework.\",\n    \"IS_REL indicates relevance.\",\n    \"The self_rag approach allows practitioners to adjust weighting terms for critique types during inference.\",\n    \"Adjusting weighting terms controls how much each aspect affects the final generation.\",\n    \"Increasing the weight of IS_SUP improves citation precision.\",\n    \"Increasing the weight of IS_SUP may lower MAUVE scores.\",\n    \"The trade-off between citation precision and MAUVE scores can be managed without additional training.\",\n    \"The self_rag approach is described as more dynamic than the metrics in the rag_survey.\",\n    \"The self_rag approach is described as model-integrated.\",\n    \"The metrics in the rag_survey are described as static.\",\n    \"The metrics in the rag_survey are described as traditional.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 475,
+    "prompt_eval_count": 365,
+    "total_duration": 4152897212
+  }
+}

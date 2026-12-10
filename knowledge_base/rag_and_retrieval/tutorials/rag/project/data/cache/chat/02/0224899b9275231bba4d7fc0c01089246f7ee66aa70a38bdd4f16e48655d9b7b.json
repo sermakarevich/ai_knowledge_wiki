@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two papers take notably different approaches to evaluating retrieval performance, and BEIR plays a central role in one but not the other.\n\n**ColBERTv2** explicitly uses BEIR as a key out-of-domain evaluation benchmark. The paper reports zero-shot results on BEIR using the official **nDCG@10** metric and organizes the datasets into two categories: \"search\" tasks (natural queries and questions) and \"semantic relatedness\" tasks (e.g., citation relatedness and claim verification). The comparison set is broad, including both models without distillation (ColBERT, DPR-MARCO, ANCE, MoDIR) and models with distillation (TAS-B, SPLADEv2, RocketQAv2). A key finding is that the vanilla ColBERT model outperforms the single-vector systems (DPR, ANCE, MoDIR) across all but three tasks, and even surpasses the distillation-based TAS-B model on most datasets.\n\n**RAPTOR**, by contrast, does not evaluate on BEIR in the provided results. Instead, its evaluation focuses on **QuALITY**, **QASPER**, and **NarrativeQA** datasets. The paper compares retrieval methods (SBERT, BM25, DPR) both with and without RAPTOR, using language models such as UnifiedQA-3B, GPT-3, and GPT-4. Metrics include **accuracy** (QuALITY), **Answer F1** (QASPER), and **ROUGE-L, BLEU-1, BLEU-4, and METEOR** (NarrativeQA). RAPTOR is also benchmarked against state-of-the-art systems like LongT5 XL and CoLT5 XL, achieving a 55.7% F-1 on QASPER and 82.6% accuracy on QuALITY with GPT-4.\n\nIn summary, the ColBERTv2 paper treats BEIR as a primary zero-shot retrieval benchmark with a wide range of competing systems and a single ranking metric (nDCG@10), while the RAPTOR paper evaluates retrieval quality through downstream QA and summarization tasks on different datasets, using a variety of task-specific metrics and comparing against both retrieval baselines and end-to-end state-of-the-art models.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two papers take notably different approaches to evaluating retrieval performance.\",\n    \"BEIR plays a central role in the ColBERTv2 paper.\",\n    \"BEIR does not play a central role in the RAPTOR paper.\",\n    \"ColBERTv2 explicitly uses BEIR as a key out-of-domain evaluation benchmark.\",\n    \"The ColBERTv2 paper reports zero-shot results on BEIR.\",\n    \"The ColBERTv2 paper uses the official nDCG@10 metric for BEIR evaluation.\",\n    \"The ColBERTv2 paper organizes BEIR datasets into two categories.\",\n    \"One category of BEIR datasets in ColBERTv2 is 'search' tasks.\",\n    \"'Search' tasks involve natural queries and questions.\",\n    \"The other category of BEIR datasets in ColBERTv2 is 'semantic relatedness' tasks.\",\n    \"'Semantic relatedness' tasks include citation relatedness and claim verification.\",\n    \"The ColBERTv2 comparison set includes models without distillation.\",\n    \"ColBERT is included in the ColBERTv2 comparison set.\",\n    \"DPR-MARCO is included in the ColBERTv2 comparison set.\",\n    \"ANCE is included in the ColBERTv2 comparison set.\",\n    \"MoDIR is included in the ColBERTv2 comparison set.\",\n    \"The ColBERTv2 comparison set includes models with distillation.\",\n    \"TAS-B is included in the ColBERTv2 comparison set.\",\n    \"SPLADEv2 is included in the ColBERTv2 comparison set.\",\n    \"RocketQAv2 is included in the ColBERTv2 comparison set.\",\n    \"The vanilla ColBERT model outperforms single-vector systems across all but three BEIR tasks.\",\n    \"DPR is a single-vector system compared in ColBERTv2.\",\n    \"ANCE is a single-vector system compared in ColBERTv2.\",\n    \"MoDIR is a single-vector system compared in ColBERTv2.\",\n    \"The vanilla ColBERT model surpasses the TAS-B model on most BEIR datasets.\",\n    \"RAPTOR does not evaluate on BEIR in the provided results.\",\n    \"RAPTOR evaluation focuses on the QuALITY dataset.\",\n    \"RAPTOR evaluation focuses on the QASPER dataset.\",\n    \"RAPTOR evaluation focuses on the NarrativeQA dataset.\",\n    \"The RAPTOR paper compares retrieval methods with and without RAPTOR.\",\n    \"SBERT is a retrieval method compared in the RAPTOR paper.\",\n    \"BM25 is a retrieval method compared in the RAPTOR paper.\",\n    \"DPR is a retrieval method compared in the RAPTOR paper.\",\n    \"The RAPTOR paper uses language models for evaluation.\",\n    \"UnifiedQA-3B is a language model used in the RAPTOR paper.\",\n    \"GPT-3 is a language model used in the RAPTOR paper.\",\n    \"GPT-4 is a language model used in the RAPTOR paper.\",\n    \"Accuracy is a metric used for the QuALITY dataset in the RAPTOR paper.\",\n    \"Answer F1 is a metric used for the QASPER dataset in the RAPTOR paper.\",\n    \"ROUGE-L is a metric used for the NarrativeQA dataset in the RAPTOR paper.\",\n    \"BLEU-1 is a metric used for the NarrativeQA dataset in the RAPTOR paper.\",\n    \"BLEU-4 is a metric used for the NarrativeQA dataset in the RAPTOR paper.\",\n    \"METEOR is a metric used for the NarrativeQA dataset in the RAPTOR paper.\",\n    \"RAPTOR is benchmarked against LongT5 XL.\",\n    \"RAPTOR is benchmarked against CoLT5 XL.\",\n    \"RAPTOR achieved a 55.7% F-1 score on QASPER with GPT-4.\",\n    \"RAPTOR achieved 82.6% accuracy on QuALITY with GPT-4.\",\n    \"The ColBERTv2 paper treats BEIR as a primary zero-shot retrieval benchmark.\",\n    \"The ColBERTv2 paper uses a single ranking metric (nDCG@10) for BEIR.\",\n    \"The RAPTOR paper evaluates retrieval quality through downstream QA tasks.\",\n    \"The RAPTOR paper evaluates retrieval quality through summarization tasks.\",\n    \"The RAPTOR paper compares against retrieval baselines.\",\n    \"The RAPTOR paper compares against end-to-end state-of-the-art models.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 959,
+    "prompt_eval_count": 509,
+    "total_duration": 14768652408
+  }
+}

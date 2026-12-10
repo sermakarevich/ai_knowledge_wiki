@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the approach to evaluation metrics in Passage A differ from the approach in Passage B?\nReference answer: Passage A focuses on comparing retrieval models using existing literature results and optimizing storage costs, whereas Passage B proposes new reference-free metrics (Faithfulness, Answer Relevance, Context Relevance) for evaluating RAG systems without ground truth.\nModel's answer: Based on the provided excerpts, the approach to evaluation metrics differs as follows:\n\n**Passage A (Self-RAG)**\nThe excerpt for Self-RAG does not explicitly detail a specific set of external evaluation metrics (such as accuracy or F1) for the final model performance. Instead, it focuses on **internal consistency and agreement metrics** during the training and validation of the Critic model. Specifically, it states that the Critic model achieves \"higher than 90% agreement with GPT-4-based predictions on most reflection token categories\" [self_rag \u00a73.2.1]. The evaluation is framed around the quality of the reflection tokens (e.g., `IS_REL`, `IS_SUP`) and their alignment with GPT-4 judgments, rather than standard downstream task metrics.\n\n**Passage B (CRAG)**\nThe excerpt for CRAG explicitly lists standard **task-specific performance metrics** used to evaluate the final generation quality across different datasets. These include:\n*   **Accuracy** for PopQA, PubHealth, and Arc-Challenge.\n*   **FactScore** for the Biography dataset [crag \u00a75.1].\n\n**Summary of Difference**\nPassage A (Self-RAG) emphasizes **agreement with a reference model (GPT-4)** for internal critique tokens as a proxy for quality, whereas Passage B (CRAG) employs **standard quantitative benchmarks** (Accuracy and FactScore) to measure the correctness and factualness of the generated answers on specific QA tasks.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer describes completely different content (Self-RAG and CRAG) than the reference answer, which describes Passage A as focusing on retrieval models/storage costs and Passage B as proposing new reference-free metrics (Faithfulness, etc.).\"\n}",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 472,
+    "total_duration": 123301486112
+  }
+}

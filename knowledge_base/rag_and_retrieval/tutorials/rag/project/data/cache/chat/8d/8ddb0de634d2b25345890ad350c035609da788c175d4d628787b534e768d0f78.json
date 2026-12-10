@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe 2023\u20132024 papers in this corpus report retrieval-related metrics in the following ways:\n\n- **The 2024 CRAG paper (2401.15884)** evaluates retrieval performance by deliberately degrading retrieval quality (removing accurate retrieval results at random) and measuring how generation accuracy changes on the PopQA dataset. It finds that both Self-RAG and Self-CRAG see generation performance drop as retrieval quality drops, but Self-CRAG degrades more gradually, indicating greater robustness to retrieval failures.\n\n- **The 2023 RAG survey (2312.10997)** catalogs a range of metrics applicable to evaluating RAG systems, including Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L, mapped across evaluation aspects such as Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness. It also notes that these are traditional measures and that no mature, standardized approach yet exists for quantifying RAG evaluation aspects.\n\n- **The original RAG paper (2005.11401)** reports concrete retrieval accuracy figures (e.g., 70% and 68% correct answers with matched indices, dropping to 12% and 4% with mismatched indices) and compares differentiable dense retrieval against BM25, finding that learned retrieval improves results on most tasks.\n\nHowever, **no information about a \"2026 Industry RAG Leaderboard\" is available in the materials provided.** Without data on the specific systems, scores, or benchmark configurations reported on that leaderboard, a direct numerical comparison to the top-performing systems listed there cannot be made. If you can supply the relevant leaderboard figures or a description of the systems ranked there, I would be happy to draw a more precise comparison.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The 2023\u20132024 papers in the corpus report retrieval-related metrics.\",\n    \"The 2024 CRAG paper has the identifier 2401.15884.\",\n    \"The 2024 CRAG paper evaluates retrieval performance by degrading retrieval quality.\",\n    \"The 2024 CRAG paper degrades retrieval quality by removing accurate retrieval results at random.\",\n    \"The 2024 CRAG paper measures how generation accuracy changes on the PopQA dataset.\",\n    \"The 2024 CRAG paper finds that Self-RAG generation performance drops as retrieval quality drops.\",\n    \"The 2024 CRAG paper finds that Self-CRAG generation performance drops as retrieval quality drops.\",\n    \"The 2024 CRAG paper finds that Self-CRAG degrades more gradually than Self-RAG.\",\n    \"The 2024 CRAG paper indicates that Self-CRAG has greater robustness to retrieval failures.\",\n    \"The 2023 RAG survey has the identifier 2312.10997.\",\n    \"The 2023 RAG survey catalogs metrics applicable to evaluating RAG systems.\",\n    \"The 2023 RAG survey lists Accuracy as a metric.\",\n    \"The 2023 RAG survey lists EM as a metric.\",\n    \"The 2023 RAG survey lists Recall as a metric.\",\n    \"The 2023 RAG survey lists Precision as a metric.\",\n    \"The 2023 RAG survey lists R-Rate as a metric.\",\n    \"The 2023 RAG survey lists Cosine Similarity as a metric.\",\n    \"The 2023 RAG survey lists Hit Rate as a metric.\",\n    \"The 2023 RAG survey lists MRR as a metric.\",\n    \"The 2023 RAG survey lists NDCG as a metric.\",\n    \"The 2023 RAG survey lists BLEU as a metric.\",\n    \"The 2023 RAG survey lists ROUGE/ROUGE-L as a metric.\",\n    \"The 2023 RAG survey maps metrics to evaluation aspects.\",\n    \"The 2023 RAG survey lists Context Relevance as an evaluation aspect.\",\n    \"The 2023 RAG survey lists Faithfulness as an evaluation aspect.\",\n    \"The 2023 RAG survey lists Answer Relevance as an evaluation aspect.\",\n    \"The 2023 RAG survey lists Noise Robustness as an evaluation aspect.\",\n    \"The 2023 RAG survey lists Negative Rejection as an evaluation aspect.\",\n    \"The 2023 RAG survey lists Information Integration as an evaluation aspect.\",\n    \"The 2023 RAG survey lists Counterfactual Robustness as an evaluation aspect.\",\n    \"The 2023 RAG survey notes that the listed metrics are traditional measures.\",\n    \"The 2023 RAG survey states that no mature, standardized approach yet exists for quantifying RAG evaluation aspects.\",\n    \"The original RAG paper has the identifier 2005.11401.\",\n    \"The original RAG paper reports concrete retrieval accuracy figures.\",\n    \"The original RAG paper reports 70% correct answers with matched indices.\",\n    \"The original RAG paper reports 68% correct answers with matched indices.\",\n    \"The original RAG paper reports accuracy dropping to 12% with mismatched indices.\",\n    \"The original RAG paper reports accuracy dropping to 4% with mismatched indices.\",\n    \"The original RAG paper compares differentiable dense retrieval against BM25.\",\n    \"The original RAG paper finds that learned retrieval improves results on most tasks.\",\n    \"No information about a '2026 Industry RAG Leaderboard' is available in the provided materials.\",\n    \"A direct numerical comparison to the top-performing systems on the 2026 Industry RAG Leaderboard cannot be made without specific data.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 922,
+    "prompt_eval_count": 459,
+    "total_duration": 14321736815
+  }
+}

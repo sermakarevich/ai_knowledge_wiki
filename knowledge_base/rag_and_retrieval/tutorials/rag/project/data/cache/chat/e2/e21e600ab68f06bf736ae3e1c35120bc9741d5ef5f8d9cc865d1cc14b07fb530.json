@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies discussed in the other passages in the following ways:\n\n*   **RAG (Passage A):** The RAG model is trained directly with claim-class pairs and **does not use supervision on retrieved evidence**. The text notes that this is crucial because retrieval supervision signals are often unavailable in real-world applications, making the model applicable to a wider range of tasks [rag \u00a73.4 Fact Verification].\n*   **Other Strategies (Passage B/C):** The excerpts from *Ragas* and *Crag* discuss general RAG settings and concerns about retrieval quality. *Ragas* focuses on evaluating whether the answer is grounded in the given context (Faithfulness) [ragas \u00a73 Evaluation Strategies]. *Crag* highlights that conventional RAG approaches **indiscriminately incorporate retrieved documents** regardless of relevance, which can introduce irrelevant information and lead to hallucinations [crag \u00a71 Introduction].\n\nIn summary, the specific RAG method for FEVER explicitly avoids relying on supervised signals from the retrieved evidence during training, whereas the broader context selection discussions in the other passages focus on the risks of indiscriminately using retrieved documents (Crag) or the need for the final answer to be faithful to the retrieved context (Ragas).\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the lack of supervision in Passage A but fails to mention the specific context selection strategies (reranking and compression) from Passage B, instead discussing unrelated concepts like faithfulness and indiscriminate incorporation.\"\n}",
+  "usage": {
+    "eval_count": 62,
+    "prompt_eval_count": 449,
+    "total_duration": 1260022215
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: ## Papers Proposing Structural or Iterative Alternatives to Flat Top-K Chunk Retrieval\n\nBased on the provided excerpts, three papers explicitly propose alternatives to standard flat top-k chunk retrieval:\n\n### 1. RAPTOR (Tree-Organized Retrieval)\n**raptor** proposes \"Recursive Abstractive Processing for Tree-Organized Retrieval,\" building a hierarchical tree of summaries over the corpus. It explicitly critiques the standard approach: \"the retrieving components of models predominantly rely on standard approaches, i.e., chunking corpora and encoding with BERT-based retrievers,\" noting that \"contiguous segmentation might not capture the complete semantic depth of the text\" [raptor \u00a72 Related Work]. RAPTOR addresses this by recursively summarizing chunks into a tree structure, enabling retrieval at multiple levels of granularity and capturing \"distant interdependencies within the text\" that flat chunking misses [raptor \u00a72 Related Work]. It also discusses related hierarchical methods such as Dense Hierarchical Retrieval (DHR) and Hybrid Hierarchical Retrieval (HHR) [raptor \u00a72 Related Work].\n\n### 2. RAG Survey (Hierarchical & Knowledge-Graph Indexes)\n**rag_survey** describes two structural alternatives under its \"Structural Index\" section:\n\n- **Hierarchical index structure**: \"Files are arranged in parent-child relationships, with chunks linked to them. Data summaries are stored at each node, aiding in the swift traversal of data and assisting the RAG system in determining which chunks to extract.\" [rag_survey \u00a7B. Indexing Optimization]\n- **Knowledge Graph index**: It cites KGP [91], which \"proposed a method of building an index between multiple documents using KG. This KG consists of nodes (representing paragraphs or structures in the documents, such as pages and tables) and edges (indicating semantic/lexical similarity between paragraphs or relationships within the document structure), effectively addressing knowledge retrieval and reasoning problems in a multi-document environment.\" [rag_survey \u00a7B. Indexing Optimization]\n\nAdditionally, the survey mentions iterative/layered retrieval via \"recursive splits and sliding window methods, enabling layered retrieval by merging globally related information across multiple retrieval processes\" [rag_survey \u00a7B. Indexing Optimization].\n\n### 3. GraphRAG (Graph-Based Local-to-Global Retrieval)\n**graphrag** is titled \"From Local to Global: A GraphRAG Approach to Query-Focused Summarization,\" indicating a graph-structured retrieval paradigm that moves beyond flat chunk retrieval to a local-to-global hierarchy [graphrag \u00a7References].\n\n---\n\n**Note on self-reflective loops:** None of the provided excerpts explicitly describe a \"self-reflective loop\" mechanism (e.g., iterative query reformulation based on the model's own output). The closest iterative elements are RAPTOR's recursive summarization and the survey's mention of multi-query expansion and layered retrieval.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG but fails to identify Self-RAG, which is explicitly listed in the reference answer as a key paper proposing iterative/self-reflective alternatives.\"\n}",
+  "usage": {
+    "eval_count": 58,
+    "prompt_eval_count": 834,
+    "total_duration": 1351612112
+  }
+}

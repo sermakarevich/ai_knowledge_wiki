@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[crag]\nAdditionally, removing search query rewriting denoted that questions were not rewritten into queries consisting of keywords during knowledge searching.  Eventually, removing knowledge selection denoted that all searched content of web pages was all regarded as the external knowledge without selection.  These results help derive the findings that the performance of the final system degraded no matter which knowledge utilization operation was removed, revealing that each knowledge utilization operation contributed to improving the utilization of knowledge. \n\n ### **5.5 Accuracy of the Retrieval Evaluator** \n\nThe quality of the retrieval evaluator significantly determined the performance of the entire system.  Given the document retrieval results, we assessed whether the retrieval evaluator can accurately determine the overall quality of these results.  The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4.  The prompts of _ChatGPT_ , _ChatGPT-CoT_ , and _ChatGPT-few-shot_ used in our experiments can be referred to in Appendix A. Results reveal that the lightweight T5-based retrieval evaluator significantly outperformed the competitive ChatGPT in all settings. \n\n\n\n[rag_survey]\nTools like RALLE, designed for the automatic evaluation of RAG applications, similarly base their assessments on these taskspecific metrics [160].  Despite this, there is a notable paucity of research dedicated to evaluating the distinct characteristics of RAG models.The main evaluation objectives include: \n\n_Retrieval Quality_ .  Evaluating the retrieval quality is crucial for determining the effectiveness of the context sourced by the retriever component.  Standard metrics from the domains \n\nof search engines, recommendation systems, and information retrieval systems are employed to measure the performance of the RAG retrieval module.  Metrics such as Hit Rate, MRR, and NDCG are commonly utilized for this purpose [161], [162]. \n\n _Generation Quality_ .  The assessment of generation quality centers on the generator\u2019s capacity to synthesize coherent and relevant answers from the retrieved context. \n\n[dpr]\nTo this end, we train a _multi_ - dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup> In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup> and BM25+DPR, using a linear combination of their scores as the new ranking function.  Specifically, we obtain two initial sets of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25( _q_ , _p_ ) + _\u03bb \u00b7_ sim( _q, p_ ) as the ranking function.  We used _\u03bb_ = 1 _._ 1 based on the retrieval accuracy in the development set. \n\n ### **5.1 Main Results** \n\nTable 2 compares different passage retrieval systems on five QA datasets, using the top- _k_ accuracy ( _k \u2208{_ 20 _,_ 100 _}_ ).  With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets.  The gap is especially large when _k_ is small (e.g., 78.4% vs.  59.1% for top-20 accuracy on Natural Questions). \n\n[crag]\nEventually, when it cannot confidently make a correct or incorrect judgment, a soft and balanced action Ambiguous which combines both of them is triggered.  After optimizing the retrieval results, an arbitrary generative model can be adopted. \n\n ### **4.2 Retrieval Evaluator** \n\nIt is natural to wonder whether the retrieved documents are accurate or not before using them, which is significant since irrelevant or misleading messages can be identified in this way.  The accuracy of the retrieval evaluator undeniably plays a pivotal role in shaping the overall system performance, as it influences the outcomes of subsequent processes. \n\n\n\n <!-- page 4 -->\n\n\n<!-- Start of picture text -->\nRetrieval x : Who was the screenwriter for  Death of a Batman ?  Retrieved Documents d1 d2<br>Retrieval Ask : If retrieved  Knowledge Refinement<br>Evaluator documents are<br>correct to  x ?  d1 strip1 strip1<br>strip2 kin<br>d2 Decompose \u2026 Filter stripk Recompose<br>stripk<br>Correct<br>Knowledge<br>Correction<br>Knowledge Searching<br>Ambiguous<br>k1<br>x q: Death of a Batman;  k2 kex<br>screenwriter; Wikipedia \u2026<br>Incorrect Rewrite Web Select<br>Search kn<br>Correct Ambiguous Incorrect<br>x + kin x + kin + kex x + kex<br>Generation<br>Generator<br><!-- End of picture text -->\n\nFigure 2: An overview of the proposed CRAG at inference. \n\n[rag]\n\u201cWho is the President of Peru?\u201d)  to query our NQ RAG model with each index.  RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders.  Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and 2018 leaders).  This shows we can update RAG\u2019s world knowledge by simply replacing its non-parametric memory. \n\n **Effect of Retrieving more documents** Models are trained with either 5 or 10 retrieved latent documents, and we do not observe significant differences in performance between them.  We have the flexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. \n\nQuestion: How do the retrieval accuracy metrics reported in the 2023-2024 papers within this corpus compare to the top-performing systems on the 2026 Industry RAG Leaderboard?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1319,
+    "total_duration": 1129118426
+  }
+}

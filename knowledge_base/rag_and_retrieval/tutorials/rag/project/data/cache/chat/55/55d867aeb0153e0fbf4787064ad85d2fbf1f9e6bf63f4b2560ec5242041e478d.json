@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches differ in their primary focus and mechanism:\n\n*   **RAG Survey:** Focuses on **semantic chunking strategies** to balance context length and completeness. It describes splitting documents into fixed-token chunks (e.g., 100, 256, 512 tokens) and discusses methods to mitigate the loss of context, such as recursive splits, sliding windows, and \"Small2Big\" (retrieving small sentences but providing larger context to the LLM) [rag_survey \u00a7B.1]. It also mentions enriching chunks with metadata and constructing hierarchical structures to expedite retrieval [rag_survey \u00a7B.2, \u00a7B.3].\n*   **ColBERTv2:** Focuses on **token-level multi-vector representations** and **space efficiency**. It does not describe document segmentation into semantic chunks for LLM context, but rather encodes queries and documents into multi-vector representations at the granularity of each token [colbertv2 \u00a7Abstract]. Its primary innovation is using a residual compression mechanism to reduce the space footprint of these late-interaction models by 6\u201310\u00d7 while maintaining quality [colbertv2 \u00a7Abstract].\n\nIn summary, the RAG survey addresses how to segment documents into meaningful chunks for LLM consumption, whereas ColBERTv2 addresses how to efficiently represent and retrieve documents using compressed token-level vectors.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG Survey focuses on semantic chunking strategies.\",\n    \"The RAG Survey aims to balance context length and completeness.\",\n    \"The RAG Survey describes splitting documents into fixed-token chunks.\",\n    \"The RAG Survey mentions chunk sizes of 100, 256, and 512 tokens.\",\n    \"The RAG Survey discusses methods to mitigate the loss of context.\",\n    \"The RAG Survey mentions recursive splits as a method to mitigate context loss.\",\n    \"The RAG Survey mentions sliding windows as a method to mitigate context loss.\",\n    \"The RAG Survey mentions the 'Small2Big' method.\",\n    \"The 'Small2Big' method involves retrieving small sentences but providing larger context to the LLM.\",\n    \"The RAG Survey mentions enriching chunks with metadata.\",\n    \"The RAG Survey mentions constructing hierarchical structures to expedite retrieval.\",\n    \"ColBERTv2 focuses on token-level multi-vector representations.\",\n    \"ColBERTv2 focuses on space efficiency.\",\n    \"ColBERTv2 does not describe document segmentation into semantic chunks for LLM context.\",\n    \"ColBERTv2 encodes queries and documents into multi-vector representations.\",\n    \"ColBERTv2 encodes representations at the granularity of each token.\",\n    \"ColBERTv2 uses a residual compression mechanism.\",\n    \"The residual compression mechanism reduces the space footprint of late-interaction models.\",\n    \"The residual compression mechanism reduces space footprint by 6\u201310\u00d7.\",\n    \"The residual compression mechanism maintains quality while reducing space footprint.\",\n    \"The RAG survey addresses how to segment documents into meaningful chunks for LLM consumption.\",\n    \"ColBERTv2 addresses how to efficiently represent and retrieve documents using compressed token-level vectors.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 390,
+    "prompt_eval_count": 323,
+    "total_duration": 3258207297
+  }
+}

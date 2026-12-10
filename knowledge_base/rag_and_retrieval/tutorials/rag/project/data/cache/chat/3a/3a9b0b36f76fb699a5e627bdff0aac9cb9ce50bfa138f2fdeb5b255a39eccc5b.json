@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **6 Experiments: Question Answering** > **6.2 Results**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **6 Experiments: Question Answering** > **6.2 Results**\n\nTable 4 summarizes our final end-to-end QA results, measured by _exact match_ with the reference answer after minor normalization as in (Chen et al., 2017; Lee et al., 2019). From the table, we can \n\n\n\n<!-- page 8 -->\n|**Training**|**Model**|**NQ**|**TriviaQA**|**WQ**|**TREC**|**SQuAD**|\n|---|---|---|---|---|---|---|\n|Single|BM25+BERT (Lee et al.,2019)|26.5|47.1|17.7|21.3|33.2|\n|Single|ORQA (Lee et al.,2019)|33.3|45.0|36.4|30.1|20.2|\n|Single|HardEM (Min et al.,2019a)|28.1|50.9|-|-|-|\n|Single|GraphRetriever (Min et al.,2019b)|34.5|56.0|36.4|-|-|\n|Single|PathRetriever (Asai et al.,2020)|32.6|-|-|-|**56.5**|\n|Single|REALMWiki(Guu et al.,2020)|39.2|-|40.2|46.8|-|\n|Single|REALMNews(Guu et al.,2020)|40.4|-|40.7|42.9|-|\n||BM25|32.6|52.4|29.9|24.9|38.1|\n|Single|DPR|**41.5**|56.8|34.6|25.9|29.8|\n||BM25+DPR|39.0|57.0|35.2|28.0|36.7|\n|Multi|DPR|**41.5**|56.8|**42.4**|49.4|24.1|\n||BM25+DPR|38.8|**57.9**|41.1|**50.6**|35.8|\n\n\n\nTable 4: End-to-end QA (Exact Match) Accuracy. The first block of results are copied from their cited papers. REALMWiki and REALMNews are the same model but pretrained on Wikipedia and CC-News, respectively. _Single_ and _Multi_\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents the final end-to-end question answering results, comparing the proposed Dense Passage Retriever (DPR) against various sparse and dense baselines across multiple open-domain QA benchmarks. The table specifically reports exact match accuracy for both single-stage and multi-stage retrieval configurations, demonstrating DPR's competitive performance relative to systems like REALM and BM25.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 895,
+    "total_duration": 2370884911
+  }
+}

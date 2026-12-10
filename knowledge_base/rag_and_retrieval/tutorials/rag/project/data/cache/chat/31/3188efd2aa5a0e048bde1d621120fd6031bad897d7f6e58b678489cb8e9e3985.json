@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided context identifies Perplexity AI (perplexity.ai) as an \"InstructGPT-based production search system\" used as a baseline for comparison. However, the context does not provide specific details regarding its proprietary algorithms, internal data pipelines, or how these internal mechanisms differ from the open-source methods described in the papers.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context identifies Perplexity AI (perplexity.ai) as an InstructGPT-based production search system.\",\n    \"The provided context identifies Perplexity AI as a baseline for comparison.\",\n    \"The context does not provide specific details regarding Perplexity AI's proprietary algorithms.\",\n    \"The context does not provide specific details regarding Perplexity AI's internal data pipelines.\",\n    \"The context does not provide details on how Perplexity AI's internal mechanisms differ from the open-source methods described in the papers.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 126,
+    "prompt_eval_count": 105,
+    "total_duration": 1663087274
+  }
+}

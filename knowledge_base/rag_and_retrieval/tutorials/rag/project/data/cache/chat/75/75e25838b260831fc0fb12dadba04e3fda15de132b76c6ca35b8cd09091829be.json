@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Several papers across the corpus directly tackle the challenges of multi-hop or multi-document reasoning, long-context handling, global summarization, and recursive retrieval structures. Below is a consolidated overview organized by theme.\n\n## Multi-Hop / Multi-Document Reasoning\n\n- **HotpotQA (2018b)** \u2013 A dataset explicitly designed for diverse, explainable **multi-hop question answering**, requiring models to reason across multiple documents to arrive at an answer.\n- **Baleen (Khattab, Potts, and Zaharia, 2021a)** \u2013 Titled *\"Robust Multi-Hop Reasoning at Scale via Condensed Retrieval,\"* this paper directly tackles multi-hop reasoning and employs a condensed retrieval approach to manage the iterative retrieval structure such tasks demand.\n- **HoVer (Jiang et al., 2020)** \u2013 A dataset for **many-hop fact extraction and claim verification**, addressing multi-hop reasoning that spans multiple documents.\n- **Poly-encoders (Humeau, Shuster, Lachaux, and Weston, 2020)** \u2013 Focused on fast and accurate **multi-sentence scoring**, enabling interaction modeling across multiple sentences rather than a single query\u2013document pair.\n- **KGP [91]** \u2013 Proposes building a Knowledge Graph index **across multiple documents**, with nodes representing paragraphs, pages, tables, and other structural elements, and edges capturing semantic, lexical, and structural relationships. It is explicitly framed for knowledge retrieval and reasoning in a multi-document environment.\n- **Reference [106]** \u2013 Cited for **multi-hop retrieval** designed to delve into graph-structured data sources and extract interconnected information.\n- **GraphRAG (2404.16130)** \u2013 Its title, *\"From Local to Global: A GraphRAG Approach to Query-Focused Summarization,\"* signals a shift from local, chunk-level retrieval to a global, document-wide perspective. The paper's reference list points to closely related work on multi-hop queries (MultiHop-RAG), multi-step knowledge-intensive questions, and multi-document summarization.\n- **RAPTOR (2401.18059)** \u2013 Targets question-answering tasks involving **complex, multi-step reasoning**, reporting state-of-the-art results (e.g., a 20% absolute accuracy improvement on the QuALITY benchmark when coupled with GPT-4).\n\n## Handling Long Contexts\n\n- **\"Lost in the Middle: How Language Models Use Long Contexts\" (2307.03172)** \u2013 Directly examines how language models use long input contexts. It demonstrates that models struggle to reason over their entire input, with performance degrading when relevant information appears in the middle (the \"lost in the middle\" phenomenon). The paper conducts multi-document QA experiments and ablates the impact of retrieved distractors.\n- **References [170]\u2013[172]** \u2013 Discuss the continuous expansion of LLM context windows, noting that models can now handle contexts exceeding 200,000 tokens (citing **[9]**). The survey argues that even with such long contexts, RAG remains valuable because chunked, on-demand retrieval improves inference speed, preserves observability of the retrieval-and-reasoning pipeline, and allows users to verify source references.\n- **RAPTOR (2401.18059)** \u2013 Explicitly targets the limitation of integrating information across **lengthy documents** at multiple levels of abstraction.\n\n## Global Summarization / Integrative Questions\n\n- **GraphRAG (2404.16130)** \u2013 Core contribution is **query-focused summarization** that moves from local evidence to a global, document-wide summary.\n- **Reference [49]** \u2013 Cited for the idea that expanding context windows opens new opportunities for RAG to tackle **integrative or summary questions** that require reading a large amount of material, positioning the development of new RAG methods for super-long contexts as a future research trend.\n- **RAPTOR (2401.18059)** \u2013 Builds a **multi-level summarization tree**, enabling holistic understanding of lengthy documents.\n\n## Recursive Retrieval Structures\n\n- **IRCoT [61]** \u2013 Uses chain-of-thought reasoning to guide the retrieval process and **iteratively refines** the CoT with results obtained from prior retrieval steps, embodying a recursive feedback loop.\n- **ToC [57]** \u2013 Builds a **clarification tree** that systematically disambiguates parts of a query, useful in complex or highly specialized search scenarios where user intent is not fully clear from the start.\n- **Hierarchical index structure** (described in the structural index section) \u2013 Organizes files in parent\u2013child relationships with data summaries stored at each node, enabling a **two-stage (recursive) retrieval**: first a summary-level retrieval, then a finer-grained retrieval within the document.\n- **RAPTOR (2401.18059)** \u2013 Introduces a method of **recursively embedding, clustering, and summarizing** chunks of text to build a tree with differing levels of summarization from the bottom up. At inference time, the model retrieves from this tree, integrating information across multiple levels of abstraction.\n- **Baleen (2021a)** \u2013 Uses a **condensed retrieval** approach to handle the recursive/iterative retrieval structure required for multi-hop tasks.\n\n## Summary Table\n\n| Theme | Key Papers |\n|---|---|\n| Multi-hop / multi-document reasoning | HotpotQA, Baleen, HoVer, Poly-encoders, KGP [91], [106], GraphRAG, RAPTOR |\n| Long-context handling | \"Lost in the Middle\" (2307.03172), [170]\u2013[172], [9], RAPTOR |\n| Global / query-focused summarization | GraphRAG, [49], RAPTOR |\n| Recursive retrieval structures | IRCoT [61], ToC [57], hierarchical index, RAPTOR, Baleen |\n\nTogether, these papers represent a broad spectrum of approaches: from datasets and benchmarks (HotpotQA, HoVer) that define the multi-hop challenge, to architectural innovations (RAPTOR's recursive summarization tree, GraphRAG's graph-based global summarization, IRCoT's iterative CoT-retrieval loop) that provide concrete solutions, to empirical analyses (Lost in the Middle) that characterize the fundamental limitations models face when reasoning over long, multi-document contexts.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies all three specific papers mentioned in the reference answer ('Lost in the Middle', 'RAPTOR', and 'Graph RAG') and accurately describes their relevance to multi-hop reasoning, long contexts, and global summarization, while also providing additional relevant context.\"\n}",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 1643,
+    "total_duration": 1802264427
+  }
+}

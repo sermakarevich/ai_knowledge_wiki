@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with retrieval of relevant knowledge, decreases such issues. However, indiscriminately retrieving and incorporating a fixed number of retrieved passages, regardless of whether retrieval is necessary, or passages are relevant, diminishes LM versatility or can lead to unhelpful response generation. We introduce a new framework called **Self-Reflective Retrieval-Augmented Generation (SELF-RAG)** that enhances an LM\u2019s quality and factuality through retrieval and self-reflection. Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called _reflection_ tokens. Generating reflection tokens makes the LM controllable during the inference phase, enabling it to tailor its behavior to diverse task requirements. Experiments show that SELFRAG (7B and 13B parameters) significantly outperforms state-of\n\nSection: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4\n\nChunk:\nSelf-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection \u2014 SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4\nmark>I</mark> S** **<mark>R</mark> EL** =Relevant]This includes tasks such as creating a guest list, designing and sending invitations, booking a venue, coordinating with vendors, planning the events program, and monitoring the budget.[\u00b4 **<mark>I</mark> S** **<mark>S</mark> UP** =Partially Supported][ **<mark>Retrieve</mark>** =No]Since it is not possible for the manager to handle everything alone, they must delegate tasks to their team members.[ **<mark>Retrieve</mark>** =No]The manager would then assign each team member specific responsibilities based on their individual skillsets and strengths.[ **<mark>Retrieve</mark>** =Yes]<p>Joint application design \u2013 Subject Matter Experts: These are the business users, the IS professionals, and the outside experts that will be needed for a successful workshop. This group is the backbone of the meeting<p>[ **<mark>I</mark> S** **<mark>R</mark> EL** =Irrelevant]For instance, the teams graphic designer might be tasked with designing the invitations, while\u00b4 the event coordinator would be in charge of planning the program and working with vendors...[ **<mark>Retrieve</mark>** =No]By delegating tasks, the manager can ensure that all necessary tasks are completed in a timely manner, while also empowering their team members to take on responsibilities and contribute to the success of the event.[ **<mark>I</mark> S** **<mark>U</mark> SE** =5] \n\n**Input** Synthesize a poem based on this prompt:\u201cThe sun is setting\u201d (from stanford ~~a~~ lpaca) **Output** [ **<mark>Retrieve</mark>** =No]The stars begin to twinkle bright the trees, scattered throughout the night; [ **<mark>Retrieve</mark>** =No]The stars begin to twinkle bright the trees, scattered throughout the night [ **<mark>Retrieve</mark>** =No] They flicker like a silent dance, A peaceful moment in its trance. [ **<mark>Retrieve</mark>** =No] They flicker like a silent dance, A peaceful moment in its trance. [ **<mark>Retrieve</mark>** =No] A chorus of crickets sing a lullaby, To every creature that roams the sky [ **<mark>I</mark> S** **\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This appendix section provides a comprehensive list of instructions and demonstrations used to prompt GPT-4 for generating reflection tokens in the Self-RAG framework. The specific chunk illustrates example outputs where the model evaluates the relevance and support of retrieved passages for various tasks, including event management and creative writing.",
+  "usage": {
+    "eval_count": 58,
+    "prompt_eval_count": 915,
+    "total_duration": 2031854690
+  }
+}

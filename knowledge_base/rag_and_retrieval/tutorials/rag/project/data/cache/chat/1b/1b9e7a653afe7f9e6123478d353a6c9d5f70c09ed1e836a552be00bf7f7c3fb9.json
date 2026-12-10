@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the available information, the retrieval systems explicitly described as **fine-tuned on MS-MARCO** in the context of RAG and Open-Domain QA evaluation are **Contriever^FT** and **mContriever^FT**. These are characterized as state-of-the-art transfer learning models that have gone through a retrieval-specific pre-training pipeline and multiple rounds of fine-tuning on MS-MARCO, serving as empirical upper bounds in experimental comparisons for zero-shot dense retrieval and RAG evaluation.\n\nIt is worth noting, however, that the context does not explicitly frame these as being used in a single, dedicated \"case study with Open-Domain QA.\" The more commonly referenced retrieval system in the Open-Domain QA discussion is **DPR (Dense Passage Retrieval)**, which was used in the RAG paper's open-domain QA experiments. However, DPR's retriever was supervised on **Natural Questions and TriviaQA**, not MS-MARCO.\n\nIn summary, if the question specifically requires a retrieval system that was both fine-tuned on MS-MARCO *and* used in an Open-Domain QA context, the best-supported answer from the available material is **Contriever^FT** (or its multilingual variant, **mContriever^FT**), though the context does not isolate a single system as the sole subject of a dedicated Open-Domain QA case study.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Contriever^FT is explicitly described as fine-tuned on MS-MARCO.\",\n    \"mContriever^FT is explicitly described as fine-tuned on MS-MARCO.\",\n    \"Contriever^FT is characterized as a state-of-the-art transfer learning model.\",\n    \"mContriever^FT is characterized as a state-of-the-art transfer learning model.\",\n    \"Contriever^FT has gone through a retrieval-specific pre-training pipeline.\",\n    \"mContriever^FT has gone through a retrieval-specific pre-training pipeline.\",\n    \"Contriever^FT has undergone multiple rounds of fine-tuning on MS-MARCO.\",\n    \"mContriever^FT has undergone multiple rounds of fine-tuning on MS-MARCO.\",\n    \"Contriever^FT serves as an empirical upper bound in experimental comparisons for zero-shot dense retrieval.\",\n    \"mContriever^FT serves as an empirical upper bound in experimental comparisons for zero-shot dense retrieval.\",\n    \"Contriever^FT serves as an empirical upper bound in experimental comparisons for RAG evaluation.\",\n    \"mContriever^FT serves as an empirical upper bound in experimental comparisons for RAG evaluation.\",\n    \"The provided context does not explicitly frame Contriever^FT and mContriever^FT as being used in a single, dedicated case study with Open-Domain QA.\",\n    \"DPR (Dense Passage Retrieval) is the more commonly referenced retrieval system in the Open-Domain QA discussion.\",\n    \"DPR was used in the RAG paper's open-domain QA experiments.\",\n    \"DPR's retriever was supervised on Natural Questions.\",\n    \"DPR's retriever was supervised on TriviaQA.\",\n    \"DPR's retriever was not supervised on MS-MARCO.\",\n    \"Contriever^FT is the best-supported answer for a retrieval system fine-tuned on MS-MARCO and used in an Open-Domain QA context based on the available material.\",\n    \"mContriever^FT is the best-supported answer for a retrieval system fine-tuned on MS-MARCO and used in an Open-Domain QA context based on the available material.\",\n    \"The context does not isolate a single system as the sole subject of a dedicated Open-Domain QA case study.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 506,
+    "prompt_eval_count": 324,
+    "total_duration": 12146361006
+  }
+}

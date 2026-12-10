@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **2 Background & Related Work** > **2.4 Out-of-Domain Evaluation in IR**]\nKL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder.\n\nQuestion: What specific loss function does ColBERTv2 use to distill cross-encoder scores into the ColBERT architecture?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "ColBERTv2 uses **KL-Divergence loss** to distill the cross-encoder\u2019s scores into the ColBERT architecture [colbertv2 \u00a72.4].",
+  "usage": {
+    "eval_count": 37,
+    "prompt_eval_count": 190,
+    "total_duration": 815593865
+  }
+}

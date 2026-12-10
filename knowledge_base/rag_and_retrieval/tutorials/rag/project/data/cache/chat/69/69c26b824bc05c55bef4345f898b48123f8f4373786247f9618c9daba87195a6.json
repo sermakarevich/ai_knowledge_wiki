@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [raptor] To control for the language model\u2019s potential familiarity with the Cinderella story, we instructed it to rely solely on the retrieved information for its answers.  Table 13 shows the text retrieved by both RAPTOR and DPR for this question.  RAPTOR\u2019s context succinctly describes Cinderella\u2019s journey to happiness, while DPR\u2019s leaf nodes primarily focus on her initial transformation.  The difference in retrieved information \n\n19 \n\n\n\n<!-- page 20 -->\nPublished as a conference paper at ICLR 2024 \n\nsignificantly impacts downstream tasks.  When GPT-4 is provided with RAPTOR\u2019s context, it generates a detailed answer: \u201cCinderella finds a happy ending when the Prince searches for the owner of the lost glass slipper and discovers it belongs to Cinderella.  They eventually marry, transforming Cinderella\u2019s life for the better.\u201d  In contrast, using DPR\u2019s context, GPT-4 states: \u201cBased on the given context, it is not possible to determine how Cinderella finds a happy ending, as the text lacks information about the story\u2019s conclusion.\u201d \n\n\n\n[1] [crag] (2024) designed an NLI model to identify the irrelevant context and improve robustness.  SAIL (Luo et al., 2023) is tuned on instructions to insert retrieved documents before instructions.  While Toolformer (Schick et al., 2023) is pre-trained for calling APIs such as Wikipedia.  In addition, in some long-text generation tasks, external knowledge is needed more than once, and when to retrieve should be concerned.  Jiang et al.  (2023) actively anticipate future content and decide when and what to retrieve in long-form generation. \n\n Compared with recent studies (Schick et al., 2023; Luo et al., 2023; Asai et al., 2024) that are the most relevant to our work, a main difference should be highlighted. \n\n[2] [rag_survey] RAG vs Fine-tuning_ \n\nThe augmentation of LLMs has attracted considerable attention due to their growing prevalence.  Among the optimization \n\nmethods for LLMs, RAG is often compared with Fine-tuning (FT) and prompt engineering.  Each method has distinct characteristics as illustrated in Figure 4.  We used a quadrant chart to illustrate the differences among three methods in two dimensions: external knowledge requirements and model adaption requirements.  Prompt engineering leverages a model\u2019s inherent capabilities with minimum necessity for external knowledge and model adaption.  RAG can be likened to providing a model with a tailored textbook for information retrieval, ideal for precise information retrieval tasks.  In contrast, FT is comparable to a student internalizing knowledge over time, suitable for scenarios requiring replication of specific structures, styles, or formats. \n\n\n\n[3] [crag] Then, the retrieval evaluator finetuned in Section 4.2 is employed to calculate the relevance score of each knowledge strip.  Based on these scores, irrelevant knowledge strips are filtered out, while relevant ones are recomposed via concatenation in order, namely internal knowledge. \n\n ### **4.5 Web Search** \n\nIt would be more intelligent if a system itself could determine that its existing knowledge corpus could not solve the problem well and turn to additional external knowledge for help.  On the contrary, even if a system knows that the existing knowledge cannot solve the problem, but still sticks to the limited knowledge corpus, it will only give a fabricated fact in the end, which is called hallucination.. Therefore, it is extremely important to seek complementary external knowledge if the retrieved results are all assumed irrelevant, and we consider a system that knows what it doesn\u2019t know and what it cannot answer to be more intelligent than one that clings to limited knowledge and is incapable of seeking external knowledge.  Since retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches (Piktus et al., 2021; Komeili et al., 2022) are integrated as a strategic extension of RAG.  Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine.  The prompt for rewriting is shown in Appendix A. In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links \n\nfor every query. \n\n[4] [crag] Evaluations on the PopQA dataset in terms of accuracy were conducted by individually removing the knowledge utilization operations of document refinement, search query rewriting, and external knowledge selection.  Removing document refinement denoted that the original retrieved documents were directly fed to the following generator, as in most existing works.  Additionally, removing search query rewriting denoted that questions were not rewritten into queries consisting of keywords during knowledge searching.  Eventually, removing knowledge selection denoted that all searched content of web pages was all regarded as the external knowledge without selection.  These results help derive the findings that the performance of the final system degraded no matter which knowledge utilization operation was removed, revealing that each knowledge utilization operation contributed to improving the utilization of knowledge. \n\n ### **5.5 Accuracy of the Retrieval Evaluator** \n\nThe quality of the retrieval evaluator significantly determined the performance of the entire system.  Given the document retrieval results, we assessed whether the retrieval evaluator can accurately determine the overall quality of these results. \n\nClaims:\n- RAPTOR retrieves from a specific corpus or document set.\n- DPR retrieves from a specific corpus or document set.\n- The specific source type for RAPTOR and DPR is not explicitly named in the provided excerpt.\n- CRAG integrates large-scale web searches as a strategic extension.\n- CRAG uses a commercial web search API to generate URL links for queries.\n- CRAG uses web search when the existing knowledge corpus is deemed insufficient.\n- Toolformer is pre-trained for calling APIs.\n- Toolformer is pre-trained for calling the Wikipedia API.\n- General RAG is described as providing a model with a tailored textbook for information retrieval.\n- General RAG is contrasted with fine-tuning.\n- RAPTOR and DPR rely on pre-existing corpora.\n- General RAG relies on pre-existing corpora or textbooks.\n- CRAG utilizes live web search APIs to access broader external knowledge.\n- CRAG accesses external knowledge when internal retrieval fails.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"RAPTOR retrieves from a specific corpus or document set.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"DPR retrieves from a specific corpus or document set.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific source type for RAPTOR and DPR is not explicitly named in the provided excerpt.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG integrates large-scale web searches as a strategic extension.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG uses a commercial web search API to generate URL links for queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG uses web search when the existing knowledge corpus is deemed insufficient.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Toolformer is pre-trained for calling APIs.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Toolformer is pre-trained for calling the Wikipedia API.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"General RAG is described as providing a model with a tailored textbook for information retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"General RAG is contrasted with fine-tuning.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAPTOR and DPR rely on pre-existing corpora.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"General RAG relies on pre-existing corpora or textbooks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG utilizes live web search APIs to access broader external knowledge.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG accesses external knowledge when internal retrieval fails.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 440,
+    "prompt_eval_count": 1374,
+    "total_duration": 3879401898
+  }
+}

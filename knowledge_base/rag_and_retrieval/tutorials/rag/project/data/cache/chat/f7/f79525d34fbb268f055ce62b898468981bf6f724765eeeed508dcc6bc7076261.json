@@ -1,0 +1,47 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You write evaluation questions for a RAG benchmark. Reply with JSON only, matching the schema.",
+          "role": "system"
+        },
+        {
+          "content": "This corpus contains only these 2020-2024 papers about retrieval-augmented generation:\n- 2005.11401: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\n- 2004.04906: Dense Passage Retrieval for Open-Domain Question Answering\n- 2112.01488: ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction\n- 2212.10496: Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)\n- 2307.03172: Lost in the Middle: How Language Models Use Long Contexts\n- 2309.15217: Ragas: Automated Evaluation of Retrieval Augmented Generation\n- 2310.11511: Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection\n- 2312.10997: Retrieval-Augmented Generation for Large Language Models: A Survey\n- 2401.05856: Seven Failure Points When Engineering a Retrieval Augmented Generation System\n- 2401.15884: Corrective Retrieval Augmented Generation (CRAG)\n- 2401.18059: RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval\n- 2404.16130: From Local to Global: A Graph RAG Approach to Query-Focused Summarization\n\nWrite ONE question that sounds like it could plausibly be about this corpus, built around this hook: a question about a named model or benchmark that sounds real but does not appear in any of these papers. Then write an answer explaining that this cannot be answered from the provided papers.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "answer": {
+            "description": "why this cannot be answered from the provided papers",
+            "type": "string"
+          },
+          "question": {
+            "description": "plausible-sounding but NOT answerable from a 2020-2024 RAG-research corpus",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "{\n  \"question\": \"What are the specific architectural modifications introduced in the 'Retriever-Generator Alignment Network' (RGAN) to improve context utilization in long-form generation?\",\n  \"answer\": \"The provided corpus does not contain any papers mentioning a model or architecture named 'Retriever-Generator Alignment Network' (RGAN). Therefore, this question cannot be answered using the supplied documents.\"\n}",
+  "usage": {
+    "eval_count": 86,
+    "prompt_eval_count": 446,
+    "total_duration": 1920009945
+  }
+}

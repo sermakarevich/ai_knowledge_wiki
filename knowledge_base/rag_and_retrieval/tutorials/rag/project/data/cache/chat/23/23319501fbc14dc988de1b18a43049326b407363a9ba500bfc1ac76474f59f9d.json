@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [crag]  tasks, external knowledge is needed more than once, and when to retrieve should be concerned. Jiang et al. (2023) actively anticipate future content and decide when and what to retrieve in long-form generation. \n\nCompared with recent studies (Schick et al., 2023; Luo et al., 2023; Asai et al., 2024) that are the most relevant to our work, a main difference should be highlighted. These approaches target on exploiting retrieval as a useful tool to augment generation or whether retrieval is necessary, while this study particularly studies the scenarios where the retriever returns inaccurate results. To the best of our knowledge, this paper makes the first attempt to explore and design corrective strategies for RAG to improve its robustness of generation. \n\n## **3 Task Formulation** \n\nFollowing previous work (Lewis et al., 2020; Asai et al., 2024), given input _X_ and an accessible corpus containing a large amount of knowledge documents _C_ = _{d_ 1 _, ..., dN }_ , the system is expected to generate the output _Y_ . The entire \n\nframework is usually divided into a retriever _R_ and a generator _G_ . The retriever _R_ aims to retrieve the top- _K_ documents _D_ = _{dr_ 1 _, ..., drk }_ that are relevant to the input _X_ from the corpus _C_ . Based on the input _X_ and the retrieved results _D_ , the generator _G_ is responsible for generating the output _Y_ . This framework can be formulated as: \n\n\n\nIt shows that the retriever and generator are seamlessly coupled, exhibiting low risk tolerance. Any unsuccessful retrieval can result in an unsatisfactory response, regardless of the impressive abilities of the generator. This is exactly the focus of this paper to improve the robustness of generation. \n\n## **4 CRAG** \n\n### **4.1 Overview of Model Inference** \n\nFigure 2 and Algorithm 1 present an overview of CRAG at inference, which designs corrective strategies to improve the robustness of generation. Given an input query and the retrieved documents from any retriever, a lightweight retrieval evaluator is constructed to estimate the relevance score of retrieved documents to the input query (Section 4.2). The relevance score is quantified into a total of three confidence degrees and then triggered the corresponding actions: {Correct, Incorrect, Ambiguous} (Section 4.3).\n\n[1] [crag]  complement each other. Implementing such a moderating and soft strategy can significantly contribute to strengthening the robustness and resilience of the system, fostering a more adaptable framework for optimal performance. \n\n**Discussion** Preliminary experiments of employing only the Correct and Incorrect actions show that the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator. The reason might be the distinct knowledge switch for all input cases, regardless of the level of confidence in their judgment. The design of the Ambiguous action \n\n\n\n<!-- page 6 -->\nsignificantly helps to mitigate the dependence on the accuracy of the retrieval evaluator. \n\n### **4.4 Knowledge Refinement** \n\nGiven a retrieved relevant document, a decomposethen-recompose knowledge refinement method is designed to further extract the most critical knowledge strips in it. To obtain fine-grained retrieval results, we segmented the retrieved results into internal strips. If a retrieved result is as short as one or two sentences, it is regarded as an individual strip, otherwise, retrieval documents are required to be split into smaller units which generally consist of a few sentences according to the total length. The scale is assumed to include an independent piece of information, and the filtering is based on the segments. Then, the retrieval evaluator finetuned in Section 4.2 is employed to calculate the relevance score of each knowledge strip. Based on these scores, irrelevant knowledge strips are filtered out, while relevant ones are recomposed via concatenation in order, namely internal knowledge. \n\n### **4.5 Web Search** \n\nIt would be more intelligent if a system itself could determine that its existing knowledge corpus could not solve the problem well and turn to additional external knowledge for help. On the contrary, even if a system knows that the existing knowledge cannot solve the problem, but still sticks to the limited knowledge corpus, it will only give a fabricated fact in the end, which is called hallucination.. Therefore, it is extremely important to seek complementary external knowledge if the retrieved results are all assumed irrelevant, and we consider a system that knows what it doesn\u2019t know and what it cannot answer to be more intelligent than one that clings to limited knowledge and is incapable of seeking external knowledge. Since retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches (Piktus et al., 2021; Komeili et al., 2022) are integrated as a strategic extension of RAG. Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT\n\n[2] [lost_in_the_middle]  accuracy as our primary evaluation metric, judging whether any of the correct answers (as taken from the NaturalQuestions annotations) appear in the predicted output. \n\n2Ambiguity in NaturalQuestions-Open means that a small number of distractor passages may contain a reasonable answer. We additionally run experiments on subset of unambiguous questions, finding similar results and conclusions; see Appendix A. \n\n3We also explored using random documents as distractors, see Appendix B for more details. \n\n4Since there might be a prior over \u201csearch results\u201d appearing in ranked order, we explored randomly ordering the _k \u2212_ 1 distractor documents and mentioning that the documents are randomly ordered in the task description, but found the same trends. See Appendix C for more details. \n\n\n\n<!-- page 4 -->\n|Input Context|\n|---|\n|Write a high-quality answer for the given question using only the provided search<br>results (some of which might be irrelevant).|\n|Document [1](Title: Asian Americans in science and technology) Prize in physics for<br>discovery of the subatomic particle J/\u03c8. Subrahmanyan Chandrasekhar shared...<br>**Document [2](Title: List of Nobel laureates in Physics) The first Nobel Prize in**<br>**Physics was awarded in 1901 to Wilhelm Conrad R\u00f6ntgen, of Germany, who received...**<br>Document [3](Title: Scientist) and pursued through a unique method, was essentially<br>in place. Ram\u00f3n y Cajal won the Nobel Prize in 1906 for his remarkable...|\n|Question: who got the first nobel prize in physics<br>Answer:|\n|Desired Answer|\n|Wilhelm Conrad R\u00f6ntgen|\n\n\n\nFigure 2: Example of the multi-document question answering task, with an input context and the desired model answer. The document containing the answer is bolded within the input context here for clarity. \n\n\n\n<!-- Start of picture text -->\nInput Context Input Context<br>Write a high-quality answer for the given question  Write a high-quality answer for the given question<br>using only the provided search results (some of  using only the provided search results (some of<br>which might be irrelevant). which might be irrelevant).<br>Document [1](Title: List of Nobel laureates in  Document [1](Title: Asian Americans in science and<br>Physics) ... technology) ...<br>Document [2](Title: Asian Americans in science and\n\nClaims:\n- CRAG integrates large-scale web searches.\n- CRAG uses large-scale web searches as a strategic extension.\n- CRAG triggers web searches when retrieved results from the static corpus are deemed irrelevant.\n- CRAG triggers web searches when retrieved results from the static corpus are deemed insufficient.\n- Lost in the Middle does not describe retrieving from external sources during inference.\n- Lost in the Middle evaluates models using a fixed set of provided search results.\n- The provided search results in Lost in the Middle are documents within the input context.\n- Some of the documents in the Lost in the Middle input context are distractors.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"CRAG integrates large-scale web searches.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG uses large-scale web searches as a strategic extension.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG triggers web searches when retrieved results from the static corpus are deemed irrelevant.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG triggers web searches when retrieved results from the static corpus are deemed insufficient.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Lost in the Middle does not describe retrieving from external sources during inference.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Lost in the Middle evaluates models using a fixed set of provided search results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided search results in Lost in the Middle are documents within the input context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Some of the documents in the Lost in the Middle input context are distractors.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 270,
+    "prompt_eval_count": 1758,
+    "total_duration": 2840477423
+  }
+}

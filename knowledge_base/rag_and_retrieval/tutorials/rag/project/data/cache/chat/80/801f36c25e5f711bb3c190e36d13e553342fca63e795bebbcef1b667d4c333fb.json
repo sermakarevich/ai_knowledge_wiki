@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe GraphRAG approach and DPR differ fundamentally in how they initially process text chunks:\n\n**GraphRAG** splits documents into text chunks (e.g., 600-token chunks with 100-token overlaps) and then uses an LLM to extract structured semantic information from each chunk. Specifically, the LLM is prompted to identify important **entities** and the **relationships** between them, and to generate short descriptions for both. This",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG and DPR differ fundamentally in how they initially process text chunks.\",\n    \"GraphRAG splits documents into text chunks.\",\n    \"GraphRAG text chunks are approximately 600 tokens long.\",\n    \"GraphRAG text chunks have 100-token overlaps.\",\n    \"GraphRAG uses an LLM to extract structured semantic information from each chunk.\",\n    \"The LLM is prompted to identify important entities in the text chunks.\",\n    \"The LLM is prompted to identify relationships between entities in the text chunks.\",\n    \"The LLM is prompted to generate short descriptions for the identified entities.\",\n    \"The LLM is prompted to generate short descriptions for the identified relationships.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 164,
+    "prompt_eval_count": 129,
+    "total_duration": 7758611853
+  }
+}

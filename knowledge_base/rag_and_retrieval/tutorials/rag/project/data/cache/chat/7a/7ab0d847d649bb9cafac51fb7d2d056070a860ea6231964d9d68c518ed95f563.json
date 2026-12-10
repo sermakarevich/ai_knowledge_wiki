@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n use a \u201ccontrol criterion\u201d called _Directness_ that answers _\u201cHow specifically and clearly does the answer address the question?\u201d_ . In plain terms, directness evaluates the concision of an answer in a generic sense that applies to any generated LLM summarization. We include it to behave as a reference against which we can judge the soundness of results for the other criteria. Since directness is effectively in opposition to comprehensiveness and diversity, we would not expect any method to win across all four criteria. \n\nIn our evaluations, the LLM is provided with the question, the generated answers from two competing systems, and prompted to compare the two answers according to the criterion before giving a final judgment of which answer is preferred. The LLM either indicates a winner; or, it\n\n[excerpt 2]\n\": \"How specifically and clearly does the answer address the question? A direct answer should provide a clear and concise answer to the question. For example, if the question is \u2019What is the capital of France?\u2019, a direct answer would be \u2019Paris\u2019. A direct answer should not provide any irrelevant or unnecessary information that does not answer the question. For example, an indirect answer would be \u2019The capital of France is located on the river Seine\u2019.\", \"empowerment\": \"How well does the answer help the reader understand and make informed judgements about the topic without being misled or making fallacious assumptions. Evaluate each answer on the quality of answer as it relates to clearly explaining and providing reasoning and sources behind the claims in the answer.\"` _}_ \n\n25 \n\n\n\n<!-- page 26 -->\n",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The evaluation framework employs a \"control criterion\" called Directness, defined as how specifically and clearly an answer addresses a question by providing a concise response without irrelevant information (e.g., answering \"Paris\" rather than \"The capital of France is located on the river Seine\"). Directness serves as a reference to judge the soundness of other criteria and is expected to oppose comprehensiveness and diversity, meaning no method is anticipated to win across all four criteria. In the evaluation process, an LLM compares two competing answers based on these criteria\u2014including Empowerment, which assesses how well the answer helps readers make informed judgments by clearly explaining reasoning and sources\u2014to determine a preferred winner.",
+  "usage": {
+    "eval_count": 137,
+    "prompt_eval_count": 378,
+    "total_duration": 2115972711
+  }
+}

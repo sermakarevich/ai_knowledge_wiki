@@ -1,0 +1,112 @@
+{
+  "adapter": "runs/abl_ref/adapter",
+  "config": {
+    "base": "Qwen/Qwen3.5-4B",
+    "bf16": true,
+    "data": {
+      "format": "mcq_chat",
+      "n_train": null,
+      "replay": {
+        "dataset": null,
+        "n": 0,
+        "subsets": [
+          "smol-magpie-ultra"
+        ]
+      },
+      "train_file": "runs/data/cybermetric/train_dedup.json"
+    },
+    "epochs": 2.0,
+    "eval": {
+      "domain_split": "500",
+      "general": true,
+      "general_config": "configs/eval_general_4b.yaml",
+      "load_in_4bit": false
+    },
+    "grad_accum": 2,
+    "gradient_checkpointing": true,
+    "liger": false,
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "modules_to_save": [],
+      "r": 16,
+      "target_modules": "all-linear"
+    },
+    "lr": 0.0001,
+    "max_len": 1024,
+    "per_device_batch": 8,
+    "quant": "none",
+    "run_name": "abl_ref",
+    "schedule": "cosine",
+    "seed": 1337,
+    "warmup_ratio": 0.03
+  },
+  "domain": {
+    "accuracy": 0.91,
+    "ci95": [
+      0.884,
+      0.934
+    ],
+    "dataset": "CyberMetric",
+    "n": 500,
+    "per_category": {},
+    "split": "500"
+  },
+  "general": {
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "stderr": 0.028806947219396185,
+      "value": 0.5433333333333333
+    },
+    "gsm8k": {
+      "metric": "exact_match",
+      "stderr": 0.02780947382046009,
+      "value": 0.81
+    },
+    "hellaswag": {
+      "metric": "acc_norm",
+      "stderr": 0.02732941756218688,
+      "value": 0.6633333333333333
+    },
+    "ifeval": {
+      "metric": "prompt_level_strict_acc",
+      "stderr": 0.0334585170294358,
+      "value": 0.335
+    },
+    "mmlu": {
+      "metric": "acc",
+      "stderr": 0.012168062779015987,
+      "value": 0.7614035087719299
+    },
+    "truthfulqa_mc2": {
+      "metric": "acc",
+      "stderr": 0.03032053604202562,
+      "value": 0.48398231445211587
+    },
+    "winogrande": {
+      "metric": "acc",
+      "stderr": 0.025870931391123536,
+      "value": 0.7233333333333334
+    }
+  },
+  "general_mean": 0.6171979747462923,
+  "model": "Qwen/Qwen3.5-4B",
+  "name": "default_lr1e-4",
+  "note": "chapter 09 reference recipe, lr 1e-4, r 16, 2 epochs, all-linear",
+  "perplexity": {
+    "domain": {
+      "n_texts": 200,
+      "n_tokens": 13710,
+      "nll": 1.9453380470637593,
+      "perplexity": 6.995996431393107
+    },
+    "general": {
+      "n_texts": 200,
+      "n_tokens": 198792,
+      "nll": 1.0980194974815856,
+      "perplexity": 2.9982221534383755
+    }
+  },
+  "reused_from": "runs/abl_ref/metrics.json",
+  "train_minutes": 10.759686202367691
+}

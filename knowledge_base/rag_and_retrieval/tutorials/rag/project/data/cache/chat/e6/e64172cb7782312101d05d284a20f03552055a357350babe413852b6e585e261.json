@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nColBERTv2 uses KL-Divergence loss to distill the cross-encoder's scores into the ColBERT architecture. The paper explains that KL-Divergence is chosen because ColBERT produces scores (the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 uses KL-Divergence loss.\",\n    \"ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\",\n    \"The paper explains the choice of KL-Divergence.\",\n    \"ColBERT produces scores as the sum of cosine similarities.\",\n    \"ColBERT scores have a restricted scale.\",\n    \"ColBERT scores may not align directly with cross-encoder output scores.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 102,
+    "prompt_eval_count": 105,
+    "total_duration": 7262422637
+  }
+}

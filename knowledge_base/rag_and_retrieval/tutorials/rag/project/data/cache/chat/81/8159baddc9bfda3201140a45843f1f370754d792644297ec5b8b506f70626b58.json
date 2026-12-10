@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the paper **[rag_survey]** focuses on evaluating and benchmarking RAG systems.\n\nThe specific methodologies and assessments proposed or summarized in this paper include:\n\n*   **Comprehensive Review of Evaluation Components:** It summarizes current assessment methods covering **26 tasks** and nearly **50 datasets** [rag_survey \u00a7Excerpt 1].\n*   **Evaluation Frameworks and Metrics:** It outlines evaluation objectives, metrics, current evaluation benchmarks, and tools [rag_survey \u00a7Excerpt 1].\n*   **Up-to-Date Frameworks:** It introduces an up-to-date evaluation framework and benchmark [rag_survey \u00a7Excerpt 2].\n*   **Downstream Task Analysis:** It reviews downstream tasks, datasets, and how to evaluate RAG systems to comprehend and optimize performance across diverse application scenarios [rag_survey \u00a7Excerpt 5].\n\nThe excerpts do not list other specific papers in the corpus, only referencing the content of [rag_survey].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper [rag_survey] focuses on evaluating and benchmarking RAG systems.\",\n    \"The paper [rag_survey] summarizes current assessment methods.\",\n    \"The assessment methods summarized in [rag_survey] cover 26 tasks.\",\n    \"The assessment methods summarized in [rag_survey] cover nearly 50 datasets.\",\n    \"The paper [rag_survey] outlines evaluation objectives.\",\n    \"The paper [rag_survey] outlines evaluation metrics.\",\n    \"The paper [rag_survey] outlines current evaluation benchmarks.\",\n    \"The paper [rag_survey] outlines evaluation tools.\",\n    \"The paper [rag_survey] introduces an up-to-date evaluation framework.\",\n    \"The paper [rag_survey] introduces an up-to-date benchmark.\",\n    \"The paper [rag_survey] reviews downstream tasks.\",\n    \"The paper [rag_survey] reviews datasets.\",\n    \"The paper [rag_survey] reviews how to evaluate RAG systems.\",\n    \"The paper [rag_survey] aims to help comprehend and optimize performance across diverse application scenarios.\",\n    \"The provided excerpts do not list other specific papers in the corpus.\",\n    \"The provided excerpts only reference the content of [rag_survey].\"\n  ]\n}",
+  "usage": {
+    "eval_count": 263,
+    "prompt_eval_count": 237,
+    "total_duration": 2466413107
+  }
+}

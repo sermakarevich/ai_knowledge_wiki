@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Software engineers are increasingly adding semantic search capabilities to applications using a strategy known as Retrieval Augmented Generation (RAG). A RAG system involves finding documents that semantically match a query and then passing the documents to a large language model (LLM) such as ChatGPT to extract the right answer using an LLM. RAG systems aim to: a) reduce the problem of hallucinated responses from LLMs, b) link sources/references to generated responses, and c) remove the need for annotating documents with meta-data. However, RAG systems suffer from limitations inherent to information retrieval systems and from reliance on LLMs. In this paper, we present an experience report on the failure points of RAG systems from three case studies from separate domains: research, education, and biomedical. We share the lessons learned and present 7 failure points to consider when designing a RAG system. The two key takeaways arising from our work are: 1) validation of a RAG system is only feasible during operation, and 2) the robustness of a RAG system evolves rather than designed in at the start. We conclude with a list of potential research directions on RAG systems for the so\n\nSection: **Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **5 FAILURE POINTS OF RAG SYSTEMS**\n\nChunk:\nSeven Failure Points When Engineering a Retrieval Augmented Generation System \u2014 **Seven Failure Points When Engineering a Retrieval Augmented Generation System** > **5 FAILURE POINTS OF RAG SYSTEMS**\n\nFrom the case studies we identified a set of failure points presented below. The following section addresses the research question _What are the failure points that occur when engineering a RAG system?_ \n\n- **FP1 Missing Content** The first fail case is when asking a question that cannot be answered from the available documents. In the happy case the RAG system will respond with something like \u201cSorry, I don\u2019t know\". However, for questions that are related to the content but don\u2019t have answers the system could be fooled into giving a response. \n\n- **FP2 Missed the Top Ranked Documents** The answer to the question is in the document but did not rank highly enough to be returned to the user. In theory, all documents are ranked and used in the next steps. However, in practice the top K documents are returned where K is a value selected based on performance. \n\n- **FP3 Not in Context - Consolidation strategy Limitations** Documents with the answer were retrieved from the database but did not make it into the context for generating an answer. This occurs when many documents are returned from the database and a consolidation process takes place to retrieve the answer. \n\n- **FP4 Not Extracted** Here the answer is present in the context, but the large language model failed to extract out the correct answer. Typically, this occurs when there is too much noise or contradicting information in the context. \n\n- **FP5 Wrong Format** The question involved extracting information in a certain format such as a table or list and the large language model ignored the instruction. \n\n- **FP6 Incorrect Specificity** The answer is returned in the response but is not specific enough or is too specific to address the user\u2019s need. This occurs when the RAG system designers have a desired outcome for a given question such as teachers for students. In this case, specific educational content should be provided with answers not just the answer. Incorrect specificity also occurs when users are not sure how to ask a question and are too general. \n\n6https://github.com/openai/evals \n\n- **FP7 Incomplete** Incomplete answers are not incorrect but miss some of the information even though that information was in the context and available for extraction. An example question such as \u201cWhat are the key points covered in documents A, B and C?\u201d A better approach is to ask these questions separately. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the seven specific failure points identified through case studies in research, education, and biomedical domains. It follows the paper's introduction to Retrieval Augmented Generation (RAG) systems and their inherent limitations, providing concrete examples of where these systems break down during engineering.",
+  "usage": {
+    "eval_count": 56,
+    "prompt_eval_count": 881,
+    "total_duration": 1821030694
+  }
+}

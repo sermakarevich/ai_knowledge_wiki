@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey]  mitigate the illusion caused by block extraction issues. \n\n_Knowledge Graph index_ . Utilize KG in constructing the hierarchical structure of documents contributes to maintaining consistency. It delineates the connections between different concepts and entities, markedly reducing the potential for illusions. Another advantage is the transformation of the information retrieval process into instructions that LLM can comprehend, thereby enhancing the accuracy of knowledge retrieval and enabling LLM to generate contextually coherent responses, thus improving the overall efficiency of the RAG system. To capture the logical relationship between document content and structure, KGP [91] proposed a method of building an index between multiple documents using KG. This KG consists of nodes (representing paragraphs or structures in the documents, such as pages and tables) and edges (indicating semantic/lexical similarity between paragraphs or relationships within the document structure), effectively addressing knowledge retrieval and reasoning problems in a multi-document environment. \n\n## _C. Query Optimization_ \n\nOne of the primary challenges with Naive RAG is its direct reliance on the user\u2019s original query as the basis for retrieval. Formulating a precise and clear question is difficult, and imprudent queries result in subpar retrieval effectiveness. Sometimes, the question itself is complex, and the language is not well-organized. Another difficulty lies in language complexity\n\n[1] [rag_survey] ikipedia|Text|Chunk|Tuning|Once|\n|Self-RAG [25]<br>|Wikipedia<br>|Text<br>|Chunk<br>|Tuning<br>|Adaptive<br>|\n|BGM [26]<br>CoQ [51]|Wikipedia<br>Wikipedia|Text<br>Text|Chunk<br>Chunk|Inference<br>Inference|Once<br>Iterative|\n|Token-Elimination [52]<br>|Wikipedia<br>|Text<br>|Chunk<br>|Inference<br>|Once<br>|\n|PaperQA [53]<br>NoiseRAG[54]|Arxiv,Online Database,PubMed<br>FactoidWiki|Text<br>Text|Chunk<br>Chunk|Inference<br>Inference|Iterative<br>Once|\n|<br>IAG [55]<br>NoMIRACL [56]|Search Engine,Wikipedia<br>Wikipedia|Text<br>Text|Chunk<br>Chunk|Inference<br>Inference|Once<br>Once|\n|ToC[57]|SearchEngineWikipedia|Text|Chunk|Inference|Recursive|\n|<br>SKR [58]|,<br>Dataset-base,Wikipedia|Text|Chunk|Inference|Adaptive|\n|ITRG [\n\n[2] [rag_survey]  into text format for further analysis using text-based methods [75]. However, both of these methods are not optimal solutions, indicating substantial research opportunities in this area. \n\n_Structured data_ , such as knowledge graphs (KGs) [86] , which are typically verified and can provide more precise information. KnowledGPT [15] generates KB search queries and stores knowledge in a personalized base, enhancing the RAG model\u2019s knowledge richness. In response to the limitations of LLMs in understanding and answering questions about textual graphs, G-Retriever [84] integrates Graph Neural Networks \n\n> 4https://hotpotqa.github.io/wiki-readme.html \n\n> 5https://github.com/facebookresearch/DPR \n\n(GNNs), LLMs and RAG, enhancing graph comprehension and question-answering capabilities through soft prompting of the LLM, and employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval. On the contrary, it requires additional effort to build, validate, and maintain structured databases. On the contrary, it requires additional effort to build, validate, and maintain structured databases. \n\n_LLMs-Generated Content._ Addressing the limitations of external auxiliary information in RAG, some research has focused\n\n[3] [rag_survey] , ensuring the freshness of knowledge and avoiding outdated information. \n\nIn addition to extracting metadata from the original documents, metadata can also be artificially constructed. For example, adding summaries of paragraph, as well as introducing hypothetical questions. This method is also known as Reverse HyDE. Specifically, using LLM to generate questions that can be answered by the document, then calculating the similarity between the original question and the hypothetical question during retrieval to reduce the semantic gap between the question and the answer. \n\n_3) Structural Index:_ One effective method for enhancing information retrieval is to establish a hierarchical structure for the documents. By constructing In structure, RAG system can expedite the retrieval and processing of pertinent data. \n\n_Hierarchical index structure_ . File are arranged in parentchild relationships, with chunks linked to them. Data summaries are stored at each node, aiding in the swift traversal of data and assisting the RAG system in determining which chunks to extract. This approach can also mitigate the illusion caused by block extraction issues. \n\n_Knowledge Graph index_ . Utilize KG in constructing the hierarchical structure of documents contributes to maintaining consistency. It delineates the connections between different concepts and entities, markedly reducing the potential for illusions. Another advantage is the transformation of the information retrieval process into instructions that LLM\n\n[4] [rag_survey]  expressions in the text, each encapsulating a unique factual segment and presented in a concise, self-contained natural language format. This approach aims to enhance retrieval precision and relevance. On the Knowledge Graph (KG), retrieval granularity includes Entity, Triplet, and sub-Graph. The granularity of retrieval can also be adapted to downstream tasks, such as retrieving Item IDs [40]in recommendation tasks and Sentence pairs [38]. Detailed information is illustrated in Table I. \n\n## _B. Indexing Optimization_ \n\nIn the Indexing phase, documents will be processed, segmented, and transformed into Embeddings to be stored in a vector database. The quality of index construction determines whether the correct context can be obtained in the retrieval phase. \n\n_1) Chunking Strategy:_ The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256, 512) [88]. Larger chunks can capture more context, but they also generate more noise, requiring longer processing time and higher costs. While smaller chunks may not fully convey the necessary context, they do have less noise. However, chunks leads to truncation within sentences, prompting the optimization of a recursive splits and sliding window methods, enabling layered retrieval by merging globally related information across\n\nClaims:\n- KGP proposes a method of building an index between multiple documents.\n- KGP uses a Knowledge Graph consisting of nodes and edges.\n- KGP nodes represent paragraphs or structures.\n- KGP edges represent semantic or lexical similarity.\n- KGP addresses retrieval in multi-document environments.\n- G-Retriever integrates Graph Neural Networks (GNNs).\n- G-Retriever integrates Large Language Models (LLMs).\n- G-Retriever integrates Retrieval-Augmented Generation (RAG).\n- G-Retriever enhances graph comprehension.\n- G-Retriever employs the Prize-Collecting Steiner Tree (PCST) optimization problem.\n- G-Retriever uses PCST for targeted graph retrieval.\n- KnowledGPT generates knowledge base search queries.\n- KnowledGPT stores knowledge in a personalized base.\n- KnowledGPT aims to enhance knowledge richness.\n- Self-RAG uses an Adaptive tuning strategy.\n- Self-RAG implies a self-reflective or adaptive loop.\n- Self-RAG does not use a single static retrieval.\n- CoQ uses an Iterative tuning strategy.\n- PaperQA uses an Iterative tuning strategy.\n- ToC uses a Recursive tuning strategy.\n- SKR uses an Iterative tuning strategy.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"KGP proposes a method of building an index between multiple documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP uses a Knowledge Graph consisting of nodes and edges.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP nodes represent paragraphs or structures.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP edges represent semantic or lexical similarity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KGP addresses retrieval in multi-document environments.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"G-Retriever integrates Graph Neural Networks (GNNs).\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"G-Retriever integrates Large Language Models (LLMs).\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"G-Retriever integrates Retrieval-Augmented Generation (RAG).\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"G-Retriever enhances graph comprehension.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"G-Retriever employs the Prize-Collecting Steiner Tree (PCST) optimization problem.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"G-Retriever uses PCST for targeted graph retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KnowledGPT generates knowledge base search queries.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KnowledGPT stores knowledge in a personalized base.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"KnowledGPT aims to enhance knowledge richness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG uses an Adaptive tuning strategy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG implies a self-reflective or adaptive loop.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Self-RAG does not use a single static retrieval.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"CoQ uses an Iterative tuning strategy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"PaperQA uses an Iterative tuning strategy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ToC uses a Recursive tuning strategy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"SKR uses an Iterative tuning strategy.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 623,
+    "prompt_eval_count": 1668,
+    "total_duration": 54162460143
+  }
+}

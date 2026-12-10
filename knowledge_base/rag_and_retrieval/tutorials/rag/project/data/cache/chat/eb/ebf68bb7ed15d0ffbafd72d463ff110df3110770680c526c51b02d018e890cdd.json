@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n Average number of extracted claims, reported by condition and dataset type. Bolded values represent the highest score in each column. \n\n|**Condition**|**Average N**|**umber of Claims**|\n|---|---|---|\n||**News Articles**|**Podcast Transcripts**|\n|C0|**34.18**|32.21|\n|C1|32.50|32.20|\n|C2|31.62|**32.46**|\n|C3|33.14|32.28|\n|TS|32.89|31.39|\n|SS|25.23|26.50|\n\n\n\n### **5.2 Experiment 2** \n\nTable 3 shows the results for the average number of extracted claims (\n\n[excerpt 2]\n. \n\n||**Condition 1**|**Condition 2**|**Podcast**<br>**Mean 1**|**Transcripts**<br>**Mean 2**|**Z-value**|**p-value**|**News Ar**<br>**Mean 1**|**ticles**<br>**Mean 2**|**Z-value**|**p-value**|\n|---|---|---|---|---|---|---|---|---|---|---|\n||C0|TS|50.24|49.76|-0.06|1|55.52|44.48|-2.03|0.17|\n||C1|TS|51.92|48.08|-",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Table 3 presents the average number of extracted claims across conditions C0\u2013C3, TS, and SS for News Articles and Podcast Transcripts, with C0 achieving the highest average for News Articles (34.18) and C2 for Podcast Transcripts (32.46). Statistical comparisons between Condition 1 and Condition 2 (TS) show means of 50.24 vs. 49.76 for Podcast Transcripts (Z = -0.06, p = 1) and 55.52 vs. 44.48 for News Articles (Z = -2.03, p = 0.17), with C1 vs. TS comparisons partially reported.",
+  "usage": {
+    "eval_count": 155,
+    "prompt_eval_count": 406,
+    "total_duration": 19034931758
+  }
+}

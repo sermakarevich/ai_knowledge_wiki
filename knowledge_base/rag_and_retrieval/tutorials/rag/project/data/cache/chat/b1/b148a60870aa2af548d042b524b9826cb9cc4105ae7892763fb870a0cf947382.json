@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the CRAG paper's approach to generating web search queries differ from the 'Reverse HyDE' method described in the RAG survey regarding the type of text generated from the input question?\nReference answer: CRAG generates specific keywords (at most three) to be used as web search queries, whereas Reverse HyDE generates hypothetical questions that can be answered by the document to bridge the semantic gap.\nModel's answer: Based on the provided excerpts, the CRAG paper's approach to generating web search queries differs from the 'Reverse HyDE' method in the following way:\n\n*   **CRAG:** The inputs are rewritten into **queries composed of keywords** to mimic the daily usage of a search engine [crag \u00a74.5 Web Search].\n*   **Reverse HyDE:** The method uses an LLM to generate **hypothetical questions** that can be answered by the document, which are then used to calculate similarity with the original question [rag_survey \u00a7B. Indexing Optimization].\n\nTherefore, CRAG generates **keyword-based queries**, whereas Reverse HyDE generates **hypothetical questions**.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 3,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the core difference (keywords vs. hypothetical questions) but misses the specific detail from the reference that CRAG generates 'at most three' keywords.\"\n}",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 315,
+    "total_duration": 794933551
+  }
+}

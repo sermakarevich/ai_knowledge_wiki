@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Structural Alternative (Hierarchical Trees):** RAPTOR proposes an indexing and retrieval system that uses a **tree structure** to capture both high-level and low-level details. It recursively clusters chunks of text based on vector embeddings and generates text summaries of those clusters, constructing a tree from the bottom up. This allows the system to load chunks representing the text at different levels into the LLM\u2019s context, addressing the limitation of standard retrieval which only retrieves short, contiguous text chunks [raptor \u00a71 INTRODUCTION].\n*   **Iterative/Recursive Process:** The tree construction involves a recursive process of clustering and summarization [raptor \u00a71 INTRODUCTION].\n\n**2. GraphRAG**\n*   **Structural Alternative (Knowledge Graphs & Hierarchies):** GraphRAG proposes a graph-based RAG approach that uses an LLM to construct a **knowledge graph** where nodes correspond to key entities and edges represent relationships. It then partitions this graph into a **hierarchy of communities** of closely related entities. This structure enables \"sensemaking\" over the entire corpus, which standard vector RAG (flat top-k) cannot support [graphrag \u00a71 Introduction].\n*   **Iterative/Recursive Summarization:** The method generates community-level summaries in a **bottom-up manner** following the hierarchical structure, with higher-level summaries recursively incorporating lower-level summaries [graphrag \u00a71 Introduction].\n\n**3. rag_survey (Survey of RAG techniques)**\n*   **Structural Alternative (Hierarchical & KG Indexes):** The survey describes **Structural Index** methods, including **Hierarchical index structures** where files are arranged in parent-child relationships with data summaries stored at each node to aid swift traversal. It also describes",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes an indexing and retrieval system that uses a tree structure.\",\n    \"RAPTOR's tree structure captures both high-level and low-level details.\",\n    \"RAPTOR recursively clusters chunks of text based on vector embeddings.\",\n    \"RAPTOR generates text summaries of clustered text chunks.\",\n    \"RAPTOR constructs its tree structure from the bottom up.\",\n    \"RAPTOR allows the system to load chunks representing text at different levels into the LLM's context.\",\n    \"Standard retrieval is limited to retrieving short, contiguous text chunks.\",\n    \"RAPTOR's tree construction involves a recursive process of clustering and summarization.\",\n    \"GraphRAG proposes a graph-based RAG approach.\",\n    \"GraphRAG uses an LLM to construct a knowledge graph.\",\n    \"In GraphRAG, knowledge graph nodes correspond to key entities.\",\n    \"In GraphRAG, knowledge graph edges represent relationships.\",\n    \"GraphRAG partitions the knowledge graph into a hierarchy of communities.\",\n    \"GraphRAG's communities consist of closely related entities.\",\n    \"GraphRAG's structure enables sensemaking over the entire corpus.\",\n    \"Standard vector RAG using flat top-k retrieval cannot support sensemaking over the entire corpus.\",\n    \"GraphRAG generates community-level summaries in a bottom-up manner.\",\n    \"GraphRAG's higher-level summaries recursively incorporate lower-level summaries.\",\n    \"The rag_survey describes Structural Index methods.\",\n    \"The rag_survey describes Hierarchical index structures.\",\n    \"In Hierarchical index structures, files are arranged in parent-child relationships.\",\n    \"In Hierarchical index structures, data summaries are stored at each node to aid swift traversal.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 365,
+    "prompt_eval_count": 422,
+    "total_duration": 3303647536
+  }
+}

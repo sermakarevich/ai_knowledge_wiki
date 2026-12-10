@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, the approaches differ in their primary focus regarding document representation and context management:\n\n*   **ColBERTv2** focuses on **retrieval efficiency and representation**. It employs a \"late interaction\" architecture where passages are encoded into **multi-vector representations** (one vector per token). Its primary innovation regarding context is **residual compression** of these vectors to reduce the storage footprint while maintaining retrieval quality. It does not discuss the segmentation of raw documents into chunks in the provided text, but rather assumes passages are the unit of retrieval and focuses on how to efficiently store and compare their token-level embeddings.\n*   **The RAG Survey** focuses on **generation quality and context curation**. It addresses the \"Lost in the middle\" problem and token limits by advocating for **Context Selection and Compression**. This involves post-retrieval processing such as **reranking**, **removing unimportant tokens** (e.g., using LLMLingua), and **information condensation** (e.g., using PRCA or RECOMP). The survey emphasizes that simply concatenating retrieved documents is often suboptimal and that the context must be actively curated and compressed to improve the LLM's ability to extract accurate answers.\n\nIn summary, ColBERTv2 optimizes the **vector representation** of documents for efficient retrieval, whereas the RAG survey optimizes the **textual context** provided to",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 focuses on retrieval efficiency and representation.\",\n    \"ColBERTv2 employs a late interaction architecture.\",\n    \"ColBERTv2 encodes passages into multi-vector representations.\",\n    \"ColBERTv2 uses one vector per token.\",\n    \"ColBERTv2's primary innovation regarding context is residual compression.\",\n    \"Residual compression reduces the storage footprint of vectors.\",\n    \"Residual compression maintains retrieval quality.\",\n    \"The provided text does not discuss ColBERTv2 segmenting raw documents into chunks.\",\n    \"ColBERTv2 assumes passages are the unit of retrieval.\",\n    \"ColBERTv2 focuses on efficiently storing token-level embeddings.\",\n    \"ColBERTv2 focuses on comparing token-level embeddings.\",\n    \"The RAG Survey focuses on generation quality and context curation.\",\n    \"The RAG Survey addresses the Lost in the middle problem.\",\n    \"The RAG Survey addresses token limits.\",\n    \"The RAG Survey advocates for Context Selection and Compression.\",\n    \"Context Selection and Compression involves post-retrieval processing.\",\n    \"Post-retrieval processing includes reranking.\",\n    \"Post-retrieval processing includes removing unimportant tokens.\",\n    \"LLMLingua is used for removing unimportant tokens.\",\n    \"Post-retrieval processing includes information condensation.\",\n    \"PRCA is used for information condensation.\",\n    \"RECOMP is used for information condensation.\",\n    \"The RAG Survey emphasizes that simply concatenating retrieved documents is often suboptimal.\",\n    \"The RAG Survey states that context must be actively curated to improve LLM answer accuracy.\",\n    \"The RAG Survey states that context must be compressed to improve LLM answer accuracy.\",\n    \"ColBERTv2 optimizes the vector representation of documents for efficient retrieval.\",\n    \"The RAG Survey optimizes the textual context provided to the LLM.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 416,
+    "prompt_eval_count": 324,
+    "total_duration": 3782990921
+  }
+}

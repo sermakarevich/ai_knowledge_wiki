@@ -1,0 +1,111 @@
+{
+  "budget": [
+    {
+      "flops": 5.832e+24,
+      "gpu_hours": 24545454.545454547,
+      "gpu_years": 2800.074668657831,
+      "label": "Qwen3.8-27B, full pre-training",
+      "params": 27000000000.0,
+      "tokens": 36000000000000.0
+    },
+    {
+      "flops": 1.62e+23,
+      "gpu_hours": 681818.1818181818,
+      "gpu_years": 77.77985190716197,
+      "label": "Qwen3.8-27B, 1T tokens",
+      "params": 27000000000.0,
+      "tokens": 1000000000000.0
+    },
+    {
+      "flops": 2.4e+22,
+      "gpu_hours": 101010.101010101,
+      "gpu_years": 11.522941023283254,
+      "label": "Qwen3.5-4B, 1T tokens",
+      "params": 4000000000.0,
+      "tokens": 1000000000000.0
+    },
+    {
+      "flops": 9.774e+17,
+      "gpu_hours": 4.113636363636364,
+      "gpu_years": 0.00046927177317321057,
+      "label": "our tiny-qwen35-110m, 1.5B tokens",
+      "params": 108600000.0,
+      "tokens": 1500000000.0
+    }
+  ],
+  "kv_cache_27b": {
+    "bytes_per_token": 65536,
+    "gb_at_262144_tokens": 16.0,
+    "gb_if_all_64_layers_were_full_attention": 64.0,
+    "kb_per_token": 64.0
+  },
+  "memory_gb": {
+    "Qwen3.5-4B": {
+      "full_training_16B_per_param": 62.73,
+      "lora_16bit_base": 7.84,
+      "qlora_4bit_base": 2.16
+    },
+    "Qwen3.8-27B": {
+      "full_training_16B_per_param": 400.84,
+      "lora_16bit_base": 50.11,
+      "qlora_4bit_base": 13.78
+    },
+    "tiny-qwen35-110m": {
+      "full_training_16B_per_param": 1.62,
+      "lora_16bit_base": 0.2,
+      "qlora_4bit_base": 0.06
+    }
+  },
+  "models": {
+    "Qwen/Qwen3.5-0.8B": {
+      "embedding": 254279680,
+      "hidden_size": 1024,
+      "layers": 24,
+      "non_embedding": 498113344,
+      "pattern": "LLLF LLLF LLLF LLLF LLLF LLLF",
+      "source": "hub config.json (fetched 2026-08-30)",
+      "total": 752393024
+    },
+    "Qwen/Qwen3.5-4B": {
+      "embedding": 635699200,
+      "hidden_size": 2560,
+      "layers": 32,
+      "non_embedding": 3570052096,
+      "pattern": "LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF",
+      "source": "hub config.json (fetched 2026-08-30)",
+      "total": 4205751296
+    },
+    "Qwen/Qwen3.8-27B": {
+      "embedding": 2542796800,
+      "hidden_size": 5120,
+      "layers": 64,
+      "non_embedding": 24353201664,
+      "pattern": "LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF LLLF",
+      "source": "hub config.json (fetched 2026-08-30)",
+      "total": 26895998464
+    },
+    "tiny-qwen3-110m-dense": {
+      "embedding": 24576000,
+      "hidden_size": 768,
+      "layers": 12,
+      "non_embedding": 73158912,
+      "pattern": "FFFF FFFF FFFF",
+      "source": "configs/tiny_qwen3_110m_dense.yaml",
+      "total": 97734912
+    },
+    "tiny-qwen35-110m": {
+      "embedding": 24576000,
+      "hidden_size": 768,
+      "layers": 12,
+      "non_embedding": 83996568,
+      "pattern": "LLLF LLLF LLLF",
+      "source": "configs/tiny_qwen35_110m.yaml",
+      "total": 108572568
+    }
+  },
+  "notes": {
+    "chapter": "01_concepts.md",
+    "gpu": "one RTX 4090, 165 TFLOP/s bf16 peak, 40% MFU",
+    "machine": "Mac, CPU only \u2014 no GPU run needed for this chapter"
+  }
+}

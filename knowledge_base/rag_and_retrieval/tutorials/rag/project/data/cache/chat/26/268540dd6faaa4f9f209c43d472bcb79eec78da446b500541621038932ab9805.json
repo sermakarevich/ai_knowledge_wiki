@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] However, it may be affected by semantic discontinuity and the accumulation of irrelevant information. ITERRETGEN [14] employs a synergistic approach that leverages \u201cretrieval-enhanced generation\u201d alongside \u201cgenerationenhanced retrieval\u201d for tasks that necessitate the reproduction of specific information. The model harnesses the content required to address the input task as a contextual basis for retrieving pertinent knowledge, which in turn facilitates the generation of improved responses in subsequent iterations. \n\n## _B. Recursive Retrieval_ \n\nRecursive retrieval is often used in information retrieval and NLP to improve the depth and relevance of search results.\n\n[1] [lost_in_the_middle] ## **7 Conclusion** \n\nWe empirically study how language models use long input contexts via a series of controlled experiments. We show that language model performance degrades significantly when changing the position of relevant information, indicating that models struggle to robustly access and use information in long input contexts. In particular, performance is often lowest when models must use information in the middle of long input contexts. We conduct a preliminary investigation of the role of (i) model architecture, (ii) query-aware contextualization, and (iii) instruction fine-tuning to better understand how they affect how language models use context. Finally, we conclude with a practical case study of open-domain question answering, finding that the performance of language model readers saturates far before retriever recall.\n\n[2] [lost_in_the_middle] In particular, our experiments make controlled changes to the input context size and the position of the relevant information within the input context and study their effects on language model performance. If language models can robustly use information within long input contexts, then their performance should be _minimally affected_ by the position of the relevant information in the input context. \n\nWe first experiment with multi-document question answering, which requires models to reason over provided documents to find relevant information and use it to answer a given question; this task mimics the retrieval-augmented generation setup underlying many commercial generative search and question answering applications (e.g., Bing Chat). In this setting, we control (i) the input context length by changing the number of documents in the input context (akin to retrieving more or less documents in retrieval-augmented generation), and (ii) control the position of the relevant information within the input context by changing the order of the documents to place the relevant document at the beginning, middle or end of the context. \n\nWe find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts.\n\n[3] [lost_in_the_middle] We find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts. Furthermore, we observe a distinctive U-shaped performance curve (Figure 1); language model performance is highest when relevant information occurs at the very beginning (primacy bias) or end of its input context (recency bias), and performance significantly degrades when models must access and use information in the middle of their input context (\u00a72.3). For example, when relevant information is placed in the middle of its input context, GPT-3.5-Turbo\u2019s performance on the multi- \n\ndocument question task is lower than its performance when predicting _without any documents_ (i.e., the closed-book setting; 56.1%). Furthermore, we find that models often have identical performance to their extended-context counterparts, indicating that extended-context models are not necessarily better at using their input context (\u00a72.3). \n\nGiven that language models struggle to retrieve and use relevant information in the multi-document question answering task, to what extent can language models even _retrieve_ from their input contexts?\n\n[4] [lost_in_the_middle] In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models. \n\n## **1 Introduction** \n\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents (~4K tokens)<br>75<br>70<br>65<br>60<br>55<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>gpt-3.5-turbo-0613<br>gpt-3.5-turbo-0613 (closed-book)<br>Accuracy<br><!-- End of picture text -->\n\nFigure 1: Changing the location of relevant information (in this case, the position of the passage that answers an input question) within the language model\u2019s input context results in a U-shaped performance curve\u2014models are better at using relevant information that occurs at the very beginning (primacy bias) or end of its input context (recency bias), and performance degrades significantly when models must access and use information located in the middle of its input context. \n\nLanguage models have become an important and flexible building block in a variety of user-facing language technologies, including conversational interfaces, search and summarization, and collaborative writing (Shuster et al., 2022; Thoppilan et al., 2022; Lee et al., 2022, _inter alia_ ). These models perform downstream tasks primarily via prompting: all relevant task specification and data to process is formatted as a textual input context, and the model returns a generated text completion.\n\nClaims:\n- The ITERRETGEN model employs a synergistic approach.\n- The ITERRETGEN model leverages retrieval-enhanced generation.\n- The ITERRETGEN model leverages generation-enhanced retrieval.\n- The information about the ITERRETGEN model is sourced from a survey.\n- The specific source is section A. Iterative Retrieval of the rag_survey.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The ITERRETGEN model employs a synergistic approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ITERRETGEN model leverages retrieval-enhanced generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ITERRETGEN model leverages generation-enhanced retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The information about the ITERRETGEN model is sourced from a survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific source is section A. Iterative Retrieval of the rag_survey.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 168,
+    "prompt_eval_count": 1308,
+    "total_duration": 2003814253
+  }
+}

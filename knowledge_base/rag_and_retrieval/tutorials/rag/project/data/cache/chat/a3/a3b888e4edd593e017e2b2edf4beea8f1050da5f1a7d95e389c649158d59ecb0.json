@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts contain references from the papers *Lost in the Middle*, *Dense Passage Retrieval for Open-Domain Question Answering* (DPR), *Self-RAG*, *ColBERTv2*, and *CRAg*. While the reference list for **DPR** [dpr \u00a7References] does cite \"Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering,\" the excerpts do not contain the text of the **HyDE** paper, nor do they describe the role of a contrastive encoder in a HyDE architecture. Therefore, the first part of the question cannot be answered.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain the answer to the question.\",\n    \"The provided excerpts contain references from the paper 'Lost in the Middle'.\",\n    \"The provided excerpts contain references from the paper 'Dense Passage Retrieval for Open-Domain Question Answering' (DPR).\",\n    \"The provided excerpts contain references from the paper 'Self-RAG'.\",\n    \"The provided excerpts contain references from the paper 'ColBERTv2'.\",\n    \"The provided excerpts contain references from the paper 'CRAg'.\",\n    \"The reference list for DPR cites 'Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The provided excerpts do not contain the text of the HyDE paper.\",\n    \"The provided excerpts do not describe the role of a contrastive encoder in a HyDE architecture.\",\n    \"The first part of the question cannot be answered based on the provided excerpts.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 228,
+    "prompt_eval_count": 191,
+    "total_duration": 2160341686
+  }
+}

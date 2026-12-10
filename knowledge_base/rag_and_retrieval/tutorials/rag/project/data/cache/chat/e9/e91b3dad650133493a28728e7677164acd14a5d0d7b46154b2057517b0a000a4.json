@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the HyDE paper describes the contrastive encoder as an unsupervised model that encodes documents into embedding vectors, serving as a \"lossy compressor\" where extra (hallucinated) details are filtered out, and it leverages document-document similarity encoded in the inner-product during contrastive training [hyde \u00a71 Introduction] [hyde \u00a73.2 HyDE].\n\nThe specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval paper is titled \"Leveraging passage retrieval with generative models for open domain question answering\" [dpr \u00a7References].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as an unsupervised model.\",\n    \"The contrastive encoder encodes documents into embedding vectors.\",\n    \"The contrastive encoder serves as a lossy compressor.\",\n    \"Extra details are filtered out by the contrastive encoder.\",\n    \"The HyDE paper states that the contrastive encoder leverages document-document similarity.\",\n    \"Document-document similarity is encoded in the inner-product during contrastive training.\",\n    \"The HyDE paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The cited 2020 paper is listed in the references of the Dense Passage Retrieval paper.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 191,
+    "prompt_eval_count": 175,
+    "total_duration": 39784162443
+  }
+}

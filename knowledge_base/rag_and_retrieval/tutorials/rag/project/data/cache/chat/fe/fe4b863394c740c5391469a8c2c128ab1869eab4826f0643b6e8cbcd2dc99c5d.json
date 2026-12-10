@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**1. RAPTOR**\n*   **Method:** Proposes a **hierarchical tree structure** for retrieval. It recursively clusters text chunks based on vector embeddings and generates text summaries of those clusters to build a tree from the bottom up.\n*   **Alternative to Flat Retrieval:** Instead of retrieving only short, contiguous text chunks (flat top-k), RAPTOR allows the retrieval of chunks representing the text at different levels of abstraction (leaf nodes and higher-level summaries). This enables the system to answer both detail-oriented questions and higher-order thematic queries by leveraging the full tree structure [raptor \u00a71 INTRODUCTION] [raptor \u00a74 EXPERIMENTS > 4.1 CONTRIBUTION OF THE TREE STRUCTURE].\n\n**2. G-Retriever**\n*   **Method:** Integrates **Graph Neural Networks (GNNs)**, LLMs, and RAG to handle textual graphs. It employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval.\n*   **Alternative to Flat Retrieval:** It addresses the limitations of LLMs in understanding textual graphs by using a graph-based structure rather than simple linear text chunks [rag_survey \u00a7Retrieval Source].\n\n**3. KGP**\n*   **Method:** Proposes building an index between multiple documents using a **Knowledge Graph (KG)**. The KG consists of nodes representing paragraphs or structures (pages, tables) and edges indicating semantic/lexical similarity or structural relationships.\n*   **Alternative to Flat Retrieval:** This method captures logical relationships between document content and structure, addressing knowledge retrieval and reasoning in multi-document environments, which differs from standard flat chunk retrieval [rag_survey \u00a7B. Indexing Optimization > 3) Structural Index].\n\n**4. Self",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a hierarchical tree structure for retrieval.\",\n    \"RAPTOR recursively clusters text chunks based on vector embeddings.\",\n    \"RAPTOR generates text summaries of clusters to build a tree from the bottom up.\",\n    \"RAPTOR allows the retrieval of chunks representing text at different levels of abstraction.\",\n    \"RAPTOR enables answering detail-oriented questions by leveraging the full tree structure.\",\n    \"RAPTOR enables answering higher-order thematic queries by leveraging the full tree structure.\",\n    \"G-Retriever integrates Graph Neural Networks (GNNs), LLMs, and RAG to handle textual graphs.\",\n    \"G-Retriever employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval.\",\n    \"G-Retriever uses a graph-based structure rather than simple linear text chunks.\",\n    \"KGP proposes building an index between multiple documents using a Knowledge Graph (KG).\",\n    \"The KGP Knowledge Graph consists of nodes representing paragraphs or structures.\",\n    \"The KGP Knowledge Graph consists of edges indicating semantic or lexical similarity.\",\n    \"The KGP Knowledge Graph consists of edges indicating structural relationships.\",\n    \"KGP captures logical relationships between document content and structure.\",\n    \"KGP addresses knowledge retrieval and reasoning in multi-document environments.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 283,
+    "prompt_eval_count": 422,
+    "total_duration": 29946638746
+  }
+}

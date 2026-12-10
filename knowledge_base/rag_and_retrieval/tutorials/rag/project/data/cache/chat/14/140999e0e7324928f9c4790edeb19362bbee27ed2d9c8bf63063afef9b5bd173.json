@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the Graph RAG approach's method for handling source documents differ from the Dense Passage Retrieval (DPR) approach in terms of the initial processing of text chunks?\nReference answer: Graph RAG splits documents into text chunks and uses an LLM to extract entities and relationships from each chunk to build a knowledge graph, whereas DPR uses the chunks (passages) directly as negative or positive examples for training a retrieval model based on similarity functions like dot product or L2 distance.\nModel's answer: Based on the provided excerpts, the GraphRAG approach and the Dense Passage Retrieval (DPR) approach differ in their initial processing of text chunks as follows:\n\n**GraphRAG**\nGraphRAG splits source documents into text chunks and then uses a Large Language Model (LLM) to extract specific structured information from each chunk. Specifically, the LLM is prompted to identify **entities** and the **relationships** between them, as well as to generate short descriptions for these entities and relationships [graphrag \u00a73.1.1] [graphrag \u00a73.1.2]. This process creates an entity knowledge graph index rather than relying solely on vector embeddings of the raw text [graphrag \u00a7Abstract] [graphrag \u00a72.1].\n\n**Dense Passage Retrieval (DPR)**\nThe provided excerpts describe DPR as a method that relies on **standard approaches** such as chunking corpora and encoding them with BERT-based retrievers to create dense vector representations [raptor \u00a72 Related Work]. In the context of the RAPTOR paper, which compares against DPR, DPR is characterized as a method that retrieves passages based on embedding similarity without the hierarchical or graph-based summarization steps used by GraphRAG [raptor \u00a73 Methods] [raptor \u00a72 Related Work]. The DPR paper itself focuses on training a dense passage retriever to match questions to passages, typically using individual or combined training datasets to optimize retrieval accuracy [dpr \u00a75 Experiments: Passage Retrieval].\n\nIn summary, while both methods involve chunking text, GraphRAG explicitly uses an LLM to extract entities and relationships to build a graph index from the chunks, whereas DPR (as described in the related work sections) relies on encoding chunks into dense vectors for similarity-based retrieval.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that Graph RAG uses an LLM to extract entities and relationships from chunks to build a graph, while DPR uses chunks directly for training a dense retrieval model based on similarity, matching the reference answer's core distinctions.\"\n}",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 554,
+    "total_duration": 1496401943
+  }
+}

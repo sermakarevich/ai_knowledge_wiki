@@ -1,0 +1,675 @@
+{
+  "baseline": {
+    "name": "base",
+    "domain_accuracy": 0.888,
+    "general_mean": 0.5781457952920868,
+    "general": {
+      "arc_challenge": {
+        "metric": "acc_norm",
+        "stderr": 0.028884243402038635,
+        "value": 0.5233333333333333
+      },
+      "gsm8k": {
+        "metric": "exact_match",
+        "stderr": 0.031471451528433385,
+        "value": 0.73
+      },
+      "hellaswag": {
+        "metric": "acc_norm",
+        "stderr": 0.027395285584216902,
+        "value": 0.66
+      },
+      "ifeval": {
+        "metric": "prompt_level_strict_acc",
+        "stderr": 0.03005647949775547,
+        "value": 0.235
+      },
+      "mmlu": {
+        "metric": "acc",
+        "stderr": 0.01292185952864582,
+        "value": 0.7149122807017544
+      },
+      "truthfulqa_mc2": {
+        "metric": "acc",
+        "stderr": 0.02999181595007554,
+        "value": 0.48377495300951984
+      },
+      "winogrande": {
+        "metric": "acc",
+        "stderr": 0.026501719512585325,
+        "value": 0.7
+      }
+    },
+    "domain_nll": 2.0952573524436144,
+    "general_nll": 1.2535164272086212
+  },
+  "rows": [
+    {
+      "name": "naive_lr5e-4",
+      "kind": "reuse",
+      "note": "chapter 09 ablation, lr 5e-4, r 16, 2 epochs, all-linear \u2014 the forgetting baseline",
+      "domain_accuracy": 0.846,
+      "domain_ci95": [
+        0.812,
+        0.878
+      ],
+      "domain_delta_pts": -4.2,
+      "general_mean": 0.549203573359753,
+      "general_delta_pts": -2.89,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.02887459269508958,
+          "value": 0.5266666666666666
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.03412767927155775,
+          "value": 0.635
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.02775911673437953,
+          "value": 0.64
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.02723432655149688,
+          "value": 0.18
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.013283488012021958,
+          "value": 0.6763157894736842
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.03059504496424818,
+          "value": 0.49310922404458707
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026666666666666665,
+          "value": 0.6933333333333334
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": 0.33,
+        "gsm8k": -9.5,
+        "hellaswag": -2.0,
+        "ifeval": -5.5,
+        "mmlu": -3.86,
+        "truthfulqa_mc2": 0.93,
+        "winogrande": -0.67
+      },
+      "train_minutes": 10.760760593266847,
+      "domain_nll": 2.8369684243010918,
+      "general_nll": 1.1969953008357983
+    },
+    {
+      "name": "default_lr1e-4",
+      "kind": "reuse",
+      "note": "chapter 09 reference recipe, lr 1e-4, r 16, 2 epochs, all-linear",
+      "domain_accuracy": 0.91,
+      "domain_ci95": [
+        0.884,
+        0.934
+      ],
+      "domain_delta_pts": 2.2,
+      "general_mean": 0.6171979747462923,
+      "general_delta_pts": 3.91,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.028806947219396185,
+          "value": 0.5433333333333333
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.02780947382046009,
+          "value": 0.81
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.02732941756218688,
+          "value": 0.6633333333333333
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.0334585170294358,
+          "value": 0.335
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.012168062779015987,
+          "value": 0.7614035087719299
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.03032053604202562,
+          "value": 0.48398231445211587
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.025870931391123536,
+          "value": 0.7233333333333334
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": 2.0,
+        "gsm8k": 8.0,
+        "hellaswag": 0.33,
+        "ifeval": 10.0,
+        "mmlu": 4.65,
+        "truthfulqa_mc2": 0.02,
+        "winogrande": 2.33
+      },
+      "train_minutes": 10.759686202367691,
+      "domain_nll": 1.9453380470637593,
+      "general_nll": 1.0980194974815856
+    },
+    {
+      "name": "lr2e-5_2ep",
+      "kind": "reuse",
+      "note": "chapter 09 ablation, lr 2e-5 only \u2014 one axis of the 'gentle' recipe",
+      "domain_accuracy": 0.92,
+      "domain_ci95": [
+        0.894,
+        0.944
+      ],
+      "domain_delta_pts": 3.2,
+      "general_mean": 0.5988512432811849,
+      "general_delta_pts": 2.07,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.028863651326417043,
+          "value": 0.53
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.029601626330440608,
+          "value": 0.775
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.02732941756218688,
+          "value": 0.6633333333333333
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.033202212797844764,
+          "value": 0.325
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.01273719567386466,
+          "value": 0.724561403508772
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.030063727052797695,
+          "value": 0.47406396612618856
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026501719512585325,
+          "value": 0.7
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": 0.67,
+        "gsm8k": 4.5,
+        "hellaswag": 0.33,
+        "ifeval": 9.0,
+        "mmlu": 0.96,
+        "truthfulqa_mc2": -0.97,
+        "winogrande": 0.0
+      },
+      "train_minutes": 10.759827369249736,
+      "domain_nll": 2.010802020650985,
+      "general_nll": 1.1594184366739166
+    },
+    {
+      "name": "replay_2500",
+      "kind": "train",
+      "note": "2,500 SmolTalk chats mixed in (~32 % of the domain rows)",
+      "domain_accuracy": 0.924,
+      "domain_ci95": [
+        0.9,
+        0.946
+      ],
+      "domain_delta_pts": 3.6,
+      "general_mean": 0.6258652645283364,
+      "general_delta_pts": 4.77,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.02875077754106669,
+          "value": 0.5533333333333333
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.027234326551496855,
+          "value": 0.82
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.027122634635122614,
+          "value": 0.6733333333333333
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.03449382728261703,
+          "value": 0.385
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.012260899481217235,
+          "value": 0.7526315789473684
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.030788238366481438,
+          "value": 0.49675860608431954
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026501719512585325,
+          "value": 0.7
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": 3.0,
+        "gsm8k": 9.0,
+        "hellaswag": 1.33,
+        "ifeval": 15.0,
+        "mmlu": 3.77,
+        "truthfulqa_mc2": 1.3,
+        "winogrande": 0.0
+      },
+      "train_minutes": 95.39032528998408,
+      "domain_nll": 2.0136140028983465,
+      "general_nll": 0.9904878247819957
+    },
+    {
+      "name": "gentle",
+      "kind": "train",
+      "note": "lr 2e-5, 1 epoch, r 8 \u2014 the 'move less' recipe",
+      "domain_accuracy": 0.906,
+      "domain_ci95": [
+        0.878,
+        0.93
+      ],
+      "domain_delta_pts": 1.8,
+      "general_mean": 0.5881676176448197,
+      "general_delta_pts": 1.0,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.028892604740584603,
+          "value": 0.52
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.030056479497755487,
+          "value": 0.765
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.027395285584216902,
+          "value": 0.66
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.03147145152843339,
+          "value": 0.27
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.0129797107226634,
+          "value": 0.7105263157894737
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.029977171681118655,
+          "value": 0.48164700772426394
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026241737033622717,
+          "value": 0.71
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": -0.33,
+        "gsm8k": 3.5,
+        "hellaswag": 0.0,
+        "ifeval": 3.5,
+        "mmlu": -0.44,
+        "truthfulqa_mc2": -0.21,
+        "winogrande": 1.0
+      },
+      "train_minutes": 5.361102033416198,
+      "domain_nll": 2.0170666784374145,
+      "general_nll": 1.2023036400601823
+    },
+    {
+      "name": "selfdistill",
+      "kind": "train",
+      "note": "targets are the base model's own wording of the correct answer",
+      "domain_accuracy": 0.904,
+      "domain_ci95": [
+        0.878,
+        0.928
+      ],
+      "domain_delta_pts": 1.6,
+      "general_mean": 0.5898314336833537,
+      "general_delta_pts": 1.17,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.028899677829858923,
+          "value": 0.5166666666666667
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.030056479497755487,
+          "value": 0.765
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.027395285584216902,
+          "value": 0.66
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.03248501780682208,
+          "value": 0.3
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.012689413103258676,
+          "value": 0.7333333333333333
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.030292519849466435,
+          "value": 0.46048670245014245
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026666666666666665,
+          "value": 0.6933333333333334
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": -0.67,
+        "gsm8k": 3.5,
+        "hellaswag": 0.0,
+        "ifeval": 6.5,
+        "mmlu": 1.84,
+        "truthfulqa_mc2": -2.33,
+        "winogrande": -0.67
+      },
+      "train_minutes": 17.930033382067148,
+      "domain_nll": 2.2127775051748553,
+      "general_nll": 1.3459050121228313
+    },
+    {
+      "name": "attn_only",
+      "kind": "eval_only",
+      "note": "classic q/k/v/o-only LoRA \u2014 on this hybrid model that is only 8 of 32 blocks",
+      "domain_accuracy": 0.912,
+      "domain_ci95": [
+        0.886,
+        0.936
+      ],
+      "domain_delta_pts": 2.4,
+      "general_mean": 0.6067861553561983,
+      "general_delta_pts": 2.86,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.028837890554337213,
+          "value": 0.5366666666666666
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.029832025555495228,
+          "value": 0.77
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.02732941756218688,
+          "value": 0.6633333333333333
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.03449382728261703,
+          "value": 0.385
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.012694199454005335,
+          "value": 0.7236842105263158
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.03024488268958503,
+          "value": 0.46881887696707203
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026501719512585325,
+          "value": 0.7
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": 1.33,
+        "gsm8k": 4.0,
+        "hellaswag": 0.33,
+        "ifeval": 15.0,
+        "mmlu": 0.88,
+        "truthfulqa_mc2": -1.5,
+        "winogrande": 0.0
+      },
+      "train_minutes": 8.218568778266976,
+      "domain_nll": 1.9761424370006782,
+      "general_nll": 1.1066522349188317
+    },
+    {
+      "name": "naive_lambda_0.5",
+      "kind": "scale",
+      "note": "the lr 5e-4 delta at half strength \u2014 W = W_base + 0.5*dW",
+      "domain_accuracy": 0.9,
+      "domain_ci95": [
+        0.872,
+        0.926
+      ],
+      "domain_delta_pts": 1.2,
+      "general_mean": 0.6118957380773803,
+      "general_delta_pts": 3.37,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.028837890554337213,
+          "value": 0.5366666666666666
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.030056479497755487,
+          "value": 0.765
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.027395285584216902,
+          "value": 0.66
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.03431856376795913,
+          "value": 0.375
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.012236101573782852,
+          "value": 0.7464912280701754
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.03030530358259124,
+          "value": 0.5034456051381537
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026585019936500975,
+          "value": 0.6966666666666667
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": 1.33,
+        "gsm8k": 3.5,
+        "hellaswag": 0.0,
+        "ifeval": 14.0,
+        "mmlu": 3.16,
+        "truthfulqa_mc2": 1.97,
+        "winogrande": -0.33
+      },
+      "train_minutes": null,
+      "domain_nll": 2.3189664188220847,
+      "general_nll": 1.1100123161866424
+    },
+    {
+      "name": "ties_default_replay",
+      "kind": "ties",
+      "note": "TIES merge of the reference LoRA delta and the replay-trained delta, density 0.2",
+      "domain_accuracy": 0.916,
+      "domain_ci95": [
+        0.89,
+        0.94
+      ],
+      "domain_delta_pts": 2.8,
+      "general_mean": 0.6251909741499697,
+      "general_delta_pts": 4.7,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.028729443073160024,
+          "value": 0.5566666666666666
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.026935153843310695,
+          "value": 0.825
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.027262027336984355,
+          "value": 0.6666666666666666
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.03431856376795913,
+          "value": 0.375
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.012131396844250361,
+          "value": 0.7614035087719299
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.030896584167986133,
+          "value": 0.4915999769445248
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026501719512585325,
+          "value": 0.7
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": 3.33,
+        "gsm8k": 9.5,
+        "hellaswag": 0.67,
+        "ifeval": 14.0,
+        "mmlu": 4.65,
+        "truthfulqa_mc2": 0.78,
+        "winogrande": 0.0
+      },
+      "train_minutes": null,
+      "domain_nll": 1.9593227350303155,
+      "general_nll": 0.9726610114250228
+    },
+    {
+      "name": "replay_10000",
+      "kind": "train",
+      "note": "10,000 SmolTalk chats mixed in (~128 % of the domain rows)",
+      "domain_accuracy": 0.912,
+      "domain_ci95": [
+        0.886,
+        0.936
+      ],
+      "domain_delta_pts": 2.4,
+      "general_mean": 0.644162072662026,
+      "general_delta_pts": 6.6,
+      "general": {
+        "arc_challenge": {
+          "metric": "acc_norm",
+          "stderr": 0.02851131064391753,
+          "value": 0.5833333333333334
+        },
+        "gsm8k": {
+          "metric": "exact_match",
+          "stderr": 0.027809473820460097,
+          "value": 0.81
+        },
+        "hellaswag": {
+          "metric": "acc_norm",
+          "stderr": 0.027193103591593656,
+          "value": 0.67
+        },
+        "ifeval": {
+          "metric": "prompt_level_strict_acc",
+          "stderr": 0.035436970729343695,
+          "value": 0.49
+        },
+        "mmlu": {
+          "metric": "acc",
+          "stderr": 0.012390682833294968,
+          "value": 0.75
+        },
+        "truthfulqa_mc2": {
+          "metric": "acc",
+          "stderr": 0.030823673469983378,
+          "value": 0.5058011753008484
+        },
+        "winogrande": {
+          "metric": "acc",
+          "stderr": 0.026501719512585325,
+          "value": 0.7
+        }
+      },
+      "per_task_delta_pts": {
+        "arc_challenge": 6.0,
+        "gsm8k": 8.0,
+        "hellaswag": 1.0,
+        "ifeval": 25.5,
+        "mmlu": 3.51,
+        "truthfulqa_mc2": 2.2,
+        "winogrande": 0.0
+      },
+      "train_minutes": 186.1585070930344,
+      "domain_nll": 2.046246061874601,
+      "general_nll": 0.9778439938851758
+    }
+  ],
+  "best": {
+    "name": "replay_10000",
+    "general_mean": 0.644162072662026,
+    "domain_accuracy": 0.912,
+    "general_delta_pts": 6.6,
+    "domain_delta_pts": 2.4
+  }
+}

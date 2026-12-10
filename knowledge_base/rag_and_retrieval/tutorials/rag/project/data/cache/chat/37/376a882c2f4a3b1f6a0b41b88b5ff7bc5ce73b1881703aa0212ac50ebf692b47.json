@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, I can only partially answer this question.\n\n**Regarding the comparison with RAPTOR:** I cannot answer this from the provided documents. The excerpts contain no mention of RAPTOR or its retrieval strategies, so no comparison can be drawn.\n\n**Regarding CRAG's acknowledged limitation about its external evaluator:** The CRAG paper explicitly states in its Conclusion that \"fine-tuning an external retrieval evaluator is inevitable\" and identifies as future work the goal of \"eliminat[ing] this external evaluator and equip[ping] LLMs with better retrieval evaluation capabilities\" [crag \u00a76 Conclusion & Limitation].\n\nAdditionally, the paper notes that the retrieval evaluator is a lightweight model (0.77B parameters) compared to Self-RAG's critic model (LLaMA-2 7B) [crag \u00a74.2 Retrieval Evaluator], and that the Ambiguous action was specifically designed to \"mitigate the dependence on the accuracy of the retrieval evaluator\" [crag \u00a74.3 Action Trigger, Discussion]. The computational overhead analysis shows CRAG incurs only modest additional cost (27.2 TFLOPs per token vs. 26.5 for RAG, and 0.512s vs. 0.363s execution time per instance on PopQA) [crag \u00a75.8 Computational Overhead Analysis, Table 6].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts do not contain any mention of RAPTOR.\",\n    \"The provided excerpts do not contain any mention of RAPTOR's retrieval strategies.\",\n    \"No comparison between the subject and RAPTOR can be drawn from the provided documents.\",\n    \"The CRAG paper states in its Conclusion that fine-tuning an external retrieval evaluator is inevitable.\",\n    \"The CRAG paper identifies eliminating the external evaluator as future work.\",\n    \"The CRAG paper identifies equipping LLMs with better retrieval evaluation capabilities as future work.\",\n    \"The CRAG retrieval evaluator is a lightweight model.\",\n    \"The CRAG retrieval evaluator has 0.77B parameters.\",\n    \"Self-RAG's critic model is LLaMA-2 7B.\",\n    \"The Ambiguous action in CRAG was designed to mitigate dependence on the accuracy of the retrieval evaluator.\",\n    \"CRAG incurs a computational cost of 27.2 TFLOPs per token.\",\n    \"RAG incurs a computational cost of 26.5 TFLOPs per token.\",\n    \"CRAG has an execution time of 0.512s per instance on PopQA.\",\n    \"RAG has an execution time of 0.363s per instance on PopQA.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 287,
+    "prompt_eval_count": 327,
+    "total_duration": 2764304848
+  }
+}

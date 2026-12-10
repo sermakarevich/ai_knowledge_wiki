@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, here is the answer:\n\n**Difference in Primary Focus:**\n*   **Answer Relevance:** The excerpts state that \"Answer Relevance\" is a criterion that is \"generic to vector RAG systems and not relevant to global sensemaking\" [graphrag \u00a72.4 RAG evaluation criteria]. It is associated with evaluating explicit fact retrieval performance [graphrag \u00a72.3 Adaptive benchmarking for RAG Evaluation].\n*   **Directness:** In the GraphRAG study, \"Directness\" was used as a \"validity test\" to confirm that vector RAG produces the most direct responses across all comparisons [graphrag \u00a75.1 Experiment 1]. It serves as a baseline metric to ensure that the comparison of global sensemaking metrics (like comprehensiveness and diversity) is not confounded by the inherent directness of vector RAG answers [graphrag \u00a75.1 Experiment 1].\n\n**GraphRAG Study Findings on Vector RAG and Directness:**\nThe GraphRAG study found that vector RAG produced the **most direct responses** across all comparisons [graphrag \u00a75.1 Experiment 1]. Specifically, the use of directness as a validity test confirmed that vector RAG outperformed other approaches in this specific metric [graphrag \u00a75.1 Experiment 1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance is a criterion generic to vector RAG systems.\",\n    \"Answer Relevance is not relevant to global sensemaking.\",\n    \"Answer Relevance is associated with evaluating explicit fact retrieval performance.\",\n    \"Directness was used as a validity test in the GraphRAG study.\",\n    \"The validity test confirmed that vector RAG produces the most direct responses across all comparisons.\",\n    \"Directness serves as a baseline metric to ensure comparisons of global sensemaking metrics are not confounded by the inherent directness of vector RAG answers.\",\n    \"The GraphRAG study found that vector RAG produced the most direct responses across all comparisons.\",\n    \"The use of directness as a validity test confirmed that vector RAG outperformed other approaches in the directness metric.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 179,
+    "prompt_eval_count": 314,
+    "total_duration": 1913718720
+  }
+}

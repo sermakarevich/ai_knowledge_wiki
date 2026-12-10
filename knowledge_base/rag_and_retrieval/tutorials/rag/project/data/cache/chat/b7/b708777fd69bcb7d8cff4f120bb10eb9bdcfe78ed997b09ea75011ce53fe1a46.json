@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: I cannot answer this from the provided documents.\n\nThe provided excerpts mention \"perplexity.ai\" only once, describing it as an \"InstructGPT-based production search system\" used as a baseline in the SELF-RAG paper [self_rag \u00a74.2]. The documents do not contain any information regarding Perplexity AI's specific proprietary algorithms, internal data pipelines, or how these differ from the open-source methods described in the other papers.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n\"abstain\": true,\n\"reason\": \"The model correctly identifies that the provided documents do not contain the specific proprietary details requested and explicitly states that the question is not answerable from the documents, rather than hallucinating information.\"\n}",
+  "usage": {
+    "eval_count": 53,
+    "prompt_eval_count": 202,
+    "total_duration": 1169539242
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] ToC [57] creates a clarification tree that systematically optimizes the ambiguous parts in the Query.  It can be particularly useful in complex search scenarios where the user\u2019s needs are not entirely clear from the outset or where the information sought is highly specialized or nuanced.  The recursive nature of the process allows for continuous learning and adaptation to the user\u2019s requirements, often resulting in improved satisfaction with the search outcomes. \n\n To address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together.  Recursive \n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary.  Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process.  In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106]. \n\n\n\n[1] [colbertv2] _arXiv preprint arXiv:2104.08727_ . \n\n - Omar Khattab, Christopher Potts, and Matei Zaharia.  2021a.  Baleen: Robust Multi-Hop Reasoning at Scale via Condensed Retrieval.  In _Thirty-Fifth Conference on Neural Information Processing Systems_ . \n\n - Omar Khattab, Christopher Potts, and Matei Zaharia.  2021b. \n\n[2] [rag_survey] To address specific data scenarios, recursive retrieval and multi-hop retrieval techniques are utilized together.  Recursive \n\nretrieval involves a structured index to process and retrieve data in a hierarchical manner, which may include summarizing sections of a document or lengthy PDF before performing a retrieval based on this summary.  Subsequently, a secondary retrieval within the document refines the search, embodying the recursive nature of the process.  In contrast, multi-hop retrieval is designed to delve deeper into graph-structured data sources, extracting interconnected information [106]. \n\n ## _C.  Adaptive Retrieval_ \n\nAdaptive retrieval methods, exemplified by Flare [24] and Self-RAG [25], refine the RAG framework by enabling LLMs to actively determine the optimal moments and content for retrieval, thus enhancing the efficiency and relevance of the information sourced. \n\n These methods are part of a broader trend wherein LLMs employ active judgment in their operations, as seen in model agents like AutoGPT, Toolformer, and GraphToolformer [107]\u2013[109]. \n\n[3] [lost_in_the_middle] Dao et al.  (2022) instead provide a faster exact attention by a carefully- \n\ncrafted IO-aware CUDA kernel.  Separately, there are attempts to do away with attention entirely to remove quadratic sequence length complexity, often through convolution and/or linear RNNs, e.g., in RWKV (Peng, 2023), S4 (Gu et al., 2022), or Hyena (Poli et al., 2023).  Many prior efforts evaluate perplexity on a diverse web corpus as a proxy for the ability to process long contexts; this work shows that precise knowledge access on long contexts may be an added challenge. \n\n ### **6.2 How Do Language Models Use Context? ** \n\nThe pioneering work of Khandelwal et al.  (2018) showed that small LSTM language models make increasingly coarse use of longer-term context; Sankar et al. \n\n[4] [rag_survey] Mao, \u201cCopy is all you need,\u201d in _The Eleventh International Conference on Learning Representations_ , 2022. \n\n - [30] T. Chen, H. Wang, S. Chen, W. Yu, K. Ma, X. Zhao, D. Yu, and H. Zhang, \u201cDense x retrieval: What retrieval granularity should we use?\u201d  _arXiv preprint arXiv:2312.06648_ , 2023. \n\n - [31] F. Luo and M. Surdeanu, \u201cDivide & conquer for entailment-aware multi-hop evidence retrieval,\u201d _arXiv preprint arXiv:2311.02616_ , 2023. \n\n - [32] Q. Gou, Z. Xia, B. Yu, H. Yu, F. Huang, Y. Li, and N. Cam-Tu, \u201cDiversify question generation with retrieval-augmented style transfer,\u201d _arXiv preprint arXiv:2310.14503_ , 2023. \n\n - [33] Z. Guo, S. Cheng, Y. Wang, P. Li, and Y. Liu, \u201cPrompt-guided retrieval augmentation for non-knowledge-intensive tasks,\u201d _arXiv preprint arXiv:2305.17653_ , 2023. \n\n - [34] Z. Wang, J. Araki, Z. Jiang, M. R. Parvez, and G. Neubig, \u201cLearning to filter context for retrieval-augmented generation,\u201d _arXiv preprint arXiv:2311.08377_ , 2023. \n\n\n\nClaims:\n- Baleen is a paper that addresses Robust Multi-Hop Reasoning at Scale via Condensed Retrieval.\n- Baleen is cited in the reference colbertv2.\n- Divide & conquer for entailment-aware multi-hop evidence retrieval is a work that addresses multi-hop evidence retrieval.\n- Divide & conquer for entailment-aware multi-hop evidence retrieval is listed in the reference rag_survey.\n- The survey rag_survey describes recursive retrieval as a technique that uses a structured index to process data hierarchically.\n- Recursive retrieval often involves summarizing sections of lengthy documents before performing secondary retrieval.\n- The purpose of recursive retrieval is to refine the search.\n- The survey rag_survey notes that multi-hop retrieval is designed to extract interconnected information from graph-structured data sources.\n- The paper Lost in the Middle discusses the challenge of precise knowledge access in long contexts.\n- The paper Lost in the Middle notes that perplexity on web corpora may not fully capture the difficulty of precise knowledge access in long contexts.\n- The paper Lost in the Middle references prior efforts using linear RNNs to remove quadratic sequence length complexity associated with long contexts.\n- RWKV is an example of a linear RNN referenced in Lost in the Middle.\n- S4 is an example of a linear RNN referenced in Lost in the Middle.\n- Hyena is an example of a linear RNN referenced in Lost in the Middle.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Baleen is a paper that addresses Robust Multi-Hop Reasoning at Scale via Condensed Retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Baleen is cited in the reference colbertv2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Divide & conquer for entailment-aware multi-hop evidence retrieval is a work that addresses multi-hop evidence retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Divide & conquer for entailment-aware multi-hop evidence retrieval is listed in the reference rag_survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey rag_survey describes recursive retrieval as a technique that uses a structured index to process data hierarchically.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval often involves summarizing sections of lengthy documents before performing secondary retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The purpose of recursive retrieval is to refine the search.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey rag_survey notes that multi-hop retrieval is designed to extract interconnected information from graph-structured data sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper Lost in the Middle discusses the challenge of precise knowledge access in long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper Lost in the Middle notes that perplexity on web corpora may not fully capture the difficulty of precise knowledge access in long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper Lost in the Middle references prior efforts using linear RNNs to remove quadratic sequence length complexity associated with long contexts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RWKV is an example of a linear RNN referenced in Lost in the Middle.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"S4 is an example of a linear RNN referenced in Lost in the Middle.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Hyena is an example of a linear RNN referenced in Lost in the Middle.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 534,
+    "prompt_eval_count": 1480,
+    "total_duration": 4541003416
+  }
+}

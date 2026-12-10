@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: ## Papers Proposing Structural or Iterative Alternatives to Flat Top-k Chunk Retrieval\n\n### Hierarchical / Tree-Organized Retrieval\n\n- **RAPTOR** (the raptor paper itself) proposes recursive abstractive processing that builds a tree of cluster summaries over text chunks, enabling retrieval at multiple levels of abstraction rather than a single flat chunk list [raptor \u00a72 Related Work].\n- **Hierarchical index structure** described in the survey: files are arranged in parent\u2013child relationships with data summaries stored at each node, aiding swift traversal and chunk selection [rag_survey \u00a7B. Indexing Optimization, 3) Structural Index].\n- **Dense Hierarchical Retrieval (DHR)** and **Hybrid Hierarchical Retrieval (HHR)** (Liu et al., 2021; Arivazhagan et al., 2023) combine document-level and passage-level retrievals, integrating sparse and dense methods [raptor \u00a72 Related Work].\n- **LlamaIndex** (Liu, 2022) summarizes adjacent text chunks while retaining intermediate nodes, storing varying levels of detail [raptor \u00a72 Related Work].\n- **Wu et al. (2021)** employ recursive-abstractive summarization, decomposing text into smaller chunks that are later integrated into summaries of larger sections [raptor \u00a72 Related Work].\n- **Small2Big** [90] uses sentences as the retrieval unit and supplies preceding/following sentences as broader context to the LLM [rag_survey \u00a7B. Indexing Optimization, 1) Chunking Strategy].\n\n### Knowledge-Graph-Based Retrieval\n\n- **KGP** [91] builds a multi-document index using a KG whose nodes represent paragraphs/structures (pages, tables) and edges encode semantic/lexical similarity or structural relationships, addressing retrieval and reasoning in multi-document settings [rag_survey \u00a7B. Indexing Optimization, 3) Structural Index].\n- **G-Retriever** [84] integrates Graph Neural Networks, LLMs, and RAG, using soft prompting and the Prize-Collecting Steiner Tree (PCST) optimization for targeted graph retrieval [rag_survey \u00a7A. Retrieval Source, Structured data].\n- The survey also discusses a general **Knowledge Graph index** approach that delineates connections between concepts and entities, reducing hallucination and transforming retrieval into LLM-comprehensible instructions [rag_survey \u00a7B. Indexing Optimization, 3) Structural Index].\n\n### Self-Reflective / Iterative Loops\n\n- **Selfmem** [17] iteratively creates an unbounded memory pool with a retrieval-enhanced generator, using a memory selector to choose outputs that serve as dual problems to the original question, thereby self-enhancing the generative model [rag_survey \u00a7A. Retrieval Source, LLMs-Generated Content].\n- **GenRead** [13] replaces the external retriever entirely with an LLM generator, finding that LLM-generated contexts often contain more accurate answers due to alignment with causal language-modeling pre-training [rag_survey \u00a7A. Retrieval Source, LLMs-Generated Content].\n- **SKR** [58] classifies incoming questions as known or unknown and applies retrieval enhancement selectively, creating a conditional/iterative retrieval loop [rag_survey \u00a7A. Retrieval Source, LLMs-Generated Content].\n\nThese works collectively move beyond a single flat top-k chunk lookup toward multi-level, graph-structured, or self-iterative retrieval paradigms.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to explicitly identify 'From Local to Global' (Graph RAG) and 'Self-RAG' as the primary papers proposing these specific alternatives, instead listing unrelated or less direct methods like KGP, G-Retriever, and Selfmem.\"\n}",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 980,
+    "total_duration": 1659344149
+  }
+}

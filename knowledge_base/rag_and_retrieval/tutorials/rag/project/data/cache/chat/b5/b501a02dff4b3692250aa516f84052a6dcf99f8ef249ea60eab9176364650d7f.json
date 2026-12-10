@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**\n4). \n\nFollowing Kandpal et al. (2022) and Mallen et al. (2023), we use accuracy as our primary evaluation metric, judging whether any of the correct answers (as taken from the NaturalQuestions annotations) appear in the predicted output. \n\n2Ambiguity in NaturalQuestions-Open means that a small number of distractor passages may contain a reasonable answer. We additionally run experiments on subset of unambiguous questions, finding similar results and conclusions; see Appendix A. \n\n3We also explored using random documents as distractors, see Appendix B for more details. \n\n4Since there might be a prior over \u201csearch results\u201d appearing in ranked order, we explored randomly ordering the _k \u2212_ 1 distractor documents and mentioning that the documents are randomly ordered in the task description, but found the same trends. See Appendix C for more details. \n\n\n\n<!-- page 4 -->\n|Input Context|\n|---|\n|Write a high-quality answer for the given question using only the provided search<br>results (some of which might be irrelevant).|\n|Document [1](Title: Asian Americans in science and technology) Prize in physics for<br>discovery of the subatomic particle J/\u03c8. Subrahmanyan Chandrasekhar shared...<br>**Document [2](Title: List of Nobel laureates in Physics) The first Nobel Prize in**<br>**Physics was awarded in 1901 to Wilhelm Conrad R\u00f6ntgen, of Germany, who received...**<br>Document [3](Title: Scientist) and pursued through a unique method, was essentially<br>in place. Ram\u00f3n y Cajal won the Nobel Prize in 1906 for his remarkable...|\n|Question: who got the first nobel prize in physics<br>Answer:|\n|Desired Answer|\n|Wilhelm Conrad R\u00f6ntgen|\n\n\n\nFigure 2: Example of the multi-document question answering task, with an input context and the desired model answer. The document containing the answer is bolded within the input context here for clarity. \n\n\n\n<!-- Start of picture text -->\nInput Context Input Context<br>Write a high-quality answer for the given question  Write a high-quality answer for the given question<br>using only the provided search results (some of  using only the provided search results (some of<br>which might be irrelevant). which might be irrelevant).<br>Document [1](Title: List of Nobel laureates in  Document [1](Title: Asian\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper investigates how language models utilize long input contexts, specifically highlighting performance degradation when relevant information is located in the middle of the context. This section details the experimental setup for the multi-document question answering task, describing the evaluation metrics, handling of ambiguous questions, and the specific prompt format used to test models on their ability to retrieve answers from ranked search results.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 851,
+    "total_duration": 1698778899
+  }
+}

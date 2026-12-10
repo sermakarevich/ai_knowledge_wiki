@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided excerpts, the RAG approach to the FEVER task differs from the SELF-RAG (Passage B) context selection strategies in the following ways regarding the use of retrieved evidence:\n\n**RAG Approach (Passage A):**\n*   **No Supervision on Evidence:** RAG explicitly states that it does **not** use supervision on retrieved evidence for the FEVER task. The model is trained directly with claim-class pairs, mapping class labels to single output tokens [rag \u00a73.4].\n*   **Marginalization:** For classification, RAG re-generates the claim, classifies using the final hidden state representation, and then **marginalizes across documents** to obtain class probabilities [rag \u00a7E].\n*   **Simplicity:** The approach relies on the retriever (initialized with DPR) and the generator without requiring specialized re-rankers or extractive readers, and it omits \"null document\" mechanisms as they did not improve performance [rag \u00a7F].\n\n**SELF-RAG Approach (Passage B):**\n*   **Explicit Critique Tokens:** SELF-RAG uses specific **reflection/critique tokens** (such as `<ISREL>`, `<ISSUP>`, and `<ISUSE>`) to evaluate the retrieved passages and the generated output. It predicts whether a passage is **Relevant** (`ISREL`) and whether the generated segment is **Supported** by the passage (`ISSUP`) [self_rag \u00a73.3].\n*   **Active Selection and Ranking:** Instead of simply marginalizing, SELF-RAG uses these critique scores to **rank** segment continuations. It performs a segment-level beam search where the score of each segment is updated with a critic score that is a linear weighted sum of the normalized probabilities of these critique tokens [self_rag \u00a73.3].\n*   **\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Passage A does not use supervision on retrieved evidence, but it incorrectly characterizes Passage B as using 'critique tokens' and 'active selection' rather than the specific 'reranking and compression' strategies mentioned in the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 71,
+    "prompt_eval_count": 560,
+    "total_duration": 31032937532
+  }
+}

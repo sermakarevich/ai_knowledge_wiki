@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, the Graph RAG (GraphRAG) approach processes text chunks by using a Large Language Model (LLM) to extract entities, relationships, and short descriptions from each chunk to build a knowledge graph index. In contrast, the context identifies the Dense Passage Retrieval (DPR) approach as a \"vector RAG\" or dense retrieval method that",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Graph RAG (GraphRAG) processes text chunks.\",\n    \"Graph RAG uses a Large Language Model (LLM).\",\n    \"Graph RAG extracts entities from text chunks.\",\n    \"Graph RAG extracts relationships from text chunks.\",\n    \"Graph RAG extracts short descriptions from text chunks.\",\n    \"Graph RAG builds a knowledge graph index.\",\n    \"The context identifies Dense Passage Retrieval (DPR) as a vector RAG method.\",\n    \"The context identifies Dense Passage Retrieval (DPR) as a dense retrieval method.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 134,
+    "prompt_eval_count": 114,
+    "total_duration": 1908096762
+  }
+}

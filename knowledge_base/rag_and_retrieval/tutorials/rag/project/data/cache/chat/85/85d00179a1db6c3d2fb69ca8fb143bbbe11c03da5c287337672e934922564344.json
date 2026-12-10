@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER task differs from the context selection strategies in Self-RAG (Passage B) primarily in their reliance on supervision signals and the granularity of relevance assessment:\n\n1.  **Supervision on Retrieved Evidence:** The RAG approach for FEVER explicitly states that, unlike most other approaches, it does **not** use supervision on retrieved evidence. It relies on the model retrieving its own evidence without such training signals, arguing that this allows the model to be applicable to a wider range of real-world tasks where retrieval supervision is unavailable [rag]. In contrast, the Self-RAG framework incorporates critique tokens to evaluate the **relevance** of retrieved passages (labeled `Is_Rel`) and determines whether retrieval is necessary based on the predicted utility, suggesting a mechanism for adaptive selection rather than indiscriminate incorporation [self_rag].\n\n2.  **Mechanism of Integration:** The RAG approach for FEVER maps class labels to single output tokens and trains with claim-class pairs, marginalizing across documents to obtain class probabilities [rag]. It retrieves documents and uses the representation of the final hidden state for classification [rag]. Self-RAG, however, processes multiple passages in parallel and uses reflection tokens to enforce soft or hard constraints over the generated output, specifically checking if the evidence is **relevant** and if the output is **supported** by the passage [self_rag].\n\n3.  **Handling Irrelevance:** The RAG excerpt for FEVER does not explicitly detail a mechanism for rejecting irrelevant evidence during the classification step itself, other than the general retrieval process. Self-RAG explicitly includes a step where the model predicts if evidence is `Irrelevant`, which indicates that the following answers may not be factually grounded, allowing it to distinguish between useful and non-useful retrieved information [self_rag].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task differs from Self-RAG in its reliance on supervision signals.\",\n    \"The RAG approach to the FEVER task differs from Self-RAG in the granularity of relevance assessment.\",\n    \"The RAG approach for FEVER does not use supervision on retrieved evidence.\",\n    \"The RAG approach for FEVER relies on the model retrieving its own evidence without training signals.\",\n    \"The RAG approach for FEVER argues that the lack of retrieval supervision allows applicability to a wider range of real-world tasks.\",\n    \"The Self-RAG framework incorporates critique tokens to evaluate the relevance of retrieved passages.\",\n    \"Self-RAG uses a label named `Is_Rel` to evaluate passage relevance.\",\n    \"Self-RAG determines whether retrieval is necessary based on predicted utility.\",\n    \"Self-RAG suggests a mechanism for adaptive selection of evidence.\",\n    \"The RAG approach for FEVER maps class labels to single output tokens.\",\n    \"The RAG approach for FEVER is trained with claim-class pairs.\",\n    \"The RAG approach for FEVER marginalizes across documents to obtain class probabilities.\",\n    \"The RAG approach for FEVER uses the representation of the final hidden state for classification.\",\n    \"Self-RAG processes multiple passages in parallel.\",\n    \"Self-RAG uses reflection tokens to enforce constraints over the generated output.\",\n    \"Self-RAG checks if the evidence is relevant.\",\n    \"Self-RAG checks if the output is supported by the passage.\",\n    \"The RAG excerpt for FEVER does not explicitly detail a mechanism for rejecting irrelevant evidence during the classification step.\",\n    \"Self-RAG includes a step where the model predicts if evidence is `Irrelevant`.\",\n    \"Self-RAG uses the `Irrelevant` prediction to indicate that following answers may not be factually grounded.\",\n    \"Self-RAG distinguishes between useful and non-useful retrieved information.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 420,
+    "prompt_eval_count": 414,
+    "total_duration": 9260429903
+  }
+}

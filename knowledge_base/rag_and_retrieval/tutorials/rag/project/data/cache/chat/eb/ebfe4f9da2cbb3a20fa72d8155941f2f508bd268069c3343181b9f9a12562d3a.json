@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG approach to the FEVER fact verification task follows a specific pipeline: it first re-generates the claim, then classifies using the representation of the final hidden state, and finally marginalizes across documents to obtain the class probabilities. The classification maps claims to one of three labels: \"Supported,\" \"Refuted,\" or \"Not Enough Info.\" A critical distinguishing feature of this approach is that it does **not** use supervision on the retrieved evidence. The model is trained directly with claim-class pairs, mapping FEVER class labels to single output tokens. The rationale given is that in many real-world applications, retrieval supervision signals are not available, so a model that does not require such supervision is applicable to a wider range of tasks.\n\nRegarding the use of retrieved evidence specifically, RAG is supplied only with the claim and retrieves its own evidence autonomously. This is in contrast to supervised baselines such as the RoBERTa model of Thorne and Vlachos, which is trained to classify the claim as true or false given the gold evidence sentence. Despite this difference in evidence sourcing, RAG achieves an accuracy within 2.7% of that gold-evidence model. More broadly, for 3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision\u2014something RAG does not require. The quality of RAG's self-retrieved evidence is further validated by its overlap with FEVER's gold evidence annotations: the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\nIt is also worth noting that FEVER traditionally includes a second sub-task involving extracting sentences from Wikipedia as evidence supporting the classification prediction. However, because FEVER uses a different Wikipedia dump than the one used in the RAG framework, directly tackling this evidence-extraction sub-task is not straightforward.\n\nRegarding \"Passage B\" and its context selection strategies, I don't have information about that specific passage to draw a direct comparison. If you could provide the relevant text from Passage B, I would be happy to articulate the specific differences in how each approach handles retrieved evidence.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER fact verification task follows a specific pipeline.\",\n    \"The RAG pipeline first re-generates the claim.\",\n    \"The RAG pipeline then classifies using the representation of the final hidden state.\",\n    \"The RAG pipeline finally marginalizes across documents to obtain class probabilities.\",\n    \"The RAG classification maps claims to one of three labels.\",\n    \"The three labels are \\\"Supported,\\\" \\\"Refuted,\\\" or \\\"Not Enough Info.\\\"\",\n    \"The RAG approach does not use supervision on the retrieved evidence.\",\n    \"The RAG model is trained directly with claim-class pairs.\",\n    \"The RAG model maps FEVER class labels to single output tokens.\",\n    \"The rationale for not using retrieval supervision is that such signals are often unavailable in real-world applications.\",\n    \"A model that does not require retrieval supervision is applicable to a wider range of tasks.\",\n    \"RAG is supplied only with the claim.\",\n    \"RAG retrieves its own evidence autonomously.\",\n    \"The RoBERTa model of Thorne and Vlachos is a supervised baseline.\",\n    \"The RoBERTa model of Thorne and Vlachos is trained to classify the claim as true or false given the gold evidence sentence.\",\n    \"RAG achieves an accuracy within 2.7% of the gold-evidence RoBERTa model.\",\n    \"For 3-way classification, RAG scores are within 4.3% of state-of-the-art models.\",\n    \"State-of-the-art models for this task are complex pipeline systems.\",\n    \"State-of-the-art models have domain-specific architectures.\",\n    \"State-of-the-art models involve substantial engineering.\",\n    \"State-of-the-art models are trained using intermediate retrieval supervision.\",\n    \"RAG does not require intermediate retrieval supervision.\",\n    \"The top retrieved document in RAG is from a gold article in 71% of cases.\",\n    \"A gold article is present in the top 10 retrieved articles in RAG in 90% of cases.\",\n    \"FEVER traditionally includes a second sub-task involving extracting sentences from Wikipedia as evidence.\",\n    \"FEVER uses a different Wikipedia dump than the one used in the RAG framework.\",\n    \"Directly tackling the FEVER evidence-extraction sub-task is not straightforward due to the different Wikipedia dumps.\",\n    \"The provided text does not contain information about \\\"Passage B\\\" or its context selection strategies.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 537,
+    "prompt_eval_count": 508,
+    "total_duration": 10445631480
+  }
+}

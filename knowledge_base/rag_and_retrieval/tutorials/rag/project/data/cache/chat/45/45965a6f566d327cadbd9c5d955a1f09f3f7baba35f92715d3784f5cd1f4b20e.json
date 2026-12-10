@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus focus on evaluating or benchmarking RAG systems, and what specific methodologies do they propose for this assessment?\nReference answer: The paper 'Ragas: Automated Evaluation of Retrieval Augmented Generation' (2309.15217) is the primary work focused on this topic. It introduces a framework for reference-free evaluation of RAG pipelines, assessing the retrieval and generation modules without requiring ground-truth answers. While other papers like 'Seven Failure Points When Engineering a Retrieval Augmented Generation System' (2401.05856) discuss system engineering challenges and 'Lost in the Middle' (2307.03172) analyzes model performance on long contexts, Ragas is the specific contribution dedicated to automated benchmarking and assessment metrics for RAG systems.\nModel's answer: Based on the provided context, several papers and frameworks focus on evaluating or benchmarking RAG systems. Here is a summary of the key works and their proposed methodologies:\n\n## 1. Comprehensive Survey of RAG Evaluation\n\nA major survey paper provides a systematic synthesis of RAG assessment methods, covering **26 tasks, nearly 50 datasets**, and outlining evaluation objectives, metrics, current benchmarks, and tools. Its Section VI specifically dedicates analysis to RAG's downstream tasks and evaluation system, and Section VII discusses current challenges [1]. The authors note that current research tends to focus more on methods while lacking thorough analysis of *how* to evaluate RAG, which this paper aims to address [1].\n\n## 2. Specific Benchmarking Frameworks (Cited in the Survey)\n\nThe survey references several dedicated evaluation works:\n\n- **Ares (Saad-Falcon et al., 2023):** An *automated evaluation framework* designed specifically for retrieval-augmented generation systems [1].\n- **Benchmarking LLMs in RAG (Chen et al., 2023):** A paper focused on benchmarking large language models within the RAG pipeline [1].\n- **Recall (Liu et al., 2023):** A benchmark that tests LLMs' *robustness against external counterfactual knowledge*, i.e., how well models handle situations where retrieved knowledge contradicts their internal knowledge [1].\n\n## 3. Adaptive Benchmarking for RAG\n\nA separate line of work proposes **adaptive benchmarking**\u2014dynamically generating evaluation benchmarks tailored to specific domains or use cases. Key methodological contributions include:\n\n- Using LLMs to generate evaluation questions that ensure **relevance, diversity, and alignment** with the target application [2].\n- Employing **LLM-based persona generation** to infer what real-world users would ask of a RAG system and their use cases, then generating corpus-specific sensemaking queries guided by those personas [2].\n- Deliberately **avoiding generating questions directly from the corpus** to produce a fair evaluation, instead using held-out subsets for graph extraction and answer evaluation steps [2].\n\nThis approach differs from existing benchmarks (HotPotQA, MultiHop-RAG, MT-Bench), which are oriented toward explicit fact retrieval and vector RAG performance, by targeting **global sensemaking over the entirety of a corpus** [2].\n\n---\n\nIn summary, the corpus spans a spectrum from broad, multi-task survey-level evaluation frameworks to highly specialized benchmarks (e.g., counterfactual robustness) and adaptive, persona-driven query generation for domain-specific RAG assessment.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model fails to identify the specific paper 'Ragas' (2309.15217) mentioned in the reference answer, instead citing different papers (Ares, Recall, etc.) that are not the primary focus of the reference.\"\n}",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 815,
+    "total_duration": 1379126945
+  }
+}

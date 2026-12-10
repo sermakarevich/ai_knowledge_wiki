@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n \n\n> 1Our code and trained models are available at https://selfrag.github.io/. \n\n1 \n\n\n\n<!-- page 2 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\nRetrieval-Augmented Generation (RAG) Ours: Self-reflective Retrieval-Augmented Generation (Self-RAG )<br>Prompt  How did US states get their names?  Prompt  How did US states get their names?  Step 1: Retrieve on demand<br>Step 1: Retrieve K documents US states got their names from a variety of sources.  Retrieve<br>Of the fifty states, eleven are named<br>after an individual person.  Step 2: Generate segment in parallel<br>Popular names by states. In Texas,<br>Emma is a popular\n\n[excerpt 2]\n<br>after an individual person.  Step 2: Generate segment in parallel<br>Popular names by states. In Texas,<br>Emma is a popular baby name.  Prompt +   Prompt +   Prompt +<br>Retriever California was named after a fictional<br>island in a Spanish book.<br>Step 2: Prompt LM with K docs and generate come from persons.Relevant 11 of 50 state namesSupported after a Native American tribe. Irrelevant Texas is named origins in a 16th-century novel Relevant California's name has its<br>Prompt  How did US states get their names?  +  Las Sergas de Esplandi\u00e1n.  Partially<br>Step 3: Critique outputs and select best segment<br>US states\n\n[excerpt 3]\n  +  Las Sergas de Esplandi\u00e1n.  Partially<br>Step 3: Critique outputs and select best segment<br>US states got their names from a variety of<br>sources. Eleven states are named after an  > ><br>individual person (e.g, California was named<br>LM after Christopher Columbus)including  Texas and Utah, are named after . Some states  Retrieve Repeat.\u2026 US states got their names from a variety of sources. 11 of 50 states names are come from persons.    26 states are named<br>ContradictoryNative American tribe. No information in passages after Native Americans, including Utah.<br>Prompt:  Write an essay of your best summer vacation Prompt:  Write an essay of your best summer vacation<br\n\n[excerpt 4]\n get their names?<br>Output:  My best summer vacation was a magical escape  Output:  1 of 50 states names come from persons. For instance, Louisiana was named in honor<br>to the coastal town of Santorini. The azure waters,  of King Louis XIV of France and Georgia was named after King George II.<br>charming white-washed building are unforgettable.<br>Critic LM Retriever<br>Augmented Output:                      No Retrieval My best summer  Augmented Output:                 Retrieve <p>Of the fifty states, eleven are named after an individual person</p>.<br>vacation was a magical escape to the coastal town of  Relevant             11 of 50 states\u2019 names come from person.  Supported Retrieve <\n\n[excerpt 5]\nbr>vacation was a magical escape to the coastal town of  Relevant             11 of 50 states\u2019 names come from person.  Supported Retrieve <p>LOUISIANA: Named in<br>Santorini.                     The azure waters, charming white-No Retrieval honor of Louis XIV of France.</p>.   Relevant For instance, Louisiana was named after King Louis XIV, and<br>washed building are unforgettable experience . Util: 5 Georgia was named after King George II.  Partially Util: 5<br><!-- End of picture text -->\n\nFigure 2: SELF-RAG training examples. The left example does not require retrieval while the right one requires retrieval; thus, passages are inserted. More examples are in Appendix Table 4. \n\nused to generate such feedback (L",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Self-RAG, a self-reflective Retrieval-Augmented Generation framework with code and models available at https://selfrag.github.io/, operates through a three-step process: retrieving documents on demand, generating text segments in parallel, and using a Critic LM to evaluate and select the best output based on relevance and utility. As illustrated in Figure 2, the system adapts to prompts such as \"How did US states get their names?\" by retrieving specific facts\u2014like 11 of 50 states being named after individuals (e.g., Louisiana after King Louis XIV and Georgia after King George II)\u2014and contrasting them with irrelevant or contradictory information, whereas prompts not requiring retrieval, such as writing about a summer vacation in Santorini, proceed without document insertion.",
+  "usage": {
+    "eval_count": 156,
+    "prompt_eval_count": 891,
+    "total_duration": 23269286389
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **CRAG** utilizes a **static and limited corpus** for its primary retriever, but explicitly integrates **large-scale web searches** (from the Internet) as a strategic extension when the initial retrieval is judged as \"Incorrect\" or \"Ambiguous\" [crag \u00a74.5]. It describes this as seeking \"complementary external knowledge\" to overcome the limitations of static corpora [crag \u00a74.5].\n*   **RAG** (Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks) relies on a **document index** described as a \"large external memory\" comprised of **raw text** documents [rag \u00a75]. It emphasizes that this memory is \"human-readable\" and \"human-writable,\" allowing for dynamic updates by editing the document index without retraining [rag \u00a75].\n*   **Lost in the Middle** uses **search results** (specifically referencing NaturalQuestions annotations and distractor passages) as the input context for its multi-document question answering task [lost_in_the_middle \u00a72.1].\n\nIn summary, CRAG distinguishes itself by adding web search to a standard corpus-based retrieval, RAG focuses on a static, editable document index of raw text, and Lost in the Middle evaluates performance using standard search result passages.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG utilizes a static and limited corpus for its primary retriever.\",\n    \"CRAG integrates large-scale web searches from the Internet.\",\n    \"CRAG uses web searches as a strategic extension when initial retrieval is judged as 'Incorrect' or 'Ambiguous'.\",\n    \"CRAG describes web searches as seeking 'complementary external knowledge'.\",\n    \"CRAG uses web searches to overcome the limitations of static corpora.\",\n    \"RAG relies on a document index.\",\n    \"RAG describes its document index as a 'large external memory'.\",\n    \"RAG's document index is comprised of raw text documents.\",\n    \"RAG emphasizes that its memory is 'human-readable'.\",\n    \"RAG emphasizes that its memory is 'human-writable'.\",\n    \"RAG allows for dynamic updates by editing the document index without retraining.\",\n    \"Lost in the Middle uses search results as input context.\",\n    \"Lost in the Middle references NaturalQuestions annotations as part of its input context.\",\n    \"Lost in the Middle references distractor passages as part of its input context.\",\n    \"Lost in the Middle uses these inputs for a multi-document question answering task.\",\n    \"CRAG distinguishes itself by adding web search to standard corpus-based retrieval.\",\n    \"RAG focuses on a static, editable document index of raw text.\",\n    \"Lost in the Middle evaluates performance using standard search result passages.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 315,
+    "prompt_eval_count": 321,
+    "total_duration": 4372941446
+  }
+}

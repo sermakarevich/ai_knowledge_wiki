@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address multi-hop/multi-document reasoning, long-context handling, global summarization, or recursive retrieval:\n\n## Multi-Hop Reasoning Datasets & Benchmarks\n\n- **HotpotQA** (Yang et al., 2018): \"A dataset for diverse, explainable multi-hop question answering.\" [rag_survey \u00a7REFERENCES, ref 118] [graphrag \u00a7References]\n- **2WikiMultiHopQA** (Ho et al., 2020): \"Constructing a multi-hop qa dataset for comprehensive evaluation of reasoning steps.\" [rag_survey \u00a7REFERENCES, ref 119]\n- **MuSiQue** (Trivedi et al., 2022): \"Multihop questions via single-hop question composition.\" [rag_survey \u00a7REFERENCES, ref 120]\n\n## Long-Context & Multi-Document Reasoning\n\n- **Eli5** (Fan et al., 2019): \"Long form question answering.\" [rag_survey \u00a7REFERENCES, ref 121]\n- **NarrativeQA** (Ko\u010disk\u00fd et al., 2018): \"The narrativeqa reading comprehension challenge.\" [rag_survey \u00a7REFERENCES, ref 122]\n- **Gist Memory Agent** (Lee et al., 2024): \"A human-inspired reading agent with gist memory of very long contexts.\" [rag_survey \u00a7REFERENCES, ref 123]\n- **ASQA** (Stelmakh et al., 2022): \"Factoid questions meet long-form answers.\" [rag_survey \u00a7REFERENCES, ref 124]\n- **QMSum** (Zhong et al., 2021): \"A new benchmark for query-based multi-domain meeting summarization.\" [rag_survey \u00a7REFERENCES, ref 125]\n- **Knowledge Graph Prompting for Multi-Document QA** (Wang et al., 2023b). [graphrag \u00a7References]\n\n## Recursive Retrieval & Adaptive Retrieval\n\nThe RAG survey's **\u00a7B. Recursive Retrieval** section describes recursive retrieval as involving \"a structured index to process and retrieve data in a hierarchical manner,\" with a secondary retrieval refining the search. It contrasts this with multi-hop retrieval for \"graph-structured data sources\" [rag_survey \u00a7B. Recursive Retrieval]. Related works cited include:\n\n- **ToC** [57]: creates a \"clarification tree that systematically optimizes the ambiguous parts in the Query.\" [rag_survey \u00a7B. Recursive Retrieval]\n- **Flare** [24]: \"automates timing retrieval by monitoring the confidence of the generation process.\" [rag_survey \u00a7B. Recursive Retrieval]\n- **Self-RAG** [25]: introduces \"reflection tokens\" for model introspection. [rag_survey \u00a7B. Recursive Retrieval]\n- **WebGPT** [110]: integrates reinforcement learning for autonomous search-engine use. [rag_survey \u00a7B. Recursive Retrieval]\n- **Graph-Toolformer** [107]\u2013[109]: divides retrieval into steps where LLMs \"proactively use retrievers, apply Self-Ask techniques, and employ few-shot prompts.\" [rag_survey \u00a7B. Recursive Retrieval]\n\n## Global Summarization\n\n- **GraphRAG** (the graphrag paper itself): addresses \"global sensemaking\" and \"query-focused summarization\" over community summaries, producing a \"global answer\" via \"a final round of query-focused summarization over all community summaries reporting relevance to that query.\" [graphrag \u00a72.4 RAG evaluation criteria]\n\nThese papers collectively span the spectrum from benchmarking multi-hop reasoning (HotpotQA, MuSiQue), handling long/multi-document contexts (Eli5, NarrativeQA, Gist Memory), structuring recursive retrieval pipelines (Flare, Self-RAG, WebGPT), and performing global summarization (GraphRAG, QMSum).",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"HotpotQA is a dataset for diverse, explainable multi-hop question answering.\",\n    \"HotpotQA was published by Yang et al. in 2018.\",\n    \"2WikiMultiHopQA is a multi-hop QA dataset for comprehensive evaluation of reasoning steps.\",\n    \"2WikiMultiHopQA was published by Ho et al. in 2020.\",\n    \"MuSiQue involves multihop questions via single-hop question composition.\",\n    \"MuSiQue was published by Trivedi et al. in 2022.\",\n    \"Eli5 is a dataset for long form question answering.\",\n    \"Eli5 was published by Fan et al. in 2019.\",\n    \"NarrativeQA is a reading comprehension challenge.\",\n    \"NarrativeQA was published by Ko\u010disk\u00fd et al. in 2018.\",\n    \"Gist Memory Agent is a human-inspired reading agent with gist memory of very long contexts.\",\n    \"Gist Memory Agent was published by Lee et al. in 2024.\",\n    \"ASQA involves factoid questions meeting long-form answers.\",\n    \"ASQA was published by Stelmakh et al. in 2022.\",\n    \"QMSum is a benchmark for query-based multi-domain meeting summarization.\",\n    \"QMSum was published by Zhong et al. in 2021.\",\n    \"Wang et al. published a paper on Knowledge Graph Prompting for Multi-Document QA in 2023.\",\n    \"The RAG survey describes recursive retrieval as involving a structured index to process and retrieve data in a hierarchical manner.\",\n    \"The RAG survey states that recursive retrieval involves a secondary retrieval refining the search.\",\n    \"The RAG survey contrasts recursive retrieval with multi-hop retrieval for graph-structured data sources.\",\n    \"ToC creates a clarification tree that systematically optimizes the ambiguous parts in the Query.\",\n    \"Flare automates timing retrieval by monitoring the confidence of the generation process.\",\n    \"Self-RAG introduces reflection tokens for model introspection.\",\n    \"WebGPT integrates reinforcement learning for autonomous search-engine use.\",\n    \"Graph-Toolformer divides retrieval into steps where LLMs proactively use retrievers, apply Self-Ask techniques, and employ few-shot prompts.\",\n    \"GraphRAG addresses global sensemaking and query-focused summarization over community summaries.\",\n    \"GraphRAG produces a global answer via a final round of query-focused summarization over all community summaries reporting relevance to that query.\",\n    \"HotpotQA and MuSiQue are used for benchmarking multi-hop reasoning.\",\n    \"Eli5, NarrativeQA, and Gist Memory are used for handling long or multi-document contexts.\",\n    \"Flare, Self-RAG, and WebGPT are used for structuring recursive retrieval pipelines.\",\n    \"GraphRAG and QMSum are used for performing global summarization.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 645,
+    "prompt_eval_count": 884,
+    "total_duration": 5275519475
+  }
+}

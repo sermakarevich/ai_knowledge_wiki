@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ in the following ways:\n\n**Passage A (SELF-RAG)** focuses on **controlling generation behavior and analyzing trade-offs** during inference rather than defining a standalone automated scoring metric for quality.\n*   It uses **critique tokens** (specifically `<ISSUP>`) to assess how supported the output is by the text passage [self_rag \u00a75.2 ANALYSIS].\n*   It allows practitioners to adjust the **weighting of these critique types** to control the balance between **citation precision** and **fluency (MAUVE scores)** [self_rag \u00a75.2 ANALYSIS].\n*   It also adjusts the **frequency of retrieval** using token probabilities of reward tokens to manage the efficiency-accuracy trade-off [self_rag \u00a75.2 ANALYSIS].\n*   The evaluation involves analyzing the effects of these parameter weights on specific benchmarks like ASQA, PopQA, and PubHealth [self_rag \u00a75.2 ANALYSIS].\n\n**Passage B (Ragas)** focuses on **automated, LLM-based scoring of specific quality dimensions** to align with human judgment.\n*   It defines specific metrics for **Faithfulness**, **Answer Relevance**, and **Context Relevance** [ragas \u00a73 Evaluation Strategies].\n*   It employs a **decomposition and verification strategy** for Faithfulness: an LLM extracts statements from the answer, and then verifies if each statement can be inferred from the context [ragas \u00a73 Evaluation Strategies].\n*   It compares these automated metrics against baselines like **GPT Score** (assigning a 0-10 score) and **GPT Ranking** (selecting a preferred answer) to demonstrate alignment with human annotators [ragas \u00a75 Experiments].\n*   The goal is to",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes the SELF-RAG approach.\",\n    \"Passage B describes the Ragas approach.\",\n    \"SELF-RAG focuses on controlling generation behavior during inference.\",\n    \"SELF-RAG focuses on analyzing trade-offs during inference.\",\n    \"SELF-RAG does not define a standalone automated scoring metric for quality.\",\n    \"SELF-RAG uses critique tokens to assess output support.\",\n    \"The critique token <ISSUP> is used in SELF-RAG.\",\n    \"SELF-RAG allows practitioners to adjust the weighting of critique types.\",\n    \"Adjusting critique weights controls the balance between citation precision and fluency.\",\n    \"MAUVE scores are used to measure fluency in the SELF-RAG context.\",\n    \"SELF-RAG adjusts the frequency of retrieval using token probabilities of reward tokens.\",\n    \"Adjusting retrieval frequency manages the efficiency-accuracy trade-off.\",\n    \"SELF-RAG evaluation involves analyzing the effects of parameter weights on benchmarks.\",\n    \"ASQA is a benchmark used in SELF-RAG evaluation.\",\n    \"PopQA is a benchmark used in SELF-RAG evaluation.\",\n    \"PubHealth is a benchmark used in SELF-RAG evaluation.\",\n    \"Ragas focuses on automated, LLM-based scoring of quality dimensions.\",\n    \"Ragas aims to align automated scoring with human judgment.\",\n    \"Ragas defines a metric for Faithfulness.\",\n    \"Ragas defines a metric for Answer Relevance.\",\n    \"Ragas defines a metric for Context Relevance.\",\n    \"Ragas employs a decomposition and verification strategy for Faithfulness.\",\n    \"In the Faithfulness strategy, an LLM extracts statements from the answer.\",\n    \"In the Faithfulness strategy, the LLM verifies if each statement can be inferred from the context.\",\n    \"Ragas compares its metrics against the GPT Score baseline.\",\n    \"GPT Score assigns a 0-10 score.\",\n    \"Ragas compares its metrics against the GPT Ranking baseline.\",\n    \"GPT Ranking involves selecting a preferred answer.\",\n    \"Ragas demonstrates alignment with human annotators through comparisons with baselines.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 461,
+    "prompt_eval_count": 422,
+    "total_duration": 3962652833
+  }
+}

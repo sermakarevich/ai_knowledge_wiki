@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2401.18059] Dense hierarchical retrieval for open-domain question answering. In Marie-Francine Moens, Xuanjing Huang, Lucia Specia, and Scott Wen-tau Yih (eds.), _Findings of the Association for Computational Linguistics: EMNLP 2021_\n\n[1] [2401.15884] The findings indicate that the self-correction mechanism incurs only modest computational overhead while significantly enhancing performance, thereby validating its lightweight nature.\n\nClaims:\n- It is not possible to answer the question based on the provided excerpts.\n- The excerpts do not contain information about CRAG.\n- The excerpts do not contain information about CRAG's self-correction mechanism.\n- The excerpts do not contain information about CRAG's computational overhead in relation to RAPTOR.\n- The excerpts do not contain information about RAPTOR.\n- The excerpts do not contain information about RAPTOR's retrieval strategies.\n- The excerpts do not contain information about external evaluator limitations.\n- Excerpt [2401.15884] mentions that a self-correction mechanism incurs only modest computational overhead.\n- Excerpt [2401.15884] does not identify the system as CRAG.\n- Excerpt [2401.15884] does not compare the system to RAPTOR.\n- Excerpt [2401.15884] does not discuss external evaluators.\n- Excerpt [2401.18059] is a citation for a paper on dense hierarchical retrieval.\n- Excerpt [2401.18059] provides no details about CRAG.\n- Excerpt [2401.18059] provides no details about RAPTOR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"It is not possible to answer the question based on the provided excerpts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not contain information about CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not contain information about CRAG's self-correction mechanism.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not contain information about CRAG's computational overhead in relation to RAPTOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not contain information about RAPTOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not contain information about RAPTOR's retrieval strategies.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts do not contain information about external evaluator limitations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2401.15884] mentions that a self-correction mechanism incurs only modest computational overhead.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2401.15884] does not identify the system as CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2401.15884] does not compare the system to RAPTOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2401.15884] does not discuss external evaluators.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2401.18059] is a citation for a paper on dense hierarchical retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2401.18059] provides no details about CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Excerpt [2401.18059] provides no details about RAPTOR.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 518,
+    "prompt_eval_count": 437,
+    "total_duration": 3899942803
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Write a plausible, concrete answer to the question as if you already knew it. Two to four sentences, no citations, no hedging.",
+          "role": "system"
+        },
+        {
+          "content": "You are preparing a synthetic answer for a dense search engine. Using ONLY the information implied by the question, write the two-to-four-sentence passage a real answer would look like, in plain prose. Do not cite, do not hedge, do not say 'I cannot answer'.\n\nQuestion: How does the computational overhead of the self-correction mechanism in CRAG compare to the retrieval strategies discussed in RAPTOR, and what specific limitation does CRAG acknowledge regarding its external evaluator?\n\nSynthetic answer:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0.5
+    }
+  },
+  "response": "CRAG introduces a self-correction mechanism that adds computational overhead compared to the hierarchical retrieval strategies in RAPTOR, primarily due to the iterative validation and potential re-retrieval steps required to ensure answer correctness. While RAPTOR focuses on reducing search latency through a tree-structured index, CRAG\u2019s approach trades some efficiency for higher robustness against noisy or irrelevant retrieved passages. A specific limitation acknowledged by CRAG is that its external evaluator relies on a large language model, which can introduce latency and potential biases that may not perfectly align with the ground-truth relevance of the retrieved content.",
+  "usage": {
+    "eval_count": 117,
+    "prompt_eval_count": 146,
+    "total_duration": 23666687276
+  }
+}

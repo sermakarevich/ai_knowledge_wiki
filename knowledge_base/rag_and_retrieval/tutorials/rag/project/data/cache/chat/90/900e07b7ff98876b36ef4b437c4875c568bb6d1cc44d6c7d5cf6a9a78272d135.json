@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n4 Run-time Efficiency** \n\nThe main reason that we require a retrieval component for open-domain QA is to reduce the number of candidate passages that the reader needs to consider, which is crucial for answering user\u2019s questions in real-time. We profiled the passage retrieval speed on a server with Intel Xeon CPU E5-2698 v4 @ 2.20GHz and 512GB memory. With the help of FAISS in-memory index for real-valued vectors<sup>10</sup> , DPR can be made incredibly efficient, processing 995.0 questions per second, returning top 100 passages per question. In contrast, BM25/Lucene (implemented in Java, using file index) processes 23.7 questions per second per CPU thread. \n\nOn the other hand,\n\n[excerpt 2]\n, BM25/Lucene (implemented in Java, using file index) processes 23.7 questions per second per CPU thread. \n\nOn the other hand, the time required for building an index for dense vectors is much longer. Computing dense embeddings on 21-million passages is resource intensive, but can be easily parallelized, taking roughly 8.8 hours on 8 GPUs. However, building the FAISS index on 21-million vectors on a single server takes 8.5 hours. In comparison, building an inverted index using Lucene is much cheaper and takes only about 30 minutes in total. \n\n## **6 Experiments: Question Answering** \n\nIn this section, we experiment with how different passage retrievers affect the final QA accuracy. \n\n### **6.1 End",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "To ensure real-time response in open-domain QA, passage retrieval reduces the candidate set for the reader; profiling on an Intel Xeon E5-2698 v4 server with 512GB memory shows that DPR using a FAISS in-memory index processes 995.0 questions per second (returning top 100 passages), significantly outperforming BM25/Lucene, which handles 23.7 questions per second per CPU thread. However, index construction costs differ: computing dense embeddings for 21-million passages takes roughly 8.8 hours on 8 GPUs, and building the FAISS index takes 8.5 hours on a single server, whereas building the Lucene inverted index is much cheaper at approximately 30 minutes.",
+  "usage": {
+    "eval_count": 160,
+    "prompt_eval_count": 394,
+    "total_duration": 21607495871
+  }
+}

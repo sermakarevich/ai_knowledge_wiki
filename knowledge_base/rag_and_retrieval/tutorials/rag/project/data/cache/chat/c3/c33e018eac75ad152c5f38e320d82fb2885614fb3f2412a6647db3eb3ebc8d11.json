@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **GraphRAG**: This paper proposes generating a graph index from source data and applying graph-based community detection to create a thematic partitioning of the data, focusing on the inherent modularity of graphs to partition them into nested modular communities [graphrag \u00a72.1, 2.2].\n*   **KGP (cited in rag_survey)**: This method proposes building an index between multiple documents using a Knowledge Graph (KG) consisting of nodes representing paragraphs or structures (like pages and tables) and edges indicating semantic/lexical similarity or structural relationships, addressing retrieval in multi-document environments [rag_survey \u00a7B. Indexing Optimization].\n*   **RAPTOR**: The title indicates a proposal for \"Recursive Abstractive Processing for Tree-Organized Retrieval,\" which implies a hierarchical tree structure as an alternative to flat retrieval [raptor \u00a7Title].\n\nThe **hyde** excerpt provided only lists references and does not contain the methodological proposal itself [hyde \u00a7References].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG proposes generating a graph index from source data.\",\n    \"GraphRAG applies graph-based community detection to create a thematic partitioning of the data.\",\n    \"GraphRAG focuses on the inherent modularity of graphs to partition them into nested modular communities.\",\n    \"KGP proposes building an index between multiple documents using a Knowledge Graph.\",\n    \"The KGP Knowledge Graph consists of nodes representing paragraphs or structures like pages and tables.\",\n    \"The KGP Knowledge Graph consists of edges indicating semantic or lexical similarity.\",\n    \"The KGP Knowledge Graph consists of edges indicating structural relationships.\",\n    \"KGP addresses retrieval in multi-document environments.\",\n    \"RAPTOR proposes Recursive Abstractive Processing for Tree-Organized Retrieval.\",\n    \"RAPTOR implies a hierarchical tree structure as an alternative to flat retrieval.\",\n    \"The provided hyde excerpt lists references.\",\n    \"The provided hyde excerpt does not contain the methodological proposal itself.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 216,
+    "prompt_eval_count": 263,
+    "total_duration": 2186529645
+  }
+}

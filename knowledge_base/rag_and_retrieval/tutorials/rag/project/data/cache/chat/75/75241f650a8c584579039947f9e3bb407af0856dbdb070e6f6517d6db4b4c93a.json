@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **GraphRAG:** Addresses query-focused summarization and graph-based approaches [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization**].\n*   **HotpotQA:** A dataset for diverse, explainable multi-hop question answering [graphrag \u00a7**References**].\n*   **Musique:** Addresses multihop questions via single-hop question composition [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **Eli5:** Focuses on long-form question answering [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **NarrativeQA:** A reading comprehension challenge involving long contexts [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **Gist Memory:** A human-inspired reading agent with gist memory of very long contexts [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **QMSum:** A benchmark for query-based multi-domain meeting summarization [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **RAPTOR:** Specifically designed for recursive abstractive processing and tree-organized retrieval, addressing scalability and computational efficiency for long contexts (12,500 to 78,000 tokens) [raptor \u00a7RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > REFERENCES].\n*   **Recursive Retrieval Techniques:** The survey discusses recursive retrieval involving structured indices and hierarchical processing (summarizing sections before retrieval",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG addresses query-focused summarization.\",\n    \"GraphRAG uses graph-based approaches.\",\n    \"HotpotQA is a dataset for multi-hop question answering.\",\n    \"HotpotQA supports explainable question answering.\",\n    \"Musique addresses multihop questions.\",\n    \"Musique uses single-hop question composition.\",\n    \"Eli5 focuses on long-form question answering.\",\n    \"NarrativeQA is a reading comprehension challenge.\",\n    \"NarrativeQA involves long contexts.\",\n    \"Gist Memory is a human-inspired reading agent.\",\n    \"Gist Memory uses gist memory of very long contexts.\",\n    \"QMSum is a benchmark for meeting summarization.\",\n    \"QMSum is query-based.\",\n    \"QMSum covers multiple domains.\",\n    \"RAPTOR is designed for recursive abstractive processing.\",\n    \"RAPTOR uses tree-organized retrieval.\",\n    \"RAPTOR addresses scalability for long contexts.\",\n    \"RAPTOR addresses computational efficiency for long contexts.\",\n    \"RAPTOR handles contexts ranging from 12,500 to 78,000 tokens.\",\n    \"The survey discusses recursive retrieval.\",\n    \"Recursive retrieval involves structured indices.\",\n    \"Recursive retrieval involves hierarchical processing.\",\n    \"Hierarchical processing in recursive retrieval includes summarizing sections before retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 298,
+    "prompt_eval_count": 423,
+    "total_duration": 2794594802
+  }
+}

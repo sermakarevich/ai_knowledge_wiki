@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **Abstract**]\n-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, and another which can use different passages per token. We fine-tune and evaluate our models on a wide range of knowledgeintensive NLP tasks and set the state of the art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures. For language generation tasks, we find\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **1 Introduction**]\n p\u03b8 Question Answering:Answer Generation<br>Barack Obama was (Non-Parametric) (Parametric)<br>born in Hawaii. (x) q(x) d(z) z4 supports  (y)<br>Fact Verification: Fact Query z3 Margin- Label GenerationFact Verification:<br>z2 alize<br>The DivineComedy  (x) q MIPS z1 p\u03b8 This 14th century workis divided into 3<br>Jeopardy Question sections: \"Inferno\",<br>Generation: \"Purgatorio\" &<br>Answer Query \"Paradiso\"          (y)<br>Question Generation<br><!-- End of picture text -->\n\nFigure 1: Overview of our approach. We combine a pre-trained retriever (\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **3 ColBERTv2** > **3.4 Indexing**]\n, but doing so requires storing them uncompressed. To reduce memory consumption, we apply _k_ -means clustering to the embeddings produced by invoking our BERT encoder over only a sample of all passages, proportional to the square root of the collection size, an approach we found to perform well in practice. \n\n**Passage Encoding.** Having selected the centroids, we encode every passage in the corpus. This entails invoking the BERT encoder and compressing the output embeddings as described in \u00a73.3, assigning each embedding to the nearest centroid and computing a quantized residual. Once a chunk of passages is encoded, the _compressed_ representations are saved to disk. \n\n**Index Inversion.** To support fast nearestneighbor search, we group the embedding IDs that correspond to each centroid together, and\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **3 ColBERTv2** > **3.5 Retrieval**]\n_ , retrieval starts with candidate generation. For every vector _Qi_ in the query, the nearest _n_ probe _\u2265_ 1 centroids are found. Using the inverted list, ColBERTv2 identifies the passage embeddings close to these centroids, decompresses them, and computes their cosine similarity with every query vector. The scores are then grouped by passage ID for each query vector, and scores corresponding to the same passage are maxreduced. This allows ColBERTv2 to conduct an approximate \u201cMaxSim\u201d operation per query vector. This computes a lower-bound on the true MaxSim (\u00a73.1) using the embeddings identified via the inverted list, which resembles the approximation explored for scoring by Macdonald and Tonellotto (2021) but is applied for candidate\n\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **3 ColBERTv2** > **3.5 Retrieval**]\n scores are selected for ranking, which loads the complete set of embeddings of each passage, and conducts the same scoring function using all embeddings per document following Equation 1. The result passages are then sorted by score and returned. \n\n## **4 LoTTE: Long-Tail, Cross-Domain Retrieval Evaluation** \n\nWe introduce **LoTTE** (pronounced latte), a new dataset for **Lo** ng- **T** ail **T** opic-stratified **E** valuation for IR. To complement the out-of-domain tests of BEIR (Thakur et al., 2021), as motivated in \u00a72.4, LoTTE focuses on _natural user queries_ that pertain to _long-tail topics_ , ones that might not be\n\nQuestion: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1069,
+    "total_duration": 954974958
+  }
+}

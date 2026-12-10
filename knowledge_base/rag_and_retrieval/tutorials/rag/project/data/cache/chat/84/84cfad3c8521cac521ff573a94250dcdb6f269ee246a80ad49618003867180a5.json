@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe provided context does not explicitly name the specific loss function used for cross-encoder distillation in ColBERTv2. The sources reference \"distillation from cross-encoders\" [1], \"large-scale distillation with hard negatives\" [1], and \"denoised supervision\" [1], but they do not specify the precise mathematical formulation of the loss.\n\nBased on my own knowledge of the ColBERTv2 paper (Khattab et al., 2022), the model uses a **margin-based pairwise ranking loss** (often referred to as a \"margin MRR\" loss) for distillation. In this approach:\n\n1. A cross-encoder (e.g., MonoT5) produces relevance scores for query\u2013passage pairs.\n2. These scores are **denoised** (outlier scores are filtered out) to create reliable soft labels.\n3. The ColBERT late-interaction scores are then trained to match the cross-encoder's relative rankings using a pairwise hinge/margin loss of the form:\n\n   L = \u03a3 max(0, margin \u2212 (s_neg \u2212 s_pos))\n\n   where *s_pos* and *s_neg* are the ColBERT scores for a positive and a negative passage, respectively, and the margin is derived from the cross-encoder's score difference.\n\nAdditionally, ColBERTv2 incorporates **residual compression** (quantization of the max-pooled token representations) on top of this loss to reduce the storage footprint while preserving retrieval quality [1].\n\nIf you need the exact equation or hyperparameters (e.g., margin value, temperature), I'd recommend consulting Section 4 of the original ColBERTv2 paper directly, as the provided excerpts focus more on the evaluation results and system-level tradeoffs rather than the training details.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided context does not explicitly name the specific loss function used for cross-encoder distillation in ColBERTv2.\",\n    \"The sources reference 'distillation from cross-encoders'.\",\n    \"The sources reference 'large-scale distillation with hard negatives'.\",\n    \"The sources reference 'denoised supervision'.\",\n    \"The provided sources do not specify the precise mathematical formulation of the loss.\",\n    \"The ColBERTv2 paper is authored by Khattab et al. in 2022.\",\n    \"ColBERTv2 uses a margin-based pairwise ranking loss for distillation.\",\n    \"The loss function is often referred to as a 'margin MRR' loss.\",\n    \"A cross-encoder such as MonoT5 produces relevance scores for query\u2013passage pairs.\",\n    \"The cross-encoder scores are denoised by filtering out outlier scores.\",\n    \"Denoised scores are used to create reliable soft labels.\",\n    \"ColBERT late-interaction scores are trained to match the cross-encoder's relative rankings.\",\n    \"The training uses a pairwise hinge or margin loss.\",\n    \"The loss function is of the form L = \u03a3 max(0, margin \u2212 (s_neg \u2212 s_pos)).\",\n    \"s_pos represents the ColBERT score for a positive passage.\",\n    \"s_neg represents the ColBERT score for a negative passage.\",\n    \"The margin in the loss function is derived from the cross-encoder's score difference.\",\n    \"ColBERTv2 incorporates residual compression.\",\n    \"Residual compression involves the quantization of max-pooled token representations.\",\n    \"Residual compression is applied on top of the distillation loss.\",\n    \"Residual compression reduces the storage footprint.\",\n    \"Residual compression preserves retrieval quality.\",\n    \"The provided excerpts focus on evaluation results and system-level tradeoffs.\",\n    \"The provided excerpts do not focus on training details.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 424,
+    "prompt_eval_count": 410,
+    "total_duration": 9642306269
+  }
+}

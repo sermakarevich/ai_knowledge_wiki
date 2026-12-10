@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **3 ColBERTv2** > **3.3 Representation**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **3 ColBERTv2** > **3.3 Representation**\n\nWe hypothesize that the ColBERT vectors cluster into regions that capture highly-specific token semantics. We test this hypothesis in Appendix A, where evidence suggests that vectors corresponding to each sense of a word cluster closely, with only minor variation due to context. We exploit this regularity with a _residual_ representation that dramatically reduces the space footprint of late interaction models, completely _off-the-shelf_ without architectural or training changes. Given a set of centroids _C_ , ColBERTv2 encodes each vector _v_ as the index of its closest centroid _Ct_ and a _quantized_ vector \u02dc _r_ that approximates the residual _r_ = _v \u2212 Ct_ . At search time, we use the centroid index _t_ and residual \u02dc _r_ recover an approximate \u02dc _v_ = _Ct_ + \u02dc _r_ . \n\nTo encode \u02dc _r_ , we quantize every dimension of _r_ into one or two bits. In principle, our _b_ -bit encoding of _n_ -dimensional vectors needs _\u2308_ log _|C|\u2309_ + _bn_ bits per vector. In practice, with _n_ = 128, we use four bytes to capture up to 2<sup>32</sup> centroids and 16 or 32 bytes (for _b_ = 1 or _b_ = 2) to encode the residual. This total of 20 or 36 bytes per vector contrasts with ColBERT\u2019s use of 256-byte vector encodings at 16-bit precision. While many alternatives can be explored for compression, we find that this simple encoding largely preserves model quality, while considerably lowering storage costs against typical 32- or 16-bit precision used by existing late interaction systems. \n\nThis centroid-based encoding can be considered a natural extension of product quantization to _multi-_ \n\n\n\n<!-- page 5 -->\n_vector_ representations. Product quantization (Gray, 1984; Jegou et al., 2010) compresses a single vector by splitting it into small sub-vectors and encoding each of them using an ID within a codebook. In our approach, each representation is already a matrix that is naturally divided into a number of small vectors (one per token). We encode each vector using its nearest centroid plus a residual. Refer to Appendix B for tests of the impact of compression on retrieval quality and a comparison with a baseline\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces ColBERTv2, a neural information retrieval model that improves upon late interaction methods by reducing their large space footprint while maintaining high quality. This section details the specific representation strategy used to achieve this efficiency, explaining how the model compresses token-level vectors using a residual encoding scheme with centroids and quantized residuals.",
+  "usage": {
+    "eval_count": 65,
+    "prompt_eval_count": 863,
+    "total_duration": 1983918937
+  }
+}

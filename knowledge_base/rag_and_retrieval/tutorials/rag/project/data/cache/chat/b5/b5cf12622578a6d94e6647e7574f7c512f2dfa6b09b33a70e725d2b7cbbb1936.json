@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: Based on the provided context, I can address the comparison, though I should note that the passages aren't explicitly labeled \"A\" and \"B\" in the sources I have. I'll interpret your question as comparing the **RAG approach to FEVER** (source id=\"3\") with the **context selection and retrieval strategies** discussed elsewhere (sources id=\"1\" and id=\"2\").\n\n## RAG's Approach to FEVER (Retrieving Its Own Evidence)\n\nIn the FEVER task, the RAG model is supplied only with the claim and retrieves its own evidence from Wikipedia. A critical distinction is that, unlike most other FEVER approaches, the RAG model **does not use supervision on retrieved evidence**\u2014meaning it is not trained with gold-standard evidence labels [3]. Despite this, RAG achieves accuracy within 2.7% of a RoBERTa model that *is* given the gold evidence sentence [3]. In terms of retrieval quality, the top retrieved document comes from a gold article in 71% of cases, and a gold article appears in the top 10 in 90% of cases [3].\n\n## Context Selection Strategies (Chunked Retrieval vs. Long Context)\n\nThe broader context selection discussion emphasizes that **chunked retrieval and on-demand input** significantly improve operational efficiency compared to loading large amounts of context at once, which would degrade inference speed [1]. Additionally, RAG-based generation allows users to locate and verify original references, and the entire retrieval-reasoning pipeline is observable, whereas long-context generation remains a \"black box\" [1]. From an evaluation standpoint, this is formalized through metrics like **faithfulness** (is the answer grounded in retrieved context), **answer relevance**, and **context relevance** (is the retrieved context sufficiently focused) [2].\n\n## Key Difference Regarding Retrieved Evidence\n\nThe core distinction lies in **how retrieved evidence is used and validated**:\n\n- In the FEVER-specific RAG setup, the model **autonomously retrieves evidence without any supervisory signal** guiding which documents are correct, and performance is judged by classification accuracy (true/false/unverifiable) [3].\n- In the broader context-selection framework, the emphasis is on **evaluating and ensuring the quality of the retrieved context itself**\u2014whether it is relevant, focused, and whether the generated answer is faithful to it [2]. This framework explicitly separates *context relevance* from *answer relevance*, treating the retrieval step as a distinct quality dimension [2].\n\nIn short, the FEVER RAG approach treats retrieval as an unsupervised internal mechanism whose quality is inferred indirectly through final classification accuracy [3], while the broader context-selection strategies treat the quality and relevance of retrieved evidence as a first-class, explicitly measured concern [2][1].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Passage A's RAG approach does not use supervision on retrieved evidence, but it fails to mention the specific context selection strategies (reranking and compression) discussed in Passage B as required by the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 66,
+    "prompt_eval_count": 747,
+    "total_duration": 1363417469
+  }
+}

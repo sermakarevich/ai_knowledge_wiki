@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **Podcast transcripts**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **5 Results** > **Podcast transcripts**\n Diversity win rates were 57% (p=.036) for Podcast intermediate-level summaries and 60% (p _<_ .001) for News low-level community summaries. Table 2 also illustrates the scalability advantages of GraphRAG compared to source text summarization: for low-level community summaries ( **C3** ), GraphRAG required 2633% fewer context tokens, while for root-level community summaries ( **C0** ), it required over 97% fewer tokens. For a modest drop in performance compared with other global methods, root-level GraphRAG offers a highly efficient method for the iterative question answering that characterizes sensemaking activity, while retaining advantages in comprehensiveness (72% win rate) and diversity (62% win rate) over vector RAG. \n\n10 \n\n\n\n<!-- page 11 -->\nTable 3: Average number of extracted claims, reported by condition and dataset type. Bolded values represent the highest score in each column. \n\n|**Condition**|**Average N**|**umber of Claims**|\n|---|---|---|\n||**News Articles**|**Podcast Transcripts**|\n|C0|**34.18**|32.21|\n|C1|32.50|32.20|\n|C2|31.62|**32.46**|\n|C3|33.14|32.28|\n|TS|32.89|31.39|\n|SS|25.23|26.50|\n\n\n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents the experimental results for the GraphRAG approach, specifically evaluating its performance on podcast transcripts and news articles. It compares the scalability and efficiency of GraphRAG against other summarization methods, highlighting its token usage advantages and win rates in comprehensiveness and diversity.",
+  "usage": {
+    "eval_count": 56,
+    "prompt_eval_count": 747,
+    "total_duration": 1482135834
+  }
+}

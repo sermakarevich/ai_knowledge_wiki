@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: The RAG approach to the FEVER fact verification task follows a specific pipeline: it first re-generates the claim, then classifies using the representation of the final hidden state, and finally marginalizes across documents to obtain the class probabilities. The classification maps claims to one of three labels: \"Supported,\" \"Refuted,\" or \"Not Enough Info.\" A critical distinguishing feature of this approach is that it does **not** use supervision on the retrieved evidence. The model is trained directly with claim-class pairs, mapping FEVER class labels to single output tokens. The rationale given is that in many real-world applications, retrieval supervision signals are not available, so a model that does not require such supervision is applicable to a wider range of tasks.\n\nRegarding the use of retrieved evidence specifically, RAG is supplied only with the claim and retrieves its own evidence autonomously. This is in contrast to supervised baselines such as the RoBERTa model of Thorne and Vlachos, which is trained to classify the claim as true or false given the gold evidence sentence. Despite this difference in evidence sourcing, RAG achieves an accuracy within 2.7% of that gold-evidence model. More broadly, for 3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision\u2014something RAG does not require. The quality of RAG's self-retrieved evidence is further validated by its overlap with FEVER's gold evidence annotations: the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\nIt is also worth noting that FEVER traditionally includes a second sub-task involving extracting sentences from Wikipedia as evidence supporting the classification prediction. However, because FEVER uses a different Wikipedia dump than the one used in the RAG framework, directly tackling this evidence-extraction sub-task is not straightforward.\n\nRegarding \"Passage B\" and its context selection strategies, I don't have information about that specific passage to draw a direct comparison. If you could provide the relevant text from Passage B, I would be happy to articulate the specific differences in how each approach handles retrieved evidence.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the key difference in Passage A (no supervision on retrieved evidence) but fails to address Passage B's strategies (reranking/compression) because it claims not to have the information, thus missing half of the required comparison.\"\n}",
+  "usage": {
+    "eval_count": 68,
+    "prompt_eval_count": 646,
+    "total_duration": 1351523530
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **5 Evaluation** > **5.1 In-Domain Retrieval Quality**]\n that are provided in the official MS MARCO Passage Ranking task as additional validation data.<sup>4</sup> On this test set, ColBERTv2 obtains 40.8% MRR@10, considerably outperforming the baselines, including RocketQAv2 which makes use of document titles in addition to the passage text unlike the other systems. \n\n> 4These are sampled from delta between qrels.dev.tsv and qrels.dev.small.tsv on https://microsoft. github.io/msmarco/Datasets. We refer to Khattab and Zaharia (2020) for details. All our query IDs will be made public to aid reproducibility. \n\n\n\n<!-- page 8 -->\n|Corpus|Mode|ls with|out Dis|tillation|Mode|\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information?** > **4.1 Effect of Model Architecture**]\n to degrade when relevant information is placed in the middle. Flan-T5-XXL shows a similar trend, where longer input contexts result in a greater performance degradation when placing relevant information in the middle of the input context. We hypothesize that encoder-decoder models may make better use of their context windows because their bidirectional encoder allows processing each document in the context of future documents, potentially improving relative importance estimation between documents. \n\n### **4.2 Effect of Query-Aware Contextualization** \n\nOur multi-document QA and key-value retrieval experiments place the query (i.e., question to answer or key to retrieve) after the data to process (i.e., the documents or the key-value pairs). As a result, decoder-only models cannot attend to query tokens when contextualizing documents or key\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information?** > **4.2 Effect of Query-Aware Contextualization**]\n to process (i.e., the documents or the key-value pairs). As a result, decoder-only models cannot attend to query tokens when contextualizing documents or keyvalue pairs, since the query only appears at the end \n\n\n\n<!-- page 8 -->\n\n\n<!-- Start of picture text -->\n10 Total Retrieved Documents (~2K tokens) 20 Total Retrieved Documents (~4K tokens) 30 Total Retrieved Documents (~6K tokens)<br>70 70 70<br>65 65 65<br>60 60 60<br>55 55 55<br>50 50 50<br>1st 5th 10th 1st 5th 10th 15th 20th 1st 5th 10th 15th 20th \n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information?** > **4.2 Effect of Query-Aware Contextualization**]\n2K tokens) 20 Total Retrieved Documents (~4K tokens) 30 Total Retrieved Documents (~6K tokens)<br>70 70 70<br>65 65 65<br>60 60 60<br>55 55 55<br>50 50 50<br>1st 5th 10th 1st 5th 10th 15th 20th 1st 5th 10th 15th 20th 25th 30th<br>Position of Document with the Answer Position of Document with the Answer Position of Document with the Answer<br>mpt-30b-instruct longchat-13b-16k flan-t5-xxl flan-ul2<br>Accuracy Accuracy Accuracy<br><!-- End\n\n[lost_in_the_middle \u00a7**Lost in the Middle: How Language Models Use Long Contexts** > **4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information?** > **4.2 Effect of Query-Aware Contextualization**]\ncenter and right subplots), we observe a U-shaped performance curve\u2014performance is higher when relevant information occurs at the beginning or end of the input context, as opposed to the middle of the input context. \n\n\n\n<!-- Start of picture text -->\n20 Total Retrieved Documents<br>(~4K tokens, query-aware contextualization)<br>80<br>70<br>60<br>50<br>1st 5th 10th 15th 20th<br>Position of Document with the Answer<br>claude-1.3 gpt-3.5-turbo-16k-0613<br>claude-1.3-100k mpt-30b-instruct<br>gpt-3.5-turbo-0613 longchat-13b\n\nQuestion: What specific loss function does ColBERTv2 use to distill cross-encoder scores into the ColBERT architecture?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1219,
+    "total_duration": 981529435
+  }
+}

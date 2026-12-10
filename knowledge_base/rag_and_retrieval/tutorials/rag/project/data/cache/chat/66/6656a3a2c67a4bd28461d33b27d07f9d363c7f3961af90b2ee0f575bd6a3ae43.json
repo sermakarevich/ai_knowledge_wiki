@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the paper that proposes a specific method to improve the retrieval step itself (specifically by correcting retrieved documents) is **CRAG** (Corrective Retrieval Augmented Generation).\n\n*   **CRAG** proposes a \"Retrieval Evaluator\" that assesses the relevance of retrieved documents and triggers actions (Correct, Incorrect, Ambiguous) to refine the knowledge before generation. It explicitly states: \"Our objective is to correct the retrieved documents if they are irrelevant... In our proposed framework, the retrieval quality is evaluated at a relatively low cost without the need to have access to large and expensive LLMs\" [crag \u00a74.1 Overview of Model Inference].\n\nWhile **GraphRAG** also modifies the retrieval process by constructing a knowledge graph and community summaries instead of using standard vector search, its primary contribution is framed as a \"graph-based RAG approach that enables sensemaking\" and a new method for \"query-focused summarization\" rather than a general improvement to the retrieval mechanism itself [graphrag \u00a71 Introduction]. **Ragas** and the **RAG Survey** focus on evaluation frameworks and surveying existing methods, respectively [ragas \u00a71 Introduction; rag_survey \u00a7VI. TASK AND EVALUATION]. **Self-RAG** (mentioned in the survey and CRAG excerpts) uses special tokens to decide *when* to retrieve, but the excerpts provided do not detail its specific method for improving the retrieval step itself as clearly as CRAG's corrective mechanism [rag_survey \u00a7C. Adaptive Retrieval; crag \u00a74.2 Retrieval Evaluator].\n\nTherefore, **CRAG** is the paper that most explicitly proposes a method to improve the retrieval step itself through corrective actions.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG proposes a specific method to improve the retrieval step by correcting retrieved documents.\",\n    \"CRAG proposes a component called a 'Retrieval Evaluator'.\",\n    \"The Retrieval Evaluator assesses the relevance of retrieved documents.\",\n    \"The Retrieval Evaluator triggers actions labeled Correct, Incorrect, or Ambiguous.\",\n    \"CRAG's objective is to correct retrieved documents if they are irrelevant.\",\n    \"CRAG evaluates retrieval quality at a relatively low cost.\",\n    \"CRAG's retrieval quality evaluation does not require access to large and expensive LLMs.\",\n    \"GraphRAG modifies the retrieval process by constructing a knowledge graph.\",\n    \"GraphRAG uses community summaries instead of standard vector search.\",\n    \"GraphRAG's primary contribution is framed as a graph-based RAG approach enabling sensemaking.\",\n    \"GraphRAG proposes a new method for query-focused summarization.\",\n    \"Ragas focuses on evaluation frameworks.\",\n    \"The RAG Survey focuses on surveying existing methods.\",\n    \"Self-RAG uses special tokens to decide when to retrieve.\",\n    \"The provided excerpts do not detail Self-RAG's specific method for improving the retrieval step as clearly as CRAG's.\",\n    \"CRAG is the paper that most explicitly proposes a method to improve the retrieval step through corrective actions.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 295,
+    "prompt_eval_count": 391,
+    "total_duration": 4869702242
+  }
+}

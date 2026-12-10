@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, there is no content explicitly labeled as \"Passage A\" or \"Passage B.\" However, the excerpts from **[rag]** describe the RAG approach to the FEVER task, and excerpts from **[crag]** and **[self_rag]** discuss context selection and evidence usage strategies.\n\nThe **RAG approach** described in the excerpts for the FEVER task differs from typical context selection strategies in the following ways:\n\n1.  **No Retrieval Supervision:** Unlike most other approaches to FEVER, RAG does not use supervision on retrieved evidence. The text states, \"Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence,\" noting that this allows applicability to a wider range of tasks where such signals are unavailable **[rag]**.\n2.  **Direct Training on Claim-Class Pairs:** RAG maps FEVER class labels (supports, refutes, not enough info) to single output tokens and directly trains with claim-class pairs, rather than relying on intermediate evidence extraction supervision **[rag]**.\n3.  **Marginalization over Documents:** RAG handles the retrieved documents by treating them as latent variables. In the RAG-Sequence model, it uses the same retrieved document to generate the complete sequence, while RAG-Token can predict each target token based on a different document, marginalizing over the top-K retrieved documents to obtain class probabilities **[rag]**.\n\nIn contrast, the excerpts regarding **context selection strategies** (such as those in **CRAG** and **Self-RAG**) focus on actively evaluating and filtering retrieved evidence:\n\n*   **CRAG** employs a \"lightweight retrieval evaluator\" to assess the overall quality and relevance of retrieved documents. It triggers corrective actions (Correct, Incorrect, Ambiguous) based on confidence scores, potentially discarding inaccurate results or refining them into \"knowledge strips\" before generation **[crag]**.\n*   **Self-RAG** uses specific reflection tokens to judge the relevance of evidence. It determines if evidence is \"[Relevant]\" or \"[Irrelevant]\" and checks if the output is \"[Fully supported],\" \"[Partially supported],\" or \"[No support / Contradictory]\" by the evidence. It can even decide whether to \"[Continue to Use Evidence]\" or if \"[No Retrieval]\" is necessary **[self_rag]**.\n\nWhile the RAG paper notes that RAG's top retrieved document matches gold evidence in 71% of cases, its core distinction is the lack of explicit supervision on the retrieval component and the direct marginalization over documents for classification, whereas strategies like CRAG and Self-RAG explicitly evaluate and correct or filter the context quality before or during generation **[rag]**, **[crag]**, **[self_rag]**.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided excerpts do not contain content explicitly labeled as 'Passage A' or 'Passage B'.\",\n    \"Excerpts from [rag] describe the RAG approach to the FEVER task.\",\n    \"Excerpts from [crag] and [self_rag] discuss context selection and evidence usage strategies.\",\n    \"The RAG approach to the FEVER task does not use supervision on retrieved evidence.\",\n    \"Most other approaches to FEVER use supervision on retrieved evidence.\",\n    \"The lack of supervision on retrieved evidence in RAG allows applicability to tasks where such signals are unavailable.\",\n    \"RAG maps FEVER class labels to single output tokens.\",\n    \"RAG directly trains with claim-class pairs.\",\n    \"RAG does not rely on intermediate evidence extraction supervision.\",\n    \"RAG treats retrieved documents as latent variables.\",\n    \"In the RAG-Sequence model, the same retrieved document is used to generate the complete sequence.\",\n    \"In the RAG-Token model, each target token can be predicted based on a different document.\",\n    \"RAG-Token marginalizes over the top-K retrieved documents to obtain class probabilities.\",\n    \"CRAG employs a lightweight retrieval evaluator.\",\n    \"CRAG assesses the overall quality and relevance of retrieved documents.\",\n    \"CRAG triggers corrective actions based on confidence scores.\",\n    \"CRAG corrective actions include Correct, Incorrect, and Ambiguous.\",\n    \"CRAG may discard inaccurate results.\",\n    \"CRAG may refine results into knowledge strips before generation.\",\n    \"Self-RAG uses specific reflection tokens to judge the relevance of evidence.\",\n    \"Self-RAG determines if evidence is Relevant or Irrelevant.\",\n    \"Self-RAG checks if the output is Fully supported, Partially supported, or No support / Contradictory by the evidence.\",\n    \"Self-RAG can decide whether to Continue to Use Evidence.\",\n    \"Self-RAG can decide if No Retrieval is necessary.\",\n    \"RAG's top retrieved document matches gold evidence in 71% of cases.\",\n    \"A core distinction of RAG is the lack of explicit supervision on the retrieval component.\",\n    \"A core distinction of RAG is the direct marginalization over documents for classification.\",\n    \"CRAG explicitly evaluates context quality before or during generation.\",\n    \"Self-RAG explicitly evaluates and filters context quality before or during generation.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 521,
+    "prompt_eval_count": 606,
+    "total_duration": 10371359771
+  }
+}

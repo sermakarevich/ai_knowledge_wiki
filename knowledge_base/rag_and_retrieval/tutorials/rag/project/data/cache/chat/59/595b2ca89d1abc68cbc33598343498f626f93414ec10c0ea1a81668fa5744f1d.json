@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Role of BEIR:** BEIR is used as a primary **out-of-domain** benchmark to evaluate zero-shot generalization capabilities. The paper states that ColBERTv2 is evaluated on \"13 diverse retrieval and semantic-similarity tasks from BEIR\" to test its ability to generalize to domain-specific corpora and long-tail topics [colbertv2 \u00a71 Introduction].\n*   **Metrics and Comparisons:** The evaluation reports **nDCG@10** results. It compares ColBERTv2 against a wide range of models, including those with and without distillation (e.g., DPR, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2). The analysis distinguishes between \"search\" tasks (natural queries) and \"semantic relatedness\" tasks (e.g., citation-relatedness) [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n*   **Findings:** ColBERTv2 is reported to be among the strongest models, often outperforming single-vector systems and tying or beating SPLADEv2, with specific advantages on datasets featuring natural search queries like NQ and TREC-COVID [colbertv2 \u00a75.2 Out-of-Domain Retrieval Quality].\n\n**RAPTOR**\n*   **Role of BEIR:** The provided excerpts **do not mention** the BEIR benchmark in the context of RAPTOR\u2019s evaluation. Instead, RAPTOR\u2019s evaluation focuses on other datasets such as **NarrativeQA**, **QuALITY**, and **QASPER** [raptor \u00a74 EXPERIMENTS].\n*   **Metrics and Comparisons:** The excerpts detail performance on Narrative",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\",\n    \"ColBERTv2 uses BEIR as a primary out-of-domain benchmark.\",\n    \"ColBERTv2 uses BEIR to evaluate zero-shot generalization capabilities.\",\n    \"ColBERTv2 is evaluated on 13 diverse retrieval and semantic-similarity tasks from BEIR.\",\n    \"The ColBERTv2 paper states that BEIR is used to test the ability to generalize to domain-specific corpora.\",\n    \"The ColBERTv2 paper states that BEIR is used to test the ability to generalize to long-tail topics.\",\n    \"The ColBERTv2 evaluation reports nDCG@10 results.\",\n    \"ColBERTv2 is compared against models with and without distillation.\",\n    \"DPR is one of the models compared against ColBERTv2.\",\n    \"ANCE is one of the models compared against ColBERTv2.\",\n    \"MoDIR is one of the models compared against ColBERTv2.\",\n    \"TAS-B is one of the models compared against ColBERTv2.\",\n    \"SPLADEv2 is one of the models compared against ColBERTv2.\",\n    \"RocketQAv2 is one of the models compared against ColBERTv2.\",\n    \"The ColBERTv2 analysis distinguishes between 'search' tasks and 'semantic relatedness' tasks.\",\n    \"'Search' tasks in ColBERTv2 evaluation involve natural queries.\",\n    \"'Semantic relatedness' tasks in ColBERTv2 evaluation involve citation-relatedness.\",\n    \"ColBERTv2 is reported to be among the strongest models in the BEIR evaluation.\",\n    \"ColBERTv2 often outperforms single-vector systems in the BEIR evaluation.\",\n    \"ColBERTv2 ties or beats SPLADEv2 in the BEIR evaluation.\",\n    \"ColBERTv2 has specific advantages on datasets featuring natural search queries.\",\n    \"NQ is a dataset featuring natural search queries where ColBERTv2 has advantages.\",\n    \"TREC-COVID is a dataset featuring natural search queries where ColBERTv2 has advantages.\",\n    \"The provided excerpts do not mention the BEIR benchmark in the context of RAPTOR\u2019s evaluation.\",\n    \"RAPTOR\u2019s evaluation focuses on the NarrativeQA dataset.\",\n    \"RAPTOR\u2019s evaluation focuses on the QuALITY dataset.\",\n    \"RAPTOR\u2019s evaluation focuses on the QASPER dataset.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 540,
+    "prompt_eval_count": 422,
+    "total_duration": 41312999705
+  }
+}

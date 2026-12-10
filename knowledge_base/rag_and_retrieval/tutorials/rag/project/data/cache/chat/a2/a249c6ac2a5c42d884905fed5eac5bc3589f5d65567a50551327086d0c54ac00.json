@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (SELF-RAG)** focuses on **task-specific performance metrics** and **inference-time control parameters**.\n*   It evaluates performance using standard metrics such as **accuracy** (for PopQA, PubHealth, and ASQA) and **citation precision** [self_rag \u00a74 EXPERIMENTS > 5.2 ANALYSIS].\n*   It also analyzes the impact of inference-time customization, specifically how adjusting the weight of critique tokens (like **IS SUP**) affects **citation precision** and **MAUVE scores** (a measure of fluency/diversity) [self_rag \u00a74 EXPERIMENTS > 5.2 ANALYSIS].\n*   The evaluation emphasizes the trade-off between **efficiency and accuracy**, measuring how adaptive retrieval thresholds affect overall accuracy and retrieval frequency [self_rag \u00a74 EXPERIMENTS > 5.2 ANALYSIS].\n\n**Passage B (RAG Survey)** provides a **comprehensive taxonomy of evaluation aspects** and lists **standardized metrics** applicable to those aspects.\n*   It categorizes evaluation into specific aspects such as **Context Relevance**, **Faithfulness**, **Answer Relevance**, **Noise Robustness**, **Negative Rejection**, **Information Integration**, and **Counterfactual Robustness** [rag_survey \u00a7C. Evaluation Aspects].\n*   It maps traditional metrics (e.g., **Accuracy**, **Recall**, **Precision**, **BLEU**, **ROUGE**, **NDCG**, **MRR**) to these specific aspects in a summary table [rag_survey \u00a7C. Evaluation Aspects].\n*   It notes that these are traditional measures and mentions the existence of **custom metrics** and **automated tools** (like RAGAS, ARES, Tru",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A (SELF-RAG) focuses on task-specific performance metrics.\",\n    \"Passage A (SELF-RAG) focuses on inference-time control parameters.\",\n    \"Passage A evaluates performance using accuracy for PopQA.\",\n    \"Passage A evaluates performance using accuracy for PubHealth.\",\n    \"Passage A evaluates performance using accuracy for ASQA.\",\n    \"Passage A evaluates performance using citation precision.\",\n    \"Passage A analyzes the impact of inference-time customization.\",\n    \"Passage A analyzes how adjusting the weight of critique tokens affects citation precision.\",\n    \"Passage A analyzes how adjusting the weight of critique tokens affects MAUVE scores.\",\n    \"MAUVE scores are a measure of fluency and diversity.\",\n    \"Passage A emphasizes the trade-off between efficiency and accuracy.\",\n    \"Passage A measures how adaptive retrieval thresholds affect overall accuracy.\",\n    \"Passage A measures how adaptive retrieval thresholds affect retrieval frequency.\",\n    \"Passage B (RAG Survey) provides a comprehensive taxonomy of evaluation aspects.\",\n    \"Passage B (RAG Survey) lists standardized metrics applicable to evaluation aspects.\",\n    \"Passage B categorizes evaluation into Context Relevance.\",\n    \"Passage B categorizes evaluation into Faithfulness.\",\n    \"Passage B categorizes evaluation into Answer Relevance.\",\n    \"Passage B categorizes evaluation into Noise Robustness.\",\n    \"Passage B categorizes evaluation into Negative Rejection.\",\n    \"Passage B categorizes evaluation into Information Integration.\",\n    \"Passage B categorizes evaluation into Counterfactual Robustness.\",\n    \"Passage B maps traditional metrics to specific evaluation aspects in a summary table.\",\n    \"Passage B lists Accuracy as a traditional metric.\",\n    \"Passage B lists Recall as a traditional metric.\",\n    \"Passage B lists Precision as a traditional metric.\",\n    \"Passage B lists BLEU as a traditional metric.\",\n    \"Passage B lists ROUGE as a traditional metric.\",\n    \"Passage B lists NDCG as a traditional metric.\",\n    \"Passage B lists MRR as a traditional metric.\",\n    \"Passage B notes that the listed metrics are traditional measures.\",\n    \"Passage B mentions the existence of custom metrics.\",\n    \"Passage B mentions the existence of automated tools.\",\n    \"RAGAS is an automated tool mentioned in Passage B.\",\n    \"ARES is an automated tool mentioned in Passage B.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 537,
+    "prompt_eval_count": 422,
+    "total_duration": 4471442601
+  }
+}

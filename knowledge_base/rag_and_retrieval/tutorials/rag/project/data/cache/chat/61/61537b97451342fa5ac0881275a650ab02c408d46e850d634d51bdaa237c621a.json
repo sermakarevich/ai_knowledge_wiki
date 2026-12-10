@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\n\nPassage:\n# From Local to Global: A Graph RAG Approach to Query-Focused Summarization\n\n<!-- page 1 -->\n# **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** \n\n**Darren Edge**<sup>**1\u2020**</sup> **Ha Trinh**<sup>**1\u2020**</sup> **Newman Cheng**<sup>**2**</sup> **Joshua Bradley**<sup>**2**</sup> **Alex Chao**<sup>**3**</sup> \n\n**Apurva Mody**<sup>**3**</sup> **Steven Truitt**<sup>**2**</sup> **Dasha Metropolitansky**<sup>**1**</sup> **Robert Osazuwa Ness**<sup>**1**</sup> \n\n**Jonathan Larson**<sup>**1**</sup> \n\n1Microsoft Research \n\n2Microsoft Strategic Missions and Technologies \n\n3Microsoft Office of the CTO \n\n_{_ `daedge,trinhha,newmancheng,joshbradley,achao,moapurva, steventruitt,dasham,robertness,jolarso` _}_ `@microsoft.com` \n\n\u2020These authors contributed equally to this work \n\n## **Abstract** \n\nThe use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of global sensemaking questions over datasets in the 1 million token range, we show that GraphRAG leads to substantial improvements over a conventional RAG baseline for both the comprehensiveness and diversity of generated answers. \n\n## **1 Introduction** \n\nRetrieval augmented generation (RAG) (Lewis et al., 2020) is an established approach to using LLMs to answer queries based on data that is too large to contain in a language model\u2019s _context window_ , meaning the maximum number of _tokens_ (units of text) that can be processed by the LLM at once (Kuratov et al., 2024; Liu et al., 2023). In the canonical RAG setup, the system has access to a large external corpus of text records and retrieves a subset of records that are individually relevant to the query and collectively small enough to fit into the context window of the LLM. The LLM then \n\nPreprint. Under review. \n\n\n\n<!-- page 2 -->\ngenerates a response based on both the query and the retrieved records (Baumel et al., 2018; Dang, 2006; Laskar et al., 2020; Yao et al., 2017). This conventional approach, which we collectively call _vector RAG_ , works well for queries that can be answered with information localized within a small set of records.\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 918,
+    "total_duration": 871139862
+  }
+}

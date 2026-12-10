@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 46.309,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nMy order O104 for the touring saddle was delivered about two weeks ago but it arrived with scratched leather. I want to send it back and get my money back.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"I am absolutely losing my mind over what happened with my order O104, which was supposed to be a simple purchase of the touring saddle. It was delivered about two weeks ago, and I was just waiting for it, thinking I\u2019d finally be ready to ride, but no, it arrived with scratched leather. I can\u2019t believe a new product came in such a state; it\u2019s honestly infuriating and makes me feel like I\u2019m being disrespected. I am done dealing with this mess and I want to send it back immediately to get my money back.\"\n}",
+  "usage": {
+    "eval_count": 125,
+    "prompt_eval_count": 225,
+    "total_duration": 46289342255
+  }
+}

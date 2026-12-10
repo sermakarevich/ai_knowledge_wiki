@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step itself:\n\n*   **ColBERTv2**: This paper introduces a retriever that advances the quality and space efficiency of multi-vector representations. It proposes a residual representation that leverages cluster centroids to reduce the footprint of multi-vector systems and explores improved supervision for multi-vector retrieval through distillation from a cross-encoder system [colbertv2 \u00a75.3 Efficiency] [colbertv2 \u00a76 Conclusion].\n*   **CRAG (Corrective Retrieval Augmented Generation)**: This paper proposes a plug-and-play method to improve the ability of automatic self-correction and efficient utilization of retrieved documents. It designs a lightweight retrieval evaluator to assess the quality of retrieved documents and triggers different knowledge retrieval actions (Correct, Incorrect, Ambiguous), including integrating large-scale web searches to broaden the spectrum of retrieved information [crag \u00a71 Introduction].\n*   **GraphRAG**: This paper proposes a graph-based approach to question answering that uses an LLM to build a graph index. It derives an entity knowledge graph from source documents and pre-generates community summaries for groups of closely related entities, which are then used to generate partial responses [graphrag \u00a7Abstract] [graphrag \u00a73.1 GraphRAG Workflow].\n*   **RAG Survey (Query Optimization/Transformation)**: The survey outlines methods to improve retrieval by transforming the query, such as **Query Rewrite** (using LLMs or specialized models like RRR to rewrite queries), **HyDE** (constructing hypothetical documents to focus on answer-to-answer embedding similarity), and **Step-back Prompting** (abstracting the query to a high-level concept) [rag_survey \u00a7C. Query Optimization]. It also mentions **Fine-tuning Embedding Models** using LLMs as supervision signals (e.g., LSR, PROM",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"ColBERTv2 introduces a retriever that advances the quality of multi-vector representations.\",\n    \"ColBERTv2 introduces a retriever that advances the space efficiency of multi-vector representations.\",\n    \"ColBERTv2 proposes a residual representation that leverages cluster centroids.\",\n    \"The residual representation in ColBERTv2 reduces the footprint of multi-vector systems.\",\n    \"ColBERTv2 explores improved supervision for multi-vector retrieval through distillation from a cross-encoder system.\",\n    \"CRAG proposes a plug-and-play method to improve the ability of automatic self-correction.\",\n    \"CRAG proposes a plug-and-play method to improve the efficient utilization of retrieved documents.\",\n    \"CRAG designs a lightweight retrieval evaluator to assess the quality of retrieved documents.\",\n    \"CRAG triggers different knowledge retrieval actions including Correct, Incorrect, and Ambiguous.\",\n    \"CRAG integrates large-scale web searches to broaden the spectrum of retrieved information.\",\n    \"GraphRAG proposes a graph-based approach to question answering.\",\n    \"GraphRAG uses an LLM to build a graph index.\",\n    \"GraphRAG derives an entity knowledge graph from source documents.\",\n    \"GraphRAG pre-generates community summaries for groups of closely related entities.\",\n    \"GraphRAG uses community summaries to generate partial responses.\",\n    \"The RAG Survey outlines methods to improve retrieval by transforming the query.\",\n    \"The RAG Survey mentions Query Rewrite as a method to improve retrieval.\",\n    \"Query Rewrite involves using LLMs or specialized models like RRR to rewrite queries.\",\n    \"The RAG Survey mentions HyDE as a method to improve retrieval.\",\n    \"HyDE involves constructing hypothetical documents to focus on answer-to-answer embedding similarity.\",\n    \"The RAG Survey mentions Step-back Prompting as a method to improve retrieval.\",\n    \"Step-back Prompting involves abstracting the query to a high-level concept.\",\n    \"The RAG Survey mentions Fine-tuning Embedding Models using LLMs as supervision signals.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 437,
+    "prompt_eval_count": 422,
+    "total_duration": 3768642591
+  }
+}

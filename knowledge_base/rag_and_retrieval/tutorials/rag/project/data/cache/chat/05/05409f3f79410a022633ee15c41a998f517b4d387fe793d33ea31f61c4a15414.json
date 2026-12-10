@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > H NARRATIVEQA EVALUATION SCRIPT\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > H NARRATIVEQA EVALUATION SCRIPT\n\nWe made several modifications to AllenNLP\u2019s evaluation script<sup>3</sup> to better fit our evaluation needs: \n\n- **Added Smoothing:** Smoothing was incorporated to handle cases where BLEU score is zero, due to no n-gram matches occurring in the reference text. A BLEU score of zero skews the results, leading to an overly harsh evaluation for rare or novel phrases. By adding \n\n> 3docs.allennlp.org/models/main/models/rc/tools/narrativeqa/ \n\n20 \n\n\n\n<!-- page 21 -->\nPublished as a conference paper at ICLR 2024 \n\na smoothing function, we prevent the BLEU scores from dropping to zero, providing a more fair evaluation. \n\n- **Modified BLEU-4 Weighting:** The original script applied a weight of 1 to the highest order n-gram (4-gram) and 0 to the rest in its BLEU-4 calculation (i.e., weights=(0, 0, 0, 1)). This approach may overly focus on 4-gram matches while neglecting lower-order matches. To provide a more balanced evaluation, we evenly distributed the weight across all n-gram levels, changing the weights for the BLEU-4 calculation to (0.25, 0.25, 0.25, 0.25). \n\n- **Tokenization before Mapping in METEOR Calculation:** The original script utilized a simple split and map method for METEOR calculation. We fixed this by first tokenizing the text and then mapping the tokens. This amendment improves the accuracy of the METEOR calculation by taking into account the correct linguistic boundaries of words. \n\n||**Question: What is the central theme of the story?**|\n|---|---|\n|**RAPTOR**|Fairy Godmother helps Cinderella attend a ball by transforming her rags. . . Cinderella<br>impresses the Prince at the ball. . . she loses track of time and has to run home alone in<br>the darkness. The Prince is unable to find Cinderella and goes in search of her . . . She<br>forgave her sisters, and treated them always very kindly, and the Prince had great cause<br>to beglad that he had found theglass slipper.|\n|**DPR**|Two mice were turned into footmen; four grasshoppers into white horses. Next, the<br>Fairy touched Cinderella\u2019s rags, and they became rich satin robes\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section details the specific modifications made to AllenNLP's evaluation script for the NarrativeQA benchmark, including adjustments to BLEU smoothing, n-gram weighting, and METEOR tokenization. These changes were implemented to ensure a fairer and more accurate assessment of the RAPTOR model's performance compared to baselines like DPR.",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 875,
+    "total_duration": 1513073808
+  }
+}

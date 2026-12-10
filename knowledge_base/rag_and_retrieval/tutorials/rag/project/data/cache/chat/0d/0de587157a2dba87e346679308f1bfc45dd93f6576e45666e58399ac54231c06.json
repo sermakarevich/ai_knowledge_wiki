@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the RAG approach to the FEVER fact verification task described in Passage A differ from the context selection strategies discussed in Passage B regarding the use of retrieved evidence?\nReference answer: Passage A states that for FEVER, RAG does not use supervision on retrieved evidence, whereas Passage B discusses strategies like reranking and compression to refine and select the most pertinent retrieved documents to reduce noise for the LLM.\nModel's answer: The two approaches differ in several key dimensions regarding how retrieved evidence is employed:\n\n**Purpose and Task Framing**\n\nThe FEVER-oriented RAG approach (Passage A) treats retrieved evidence as the basis for a binary verification judgment: the system must generate a passage that either **supports or refutes** a given claim. The emphasis is on whether the generated output is faithfully grounded in the retrieved evidence. In contrast, the context selection strategies in Passage B treat retrieved evidence as a **dynamic input to an adaptive generation process**, where the system must decide not only *what* to generate but also *when* to retrieve and *how* to weigh multiple evidence sources.\n\n**Retrieval Timing and Triggering**\n\nPassage B introduces an explicit **adaptive retrieval mechanism**: the model predicts a \"Retrieve\" token, and a threshold on the normalized probability of that token determines whether retrieval is triggered at all. This allows the system to retrieve more aggressively for factuality-sensitive tasks and less for open-ended generation. The FEVER approach in Passage A, by contrast, assumes retrieval is a fixed step in the verification pipeline\u2014the question is not *whether* to retrieve but how to evaluate the faithfulness of the resulting output.\n\n**Processing Multiple Evidence Sources**\n\nPassage B describes a **tree-decoding with critique tokens** strategy: the retriever fetches *K* passages, the generator processes each in parallel to produce *K* continuation candidates, and a segment-level beam search (beam size *B*) selects the best sequence. Each segment's score is updated with a **critic score** computed as a linear weighted sum of normalized probabilities of \"Critique\" token types, effectively scoring how well each passage supports the generated content. Passage A does not describe this kind of parallel, scored multi-passage processing; instead, it focuses on post-hoc faithfulness evaluation.\n\n**Evidence Filtering and Selection**\n\nPassage B includes an explicit **passage filtering step** based on two predicted attributes per passage: IS_REL (relevance) and IS_SUP (support level). A passage is selected only if it is Relevant and Fully or Partially Supported; if multiple qualify, the highest retrieval score wins; if none qualify, a passage is randomly sampled. The FEVER approach in Passage A does not describe such a structured filtering mechanism. Instead, it relies on **faithfulness estimation strategies** such as:\n\n- Few-shot prompting to predict factuality,\n- Linking generated responses to facts in an external knowledge base,\n- Token probability inspection (e.g., BARTScore), where lower confidence signals potential hallucination,\n- SelfCheckGPT, which samples multiple answers and checks for semantic stability, since factual answers tend to be more consistent across samples.\n\n**Summary of the Core Distinction**\n\nIn essence, the FEVER RAG approach (Passage A) centers on **verifying the faithfulness of a single generated output against retrieved evidence**, using probabilistic and consistency-based metrics. The context selection strategies in Passage B center on **controlling the retrieval-and-generation loop itself**\u2014deciding when to retrieve, scoring multiple evidence passages in parallel, and filtering them by predicted relevance and support before committing to a continuation. One is an evaluation-oriented framework for a fixed verification task; the other is a generation-oriented framework that adaptively manages evidence throughout the decoding process.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies that Passage B involves filtering/selection strategies, but it hallucinates specific mechanisms (adaptive retrieval tokens, tree-decoding, IS_REL/IS_SUP) not present in the reference, and it fails to explicitly state the key distinction from Passage A that RAG does not use supervision on retrieved evidence.\"\n}",
+  "usage": {
+    "eval_count": 84,
+    "prompt_eval_count": 859,
+    "total_duration": 1645993440
+  }
+}

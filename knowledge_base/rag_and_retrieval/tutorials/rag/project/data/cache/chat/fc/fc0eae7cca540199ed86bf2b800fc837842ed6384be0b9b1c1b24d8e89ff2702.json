@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the paper **CRAG** retrieves external knowledge from **large-scale web searches** using a commercial web search API (specifically Google Search API in the implementation details). It prefers authoritative and regulated web pages, such as **Wikipedia**, to mitigate biases and unreliable information [crag \u00a74.5] [crag \u00a7B.3].\n\nThe provided excerpts do not contain information about other papers or their specific external knowledge sources, so a direct comparison of differences between multiple papers cannot be made from the given text.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The paper CRAG retrieves external knowledge from large-scale web searches.\",\n    \"CRAG uses a commercial web search API for retrieval.\",\n    \"The implementation of CRAG specifically uses the Google Search API.\",\n    \"CRAG prefers authoritative and regulated web pages.\",\n    \"Wikipedia is an example of a web page type preferred by CRAG.\",\n    \"CRAG prefers authoritative pages to mitigate biases.\",\n    \"CRAG prefers authoritative pages to mitigate unreliable information.\",\n    \"The provided excerpts do not contain information about other papers.\",\n    \"The provided excerpts do not contain information about the specific external knowledge sources of other papers.\",\n    \"A direct comparison of differences between multiple papers cannot be made from the given text.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 166,
+    "prompt_eval_count": 148,
+    "total_duration": 1813644325
+  }
+}

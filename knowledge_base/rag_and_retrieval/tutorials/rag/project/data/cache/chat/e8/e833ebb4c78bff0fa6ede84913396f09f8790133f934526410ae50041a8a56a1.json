@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **RAG Survey:** Describes RAG generally as retrieving relevant document chunks from **external knowledge bases** or **external databases** [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > I. INTRODUCTION]. It also mentions that Modular RAG can integrate **web search** (via hybrid retrieval strategies) and **model weights** (via Recite-Read) [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _C. Modular RAG_].\n*   **CRAG (Corrective Retrieval Augmented Generation):** Specifically leverages **web search** to retrieve content from **web pages** as external knowledge [crag \u00a7**Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.4 Ablation Study**]. It contrasts this with standard RAG approaches that typically feed original retrieved documents (implied to be from a static database) directly to the generator [crag \u00a7**Corrective Retrieval Augmented Generation** > **5 Experiments** > **5.4 Ablation Study**].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG Survey describes RAG as retrieving relevant document chunks from external knowledge bases.\",\n    \"The RAG Survey describes RAG as retrieving relevant document chunks from external databases.\",\n    \"The RAG Survey states that Modular RAG can integrate web search.\",\n    \"The RAG Survey states that Modular RAG integrates web search via hybrid retrieval strategies.\",\n    \"The RAG Survey states that Modular RAG can integrate model weights.\",\n    \"The RAG Survey states that Modular RAG integrates model weights via Recite-Read.\",\n    \"CRAG leverages web search to retrieve content from web pages as external knowledge.\",\n    \"CRAG contrasts its approach with standard RAG approaches.\",\n    \"Standard RAG approaches typically feed original retrieved documents directly to the generator.\",\n    \"Standard RAG approaches imply that retrieved documents come from a static database.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 194,
+    "prompt_eval_count": 283,
+    "total_duration": 3234229115
+  }
+}

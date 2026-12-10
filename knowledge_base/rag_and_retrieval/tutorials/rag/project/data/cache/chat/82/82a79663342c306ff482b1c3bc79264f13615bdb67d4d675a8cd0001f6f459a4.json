@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the corpus, several works specifically address the challenges you mentioned:\n\n**Recursive Retrieval Structures**\n- **RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval)**, published at ICLR 2024, is a dedicated paper on recursive retrieval structures [2].\n- The corpus also describes recursive retrieval more broadly as a hierarchical process where documents are summarized section-by-section, and a secondary retrieval is then performed within the document to refine results [1]. Specific implementations highlighted include **IRCoT**, which uses chain-of-thought to guide and refine the retrieval process, and **ToC**, which builds a clarification tree to systematically optimize ambiguous parts of a query [1].\n\n**Multi-Hop / Multi-Document Reasoning**\n- Multi-hop retrieval is described as a technique designed to \"delve deeper into graph-structured data sources, extracting interconnected information,\" and is used alongside recursive retrieval to handle complex, multi-step queries [1].\n- Source [3] explicitly studies **multi-document question answering** and **key-value retrieval**, finding that current language models (even those explicitly designed for long contexts) perform significantly worse when relevant information is embedded in the middle of a long context rather than at the beginning or end.\n\n**Handling Long Contexts**\n- The corpus notes that although hardware and algorithmic advances have expanded the context lengths models can accept (citing Dai et al., 2019; Dao et al., 2022), models tend to **underutilize long-range context** and exhibit diminishing performance as context length grows, particularly when pertinent information is buried within a lengthy context [2].\n- The analysis in [3] reinforces this, showing that performance degrades significantly with the position of relevant information, which motivates retrieval-based approaches over simply feeding ever-longer contexts to the model.\n- Practically, the corpus also flags that using long contexts is **expensive and slow**, making targeted retrieval of the most relevant information essential for knowledge-intensive tasks [2].\n\nIn summary, the corpus points to **RAPTOR**, **IRCoT**, and **ToC** as the most directly relevant papers addressing recursive/multi-hop retrieval structures, while the long-context limitation analyses (sources [2] and [3]) collectively motivate why these retrieval strategies remain necessary despite advances in model context windows.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and the long-context paper (Lost in the Middle) but fails to explicitly identify 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' as a specific paper addressing global summarization, instead describing it vaguely as a source on multi-hop retrieval.\"\n}",
+  "usage": {
+    "eval_count": 82,
+    "prompt_eval_count": 733,
+    "total_duration": 1589405055
+  }
+}

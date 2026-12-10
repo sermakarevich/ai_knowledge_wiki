@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Difference in Primary Focus\n\n**Answer Relevance (Ragas):** This metric is defined as \"the idea that the generated answer should address the actual question that was provided.\" Its primary focus is on whether the answer is pertinent to and appropriately addresses the core inquiry posed by the user [ragas \u00a73 Evaluation Strategies]. The Ragas survey further clarifies that it \"requires that the generated answers are directly pertinent to the posed questions, effectively addressing the core inquiry\" [rag_survey \u00a7C. Evaluation Aspects].\n\n**Directness (GraphRAG):** In the GraphRAG paper, Directness is used specifically \"as a validity test\" [graphrag \u00a75.1 Experiment 1]. While the excerpts do not provide a full formal definition, its role as a \"validity test\" suggests it measures how directly and concisely a response addresses the query, serving as a check on whether the system is getting to the point rather than elaborating unnecessarily.\n\nThe key distinction, as reflected in the excerpts, is that Answer Relevance is a broader quality dimension assessing whether the answer is appropriate and pertinent to the question, whereas Directness in GraphRAG functions as a more targeted validity check on the directness of the response.\n\n## GraphRAG Finding on Vector RAG and Directness\n\nThe GraphRAG study found that \"vector RAG produces the most direct responses across all comparisons\" [graphrag \u00a75.1 Experiment 1]. This is corroborated by the Directness comparison table, where the SS (source text summarization / vector RAG baseline) consistently scores 50 (the baseline) while the TS (text summarization) and various GraphRAG community-level approaches (C0\u2013C3) show mixed results, with some configurations scoring below 50 (e.g., TS at 44 for podcast transcripts) and others above (e.g., C0 at 55 for news articles) [graphrag \u00a75.1 Experiment 1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance is a metric defined in Ragas.\",\n    \"Answer Relevance is defined as the idea that the generated answer should address the actual question provided.\",\n    \"The primary focus of Answer Relevance is whether the answer is pertinent to the core inquiry.\",\n    \"The primary focus of Answer Relevance is whether the answer appropriately addresses the core inquiry.\",\n    \"The Ragas survey states that generated answers must be directly pertinent to posed questions.\",\n    \"The Ragas survey states that generated answers must effectively address the core inquiry.\",\n    \"Directness is a metric used in the GraphRAG paper.\",\n    \"In the GraphRAG paper, Directness is used as a validity test.\",\n    \"Directness measures how directly a response addresses the query.\",\n    \"Directness measures how concisely a response addresses the query.\",\n    \"Directness serves as a check on whether the system is getting to the point.\",\n    \"Directness serves as a check on whether the system is avoiding unnecessary elaboration.\",\n    \"Answer Relevance is a broader quality dimension than Directness.\",\n    \"Answer Relevance assesses whether the answer is appropriate to the question.\",\n    \"Answer Relevance assesses whether the answer is pertinent to the question.\",\n    \"Directness in GraphRAG functions as a targeted validity check.\",\n    \"The GraphRAG study found that vector RAG produces the most direct responses across all comparisons.\",\n    \"In the Directness comparison table, SS represents the source text summarization or vector RAG baseline.\",\n    \"In the Directness comparison table, SS consistently scores 50.\",\n    \"In the Directness comparison table, TS represents text summarization.\",\n    \"In the Directness comparison table, C0\u2013C3 represent various GraphRAG community-level approaches.\",\n    \"TS scored 44 for podcast transcripts in the Directness comparison.\",\n    \"C0 scored 55 for news articles in the Directness comparison.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 432,
+    "prompt_eval_count": 443,
+    "total_duration": 3844613897
+  }
+}

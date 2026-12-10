@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n.7%**|16.8%<br>**37.4%**|Gold<br>BART|89.6%<br>707%|90.0%<br>324%|\n|Both good<br>Bth|11.7%<br>177%|11.8%<br>69%|RAG-Token|.<br>77.8%|.<br>46.8%|\n|o poor|.|.|RAGS|835%|538%|\n|No majority|20.8%|20.1%|-eq.|.|.|\n\n\n\nTable 6: Ablations on the dev set. As FEVER is a classification task, both RAG models are equivalent. \n\n|Model|NQ|\n\n[excerpt 2]\n6: Ablations on the dev set. As FEVER is a classification task, both RAG models are equivalent. \n\n|Model|NQ|TQA<br>Exact|WQ<br>Match|CT|Jeopa<br>B-1|rdy-QGen<br>QB-1|MSM<br>R-L|arco<br>B-1|FVR-3<br>Label A|FVR-2<br>ccuracy|\n|---|---|---|---|---|---|---|---|---|---|---|\n|RAG-Token-BM25|29.7|41.5|32.1|33.1|17.5|22.3|55.5|48.4|**751**|\n\n[excerpt 3]\n-1|MSM<br>R-L|arco<br>B-1|FVR-3<br>Label A|FVR-2<br>ccuracy|\n|---|---|---|---|---|---|---|---|---|---|---|\n|RAG-Token-BM25|29.7|41.5|32.1|33.1|17.5|22.3|55.5|48.4|**751**|**916**|\n|RAG-Sequence-BM25|31.8|44.1|36.6|33.8|11.1|19.5|56.5|46.9|**.**|**.**|\n|RAG-Token-Frozen|37.\n\n[excerpt 4]\n11.1|19.5|56.5|46.9|**.**|**.**|\n|RAG-Token-Frozen|37.8|50.1|37.1|51.1|16.7|21.7|55.9|49.4|729|894|\n|RAG-Sequence-Frozen|41.2|52.1|41.8|52.6|11.8|19.6|56.7|47.3|.|.|\n|RAG-Token|43.5|54.8|**46.5**|51.9|**17.9**|**22.6**|56.2|**49.4**|745|906|\n|RAG-Sequence\n\n[excerpt 5]\n9|**17.9**|**22.6**|56.2|**49.4**|745|906|\n|RAG-Sequence|**44.0**|**55.8**|44.9|**53.4**|15.3|21.5|**57.2**|47.5|.|.|\n\n\n\nbetween these dates and use a template \u201cWho is {position}?\u201d (e.g. \u201cWho is the President of Peru?\u201d) to query our NQ RAG model with each index. RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Table 6 presents ablation results on the dev set, noting that RAG models are equivalent for the FEVER classification task. Performance metrics across datasets NQ, TQA, WQ, CT, Jeopardy, MS MARCO, and FEVER show that the RAG-Sequence model achieves the highest scores on NQ (44.0), TQA (55.8), WQ (44.9), CT (53.4), and MS MARCO (57.2), while RAG-Token leads on Jeopardy (17.9), MS MARCO (22.6), and FEVER-2 (49.4). Specific scores include RAG-Token-BM25 at 29.7 on NQ and 751 on FEVER-3, and RAG-Token-Frozen at 37.8 on NQ and 894 on FEVER-2. Additionally, a query experiment using the template \u201cWho is {position}?\u201d demonstrated that the NQ RAG model answers 70% correctly with the 2016 index and 68% with the 2018 index, whereas accuracy drops to 12% with mismatched indices.",
+  "usage": {
+    "eval_count": 262,
+    "prompt_eval_count": 982,
+    "total_duration": 23534987440
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the documents do not contain specific details regarding how the RAPTOR paper evaluates retrieval performance on the BEIR benchmark. The [raptor] excerpts only discuss performance on the NarrativeQA and QuALITY datasets.\n\nThe [colbertv2] excerpts state that ColBERTv2 is evaluated on \"13 diverse retrieval and semanticsimilarity tasks from BEIR\" [colbertv2]. They describe BEIR datasets (like TREC-COVID) as using \"poolingbased annotation\" [colbertv2] and note that ColBERTv2 generalizes \"zeroshot\" to domain-specific corpora [colbertv2].\n\nSince the [raptor] excerpts do not mention BEIR, I cannot answer this from the provided documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain specific details regarding how the RAPTOR paper evaluates retrieval performance on the BEIR benchmark.\",\n    \"The [raptor] excerpts discuss performance on the NarrativeQA dataset.\",\n    \"The [raptor] excerpts discuss performance on the QuALITY dataset.\",\n    \"The [colbertv2] excerpts state that ColBERTv2 is evaluated on 13 diverse retrieval and semantic similarity tasks from BEIR.\",\n    \"The [colbertv2] excerpts describe BEIR datasets as using pooling-based annotation.\",\n    \"The [colbertv2] excerpts note that ColBERTv2 generalizes zero-shot to domain-specific corpora.\",\n    \"The [raptor] excerpts do not mention BEIR.\",\n    \"The answer cannot be derived from the provided documents.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 183,
+    "prompt_eval_count": 197,
+    "total_duration": 9461833395
+  }
+}

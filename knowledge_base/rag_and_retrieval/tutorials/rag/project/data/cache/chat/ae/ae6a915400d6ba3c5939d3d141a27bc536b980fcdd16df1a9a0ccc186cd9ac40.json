@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **3 How Well Can Language Models Retrieve From Input Contexts?** > **3.2 Results and Discussion**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **3 How Well Can Language Models Retrieve From Input Contexts?** > **3.2 Results and Discussion**\n\nWe experiment with input contexts containing 75, 140, and 300 key-value pairs (500 examples each). We use the same set of models as the multidocument question answering experiments, see \u00a72.2 for more details. \n\nFigure 7 presents key-value retrieval performance. Claude-1.3 and Claude-1.3 (100K) do nearly perfectly on all evaluated input context lengths, but other models struggle, especially when contexts have 140 or 300 key-value pairs\u2014 although the synthetic key-value retrieval task only requires identifying exact match within the input context, not all models achieve high performance. \n\nSimilar to our multi-document QA results, GPT3.5-Turbo, GPT-3.5-Turbo (16K), and MPT-30BInstruct have the lowest performance when they must access key-value pairs in the middle of their input context. LongChat-13B (16K) exhibits a different trend in the 140 key-value setting; we qualitatively observe that when relevant information is \n\n\n\n<!-- page 7 -->\n\n\n<!-- Start of picture text -->\n75 Key-Value Pairs (~4K tokens) 140 Key-Value Pairs (~8K tokens) 300 Key-Value Pairs (~16K tokens)<br>100 100 100<br>90 90 90<br>80 80 80<br>70 70 70<br>60 60 60<br>50 50 50<br>40 40 40<br>1st 25th 50th 75th 1st 35th 70th 105th 140th 1st 50th 100th 150th 200th 250th 300th<br>Position of Key to Retrieve Position of Key to Retrieve Position of Key to Retrieve<br>claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k<br>Accuracy Accuracy Accuracy<br><!-- End of picture text -->\n\nFigure 7: The effect of changing the input context length and the position of relevant information on key-value retrieval performance. Lower positions are closer to the start of the input context. Although some models show perfect accuracy on this synthetic task (e.g., Claude-1.3 and Claude-1.3 (100K)),\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section presents the results of key-value retrieval experiments designed to test how language models access information at different positions within long input contexts. The findings complement the earlier multi-document question answering analysis by demonstrating that while some models like Claude-1.3 perform well, others struggle significantly when relevant data is located in the middle of the context.",
+  "usage": {
+    "eval_count": 67,
+    "prompt_eval_count": 935,
+    "total_duration": 1535994174
+  }
+}

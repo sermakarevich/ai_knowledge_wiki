@@ -1,0 +1,112 @@
+{
+  "adapter": "runs/abl_lr_2e-5/adapter",
+  "config": {
+    "base": "Qwen/Qwen3.5-4B",
+    "bf16": true,
+    "data": {
+      "format": "mcq_chat",
+      "n_train": null,
+      "replay": {
+        "dataset": null,
+        "n": 0,
+        "subsets": [
+          "smol-magpie-ultra"
+        ]
+      },
+      "train_file": "runs/data/cybermetric/train_dedup.json"
+    },
+    "epochs": 2.0,
+    "eval": {
+      "domain_split": "500",
+      "general": true,
+      "general_config": "configs/eval_general_4b.yaml",
+      "load_in_4bit": false
+    },
+    "grad_accum": 2,
+    "gradient_checkpointing": true,
+    "liger": false,
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "modules_to_save": [],
+      "r": 16,
+      "target_modules": "all-linear"
+    },
+    "lr": 2e-05,
+    "max_len": 1024,
+    "per_device_batch": 8,
+    "quant": "none",
+    "run_name": "abl_lr_2e-5",
+    "schedule": "cosine",
+    "seed": 1337,
+    "warmup_ratio": 0.03
+  },
+  "domain": {
+    "accuracy": 0.92,
+    "ci95": [
+      0.894,
+      0.944
+    ],
+    "dataset": "CyberMetric",
+    "n": 500,
+    "per_category": {},
+    "split": "500"
+  },
+  "general": {
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "stderr": 0.028863651326417043,
+      "value": 0.53
+    },
+    "gsm8k": {
+      "metric": "exact_match",
+      "stderr": 0.029601626330440608,
+      "value": 0.775
+    },
+    "hellaswag": {
+      "metric": "acc_norm",
+      "stderr": 0.02732941756218688,
+      "value": 0.6633333333333333
+    },
+    "ifeval": {
+      "metric": "prompt_level_strict_acc",
+      "stderr": 0.033202212797844764,
+      "value": 0.325
+    },
+    "mmlu": {
+      "metric": "acc",
+      "stderr": 0.01273719567386466,
+      "value": 0.724561403508772
+    },
+    "truthfulqa_mc2": {
+      "metric": "acc",
+      "stderr": 0.030063727052797695,
+      "value": 0.47406396612618856
+    },
+    "winogrande": {
+      "metric": "acc",
+      "stderr": 0.026501719512585325,
+      "value": 0.7
+    }
+  },
+  "general_mean": 0.5988512432811849,
+  "model": "Qwen/Qwen3.5-4B",
+  "name": "lr2e-5_2ep",
+  "note": "chapter 09 ablation, lr 2e-5 only \u2014 one axis of the 'gentle' recipe",
+  "perplexity": {
+    "domain": {
+      "n_texts": 200,
+      "n_tokens": 13710,
+      "nll": 2.010802020650985,
+      "perplexity": 7.46930548293983
+    },
+    "general": {
+      "n_texts": 200,
+      "n_tokens": 198792,
+      "nll": 1.1594184366739166,
+      "perplexity": 3.1880786672486647
+    }
+  },
+  "reused_from": "runs/abl_lr_2e-5/metrics.json",
+  "train_minutes": 10.759827369249736
+}

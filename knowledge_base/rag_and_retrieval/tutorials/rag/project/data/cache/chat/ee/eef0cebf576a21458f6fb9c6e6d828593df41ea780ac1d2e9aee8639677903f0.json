@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How do the papers differ in the kind of external knowledge source they retrieve from?\nReference answer: The papers differ significantly in their retrieval sources: some rely on flat, unstructured text chunks or passages (e.g., 2004.04906, 2112.01488, 2212.10496), others use structured hierarchical or graph-based representations to capture holistic context (e.g., 2401.18059, 2404.16130), and some focus on the quality and relevance of retrieved documents as a corrective mechanism for hallucinations (e.g., 2401.15884, 2401.05856).\nModel's answer: Based on the provided excerpts, the papers differ in their focus on the type of external knowledge sources as follows:\n\n**1. RAG (Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks)**\nThe original RAG paper emphasizes **unstructured data**, specifically **raw text**.\n*   It distinguishes its approach from systems that use distributed embeddings or fact embeddings by using a document index comprised of **raw text** [rag \u00a75 Related Work].\n*   This raw text memory is described as **human-readable** and **human-writable**, allowing for dynamic updates by editing the document index [rag \u00a75 Related Work].\n*   It retrieves **evidence documents** rather than related training pairs or entity embeddings [rag \u00a75 Related Work].\n\n**2. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\nThe survey provides a broader categorization of retrieval sources, distinguishing between **unstructured**, **semi-structured**, and **structured** data, and notes that different frameworks leverage different types:\n*   **Unstructured Data:** Identifies text (e.g., Wikipedia dumps) as the most widely used source, similar to the RAG paper [rag_survey \u00a7A. Retrieval Source].\n*   **Semi-structured Data:** Highlights challenges with data containing both text and tables (e.g., PDFs), noting that conventional RAG systems often struggle with this due to text splitting corrupting tables or complicating semantic search [rag_survey \u00a7A. Retrieval Source].\n*   **Structured Data:** Discusses the use of **Knowledge Graphs (KGs)** and other structured databases. It notes that frameworks like **HyKGE**, **KALMV**, **RoG**, and **G-Retriever** leverage KGs, Freebase, or TextGraphs to provide more precise, verified\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies the distinction between unstructured text and structured knowledge graphs, but it fails to mention the third category in the reference regarding the quality/relevance of documents as a corrective mechanism for hallucinations.\"\n}",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 643,
+    "total_duration": 1452521646
+  }
+}

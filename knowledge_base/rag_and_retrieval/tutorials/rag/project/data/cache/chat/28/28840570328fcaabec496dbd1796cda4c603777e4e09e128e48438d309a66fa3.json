@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the RAG approach to the FEVER fact verification task differs from the context selection strategies discussed in the DPR excerpts (Passage B) in the following ways regarding the use of retrieved evidence:\n\n1.  **Supervision Signal:** The RAG approach explicitly states that it **does not use supervision on retrieved evidence** for the FEVER task. It maps class labels to output tokens and trains with claim-class pairs, noting that in many real-world applications, retrieval supervision signals are not available [rag \u00a73.4]. In contrast, the DPR approach relies heavily on **retrieval supervision** during training, using negative log likelihood of positive passages and selecting negative examples (such as BM25 negatives or in-batch negatives) to optimize the retrieval function [dpr \u00a73.2 Training].\n2.  **Role of Retrieval:** In the RAG FEVER setup, retrieval is used to gather evidence for classification, but the model is trained to handle the classification task without explicit labels for which retrieved passages are correct [rag \u00a73.4]. The DPR approach treats retrieval as a **metric learning problem** where the goal is to create a vector space such that relevant question-passage pairs have higher similarity than irrelevant ones, using explicit positive and negative passage pairs in the training data [dpr \u00a73.2 Training].\n3.  **Integration with Generation/Reader:** The RAG approach integrates retrieval into a generative model (BART) for the final answer/classification, whereas the DPR excerpts describe a dual-encoder retrieval system that can be used with an extractive reader or jointly trained with a reader, but the core focus in the provided text is on the **retriever's training** using specific loss functions (NLL or Triplet) and similarity metrics (Dot Product or L2) [dpr \u00a7B Alternative Similarity Functions",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The RAG approach to the FEVER task does not use supervision on retrieved evidence.\",\n    \"The RAG approach maps class labels to output tokens.\",\n    \"The RAG approach trains with claim-class pairs.\",\n    \"Retrieval supervision signals are often unavailable in many real-world applications.\",\n    \"The DPR approach relies on retrieval supervision during training.\",\n    \"The DPR approach uses the negative log likelihood of positive passages for training.\",\n    \"The DPR approach selects negative examples to optimize the retrieval function.\",\n    \"BM25 negatives are used as negative examples in the DPR approach.\",\n    \"In-batch negatives are used as negative examples in the DPR approach.\",\n    \"In the RAG FEVER setup, retrieval is used to gather evidence for classification.\",\n    \"The RAG FEVER model is trained to handle classification without explicit labels for correct retrieved passages.\",\n    \"The DPR approach treats retrieval as a metric learning problem.\",\n    \"The goal of the DPR retrieval problem is to create a vector space where relevant question-passage pairs have higher similarity than irrelevant ones.\",\n    \"The DPR approach uses explicit positive and negative passage pairs in training data.\",\n    \"The RAG approach integrates retrieval into a generative model.\",\n    \"BART is the generative model used in the RAG approach.\",\n    \"The DPR excerpts describe a dual-encoder retrieval system.\",\n    \"The DPR system can be used with an extractive reader.\",\n    \"The DPR system can be jointly trained with a reader.\",\n    \"The core focus of the provided DPR text is on the retriever's training.\",\n    \"The DPR retriever training uses specific loss functions.\",\n    \"Negative Log Likelihood (NLL) is a loss function used in DPR retriever training.\",\n    \"Triplet loss is a loss function used in DPR retriever training.\",\n    \"The DPR retriever training uses similarity metrics.\",\n    \"Dot Product is a similarity metric used in DPR retriever training.\",\n    \"L2 is a similarity metric used in DPR retriever training.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 448,
+    "prompt_eval_count": 422,
+    "total_duration": 7092099674
+  }
+}

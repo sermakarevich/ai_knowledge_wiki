@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Metric:** The paper explicitly states it reports results using the **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Task Categorization:** The evaluation divides the BEIR tasks into two categories: **\u201csearch\u201d** (natural queries and questions) and **\u201csemantic relatedness\u201d** (e.g., citation-relatedness and claim verification) to reflect the nature of the queries [colbertv2 \u00a75.2].\n*   **Comparison Scope:** It compares ColBERTv2 against a wide range of systems, including those with and without distillation (e.g., DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, RocketQAv2) [colbertv2 \u00a75.2].\n*   **Results Focus:** The paper highlights that ColBERTv2 generally outperforms single-vector systems and often ties or beats SPLADEv2, with specific advantages on natural search query benchmarks like NQ, TREC-COVID, and FiQA-2018 [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Metric:** The provided excerpts do not specify the exact metric used for BEIR evaluation in the RAPTOR paper. The excerpts focus on **NarrativeQA** evaluation, showing qualitative comparisons of retrieved text excerpts for a specific question about Cinderella [raptor \u00a7H NARRATIVEQA EVALUATION SCRIPT].\n*   **Context:** The RAPTOR excerpts provided do not contain a section detailing BEIR benchmark results, metrics, or comparisons against other models on BEIR. They focus on the utility of RAPTOR\u2019s multi-layered tree structure for diverse query requirements in",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\",\n    \"The ColBERTv2 paper reports results using the nDCG@10 metric.\",\n    \"The ColBERTv2 paper divides BEIR tasks into two categories: 'search' and 'semantic relatedness'.\",\n    \"The 'search' category in ColBERTv2 includes natural queries and questions.\",\n    \"The 'semantic relatedness' category in ColBERTv2 includes citation-relatedness and claim verification.\",\n    \"The ColBERTv2 paper compares its model against systems with and without distillation.\",\n    \"Systems compared in the ColBERTv2 paper include DPR-MARCO, ANCE, MoDIR, TAS-B, SPLADEv2, and RocketQAv2.\",\n    \"The ColBERTv2 paper states that ColBERTv2 generally outperforms single-vector systems.\",\n    \"The ColBERTv2 paper states that ColBERTv2 often ties or beats SPLADEv2.\",\n    \"ColBERTv2 shows specific advantages on natural search query benchmarks like NQ, TREC-COVID, and FiQA-2018.\",\n    \"The provided RAPTOR excerpts do not specify the exact metric used for BEIR evaluation.\",\n    \"The provided RAPTOR excerpts focus on NarrativeQA evaluation.\",\n    \"The provided RAPTOR excerpts show qualitative comparisons of retrieved text excerpts.\",\n    \"The qualitative comparisons in the RAPTOR excerpts involve a question about Cinderella.\",\n    \"The provided RAPTOR excerpts do not contain a section detailing BEIR benchmark results.\",\n    \"The provided RAPTOR excerpts do not contain metrics or comparisons against other models on BEIR.\",\n    \"The provided RAPTOR excerpts focus on the utility of RAPTOR\u2019s multi-layered tree structure for diverse query requirements.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 401,
+    "prompt_eval_count": 422,
+    "total_duration": 35780072082
+  }
+}

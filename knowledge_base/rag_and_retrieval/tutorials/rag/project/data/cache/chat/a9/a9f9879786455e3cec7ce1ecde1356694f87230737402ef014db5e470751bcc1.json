@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, **Passage A** (likely referring to the DPR paper **[2004.04906]** or the retrieval-focused systems described in **[2112.01488]**) employs standard information retrieval and retrieval-reading metrics. Specifically, **[2004.04906]** evaluates performance using **top-k retrieval accuracy** (e.g., top-20 accuracy), **Exact Match (EM)** for the reader, and processing speed (questions per second) [2004.04906]. **[2112.01488]** evaluates retrieval quality using **nDCG@10** for out-of-domain tasks (BEIR) and **Success@5 (S@5)** for Wikipedia Open QA and LoTTE benchmarks [2112.01488].\n\nIn contrast, **Passage B** (likely referring to the generative RAG papers such as SELF-RAG **[2310.11511]**, RAG evaluation **[2312.10997]**, or the global sensemaking study **[2404.16130]**) utilizes metrics that assess **generation quality, factuality, and semantic properties** rather than just retrieval ranking. For instance:\n*   **[2310.11511]** (SELF-RAG) uses **citation precision**, **MAUVE scores**, and human evaluation of **plausibility** and **support** to measure the factuality and alignment of generated text with evidence [2310.11511].\n*   **[2312.10997]** summarizes a broader framework for RAG evaluation that includes **Faithfulness**, **Answer Relevance**, **Context Relevance**, and **Noise Robustness**, often evaluated using LLM-based scoring or metrics like **BLEU** and **ROUGE** for generation tasks [2312.10997].\n*   **[2404.16130]** employs **head-to-head comparison** using an LLM evaluator to judge **Comprehensiveness**, **Diversity**, **Empowerment**, and **Directness**, as gold standard answers are not available for their sensemaking tasks [2404.16130].\n\nIn summary, Passage A focuses on **ranking-based retrieval metrics** (accuracy, nDCG, Success@5) and **extractive answer metrics** (EM), while Passage B focuses on **generative output quality**, **factuality/citation alignment**, and **semantic properties** of the final response.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A likely refers to the DPR paper [2004.04906] or the retrieval-focused systems described in [2112.01488].\",\n    \"Passage A employs standard information retrieval and retrieval-reading metrics.\",\n    \"Paper [2004.04906] evaluates performance using top-k retrieval accuracy.\",\n    \"Paper [2004.04906] uses top-20 accuracy as an example of top-k retrieval accuracy.\",\n    \"Paper [2004.04906] evaluates performance using Exact Match (EM) for the reader.\",\n    \"Paper [2004.04906] evaluates performance using processing speed measured in questions per second.\",\n    \"Paper [2112.01488] evaluates retrieval quality using nDCG@10 for out-of-domain tasks.\",\n    \"Paper [2112.01488] uses the BEIR benchmark for out-of-domain tasks.\",\n    \"Paper [2112.01488] evaluates retrieval quality using Success@5 (S@5).\",\n    \"Paper [2112.01488] uses the Wikipedia Open QA benchmark for Success@5 evaluation.\",\n    \"Paper [2112.01488] uses the LoTTE benchmark for Success@5 evaluation.\",\n    \"Passage B likely refers to generative RAG papers such as SELF-RAG [2310.11511], RAG evaluation [2312.10997], or the global sensemaking study [2404.16130].\",\n    \"Passage B utilizes metrics that assess generation quality, factuality, and semantic properties.\",\n    \"Passage B metrics do not focus solely on retrieval ranking.\",\n    \"Paper [2310.11511] (SELF-RAG) uses citation precision as a metric.\",\n    \"Paper [2310.11511] (SELF-RAG) uses MAUVE scores as a metric.\",\n    \"Paper [2310.11511] (SELF-RAG) uses human evaluation of plausibility.\",\n    \"Paper [2310.11511] (SELF-RAG) uses human evaluation of support.\",\n    \"Paper [2310.11511] (SELF-RAG) measures the factuality and alignment of generated text with evidence.\",\n    \"Paper [2312.10997] summarizes a broader framework for RAG evaluation.\",\n    \"The framework in [2312.10997] includes Faithfulness as a metric.\",\n    \"The framework in [2312.10997] includes Answer Relevance as a metric.\",\n    \"The framework in [2312.10997] includes Context Relevance as a metric.\",\n    \"The framework in [2312.10997] includes Noise Robustness as a metric.\",\n    \"The framework in [2312.10997] is often evaluated using LLM-based scoring.\",\n    \"The framework in [2312.10997] is often evaluated using BLEU for generation tasks.\",\n    \"The framework in [2312.10997] is often evaluated using ROUGE for generation tasks.\",\n    \"Paper [2404.16130] employs head-to-head comparison using an LLM evaluator.\",\n    \"Paper [2404.16130] judges Comprehensiveness.\",\n    \"Paper [2404.16130] judges Diversity.\",\n    \"Paper [2404.16130] judges Empowerment.\",\n    \"Paper [2404.16130] judges Directness.\",\n    \"Gold standard answers are not available for the sensemaking tasks in [2404.16130].\",\n    \"Passage A focuses on ranking-based retrieval metrics.\",\n    \"Passage A focuses on extractive answer metrics.\",\n    \"Passage B focuses on generative output quality.\",\n    \"Passage B focuses on factuality and citation alignment.\",\n    \"Passage B focuses on semantic properties of the final response.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 991,
+    "prompt_eval_count": 606,
+    "total_duration": 13419826044
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts do not contain any information regarding the \"HyDE paper\" or its description of a contrastive encoder. Additionally, while the excerpts show that the **Dense Passage Retrieval** paper cites a 2020 paper by Gautier Izacard and Edouard Grave titled \"Leveraging passage retrieval with generative models for open domain question answering\" [dpr \u00a7References], the excerpts do not explicitly label this citation as \"related work\" within the body text, nor do they provide the context requested for the first part of the question.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain information regarding the 'HyDE paper'.\",\n    \"The provided documents do not contain information regarding the description of a contrastive encoder in the 'HyDE paper'.\",\n    \"The provided excerpts show that the Dense Passage Retrieval paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering'.\",\n    \"The provided excerpts do not explicitly label the citation of the 2020 paper as 'related work' within the body text.\",\n    \"The provided excerpts do not provide the context requested for the first part of the question.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 171,
+    "prompt_eval_count": 163,
+    "total_duration": 1609755708
+  }
+}

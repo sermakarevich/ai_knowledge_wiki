@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the initial processing of text chunks differs between the two approaches as follows:\n\n**GraphRAG**\n*   **Chunking:** The corpus is split into fixed text chunks (e.g., 600-token chunks with 100-token overlaps) [graphrag].\n*   **Processing Goal:** An LLM is used to derive an entity knowledge graph from the source documents by extracting entities, relationships, and claims from these chunks [graphrag]. This involves prompt engineering techniques such as self-reflection to improve extraction quality [graphrag]. The graph index is then used for community detection and summarization [graphrag].\n\n**Dense Passage Retrieval (DPR)**\n*   **Chunking:** DPR uses \"passages\" rather than explicit \"chunks,\" with a specified length of 100 tokens [dpr].\n*   **Processing Goal:** The passages are embedded using dense vector representations. The system trains a discriminator to match queries to these passages for retrieval. The focus is on creating an efficient index (e.g., using FAISS) to retrieve top-K passages based on semantic similarity, rather than extracting a knowledge graph for summarization [dpr].\n\nIn summary, GraphRAG processes chunks to extract structured knowledge (entities and relationships) for graph-based summarization, whereas DPR processes fixed-length passages to create dense embeddings for direct semantic retrieval [graphrag] [dpr].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG splits the corpus into fixed text chunks.\",\n    \"GraphRAG chunks are approximately 600 tokens long.\",\n    \"GraphRAG chunks have 100-token overlaps.\",\n    \"GraphRAG uses an LLM to derive an entity knowledge graph from source documents.\",\n    \"GraphRAG extracts entities, relationships, and claims from text chunks.\",\n    \"GraphRAG uses prompt engineering techniques such as self-reflection to improve extraction quality.\",\n    \"GraphRAG uses the graph index for community detection.\",\n    \"GraphRAG uses the graph index for summarization.\",\n    \"DPR uses passages rather than explicit chunks.\",\n    \"DPR passages have a specified length of 100 tokens.\",\n    \"DPR embeds passages using dense vector representations.\",\n    \"DPR trains a discriminator to match queries to passages.\",\n    \"DPR creates an efficient index for retrieval.\",\n    \"DPR may use FAISS for indexing.\",\n    \"DPR retrieves top-K passages based on semantic similarity.\",\n    \"DPR does not extract a knowledge graph for summarization.\",\n    \"GraphRAG processes chunks to extract structured knowledge.\",\n    \"GraphRAG uses extracted knowledge for graph-based summarization.\",\n    \"DPR processes fixed-length passages to create dense embeddings.\",\n    \"DPR uses dense embeddings for direct semantic retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 307,
+    "prompt_eval_count": 331,
+    "total_duration": 8671099605
+  }
+}

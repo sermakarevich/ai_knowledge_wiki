@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two approaches to evaluation metrics differ significantly in scope, purpose, and methodology.\n\n**Passage A (Ragas)** takes a prescriptive, validation-focused approach. It proposes a specific set of three automated metrics\u2014faithfulness, answer relevance, and context relevance\u2014and then rigorously validates them against human judgments using the WikiEval dataset. The evaluation is structured around pairwise comparisons: the model must choose between two answers or two context fragments, and the metric's accuracy is measured by how often the model's preference aligns with human annotators' preferences. The approach also benchmarks these proposed metrics against two LLM-based baselines (GPT Score, which assigns a 0\u201310 rating, and GPT Ranking, which selects a preferred option), establishing relative performance. The emphasis is on demonstrating that the proposed metrics can reliably replicate human judgment.\n\n**Passage B (RAG Survey)** takes a descriptive, cataloging approach. Rather than proposing new metrics, it surveys and organizes a wide range of existing metrics\u2014Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L\u2014across seven distinct evaluation aspects (Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness). It further distinguishes between retrieval-quality metrics (e.g., Hit Rate, MRR, NDCG) and generation-quality metrics (e.g., faithfulness, relevance, accuracy). Importantly, it explicitly acknowledges that these are traditional measures drawn from related fields and that the RAG evaluation space still lacks a mature or standardized framework, noting that custom metrics tailored to RAG's specific nuances exist but are not yet consolidated.\n\nIn summary, Passage A narrows its focus to a small number of proposed metrics and validates them empirically against human assessment, while Passage B broadens the lens to map many existing metrics onto multiple evaluation dimensions, highlighting the field's ongoing lack of standardization.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two approaches to evaluation metrics differ in scope, purpose, and methodology.\",\n    \"Passage A refers to Ragas.\",\n    \"Passage A takes a prescriptive, validation-focused approach.\",\n    \"Passage A proposes a specific set of three automated metrics.\",\n    \"The three metrics proposed in Passage A are faithfulness, answer relevance, and context relevance.\",\n    \"Passage A validates the proposed metrics against human judgments.\",\n    \"The validation in Passage A uses the WikiEval dataset.\",\n    \"The evaluation in Passage A is structured around pairwise comparisons.\",\n    \"In Passage A's evaluation, the model must choose between two answers or two context fragments.\",\n    \"The metric's accuracy in Passage A is measured by alignment with human annotators' preferences.\",\n    \"Passage A benchmarks the proposed metrics against two LLM-based baselines.\",\n    \"One baseline in Passage A is GPT Score.\",\n    \"GPT Score assigns a 0\u201310 rating.\",\n    \"The other baseline in Passage A is GPT Ranking.\",\n    \"GPT Ranking selects a preferred option.\",\n    \"Passage A emphasizes demonstrating that the proposed metrics can reliably replicate human judgment.\",\n    \"Passage B refers to a RAG Survey.\",\n    \"Passage B takes a descriptive, cataloging approach.\",\n    \"Passage B does not propose new metrics.\",\n    \"Passage B surveys and organizes a wide range of existing metrics.\",\n    \"The metrics listed in Passage B include Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE/ROUGE-L.\",\n    \"Passage B organizes metrics across seven distinct evaluation aspects.\",\n    \"The seven evaluation aspects in Passage B are Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness.\",\n    \"Passage B distinguishes between retrieval-quality metrics and generation-quality metrics.\",\n    \"Retrieval-quality metrics in Passage B include Hit Rate, MRR, and NDCG.\",\n    \"Generation-quality metrics in Passage B include faithfulness, relevance, and accuracy.\",\n    \"Passage B acknowledges that the listed metrics are traditional measures drawn from related fields.\",\n    \"Passage B states that the RAG evaluation space lacks a mature or standardized framework.\",\n    \"Passage B notes that custom metrics tailored to RAG's specific nuances exist.\",\n    \"Passage B notes that these custom metrics are not yet consolidated.\",\n    \"Passage A narrows its focus to a small number of proposed metrics.\",\n    \"Passage A validates its metrics empirically against human assessment.\",\n    \"Passage B broadens the lens to map many existing metrics onto multiple evaluation dimensions.\",\n    \"Passage B highlights the field's ongoing lack of standardization.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 628,
+    "prompt_eval_count": 458,
+    "total_duration": 12592149425
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **2 Background**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **2 Background**\n\nThe problem of open-domain QA studied in this paper can be described as follows. Given a factoid question, such as \u201c _Who first voiced Meg on Family Guy?_ \u201d or \u201c _Where was the 8th Dalai Lama born?_ \u201d, a system is required to answer it using a large corpus of diversified topics. More specifically, we assume \n\nthe extractive QA setting, in which the answer is restricted to a span appearing in one or more passages in the corpus. Assume that our collection contains _D_ documents, _d_ 1 _, d_ 2 _, \u00b7 \u00b7 \u00b7 , dD_ . We first split each of the documents into text passages of equal lengths as the basic retrieval units<sup>3</sup> and get _M_ total passages in our corpus _C_ = _{p_ 1 _, p_ 2 _, . . . , pM }_ , where each passage _pi_ can be viewed as a sequence of tokens _w_ 1<sup>(</sup><sup>_i_)</sup><sup>_, w_</sup> 2<sup>(</sup><sup>_i_)</sup><sup>_, \u00b7 \u00b7 \u00b7, w_</sup> _|_<sup>(</sup> _p_<sup>_i_)</sup> _i|_<sup>.Given a question</sup><sup>_q_,</sup> the task is to find a span _ws_<sup>(</sup><sup>_i_)</sup><sup>_, w_</sup> _s_<sup>(</sup><sup>_i_</sup> +1<sup>)</sup><sup>_, \u00b7 \u00b7 \u00b7, w_</sup> _e_<sup>(</sup><sup>_i_)</sup> from one of the passages _pi_ that can answer the question. Notice that to cover a wide variety of domains, the corpus size can easily range from millions of documents (e.g., Wikipedia) to billions (e.g., the Web). As a result, any open-domain QA system needs to include an efficient _retriever_ component that can select a small set of relevant texts, before applying the reader to extract the answer (Chen et al., 2017).<sup>4</sup> Formally speaking, a retriever _R_ : ( _q, C_ ) _\u2192CF_ is a function that takes as input a question _q_ and a\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section defines the formal problem setting for open-domain question answering, specifying the extractive QA task where answers are restricted to spans within a large corpus of passages. It introduces the notation for the document collection and explains the necessity of an efficient retriever component to select relevant texts before a reader model extracts the final answer.",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 803,
+    "total_duration": 2061279336
+  }
+}

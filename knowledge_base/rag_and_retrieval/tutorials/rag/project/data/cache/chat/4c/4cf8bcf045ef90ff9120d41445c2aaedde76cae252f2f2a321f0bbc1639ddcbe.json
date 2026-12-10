@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag_survey] ## _A. Iterative Retrieval_ \n\nIterative retrieval is a process where the knowledge base is repeatedly searched based on the initial query and the text generated so far, providing a more comprehensive knowledge \n\n\n\n<!-- page 11 -->\n11 \n\n\n\n<!-- Start of picture text -->\nITERATIVE RECURSIVE ADAPTIVE<br>Provide more context information Break down complex problems step by step Flexible and active control of retrieval and generation<br>Query<br>Query Query<br>Judge Retrieve On Demand<br>Retrieve Retrieve<br>Generate Iterate Generate Transformation /Query Retrieve<br>Times Decomposition<br>Generate Generate Transformation /Query<br>Decomposition<br>Judge Jupge<br>Juge<br>Max Times / Threshold Max Depth (Tree)/ Threshold<br>Generate Special Token / Threshold<br>Response Response<br>Response<br><!-- End of picture text -->\n\nFig. 5. In addition to the most common once retrieval, RAG also includes three types of retrieval augmentation processes. (left) Iterative retrieval involves alternating between retrieval and generation, allowing for richer and more targeted context from the knowledge base at each step. (Middle) Recursive retrieval involves gradually refining the user query and breaking down the problem into sub-problems, then continuously solving complex problems through retrieval and generation. (Right) Adaptive retrieval focuses on enabling the RAG system to autonomously determine whether external knowledge retrieval is necessary and when to stop retrieval and generation, often utilizing LLM-generated special tokens for control. \n\nbase for LLMs. This approach has been shown to enhance the robustness of subsequent answer generation by offering additional contextual references through multiple retrieval iterations. However, it may be affected by semantic discontinuity and the accumulation of irrelevant information. ITERRETGEN [14] employs a synergistic approach that leverages \u201cretrieval-enhanced generation\u201d alongside \u201cgenerationenhanced retrieval\u201d for tasks that necessitate the reproduction of specific information. The model harnesses the content required to address the input task as a contextual basis for retrieving pertinent knowledge, which in turn facilitates the generation of improved responses in subsequent iterations.\n\n[1] [rag_survey] _2) New Patterns:_ Modular RAG offers remarkable adaptability by allowing module substitution or reconfiguration to address specific challenges. This goes beyond the fixed structures of Naive and Advanced RAG, characterized by a simple \u201cRetrieve\u201d and \u201cRead\u201d mechanism. Moreover, Modular RAG expands this flexibility by integrating new modules or adjusting interaction flow among existing ones, enhancing its applicability across different tasks. \n\nInnovations such as the Rewrite-Retrieve-Read [7]model leverage the LLM\u2019s capabilities to refine retrieval queries through a rewriting module and a LM-feedback mechanism to update rewriting model., improving task performance. Similarly, approaches like Generate-Read [13] replace traditional retrieval with LLM-generated content, while ReciteRead [22] emphasizes retrieval from model weights, enhancing the model\u2019s ability to handle knowledge-intensive tasks. Hybrid retrieval strategies integrate keyword, semantic, and vector searches to cater to diverse queries. Additionally, employing sub-queries and hypothetical document embeddings (HyDE) [11] seeks to improve retrieval relevance by focusing on embedding similarities between generated answers and real documents. \n\nAdjustments in module arrangement and interaction, such as the Demonstrate-Search-Predict (DSP) [23] framework and the iterative Retrieve-Read-Retrieve-Read flow of ITERRETGEN [14], showcase the dynamic use of module outputs to bolster another module\u2019s functionality, illustrating a sophisticated understanding of enhancing module synergy. The flexible orchestration of Modular RAG Flow showcases the benefits of adaptive retrieval through techniques such as FLARE [24] and Self-RAG [25]. This approach transcends the fixed RAG retrieval process by evaluating the necessity of retrieval based on different scenarios. Another benefit of a flexible architecture is that the RAG system can more easily integrate with other technologies (such as fine-tuning or reinforcement learning) [26]. For example, this can involve fine-tuning the retriever for better retrieval results, fine-tuning the generator for more personalized outputs, or engaging in collaborative fine-tuning [27].\n\n[2] [lost_in_the_middle] For example, GPT-3.5-Turbo (16K) with query-aware contextualization achieves perfect performance when evaluated with 300 key-value pairs. \n\nIn contrast, without query-aware contextualization, the worst-case performance is 45.6% (Figure 7). Despite the significant impact on keyvalue retrieval performance, query-aware contextualization minimally affects performance trends in the multi-document question answering task (Figure 9); it slightly improves performance when the relevant information is located at the very beginning of the input context, but slightly decreases performance in other settings.\n\n[3] [lost_in_the_middle] ## **3 How Well Can Language Models Retrieve From Input Contexts?** \n\nGiven that language models struggle to retrieve and use information from the middle of their input contexts in the multi-document question answering task, to what extent can they simply _retrieve_ from input contexts? We study this question with a synthetic key-value retrieval task, which is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context.\n\n[4] [rag_survey] ## _C. Query Optimization_ \n\nOne of the primary challenges with Naive RAG is its direct reliance on the user\u2019s original query as the basis for retrieval. Formulating a precise and clear question is difficult, and imprudent queries result in subpar retrieval effectiveness. Sometimes, the question itself is complex, and the language is not well-organized. Another difficulty lies in language complexity ambiguity. Language models often struggle when dealing with specialized vocabulary or ambiguous abbreviations with multiple meanings. For instance, they may not discern whether \u201cLLM\u201d refers to _large language model_ or a _Master of Laws_ in a legal context. \n\n_1) Query Expansion:_ Expanding a single query into multiple queries enriches the content of the query, providing further context to address any lack of specific nuances, thereby ensuring the optimal relevance of the generated answers. \n\n_Multi-Query_ . By employing prompt engineering to expand queries via LLMs, these queries can then be executed in parallel. The expansion of queries is not random, but rather meticulously designed. \n\n_Sub-Query_ . The process of sub-question planning represents the generation of the necessary sub-questions to contextualize and fully answer the original question when combined. This process of adding relevant context is, in principle, similar to query expansion. Specifically, a complex question can be decomposed into a series of simpler sub-questions using the least-to-most prompting method [92]. \n\n_Chain-of-Verification(CoVe)_ . The expanded queries undergo validation by LLM to achieve the effect of reducing hallucinations. Validated expanded queries typically exhibit higher reliability [93]. \n\n\n\n<!-- page 9 -->\n9 \n\n_2) Query Transformation:_ The core concept is to retrieve chunks based on a transformed query instead of the user\u2019s original query. \n\n_Query Rewrite_ .The original queries are not always optimal for LLM retrieval, especially in real-world scenarios. Therefore, we can prompt LLM to rewrite the queries. In addition to using LLM for query rewriting, specialized smaller language models, such as RRR (Rewrite-retrieve-read) [7].\n\nClaims:\n- The ITERRETGEN model employs a synergistic approach.\n- The ITERRETGEN model leverages retrieval-enhanced generation.\n- The ITERRETGEN model leverages generation-enhanced retrieval.\n- The information about the ITERRETGEN model is sourced from a survey.\n- The specific source is section A. Iterative Retrieval of the rag_survey.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The ITERRETGEN model employs a synergistic approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ITERRETGEN model leverages retrieval-enhanced generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ITERRETGEN model leverages generation-enhanced retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The information about the ITERRETGEN model is sourced from a survey.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The specific source is section A. Iterative Retrieval of the rag_survey.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 168,
+    "prompt_eval_count": 1633,
+    "total_duration": 2806980345
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers differ in their primary focus and utilization of external knowledge sources as follows:\n\n*   **rag_survey** describes a broad spectrum of retrieval sources, noting that **unstructured text** is the mainstream source. However, it highlights an expansion to include **semi-structured data** (such as PDFs and tables) and **structured data** (such as Knowledge Graphs). It also identifies a growing trend of using **LLM-generated content** as a retrieval source to leverage internal model knowledge.\n*   **graphrag** specifically utilizes **structured data** in the form of an **entity knowledge graph**. It builds a graph index from source documents and uses community summaries derived from this graph structure to answer global questions, distinguishing it from methods that rely solely on retrieving individual text records.\n*   **crag** primarily relies on **unstructured documents** from a static corpus but distinguishes itself by integrating **large-scale web searches** as an additional external knowledge source. It uses web search to correct or supplement retrieval results when the initial documents from the static corpus are deemed irrelevant or ambiguous.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"rag_survey describes a broad spectrum of retrieval sources.\",\n    \"rag_survey notes that unstructured text is the mainstream retrieval source.\",\n    \"rag_survey highlights an expansion to include semi-structured data.\",\n    \"rag_survey identifies PDFs as an example of semi-structured data.\",\n    \"rag_survey identifies tables as an example of semi-structured data.\",\n    \"rag_survey highlights an expansion to include structured data.\",\n    \"rag_survey identifies Knowledge Graphs as an example of structured data.\",\n    \"rag_survey identifies a growing trend of using LLM-generated content as a retrieval source.\",\n    \"rag_survey states that LLM-generated content is used to leverage internal model knowledge.\",\n    \"graphrag specifically utilizes structured data.\",\n    \"graphrag utilizes structured data in the form of an entity knowledge graph.\",\n    \"graphrag builds a graph index from source documents.\",\n    \"graphrag uses community summaries derived from its graph structure to answer global questions.\",\n    \"graphrag distinguishes itself from methods that rely solely on retrieving individual text records.\",\n    \"crag primarily relies on unstructured documents from a static corpus.\",\n    \"crag integrates large-scale web searches as an additional external knowledge source.\",\n    \"crag uses web search to correct retrieval results when initial documents are deemed irrelevant.\",\n    \"crag uses web search to supplement retrieval results when initial documents are deemed ambiguous.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 306,
+    "prompt_eval_count": 259,
+    "total_duration": 4839501314
+  }
+}

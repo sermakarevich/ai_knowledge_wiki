@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nTwo papers in the corpus propose specific methods to improve the retrieval step itself:\n\n1. **CRAG (Corrective RAG)**: Proposes a retrieval evaluator that scores the relevance of retrieved documents and triggers corrective actions. Specifically, it introduces (a) a lightweight retrieval evaluator that quantifies relevance into three confidence levels (Correct, Incorrect, Ambiguous), (b) a document refinement process (knowledge decomposition, filtering, and recomposition) for the 'Correct' case, and (c) web search as a complementary knowledge source for the 'Incorrect' case. These are all direct interventions on the retrieval step to improve its robustness.\n\n2. **RAG Survey**: Discusses several methods explicitly targeting retrieval improvement, including: (a) Query Transformation techniques (Query Rewrite, HyDE, Step-back Prompting) to optimize what is retrieved; (b) Query Routing methods (Metadata Router/Filter, Semantic Router) to direct queries to appropriate retrieval pipelines; and (c) Fine-tuning Embedding Models using LLM-supervised signals (LSR, PROMPTAGATOR, LLM-Embedder, REPLUG) to improve the quality of the retrieval model itself.\n\nGraphRAG, while it introduces a novel graph-based indexing structure, primarily focuses on the summarization and generation pipeline for global sensemaking rather than on improving the retrieval mechanism itself.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Two papers in the corpus propose specific methods to improve the retrieval step.\",\n    \"CRAG proposes a retrieval evaluator that scores the relevance of retrieved documents.\",\n    \"CRAG's retrieval evaluator triggers corrective actions based on relevance scores.\",\n    \"CRAG introduces a lightweight retrieval evaluator.\",\n    \"CRAG's retrieval evaluator quantifies relevance into three confidence levels.\",\n    \"The three confidence levels in CRAG are Correct, Incorrect, and Ambiguous.\",\n    \"CRAG introduces a document refinement process for the 'Correct' case.\",\n    \"CRAG's document refinement process includes knowledge decomposition.\",\n    \"CRAG's document refinement process includes filtering.\",\n    \"CRAG's document refinement process includes recomposition.\",\n    \"CRAG uses web search as a complementary knowledge source for the 'Incorrect' case.\",\n    \"CRAG's methods are direct interventions on the retrieval step.\",\n    \"CRAG's methods aim to improve the robustness of the retrieval step.\",\n    \"The RAG Survey discusses methods targeting retrieval improvement.\",\n    \"The RAG Survey discusses Query Transformation techniques.\",\n    \"Query Transformation techniques include Query Rewrite.\",\n    \"Query Transformation techniques include HyDE.\",\n    \"Query Transformation techniques include Step-back Prompting.\",\n    \"Query Transformation techniques are used to optimize what is retrieved.\",\n    \"The RAG Survey discusses Query Routing methods.\",\n    \"Query Routing methods include Metadata Router/Filter.\",\n    \"Query Routing methods include Semantic Router.\",\n    \"Query Routing methods direct queries to appropriate retrieval pipelines.\",\n    \"The RAG Survey discusses Fine-tuning Embedding Models.\",\n    \"Fine-tuning Embedding Models uses LLM-supervised signals.\",\n    \"LSR is a method for fine-tuning embedding models.\",\n    \"PROMPTAGATOR is a method for fine-tuning embedding models.\",\n    \"LLM-Embedder is a method for fine-tuning embedding models.\",\n    \"REPLUG is a method for fine-tuning embedding models.\",\n    \"Fine-tuning Embedding Models aims to improve the quality of the retrieval model.\",\n    \"GraphRAG introduces a novel graph-based indexing structure.\",\n    \"GraphRAG primarily focuses on the summarization and generation pipeline.\",\n    \"GraphRAG focuses on global sensemaking.\",\n    \"GraphRAG does not primarily focus on improving the retrieval mechanism itself.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 511,
+    "prompt_eval_count": 314,
+    "total_duration": 10138969696
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **KGP [91]**: Proposes a method of building an index between multiple documents using a **Knowledge Graph (KG)**. This structure consists of nodes representing paragraphs or structures (pages, tables) and edges indicating semantic/lexical similarity or structural relationships, addressing retrieval in multi-document environments [rag_survey \u00a7Knowledge Graph index].\n*   **G-Retriever [84]**: Integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension. It employs the **Prize-Collecting Steiner Tree (PCST)** optimization problem for targeted graph retrieval, moving beyond simple chunk matching [rag_survey \u00a7Structured data].\n*   **Raptor**: Proposes a **collapsed tree approach** for retrieval. This method searches through all nodes in a hierarchical tree simultaneously to retrieve information at the correct level of granularity, offering greater flexibility than standard tree traversal or flat retrieval [raptor \u00a75].\n*   **Selfmem [17]**: Utilizes an **iterative** approach where it creates an unbounded memory pool with a retrieval-enhanced generator. It uses a memory selector to choose outputs that serve as dual problems to the original question, thereby self-enhancing the generative model through a self-reflective loop [rag_survey \u00a7LLMs-Generated Content].\n*   **GenRead [13]**: Replaces the standard retriever with an **LLM generator**, finding that LLM-generated contexts often contain more accurate answers due to better alignment with pre-training objectives, effectively using the model's internal knowledge as an alternative to external flat retrieval [rag_survey \u00a7LLMs-Generated Content].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"KGP proposes a method of building an index between multiple documents using a Knowledge Graph.\",\n    \"The KGP structure consists of nodes representing paragraphs or structures such as pages and tables.\",\n    \"The KGP structure consists of edges indicating semantic or lexical similarity.\",\n    \"The KGP structure consists of edges indicating structural relationships.\",\n    \"KGP addresses retrieval in multi-document environments.\",\n    \"G-Retriever integrates Graph Neural Networks, LLMs, and RAG to enhance graph comprehension.\",\n    \"G-Retriever employs the Prize-Collecting Steiner Tree optimization problem for targeted graph retrieval.\",\n    \"G-Retriever moves beyond simple chunk matching.\",\n    \"Raptor proposes a collapsed tree approach for retrieval.\",\n    \"The Raptor method searches through all nodes in a hierarchical tree simultaneously.\",\n    \"The Raptor method retrieves information at the correct level of granularity.\",\n    \"Raptor offers greater flexibility than standard tree traversal.\",\n    \"Raptor offers greater flexibility than flat retrieval.\",\n    \"Selfmem utilizes an iterative approach.\",\n    \"Selfmem creates an unbounded memory pool with a retrieval-enhanced generator.\",\n    \"Selfmem uses a memory selector to choose outputs that serve as dual problems to the original question.\",\n    \"Selfmem self-enhances the generative model through a self-reflective loop.\",\n    \"GenRead replaces the standard retriever with an LLM generator.\",\n    \"GenRead finds that LLM-generated contexts often contain more accurate answers.\",\n    \"GenRead attributes the accuracy of LLM-generated contexts to better alignment with pre-training objectives.\",\n    \"GenRead uses the model's internal knowledge as an alternative to external flat retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 369,
+    "prompt_eval_count": 399,
+    "total_duration": 3161802349
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR**: This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of retrieving only short contiguous chunks. It constructs a tree with differing levels of summarization to integrate information across lengthy documents and improve performance on complex, multi-step reasoning tasks [raptor \u00a7Abstract].\n*   **GraphRAG**: This paper proposes a \"GraphRAG Approach to Query-Focused Summarization,\" addressing the need for global summarization and handling complex search scenarios where information is highly specialized or nuanced [graphrag \u00a7Title].\n*   **MultiHop-RAG**: Cited in the references, this paper focuses on \"Benchmarking retrieval-augmented generation for multi-hop queries\" [graphrag \u00a7References].\n*   **HotpotQA**: Cited in the references, this dataset is designed for \"diverse, explainable multi-hop question answering\" [graphrag \u00a7References].\n*   **IRCoT**: This method uses chain-of-thought to guide the retrieval process and refines the chain-of-thought with obtained retrieval results, addressing multi-step reasoning [rag_survey \u00a7B. Recursive Retrieval].\n*   **ToC (Tree of Clarifications)**: This approach creates a clarification tree to systematically optimize ambiguous parts of a query, which is useful in complex search scenarios where user needs are not entirely clear [rag_survey \u00a7B. Recursive Retrieval].\n*   **Lost in the middle**: Cited in the references, this paper investigates \"How language models use long contexts\" [graphrag \u00a7References].\n*   **Fabula**: Cited in the references, this work involves \"Intelligence report generation using retrieval-augmented narrative construction",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR introduces a method for recursive abstractive processing for tree-organized retrieval.\",\n    \"RAPTOR addresses the limitation of retrieving only short contiguous chunks.\",\n    \"RAPTOR constructs a tree with differing levels of summarization.\",\n    \"RAPTOR integrates information across lengthy documents.\",\n    \"RAPTOR improves performance on complex, multi-step reasoning tasks.\",\n    \"GraphRAG proposes a GraphRAG Approach to Query-Focused Summarization.\",\n    \"GraphRAG addresses the need for global summarization.\",\n    \"GraphRAG handles complex search scenarios where information is highly specialized or nuanced.\",\n    \"MultiHop-RAG focuses on benchmarking retrieval-augmented generation for multi-hop queries.\",\n    \"HotpotQA is a dataset designed for diverse, explainable multi-hop question answering.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT refines the chain-of-thought with obtained retrieval results.\",\n    \"IRCoT addresses multi-step reasoning.\",\n    \"ToC creates a clarification tree to systematically optimize ambiguous parts of a query.\",\n    \"ToC is useful in complex search scenarios where user needs are not entirely clear.\",\n    \"Lost in the middle investigates how language models use long contexts.\",\n    \"Fabula involves intelligence report generation using retrieval-augmented narrative construction.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 297,
+    "prompt_eval_count": 422,
+    "total_duration": 58481596456
+  }
+}

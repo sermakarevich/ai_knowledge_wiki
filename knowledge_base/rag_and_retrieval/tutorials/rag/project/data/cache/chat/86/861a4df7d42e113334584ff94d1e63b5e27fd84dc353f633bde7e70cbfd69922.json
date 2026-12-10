@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: According to the paper, what are the two specific consequences of choosing chunk sizes that are too small or too long in the Index process?\nReference answer: If chunks are too small, certain questions cannot be answered; if chunks are too long, the answers include generated noise.\nModel's answer: According to the paper, if chunks are too small, certain questions cannot be answered. If chunks are too long, the answers include generated noise.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model's answer accurately captures both specific consequences mentioned in the reference answer without adding any incorrect information.\"\n}",
+  "usage": {
+    "eval_count": 38,
+    "prompt_eval_count": 177,
+    "total_duration": 884332661
+  }
+}

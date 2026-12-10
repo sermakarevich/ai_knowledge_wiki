@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (rag_survey)**\nThe survey presents a broad, categorical framework for evaluating Retrieval-Augmented Generation (RAG) systems. It categorizes metrics by specific \"evaluation aspects\" such as Context Relevance, Faithfulness, Answer Relevance, and Robustness [rag_survey \u00a7C. Evaluation Aspects]. It lists traditional metrics like Accuracy, BLEU, ROUGE, and NDCG, mapping them to these aspects in Table III [rag_survey \u00a7C. Evaluation Aspects]. The text explicitly notes that these are \"traditional measures\" and not yet a \"mature or standardized approach,\" while also mentioning the existence of custom metrics tailored to RAG nuances [rag_survey \u00a7C. Evaluation Aspects]. Furthermore, it highlights the use of automated tools (like RAGAS and ARES) that employ LLMs to adjudicate quality scores [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\n**Passage B (crag)**\nThe CRAG paper adopts a task-specific, comparative approach. It selects specific metrics based on the nature of the generation task: **Accuracy** for short-form generation (PopQA), true-or-false questions (PubHealth), and multiple-choice questions (Arc-Challenge), and **FactScore** for long-form generation (Biography) [crag \u00a75.1 Tasks, Datasets and Metrics]. The authors justify this choice by stating that they use the same metrics as previous work to ensure comparability, as their method aims to improve retrieval quality within the same framework as standard RAG baselines [crag \u00a75.1 Tasks, Datasets and Metrics].\n\n**Key Difference:**\nPassage A focuses on defining a **taxonomy of evaluation aspects** and mapping various traditional and LLM-based metrics to those aspects to assess different qualities of",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A presents a broad, categorical framework for evaluating RAG systems.\",\n    \"Passage A categorizes metrics by specific evaluation aspects.\",\n    \"Context Relevance is an evaluation aspect mentioned in Passage A.\",\n    \"Faithfulness is an evaluation aspect mentioned in Passage A.\",\n    \"Answer Relevance is an evaluation aspect mentioned in Passage A.\",\n    \"Robustness is an evaluation aspect mentioned in Passage A.\",\n    \"Passage A lists Accuracy as a traditional metric.\",\n    \"Passage A lists BLEU as a traditional metric.\",\n    \"Passage A lists ROUGE as a traditional metric.\",\n    \"Passage A lists NDCG as a traditional metric.\",\n    \"Passage A maps traditional metrics to evaluation aspects in Table III.\",\n    \"Passage A notes that the listed metrics are traditional measures.\",\n    \"Passage A states that there is not yet a mature or standardized approach to RAG evaluation.\",\n    \"Passage A mentions the existence of custom metrics tailored to RAG nuances.\",\n    \"Passage A highlights the use of automated tools for evaluation.\",\n    \"RAGAS is an automated tool mentioned in Passage A.\",\n    \"ARES is an automated tool mentioned in Passage A.\",\n    \"The automated tools mentioned in Passage A employ LLMs to adjudicate quality scores.\",\n    \"Passage B adopts a task-specific, comparative approach to evaluation.\",\n    \"Passage B selects metrics based on the nature of the generation task.\",\n    \"Passage B uses Accuracy for short-form generation tasks.\",\n    \"PopQA is a dataset used for short-form generation in Passage B.\",\n    \"Passage B uses Accuracy for true-or-false questions.\",\n    \"PubHealth is a dataset used for true-or-false questions in Passage B.\",\n    \"Passage B uses Accuracy for multiple-choice questions.\",\n    \"Arc-Challenge is a dataset used for multiple-choice questions in Passage B.\",\n    \"Passage B uses FactScore for long-form generation tasks.\",\n    \"Biography is a dataset used for long-form generation in Passage B.\",\n    \"Passage B justifies its metric choice by using the same metrics as previous work.\",\n    \"Passage B states that using the same metrics ensures comparability.\",\n    \"Passage B states that its method aims to improve retrieval quality within the same framework as standard RAG baselines.\",\n    \"Passage A focuses on defining a taxonomy of evaluation aspects.\",\n    \"Passage A maps various traditional and LLM-based metrics to evaluation aspects.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 551,
+    "prompt_eval_count": 422,
+    "total_duration": 28868880507
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (SELF-RAG)** focuses on **task-specific performance metrics** and **inference-time customization effects**. It evaluates the model using standard benchmarks like PopQA, PubHealth, and ASQA, measuring outcomes such as **citation precision** and **MAUVE scores** [self_rag \u00a74 EXPERIMENTS > 5.2 ANALYSIS]. It specifically analyzes how adjusting the weighting of critique tokens (e.g., **IS SUP**) at inference time impacts these metrics, noting that increasing the weight for support improves citation precision but lowers MAUVE scores [self_rag \u00a74 EXPERIMENTS > 5.2 ANALYSIS].\n\n**Passage B (RAG Survey)** provides a **categorical framework** for evaluation aspects rather than specific task results. It summarizes metrics applicable to various evaluation dimensions such as **Context Relevance**, **Faithfulness**, **Answer Relevance**, and **Noise Robustness** [rag_survey \u00a7C. Evaluation Aspects]. It lists traditional measures like **Accuracy**, **BLEU**, **ROUGE**, **MRR**, and **NDCG** mapped to these aspects in Table III [rag_survey \u00a7C. Evaluation Aspects]. Additionally, it highlights the use of automated tools like **RAGAS**, **ARES**, and **TruLens** that employ LLMs to adjudicate quality scores, as well as benchmarks like **RGB**, **RECALL**, and **CRUD** [rag_survey \u00a7D. Evaluation Benchmarks and Tools].\n\nIn summary, Passage A reports empirical results on specific datasets using specific metrics (precision, MAUVE) to demonstrate the impact of its self-reflection mechanism, while Passage B categorizes a broader set of traditional and LLM-based metrics and tools applicable to general RAG evaluation aspects.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A focuses on task-specific performance metrics.\",\n    \"Passage A focuses on inference-time customization effects.\",\n    \"Passage A evaluates the model using the PopQA benchmark.\",\n    \"Passage A evaluates the model using the PubHealth benchmark.\",\n    \"Passage A evaluates the model using the ASQA benchmark.\",\n    \"Passage A measures citation precision.\",\n    \"Passage A measures MAUVE scores.\",\n    \"Passage A analyzes how adjusting the weighting of critique tokens impacts metrics.\",\n    \"Passage A notes that increasing the weight for support improves citation precision.\",\n    \"Passage A notes that increasing the weight for support lowers MAUVE scores.\",\n    \"Passage B provides a categorical framework for evaluation aspects.\",\n    \"Passage B does not provide specific task results.\",\n    \"Passage B summarizes metrics applicable to Context Relevance.\",\n    \"Passage B summarizes metrics applicable to Faithfulness.\",\n    \"Passage B summarizes metrics applicable to Answer Relevance.\",\n    \"Passage B summarizes metrics applicable to Noise Robustness.\",\n    \"Passage B lists Accuracy as a traditional measure.\",\n    \"Passage B lists BLEU as a traditional measure.\",\n    \"Passage B lists ROUGE as a traditional measure.\",\n    \"Passage B lists MRR as a traditional measure.\",\n    \"Passage B lists NDCG as a traditional measure.\",\n    \"Passage B maps traditional measures to evaluation aspects in Table III.\",\n    \"Passage B highlights the use of the automated tool RAGAS.\",\n    \"Passage B highlights the use of the automated tool ARES.\",\n    \"Passage B highlights the use of the automated tool TruLens.\",\n    \"The tools RAGAS, ARES, and TruLens employ LLMs to adjudicate quality scores.\",\n    \"Passage B highlights the benchmark RGB.\",\n    \"Passage B highlights the benchmark RECALL.\",\n    \"Passage B highlights the benchmark CRUD.\",\n    \"Passage A reports empirical results on specific datasets.\",\n    \"Passage A uses specific metrics to demonstrate the impact of its self-reflection mechanism.\",\n    \"Passage B categorizes a broader set of traditional metrics.\",\n    \"Passage B categorizes a broader set of LLM-based metrics.\",\n    \"Passage B categorizes tools applicable to general RAG evaluation aspects.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 520,
+    "prompt_eval_count": 420,
+    "total_duration": 17520613920
+  }
+}

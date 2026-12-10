@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose specific methods to improve the retrieval step:\n\n*   **RRR (Rewrite-retrieve-read) [7]**: Proposed as a specialized smaller language model for query rewriting, which is a pre-retrieval optimization strategy [rag_survey \u00a7Pre-retrieval process].\n*   **BEQUE [9]**: An implementation of query rewriting in Taobao that enhances recall effectiveness for long-tail queries [rag_survey \u00a7Pre-retrieval process].\n*   **HyDE [11]**: Constructs hypothetical documents (assumed answers) to focus on embedding similarity from answer to answer rather than query to document [rag_survey \u00a7Pre-retrieval process].\n*   **Step-back Prompting [10]**: Abstracts the original query to generate a high-level concept question used alongside the original query for retrieval [rag_survey \u00a7Pre-retrieval process].\n*   **Flare [24]**: An adaptive retrieval method that automates the timing of retrieval by monitoring the confidence of the generation process [rag_survey \u00a7C. Adaptive Retrieval].\n*   **Self-RAG [25]**: An adaptive retrieval method that enables LLMs to actively determine the optimal moments and content for retrieval [rag_survey \u00a7C. Adaptive Retrieval].\n*   **Graph-Toolformer [109]**: Divides the retrieval process into distinct steps where LLMs proactively use retrievers and apply Self-Ask techniques to initiate search queries [rag_survey \u00a7C. Adaptive Retrieval].\n*   **WebGPT [110]**: Integrates a reinforcement learning framework to train GPT-3 to autonomously use a search engine, including navigating search engine queries and browsing results [rag_survey \u00a7C. Adaptive Retrieval].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RRR (Rewrite-retrieve-read) is a specialized smaller language model for query rewriting.\",\n    \"RRR is a pre-retrieval optimization strategy.\",\n    \"BEQUE is an implementation of query rewriting in Taobao.\",\n    \"BEQUE enhances recall effectiveness for long-tail queries.\",\n    \"HyDE constructs hypothetical documents to focus on embedding similarity.\",\n    \"HyDE focuses on embedding similarity from answer to answer rather than query to document.\",\n    \"Step-back Prompting abstracts the original query to generate a high-level concept question.\",\n    \"Step-back Prompting uses the generated high-level concept question alongside the original query for retrieval.\",\n    \"Flare is an adaptive retrieval method.\",\n    \"Flare automates the timing of retrieval by monitoring the confidence of the generation process.\",\n    \"Self-RAG is an adaptive retrieval method.\",\n    \"Self-RAG enables LLMs to actively determine the optimal moments and content for retrieval.\",\n    \"Graph-Toolformer divides the retrieval process into distinct steps.\",\n    \"Graph-Toolformer uses LLMs to proactively use retrievers.\",\n    \"Graph-Toolformer applies Self-Ask techniques to initiate search queries.\",\n    \"WebGPT integrates a reinforcement learning framework to train GPT-3.\",\n    \"WebGPT trains GPT-3 to autonomously use a search engine.\",\n    \"WebGPT includes navigating search engine queries and browsing results.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 318,
+    "prompt_eval_count": 408,
+    "total_duration": 2737763360
+  }
+}

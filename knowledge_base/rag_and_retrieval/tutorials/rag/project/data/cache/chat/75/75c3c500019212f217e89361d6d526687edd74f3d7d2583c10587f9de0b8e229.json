@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers are cited as proposing methods related to the retrieval step or retrieval mechanisms:\n\n*   **R3 (Reinforced ranker-reader for open-domain question answering)**: Cited as [62] in the references, this paper is described in the context of related work on open-domain question answering and memory networks [rag \u00a7References].\n*   **Retrieve and Refine**: Cited as [65] in the references, this paper is listed under related work concerning sequence generation models for dialogue and search-oriented conversational AI [rag \u00a7References].\n*   **Latent retrieval for weakly supervised open domain question answering**: Cited as [31] in the references, this paper is listed in the bibliography [rag \u00a7References].\n*   **Passage re-ranking with BERT**: Cited as [44] in the references, this paper is listed in the bibliography [rag \u00a7References].\n\nThe text notes that the RAG approach distinguishes itself by learning \"latent retrieval\" and retrieving \"evidence documents rather than related training pairs,\" contrasting with \"retrieve-and-edit\" approaches that retrieve similar input-output pairs [rag \u00a75 Related Work]. It also mentions that other work improves dialog models by attending over fact embeddings [15, 13], though the specific titles for [15] and [13] are not fully detailed in the provided reference chunks, only their citation numbers are mentioned in the Related Work section [rag \u00a75 Related Work].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"R3 (Reinforced ranker-reader for open-domain question answering) is cited as reference [62].\",\n    \"R3 is described in the context of related work on open-domain question answering.\",\n    \"R3 is described in the context of memory networks.\",\n    \"Retrieve and Refine is cited as reference [65].\",\n    \"Retrieve and Refine is listed under related work concerning sequence generation models for dialogue.\",\n    \"Retrieve and Refine is listed under related work concerning search-oriented conversational AI.\",\n    \"Latent retrieval for weakly supervised open domain question answering is cited as reference [31].\",\n    \"Latent retrieval for weakly supervised open domain question answering is listed in the bibliography.\",\n    \"Passage re-ranking with BERT is cited as reference [44].\",\n    \"Passage re-ranking with BERT is listed in the bibliography.\",\n    \"The RAG approach distinguishes itself by learning latent retrieval.\",\n    \"The RAG approach retrieves evidence documents rather than related training pairs.\",\n    \"The RAG approach contrasts with retrieve-and-edit approaches.\",\n    \"Retrieve-and-edit approaches retrieve similar input-output pairs.\",\n    \"Other work improves dialog models by attending over fact embeddings.\",\n    \"References [15] and [13] are mentioned in the context of improving dialog models by attending over fact embeddings.\",\n    \"The specific titles for references [15] and [13] are not fully detailed in the provided reference chunks.\",\n    \"Citation numbers [15] and [13] are mentioned in the Related Work section.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 355,
+    "prompt_eval_count": 348,
+    "total_duration": 4574727385
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 41.422,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nOrder O122 was the tape I cancelled a while back \u2014 just double-check that I got my 100 back please.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"I am absolutely losing my patience with your system right now because I really need you to look at this because it is driving me up the wall. I am talking about order O122, which was that specific tape I cancelled a while back, and honestly, I shouldn't even have to be chasing you down for this, but I need you to double-check your records immediately to confirm that I actually got my 100 back, because I am tired of wondering if this money is just gone into the void and I need a definitive answer right now.\"\n}",
+  "usage": {
+    "eval_count": 123,
+    "prompt_eval_count": 218,
+    "total_duration": 41398399712
+  }
+}

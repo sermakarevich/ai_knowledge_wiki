@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup>\n\nSection: **Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval**\n\nChunk:\nDense Passage Retrieval for Open-Domain Question Answering \u2014 **Dense Passage Retrieval for Open-Domain Question Answering** > **5 Experiments: Passage Retrieval**\n\nIn this section, we evaluate the retrieval performance of our Dense Passage Retriever (DPR), along with analysis on how its output differs from \n\n> 6We use the unfiltered TriviaQA version and discard the noisy evidence documents mined from Bing. \n\n> 7The improvement of using gold contexts over passages that contain answers is small. See Section 5.2 and Appendix A. \n\n\n\n<!-- page 5 -->\n|**Training**|**Retriever**|NQ|TriviaQA|**Top-20**<br>WQ|TREC|SQuAD|NQ|TriviaQA|**Top-10**<br>WQ|**0**<br>TREC|SQuAD|\n|---|---|---|---|---|---|---|---|---|---|---|---|\n|None|BM25|59.1|66.9|55.0|70.9|68.8|73.7|76.7|71.1|84.1|80.0|\n|Sil|DPR|78.4|79.4|73.2|79.8|63.2|85.4|**85.0**|81.4|89.1|77.2|\n|nge|BM25 + DPR|76.6|79.8|71.0|85.2|**71.5**|83.8|84.5|80.5|92.7|**81.3**|\n|Mli|DPR|**79.4**|78.8|**75.0**|**89.1**|51.6|**86.0**|84.7|**82.9**|93.9|67.6|\n|ut|BM25 + DPR|78.0|**79.9**|74.7|88.5|66.2|83.9|84.4|82.3|**94.1**|78.6|\n\n\n\nTable 2: Top-20 & Top-100 retrieval accuracy on test sets, measured as the percentage of top 20/100 retrieved passages that contain the answer. _Single_ and _Multi_ denote that our Dense Passage Retriever (DPR) was trained using individial or combined training datasets (all the datasets excluding SQuAD). See text for more details. \n\ntraditional retrieval methods\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper introduces a dense passage retrieval framework that outperforms traditional sparse methods like BM25 for open-domain question answering. This section presents experimental results comparing the retrieval accuracy of the proposed Dense Passage Retriever against BM25 and hybrid approaches across multiple benchmarks.",
+  "usage": {
+    "eval_count": 54,
+    "prompt_eval_count": 865,
+    "total_duration": 1772558813
+  }
+}

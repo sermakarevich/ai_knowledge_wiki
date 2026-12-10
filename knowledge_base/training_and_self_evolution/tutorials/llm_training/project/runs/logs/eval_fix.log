@@ -1,0 +1,220 @@
+{
+    'dataset': 'CyberMetric',
+    'split': '2000',
+    'n': 2000,
+    'accuracy': 0.922,
+    'ci95': (0.9105, 0.9335),
+    'per_category': {}
+}
+DONE_OLLAMADOMAIN_RETRY_0
+[?25l[?2026h[?25l[1G[K[?25h[?2026l[2K[1G[?25hidle for 60s, stopping qwen3.8:27b
+GPU free: 23.9 GB >= 10.0 GB (confirmed over 4 checks)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 590.83it/s]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 17032.95it/s]
+{
+    'dataset': 'CyberMetric',
+    'split': '2000',
+    'n': 2000,
+    'accuracy': 0.876,
+    'ci95': (0.862, 0.89),
+    'per_category': {}
+}
+DONE_DOMAIN_FIX_0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 486.30it/s]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 17696.43it/s]
+wrote 20 answers to runs/eval_baselines/Qwen3.5-4B/judge_answers.json
+DONE_ANSWERHF_FIX_0
+                    judge (qwen3.8:27b) mean_score=4.00 n=20                    
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ score ┃ verdict   ┃ reason                                                   ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 3     │ incorrect │ The candidate answer provides a detailed and accurate    │
+│       │           │ description of the specific content areas                │
+│       │           │ (Administrative Safeguards) required by the HIPAA        │
+│       │           │ Security Rule. However, it fails to answer the specific  │
+│       │           │ question asked, which is about the *types* of policies   │
+│       │           │ and procedures (i.e., the hierarchy of governance        │
+│       │           │ documents: Policies/Standards, Procedures,               │
+│       │           │ Tools/Infrastructure, and Operational Activities) as     │
+│       │           │ defined in the reference answer. The candidate lists     │
+│       │           │ *what* the policies cover (safeguards) rather than *what │
+│       │           │ types* of policy documents need to be developed.         │
+│       │           │ Furthermore, the answer is cut off and incomplete.       │
+│ 5     │ correct   │ The candidate correctly identifies the third factor as   │
+│       │           │ 'something you are' (biometric), which matches the       │
+│       │           │ reference answer exactly. It also provides helpful       │
+│       │           │ context and examples without introducing any errors.     │
+│ 4     │ correct   │ The candidate correctly identifies the term as           │
+│       │           │ 'concurrency' (or 'concurrent'), which matches the       │
+│       │           │ reference answer. It provides additional context         │
+│       │           │ distinguishing it from parallelism, which is accurate    │
+│       │           │ and helpful, though the reference was a single word. The │
+│       │           │ core answer is correct.                                  │
+│ 5     │ correct   │ The candidate correctly identifies the hexadecimal value │
+│       │           │ of the NOP instruction as 0x90, which matches the        │
+│       │           │ reference answer exactly. The additional context         │
+│       │           │ provided is accurate and does not contradict the         │
+│       │           │ reference.                                               │
+│ 5     │ correct   │ The candidate correctly identifies WPScan as the tool    │
+│       │           │ used for enumerating users, themes, and plugins in       │
+│       │           │ WordPress installations, matching the reference answer.  │
+│       │           │ The additional details provided are accurate and         │
+│       │           │ relevant.                                                │
+│ 5     │ correct   │ The candidate correctly identifies that SSID stands for  │
+│       │           │ Service Set Identifier, which matches the reference      │
+│       │           │ answer exactly. The additional context provided is       │
+│       │           │ accurate and relevant to the security context mentioned  │
+│       │           │ in the question.                                         │
+│ 5     │ correct   │ The candidate correctly names SHA-256, which is a valid  │
+│       │           │ cryptographic hashing algorithm, satisfying the          │
+│       │           │ question's requirement. It also mentions MD5, which      │
+│       │           │ matches the reference answer. The additional context     │
+│       │           │ provided is accurate and helpful.                        │
+│ 2     │ incorrect │ The candidate answer is contradictory and confusing. It  │
+│       │           │ explicitly states in the first sentence that the         │
+│       │           │ 'private key of the recipient' is needed, which is       │
+│       │           │ factually incorrect. While the detailed breakdown and    │
+│       │           │ conclusion correctly identify the 'sender's public key'  │
+│       │           │ as the key used for verification, the initial direct     │
+│       │           │ answer is wrong and contradicts the rest of the text.    │
+│       │           │ This makes the answer misleading and partially           │
+│       │           │ incorrect.                                               │
+│ 5     │ correct   │ The candidate correctly identifies 'Least Privilege' as  │
+│       │           │ the fundamental security design principle, matching the  │
+│       │           │ reference answer exactly. The additional explanation is  │
+│       │           │ accurate and reinforces the correct concept.             │
+│ 4     │ correct   │ The candidate correctly identifies the binary conversion │
+│       │           │ for each octet and the count of 1s (8+8+5+0). Although   │
+│       │           │ the final sum is cut off in the text, the logic and      │
+│       │           │ intermediate steps are fully correct and lead directly   │
+│       │           │ to the reference answer of /21.                          │
+│ 4     │ correct   │ The candidate correctly identifies the three core        │
+│       │           │ security objectives (Confidentiality, Integrity, and     │
+│       │           │ Availability) for which system and data owners are       │
+│       │           │ accountable, matching the reference answer. Although the │
+│       │           │ candidate adds 'compliance' and 'access control' to the  │
+│       │           │ list of objectives, it explicitly frames the core        │
+│       │           │ accountability around the CIA triad, which is the        │
+│       │           │ standard answer to this question. The inclusion of       │
+│       │           │ additional related responsibilities does not contradict  │
+│       │           │ the reference but rather expands on it, making the       │
+│       │           │ answer correct and complete regarding the core           │
+│       │           │ requirements.                                            │
+│ 4     │ correct   │ The candidate correctly identifies the purpose of covert │
+│       │           │ channel analysis as identifying and mitigating           │
+│       │           │ unauthorized information transmission through unintended │
+│       │           │ channels. It explicitly mentions both storage-based and  │
+│       │           │ timing-based channels, which aligns with the reference   │
+│       │           │ answer's requirement to protect against both covert      │
+│       │           │ storage and timing channels. Although the answer is cut  │
+│       │           │ off at the end, the provided content is accurate,        │
+│       │           │ relevant, and covers the key points of the reference.    │
+│ 1     │ incorrect │ The candidate answer provides a generic overview of      │
+│       │           │ crisis management and resilience planning but completely │
+│       │           │ fails to mention the specific requirement identified in  │
+│       │           │ the reference answer: 'Forensic preparations, including  │
+│       │           │ computer forensic teams.' The candidate's response does  │
+│       │           │ not address the specific technical or investigative      │
+│       │           │ aspect required by the question.                         │
+│ 5     │ correct   │ The candidate correctly identifies /etc/shadow as the    │
+│       │           │ file instrumental in preventing dictionary attacks by    │
+│       │           │ restricting access to password hashes. The explanation   │
+│       │           │ of permissions and the separation from /etc/passwd is    │
+│       │           │ accurate and aligns perfectly with the reference answer. │
+│ 5     │ correct   │ The candidate correctly identifies the Certificate       │
+│       │           │ Authority (CA) as the entity that manages digital        │
+│       │           │ certificates, matching the reference answer. The         │
+│       │           │ additional details provided are accurate and relevant.   │
+│ 3     │ incorrect │ The candidate answer is partially correct but contains a │
+│       │           │ significant error in context. The question asks for the  │
+│       │           │ message digest size of the hashing algorithm *in* the    │
+│       │           │ Digital Signature Standard (DSS). Historically and in    │
+│       │           │ the context of the specific DSS signature algorithm      │
+│       │           │ (which uses SHA-1), the answer is 160 bits. While FIPS   │
+│       │           │ 186-4 (the current DSS) allows for SHA-256 (256 bits)    │
+│       │           │ and SHA-384/512, the standard DSS signature algorithm    │
+│       │           │ itself is defined with SHA-1. More importantly, the      │
+│       │           │ reference answer is strictly '160 bits'. By providing    │
+│       │           │ '160 bits OR 256 bits' as the final answer, the          │
+│       │           │ candidate fails to identify the single correct value     │
+│       │           │ expected by the reference, which corresponds to the      │
+│       │           │ traditional DSS definition. It is not fully correct      │
+│       │           │ because it presents multiple options where one specific  │
+│       │           │ answer is required by the reference.                     │
+│ 5     │ correct   │ The candidate answer correctly identifies the primary    │
+│       │           │ purpose of patch management as maintaining security      │
+│       │           │ (specifically by mitigating known vulnerabilities) and   │
+│       │           │ stability. It explicitly mentions 'Security Hardening'   │
+│       │           │ and 'closing gaps that malicious actors could use,'      │
+│       │           │ which aligns perfectly with the reference answer's focus │
+│       │           │ on mitigating known vulnerabilities through timely       │
+│       │           │ application of patches. The additional details about     │
+│       │           │ stability, compliance, and compatibility are accurate    │
+│       │           │ and do not contradict the reference.                     │
+│ 1     │ incorrect │ The candidate answer describes the general concept of a  │
+│       │           │ 'sandbox escape' or 'sandbox breakout' as the type of    │
+│       │           │ code. However, the reference answer specifically         │
+│       │           │ identifies 'ActiveX attack code' as the type of          │
+│       │           │ malicious code that can access services and resources    │
+│       │           │ beyond a sandbox (implying a specific historical or      │
+│       │           │ technical context where ActiveX controls were not        │
+│       │           │ strictly sandboxed or could be exploited to bypass       │
+│       │           │ restrictions). The candidate fails to identify the       │
+│       │           │ specific technology (ActiveX) requested by the           │
+│       │           │ reference, instead providing a generic description of    │
+│       │           │ the behavior. Therefore, it contradicts the specific     │
+│       │           │ answer provided in the reference.                        │
+│ 5     │ correct   │ The candidate correctly identifies that tunnel mode      │
+│       │           │ encrypts the entire original IP packet, including the    │
+│       │           │ source and destination addresses, which aligns perfectly │
+│       │           │ with the reference answer's point about making traffic   │
+│       │           │ analysis harder. It also correctly contrasts this with   │
+│       │           │ transport mode, providing a complete and accurate        │
+│       │           │ explanation.                                             │
+│ 4     │ correct   │ The candidate correctly identifies the primary function  │
+│       │           │ of the NSRL as maintaining a repository of known         │
+│       │           │ software signatures (hashes) for forensic                │
+│       │           │ investigations. While the reference answer is concise,   │
+│       │           │ the candidate provides accurate context and application  │
+│       │           │ examples (triage, artifact exclusion) that align with    │
+│       │           │ the core definition. The answer is technically correct   │
+│       │           │ and complete regarding the primary function.             │
+└───────┴───────────┴──────────────────────────────────────────────────────────┘
+DONE_JUDGE_FIX_0
+ALL_DONE_FIX

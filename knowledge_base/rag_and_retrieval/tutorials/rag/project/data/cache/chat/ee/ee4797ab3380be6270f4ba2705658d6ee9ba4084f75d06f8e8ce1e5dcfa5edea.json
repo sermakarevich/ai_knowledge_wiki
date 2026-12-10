@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag_survey]\n2) Retrieval. Retrieve the Top k chunks most relevant to the question based on semantic similarity.\n\n[rag_survey]\nAmong them, DenseX [30]proposed the concept of using propositions as retrieval units. Propositions are defined as atomic expressions in the text, each encapsulating a unique factual segment and presented in a concise, self-contained natural language format. This approach aims to enhance retrieval precision and relevance. On the Knowledge Graph (KG), retrieval granularity includes Entity, Triplet, and sub-Graph.\n\n[rag_survey]\nAmong them, DenseX [30]proposed the concept of using propositions as retrieval units. Propositions are defined as atomic expressions in the text, each encapsulating a unique factual segment and presented in a concise, self-contained natural language format. This approach aims to enhance retrieval precision and relevance. On the Knowledge Graph (KG), retrieval granularity includes Entity, Triplet, and sub-Graph. The granularity of retrieval can also be adapted to downstream tasks, such as retrieving Item IDs [40]in recommendation tasks and Sentence pairs [38]. Detailed information is illustrated in Table I. \n\n## _B. Indexing Optimization_ \n\nIn the Indexing phase, documents will be processed, segmented, and transformed into Embeddings to be stored in a vector database. The quality of index construction determines whether the correct context can be obtained in the retrieval phase. \n\n_1) Chunking Strategy:_ The most common method is to split the document into chunks on a fixed number of tokens (e.g., 100, 256, 512) [88]. Larger chunks can capture more context, but they also generate more noise, requiring longer processing time and higher costs. While smaller chunks may not fully convey the necessary context, they do have less noise. However, chunks leads to truncation within sentences, prompting the optimization of a recursive splits and sliding window methods, enabling layered retrieval by merging globally related information across multiple retrieval processes [89]. Nevertheless, these approaches still cannot strike a balance between semantic completeness and context length. Therefore, methods like Small2Big have been proposed, where sentences (small) are used as the retrieval unit, and the preceding and following sentences are provided as (big) context to LLMs [90]. \n\n_2) Metadata Attachments:_ Chunks can be enriched with metadata information such as page number, file name, author,category timestamp. Subsequently, retrieval can be filtered based on this metadata, limiting the scope of the retrieval. Assigning different weights to document timestamps during retrieval can achieve time-aware RAG, ensuring the freshness of knowledge and avoiding outdated information. \n\nIn addition to extracting metadata from the original documents, metadata can also be artificially constructed. For example, adding summaries of paragraph, as well as introducing hypothetical questions.\n\n[rag_survey]\nRetrieve the Top k chunks most relevant to the question based on semantic similarity. 3) Generation.\n\n[seven_failure_points]\nA systematic evaluation framework comparing chunking techniques on metrics like query relevance and retrieval accuracy would benefit the field.\n\nQuestion: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Based on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **DenseX [30]**: Proposes using **propositions** (atomic expressions encapsulating unique factual segments) as retrieval units to enhance precision and relevance, rather than standard chunks [rag_survey \u00a7Retrieval].\n*   **Knowledge Graph (KG) approaches**: The excerpts note that on Knowledge Graphs, retrieval granularity includes **Entity, Triplet, and sub-Graph**, which are structural alternatives to flat chunks [rag_survey \u00a7Retrieval].\n*   **Methods using recursive splits and sliding windows [89]**: These enable **layered retrieval** by merging globally related information across multiple retrieval processes, representing an iterative or multi-step approach [rag_survey \u00a7Indexing Optimization].\n*   **Small2Big [90]**: Proposes a structural alternative where **sentences** are used as the retrieval unit, and preceding/following sentences are provided as context to the LLM, balancing semantic completeness and context length [rag_survey \u00a7Indexing Optimization].\n\nThe excerpts do not explicitly mention \"hierarchical trees\" or \"self-reflective loops\" by name, but the layered retrieval [89] and proposition-based retrieval [30] serve as structural/iterative alternatives to flat top-k chunk retrieval.",
+  "usage": {
+    "eval_count": 280,
+    "prompt_eval_count": 732,
+    "total_duration": 3217973246
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe two papers differ notably in the scope and type of external knowledge sources they discuss:\n\n**RAG Survey** ([rag_survey \u00a7Retrieval Source]) categorizes retrieval sources into three broad types:\n- **Unstructured data** (text): the most widely used source, gathered from corpora such as Wikipedia Dumps, cross-lingual text, and domain-specific data (medical, legal).\n- **Semi-structured data**: combinations of text and table information, such as PDFs, which pose challenges for conventional RAG systems.\n- **Structured data**: knowledge graphs (KGs), described as \"typically verified\" and able to \"provide more precise information,\" with examples like KnowledGPT and G-Retriever.\n\n**CRAG** ([crag \u00a7Task Formulation] and [crag \u00a7Web Search]) works primarily with a **static, limited corpus** of knowledge documents (C = {d\u2081, \u2026, d_N}), retrieved via a retriever (Contriever in their experiments). Its distinctive addition is a **large-scale web search** as a corrective fallback: \"Since retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, large-scale web searches \u2026 are integrated as a strategic extension of RAG\" when the retrieval evaluator judges all retrieved documents as irrelevant.\n\nIn summary, the survey paper treats retrieval sources as a taxonomy spanning unstructured text, semi-structured documents, and structured knowledge graphs, while CRAG focuses on a single static document corpus and augments it with open web search as a corrective mechanism. CRAG does not explicitly discuss knowledge graphs or semi-structured data as retrieval sources, whereas the survey does not describe a corrective web-search fallback.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The two papers differ in the scope of external knowledge sources they discuss.\",\n    \"The two papers differ in the type of external knowledge sources they discuss.\",\n    \"The RAG Survey categorizes retrieval sources into three broad types.\",\n    \"The RAG Survey identifies unstructured data as a retrieval source type.\",\n    \"Unstructured data is defined as text.\",\n    \"Unstructured data is the most widely used retrieval source.\",\n    \"Unstructured data is gathered from corpora such as Wikipedia Dumps.\",\n    \"Unstructured data is gathered from cross-lingual text.\",\n    \"Unstructured data is gathered from domain-specific data such as medical and legal data.\",\n    \"The RAG Survey identifies semi-structured data as a retrieval source type.\",\n    \"Semi-structured data consists of combinations of text and table information.\",\n    \"PDFs are an example of semi-structured data.\",\n    \"Semi-structured data poses challenges for conventional RAG systems.\",\n    \"The RAG Survey identifies structured data as a retrieval source type.\",\n    \"Knowledge graphs are an example of structured data.\",\n    \"Knowledge graphs are described as typically verified.\",\n    \"Knowledge graphs are described as providing more precise information.\",\n    \"KnowledGPT is an example of a system using knowledge graphs.\",\n    \"G-Retriever is an example of a system using knowledge graphs.\",\n    \"CRAG works primarily with a static, limited corpus of knowledge documents.\",\n    \"CRAG uses a retriever to access its corpus.\",\n    \"Contriever is the retriever used in CRAG experiments.\",\n    \"CRAG integrates large-scale web search as a corrective fallback.\",\n    \"Retrieval from static and limited corpora can return sub-optimal documents in terms of scope.\",\n    \"Retrieval from static and limited corpora can return sub-optimal documents in terms of diversity.\",\n    \"Large-scale web searches are integrated as a strategic extension of RAG in CRAG.\",\n    \"Web search is triggered when the retrieval evaluator judges all retrieved documents as irrelevant.\",\n    \"The RAG Survey treats retrieval sources as a taxonomy.\",\n    \"The RAG Survey taxonomy spans unstructured text, semi-structured documents, and structured knowledge graphs.\",\n    \"CRAG focuses on a single static document corpus.\",\n    \"CRAG augments its corpus with open web search.\",\n    \"CRAG uses open web search as a corrective mechanism.\",\n    \"CRAG does not explicitly discuss knowledge graphs as retrieval sources.\",\n    \"CRAG does not explicitly discuss semi-structured data as retrieval sources.\",\n    \"The RAG Survey does not describe a corrective web-search fallback.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 579,
+    "prompt_eval_count": 394,
+    "total_duration": 4736841470
+  }
+}

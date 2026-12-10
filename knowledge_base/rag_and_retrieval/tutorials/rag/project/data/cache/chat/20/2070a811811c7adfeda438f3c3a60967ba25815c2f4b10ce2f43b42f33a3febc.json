@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **DenseX [30]**: Proposes using **propositions** (atomic expressions encapsulating unique factual segments) as retrieval units to enhance precision and relevance, rather than standard chunks [rag_survey \u00a7Retrieval].\n*   **Knowledge Graph (KG) approaches**: The excerpts note that on Knowledge Graphs, retrieval granularity includes **Entity, Triplet, and sub-Graph**, which are structural alternatives to flat chunks [rag_survey \u00a7Retrieval].\n*   **Methods using recursive splits and sliding windows [89]**: These enable **layered retrieval** by merging globally related information across multiple retrieval processes, representing an iterative or multi-step approach [rag_survey \u00a7Indexing Optimization].\n*   **Small2Big [90]**: Proposes a structural alternative where **sentences** are used as the retrieval unit, and preceding/following sentences are provided as context to the LLM, balancing semantic completeness and context length [rag_survey \u00a7Indexing Optimization].\n\nThe excerpts do not explicitly mention \"hierarchical trees\" or \"self-reflective loops\" by name, but the layered retrieval [89] and proposition-based retrieval [30] serve as structural/iterative alternatives to flat top-k chunk retrieval.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"DenseX proposes using propositions as retrieval units.\",\n    \"Propositions are defined as atomic expressions encapsulating unique factual segments.\",\n    \"DenseX aims to enhance precision and relevance by using propositions instead of standard chunks.\",\n    \"Knowledge Graph approaches include Entity as a retrieval granularity.\",\n    \"Knowledge Graph approaches include Triplet as a retrieval granularity.\",\n    \"Knowledge Graph approaches include sub-Graph as a retrieval granularity.\",\n    \"Entity, Triplet, and sub-Graph are structural alternatives to flat chunks.\",\n    \"Methods using recursive splits and sliding windows enable layered retrieval.\",\n    \"Layered retrieval merges globally related information across multiple retrieval processes.\",\n    \"Layered retrieval represents an iterative or multi-step approach.\",\n    \"Small2Big proposes using sentences as the retrieval unit.\",\n    \"Small2Big provides preceding and following sentences as context to the LLM.\",\n    \"Small2Big balances semantic completeness and context length.\",\n    \"The provided excerpts do not explicitly mention hierarchical trees by name.\",\n    \"The provided excerpts do not explicitly mention self-reflective loops by name.\",\n    \"Layered retrieval serves as a structural or iterative alternative to flat top-k chunk retrieval.\",\n    \"Proposition-based retrieval serves as a structural or iterative alternative to flat top-k chunk retrieval.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 286,
+    "prompt_eval_count": 317,
+    "total_duration": 2755248630
+  }
+}

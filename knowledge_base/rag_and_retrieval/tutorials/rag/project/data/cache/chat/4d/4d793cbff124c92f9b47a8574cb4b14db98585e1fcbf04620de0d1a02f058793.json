@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [colbertv2] The provided excerpts discuss the ethical considerations and broader impacts of advanced language models and retrieval-augmented generation (RAG), noting risks such as the generation of misinformation, spam, and the propagation of dataset biases, while highlighting benefits like improved transparency, efficiency, and ease of updating models without retraining. The research, which includes work on making ColBERT\u2019s late interaction more efficient, was supported by the Stanford DAWN project, Ant Financial, Facebook, Google, VMware, Cisco, SAP, Virtusa, and the NSF under CAREER grant CNS-1651570, with acknowledgments to HuggingFace for open-sourcing RAG code. References cited include works by Guu et al. (2020), Borgeaud et al. (2021), Khattab et al. (2021a), OpenAI (2023), and Padmakumar and He (2024).\n\n[1] [rag_survey]  now incorporate the entire document directly into the prompt. This has also sparked discussions on whether RAG is still necessary when LLMs \n\n> 8https://www.trulens.org/trulens <u>eval/core concepts rag triad/</u> \n\n> 9https://kimi.moonshot.cn \n\nare not constrained by context. In fact, RAG still plays an irreplaceable role. On one hand, providing LLMs with a large amount of context at once will significantly impact its inference speed, while chunked retrieval and on-demand input can significantly improve operational efficiency. On the other hand, RAG-based generation can quickly locate the original references for LLMs to help users verify the generated answers. The entire retrieval and reasoning process is observable, while generation\n\n[2] [rag_survey] This text reviews Retrieval-Augmented Generation (RAG) architectures, emphasizing that a single retrieval-based model can be fine-tuned for diverse tasks using a human-readable, raw-text memory index that is dynamically updatable. It contrasts this with retrieve-and-edit approaches and discusses data sources ranging from unstructured Wikipedia dumps (e.g., HotpotQA, DPR) to semi-structured PDFs and structured Knowledge Graphs (KGs), noting challenges in handling tables via methods like TableGPT. Key optimization strategies include selecting appropriate retrieval granularity (from tokens to propositions or KG entities), employing chunking strategies like Small2Big, and enriching indices with metadata or hypothetical questions (Reverse HyDE). Structural indexing using hierarchical parent-child relationships and KGs (e.g., KGP) is highlighted for reducing hallucinations and improving multi-document reasoning. Finally, the text addresses context curation to mitigate the \u201cLost in the middle\u201d problem through reranking (using models like SpanBERT, Cohere, or GPT) and context compression, ensuring precise inputs for LLMs.\n\n[3] [seven_failure_points]  A, B and C?\u201d A better approach is to ask these questions separately. \n\n## **6 LESSONS AND FUTURE RESEARCH DIRECTIONS** \n\nThe lessons learned from the three case studies are shown in Table 2. We present our findings for the research question: _What are the key considerations when engineering a RAG system?_ Based on our takeaways we identified multiple potential research areas linked to RAG as follows: \n\n## **6.1 Chunking and Embeddings** \n\nChunking documents sounds trivial. However, the quality of chunking affects the retrieval process in many ways and in particular on the embeddings of the chunk then affects the similarity and matching of chunks to user queries. There are two ways of chunking: heuristics based (using punctuation, end of\n\n[4] [seven_failure_points]  the context to ask the LLM to generate an answer from the included context. This facilitates continuously updating the knowledge with new documents and also gives the control over what chunks the user is able to access. However, optimal strategies for chunk embedding, retrieval, and contextual fusion remain active research. Further work should systematically compare finetuning and RAG paradigms across factors including accuracy, latency, operating costs, and robustness. \n\n## **6.3 Testing and Monitoring RAG systems** \n\nSoftware engineering best practices are still emerging for RAG systems. Software testing and test case generation are one of the areas for refinement. RAG systems require questions and answers that are application specific often unavailable when indexing unstructured documents. Emerging work has considered using LLMs for generating questions from multiple documents [4\n\nClaims:\n- The ColBERTv2 paper does not explicitly detail its approach to document segmentation in the provided text.\n- The ColBERTv2 paper does not explicitly detail its approach to context handling in the provided text.\n- The ColBERTv2 paper primarily focuses on making late interaction more efficient.\n- The ColBERTv2 paper discusses ethical considerations.\n- The ColBERTv2 paper discusses broader impacts.\n- The RAG survey explicitly discusses document segmentation as a key optimization strategy.\n- The RAG survey explicitly discusses context handling as a key optimization strategy.\n- The RAG survey highlights the importance of selecting appropriate retrieval granularity.\n- Retrieval granularity can range from tokens to propositions.\n- Retrieval granularity can range from tokens to Knowledge Graph entities.\n- The RAG survey highlights the use of specific chunking strategies.\n- The RAG survey mentions the 'Small2Big' chunking strategy.\n- The RAG survey addresses context curation to mitigate the 'Lost in the middle' problem.\n- The RAG survey mentions reranking as a technique for context curation.\n- The RAG survey mentions context compression as a technique for context curation.\n- Context curation techniques ensure precise inputs for Large Language Models.\n- The RAG survey notes that long-context LLMs can incorporate entire documents.\n- The RAG survey states that RAG remains necessary for improving inference speed via chunked retrieval.\n- The RAG survey states that RAG remains necessary for improving inference speed via on-demand input.\n- The RAG survey states that RAG allows users to verify original references.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The ColBERTv2 paper does not explicitly detail its approach to document segmentation in the provided text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper does not explicitly detail its approach to context handling in the provided text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper primarily focuses on making late interaction more efficient.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper discusses ethical considerations.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper discusses broader impacts.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey explicitly discusses document segmentation as a key optimization strategy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey explicitly discusses context handling as a key optimization strategy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey highlights the importance of selecting appropriate retrieval granularity.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Retrieval granularity can range from tokens to propositions.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Retrieval granularity can range from tokens to Knowledge Graph entities.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey highlights the use of specific chunking strategies.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey mentions the 'Small2Big' chunking strategy.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey addresses context curation to mitigate the 'Lost in the middle' problem.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey mentions reranking as a technique for context curation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey mentions context compression as a technique for context curation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Context curation techniques ensure precise inputs for Large Language Models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey notes that long-context LLMs can incorporate entire documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey states that RAG remains necessary for improving inference speed via chunked retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey states that RAG remains necessary for improving inference speed via on-demand input.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey states that RAG allows users to verify original references.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 671,
+    "prompt_eval_count": 1313,
+    "total_duration": 19280725182
+  }
+}

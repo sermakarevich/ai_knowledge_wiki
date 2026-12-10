@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n**Structural Alternatives (Hierarchical Trees and Knowledge Graphs):**\n*   **KGP [91]:** Proposed a method of building an index between multiple documents using a Knowledge Graph (KG) consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity), addressing retrieval in multi-document environments [rag_survey \u00a7B. Indexing Optimization].\n*   **G-Retriever [84]:** Integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension and employs the Prize-Collecting Steiner Tree (PCST) optimization problem for targeted graph retrieval [rag_survey \u00a7A. Retrieval Source].\n*   **KnowledGPT [15]:** Generates knowledge base search queries and stores knowledge in a personalized base to enhance knowledge richness [rag_survey \u00a7A. Retrieval Source].\n\n**Iterative or Self-Reflective Alternatives:**\n*   **Self-RAG [25]:** Listed in the table as using an \"Adaptive\" tuning strategy, implying a self-reflective or adaptive loop rather than a single static retrieval [rag_survey \u00a7A. Retrieval Source].\n*   **CoQ [51]:** Listed in the table as using an \"Iterative\" tuning strategy [rag_survey \u00a7A. Retrieval Source].\n*   **PaperQA [53]:** Listed in the table as using an \"Iterative\" tuning strategy [rag_survey \u00a7A. Retrieval Source].\n*   **ToC [57]:** Listed in the table as using a \"Recursive\" tuning strategy [rag_survey \u00a7A. Retrieval Source].\n*   **SKR [58]:** Listed in the table as using an \"",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"KGP proposes a method of building an index between multiple documents.\",\n    \"KGP uses a Knowledge Graph consisting of nodes and edges.\",\n    \"KGP nodes represent paragraphs or structures.\",\n    \"KGP edges represent semantic or lexical similarity.\",\n    \"KGP addresses retrieval in multi-document environments.\",\n    \"G-Retriever integrates Graph Neural Networks (GNNs).\",\n    \"G-Retriever integrates Large Language Models (LLMs).\",\n    \"G-Retriever integrates Retrieval-Augmented Generation (RAG).\",\n    \"G-Retriever enhances graph comprehension.\",\n    \"G-Retriever employs the Prize-Collecting Steiner Tree (PCST) optimization problem.\",\n    \"G-Retriever uses PCST for targeted graph retrieval.\",\n    \"KnowledGPT generates knowledge base search queries.\",\n    \"KnowledGPT stores knowledge in a personalized base.\",\n    \"KnowledGPT aims to enhance knowledge richness.\",\n    \"Self-RAG uses an Adaptive tuning strategy.\",\n    \"Self-RAG implies a self-reflective or adaptive loop.\",\n    \"Self-RAG does not use a single static retrieval.\",\n    \"CoQ uses an Iterative tuning strategy.\",\n    \"PaperQA uses an Iterative tuning strategy.\",\n    \"ToC uses a Recursive tuning strategy.\",\n    \"SKR uses an Iterative tuning strategy.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 308,
+    "prompt_eval_count": 422,
+    "total_duration": 26347740649
+  }
+}

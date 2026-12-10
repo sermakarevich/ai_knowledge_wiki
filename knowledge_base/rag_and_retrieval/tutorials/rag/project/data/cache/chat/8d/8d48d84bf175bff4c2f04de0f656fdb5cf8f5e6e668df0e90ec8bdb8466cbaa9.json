@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n \n\nTo assess the computational efficiency and cost-effectiveness of RAPTOR\u2019s tree-building process, we conducted experiments on a consumer-grade laptop, specifically an Apple M1 Mac with 16GB of RAM. These experiments aimed to demonstrate the scalability and feasibility of RAPTOR on typical hardware. We varied the context length from 12,500 to 78,000 tokens and measured both the token expenditure and the time required to complete the tree-building process, from initial splitting and embedding to the construction of the final root node. \n\n\n\n<!-- Start of picture text -->\nQasper Narrative QA Quality<br>600000 12000<br>40000<br>500000 10000<br>30000<br>400000<br>8000<br>Completion Tokens20000 300000<br>0009\n\n[excerpt 2]\n<br>500000 10000<br>30000<br>400000<br>8000<br>Completion Tokens20000 300000<br>0009<br>200000<br> ropt10000 Prompt +Completion Tokens Prompt +Completion Tokens<br>100000 4000<br>5000 10000 15000 20000 25000 30000 100000 200000 300000 400000 20002000 3000 40005000 6000 7000 8000<br>Document Length (Tokens) Document Length (Tokens) Document Length (Tokens)<br><!-- End of picture text -->\n\nFigure 5: Token cost as a function of document length for QASPER, NarrativeQA, and QuALITY. RAPTOR\n\n[excerpt 3]\n0 10000 15000 20000 25000 30000 100000 200000 300000 400000 20002000 3000 40005000 6000 7000 8000<br>Document Length (Tokens) Document Length (Tokens) Document Length (Tokens)<br><!-- End of picture text -->\n\nFigure 5: Token cost as a function of document length for QASPER, NarrativeQA, and QuALITY. RAPTOR tree construction costs scale linearly with document length for each of the datasets. \n\n**Token Expenditure** We empirically investigated the relationship between the initial document length and the total number of tokens expended during the tree-building process, which includes both the prompt and completion tokens. The document lengths varied significantly\n\n[excerpt 4]\n between the initial document length and the total number of tokens expended during the tree-building process, which includes both the prompt and completion tokens. The document lengths varied significantly across the three \n\n15 \n\n\n\n<!-- page 16 -->\nPublished as a conference paper at ICLR 2024 \n\ndatasets examined: QuALITY, QASPER, and NarrativeQA. Figure 5 illustrates a clear linear correlation between the initial document length and the total token expenditure, emphasizing that RAPTOR maintains a linear token scaling regardless of document complexity or length. \n\n\n\n<!-- Start of picture text -->\n1500<br>Time in seconds 1000<br>500<br>20000 40000 60000 80000<br>Length of document in tokens<br><!-- End of picture text -->\n\nFigure 6: Build time as\n\n[excerpt 5]\n20000 40000 60000 80000<br>Length of document in tokens<br><!-- End of picture text -->\n\nFigure 6: Build time as a function of document length for documents of up to 80,000 tokens. RAPTOR tree construction time scales linearly with document length for each of the datasets. \n\n**Build Time** We also empirically observed a consistent linear trend between the document length and the build time, as shown in Figure 6. This suggests that RAPTOR scales linearly in terms of time, making it a viable solution for efficiently processing large corpora of varying lengths. \n\n**Conclusion** Overall, our empirical results indicate that RAPTOR scales both in terms of tokens expended and build time. Even as the complexity and volume of the input text",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Experiments conducted on an Apple M1 Mac with 16GB of RAM demonstrate that RAPTOR\u2019s tree-building process scales linearly with document length, ranging from 12,500 to 78,000 tokens (up to 80,000 in some tests), across the QuALITY, QASPER, and NarrativeQA datasets. Both total token expenditure (prompt and completion) and build time exhibit a consistent linear correlation with input length, confirming RAPTOR\u2019s computational efficiency and feasibility for processing large corpora on consumer-grade hardware.",
+  "usage": {
+    "eval_count": 118,
+    "prompt_eval_count": 1094,
+    "total_duration": 18057332829
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] # Ragas: Automated Evaluation of Retrieval Augmented Generation\n<!-- page 1 -->\n\n[1] The burgeoning field of RAG has experienced swift growth, yet it has not been accompanied by a systematic synthesis that could clarify its broader trajectory. This survey endeavors to fill this gap by mapping out the RAG process and charting its evolution and anticipated future paths, with a focus on the integration of RAG within LLMs. This paper considers both technical paradigms and research methods, summarizing three main research paradigms from over 100 RAG studies, and analyzing key technologies in the core stages of \"Retrieval,\" \"Generation,\" and \"Augmentation.\" On the other hand, current research tends to focus more on methods, lacking analysis and summarization of how to evaluate RAG. This paper comprehensively reviews the downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG. Overall, this paper sets out to meticulously compile and categorize the foundational technical concepts, historical progression, and the spectrum of RAG methodologies and\n\n[2] # Corrective Retrieval Augmented Generation (CRAG)\n<!-- page 1 -->\n\n[3] foundational technical concepts, historical progression, and the spectrum of RAG methodologies and applications that have emerged post-LLMs. It is designed to equip readers and professionals with a detailed and structured understanding of both large models and RAG. It aims to illuminate the evolution of retrieval augmentation techniques, assess the strengths and weaknesses of various approaches in their respective contexts, and speculate on upcoming trends and innovations.\n\n[4] Retrieval-Augmented Generation (RAG) systems offer a compelling solution to this challenge. By integrating retrieval mechanisms with the generative capabilities of LLMs, RAG systems can synthesise contextually relevant, accurate, and up-to-date information. A Retrieval-Augmented Generation (RAG) system combines information retrieval capabilities, and generative prowess of LLMs. The retrieval component focuses on retrieving relevant information for a user query from a data store. The generation component focuses on using the retrieved information as a context to generate an answer for the user query. RAG systems are an important use case as all unstructured information can now be indexed and available to query reducing development time no knowledge graph creation and limited data curation and cleaning.\n\nClaims:\n- Only one paper in the provided context appears to focus specifically on improving the retrieval step.\n- The paper titled Corrective Retrieval Augmented Generation (CRAG) is identified as the candidate for improving retrieval.\n- The title of the CRAG paper suggests a method centered on correcting or enhancing the retrieval process.\n- The context provided for the CRAG paper contains only the title and a page marker.\n- The context for the CRAG paper lacks a description of its specific corrective mechanism or methodology.\n- The details of the CRAG approach cannot be confirmed from the given text.\n- The other sources in the corpus do not propose methods to improve retrieval.\n- Ragas is explicitly about automated evaluation of RAG systems.\n- Ragas is not about improving the retrieval step.\n- The RAG survey is a broad synthesis that maps out RAG across Retrieval, Generation, and Augmentation stages.\n- The RAG survey reviews and categorizes existing methodologies over 100+ studies.\n- The RAG survey does not itself propose a new retrieval-improvement method.\n- The final source offers a general definition of RAG systems.\n- The final source describes the retrieval and generation components of RAG systems.\n- The final source does not propose any specific technique to enhance retrieval.\n- The CRAG paper is the most likely candidate for proposing a retrieval-focused method based on its title.\n- The context does not include sufficient detail to describe the specific approach of the CRAG paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Only one paper in the provided context appears to focus specifically on improving the retrieval step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper titled Corrective Retrieval Augmented Generation (CRAG) is identified as the candidate for improving retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The title of the CRAG paper suggests a method centered on correcting or enhancing the retrieval process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context provided for the CRAG paper contains only the title and a page marker.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context for the CRAG paper lacks a description of its specific corrective mechanism or methodology.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The details of the CRAG approach cannot be confirmed from the given text.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The other sources in the corpus do not propose methods to improve retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas is explicitly about automated evaluation of RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Ragas is not about improving the retrieval step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey is a broad synthesis that maps out RAG across Retrieval, Generation, and Augmentation stages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey reviews and categorizes existing methodologies over 100+ studies.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG survey does not itself propose a new retrieval-improvement method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The final source offers a general definition of RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The final source describes the retrieval and generation components of RAG systems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The final source does not propose any specific technique to enhance retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The CRAG paper is the most likely candidate for proposing a retrieval-focused method based on its title.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context does not include sufficient detail to describe the specific approach of the CRAG paper.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 599,
+    "prompt_eval_count": 832,
+    "total_duration": 4634497794
+  }
+}

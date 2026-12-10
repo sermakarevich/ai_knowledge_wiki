@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] **Long-form generation tasks** include a biography generation task (Min et al., 2023) and a long-form QA task **ALCE-ASQA** Gao et al. (2023); Stelmakh et al. (2022). We use FactScore (Min et al., 2023) to evaluate biographies, and we use official metrics of correctness (str-em), fluency based on MAUVE (Pillutla et al., 2021), and citation precision and recall (Gao et al., 2023) for ASQA.<sup>5</sup>\n\n[1] - Shufan Wang, Yixiao Song, Andrew Drozdov, Aparna Garimella, Varun Manjunatha, and Mohit Iyyer. 2023c. KNN-LM does not improve open-ended text generation. _CoRR_ , abs/2305.14625.\n- Weizhe Yuan, Graham Neubig, and Pengfei Liu. 2021. Bartscore: Evaluating generated text as text generation. In _Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual_ , pages 27263\u201327277.\n- Tianhua Zhang, Hongyin Luo, Yung-Sung Chuang, Wei Fang, Luc Gaitskell, Thomas Hartvigsen, Xixin Wu, Danny Fox, Helen Meng, and James R. Glass. 2023. Interpretable unified language checking. _CoRR_ , abs/2304.03728.\n- Tianyi Zhang, Varsha Kishore, Felix Wu, Kilian Q. Weinberger, and Yoav Artzi. 2020. Bertscore: Evaluating text generation with BERT. In _8th International Conference on Learning Representations, ICLR 2020, Addis Ababa, Ethiopia, April 26-30, 2020_ . OpenReview.net.\n\n[2] Aligning LLM outputs with human or retriever preferences through reinforcement learning is a potential approach. For instance, manually annotating the final generated answers and then providing feedback through reinforcement learning. In addition to aligning with human preferences, it is also possible to align with the preferences of fine-tuned models and retrievers [79]. When circumstances prevent access to powerful proprietary models or larger parameter open-source models, a simple and effective method is to distill the more powerful models(e.g. GPT-4). Fine-tuning of LLM can also be coordinated with fine-tuning of the retriever to align preferences. A typical approach, such as RA-DIT [27], aligns the scoring functions between Retriever and Generator using KL divergence.\n\n[3] ## **3 Task Formulation**\nFollowing previous work (Lewis et al., 2020; Asai et al., 2024), given input _X_ and an accessible corpus containing a large amount of knowledge documents _C_ = _{d_ 1 _, ..., dN }_ , the system is expected to generate the output _Y_ . The entire\nframework is usually divided into a retriever _R_ and a generator _G_ . The retriever _R_ aims to retrieve the top- _K_ documents _D_ = _{dr_ 1 _, ..., drk }_ that are relevant to the input _X_ from the corpus _C_ . Based on the input _X_ and the retrieved results _D_ , the generator _G_ is responsible for generating the output _Y_ . This framework can be formulated as:\nIt shows that the retriever and generator are seamlessly coupled, exhibiting low risk tolerance. Any unsuccessful retrieval can result in an unsatisfactory response, regardless of the impressive abilities of the generator. This is exactly the focus of this paper to improve the robustness of generation.\n\n[4] - Adams Wei Yu, David Dohan, Minh-Thang Luong, Rui Zhao, Kai Chen, Mohammad Norouzi, and Quoc V. Le. QANet: Combining Local Convolution with Global Self-Attention for Reading Comprehension, 2018. URL https://arxiv.org/abs/1804.09541. arXiv preprint arXiv:1804.09541.\n- Wenhao Yu, Dan Iter, Shuohang Wang, Yichong Xu, Mingxuan Ju, Soumya Sanyal, Chenguang Zhu, Michael Zeng, and Meng Jiang. Generate rather than retrieve: Large Language Models are strong context generators, 2022. URL https://arxiv.org/abs/2209.10063.\n\nClaims:\n- The provided context does not contain information about an entity called the Retriever-Generator Alignment Network (RGAN).\n- The provided context does not contain information about RGAN's architectural modifications for improving context utilization in long-form generation.\n- The assistant cannot verify or describe specific RGAN modifications based on the available sources.\n- The context discusses the general retriever-generator framework.\n- The context discusses alignment-related approaches.\n- The standard formulation splits the system into a retriever R and a generator G.\n- The retriever R retrieves top-K relevant documents.\n- The generator G produces the output given the input and retrieved documents.\n- The retriever and generator are described as seamlessly coupled.\n- The retriever and generator are described as exhibiting low risk tolerance.\n- Alignment strategies mentioned in the context include using reinforcement learning with annotated feedback.\n- Alignment strategies mentioned in the context include aligning with fine-tuned retriever preferences.\n- Alignment strategies mentioned in the context include knowledge distillation from more powerful models.\n- A specific method called RA-DIT aligns the scoring functions between the Retriever and Generator.\n- RA-DIT uses KL divergence for alignment.\n- FactScore is used as a metric for long-form generation evaluation for biographies.\n- MAUVE-based fluency is used as a metric for long-form generation evaluation.\n- str-em correctness is used as a metric for long-form generation evaluation.\n- Citation precision and recall are used as metrics for long-form generation evaluation.\n- None of the sources introduce a network explicitly named RGAN.\n- None of the sources detail a set of novel architectural modifications under the label RGAN.\n- RGAN may be described in a different paper or section not included in the provided context.\n- The assistant requests clarification on where the term RGAN was encountered.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided context does not contain information about an entity called the Retriever-Generator Alignment Network (RGAN).\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context does not contain information about RGAN's architectural modifications for improving context utilization in long-form generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The assistant cannot verify or describe specific RGAN modifications based on the available sources.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context discusses the general retriever-generator framework.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context discusses alignment-related approaches.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The standard formulation splits the system into a retriever R and a generator G.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The retriever R retrieves top-K relevant documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The generator G produces the output given the input and retrieved documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The retriever and generator are described as seamlessly coupled.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The retriever and generator are described as exhibiting low risk tolerance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Alignment strategies mentioned in the context include using reinforcement learning with annotated feedback.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Alignment strategies mentioned in the context include aligning with fine-tuned retriever preferences.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Alignment strategies mentioned in the context include knowledge distillation from more powerful models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A specific method called RA-DIT aligns the scoring functions between the Retriever and Generator.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RA-DIT uses KL divergence for alignment.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"FactScore is used as a metric for long-form generation evaluation for biographies.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"MAUVE-based fluency is used as a metric for long-form generation evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"str-em correctness is used as a metric for long-form generation evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Citation precision and recall are used as metrics for long-form generation evaluation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the sources introduce a network explicitly named RGAN.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the sources detail a set of novel architectural modifications under the label RGAN.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RGAN may be described in a different paper or section not included in the provided context.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The assistant requests clarification on where the term RGAN was encountered.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 766,
+    "prompt_eval_count": 1495,
+    "total_duration": 5994222915
+  }
+}

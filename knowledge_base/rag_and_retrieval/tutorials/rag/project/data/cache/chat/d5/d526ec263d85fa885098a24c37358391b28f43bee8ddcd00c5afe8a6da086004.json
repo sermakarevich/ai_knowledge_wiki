@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts:\n\n1.  **Role of the Contrastive Encoder in HyDE:**\n    The HyDE paper describes the contrastive encoder as performing a **document-document similarity task** in a document-only embedding space. It serves as a **lossy compressor** that outputs dense vectors, filtering out extra details to ground the hypothetical vector to the actual corpus and real documents. The encoder is shared by all incoming document corpora and is learned using unsupervised contrastive learning to capture relevance without requiring relevance judgments or scores [hyde \u00a73.2 HyDE] [hyde \u00a73.1 Preliminaries].\n\n2.  **Specific 2020 Paper Cited in DPR References:**\n    The specific 2020 paper by Gautier Izacard and Edouard Grave cited in the references of the Dense Passage Retrieval (DPR) paper is:\n    **\"Leveraging passage retrieval with generative models for open domain question answering.\"** (ArXiv, abs/2007.01282) [dpr \u00a7References].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The HyDE paper describes the contrastive encoder as performing a document-document similarity task.\",\n    \"The contrastive encoder in HyDE operates in a document-only embedding space.\",\n    \"The contrastive encoder in HyDE serves as a lossy compressor.\",\n    \"The contrastive encoder in HyDE outputs dense vectors.\",\n    \"The contrastive encoder in HyDE filters out extra details.\",\n    \"The contrastive encoder in HyDE grounds the hypothetical vector to the actual corpus and real documents.\",\n    \"The contrastive encoder in HyDE is shared by all incoming document corpora.\",\n    \"The contrastive encoder in HyDE is learned using unsupervised contrastive learning.\",\n    \"The contrastive encoder in HyDE captures relevance without requiring relevance judgments or scores.\",\n    \"The Dense Passage Retrieval (DPR) paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n    \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering.'\",\n    \"The cited 2020 paper has the ArXiv identifier abs/2007.01282.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 270,
+    "prompt_eval_count": 266,
+    "total_duration": 4203868348
+  }
+}

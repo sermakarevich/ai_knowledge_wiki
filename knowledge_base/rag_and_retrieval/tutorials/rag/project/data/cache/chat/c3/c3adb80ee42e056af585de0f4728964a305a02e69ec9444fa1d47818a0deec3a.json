@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR**: This paper proposes a method using **recursive-abstractive summarization** to build a tree-organized structure. It addresses the shortcoming of contiguous segmentation by grouping text chunks based on semantic similarity rather than just adjacency, allowing the retrieval system to capture distant interdependencies and varying levels of detail [raptor \u00a72 RELATED WORK].\n*   **GraphRAG**: This paper introduces a **GraphRAG** approach for query-focused summarization, which utilizes graph structures to move from local to global retrieval, differing from standard flat retrieval methods [graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **References**].\n*   **Retrieval-Augmented Generation for Large Language Models: A Survey**: This survey describes **Structural Index** methods, specifically **Hierarchical index structures** (arranging files in parent-child relationships with data summaries at nodes) and **Knowledge Graph indexes** (using KGs to delineate connections between concepts and entities to maintain consistency and reduce hallucinations) [rag_survey \u00a7_B. Indexing Optimization_].\n*   **ColBERTv2**: While primarily focused on efficient retrieval via lightweight late interaction, it is cited in the context of retrieval advancements alongside hierarchical and structural methods in the corpus [colbertv2 \u00a7**ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **References**].\n\nThe excerpts do not explicitly detail \"self-reflective loops\" as a specific retrieval alternative in the provided text, though they mention iterative or recursive summarization processes in RAPTOR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a method using recursive-abstractive summarization.\",\n    \"RAPTOR builds a tree-organized structure.\",\n    \"RAPTOR groups text chunks based on semantic similarity.\",\n    \"RAPTOR groups text chunks rather than just by adjacency.\",\n    \"RAPTOR allows the retrieval system to capture distant interdependencies.\",\n    \"RAPTOR allows the retrieval system to capture varying levels of detail.\",\n    \"GraphRAG introduces a GraphRAG approach for query-focused summarization.\",\n    \"GraphRAG utilizes graph structures.\",\n    \"GraphRAG moves from local to global retrieval.\",\n    \"GraphRAG differs from standard flat retrieval methods.\",\n    \"The survey 'Retrieval-Augmented Generation for Large Language Models: A Survey' describes Structural Index methods.\",\n    \"The survey describes Hierarchical index structures.\",\n    \"Hierarchical index structures arrange files in parent-child relationships.\",\n    \"Hierarchical index structures include data summaries at nodes.\",\n    \"The survey describes Knowledge Graph indexes.\",\n    \"Knowledge Graph indexes use KGs to delineate connections between concepts and entities.\",\n    \"Knowledge Graph indexes maintain consistency.\",\n    \"Knowledge Graph indexes reduce hallucinations.\",\n    \"ColBERTv2 is primarily focused on efficient retrieval via lightweight late interaction.\",\n    \"ColBERTv2 is cited in the context of retrieval advancements alongside hierarchical and structural methods.\",\n    \"The provided excerpts do not explicitly detail 'self-reflective loops' as a specific retrieval alternative.\",\n    \"The provided excerpts mention iterative or recursive summarization processes in RAPTOR.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 342,
+    "prompt_eval_count": 390,
+    "total_duration": 3020172346
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, the following papers and methods propose specific improvements to the retrieval step:\n\n1.  **CRAG (Corrective Retrieval-Augmented Generation):** Proposes a lightweight retrieval evaluator to assess the relevance of retrieved documents and triggers corrective actions (refining knowledge strips, discarding irrelevant documents, or augmenting with web search) to improve the quality of the retrieved content.\n2.  **GraphRAG:** Proposes a graph-based approach to indexing and retrieval, using an LLM to build an entity knowledge graph and pregenerate community summaries to handle global sensemaking questions, contrasting with standard vector RAG.\n3.  **Self-RAG:** Introduces a critic model to decide whether to retrieve knowledge, thereby improving the retrieval decision process.\n4.  **RRR (Rewrite-retrieve-read):** A method that uses query rewriting to improve retrieval effectiveness.\n5.  **HyDE (Hypothetical Document Embeddings):** Constructs hypothetical documents (assumed answers) to focus retrieval on embedding similarity from answer to answer.\n6.  **LSR (LM-supervised Retriever):** Fine-tunes the retriever using LLM results as supervision signals.\n7.  **PROMPTAGATOR:** Utilizes an LLM as a few-shot query generator to create task-specific retrievers.\n8.  **LLM-Embedder:** Exploits LLMs to generate reward signals for fine-tuning the embedding model/retriever.\n9.  **REPLUG:** Uses a retriever and an LLM to calculate probability distributions for supervised training of the retrieval model.\n10. **BEQUE:** An implementation of query rewriting (specifically in Taobao) that enhances recall effectiveness for long-tail queries.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG proposes a lightweight retrieval evaluator.\",\n    \"CRAG's evaluator assesses the relevance of retrieved documents.\",\n    \"CRAG triggers corrective actions to improve retrieved content quality.\",\n    \"CRAG's corrective actions include refining knowledge strips.\",\n    \"CRAG's corrective actions include discarding irrelevant documents.\",\n    \"CRAG's corrective actions include augmenting with web search.\",\n    \"GraphRAG proposes a graph-based approach to indexing and retrieval.\",\n    \"GraphRAG uses an LLM to build an entity knowledge graph.\",\n    \"GraphRAG pregenerates community summaries.\",\n    \"GraphRAG is designed to handle global sensemaking questions.\",\n    \"GraphRAG contrasts with standard vector RAG.\",\n    \"Self-RAG introduces a critic model.\",\n    \"Self-RAG's critic model decides whether to retrieve knowledge.\",\n    \"Self-RAG improves the retrieval decision process.\",\n    \"RRR stands for Rewrite-retrieve-read.\",\n    \"RRR uses query rewriting to improve retrieval effectiveness.\",\n    \"HyDE stands for Hypothetical Document Embeddings.\",\n    \"HyDE constructs hypothetical documents.\",\n    \"HyDE's hypothetical documents are assumed answers.\",\n    \"HyDE focuses retrieval on embedding similarity from answer to answer.\",\n    \"LSR stands for LM-supervised Retriever.\",\n    \"LSR fine-tunes the retriever.\",\n    \"LSR uses LLM results as supervision signals for fine-tuning.\",\n    \"PROMPTAGATOR utilizes an LLM as a few-shot query generator.\",\n    \"PROMPTAGATOR creates task-specific retrievers.\",\n    \"LLM-Embedder exploits LLMs to generate reward signals.\",\n    \"LLM-Embedder uses reward signals for fine-tuning the embedding model.\",\n    \"LLM-Embedder uses reward signals for fine-tuning the retriever.\",\n    \"REPLUG uses a retriever and an LLM.\",\n    \"REPLUG calculates probability distributions for supervised training.\",\n    \"REPLUG uses probability distributions to train the retrieval model.\",\n    \"BEQUE is an implementation of query rewriting.\",\n    \"BEQUE is implemented in Taobao.\",\n    \"BEQUE enhances recall effectiveness for long-tail queries.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 492,
+    "prompt_eval_count": 403,
+    "total_duration": 4335169722
+  }
+}

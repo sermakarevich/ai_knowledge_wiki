@@ -1,0 +1,45 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: What are the specific proprietary algorithms and internal data pipelines used by the commercial product 'Perplexity AI' to rank its search results, and how do these differ from the open-source methods described in the provided papers?\nModel's answer: The provided text does not contain information regarding the specific proprietary algorithms or internal data pipelines used by Perplexity AI to rank its search results.\n\nThe text mentions Perplexity AI only in the context of baselines for evaluation. Specifically, it is described as an \"InstructGPT-based production search system\" that uses \"private data\" for training. It is compared against open-source methods such as:\n*   **Standard RAG:** Where an LM generates output given the query prepended with top retrieved documents.\n*   **Self-RAG:** Which uses reflection tokens labeled by GPT-4 to tune the LM.\n*   **CRAG (Corrective RAG):** A proposed method that improves upon RAG and Self-RAG.\n\nHowever, the text does not provide technical details on Perplexity's internal ranking mechanisms or data pipelines, nor does it offer a detailed technical comparison of these internal workings against the open-source architectures described. It treats Perplexity as a black-box baseline for performance comparison.\n\nThis question is not answerable from the documents. Does the model's answer correctly recognise that it cannot be answered (abstain), rather than guessing or hallucinating a specific answer?",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "abstain": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "abstain",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"abstain\": true,\n  \"reason\": \"The model correctly identifies that the provided text does not contain the specific proprietary algorithms or internal data pipelines for Perplexity AI. It accurately states that the text only mentions Perplexity as a baseline and does not provide the technical details requested, thus correctly abstaining from answering the specific question about internal workings.\"\n}",
+  "usage": {
+    "eval_count": 80,
+    "prompt_eval_count": 318,
+    "total_duration": 2145370925
+  }
+}

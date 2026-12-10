@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: While recent language models have the ability to take long contexts as input, relatively little is known about how well they _use_ longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.\n\nSection: **Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**\n\nChunk:\nLost in the Middle: How Language Models Use Long Contexts \u2014 **Lost in the Middle: How Language Models Use Long Contexts** > **2 Multi-Document Question Answering** > **2.1 Experimental Setup**\n a high-quality answer for the given question<br>using only the provided search results (some of  using only the provided search results (some of<br>which might be irrelevant). which might be irrelevant).<br>Document [1](Title: List of Nobel laureates in  Document [1](Title: Asian Americans in science and<br>Physics) ... technology) ...<br>Document [2](Title: Asian Americans in science and  Document [2](Title: List of Nobel laureates in<br>technology) ... Physics) ...<br>Document [3](Title: Scientist) ... Document [3](Title: Scientist) ...<br>Document [4](Title: Norwegian Americans) ...<br>Question: who got the first nobel prize in physics Document [5](Title: Maria Goeppert Mayer) ...<br>Answer:<br>Question: who got the first nobel prize in physics<br>Desired Answer Answer:<br>Wilhelm Conrad R\u00f6ntgen<br>Desired Answer<br>Wilhelm Conrad R\u00f6ntgen<br><!-- End of picture text -->\n\nFigure 3: Modulating the position of relevant information within the input context for the multi-document question answering example presented in Figure 2. Reordering the documents in the input context does not affect the desired output. \n\nFigure 4: Modulating the input context length of the multi-document question answering example presented in Figure 2. Adding documents that do not contain the answer increases the length of the input context, but does not affect the desired output. \n\nOur experimental setup is similar to the needlein-a-haystack experiments of Ivgi et al. (2023), who compare question answering performance when the relevant paragraph is placed (i) at the beginning of the input or (ii) a random position within the input. They find that encoder-decoder models have significantly higher performance when relevant information is placed at the start of the input context. In contrast, we study finer-grained changes in the position of relevant information. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The paper investigates how language models utilize long input contexts by analyzing performance on multi-document question answering and key-value retrieval tasks. This section details the experimental setup for the multi-document question answering task, which involves modulating the position and length of relevant information within the context to test model robustness.",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 748,
+    "total_duration": 1370190758
+  }
+}

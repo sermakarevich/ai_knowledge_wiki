@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Answer only from the provided excerpts. Cite as [paper_short_name \u00a7section]. If the excerpts do not contain the answer, say: I cannot answer this from the provided documents.",
+          "role": "system"
+        },
+        {
+          "content": "Excerpts:\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **4 Results** > **4.3 Jeopardy Question Generation**]\nFigure 2 shows an example. When generating \u201cSun\u201d, the posterior is high for document 2 which mentions \u201cThe Sun Also Rises\u201d. Similarly, document 1 dominates the posterior when \u201cA Farewell to Arms\u201d is generated. Intriguingly, after the first token of each book is generated, the document posterior flattens. This observation suggests that the generator can complete the titles without depending on specific documents. In other words, the model\u2019s parametric knowledge is sufficient to complete the titles. We find evidence for this hypothesis by feeding the BART-only baseline with the partial decoding <mark>`\"The Sun` .</mark> BART completes the generation <mark>`\"The Sun Also Rises\"`</mark> `is a` <mark>`novel`</mark> `by` <mark>`this`</mark> `a` <mark>`uthor`</mark> `of` <mark>`\"The Sun Also Rises\"`</mark> indicating the title \"The Sun Also Rises\" is stored in BART\u2019s parameters. Similarly, BART will complete the partial decoding <mark>`\"The Sun Also Rises\"`</mark> `is a` <mark>`novel`</mark> `by` <mark>`this`</mark> `a` <mark>`uthor`</mark> `of \"A` with <mark>`\"The Sun Also Rises\"`</mark> `is a` <mark>`novel`</mark> `by` <mark>`this`</mark> `a` <mark>`uthor`</mark> `of \"A` <mark>`Farewell`</mark> `to` <mark>`Arms\"` .</mark> This example shows how parametric and non-parametric memories _work together_ \u2014the non-parametric component helps to guide the generation, drawing out specific knowledge stored in the parametric memory. \n\n#### **4.4 Fact Verification** \n\nTable 2 shows our results on FEVER. For 3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does not require. \n\n6 \n\n\n\n<!-- page 7 -->\n\n\n<!-- Start of picture text -->\nDocument 1 : his works are considered classics of American Doc 1<br>literature ... His wartime experiences formed the basis for his novel Doc 2<br>\u201dA Farewell to Arms\u201d  (1929) ... Doc 3<br>Document 2 : ... artists of the 1920s \u201dLost Generation\u201d expatriate Doc 4<br>community.\n\n[rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES]\n9, pp. 211\u2013225, 2021. \n\n- [153] S. Narayan, S. B. Cohen, and M. Lapata, \u201cDon\u2019t give me the details, just the summary! topic-aware convolutional neural networks for extreme summarization,\u201d _arXiv preprint arXiv:1808.08745_ , 2018.\n\n[rag \u00a7**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** > **References**]\nGenerating wikipedia by summarizing long sequences. In _International Conference on Learning Representations_ , 2018. URL `https://openreview.net/forum? id=Hyg0vbWC-` . \n\n- [37] Yury A. Malkov and D. A. Yashunin.\n\n[graphrag \u00a7**From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **References**]\nIn _Conference on Empirical Methods in Natural Language Processing (EMNLP)_ . \n\n- Yao, J.-g., Wan, X., and Xiao, J. (2017). Recent advances in document summarization. _Knowledge and Information Systems_ , 53:297\u2013336. \n\n- Yao, L., Peng, J., Mao, C., and Luo, Y. (2023).\n\n[self_rag \u00a7SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION > D FULL LIST OF INSTRUCTIONS AND DEMONSTRATIONS FOR GPT-4]\n(bio generation) **Output (ranked 1)** [ **<mark>Retrieve</mark>** =Yes] <p> **Reference [1]** <p>[ **<mark>I</mark> S** **<mark>R</mark> EL** =Relevant] G.\n\nQuestion: In the provided example output, what is the specific title of the generated summary?",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 384,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "I cannot answer this from the provided documents.",
+  "usage": {
+    "eval_count": 10,
+    "prompt_eval_count": 1110,
+    "total_duration": 1022599838
+  }
+}

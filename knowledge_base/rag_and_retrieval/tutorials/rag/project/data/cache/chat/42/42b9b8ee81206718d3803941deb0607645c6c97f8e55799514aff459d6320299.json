@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: According to the paper, what specific type of human input does Ragas allow users to avoid when evaluating RAG architectures?\n\nPassage:\n context for generating an answer. This occurs when many documents are returned from the database and a consolidation process takes place to retrieve the answer. \n\n- **FP4 Not Extracted** Here the answer is present in the context, but the large language model failed to extract out the correct answer. Typically, this occurs when there is too much noise or contradicting information in the context. \n\n- **FP5 Wrong Format** The question involved extracting information in a certain format such as a table or list and the large language model ignored the instruction. \n\n- **FP6 Incorrect Specificity** The answer is returned in the response but is not specific enough or is too specific to address the user\u2019s need. This occurs when the RAG system designers have a desired outcome for a given question such as teachers for students. In this case, specific educational content should be provided with answers not just the answer. Incorrect specificity also occurs when users are not sure how to ask a question and are too general. \n\n6https://github.com/openai/evals \n\n- **FP7 Incomplete** Incomplete answers are not incorrect but miss some of the information even though that information was in the context and available for extraction. An example question such as \u201cWhat are the key points covered in documents A, B and C?\u201d A better approach is to ask these questions separately. \n\n## **6 LESSONS AND FUTURE RESEARCH DIRECTIONS** \n\nThe lessons learned from the three case studies are shown in Table 2. We present our findings for the research question: _What are the key considerations when engineering a RAG system?_ Based on our takeaways we identified multiple potential research areas linked to RAG as follows: \n\n## **6.1 Chunking and Embeddings** \n\nChunking documents sounds trivial. However, the quality of chunking affects the retrieval process in many ways and in particular on the embeddings of the chunk then affects the similarity and matching of chunks to user queries. There are two ways of chunking: heuristics based (using punctuation, end of paragraph, etc.), and semantic chunking (using the semantics in the text to inform start-end of a chunk). Further research should explore the tradeoffs between these methods and their effects on critical downstream processes like embedding and similarity matching. A systematic evaluation framework comparing chunking techniques on metrics like query relevance and retrieval accuracy would benefit the field. \n\nEmbeddings represent another active research area, including generating embeddings for multimedia and multimodal chunks such as tables, figures, formulas, etc. Chunk embeddings are typically created once during system development or when a new document is indexed. Query preprocessing significantly impacts a RAG system\u2019s performance, particularly handling negative or ambiguous queries. Further research is needed on architectural patterns and approaches [5] to address the inherent limitations with embeddings (quality of a match is domain specific). \n\n## **6.2 RAG vs Finetuning** \n\nLLMs are great world models due to the amount of training data, and finetuning tasks applied on the model before it\u2019s released. However, these models are general-purpose models (may not know the very specifics of your domain) and also not up to date (there is a cutoff date on their knowledge). Fine-tuning and RAG offer two potential customisation pathways, each with distinct tradeoffs. Finetuning requires curating internal datasets to adapt and train the LLM on. However, all your data are baked into the model and you need to \n\n\n\n<!-- page 5 -->\nSeven Failure Points When Engineering a Retrieval Augmented Generation System \n\nCAIN 2024, April 2024, Lisbon, Portugal \n\n|**FP**|**Lesson**|**Description**|**Case Studie**s|\n|---|---|---|---|\n|FP4|Larger context get better results (Context refers to a<br>particular setting or situation in which the content<br>occurs)|A larger context enabled more\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 915,
+    "total_duration": 869442063
+  }
+}

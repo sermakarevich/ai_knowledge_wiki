@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the available information, I can describe how ColBERTv2 evaluates retrieval performance on the BEIR benchmark, but I do not have information about the RAPTOR paper's evaluation methodology to make a direct comparison.\n\nRegarding ColBERTv2's BEIR evaluation:\n\n- **Evaluation setting:** The evaluation is conducted in a **zero-shot** setting, meaning models are tested on BEIR datasets without task-specific fine-tuning.\n- **Models compared:** They evaluate both models without distillation from cross-encoders (ColBERT, DPR-MARCO, ANCE, MoDIR) and models that do utilize distillation (TAS-B, SPLADEv2, RocketQAv2). Results for several baselines are copied from prior work (Thakur et al., 2021; Xin et al., 2021; Formal et al., 2021a).\n- **Task categorization:** They divide results into two categories \u2014 \"search\" (natural queries and questions) and \"semantic relatedness\" (e.g., citation relatedness and claim verification) \u2014 to reflect the nature of queries in each dataset.\n- **Metric:** They report results using the official nDCG@10 metric.\n- **Datasets:** They use the publicly available datasets in BEIR, and additionally evaluate on the Wikipedia Open QA and the test sets of the LoTTE benchmark.\n- **Key finding:** Among models without distillation, vanilla ColBERT outperforms single-vector systems (DPR, ANCE, MoDIR) across all but three tasks, often by large margins, and even outperforms the distillation-based TAS-B model on most datasets.\n\nI'm unable to provide a comparison with RAPTOR's BEIR evaluation approach, as that information is not available to me. If you could provide the relevant details from the RAPTOR paper, I'd be happy to draw a more complete comparison.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The available information describes how ColBERTv2 evaluates retrieval performance on the BEIR benchmark.\",\n    \"The available information does not contain details about the RAPTOR paper's evaluation methodology.\",\n    \"ColBERTv2's evaluation on BEIR is conducted in a zero-shot setting.\",\n    \"In the zero-shot setting, models are tested on BEIR datasets without task-specific fine-tuning.\",\n    \"ColBERTv2 evaluates models that do not use distillation from cross-encoders.\",\n    \"ColBERTv2 evaluates models that utilize distillation from cross-encoders.\",\n    \"ColBERT is a model evaluated without distillation from cross-encoders.\",\n    \"DPR-MARCO is a model evaluated without distillation from cross-encoders.\",\n    \"ANCE is a model evaluated without distillation from cross-encoders.\",\n    \"MoDIR is a model evaluated without distillation from cross-encoders.\",\n    \"TAS-B is a model evaluated with distillation from cross-encoders.\",\n    \"SPLADEv2 is a model evaluated with distillation from cross-encoders.\",\n    \"RocketQAv2 is a model evaluated with distillation from cross-encoders.\",\n    \"Results for several baselines in the ColBERTv2 evaluation are copied from prior work.\",\n    \"Thakur et al., 2021 is a source for baseline results in the ColBERTv2 evaluation.\",\n    \"Xin et al., 2021 is a source for baseline results in the ColBERTv2 evaluation.\",\n    \"Formal et al., 2021a is a source for baseline results in the ColBERTv2 evaluation.\",\n    \"ColBERTv2 divides evaluation results into two categories.\",\n    \"One category of results is labeled 'search'.\",\n    \"The 'search' category includes natural queries and questions.\",\n    \"The other category of results is labeled 'semantic relatedness'.\",\n    \"The 'semantic relatedness' category includes citation relatedness.\",\n    \"The 'semantic relatedness' category includes claim verification.\",\n    \"ColBERTv2 reports results using the nDCG@10 metric.\",\n    \"The nDCG@10 metric used is the official metric.\",\n    \"ColBERTv2 uses the publicly available datasets in BEIR for evaluation.\",\n    \"ColBERTv2 additionally evaluates on the Wikipedia Open QA dataset.\",\n    \"ColBERTv2 additionally evaluates on the test sets of the LoTTE benchmark.\",\n    \"Among models without distillation, vanilla ColBERT outperforms single-vector systems.\",\n    \"DPR is a single-vector system compared in the evaluation.\",\n    \"ANCE is a single-vector system compared in the evaluation.\",\n    \"MoDIR is a single-vector system compared in the evaluation.\",\n    \"Vanilla ColBERT outperforms single-vector systems across all but three tasks.\",\n    \"Vanilla ColBERT often outperforms single-vector systems by large margins.\",\n    \"Vanilla ColBERT outperforms the distillation-based TAS-B model on most datasets.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 671,
+    "prompt_eval_count": 437,
+    "total_duration": 11634426301
+  }
+}

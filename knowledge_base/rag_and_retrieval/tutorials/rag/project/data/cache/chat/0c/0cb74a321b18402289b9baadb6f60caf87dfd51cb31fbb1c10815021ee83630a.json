@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n of our SELF-RAG and diverse baselines on a range of downstream tasks, holistically evaluating outputs with metrics designed to assess overall correctness, factuality, and fluency. Throughout these experiments, we conduct zero-shot evaluations, where we provide instructions describing tasks without few-shot demonstrations (Wei et al., 2022; Sanh et al., 2022). Details of our experiments\u2019 settings, including test-time instructions, are available in the Appendix Section B.1. \n\n**Closed-set tasks** include two datasets, i.e., a fact _verification dataset_ about public health ( **PubHealth** ; Zhang et al. 2023) and a _multiple-choice reasoning dataset_ created from scientific exams ( **ARC-** \n\n6 \n\n\n\n<!-- page 7 -->\nPreprint. \n\n\n\n[excerpt 2]\n1 Tasks, Datasets and Metrics** \n\nCRAG was evaluated on four datasets, including **PopQA** (Mallen et al., 2023) ( _short_ -form generation), **Biography** (Min et al., 2023) ( _long_ -form generation), **PubHealth** (Zhang et al., 2023a) ( _trueor-false_ question), and **Arc-Challenge** (Bhakthavatsalam et al., 2021) ( _multiple-choice_ question). Following previous work, accuracy was adopted as the evaluation metric for PopQA, PubHealth, and Arc-Challenge. FactScore (Min et al., 2023) was adopted as the evaluation metric for Biography. Readers can refer to\n\n[excerpt 3]\n PubHealth, and Arc-Challenge. FactScore (Min et al., 2023) was adopted as the evaluation metric for Biography. Readers can refer to Appendix B.1 for more details. The same metrics are used because our proposed method is comparable to previous studies, since we used the same retrieval results as previous work. The difference lies in that our motivation is to improve the retrieval quality by correcting the retrieval results that the system judges to be of low quality. This can be analogous to RAG\u2019s augmentation to standalone parameterized language models and we further augment RAG with corrective strategies. \n\n### **5.2 Baselines** \n\nWe primarily compared CRAG with both approaches with and without retrieval, where the latter can be further split into standard RAG and latest advanced RAG, including\n\n[excerpt 4]\n word Black\u00efn the subtitle.<sup>\u00a8</sup> The mistake was later corrected. The book won the Toronto Book Award for 2020. In 2021, the book was nominated for the Shaughnessy Cohen Prize for Political Writing. Answer: No. \n\nQuestion: [question] Document: [document] Answer: \n\n\n\n<!-- page 15 -->\n## **B Experiments** \n\n### **B.1 Tasks, Datasets and Metrics** \n\nCRAG was evaluated on four datasets, which are in public domain and licensed for research purposes, including: \n\n**PopQA** (Mallen et al., 2023) is a _short_ -form generation task. Generally, only one entity of factual knowledge is expected to be answered for each single question. In\n\n[excerpt 5]\n work, FactScore (Min et al., 2023) was adopted to evaluate the generated biographies. \n\n**PubHealth** (Zhang et al., 2023a) is a task in health care domain consisting of true-or-false questions. Claims are represented about health with factual information, and the model is tasked to verify the authenticity and give the judgment. Accuracy was adopted as the evaluation metric. \n\n**Arc-Challenge** (Bhakthavatsalam et al., 2021) is a multiple-choice question task about some daily commonsense science phenomena. Given a scientific event that occurs in daily life, the model is required to select the correct description among 3 or 4 optional choices. Accuracy was adopted as the evaluation metric as well. \n\n### **",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "CRAG and SELF-RAG were evaluated on four public-domain datasets\u2014PopQA (short-form generation), Biography (long-form generation), PubHealth (true-or-false fact verification), and Arc-Challenge (multiple-choice reasoning)\u2014using zero-shot evaluations. Accuracy served as the metric for PopQA, PubHealth, and Arc-Challenge, while FactScore was used for Biography. These experiments compared CRAG against baselines including standard and advanced RAG, with the primary distinction being CRAG\u2019s corrective strategies to improve retrieval quality.",
+  "usage": {
+    "eval_count": 107,
+    "prompt_eval_count": 906,
+    "total_duration": 1913705719
+  }
+}

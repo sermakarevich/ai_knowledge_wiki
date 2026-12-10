@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address the challenges of multi-hop or multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n1.  **RAPTOR**\n    *   **Recursive Retrieval Structures & Global Summarization:** RAPTOR proposes a tree-organized retrieval structure where nodes are clustered and parent nodes contain text summaries of those clusters, allowing for retrieval at different levels of abstraction [raptor \u00a71 INTRODUCTION].\n    *   **Long Contexts & Multi-Document Reasoning:** The model integrates information across lengthy documents and demonstrates state-of-the-art results on question-answering tasks involving complex, multi-step reasoning [raptor \u00a7ABSTRACT]. It specifically outperforms current retrieval augmentation on tasks requiring full-text processing of long documents, such as QASPER (NLP papers) and NarrativeQA (books and movies) [raptor \u00a71 INTRODUCTION].\n    *   **Recursive Summaries:** Controlled experiments show that retrieval using recursive summaries offers significant improvements over traditional retrieval-augmented language models [raptor \u00a7ABSTRACT].\n\n2.  **RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n    *   **Recursive Retrieval:** This survey defines recursive retrieval as a method using a structured index to process data hierarchically, which may include summarizing sections of lengthy documents or PDFs before performing retrieval based on that summary [rag_survey \u00a7B. Recursive Retrieval].\n    *   **Multi-hop Retrieval:** It distinguishes recursive retrieval from multi-hop retrieval, noting that multi-hop retrieval is designed to delve deeper into graph-structured data sources to extract interconnected information [rag_survey \u00a7B. Recursive Retrieval].\n    *   **Adaptive Retrieval:** The survey also highlights adaptive retrieval methods (exemplified by Flare and Self-RAG) that allow\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention the other two specific papers required by the reference answer ('Lost in the Middle' and 'From Local to Global'), instead citing a survey paper not listed in the reference.\"\n}",
+  "usage": {
+    "eval_count": 64,
+    "prompt_eval_count": 636,
+    "total_duration": 1394651781
+  }
+}

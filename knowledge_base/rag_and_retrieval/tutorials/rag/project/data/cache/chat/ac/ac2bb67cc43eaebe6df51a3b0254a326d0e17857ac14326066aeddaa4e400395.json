@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n** . An implementation of vector RAG in which text chunks are retrieved and added to the available context window until the specified token limit is reached. \n\nThe size of the context window and the prompts used for answer generation are the same across all six conditions (except for minor modifications to reference styles to match the types of context information used). Conditions only differ in how the contents of the context window are created. \n\nThe graph index supporting conditions **C0** - **C3** was created using our generic prompts for entity and relationship extraction, with entity types and few-shot examples tailored to the domain of the data. \n\n8 \n\n\n\n<!-- page 9 -->\n### **4.1.3 Configuration** \n\nWe used a fixed context window size of 8k tokens for generating community summaries, community answers\n\n[excerpt 2]\n 9 -->\n### **4.1.3 Configuration** \n\nWe used a fixed context window size of 8k tokens for generating community summaries, community answers, and global answers (explained in Appendix C). Graph indexing with a 600 token window (explained in Section A.2) took 281 minutes for the Podcast dataset, running on a virtual machine (16GB RAM, Intel(R) Xeon(R) Platinum 8171M CPU @ 2.60GHz) and using a public OpenAI endpoint for `gpt-4-turbo` (2M TPM, 10k RPM). \n\nWe implemented Leiden community detection using the graspologic library (Chung et al., 2019). The prompts used to generate the graph index and global answers can be found\n\n[excerpt 3]\n. _arXiv preprint arXiv:2310.01798_ . \n\n13 \n\n\n\n<!-- page 14 -->\n- Jacomy, M., Venturini, T., Heymann, S., and Bastian, M. (2014). Forceatlas2, a continuous graph layout algorithm for handy network visualization designed for the gephi software. _PLoS ONE 9(6): e98679. https://doi.org/10.1371/journal.pone.0098679_ . \n\n- Jin, D., Yu, Z., Jiao, P., Pan, S., He, D., Wu, J., Philip, S. Y., and Zhang, W. (2021). A survey of community detection approaches: From statistical modeling to deep\n\n[excerpt 4]\n><!-- End of picture text -->\n\nFigure 3: How the entity references detected in the HotPotQA dataset (Yang et al., 2018) varies with chunk size and self-reflection iterations for our generic entity extraction prompt with `gpt-4-turbo` . \n\n## **B Example Community Detection** \n\n18 \n\n\n\n<!-- page 19 -->\n\n\n\n\n<!-- Start of picture text -->\n(a) Root communities at level 0<br><!-- End of picture text -->\n\n\n\n<!-- Start of picture text -->\n3p<br>(b) Sub-communities at level 1<br><!-- End of picture text -->\n\nFigure 4: Graph communities detected using the Leiden algorithm (Traag et al., 2019) over the MultiHop-RAG (Tang and Yang, 2024) dataset\n\n[excerpt 5]\n using the Leiden algorithm (Traag et al., 2019) over the MultiHop-RAG (Tang and Yang, 2024) dataset as indexed. Circles represent entity nodes with size proportional to their degree. Node layout was performed via OpenORD (Martin et al., 2011) and Force Atlas 2 (Jacomy et al., 2014). Node colors represent entity communities, shown at two levels of hierarchical clustering: (a) Level 0, corresponding to the hierarchical partition with maximum modularity, and (b) Level 1, which reveals internal structure within these root-level communities. \n\n## **C Context Window Selection** \n\nThe effect of context window size on any particular task is unclear, especially for models like `gpt-4-tur\n\n[excerpt 6]\n2011) and Force Atlas 2 (Jacomy et al., 2014). Node colors represent entity communities, shown at two levels of hierarchical clustering: (a) Level 0, corresponding to the hierarchical partition with maximum modularity, and (b) Level 1, which reveals internal structure within these root-level communities. \n\n## **C Context Window Selection** \n\nThe effect of context window size on any particular task is unclear, especially for models like `gpt-4-turbo` with a large context size of 128k tokens. Given the potential for information to be \u201clost in the middle\u201d of longer contexts (Kuratov et al., 2024; Liu et al., 2023), we wanted to explore the effects of varying the context window size",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The study employs a vector RAG implementation with a fixed 8k token context window for generating community and global answers, while graph indexing uses a 600 token window; this indexing process took 281 minutes on a 16GB RAM Intel Xeon Platinum 8171M VM using the `gpt-4-turbo` model (2M TPM, 10k RPM). Community detection was performed using the Leiden algorithm via the graspologic library, with node layouts generated by OpenORD and Force Atlas 2, as demonstrated on the MultiHop-RAG and HotPotQA datasets. The research investigates context window size effects, noting that while `gpt-4-turbo` supports up to 128k tokens, smaller windows are used to mitigate the \"lost in the middle\" phenomenon.",
+  "usage": {
+    "eval_count": 174,
+    "prompt_eval_count": 1110,
+    "total_duration": 24098487021
+  }
+}

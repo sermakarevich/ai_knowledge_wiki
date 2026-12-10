@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the evaluation of retrieval performance on the BEIR benchmark differs between the two papers in the following ways:\n\n**ColBERTv2**\n*   **Role of BEIR:** BEIR is used as a primary **out-of-domain** benchmark to evaluate zero-shot generalization capabilities. The paper explicitly states it evaluates ColBERTv2 \"outside the training domain using BEIR\" [colbertv2 \u00a75.2].\n*   **Metrics:** The paper reports results using the **nDCG@10** metric [colbertv2 \u00a75.2].\n*   **Comparison Strategy:** ColBERTv2 compares itself against a wide range of recent and state-of-the-art retrieval systems, including single-vector models (DPR-MARCO, ANCE, MoDIR), distillation-based models (TAS-B, SPLADEv2, RocketQAv2), and the original ColBERT [colbertv2 \u00a75.2].\n*   **Task Categorization:** The evaluation divides BEIR tasks into \u201csearch\u201d (natural queries/questions) and \u201csemantic relatedness\u201d (e.g., citation-relatedness, claim verification) to reflect the nature of the queries [colbertv2 \u00a75.2].\n*   **Results:** ColBERTv2 is reported to have an advantage over SPLADEv2 on six benchmarks and ties on two, with the largest improvements on NQ, TREC-COVID, and FiQA-2018 [colbertv2 \u00a75.2].\n\n**RAPTOR**\n*   **Role of BEIR:** The provided excerpts **do not mention** the BEIR benchmark in the context of RAPTOR\u2019s evaluation. The RAPTOR excerpts focus on evaluations using the **QASPER**, **NarrativeQA**, and **QuALITY** datasets [raptor \u00a7",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The evaluation of retrieval performance on the BEIR benchmark differs between the ColBERTv2 and RAPTOR papers.\",\n    \"ColBERTv2 uses BEIR as a primary out-of-domain benchmark.\",\n    \"ColBERTv2 uses BEIR to evaluate zero-shot generalization capabilities.\",\n    \"The ColBERTv2 paper states it evaluates the model outside the training domain using BEIR.\",\n    \"ColBERTv2 reports results using the nDCG@10 metric.\",\n    \"ColBERTv2 compares itself against single-vector models.\",\n    \"DPR-MARCO is one of the models ColBERTv2 compares against.\",\n    \"ANCE is one of the models ColBERTv2 compares against.\",\n    \"MoDIR is one of the models ColBERTv2 compares against.\",\n    \"ColBERTv2 compares itself against distillation-based models.\",\n    \"TAS-B is one of the models ColBERTv2 compares against.\",\n    \"SPLADEv2 is one of the models ColBERTv2 compares against.\",\n    \"RocketQAv2 is one of the models ColBERTv2 compares against.\",\n    \"ColBERTv2 compares itself against the original ColBERT model.\",\n    \"ColBERTv2 divides BEIR tasks into 'search' and 'semantic relatedness' categories.\",\n    \"The 'search' category in ColBERTv2's evaluation includes natural queries and questions.\",\n    \"The 'semantic relatedness' category in ColBERTv2's evaluation includes citation-relatedness and claim verification.\",\n    \"ColBERTv2 is reported to have an advantage over SPLADEv2 on six benchmarks.\",\n    \"ColBERTv2 is reported to tie with SPLADEv2 on two benchmarks.\",\n    \"ColBERTv2 shows the largest improvements over SPLADEv2 on NQ, TREC-COVID, and FiQA-2018.\",\n    \"The provided RAPTOR excerpts do not mention the BEIR benchmark.\",\n    \"The RAPTOR excerpts focus on evaluations using the QASPER dataset.\",\n    \"The RAPTOR excerpts focus on evaluations using the NarrativeQA dataset.\",\n    \"The RAPTOR excerpts focus on evaluations using the QuALITY dataset.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 482,
+    "prompt_eval_count": 422,
+    "total_duration": 17803199863
+  }
+}

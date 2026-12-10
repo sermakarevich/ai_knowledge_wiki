@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, here is the comparison and the findings regarding vector RAG:\n\n**Difference in Primary Focus**\n*   **Answer Relevance (Ragas):** This metric focuses on the degree to which a response **directly addresses** and is appropriate for a given question. It specifically penalizes the presence of redundant information or incomplete answers [ragas \u00a75 Experiments].\n*   **Directness (GraphRAG):** While the excerpts do not provide a formal definition of \"Directness\" as a standalone metric in the same way they define Answer Relevance, the GraphRAG paper uses it as a **validity test** to confirm that vector RAG produces the most **direct responses** across all comparisons [graphrag \u00a75.1 Experiment 1]. The Ragas paper notes that \"Answer Relevance\" is one of the criteria generic to vector RAG systems [graphrag \u00a72.4 RAG evaluation criteria].\n\n**Graph RAG Findings on Vector RAG and Directness**\nThe Graph RAG study found that **vector RAG produces the most direct responses** across all comparisons. The authors used \"directness\" as a validity test to confirm this characteristic of vector RAG, distinguishing it from the global approaches which outperformed vector RAG in comprehensiveness and diversity [graphrag \u00a75.1 Experiment 1].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance is a metric that focuses on the degree to which a response directly addresses a given question.\",\n    \"Answer Relevance focuses on the appropriateness of a response for a given question.\",\n    \"Answer Relevance penalizes the presence of redundant information.\",\n    \"Answer Relevance penalizes incomplete answers.\",\n    \"The GraphRAG paper uses Directness as a validity test.\",\n    \"The GraphRAG paper uses Directness to confirm that vector RAG produces the most direct responses.\",\n    \"The Ragas paper notes that Answer Relevance is a criterion generic to vector RAG systems.\",\n    \"The Graph RAG study found that vector RAG produces the most direct responses across all comparisons.\",\n    \"Global approaches outperformed vector RAG in comprehensiveness.\",\n    \"Global approaches outperformed vector RAG in diversity.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 195,
+    "prompt_eval_count": 318,
+    "total_duration": 3221105273
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the approaches to evaluation metrics differ as follows:\n\n**Passage A (rag_survey)**\nThe survey notes that the metrics used for evaluating Retrieval-Augmented Generation (RAG) are primarily **traditional measures** derived from related work. It explicitly states that these metrics \"do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects\" [rag_survey \u00a7C. Evaluation Aspects]. The survey lists specific traditional metrics such as Accuracy, EM, Recall, Precision, BLEU, and ROUGE, and acknowledges that while custom metrics have been developed, the field lacks a standardized framework [rag_survey \u00a7C. Evaluation Aspects].\n\n**Passage B (dpr)**\nThe Dense Passage Retrieval (DPR) paper focuses on **end-to-end Question Answering (QA) accuracy**, specifically using **Exact Match (EM)** as the primary metric to gauge performance [dpr \u00a76.2 Results]. The evaluation compares DPR against other retrievers (like BM25 and REALM) by measuring how often the answers extracted from retrieved passages are correct, demonstrating that higher retriever accuracy leads to better final QA results [dpr \u00a76.2 Results].\n\n**Summary of Difference**\nPassage A describes a broad, survey-level view where evaluation metrics are fragmented, traditional, and not yet standardized across the RAG field. In contrast, Passage B describes a specific experimental setup where a single, concrete metric (Exact Match accuracy) is used to directly compare the effectiveness of different retrieval models in a question-answering task.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A is from a document identified as rag_survey.\",\n    \"Passage A states that RAG evaluation metrics are primarily traditional measures.\",\n    \"Passage A states that these traditional measures are derived from related work.\",\n    \"Passage A states that RAG evaluation metrics do not yet represent a mature approach.\",\n    \"Passage A states that RAG evaluation metrics do not yet represent a standardized approach.\",\n    \"Passage A cites section C. Evaluation Aspects for the claim about the lack of maturity and standardization.\",\n    \"Passage A lists Accuracy as a specific traditional metric.\",\n    \"Passage A lists EM as a specific traditional metric.\",\n    \"Passage A lists Recall as a specific traditional metric.\",\n    \"Passage A lists Precision as a specific traditional metric.\",\n    \"Passage A lists BLEU as a specific traditional metric.\",\n    \"Passage A lists ROUGE as a specific traditional metric.\",\n    \"Passage A acknowledges that custom metrics have been developed for RAG.\",\n    \"Passage A states that the RAG field lacks a standardized framework for evaluation.\",\n    \"Passage B is from a document identified as dpr.\",\n    \"Passage B describes the Dense Passage Retrieval (DPR) paper.\",\n    \"Passage B states that the DPR paper focuses on end-to-end Question Answering (QA) accuracy.\",\n    \"Passage B states that Exact Match (EM) is the primary metric used to gauge performance.\",\n    \"Passage B cites section 6.2 Results for the focus on QA accuracy and EM.\",\n    \"Passage B states that the evaluation compares DPR against other retrievers.\",\n    \"Passage B identifies BM25 as one of the other retrievers compared.\",\n    \"Passage B identifies REALM as one of the other retrievers compared.\",\n    \"Passage B states that the evaluation measures how often answers extracted from retrieved passages are correct.\",\n    \"Passage B states that higher retriever accuracy leads to better final QA results.\",\n    \"Passage A describes a broad, survey-level view of evaluation metrics.\",\n    \"Passage A characterizes evaluation metrics as fragmented.\",\n    \"Passage A characterizes evaluation metrics as traditional.\",\n    \"Passage A characterizes evaluation metrics as not yet standardized across the RAG field.\",\n    \"Passage B describes a specific experimental setup.\",\n    \"Passage B states that a single, concrete metric is used in the experimental setup.\",\n    \"Passage B identifies Exact Match accuracy as the single, concrete metric used.\",\n    \"Passage B states that the metric is used to directly compare the effectiveness of different retrieval models.\",\n    \"Passage B states that the comparison occurs within a question-answering task.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 599,
+    "prompt_eval_count": 360,
+    "total_duration": 5054096139
+  }
+}

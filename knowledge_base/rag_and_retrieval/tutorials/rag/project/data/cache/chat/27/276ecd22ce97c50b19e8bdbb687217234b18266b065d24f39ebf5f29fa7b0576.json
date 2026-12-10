@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [dpr] (2003), _inter alia_ ), the advances of reading comprehension models suggest a much simplified two-stage framework: (1) a context _retriever_ first selects a small subset of passages where some of them contain the answer to the question, and then (2) a machine _reader_ can thoroughly examine the retrieved contexts and identify the correct answer (Chen et al., 2017). Although reducing open-domain QA to machine reading is a very reasonable strategy, a huge performance degradation is often observed in practice<sup>2</sup> , indicating the needs of improving retrieval. \n\n> _\u2217_ Equal contribution \n\n> 1The code and trained models have been released at https://github.com/facebookresearch/DPR. \n\n> 2For instance, the exact match score on SQuAD v1.1 drops from above 80% to less than 40% (Yang et al., 2019a). \n\nRetrieval in open-domain QA is usually implemented using TF-IDF or BM25 (Robertson and Zaragoza, 2009), which matches keywords efficiently with an inverted index and can be seen as representing the question and context in highdimensional, sparse vectors (with weighting).\n\n[1] [dpr] <!-- page 7 -->\n### **5.3 Qualitative Analysis** \n\nAlthough DPR performs better than BM25 in general, passages retrieved by these two methods differ qualitatively. Term-matching methods like BM25 are sensitive to highly selective keywords and phrases, while DPR captures lexical variations or semantic relationships better. See Appendix C for examples and more discussion. \n\n### **5.4 Run-time Efficiency** \n\nThe main reason that we require a retrieval component for open-domain QA is to reduce the number of candidate passages that the reader needs to consider, which is crucial for answering user\u2019s questions in real-time. We profiled the passage retrieval speed on a server with Intel Xeon CPU E5-2698 v4 @ 2.20GHz and 512GB memory.\n\n[2] [dpr] By applying a modern reader model to the top retrieved passages, we achieve comparable or better results on multiple QA datasets in the open-retrieval setting, compared to several, much complicated systems. \n\n## **2 Background** \n\nThe problem of open-domain QA studied in this paper can be described as follows. Given a factoid question, such as \u201c _Who first voiced Meg on Family Guy?_ \u201d or \u201c _Where was the 8th Dalai Lama born?_ \u201d, a system is required to answer it using a large corpus of diversified topics. More specifically, we assume \n\nthe extractive QA setting, in which the answer is restricted to a span appearing in one or more passages in the corpus. Assume that our collection contains _D_ documents, _d_ 1 _, d_ 2 _, \u00b7 \u00b7 \u00b7 , dD_ .\n\n[3] [colbertv2] As a result, ColBERTv2 establishes state-of-the-art retrieval quality both _within_ and _outside_ its training domain with a competitive space footprint with typical singlevector models. \n\nWhen trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever. In addition to in-domain quality, we seek a retriever that generalizes \u201czeroshot\u201d to domain-specific corpora and long-tail topics, ones that are often under-represented in large public training sets. To this end, we evaluate ColBERTv2 on a wide array of _out-of-domain_ benchmarks. These include three Wikipedia Open-QA retrieval tests and 13 diverse retrieval and semanticsimilarity tasks from BEIR (Thakur et al., 2021).\n\n[4] [rag] We now discuss experimental details for each task. \n\n#### **3.1 Open-domain Question Answering** \n\nOpen-domain question answering (QA) is an important real-world application and common testbed for knowledge-intensive tasks [20]. We treat questions and answers as input-output text pairs ( _x, y_ ) and train RAG by directly minimizing the negative log-likelihood of answers. We compare RAG to the popular extractive QA paradigm [5, 7, 31, 26], where answers are extracted spans from retrieved documents, relying primarily on non-parametric knowledge. We also compare to \u201cClosed-Book QA\u201d approaches [52], which, like RAG, generate answers, but which do not exploit retrieval, instead relying purely on parametric knowledge.\n\nClaims:\n- ColBERTv2 is a retrieval system.\n- ColBERTv2 was fine-tuned on MS MARCO Passage Ranking.\n- The excerpt from colbertv2 \u00a71 Introduction states that ColBERTv2 achieves the highest MRR@10 of any standalone retriever when trained on MS MARCO Passage Ranking.\n- The excerpts from dpr \u00a71 Introduction and rag \u00a73.1 discuss open-domain QA and retrieval.\n- The provided excerpts from dpr \u00a71 Introduction and rag \u00a73.1 do not explicitly name a specific system fine-tuned on MS-MARCO for a case study.\n- The dpr paper mentions using BM25 or TF-IDF as baselines.\n- The dpr paper proposes DPR.\n- The provided text from the dpr paper does not explicitly state that DPR was fine-tuned on MS-MARCO for a specific case study.\n- ColBERTv2 is the only system explicitly linked to training on MS MARCO Passage Ranking in the provided documents.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ColBERTv2 is a retrieval system.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 was fine-tuned on MS MARCO Passage Ranking.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpt from colbertv2 \u00a71 Introduction states that ColBERTv2 achieves the highest MRR@10 of any standalone retriever when trained on MS MARCO Passage Ranking.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts from dpr \u00a71 Introduction and rag \u00a73.1 discuss open-domain QA and retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from dpr \u00a71 Introduction and rag \u00a73.1 do not explicitly name a specific system fine-tuned on MS-MARCO for a case study.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The dpr paper mentions using BM25 or TF-IDF as baselines.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The dpr paper proposes DPR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided text from the dpr paper does not explicitly state that DPR was fine-tuned on MS-MARCO for a specific case study.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 is the only system explicitly linked to training on MS MARCO Passage Ranking in the provided documents.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 369,
+    "prompt_eval_count": 1218,
+    "total_duration": 3280444706
+  }
+}

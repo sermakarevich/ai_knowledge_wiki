@@ -1,0 +1,100 @@
+{
+  "base": "Qwen/Qwen3.5-4B",
+  "config": {
+    "base": "Qwen/Qwen3.5-4B",
+    "bf16": true,
+    "data": {
+      "format": "mcq_chat",
+      "n_train": 256,
+      "replay": {
+        "dataset": null,
+        "n": 0,
+        "subsets": [
+          "smol-magpie-ultra"
+        ]
+      },
+      "train_file": "runs/data/cybermetric/train_dedup.json"
+    },
+    "epochs": 1.0,
+    "eval": {
+      "domain_split": "2000",
+      "general": true,
+      "general_config": "configs/eval_general_4b.yaml",
+      "load_in_4bit": false
+    },
+    "grad_accum": 2,
+    "gradient_checkpointing": true,
+    "liger": true,
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "modules_to_save": [],
+      "r": 16,
+      "target_modules": "all-linear"
+    },
+    "lr": 0.0001,
+    "max_len": 1024,
+    "per_device_batch": 8,
+    "quant": "none",
+    "run_name": "_smoke_ft_liger",
+    "schedule": "cosine",
+    "seed": 1337,
+    "warmup_ratio": 0.03
+  },
+  "cost": {
+    "peak_gb": 12.329699993133545,
+    "wall_seconds": 11.69816897198325
+  },
+  "model": "runs/_smoke_ft_liger/adapter",
+  "run_name": "_smoke_ft_liger",
+  "stage": "lora",
+  "train": {
+    "adapted_modules": [
+      "down_proj",
+      "gate_proj",
+      "in_proj_a",
+      "in_proj_b",
+      "in_proj_qkv",
+      "in_proj_z",
+      "k_proj",
+      "o_proj",
+      "out_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "final_train_loss": 0.37577555179595945,
+    "liger": "applied",
+    "log_history": [
+      {
+        "entropy": 0.09326776843518018,
+        "epoch": 0.625,
+        "grad_norm": 0.5147529244422913,
+        "learning_rate": 4.477357683661734e-05,
+        "loss": 0.37577555179595945,
+        "mean_token_accuracy": 0.9569442421197891,
+        "num_tokens": 12677.0,
+        "step": 10
+      },
+      {
+        "entropy": 0.022992359086250264,
+        "epoch": 1.0,
+        "mean_token_accuracy": 0.9887879093488058,
+        "num_tokens": 20089.0,
+        "step": 16,
+        "total_flos": 613350132989952.0,
+        "train_loss": 0.2450475813820958,
+        "train_runtime": 11.5192,
+        "train_samples_per_second": 22.224,
+        "train_steps_per_second": 1.389
+      }
+    ],
+    "n_domain": 256,
+    "n_replay": 0,
+    "n_rows": 256,
+    "steps_per_epoch": 16,
+    "total_params": 4238216192,
+    "trainable_params": 32464896,
+    "trainable_pct": 0.7660037744483233
+  }
+}

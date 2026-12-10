@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers and methodologies focus on evaluating or benchmarking RAG systems:\n\n**1. GraphRAG**\n*   **Methodology:** Proposes an **adaptive benchmarking** approach for generating global sensemaking queries.\n    *   It uses LLMs to infer potential users and their use cases to generate corpus-specific sensemaking queries, rather than relying on explicit fact retrieval benchmarks like HotPotQA or MultiHop-RAG [graphrag \u00a72.3].\n    *   It employs **LLM-as-a-judge** for evaluation, where an LLM compares generations from competing models to quantify relative performance on criteria designed for global sensemaking [graphrag \u00a72.4].\n    *   It validates results using statistics derived from LLM-extracted statements of verifiable facts, or \u201cclaims\u201d [graphrag \u00a72.4].\n\n**2. RAG Survey (Retrieval-Augmented Generation for Large Language Models: A Survey)**\n*   **Methodology:** While primarily a survey, it explicitly addresses the lack of systematic evaluation analysis in current research.\n    *   It comprehensively reviews downstream tasks, datasets, benchmarks, and evaluation methods applicable to RAG [rag_survey \u00a7I. INTRODUCTION].\n    *   It aims to assess the strengths and weaknesses of various approaches in their respective contexts [rag_survey \u00a7I. INTRODUCTION].\n\n**3. Other Works Cited in Context**\n*   **RAGAS (Es et al., 2023):** Cited in the GraphRAG paper as proposing generic criteria for vector RAG systems, such as \u201ccontext relevance,\u201d \u201cfaithfulness,\u201d and \u201canswer relevance,\u201d which the GraphRAG authors note are not relevant to global sensemaking [graphrag \u00a72.4].\n*   **Wang et al., 2023",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"GraphRAG proposes an adaptive benchmarking approach for generating global sensemaking queries.\",\n    \"GraphRAG uses LLMs to infer potential users and their use cases.\",\n    \"GraphRAG generates corpus-specific sensemaking queries.\",\n    \"GraphRAG does not rely on explicit fact retrieval benchmarks like HotPotQA or MultiHop-RAG.\",\n    \"GraphRAG employs LLM-as-a-judge for evaluation.\",\n    \"In GraphRAG's evaluation, an LLM compares generations from competing models.\",\n    \"GraphRAG quantifies relative performance on criteria designed for global sensemaking.\",\n    \"GraphRAG validates results using statistics derived from LLM-extracted statements of verifiable facts.\",\n    \"The RAG Survey explicitly addresses the lack of systematic evaluation analysis in current research.\",\n    \"The RAG Survey comprehensively reviews downstream tasks applicable to RAG.\",\n    \"The RAG Survey comprehensively reviews datasets applicable to RAG.\",\n    \"The RAG Survey comprehensively reviews benchmarks applicable to RAG.\",\n    \"The RAG Survey comprehensively reviews evaluation methods applicable to RAG.\",\n    \"The RAG Survey aims to assess the strengths and weaknesses of various RAG approaches.\",\n    \"RAGAS was proposed by Es et al. in 2023.\",\n    \"RAGAS proposes generic criteria for vector RAG systems.\",\n    \"RAGAS criteria include context relevance.\",\n    \"RAGAS criteria include faithfulness.\",\n    \"RAGAS criteria include answer relevance.\",\n    \"GraphRAG authors note that RAGAS criteria are not relevant to global sensemaking.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 357,
+    "prompt_eval_count": 422,
+    "total_duration": 3129821244
+  }
+}

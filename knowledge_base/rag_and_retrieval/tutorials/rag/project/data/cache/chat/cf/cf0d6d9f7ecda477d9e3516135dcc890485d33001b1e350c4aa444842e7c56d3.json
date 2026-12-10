@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus specifically address the challenges of multi-hop or multi-document reasoning, such as handling long contexts, global summarization, or recursive retrieval structures?\nReference answer: The papers addressing multi-hop or multi-document reasoning are 'Lost in the Middle: How Language Models Use Long Contexts' (2307.03172), which analyzes performance degradation in multi-document QA; 'RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval' (2401.18059), which uses recursive clustering for holistic understanding; and 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization' (2404.16130), which tackles global questions over entire corpora.\nModel's answer: Based on the provided excerpts, the following papers specifically address challenges related to multi-hop reasoning, multi-document reasoning, long contexts, global summarization, or recursive retrieval structures:\n\n*   **RAPTOR:** This paper introduces a method for \"recursive abstractive processing for tree-organized retrieval\" to address the limitation of retrieving only short contiguous chunks. It constructs a tree with differing levels of summarization to integrate information across lengthy documents and demonstrates state-of-the-art results on question-answering tasks involving \"complex, multi-step reasoning\" [raptor \u00a7Abstract] [raptor \u00a71 Introduction].\n*   **GraphRAG:** This paper presents a \"GraphRAG Approach to Query-Focused Summarization,\" specifically addressing the transition from local to global understanding, which implies handling global summarization and multi-document contexts [graphrag \u00a7Title].\n*   **MultiHop-RAG:** Cited in the references, this paper is titled \"MultiHop-RAG: Benchmarking retrieval-augmented generation for multi-hop queries,\" directly addressing multi-hop reasoning [graphrag \u00a7References].\n*   **HotpotQA:** Cited in the references, this dataset is described as being for \"diverse, explainable multi-hop question answering\" [rag_survey \u00a7References].\n*   **MuSiQue:** Cited in the references, this paper involves \"Multihop questions via single-hop question composition\" [rag_survey \u00a7References].\n*   **NarrativeQA:** Cited in the references, this dataset is described as a \"reading comprehension challenge\" that involves understanding an entire book, which requires integrating knowledge from multiple parts of a text [rag_survey \u00a7References] [raptor \u00a71 Introduction].\n*   **Eli5:** Cited in the references, this paper addresses \"Long form question answering\" [rag_survey \u00a7References].\n*   **KGP:** Mention\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and GraphRAG but fails to mention 'Lost in the Middle' (2307.03172), which is explicitly listed in the reference answer as a key paper addressing long context challenges.\"\n}",
+  "usage": {
+    "eval_count": 69,
+    "prompt_eval_count": 636,
+    "total_duration": 129927017944
+  }
+}

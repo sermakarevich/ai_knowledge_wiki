@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS > 4.1 CONTRIBUTION OF THE TREE STRUCTURE\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 4 EXPERIMENTS > 4.1 CONTRIBUTION OF THE TREE STRUCTURE\n\nWe examine the contribution of each layer of nodes to RAPTOR\u2019s retrieval capabilities. We hypothesized that upper nodes play a crucial role in handling thematic or multi-hop queries requiring a broader understanding of the text. \n\n8 \n\n\n\n<!-- page 9 -->\nPublished as a conference paper at ICLR 2024 \n\nTable 6: Performance comparison on the NarrativeQA dataset across multiple models, focusing on four metrics: ROUGE-L, BLEU-1, BLEU-4, and METEOR. RAPTOR, when paired with UnifiedQA 3B, not only surpasses retrieval methods like BM25 and DPR but also sets a new state-ofthe-art in the METEOR metric. \n\n|**Model**|**ROUGE-L**|**BLEU-1**|**BLEU-4**|**METEOR**|\n|---|---|---|---|---|\n|BiDAF (Ko\u02c7cisk`y et al.,2018)|6_._2|5_._7|0_._3|3_._7|\n|BM25 + BERT (Mou et al.,2020)|15_._5|14_._5|1_._4|5_._0|\n|Recursively Summarizing Books (Wu et al.,2021)|21_._6|22_._3|4_._2|10_._6|\n|Retriever + Reader (Izacard & Grave,2022)|**32.0**|**35.3**|**7.5**|11_._1|\n|**RAPTOR + UnifiedQA**|30.8|23.5|6.4|**19.1**|\n\n\n\nTable 7: Accuracies of the QuALITY dataset on both the overall test set and the more challenging hard subset. GPT-4 with RAPTOR sets a new state-of-the-art. \n\n|**Model**|**Ac**|**curacy**|\n|---|---|---|\n||**Test Set**|**Hard Subset**|\n|Longformer-base (Beltagy et al.,2020)|39_._5|35_._3|\n|DPR and DeBERTaV3-large (Pang et al.,2022)|55_._4|46_._1|\n|CoLISA (DeBERTaV3-large) (Dong et al.,2023a)|62\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section analyzes the specific contribution of the tree structure in RAPTOR by hypothesizing that upper nodes are essential for handling thematic or multi-hop queries. It presents experimental results on the NarrativeQA and QuALITY datasets, demonstrating that RAPTOR paired with models like UnifiedQA and GPT-4 achieves state-of-the-art performance compared to traditional retrieval methods.",
+  "usage": {
+    "eval_count": 72,
+    "prompt_eval_count": 909,
+    "total_duration": 1604557271
+  }
+}

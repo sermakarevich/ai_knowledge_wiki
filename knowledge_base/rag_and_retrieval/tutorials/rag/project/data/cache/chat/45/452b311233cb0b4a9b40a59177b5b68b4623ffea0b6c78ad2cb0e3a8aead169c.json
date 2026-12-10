@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] To train the retriever and generator end-to-end, we treat the retrieved document as a latent variable. We propose two models that marginalize over the latent documents in different ways to produce a distribution over generated text. In one approach, _RAG-Sequence_ , the model uses the same document to predict each target token. The second approach, _RAG-Token_ , can predict each target token based on a different document. In the following, we formally introduce both models and then describe the _p\u03b7_ and _p\u03b8_ components, as well as the training and decoding procedure.\n\n[1] ## **2 RELATED WORK**\nRetrieval augmented generation encompasses using documents to augment large language models through pre-training and at inference time [7, 9, 12]. Due to the compute cost, data preparation time and required resources using RAG without training or finetuning is an attractive proposition. However, challenges arise when using large language models for information extraction such as performance with long text [8].\nA recent survey [19] showed that large language models are used across the RAG pipeline including retriever, data generation, rewriter, and reader. Our work complements this survey by taking a software engineering perspective to shine a light on what issues engineers will face and what software engineering research is necessary to realise solutions with the current state-of-the-art RAG systems.\n\n[2] - Shufan Wang, Yixiao Song, Andrew Drozdov, Aparna Garimella, Varun Manjunatha, and Mohit Iyyer. 2023c. KNN-LM does not improve open-ended text generation. _CoRR_ , abs/2305.14625.\n- Weizhe Yuan, Graham Neubig, and Pengfei Liu. 2021. Bartscore: Evaluating generated text as text generation. In _Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual_ , pages 27263\u201327277.\n- Tianhua Zhang, Hongyin Luo, Yung-Sung Chuang, Wei Fang, Luc Gaitskell, Thomas Hartvigsen, Xixin Wu, Danny Fox, Helen Meng, and James R. Glass. 2023. Interpretable unified language checking. _CoRR_ , abs/2304.03728.\n- Tianyi Zhang, Varsha Kishore, Felix Wu, Kilian Q. Weinberger, and Yoav Artzi. 2020. Bertscore: Evaluating text generation with BERT. In _8th International Conference on Learning Representations, ICLR 2020, Addis Ababa, Ethiopia, April 26-30, 2020_ . OpenReview.net.\n\n[3] In summary, our contributions in this paper are three-fold: 1) This paper studies the scenarios where the retriever returns inaccurate results and, to the best of our knowledge, makes the first attempt to design corrective strategies for RAG to improve its robustness. 2) A plug-and-play method named CRAG is proposed to improve the ability of automatic self-correction and efficient utilization of retrieved documents. 3) Experimental results extensively demonstrate CRAG's adaptability to RAG-based approaches and its generalizability across short- and long-form generation tasks.\n\n[4] Compared with recent studies (Schick et al., 2023; Luo et al., 2023; Asai et al., 2024) that are the most relevant to our work, a main difference should be highlighted. These approaches target on exploiting retrieval as a useful tool to augment generation or whether retrieval is necessary, while this study particularly studies the scenarios where the retriever returns inaccurate results. To the best of our knowledge, this paper makes the first attempt to explore and design corrective strategies for RAG to improve its robustness of generation.\n\nClaims:\n- The provided context does not contain information about a 'Retriever-Generator Alignment Network' (RGAN).\n- The provided context does not contain information about specific architectural modifications for RGAN.\n- The provided context discusses RAG-Sequence and RAG-Token.\n- RAG-Sequence and RAG-Token are end-to-end trained models.\n- In RAG-Sequence and RAG-Token, the retrieved document is treated as a latent variable.\n- RAG-Sequence uses the same document to predict each target token.\n- RAG-Token allows each target token to be predicted based on a different document.\n- The provided context discusses CRAG.\n- CRAG is a plug-and-play corrective method.\n- CRAG is designed to handle scenarios where the retriever returns inaccurate results.\n- CRAG is demonstrated to be adaptable across short- and long-form generation tasks.\n- The provided context discusses challenges with large language models handling long text in RAG pipelines.\n- None of the sources in the context describe an architecture specifically named 'RGAN'.\n- None of the sources in the context enumerate particular architectural modifications associated with 'RGAN'.\n- The assistant does not have reliable information about a specific system called the 'Retriever-Generator Alignment Network (RGAN)'.\n- The term 'RGAN' may refer to a very recent or niche publication not covered in the context.\n- The name 'RGAN' may be slightly different from what appears in the literature the assistant is familiar with.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided context does not contain information about a 'Retriever-Generator Alignment Network' (RGAN).\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context does not contain information about specific architectural modifications for RGAN.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context discusses RAG-Sequence and RAG-Token.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG-Sequence and RAG-Token are end-to-end trained models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In RAG-Sequence and RAG-Token, the retrieved document is treated as a latent variable.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG-Sequence uses the same document to predict each target token.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RAG-Token allows each target token to be predicted based on a different document.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context discusses CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG is a plug-and-play corrective method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG is designed to handle scenarios where the retriever returns inaccurate results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG is demonstrated to be adaptable across short- and long-form generation tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided context discusses challenges with large language models handling long text in RAG pipelines.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the sources in the context describe an architecture specifically named 'RGAN'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the sources in the context enumerate particular architectural modifications associated with 'RGAN'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The assistant does not have reliable information about a specific system called the 'Retriever-Generator Alignment Network (RGAN)'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The term 'RGAN' may refer to a very recent or niche publication not covered in the context.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The name 'RGAN' may be slightly different from what appears in the literature the assistant is familiar with.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 605,
+    "prompt_eval_count": 1225,
+    "total_duration": 4788606734
+  }
+}

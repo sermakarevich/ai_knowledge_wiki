@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Retrieval-augmented language models can better adapt to changes in world state and incorporate long-tail knowledge. However, most existing methods retrieve only short contiguous chunks from a retrieval corpus, limiting holistic understanding of the overall document context. We introduce the novel approach of recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up. At inference time, our RAPTOR model retrieves from this tree, integrating information across lengthy documents at different levels of abstraction. Controlled experiments show that retrieval with recursive summaries offers significant improvements over traditional retrieval-augmented LMs on several tasks. On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy.\n\nSection: RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 3 METHODS\n\nChunk:\nRAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval \u2014 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL > 3 METHODS\n node(s) from the child nodes of the previous layer\u2019s top- _k_ . Collapsed tree collapses the tree into a single layer and retrieves nodes until a threshold number of tokens is reached, based on cosine similarity to the query vector. The nodes on which cosine similarity search is performed are highlighted in both illustrations. \n\n3. Proceed to the child nodes of the elements in set _S_ 1. Compute the cosine similarity between the query vector and the vector embeddings of these child nodes. \n\n4. Select the top _k_ child nodes with the highest cosine similarity scores to the query, forming the set _S_ 2. \n\n5. Continue this process recursively for _d_ layers, producing sets _S_ 1 _, S_ 2 _, . . . , Sd_ . \n\n6. Concatenate sets _S_ 1 through _Sd_ to assemble the relevant context to the query. \n\nBy adjusting the depth _d_ and the number of nodes _k_ selected at each layer, the tree traversal method offers control over the specificity and breadth of the information retrieved. The algorithm starts with a broad outlook by considering the top layers of the tree and progressively focuses on finer details as it descends through the lower layers. \n\nThe **collapsed tree** approach offers a simpler way to search for relevant information by considering all nodes in the tree simultaneously, as depicted in Figure 2. Instead of going layer-by-layer, this method flattens the multi-layered tree into a single layer, essentially bringing all the nodes onto the same level for comparison. The steps for this method are outlined below: \n\n1. First, collapse the entire RAPTOR tree into a single layer. This new set of nodes, denoted as _C_ , contains nodes from every layer of the original tree. \n\n2. Next, calculate the cosine similarity between the query embedding and the embeddings of all nodes present in the collapsed set _C_ . \n\n3. Finally, pick the top- _k_ nodes that have the highest cosine similarity scores with the query. Keep adding nodes to the result set until you reach a predefined maximum number of tokens, ensuring you don\u2019t exceed the model\u2019s input limitations. \n\nWe tested both approaches on 20 stories from the QASPER dataset. Figure 3 shows the performance of tree traversal with different top- sizes and collapsed tree with different maximum token numbers. The collapsed tree approach consistently performs better. We believe collapsed tree retrieval is better due to offering greater flexibility than tree traversal\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The RAPTOR model constructs a hierarchical tree of text summaries to enable retrieval across different levels of abstraction, addressing the limitations of standard chunk-based retrieval. This section details the specific inference-time algorithms used to query this structure, comparing a recursive tree traversal method with a flattened collapsed tree approach.",
+  "usage": {
+    "eval_count": 57,
+    "prompt_eval_count": 856,
+    "total_duration": 1556500685
+  }
+}

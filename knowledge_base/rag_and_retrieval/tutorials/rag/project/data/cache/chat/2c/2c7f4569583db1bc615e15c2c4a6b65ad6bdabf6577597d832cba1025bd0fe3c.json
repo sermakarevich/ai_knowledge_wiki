@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\ngressive seq2seq generator with transition probability: _p_<sup>_\u2032_</sup> _\u03b8_<sup>(</sup><sup>_yi|x, y_1:</sup><sup>_i\u2212_1)=\ufffd</sup> _z\u2208_ top- _k_ ( _p_ ( _\u00b7|x_ ))<sup>_p\u03b7_(</sup><sup>_zi|x_)</sup><sup>_p\u03b8_(</sup><sup>_yi|x, zi, y_1:</sup><sup>_i\u2212_1)To</sup> decode, we can plug _p_<sup>_\u2032_</sup> _\u03b8_<sup>(</sup><sup>_yi|x, y_1:</sup><sup>_i\u2212_1)",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "The excerpt describes a progressive seq2seq generator that incorporates a transition probability, defined by the formula $p'_{\\theta}(y_i|x, y_{1:i-1}) = \\sum_{z \\in \\text{top-}k(p(\\cdot|x))} p_{\\eta}(z_i|x) p_{\\theta}(y_i|x, z_i, y_{1:i-1})$, which is used to facilitate the decoding process.",
+  "usage": {
+    "eval_count": 96,
+    "prompt_eval_count": 209,
+    "total_duration": 21556056505
+  }
+}

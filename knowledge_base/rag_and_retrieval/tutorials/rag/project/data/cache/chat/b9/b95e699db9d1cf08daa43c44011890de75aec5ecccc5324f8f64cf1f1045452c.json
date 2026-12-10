@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Based on the provided context, the following researched/systems propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR** (from the `[raptor]` context): Proposes a **hierarchical tree structure** where text chunks are recursively clustered and summarized to create a tree from the bottom up, allowing retrieval at different levels of abstraction.\n*   **G-Retriever** (from the `[rag_survey]` context): Integrates **Knowledge Graphs (KGs)** and Graph Neural Networks (GNNs) to enhance graph comprehension and uses the Prize-Collecting Steiner Tree optimization for targeted graph retrieval.\n*   **KnowledGPT** (from the `[rag_survey]` context): Uses **Knowledge Bases/Graphs** to generate search queries and store knowledge in a personalized base.\n*   **KGP** (from the `[rag_survey]` context): Proposes building an index between multiple documents using a **Knowledge Graph** consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity).\n*   **Selfmem** (from the `[rag_survey]` context): Uses an **iterative/self-reflective loop** where it creates an unbounded memory pool and uses a memory selector to choose outputs that serve as dual problems to the original question, self-enhancing the generative model.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR but fails to mention the other two key papers in the reference answer (From Local to Global and Self-RAG), instead listing other systems not included in the reference.\"\n}",
+  "usage": {
+    "eval_count": 59,
+    "prompt_eval_count": 525,
+    "total_duration": 1508726627
+  }
+}

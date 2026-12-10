@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Both papers in the corpus address methods aimed at improving the retrieval step itself, though they approach it from different angles.\n\n**Paper 2312.10997** (a survey on RAG for LLMs) explicitly outlines strategies for the **pre-retrieval process**, which targets the retrieval step directly:\n\n- **Indexing optimization**: enhancing data granularity, optimizing index structures, adding metadata, alignment optimization, and mixed retrieval.\n- **Query optimization**: query rewriting, query transformation, and query expansion to make the user's original question clearer and more suitable for retrieval.\n\nIt also describes the **post-retrieval process**, which includes **reranking** retrieved chunks (relocating the most relevant content to the edges of the prompt) and **context compression** (selecting essential information and shortening the context). These are implemented in frameworks like LlamaIndex, LangChain, and HayStack.\n\nAdditionally, the paper discusses **Self-RAG**, which introduces \"reflection tokens\" (\"retrieve\" and \"critic\") that allow the model to autonomously decide *when* to activate retrieval, effectively improving the retrieval decision process without relying on external classifiers or NLI models.\n\n**Paper 2401.15884** (Corrective RAG) focuses specifically on the scenario where **the retriever returns inaccurate or irrelevant results**, and proposes corrective strategies to improve retrieval robustness. It highlights several related approaches:\n\n- **SelfRAG** (Asai et al., 2024): selectively retrieves knowledge using a critic model to decide whether retrieval is necessary.\n- **Yoran et al. (2024)**: uses an NLI model to identify irrelevant retrieved context, improving retrieval quality.\n- **SAIL** (Luo et al., 2023): tunes the model on instructions to properly insert retrieved documents.\n- **Toolformer** (Schick et al., 2023): pre-trains the model for calling external APIs (e.g., Wikipedia) as a retrieval mechanism.\n- **Jiang et al. (2023)**: actively anticipates future content to decide *when* and *what* to retrieve in long-form generation.\n\nThe paper itself distinguishes its contribution by targeting the case where retrieval fails, designing corrective strategies to improve the robustness of the retrieval step rather than merely augmenting generation.\n\nIn summary, **2312.10997** provides a structured taxonomy of retrieval-improvement techniques (query optimization, indexing, reranking, selective retrieval), while **2401.15884** focuses on corrective and robustness-oriented methods for when the retrieval step produces poor results. Both go beyond merely improving the final generated answer and instead target the retrieval pipeline itself.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model identifies papers (2312.10997 and 2401.15884) that are not listed in the reference answer, failing to mention any of the specific papers required (Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, From Local to Global).\"\n}",
+  "usage": {
+    "eval_count": 87,
+    "prompt_eval_count": 857,
+    "total_duration": 1545655412
+  }
+}

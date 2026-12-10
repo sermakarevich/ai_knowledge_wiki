@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [crag] Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately. With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents. Experiments extensively demonstrate its adaptability to RAG-based approaches as well as generalizability across short- and long-form generation tasks. While we primarily proposed to improve the RAG framework from a corrective perspective and CRAG can be seamlessly coupled with various RAG-based approaches, fine-tuning an external retrieval evaluator is inevitable. How to eliminate this external evaluator and equip LLMs with better retrieval evaluation capabilities will be our future work. \n\n## **References** \n\n- Rohan Anil, Andrew M. Dai, Orhan Firat, Melvin Johnson, Dmitry Lepikhin, Alexandre Passos, Siamak Shakeri, Emanuel Taropa, Paige Bailey, Zhifeng Chen, Eric Chu, Jonathan H.\n\n[1] [crag] This generally occurs when the accuracy of the retrieval is hard to distinguish and the evaluator gives an intermediate score. Since the retrieval evaluator is not confident in its judgment, both types of processed knowledge in Correct and Incorrect are combined to complement each other. Implementing such a moderating and soft strategy can significantly contribute to strengthening the robustness and resilience of the system, fostering a more adaptable framework for optimal performance. \n\n**Discussion** Preliminary experiments of employing only the Correct and Incorrect actions show that the efficacy of CRAG was easily affected by the accuracy of the retrieval evaluator. The reason might be the distinct knowledge switch for all input cases, regardless of the level of confidence in their judgment. The design of the Ambiguous action \n\n\n\n<!-- page 6 -->\nsignificantly helps to mitigate the dependence on the accuracy of the retrieval evaluator. \n\n### **4.4 Knowledge Refinement** \n\nGiven a retrieved relevant document, a decomposethen-recompose knowledge refinement method is designed to further extract the most critical knowledge strips in it.\n\n[2] [raptor] Again, the difference in retrieval mechanisms affects the performance of GPT-4 when answering the question. Given DPR\u2019s context, it outputs \u201cThe central theme of the story is transformation and the power of inner beauty, as Cinderella, a kind and humble girl, is magically transformed into a beautiful princess, capturing the attention and admiration of the Prince and others at the ball.\u201d This answer only takes into account the first portion of the story, up until Cinderella first meets the prince. In contrast, given RAPTOR\u2019s context, GPT-4 outputs \u201cThe central theme of the story is transformation and overcoming adversity, as Cinderella, with the help of her Fairy Godmother, transforms from a mistreated and downtrodden girl into a beautiful and confident young woman who ultimately finds happiness and love with the Prince.\u201d This is a more complete answer, demonstrating a comprehensive understanding of the story. \n\nThis qualitative analysis indicates that RAPTOR outperforms prior retrieval mechanisms because the information that it retrieves is more relevant and exhaustive, allowing for better performance on downstream tasks. \n\nWe also created a 2600-word story along with questions about its narrative and theme. An excerpt from the story is present below and the full PDF of this story is linked here. For questions like \u201cWhat is the central theme of the story?\u201d, an upper-level node is retrieved which includes the sentence: \u201cThis story is about the power of human connection...\n\n[3] [crag] ## **6 Conclusion & Limitation** \n\nThis paper studies the problem where RAG-based approaches are challenged if retrieval goes wrong, thereby exposing inaccurate and misleading knowledge to generative LMs. Corrective Retrieval Augmented Generation is proposed to improve the robustness of generation. Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately. With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents. Experiments extensively demonstrate its adaptability to RAG-based approaches as well as generalizability across short- and long-form generation tasks. While we primarily proposed to improve the RAG framework from a corrective perspective and CRAG can be seamlessly coupled with various RAG-based approaches, fine-tuning an external retrieval evaluator is inevitable. How to eliminate this external evaluator and equip LLMs with better retrieval evaluation capabilities will be our future work.\n\n[4] [crag] A part of accurate retrieval results were deliberately removed at random to imitate a low-quality retriever and evaluate how the performance changed. Figure 3 demonstrated the performance change of Self-RAG and SelfCRAG on the PopQA dataset. It can be seen that the generation performance of Self-RAG and Self-CRAG dropped as the retrieval performance dropped, indicating that the generator relied heavily on the quality of the retriever. Furthermore, as the retrieval performance dropped, the generation performance of Self-CRAG dropped more slightly than that of Self-RAG. These results imply the superiority of Self-CRAG over Self-RAG on enhancing the robustness to retrieval performance. \n\n### **5.7 Consistent Supplementation of Web Search Knowledge** \n\nThis paper highlights the necessity of enhancing the retrieved context by incorporating additional information when the initial retrieval results are irrelevant and unreliable. Meanwhile, it is also crucial to confirm that the primary improvements in our method stem from the self-correction mech- \n\n\n\n<!-- page 10 -->\n||TFLOPs per token|executing time(s)|\n|---|---|---|\n|RAG|26.5|0.363|\n|CRAG|27.2|0.512|\n|Self-RAG|26.5_\u223c_132.4|0.741|\n|Self-CRAG|27.2_\u223c_80.2|0.908|\n\n\n\nTable 6: computational overhead assessment of RAG, CRAG, Self-CRAG, and Self-RAG about FLOPs per token on GPUs and executing time per instance.\n\nClaims:\n- The provided excerpts do not contain information regarding the computational overhead of the retrieval strategies discussed in RAPTOR.\n- The excerpts provide computational overhead data for RAG.\n- The excerpts provide computational overhead data for CRAG.\n- The excerpts provide computational overhead data for Self-RAG.\n- The excerpts provide computational overhead data for Self-CRAG.\n- Self-CRAG has a higher FLOPs per token than standard RAG.\n- Self-CRAG has a FLOPs per token range of 27.2 to 80.2.\n- Self-CRAG has a longer executing time than standard RAG.\n- Self-CRAG has an executing time of 0.908 seconds.\n- Standard RAG has a FLOPs per token value of 26.5.\n- Standard RAG has an executing time of 0.363 seconds.\n- A direct comparison of computational overhead with RAPTOR cannot be made from the provided documents.\n- CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable to improve the RAG framework from a corrective perspective.\n- The authors of CRAG state that eliminating the external evaluator is their future work.\n- The authors of CRAG state that equipping LLMs with better intrinsic retrieval evaluation capabilities is their future work.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided excerpts do not contain information regarding the computational overhead of the retrieval strategies discussed in RAPTOR.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts provide computational overhead data for RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts provide computational overhead data for CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts provide computational overhead data for Self-RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts provide computational overhead data for Self-CRAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-CRAG has a higher FLOPs per token than standard RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-CRAG has a FLOPs per token range of 27.2 to 80.2.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-CRAG has a longer executing time than standard RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-CRAG has an executing time of 0.908 seconds.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Standard RAG has a FLOPs per token value of 26.5.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Standard RAG has an executing time of 0.363 seconds.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A direct comparison of computational overhead with RAPTOR cannot be made from the provided documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"CRAG acknowledges that fine-tuning an external retrieval evaluator is inevitable to improve the RAG framework from a corrective perspective.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The authors of CRAG state that eliminating the external evaluator is their future work.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The authors of CRAG state that equipping LLMs with better intrinsic retrieval evaluation capabilities is their future work.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 533,
+    "prompt_eval_count": 1586,
+    "total_duration": 4958321854
+  }
+}

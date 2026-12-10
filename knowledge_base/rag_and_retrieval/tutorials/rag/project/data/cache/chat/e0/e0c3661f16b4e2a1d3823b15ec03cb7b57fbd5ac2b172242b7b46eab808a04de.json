@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [colbertv2]  similarity between each query token embedding and all passage token embeddings: \n\n\n\nwhere _Q_ is an matrix encoding the query with _N_ vectors and _D_ encodes the passage with _M_ vectors. The intuition of this architecture is to align each query token with the most contextually relevant passage token, quantify these matches, and combine the partial scores across the query. We refer to Khattab and Zaharia (2020) for a more detailed treatment of late interaction. \n\nKL-Divergence loss to distill the cross-encoder\u2019s scores into the ColBERT architecture. We use KLDivergence as ColBERT produces scores (i.e., the sum of cosine similarities) with a restricted scale, which may not align directly with the output scores of the cross-encoder. We also employ in-batch negatives per GPU, where a cross-entropy loss is applied to the positive score of each query against all passages corresponding to other queries in the same batch. We repeat this procedure once to refresh the index and thus the sampled negatives. \n\nDenoised training with hard negatives has been positioned in recent work as ways to bridge the gap between single-vector and interaction-based models, including late interaction architectures like ColBERT. Our results in \u00a75 reveal that such supervision\n\n[1] [colbertv2]  biases of that dataset well beyond its typical reach to new domains and applications. \n\nWhile our contributions have made ColBERT\u2019s late interaction more efficient at storage costs, largescale distillation with hard negatives increases system complexity and accordingly increases training cost, when compared with the straightforward training paradigm of the original ColBERT model. While ColBERTv2 is efficient in terms of latency and storage at inference time, we suspect that under extreme resource constraints, simpler model designs like SPLADEv2 or RocketQAv2 could lend themselves to easier-to-optimize environments. We leave low-level systems optimizations of all systems to future work. Another worthwhile dimension for future exploration of tradeoffs is reranking architectures over various systems with \n\ncross-encoders, which are known to be expensive yet precise due to their highly expressive capacity. \n\n## **Research Limitations** \n\nWhile we evaluate ColBERTv2 on a wide range of tests, all of our benchmarks are in English and, in line with related work, our out-of-domain tests evaluate models that are trained on MS MARCO. We expect our approach to work effectively for other languages and when all models are trained using other, smaller training set (e.g., NaturalQuestions), but we leave such tests to future work. \n\nWe have observed\n\n[2] [colbertv2] -like models permit it to accept similar gains under distillation, especially when using compressed representations. Despite this, we find that with denoised supervision and residual compression, ColBERTv2 achieves the highest quality across all systems. As we discuss in \u00a75.3, it exhibits space footprint competitive with these single-vector models and much lower than vanilla ColBERT. \n\nBesides the official dev set, we evaluated ColBERTv2, SPLADEv2, and RocketQAv2 on the \u201cLocal Eval\u201d test set described by Khattab and Zaharia (2020) for MS MARCO, which consists of 5000 queries disjoint with the training and the official dev sets. These queries are obtained from labeled 50k queries that are provided in the official MS MARCO Passage Ranking task as additional validation data.<sup>4</sup> On this test set, ColBERTv2 obtains 40.8% MRR@10, considerably outperforming the baselines, including RocketQAv2 which makes use of document titles in addition to the passage text unlike the other systems. \n\n> 4These are sampled from delta between qrels.dev.tsv and qrels.dev.small.tsv on https://microsoft. github.io/msmarco/Datasets. We\n\n[3] [colbertv2]  architectural or training changes. Given a set of centroids _C_ , ColBERTv2 encodes each vector _v_ as the index of its closest centroid _Ct_ and a _quantized_ vector \u02dc _r_ that approximates the residual _r_ = _v \u2212 Ct_ . At search time, we use the centroid index _t_ and residual \u02dc _r_ recover an approximate \u02dc _v_ = _Ct_ + \u02dc _r_ . \n\nTo encode \u02dc _r_ , we quantize every dimension of _r_ into one or two bits. In principle, our _b_ -bit encoding of _n_ -dimensional vectors needs _\u2308_ log _|C|\u2309_ + _bn_ bits per vector. In practice, with _n_ = 128, we use four bytes to capture up to 2<sup>32</sup> centroids and 16 or 32 bytes (for _b_ = 1 or _b_ = 2) to encode the residual. This total of 20 or 36 bytes per vector contrasts with ColBERT\u2019s use of 256-byte vector encodings at 16-bit\n\n[4] [colbertv2]  architectures\u2014with their fixed token-level inductive biases\u2014admit similarly large gains from improved supervision. \n\nIn this work, we show that late interaction retrievers naturally produce lightweight token representations that are amenable to efficient storage off-the-shelf and that they can benefit drastically from denoised supervision. We couple those in **ColBERTv2** ,<sup>1</sup> a new late-interaction retriever that employs a simple combination of distillation from \n\n> 1Code, models, and LoTTE data are maintained at https: //github.com/stanford-futuredata/ColBERT \n\n\n\n<!-- page 2 -->\na cross-encoder and hard-negative mining (\u00a73.2) to boost quality beyond any existing method, and then uses a _residual compression_ mechanism (\u00a73.3) to reduce the space footprint of late interaction by 6\u201310 _\u00d7_ while preserving quality. As a result, ColBERTv2 establishes state-of-the-art retrieval quality both _within_ and _outside_ its training domain with a competitive space footprint with typical singlevector models. \n\nWhen trained on MS MARCO Passage Ranking, ColBERTv2 achieves the highest MRR@10 of any standalone retriever. In addition to in-domain quality\n\nClaims:\n- ColBERTv2 uses KL-Divergence loss.\n- ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\n- The use of KL-Divergence loss for distillation is described in section 3.1 Modeling of the ColBERTv2 paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"ColBERTv2 uses KL-Divergence loss.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 distills cross-encoder scores into the ColBERT architecture.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The use of KL-Divergence loss for distillation is described in section 3.1 Modeling of the ColBERTv2 paper.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 122,
+    "prompt_eval_count": 1457,
+    "total_duration": 14811351719
+  }
+}

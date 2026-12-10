@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the documents do not explicitly label the texts as \"Passage A\" and \"Passage B.\" However, assuming **Passage A** refers to the **Self-RAG** excerpts and **Passage B** refers to the **DPR** excerpts, the approaches to evaluation metrics differ as follows:\n\n**Self-RAG (Passage A)**\n*   **Critic Model Evaluation:** The critic model is evaluated based on its agreement with GPT-4-based predictions. The text states that the critic achieves \"higher than 90% agreement with GPT-4-based predictions on most reflection token categories\" [self_rag \u00a73.2.1].\n*   **Inference Scoring:** During inference, the system uses a \"critic score $S$ that is the linear weighted sum of the normalized probability of each **Critique** token type\" to score segment continuations [self_rag \u00a73.3].\n\n**DPR (Passage B)**\n*   **Retrieval Accuracy:** The primary metric for evaluating the retrieval component is \"top-$k$ retrieval accuracy\" (e.g., Top-5, Top-20, Top-100) on datasets like Natural Questions [dpr \u00a75.2].\n*   **QA Accuracy:** For the end-to-end system, the evaluation focuses on \"final QA accuracy\" and how different retrievers affect this metric [dpr \u00a76].\n*   **Efficiency:** The approach also includes profiling \"passage retrieval speed\" (questions per second) as a key performance indicator [dpr \u00a75.4].\n\nIn summary, Self-RAG evaluates the quality of generated text and retrieval decisions using a learned critic model that predicts reflection tokens, whereas DPR evaluates the retriever using standard information retrieval metrics like top-$k$ accuracy and the end",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not explicitly label the texts as 'Passage A' and 'Passage B'.\",\n    \"Passage A is assumed to refer to the Self-RAG excerpts.\",\n    \"Passage B is assumed to refer to the DPR excerpts.\",\n    \"The Self-RAG critic model is evaluated based on its agreement with GPT-4-based predictions.\",\n    \"The Self-RAG critic achieves higher than 90% agreement with GPT-4-based predictions on most reflection token categories.\",\n    \"During inference, Self-RAG uses a critic score S to score segment continuations.\",\n    \"The Self-RAG critic score S is the linear weighted sum of the normalized probability of each Critique token type.\",\n    \"The primary metric for evaluating the DPR retrieval component is top-k retrieval accuracy.\",\n    \"DPR top-k retrieval accuracy is measured on datasets like Natural Questions.\",\n    \"DPR evaluation includes metrics such as Top-5, Top-20, and Top-100 retrieval accuracy.\",\n    \"DPR end-to-end system evaluation focuses on final QA accuracy.\",\n    \"DPR evaluation analyzes how different retrievers affect final QA accuracy.\",\n    \"DPR approach includes profiling passage retrieval speed as a key performance indicator.\",\n    \"DPR passage retrieval speed is measured in questions per second.\",\n    \"Self-RAG evaluates the quality of generated text using a learned critic model.\",\n    \"Self-RAG evaluates retrieval decisions using a learned critic model that predicts reflection tokens.\",\n    \"DPR evaluates the retriever using standard information retrieval metrics like top-k accuracy.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 351,
+    "prompt_eval_count": 422,
+    "total_duration": 39638413353
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the **C** orrective **R** etrieval **A** ugmented **G** eneration (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return suboptimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on fou\n\nSection: **Corrective Retrieval Augmented Generation** > **4 CRAG** > **4.2 Retrieval Evaluator**\n\nChunk:\nCorrective Retrieval Augmented Generation (CRAG) \u2014 **Corrective Retrieval Augmented Generation** > **4 CRAG** > **4.2 Retrieval Evaluator**\n pair (_x_,_di_),_di \u2208D_|\n|**2 Confidence**= Calculate and give a final judgment based on {_score_1_, score_2_, ...scorek_}<br>// **Confidence** has 3 optional values: [CORRECT], [INCORRECT] or [AMBIGUOUS]<br>**3 if**_Confidence ==_[CORRECT]**then**|\n|**4**<br>Internal_Knowledge = Knowledge_Refine(_x_,_D_)<br>**5**<br>_k_= Internal_Knowledge|\n|**6 else if**_Confidence ==_[INCORRECT]**then**|\n|**7**<br>External_Knowledge = Web_Search(_W_ Rewrites_x_for searching)|\n|**8**<br>_k_= External_Knowledge<br>**9 else if**_Confidence ==_[AMBIGUOUS]**then**|\n|**10**<br>Internal_Knowledge = Knowledge_Refine(_x_,_D_)|\n|**11**<br>External_Knowledge = Web_Search(_W_ Rewrites_x_for searching)|\n|**12**<br>_k_= Internal_Knowledge + External_Knowledge<br>**13 end**|\n|**14** _G_predicts_y_given_x_and_k_|\n\n\n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This chunk details the decision logic of the Retrieval Evaluator component within the CRAG framework, which assesses the quality of retrieved documents to determine the appropriate knowledge source. Based on a confidence score of CORRECT, INCORRECT, or AMBIGUOUS, the system selectively applies internal knowledge refinement, external web search, or a combination of both to augment the final generation.",
+  "usage": {
+    "eval_count": 77,
+    "prompt_eval_count": 662,
+    "total_duration": 1542487386
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, **DPR** (Dense Passage Retrieval) is the specific retrieval system that outperforms BM25 and is used in the context of open-domain question answering, with its dual-encoder approach noted to outperform BM25 by 9\u201319% in top-20 retrieval accuracy [rag \u00a7summary/L1]. Additionally, **ColBERTv2** is explicitly stated to be trained on MS MARCO Passage Ranking and evaluated on Wikipedia Open-QA retrieval tests [colbertv2 \u00a71 Introduction]. However, the excerpts do not explicitly describe a single \"case study\" that isolates one specific system fine-tuned on MS-MARCO for Open-Domain QA as the sole subject; rather, they compare multiple systems (DPR, RAG, ColBERTv2, HyDE, etc.) across these benchmarks.\n\nIf the question implies which system is highlighted for its performance on MS-MARCO and Open-QA benchmarks in the provided text, **ColBERTv2** is the one explicitly mentioned as being \"trained on MS MARCO Passage Ranking\" and evaluated on \"Wikipedia Open-QA retrieval tests\" [colbertv2 \u00a71 Introduction]. **DPR** is also frequently compared against BM25 in Open-Domain QA settings [dpr \u00a71 Introduction] [rag \u00a7summary/L1].\n\nGiven the phrasing \"fine-tuned on MS-MARCO,\" **ColBERTv2** is the most direct match in the text [colbertv2 \u00a71 Introduction].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"DPR stands for Dense Passage Retrieval.\",\n    \"DPR outperforms BM25.\",\n    \"DPR is used in the context of open-domain question answering.\",\n    \"DPR uses a dual-encoder approach.\",\n    \"DPR's dual-encoder approach outperforms BM25 by 9\u201319% in top-20 retrieval accuracy.\",\n    \"ColBERTv2 is trained on MS MARCO Passage Ranking.\",\n    \"ColBERTv2 is evaluated on Wikipedia Open-QA retrieval tests.\",\n    \"The provided excerpts do not explicitly describe a single case study isolating one specific system fine-tuned on MS-MARCO for Open-Domain QA as the sole subject.\",\n    \"The provided excerpts compare multiple systems including DPR, RAG, ColBERTv2, and HyDE.\",\n    \"ColBERTv2 is explicitly mentioned as being trained on MS MARCO Passage Ranking.\",\n    \"ColBERTv2 is explicitly mentioned as being evaluated on Wikipedia Open-QA retrieval tests.\",\n    \"DPR is frequently compared against BM25 in Open-Domain QA settings.\",\n    \"ColBERTv2 is the most direct match in the text for a system fine-tuned on MS-MARCO.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 277,
+    "prompt_eval_count": 356,
+    "total_duration": 2511726204
+  }
+}

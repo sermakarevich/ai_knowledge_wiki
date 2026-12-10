@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the paper, Ragas allows users to avoid relying on **ground truth human annotations** (i.e., reference answers) when evaluating RAG architectures. The abstract explicitly states that Ragas provides metrics to evaluate different dimensions \"without having to rely on ground truth human annotations,\" and the conclusions note that the framework provides valuable insights \"even in the absence of any ground truth.\"",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas allows users to avoid relying on ground truth human annotations when evaluating RAG architectures.\",\n    \"Ground truth human annotations are also referred to as reference answers.\",\n    \"The paper's abstract states that Ragas provides metrics to evaluate different dimensions.\",\n    \"The paper's abstract states that these metrics do not require reliance on ground truth human annotations.\",\n    \"The paper's conclusions note that the framework provides valuable insights.\",\n    \"The paper's conclusions state that these insights are available even in the absence of any ground truth.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 125,
+    "prompt_eval_count": 114,
+    "total_duration": 7542720905
+  }
+}

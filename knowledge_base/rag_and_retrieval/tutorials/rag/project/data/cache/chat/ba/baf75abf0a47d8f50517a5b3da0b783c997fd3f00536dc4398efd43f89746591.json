@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2401.05856] If chunks are too small certain questions cannot be answered, if the chunks are too long then the answers include generated noise.\n\nClaims:\n- The information is sourced from paper 2401.05856.\n- The paper discusses the consequences of chunk size.\n- One consequence is that if chunks are too small, certain questions cannot be answered.\n- Another consequence is that if chunks are too long, the answers include generated noise.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The information is sourced from paper 2401.05856.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper discusses the consequences of chunk size.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"One consequence is that if chunks are too small, certain questions cannot be answered.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Another consequence is that if chunks are too long, the answers include generated noise.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 144,
+    "prompt_eval_count": 149,
+    "total_duration": 1392971887
+  }
+}

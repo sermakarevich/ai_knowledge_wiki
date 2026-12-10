@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided context, I can offer partial information but must note significant gaps.\n\n**CRAG's Computational Overhead (Self-Correction Mechanism):**\n\nThe CRAG paper provides a table of computational overhead for its variants during the generation phase [1]:\n\n| Method | TFLOPs per token | Executing time (s) |\n|---|---|---|\n| RAG | 26.5 | 0.363 |\n| CRAG | 27.2 | 0.512 |\n| Self-RAG | 26.5 ~ 132.4 | 0.741 |\n| Self-CRAG | 27.2 ~ 80.2 | 0.908 |\n\nThe paper notes that the upper bound for Self-CRAG is lower because only three passages (correct, incorrect, and ambiguous content) are provided as input. It also cautions that these figures represent only a rough estimate of the generation phase, excluding retrieval and data-processing stages [1].\n\n**Comparison with RAPTOR:**\n\nUnfortunately, the context provided for the RAPTOR paper (Recursive Abstractive Processing for Tree-Organized Retrieval, by Sarthi et al., Stanford University, ICLR 2024) contains only the title and author information [2]. No details about its computational overhead, retrieval strategy specifics, or quantitative benchmarks are available in the provided sources. Therefore, I cannot draw a meaningful comparison between CRAG's self-correction overhead and RAPTOR's tree-organized retrieval approach based solely on this context.\n\n**CRAG's External Evaluator Limitation:**\n\nThe provided context references CRAG's \"self-correction mechanism\" and the importance of enhancing retrieved context when initial results are irrelevant or unreliable [1], but it does **not** explicitly state a specific limitation acknowledged regarding an \"external evaluator.\" This detail is not present in the available excerpts.\n\n**In summary:** If you could share the specific section of the CRAG paper discussing its external evaluator, or a more detailed excerpt from the RAPTOR paper covering its computational profile, I could provide a more complete and accurate comparison. Otherwise, based on my own general knowledge, RAPTOR's tree-structured retrieval is designed to reduce retrieval cost by building hierarchical summaries, whereas CRAG's self-correction adds iterative verification steps that increase per-token FLOPs and latency \u2014 but I would be cautious in making precise comparative claims without direct source material for both.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The CRAG paper provides a table of computational overhead for its variants during the generation phase.\",\n    \"RAG requires 26.5 TFLOPs per token.\",\n    \"RAG has an executing time of 0.363 seconds.\",\n    \"CRAG requires 27.2 TFLOPs per token.\",\n    \"CRAG has an executing time of 0.512 seconds.\",\n    \"Self-RAG requires between 26.5 and 132.4 TFLOPs per token.\",\n    \"Self-RAG has an executing time of 0.741 seconds.\",\n    \"Self-CRAG requires between 27.2 and 80.2 TFLOPs per token.\",\n    \"Self-CRAG has an executing time of 0.908 seconds.\",\n    \"The upper bound for Self-CRAG is lower because only three passages are provided as input.\",\n    \"The three passages provided as input for Self-CRAG are correct, incorrect, and ambiguous content.\",\n    \"The computational overhead figures represent only a rough estimate of the generation phase.\",\n    \"The computational overhead figures exclude retrieval and data-processing stages.\",\n    \"The provided context for the RAPTOR paper contains only the title and author information.\",\n    \"RAPTOR stands for Recursive Abstractive Processing for Tree-Organized Retrieval.\",\n    \"RAPTOR was authored by Sarthi et al. from Stanford University.\",\n    \"RAPTOR was presented at ICLR 2024.\",\n    \"No details about RAPTOR's computational overhead are available in the provided sources.\",\n    \"No details about RAPTOR's retrieval strategy specifics are available in the provided sources.\",\n    \"No quantitative benchmarks for RAPTOR are available in the provided sources.\",\n    \"The provided context references CRAG's self-correction mechanism.\",\n    \"The provided context references the importance of enhancing retrieved context when initial results are irrelevant or unreliable.\",\n    \"The provided context does not explicitly state a specific limitation acknowledged regarding an external evaluator.\",\n    \"RAPTOR's tree-structured retrieval is designed to reduce retrieval cost by building hierarchical summaries.\",\n    \"CRAG's self-correction adds iterative verification steps.\",\n    \"CRAG's self-correction increases per-token FLOPs and latency.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 505,
+    "prompt_eval_count": 558,
+    "total_duration": 10213552791
+  }
+}

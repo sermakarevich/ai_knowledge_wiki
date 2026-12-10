@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [ragas] a clear benefit from using prompts. Another approach directly asks ChatGPT to evaluate a particular aspect of the given answer by providing a score between 0 and 100, or by providing a rating on a 5-star scale (Wang et al., 2023a). Remarkably, strong results can be obtained in this way, although it comes with the limitation of being sensitive to the design of the prompt. Rather than scoring individual answers, some authors have also focused on using an LLM to select the best answer among a number of candidates (Wang et al., 2023b), typically to compare the performance of different LLMs. However, care is needed with this approach, as the order in which the answers is presented can influence the result (Wang et al., 2023b).\n\nIn terms of how ground truth answers or, more generally, generations, have been typically used in the literature, most approaches have relied on the availability of \n\n[1] [ragas] idea is that\n\nfactual answers are more stable: when an answer is factual, we can expect that different samples will tend to be semantically similar, whereas this is less likely to be the case for hallucinated answers.\n\nAutomated evaluation of text generation systems LLMs have also been leveraged to automatically evaluate other aspects of generated text fragments, beyond factuality. For instance, GPTScore (Fu et al., 2023) uses a prompt that specifies the considered aspect (e.g. fluency) and then scores passages based on the average probability of the generated tokens, according to a given autoregressive LM. This idea of using prompts was previously also considered by Yuan et al. (2021), although they used a smaller fine-tuned LM (i.e. BART) and did not observe a clear benefit from using prompts. Another approach directly asks ChatGPT to evaluate a particular aspect of the given answer by providing a score between 0 and 100, or by \n\n[2] [ragas] are in general highly accurate. For answer relevance, the agreement is lower, but this is largely due to the fact that the differences between the two candidate answers are often very subtle. We found context relevance to be the hardest quality dimension to evaluate. In particular, we observed that ChatGPT often struggles with the task of selecting the sentences from the context that are crucial, especially for longer contexts.\n\n6 Conclusions\n\nWe have highlighted the need for automated reference-free evaluation of RAG systems. In particular, we have argued the need for an evaluation framework that can assess faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the question) and context relevance (i.e. is the retrieved context sufficiently focused). To support the development of such a framework, we have introduced WikiEval , a dataset which human judgements of these three different aspects. Finally, we have \n\n[3] [ragas] ask ChatGPT to assign a score between 0 and 10 for the three quality dimensions. To this end, we use a prompt that describes the meaning of the quality metric and then asks to score the given answer/context in line with that definition. For instance, for evaluating faithfulness, we used the following prompt:\n\nFaithfulness measures the information consistency of the answer against the given context. Any claims that are made in the answer that cannot be deduced from context should be penalized. Given an answer and context, assign a score for faithfulness in the range 0-10. context : [context] answer : [answer]\n\nTies, where the same score is assigned by the LLM to both answer candidates, were broken randomly. The second baseline, shown as GPT Ranking , instead asks ChatGPT to select the preferred answer/-\n\ncontext. In this case, the prompt again includes a definition of the considered quality metric. For instance, for \n\n[4] [ragas] first used ChatGPT to obtain candidate answers with lower answer relevance, using the following prompt:\n\nAnswer the given question in an incomplete manner.\n\nquestion: [question]\n\nWe then asked human annotators to compare this answer, and indicate which of the two answers had the highest answer relevance.\n\nContext relevance To measure this aspect, we first added additional sentences to the context by scraping back-links to the corresponding Wikipedia page. In this way, we were able to add information to the context that was related but less relevant for\n\n\n||Faith.|Ans. Rel.|Cont. Rel.|\n|---|---|---|---|\n|Ragas|0.95|0.78|0.70|\n|GPT Score|0.72|0.52|0.63|\n|GPT Ranking|0.54|0.40|0.52|\n\nTable 1: Agreement with human annotators in pairwise comparisons of faithfulness, answer relevance and context relevance, using the WikEval dataset (accuracy).\n\nanswering the question. For the few pages without any back-links, we instead used ChatGPT to complete the given context.\n\n5 Experiments\n\nTable 1 analyses the agreement between the metrics proposed in Section 3 and the human assessments from the proposed WikiEval dataset. Each WikiEval instance requires \n\nClaims:\n- The provided excerpts discuss using ChatGPT to evaluate a particular aspect of an answer.\n- The evaluation method involves providing a score between 0 and 100.\n- A specific limitation of this evaluation method is that it is sensitive to the design of the prompt.\n- This limitation is cited in ragas \u00a71.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided excerpts discuss using ChatGPT to evaluate a particular aspect of an answer.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The evaluation method involves providing a score between 0 and 100.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"A specific limitation of this evaluation method is that it is sensitive to the design of the prompt.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This limitation is cited in ragas \u00a71.\",\n      \"supported\": false\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 147,
+    "prompt_eval_count": 1234,
+    "total_duration": 1878425993
+  }
+}

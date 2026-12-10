@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] ## D SUMMARIZATION PROMPT\nTable 11 shows the prompt used for summarization.\nTable 11: Prompt for Summarization\n|**Role**|**Content**|\n|---|---|\n|system|You are a SummarizingText Portal|\n|user|Write a summary of the following, including as many key details as<br>possible: _{_context_}_:|\n\n[1] ```\n`Return output as a well-formed JSON-formatted string with the following format:` _{{_\n`\"title\": <report` ~~`t`~~ `itle>, \"summary\": <executive` ~~`s`~~ `ummary>, \"rating\": <impact` ~~`s`~~ `everity` ~~`r`~~ `ating>, \"rating` ~~`e`~~ `xplanation\": <rating` ~~`e`~~ `xplanation>, \"findings\": [` _{{_ `\"summary\":<insight` ~~`1 s`~~ `ummary>, \"explanation\": <insight` ~~`1 e`~~ `xplanation>` _}}_ `,` _{{_ `\"summary\":<insight` ~~`2 s`~~ `ummary>, \"explanation\": <insight` ~~`2 e`~~ `xplanation>` _}}_ `]` _}}_\n```\n---GroundingRules---\n```\n```\nPointssupportedbydatashouldlisttheirdatareferencesasfollows:\n```\n```\n\"Thisisanexamplesentencesupportedbymultipledatareferences[Data:<datasetname>(recordids);\n<datasetname>(recordids)].\"\n```\n```\nDonotlistmorethan5recordidsinasinglereference.Instead,listthetop5mostrelevantrecord\nidsandadd\"+more\"toindicatethattherearemore.\n```\n```\nForexample:\n\"PersonXistheownerofCompanyYandsubjecttomanyallegationsofwrongdoing[Data:Reports(1),\n\n[2] appended after the retrieved passage or generations. At the end of the output, _y_ (or _yT_ ), _C_ predicts the overall utility token **<mark>I</mark> S** **<mark>U</mark> SE** , and an augmented output with reflection tokens and the original input pair is added to _Dgen_ . See the example training data in Figure 2.\n\n[3] _{_ `report` ~~`d`~~ `ata` _}_\n_...Goal and Target response length and format repeated..._\n```\nAddsectionsandcommentarytotheresponseasappropriateforthelengthandformat.Styletheresponse\ninmarkdown.\n```\n```\nOutput:\n```\n\n[4] to assess its own predictions after each generated segment as an integral part of the generation output.\n\nClaims:\n- The provided context does not show a specific title of a generated summary.\n- The sources describe the format and structure of the output.\n- The output format includes a JSON template.\n- The JSON template contains a 'title' field.\n- The 'title' field is described as '<report title>'.\n- The sources do not include an actual completed example output with a concrete title.\n- The context provides the summarization prompt template.\n- The context provides the expected JSON output structure.\n- The JSON output structure contains placeholder fields.\n- The context provides general guidance on grounding rules.\n- The context provides general guidance on formatting.\n- The context provides general guidance on self-assessment during generation.\n- The context references 'Figure 2'.\n- The content of 'Figure 2' is not included in the provided sources.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided context does not show a specific title of a generated summary.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources describe the format and structure of the output.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The output format includes a JSON template.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The JSON template contains a 'title' field.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The 'title' field is described as '<report title>'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The sources do not include an actual completed example output with a concrete title.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context provides the summarization prompt template.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context provides the expected JSON output structure.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The JSON output structure contains placeholder fields.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context provides general guidance on grounding rules.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context provides general guidance on formatting.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context provides general guidance on self-assessment during generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The context references 'Figure 2'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The content of 'Figure 2' is not included in the provided sources.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 416,
+    "prompt_eval_count": 825,
+    "total_duration": 3499573825
+  }
+}

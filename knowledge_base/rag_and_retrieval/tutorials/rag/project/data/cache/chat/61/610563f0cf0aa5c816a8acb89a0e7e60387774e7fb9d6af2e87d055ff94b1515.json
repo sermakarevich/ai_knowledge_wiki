@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the following papers propose structural or iterative alternatives to standard flat top-k chunk retrieval:\n\n*   **RAPTOR**: Proposes a **tree-based retrieval system** that uses recursive clustering and summarization to create a hierarchical tree structure. This allows the system to synthesize information across various sections of the retrieval corpora and load chunks representing the text at different levels of abstraction, addressing the limitation of retrieving only short, contiguous text chunks [raptor \u00a75] [raptor \u00a71].\n*   **KGP**: Proposes a method of building an index between multiple documents using a **Knowledge Graph (KG)**. This KG consists of nodes representing paragraphs or structures (like pages and tables) and edges indicating semantic/lexical similarity or structural relationships, which helps address knowledge retrieval and reasoning problems in multi-document environments [rag_survey \u00a73). Structural Index].\n*   **G-Retriever**: Integrates Graph Neural Networks (GNNs), LLMs, and RAG to enhance graph comprehension. It employs the **Prize-Collecting Steiner Tree (PCST)** optimization problem for targeted graph retrieval, moving beyond standard text chunk retrieval to utilize graph-structured data [rag_survey \u00a7Structured data].\n*   **IRCoT**: Uses **chain-of-thought** to guide the retrieval process and refines the chain-of-thought with obtained retrieval results, representing an iterative refinement approach [rag_survey \u00a7B. Recursive Retrieval].\n*   **ToC**: Creates a **clarification tree** that systematically optimizes ambiguous parts of the query, utilizing a recursive nature to allow for continuous learning and adaptation to user requirements [rag_survey \u00a7B. Recursive Retrieval].\n*   **Selfmem**: Iteratively creates an unbounded memory pool with a retrieval-enhanced generator, using a memory selector to choose outputs that serve as dual problems to the original question,",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RAPTOR proposes a tree-based retrieval system.\",\n    \"RAPTOR uses recursive clustering to create a hierarchical tree structure.\",\n    \"RAPTOR uses summarization to create a hierarchical tree structure.\",\n    \"RAPTOR allows the system to synthesize information across various sections of the retrieval corpora.\",\n    \"RAPTOR loads chunks representing the text at different levels of abstraction.\",\n    \"RAPTOR addresses the limitation of retrieving only short, contiguous text chunks.\",\n    \"KGP proposes a method of building an index between multiple documents using a Knowledge Graph.\",\n    \"The KGP Knowledge Graph consists of nodes representing paragraphs or structures.\",\n    \"The KGP Knowledge Graph nodes include structures like pages and tables.\",\n    \"The KGP Knowledge Graph edges indicate semantic similarity.\",\n    \"The KGP Knowledge Graph edges indicate lexical similarity.\",\n    \"The KGP Knowledge Graph edges indicate structural relationships.\",\n    \"KGP helps address knowledge retrieval problems in multi-document environments.\",\n    \"KGP helps address reasoning problems in multi-document environments.\",\n    \"G-Retriever integrates Graph Neural Networks (GNNs).\",\n    \"G-Retriever integrates Large Language Models (LLMs).\",\n    \"G-Retriever integrates Retrieval-Augmented Generation (RAG).\",\n    \"G-Retriever aims to enhance graph comprehension.\",\n    \"G-Retriever employs the Prize-Collecting Steiner Tree (PCST) optimization problem.\",\n    \"G-Retriever uses PCST for targeted graph retrieval.\",\n    \"G-Retriever moves beyond standard text chunk retrieval.\",\n    \"G-Retriever utilizes graph-structured data.\",\n    \"IRCoT uses chain-of-thought to guide the retrieval process.\",\n    \"IRCoT refines the chain-of-thought with obtained retrieval results.\",\n    \"IRCoT represents an iterative refinement approach.\",\n    \"ToC creates a clarification tree.\",\n    \"ToC systematically optimizes ambiguous parts of the query.\",\n    \"ToC utilizes a recursive nature.\",\n    \"ToC allows for continuous learning.\",\n    \"ToC allows for adaptation to user requirements.\",\n    \"Selfmem iteratively creates an unbounded memory pool.\",\n    \"Selfmem uses a retrieval-enhanced generator.\",\n    \"Selfmem uses a memory selector to choose outputs.\",\n    \"Selfmem outputs serve as dual problems to the original question.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 515,
+    "prompt_eval_count": 422,
+    "total_duration": 4029376793
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: 1 # Retrieval-Augmented Generation for Large Language Models: A Survey Yunfan Gao<sup>a</sup> , Yun Xiong<sup>b</sup> , Xinyu Gao<sup>b</sup> , Kangxiang Jia<sup>b</sup> , Jinliu Pan<sup>b</sup> , Yuxi Bi<sup>c</sup> , Yi Dai<sup>a</sup> , Jiawei Sun<sup>a</sup> , Meng Wang<sup>c</sup> , and Haofen Wang<sup>a,c</sup> > aShanghai Research Institute for Intelligent Autonomous Systems, Tongji University > bShanghai Key Laboratory of Data Science, School of Computer Science, Fudan University > cCollege of Design and Innovation, Tongji University **_Abstract_ \u2014Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domainspecific information. RAG synergistically merges LLMs\u2019 intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive revi\n\nSection: Retrieval-Augmented Generation for Large Language Models: A Survey > _C. Hybrid Approaches_\n\nChunk:\nRetrieval-Augmented Generation for Large Language Models: A Survey \u2014 Retrieval-Augmented Generation for Large Language Models: A Survey > _C. Hybrid Approaches_\n\nCombining RAG with fine-tuning is emerging as a leading strategy. Determining the optimal integration of RAG and fine-tuning whether sequential, alternating, or through end-toend joint training\u2014and how to harness both parameterized \n\n\n\n<!-- page 15 -->\n15 \n\nTABLE IV \n\nSUMMARY OF EVALUATION FRAMEWORKS \n\n|**Evaluation Framework**|**Evaluation Targets**|**Evaluation Aspects**|**Quantitative Metrics**|\n|---|---|---|---|\n|RGB<sup>_\u2020_</sup>|Retrieval Quality<br>Generation Quality|Noise Robustness<br>Negative Rejection<br>Information Integration<br>Counterfactual Robustness|Accuracy<br>EM<br>Accuracy<br>Accuracy|\n|RECALL<sup>_\u2020_</sup>|Generation Quality|Counterfactual Robustness|R-Rate (Reappearance Rate)|\n|RAGAS<sup>_\u2021_</sup>|Retrieval Quality<br>Generation Quality|Context Relevance<br>Faithfulness<br>Answer Relevance|*<br>*<br>Cosine Similarity|\n|ARES<sup>_\u2021_</sup>|Retrieval Quality<br>Generation Quality|Context Relevance<br>Faithfulness<br>Answer Relevance|Accuracy<br>Accuracy<br>Accuracy|\n|TruLens<sup>_\u2021_</sup>|Retrieval Quality<br>Generation Quality|Context Relevance<br>Faithfulness<br>Answer Relevance|*<br>*<br>*|\n|||Creative Generation|BLEU|\n|CRUD<sup>_\u2020_</sup>|Retrieval Quality<br>Generation Quality|Knowledge-intensive QA<br>Error Correction|ROUGE-L<br>BertScore|\n|||Summarization|RAGQuestEval|\n\n\n\n_\u2020 represents a benchmark, and \u2021 represents a tool. * denotes customized quantitative metrics, which deviate from traditional metrics. Readers are encouraged to consult pertinent literature for the specific quantification formulas associated with these metrics, as required._ \n\nand non-parameterized advantages are areas ripe for exploration [27]. Another trend is to introduce SLMs with specific functionalities into RAG and fine-tuned by the results of RAG system. For example, CRAG [67] trains a lightweight retrieval evaluator to assess the overall quality of the retrieved documents for a query and triggers different knowledge retrieval actions based on confidence levels. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This section of the survey examines hybrid strategies that integrate Retrieval-Augmented Generation with fine-tuning to leverage both parameterized and non-parameterized knowledge. It also discusses the incorporation of small language models, such as the retrieval evaluator in CRAG, to dynamically assess document quality and trigger appropriate retrieval actions.",
+  "usage": {
+    "eval_count": 61,
+    "prompt_eval_count": 918,
+    "total_duration": 1896282618
+  }
+}

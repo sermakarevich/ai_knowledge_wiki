@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers are cited as proposing specific methods to improve the retrieval step (specifically indexing and query optimization):\n\n*   **[88]**: Proposed the common method of splitting documents into chunks based on a fixed number of tokens [rag_survey \u00a7B. Indexing Optimization].\n*   **[89]**: Proposed recursive splits and sliding window methods to enable layered retrieval by merging globally related information [rag_survey \u00a7B. Indexing Optimization].\n*   **Small2Big**: Proposed a method where sentences are used as the retrieval unit, with preceding and following sentences included to balance semantic completeness and context length [rag_survey \u00a7B. Indexing Optimization].\n*   **KGP [91]**: Proposed a method of building an index between multiple documents using a Knowledge Graph (KG) consisting of nodes (paragraphs/structures) and edges (semantic/lexical similarity) to address knowledge retrieval and reasoning in multi-document environments [rag_survey \u00a7B. Indexing Optimization].\n*   **Reverse HyDE**: Proposed a method of artificially constructing metadata by using an LLM to generate hypothetical questions that can be answered by the document, then calculating similarity between the original and hypothetical questions to reduce the semantic gap [rag_survey \u00a7B. Indexing Optimization].\n\nThe excerpts also mention general strategies like **metadata extraction** (page number, file name, etc.) and **time-aware RAG** (assigning weights to timestamps) as methods to filter and limit the scope of retrieval, though specific paper citations for these general techniques are not provided in the text [rag_survey \u00a7B. Indexing Optimization].\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model's answer lists papers and methods (e.g., Small2Big, KGP, Reverse HyDE) that are not present in the reference answer, which specifically identifies Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, and From Local to Global.\"\n}",
+  "usage": {
+    "eval_count": 75,
+    "prompt_eval_count": 602,
+    "total_duration": 1339840728
+  }
+}

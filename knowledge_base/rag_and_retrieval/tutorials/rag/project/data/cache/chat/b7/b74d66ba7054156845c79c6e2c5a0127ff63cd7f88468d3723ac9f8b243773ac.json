@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts discuss the computational overhead of CRAG compared to RAG and Self-RAG (specifically in [crag \u00a75.8 Computational Overhead Analysis] and Table 6), but they do not mention \"RAPTOR\" or its retrieval strategies. Additionally, while the excerpts mention the limitation of needing to \"fine-tune an external retrieval evaluator\" and the future work of eliminating it ([crag \u00a76 Conclusion & Limitation]), they do not provide a comparison to RAPTOR.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain an answer to the question.\",\n    \"The provided excerpts discuss the computational overhead of CRAG compared to RAG.\",\n    \"The provided excerpts discuss the computational overhead of CRAG compared to Self-RAG.\",\n    \"The discussion of computational overhead is located in section 5.8 of the CRAG document.\",\n    \"The discussion of computational overhead is located in Table 6 of the CRAG document.\",\n    \"The provided excerpts do not mention RAPTOR.\",\n    \"The provided excerpts do not mention RAPTOR's retrieval strategies.\",\n    \"The excerpts mention the limitation of needing to fine-tune an external retrieval evaluator.\",\n    \"The excerpts mention the future work of eliminating the need to fine-tune an external retrieval evaluator.\",\n    \"The mention of the limitation and future work is located in section 6 of the CRAG document.\",\n    \"The provided excerpts do not provide a comparison to RAPTOR.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 213,
+    "prompt_eval_count": 148,
+    "total_duration": 3199165942
+  }
+}

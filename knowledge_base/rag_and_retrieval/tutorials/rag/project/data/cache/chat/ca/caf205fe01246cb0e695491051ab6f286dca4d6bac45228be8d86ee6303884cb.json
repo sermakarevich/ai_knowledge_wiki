@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers that propose specific methods to improve the retrieval step (or the indexing/retrieval mechanism) rather than just the generation or evaluation are:\n\n1.  **CRAG (Corrective Retrieval Augmented Generation)**: This paper proposes a \"plug-and-play method named CRAG\" to improve the \"efficient utilization of retrieved documents\" and designs \"corrective strategies for RAG\" specifically for scenarios where the \"retriever returns inaccurate results\" [crag \u00a71 Introduction]. It aims to improve the robustness of the retrieval process itself by correcting inaccurate retrieval results [crag \u00a71 Introduction].\n\n2.  **GraphRAG**: This paper proposes a \"graph-based approach to question answering\" that uses an LLM to \"build a graph index\" by deriving an \"entity knowledge graph from the source documents\" and pregenerating \"community summaries\" [graphrag \u00a7Abstract]. It contrasts with \"vector RAG\" by focusing on the graph's \"inherent modularity\" and using this structure to enhance how information is indexed and retrieved for global questions [graphrag \u00a72.2 Using Knowledge Graphs with LLMs and RAG].\n\nOther mentioned works like Self-RAG are described as deciding *whether* to retrieve, but CRAG and GraphRAG are explicitly described as proposing methods to improve the retrieval/indexing mechanism or correcting the retrieval output itself.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"CRAG proposes a plug-and-play method to improve the efficient utilization of retrieved documents.\",\n    \"CRAG designs corrective strategies for RAG.\",\n    \"CRAG is designed for scenarios where the retriever returns inaccurate results.\",\n    \"CRAG aims to improve the robustness of the retrieval process by correcting inaccurate retrieval results.\",\n    \"GraphRAG proposes a graph-based approach to question answering.\",\n    \"GraphRAG uses an LLM to build a graph index.\",\n    \"GraphRAG derives an entity knowledge graph from source documents.\",\n    \"GraphRAG pregenerates community summaries.\",\n    \"GraphRAG contrasts with vector RAG by focusing on the graph's inherent modularity.\",\n    \"GraphRAG uses graph structure to enhance how information is indexed and retrieved for global questions.\",\n    \"Self-RAG is described as deciding whether to retrieve.\",\n    \"CRAG is explicitly described as proposing a method to improve the retrieval mechanism or correcting the retrieval output.\",\n    \"GraphRAG is explicitly described as proposing a method to improve the retrieval mechanism or correcting the retrieval output.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 244,
+    "prompt_eval_count": 325,
+    "total_duration": 31157218429
+  }
+}

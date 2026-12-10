@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe RAG approach to the FEVER task described in Passage A explicitly states that it does **not use supervision on retrieved evidence** during training, instead training directly on claim-class pairs to handle the lack of retrieval supervision signals in real-world scenarios. In contrast, Passage B discusses a broader range of **context selection strategies** (such as filtering, reranking, and iterative retrieval) that actively manage and refine the retrieved evidence, with methods varying by retrieval process (e.g., \"Once,\" \"Iterative,\" \"Adaptive\") and granularity to optimize the context used for the task.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Passage A describes a RAG approach to the FEVER task.\",\n    \"The RAG approach in Passage A does not use supervision on retrieved evidence during training.\",\n    \"The RAG approach in Passage A trains directly on claim-class pairs.\",\n    \"The RAG approach in Passage A is designed to handle the lack of retrieval supervision signals in real-world scenarios.\",\n    \"Passage B discusses context selection strategies.\",\n    \"Passage B mentions filtering as a context selection strategy.\",\n    \"Passage B mentions reranking as a context selection strategy.\",\n    \"Passage B mentions iterative retrieval as a context selection strategy.\",\n    \"The strategies in Passage B actively manage and refine retrieved evidence.\",\n    \"The methods in Passage B vary by retrieval process.\",\n    \"Passage B lists 'Once' as a retrieval process type.\",\n    \"Passage B lists 'Iterative' as a retrieval process type.\",\n    \"Passage B lists 'Adaptive' as a retrieval process type.\",\n    \"The methods in Passage B vary by granularity.\",\n    \"The strategies in Passage B aim to optimize the context used for the task.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 255,
+    "prompt_eval_count": 155,
+    "total_duration": 2332081845
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a context compressor. Keep only the sentences of the passage that are directly relevant to the question. Preserve every factual detail of the kept sentences (numbers, names, units). Drop everything else. Do NOT add information, do NOT cite. If no sentence is relevant, output 'not relevant'.",
+          "role": "system"
+        },
+        {
+          "content": "Question: In the provided example output, what is the specific title of the generated summary?\n\nPassage:\n we explored randomly ordering the _k \u2212_ 1 distractor documents and mentioning that the documents are randomly ordered in the task description, but found the same trends. See Appendix C for more details. \n\n\n\n<!-- page 4 -->\n|Input Context|\n|---|\n|Write a high-quality answer for the given question using only the provided search<br>results (some of which might be irrelevant).|\n|Document [1](Title: Asian Americans in science and technology) Prize in physics for<br>discovery of the subatomic particle J/\u03c8. Subrahmanyan Chandrasekhar shared...<br>**Document [2](Title: List of Nobel laureates in Physics) The first Nobel Prize in**<br>**Physics was awarded in 1901 to Wilhelm Conrad R\u00f6ntgen, of Germany, who received...**<br>Document [3](Title: Scientist) and pursued through a unique method, was essentially<br>in place. Ram\u00f3n y Cajal won the Nobel Prize in 1906 for his remarkable...|\n|Question: who got the first nobel prize in physics<br>Answer:|\n|Desired Answer|\n|Wilhelm Conrad R\u00f6ntgen|\n\n\n\nFigure 2: Example of the multi-document question answering task, with an input context and the desired model answer. The document containing the answer is bolded within the input context here for clarity. \n\n\n\n<!-- Start of picture text -->\nInput Context Input Context<br>Write a high-quality answer for the given question  Write a high-quality answer for the given question<br>using only the provided search results (some of  using only the provided search results (some of<br>which might be irrelevant). which might be irrelevant).<br>Document [1](Title: List of Nobel laureates in  Document [1](Title: Asian Americans in science and<br>Physics) ... technology) ...<br>Document [2](Title: Asian Americans in science and  Document [2](Title: List of Nobel laureates in<br>technology) ... Physics) ...<br>Document [3](Title: Scientist) ... Document [3](Title: Scientist) ...<br>Document [4](Title: Norwegian Americans) ...<br>Question: who got the first nobel prize in physics Document [5](Title: Maria Goeppert Mayer) ...<br>Answer:<br>Question: who got the first nobel prize in physics<br>Desired Answer Answer:<br>Wilhelm Conrad R\u00f6ntgen<br>Desired Answer<br>Wilhelm Conrad R\u00f6ntgen<br><!-- End of picture text -->\n\nFigure 3: Modulating the position of relevant information within the input context for the multi-document question answering example presented in Figure 2. Reordering the documents in the input context does not affect the desired output. \n\nFigure 4: Modulating the input context length of the multi-document question answering example presented in Figure 2. Adding documents that do not contain the answer increases the length of the input context, but does not affect the desired output. \n\nOur experimental setup is similar to the needlein-a-haystack experiments of Ivgi et al. (2023), who compare question answering performance when the relevant paragraph is placed (i) at the beginning of the input or (ii) a random position within the input. They find that encoder-decoder models have significantly higher performance when relevant information is placed at the start of the input context. In contrast, we study finer-grained changes in the position of relevant information. \n\n### **2.2 Models** \n\nWe analyze several state-of-the-art open and closed language models. We use greedy decoding when generating outputs and leave exploration of other decoding methods to future work. We use a standard set of prompts for each model (Figure 2). \n\n**Open models.** We experiment with MPT-30BInstruct, which has\n\nKept sentences:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 220,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "not relevant",
+  "usage": {
+    "eval_count": 3,
+    "prompt_eval_count": 911,
+    "total_duration": 858155796
+  }
+}

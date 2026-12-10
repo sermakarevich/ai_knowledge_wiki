@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n# Papers and Methodologies for Evaluating RAG Systems\n\nThe corpus identifies several key papers and tools dedicated to evaluating and benchmarking RAG systems, along with their specific methodologies:\n\n## Benchmark Papers\n\n- **RGB, RECALL, and CRUD** [167]\u2013[169]: These are prominent benchmarks specifically designed to appraise the essential abilities of RAG models. They provide quantitative metrics that gauge RAG model performance and enhance comprehension of model capabilities across various evaluation aspects.\n\n- **NoMIRACL** [56]: Focused on robustness evaluation of RAG systems.\n\n- **CodeSearchNet** [157]: Used for evaluating RAG in code search tasks.\n\n- **GSM8K** [158]: Applied for evaluating RAG performance on mathematical reasoning tasks.\n\n- **JRC-Acquis** [159]: Used for evaluating RAG in machine translation contexts.\n\n## Automated Evaluation Tools\n\n- **RAGAS** [164], **ARES** [165], and **TruLens** [8]: These state-of-the-art automated tools employ LLMs to adjudicate quality scores, providing a systematic framework for evaluating RAG models.\n\n- **RALLE** [160]: Designed specifically for the automatic evaluation of RAG applications, basing its assessments on task-specific metrics.\n\n## Specific Evaluation Methodologies\n\nThe evaluation framework encompasses two primary dimensions:\n\n**Retrieval Quality:**\n- Standard information retrieval metrics including **Hit Rate**, **MRR** (Mean Reciprocal Rank), and **NDCG** (Normalized Discounted Cumulative Gain) are employed to measure the performance of the RAG retrieval module.\n\n**Generation Quality:**\n- For unlabeled content: evaluation of **faithfulness**, **relevance**, and **non-harmfulness** of generated answers.\n- For labeled content: focus on **accuracy** of the information produced.\n\n**Task-Specific Metrics:**\n- **EM (Exact Match)** and **F1 scores** for question answering\n- **Accuracy** for fact-checking tasks\n- **BLEU** and **ROUGE/ROUGE-L** for answer quality assessment\n\n**Comprehensive Evaluation Aspects (from Table III):**\nThe corpus outlines a multi-dimensional evaluation matrix covering: Context Relevance, Faithfulness, Answer Relevance, Noise Robustness, Negative Rejection, Information Integration, and Counterfactual Robustness. Each aspect maps to specific metrics such as Accuracy, EM, Recall, Precision, R-Rate, Cosine Similarity, Hit Rate, MRR, NDCG, BLEU, and ROUGE.\n\n## Important Caveat\n\nThe survey notes that these metrics, derived from related work, are traditional measures and do not yet represent a mature or standardized approach for quantifying RAG evaluation aspects. Custom metrics tailored to the nuances of RAG models have also been developed in some evaluation studies, though they are not fully standardized. The growing ecosystem of RAG applications highlights the ongoing need to refine evaluation methodologies to keep pace with the technology's evolution.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"RGB is a benchmark designed to appraise the essential abilities of RAG models.\",\n    \"RECALL is a benchmark designed to appraise the essential abilities of RAG models.\",\n    \"CRUD is a benchmark designed to appraise the essential abilities of RAG models.\",\n    \"RGB, RECALL, and CRUD provide quantitative metrics to gauge RAG model performance.\",\n    \"NoMIRACL is a benchmark focused on the robustness evaluation of RAG systems.\",\n    \"CodeSearchNet is used for evaluating RAG in code search tasks.\",\n    \"GSM8K is applied for evaluating RAG performance on mathematical reasoning tasks.\",\n    \"JRC-Acquis is used for evaluating RAG in machine translation contexts.\",\n    \"RAGAS is an automated tool that employs LLMs to adjudicate quality scores.\",\n    \"ARES is an automated tool that employs LLMs to adjudicate quality scores.\",\n    \"TruLens is an automated tool that employs LLMs to adjudicate quality scores.\",\n    \"RALLE is designed for the automatic evaluation of RAG applications.\",\n    \"RALLE bases its assessments on task-specific metrics.\",\n    \"Hit Rate is a standard information retrieval metric used to measure RAG retrieval module performance.\",\n    \"MRR (Mean Reciprocal Rank) is a standard information retrieval metric used to measure RAG retrieval module performance.\",\n    \"NDCG (Normalized Discounted Cumulative Gain) is a standard information retrieval metric used to measure RAG retrieval module performance.\",\n    \"Faithfulness is evaluated for unlabeled generated content in RAG systems.\",\n    \"Relevance is evaluated for unlabeled generated content in RAG systems.\",\n    \"Non-harmfulness is evaluated for unlabeled generated content in RAG systems.\",\n    \"Accuracy is the focus of evaluation for labeled generated content in RAG systems.\",\n    \"EM (Exact Match) is a task-specific metric used for question answering.\",\n    \"F1 scores are a task-specific metric used for question answering.\",\n    \"Accuracy is a task-specific metric used for fact-checking tasks.\",\n    \"BLEU is a metric used for answer quality assessment.\",\n    \"ROUGE/ROUGE-L is a metric used for answer quality assessment.\",\n    \"The corpus outlines a multi-dimensional evaluation matrix covering Context Relevance.\",\n    \"The corpus outlines a multi-dimensional evaluation matrix covering Faithfulness.\",\n    \"The corpus outlines a multi-dimensional evaluation matrix covering Answer Relevance.\",\n    \"The corpus outlines a multi-dimensional evaluation matrix covering Noise Robustness.\",\n    \"The corpus outlines a multi-dimensional evaluation matrix covering Negative Rejection.\",\n    \"The corpus outlines a multi-dimensional evaluation matrix covering Information Integration.\",\n    \"The corpus outlines a multi-dimensional evaluation matrix covering Counterfactual Robustness.\",\n    \"The survey notes that current RAG evaluation metrics are traditional measures.\",\n    \"The survey notes that current RAG evaluation metrics do not yet represent a mature or standardized approach.\",\n    \"Custom metrics tailored to RAG models have been developed in some evaluation studies.\",\n    \"Custom RAG evaluation metrics are not fully standardized.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 671,
+    "prompt_eval_count": 681,
+    "total_duration": 10982414439
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nI cannot answer this from the provided documents.\n\nThe provided excerpts discuss the computational overhead of CRAG and Self-CRAG compared to RAG and Self-RAG [crag \u00a75.8], and they mention the limitation of requiring a fine-tuned external retrieval evaluator [crag \u00a76]. However, the excerpts do not contain any information regarding **RAPTOR** or its retrieval strategies.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided documents do not contain information regarding RAPTOR.\",\n    \"The provided documents do not contain information regarding RAPTOR's retrieval strategies.\",\n    \"The provided excerpts discuss the computational overhead of CRAG.\",\n    \"The provided excerpts discuss the computational overhead of Self-CRAG.\",\n    \"The provided excerpts compare the computational overhead of CRAG and Self-CRAG to RAG and Self-RAG.\",\n    \"The provided excerpts mention a limitation of requiring a fine-tuned external retrieval evaluator.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 119,
+    "prompt_eval_count": 118,
+    "total_duration": 27127732129
+  }
+}

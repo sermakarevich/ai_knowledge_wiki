@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nAccording to the paper, Ragas allows users to avoid relying on **ground truth human annotations** (or reference answers) when evaluating RAG architectures [ragas \u00a7Abstract]. The framework is designed for **reference-free evaluation**, meaning it can assess dimensions like faithfulness, answer relevance, and context relevance without needing pre-existing human-labeled correct answers [ragas \u00a71 Introduction].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Ragas allows users to avoid relying on ground truth human annotations when evaluating RAG architectures.\",\n    \"Ragas allows users to avoid relying on reference answers when evaluating RAG architectures.\",\n    \"Ragas is designed for reference-free evaluation.\",\n    \"Ragas can assess the dimension of faithfulness.\",\n    \"Ragas can assess the dimension of answer relevance.\",\n    \"Ragas can assess the dimension of context relevance.\",\n    \"Ragas can assess these dimensions without needing pre-existing human-labeled correct answers.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 123,
+    "prompt_eval_count": 114,
+    "total_duration": 35924185245
+  }
+}

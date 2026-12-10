@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [lost_in_the_middle] or Ivgi, Uri Shaham, and Jonathan Berant. 2023. Efficient long-text understanding with short-text models. _Transactions of the Association for Computational Linguistics_ , 11:284\u2013299. \n\n- Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. 2021. Unsupervised dense information retrieval with contrastive learning. ArXiv:2112.09118. \n\n- Gautier Izacard and Edouard Grave. 2021. Leveraging passage retrieval with generative models \n\n\n\n<!-- page 12 -->\nfor open domain question answering. In _Proc. of EACL_ . \n\n- Nik\n\n[1] [hyde] The provided excerpts describe a unified approach to NLP that integrates a pre-trained retriever (using Maximum Inner Product Search and BERT-based encoders) with a sequence-to-sequence generator, fine-tuned end-to-end to handle diverse tasks such as open-domain question answering, fact checking, and dialogue. This architecture builds upon prior work like DPR, ORQA, and RAG, which demonstrated that dense retrieval can outperform sparse methods like TF-IDF and BM25, particularly when using inverse cloze tasks or joint fine-tuning. The text also introduces HyDE (Hypothetical Document Embeddings), a zero-shot dense retrieval method that uses an instruction-following language model (e.g., InstructGPT) to generate hypothetical documents, which are then encoded by an unsupervised contrastive encoder (e.g., Contriever) to retrieve real documents, achieving performance comparable to fine-tuned retrievers across tasks and languages without relevance labels. Additionally, the excerpts discuss compression techniques for dense retrieval, noting that residual compression applied to late-interaction models like ColBERT maintains high accuracy (e.g., ColBERT-QA success@5 drops only from 75.3% to 74.3% with 2-bit compression), while comparing these methods against other systems like DensePhrases and Baleen.\n\n[2] [dpr] 2020. Poly-encoders: Architectures and pre-training strategies for fast and accurate multi-sentence scoring. In _International Conference on Learning Representations (ICLR)_ . \n\n- Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with generative models for open domain question answering. _ArXiv_ , abs/2007.01282. \n\n- Jeff Johnson, Matthijs Douze, and Herv\u00b4e J\u00b4egou. 2017. Billion-scale similarity search with GPUs. _ArXiv_ , abs/1702.08734. \n\n- Mandar Joshi, Eunsol Choi, Daniel Weld, and Luke Zettlemoyer. 2017. TriviaQA: A large scale\n\n[3] [self_rag] /3524938.3525306. \n\n- Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. Unsupervised dense information retrieval with contrastive learning. _Transactions on Machine Learning Research_ , 2022a. URL https://openreview.net/ forum?id=jKN1pXi7b0. \n\n- Gautier Izacard, Patrick Lewis, Maria Lomeli, Lucas Hosseini, Fabio Petroni, Timo Schick, Jane Dwivedi-Yu, Armand Joulin, Sebastian Riedel, and Edouard Grave. Few-shot learning with retrieval augmented language models. _arXiv\n\n[4] [raptor] andpal23a/kandpal23a.pdf. \n\n- Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih. Dense Passage Retrieval for Open-Domain Question Answering. In _Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)_ , pp. 6769\u20136781, Online, November 2020. Association for Computational Linguistics. doi: 10.18653/v1/2020.emnlp-main.550. URL https://aclanthology.org/2020. emnlp-main.550. \n\n- Daniel Khashabi, Sewon Min, Tushar\n\n[5] [hyde]  Jeff Johnson, Matthijs Douze, and Herv\u00e9 J\u00e9gou. 2017. Billion-scale similarity search with gpus. _CoRR_ , abs/1702.08734. \n\n- Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih. 2020. Dense passage retrieval for open-domain question answering. In _Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)_ , pages 6769\u2013 6781, Online. Association for Computational Linguistics. \n\n- Hyunji Lee, Sohee Yang, Hanseok Oh, and Minjoon Seo. \n\n[6] [hyde]  _{f_ ( _d_ ) _|d \u2208 Di}_ . The most similar documents are retrieved. Here the encoder function _f_ serves as a lossy compressor that outputs dense vectors, where the extra details are filtered and left out from the vector. It further grounds the hypothetical vector to the actual corpus and the real documents. The full HyDE system is illustrated in Figure 1. \n\n## **4 Experiments** \n\n### **4.1 Setup** \n\n**Implementation** We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al. (2022)) and Contriever models (Izacard et al., 2021). We \n\nsample from InstructG\n\n[7] [hyde]  models. \n\nto human intent to follow instructions. \n\nWith these ingredients, we propose to pivot through Hypothetical <u>Document Embeddings</u> (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document **is not** real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document\n\n[8] [colbertv2]  Junaid Ahmed, and Arnold Overwijk. 2020. Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval. In _International Conference on Learning Representations_ . \n\n- Ikuya Yamada, Akari Asai, and Hannaneh Hajishirzi. 2021a. Efficient passage retrieval with hashing for open-domain question answering. In _Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International_ \n\n   - _Joint Conference on Natural Language Processing (Volume 2: Short Papers)_ , pages 979\u2013986, Online. Association for Computational Linguistics. \n\n- Ikuya Yamada, Akari Asai, and Hannaneh Hajishirzi. 2021b.\n\n[9] [hyde]  respectively) into the _same_ embedding space where inner product captures _relevance_ . Without relevance judgments/scores to fit, learning becomes intractable. \n\n### **3.2 HyDE** \n\nHyDE circumvents the aforementioned learning problem by performing search in documentonly embedding space that captures documentdocument similarity. This can be easily learned using unsupervised contrastive learning (Izacard et al., 2021; Gao et al., 2021; Gao and Callan, 2022). We set document encoder enc _d_ directly as a contrastive encoder enccon. \n\n\n\nThis function is also denoted as _f_ for simplicity. This unsupervised contrastive encoder will be shared by all incoming document corpus. \n\n\n\nTo build the query vector,\n\nClaims:\n- The HyDE paper describes the contrastive encoder as performing a document-document similarity task.\n- The contrastive encoder in HyDE operates in a document-only embedding space.\n- The contrastive encoder in HyDE serves as a lossy compressor.\n- The contrastive encoder in HyDE outputs dense vectors.\n- The contrastive encoder in HyDE filters out extra details.\n- The contrastive encoder in HyDE grounds the hypothetical vector to the actual corpus and real documents.\n- The contrastive encoder in HyDE is shared by all incoming document corpora.\n- The contrastive encoder in HyDE is learned using unsupervised contrastive learning.\n- The contrastive encoder in HyDE captures relevance without requiring relevance judgments or scores.\n- The Dense Passage Retrieval (DPR) paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\n- The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering.'\n- The cited 2020 paper has the ArXiv identifier abs/2007.01282.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The HyDE paper describes the contrastive encoder as performing a document-document similarity task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder in HyDE operates in a document-only embedding space.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder in HyDE serves as a lossy compressor.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder in HyDE outputs dense vectors.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder in HyDE filters out extra details.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder in HyDE grounds the hypothetical vector to the actual corpus and real documents.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder in HyDE is shared by all incoming document corpora.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder in HyDE is learned using unsupervised contrastive learning.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder in HyDE captures relevance without requiring relevance judgments or scores.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The Dense Passage Retrieval (DPR) paper cites a 2020 paper by Gautier Izacard and Edouard Grave.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The cited 2020 paper is titled 'Leveraging passage retrieval with generative models for open domain question answering.'\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The cited 2020 paper has the ArXiv identifier abs/2007.01282.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 450,
+    "prompt_eval_count": 2179,
+    "total_duration": 6955502282
+  }
+}

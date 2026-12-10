@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [graphrag] performance, i.e., they evaluate performance on explicit fact retrieval. In this work, we propose an approach for generating a set of questions for evaluating global sensemaking over the entirety of the corpus. Our approach is related to LLM methods that use a corpus to generate questions whose answers would be summaries of the corpus, such as in Xu and Lapata (2021). However, in order to produce a fair evaluation, our method avoids generating the questions directly from the corpus itself (as an alternative implementation, one can use a subset of the corpus held out from subsequent graph extraction and answer evaluation steps).\n\nAdaptive benchmarking refers to the process of dynamically generating evaluation benchmarks tailored to specific domains or use cases. Recent work has used LLMs for adaptive benchmarking to ensure relevance, diversity, and alignment with the target application or task (Yuan et al., 2024; Zhang et al., 2024b). In this work, \n\n[1] [crag] anticipate future content and decide when and what to retrieve in long-form generation.\n\nCompared with recent studies (Schick et al., 2023; Luo et al., 2023; Asai et al., 2024) that are the most relevant to our work, a main difference should be highlighted. These approaches target on exploiting retrieval as a useful tool to augment generation or whether retrieval is necessary, while this study particularly studies the scenarios where the retriever returns inaccurate results. To the best of our knowledge, this paper makes the first attempt to explore and design corrective strategies for RAG to improve its robustness of generation.\n\n3 Task Formulation\n\nFollowing previous work (Lewis et al., 2020; Asai et al., 2024), given input X and an accessible corpus containing a large amount of knowledge documents C = {d 1 , ..., dN } , the system is expected to generate the output Y . The entire\n\nframework is usually divided into \n\n[2] [rag_survey] ResponseResponse\n\nFig. 5. In addition to the most common once retrieval, RAG also includes three types of retrieval augmentation processes. (left) Iterative retrieval involves alternating between retrieval and generation, allowing for richer and more targeted context from the knowledge base at each step. (Middle) Recursive retrieval involves gradually refining the user query and breaking down the problem into sub-problems, then continuously solving complex problems through retrieval and generation. (Right) Adaptive retrieval focuses on enabling the RAG system to autonomously determine whether external knowledge retrieval is necessary and when to stop retrieval and generation, often utilizing LLM-generated special tokens for control.\n\nbase for LLMs. This approach has been shown to enhance the robustness of subsequent answer generation by offering additional contextual references through multiple retrieval iterations. However, it may be affected by semantic discontinuity and the accumulation of irrelevant information. ITERRETGEN [14] employs a synergistic approach that leverages \u201cretrieval-enhanced generation\u201d alongside \u201cgenerationenhanced retrieval\u201d \n\n[3] [ragas] affected by the retrieval model, the considered corpus, the LM, or the prompt formulation, among others. Automated evaluation of retrieval-augmented systems is thus paramount. In practice, RAG systems are often evaluated in terms of the language modelling task itself, i.e. by measuring perplexity on some reference corpus. However, such evaluations are not always predictive of downstream performance (Wang et al., 2023c). Moreover, this evaluation strategy relies on the LM probabilities, which are not accessible for some closed models (e.g. ChatGPT and GPT-4). Question answering is another common evaluation task, but usually only datasets with short extractive answers are considered, which may not be representative of how the system will be used.\n\nTo address these issues, in this paper we present Ragas1 , a framework for the automated assessment\n\n1Ragas is available at https://github.com/ explodinggradients/ragas.\n\n\nof retrieval augmented generation systems. We focus on settings where reference answers may not be available, and where we \n\n[4] [rag_survey] generated answers. The entire retrieval and reasoning process is observable, while generation solely relying on long context remains a black box. Conversely, the expansion of context provides new opportunities for the development of RAG, enabling it to address more complex problems and integrative or summary questions that require reading a large amount of material to answer [49]. Developing new RAG methods in the context of super-long contexts is one of the future research trends.\n\nB. RAG Robustness\n\nThe presence of noise or contradictory information during retrieval can detrimentally affect RAG\u2019s output quality. This situation is figuratively referred to as \u201cMisinformation can be worse than no information at all\u201d. Improving RAG\u2019s resistance to such adversarial or counterfactual inputs is gaining research momentum and has become a key performance metric [48], [50], [82]. Cuconasu et al. [54] analyze which type of documents should be retrieved, evaluate the relevance of the documents to the prompt, \n\nClaims:\n- The paper [rag_survey] describes Iterative retrieval.\n- Iterative retrieval involves alternating between retrieval and generation.\n- Iterative retrieval allows for richer context.\n- The paper [rag_survey] describes Recursive retrieval.\n- Recursive retrieval involves refining the user query.\n- Recursive retrieval involves breaking down problems into sub-problems.\n- Recursive retrieval enables continuous retrieval.\n- The paper [rag_survey] mentions ITERRETGEN.\n- ITERRETGEN employs a synergistic approach.\n- ITERRETGEN leverages retrieval-enhanced generation.\n- ITERRETGEN leverages generation-enhanced retrieval.\n- The paper [crag] studies scenarios where the retriever returns inaccurate results.\n- The paper [crag] designs corrective strategies for RAG.\n- The corrective strategies in [crag] aim to improve robustness.\n- The corrective strategies in [crag] target the retrieval component's failure modes.\n- The excerpt [graphrag] focuses primarily on evaluation methods.\n- The excerpt [ragas] focuses primarily on evaluation methods.\n- The excerpt [crag] \u00a73 Task Formulation focuses on general task formulation.\n- The excerpts [graphrag], [ragas], and [crag] \u00a73 do not propose new retrieval mechanisms.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The paper [rag_survey] describes Iterative retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Iterative retrieval involves alternating between retrieval and generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Iterative retrieval allows for richer context.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper [rag_survey] describes Recursive retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval involves refining the user query.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval involves breaking down problems into sub-problems.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Recursive retrieval enables continuous retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper [rag_survey] mentions ITERRETGEN.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ITERRETGEN employs a synergistic approach.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ITERRETGEN leverages retrieval-enhanced generation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ITERRETGEN leverages generation-enhanced retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper [crag] studies scenarios where the retriever returns inaccurate results.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The paper [crag] designs corrective strategies for RAG.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The corrective strategies in [crag] aim to improve robustness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The corrective strategies in [crag] target the retrieval component's failure modes.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpt [graphrag] focuses primarily on evaluation methods.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpt [ragas] focuses primarily on evaluation methods.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpt [crag] \u00a73 Task Formulation focuses on general task formulation.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts [graphrag], [ragas], and [crag] \u00a73 do not propose new retrieval mechanisms.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 583,
+    "prompt_eval_count": 1374,
+    "total_duration": 4752747550
+  }
+}

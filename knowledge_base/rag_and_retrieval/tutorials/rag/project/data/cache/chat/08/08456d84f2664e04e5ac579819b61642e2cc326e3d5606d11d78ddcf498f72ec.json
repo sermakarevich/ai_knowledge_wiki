@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag] Details on FEVER\n\nFor FEVER classification, we follow the practice from [32], and first re-generate the claim, and then classify using the representation of the final hidden state, before finally marginalizing across documents to obtain the class probabilities. The FEVER task traditionally has two sub-tasks. The first is to classify the claim as either \"Supported\", \"Refuted\" or \"Not Enough Info\", which is the task we explore in the main paper. FEVER\u2019s other sub-task involves extracting sentences from Wikipedia as evidence supporting the classification prediction. As FEVER uses a different Wikipedia dump to us, directly tackling this task is not straightforward. We hope to address this in future work.\n\nF Null Document Probabilities\n\nWe experimented with adding \"Null document\" mechanism to RAG, similar to REALM [20] in order to model cases where no useful information could be retrieved for a given input. Here, if k documents were retrieved, we would additionally \"retrieve\" an empty \n\n[1] [rag] a natural language claim is supported or refuted by Wikipedia, or whether there is not enough information to decide. The task requires retrieving evidence from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unverifiable from Wikipedia alone. FEVER is a retrieval problem coupled with an challenging entailment reasoning task. It also provides an appropriate testbed for exploring the RAG models\u2019 ability to handle classification rather than generation. We map FEVER class labels (supports, refutes, or not enough info) to single output tokens and directly train with claim-class pairs. Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren\u2019t available, and models that do not require such supervision will be applicable to a wider range of tasks. We explore two variants: the standard 3-way classification task \n\n[2] [rag] who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER. We calculate the overlap in article titles between the top k documents retrieved by RAG and gold evidence annotations. We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases.\n\n4.5 Additional Results\n\nGeneration Diversity Section 4.3 shows that RAG models are more factual and specific than BART for Jeopardy question generation. Following recent work on diversity-promoting decoding [33, 59, 39], we also investigate generation diversity by calculating the ratio of distinct ngrams to total ngrams \n\n[3] [self_rag] previous-step generation (if applicable), an LM determines whether the continuation requires factual grounding. No indicates retrieval is unnecessary as the sequence does not require factual grounding or may not be enhanced by knowledge retrieval, Yes indicates retrieval is necessary. We additionally have continue to use evidence, which indicates that a model can continue to use the evidence retrieved previously. For instance, a passage may contain rich factual information, and thus SELF-RAG generates multiple segments based on the passage.\n\nRelevant ( I S R EL ): Retrieved knowledge may not be always relevant to the input. This aspect indicates whether the evidence provides useful information (Relevant) or not (Irrelevant).\n\nSupported ( I S S UP ): Attribution is the concept of whether the output is fully supported by certain evidence (Menick et al., 2022; Bohnet et al., 2022). This aspect judges how much information in the output is entailed by the evidence. We \n\n[4] [self_rag] are useful for tasks such as sentiment analysis, text classification, predicting the next word in a sequence, and understanding synonyms and analogies. Rating [Retrieval]\n\nExplanation The output discusses the applications of word embeddings, while the evidence only discusses the definitions of word embeddings and how they work. Therefore, we need to retrieve other evidence to verify whether the output is correct or not.\n\nTable 9: Instructions and demonstrations for Retrieve aspect given the input, preceding generations, and retrieved passages.\n\n27\n\n\nPreprint.\n\nInstructions\n\nYou\u2019ll be provided with an instruction, along with evidence and possibly some preceding sentences. When there are preceding sentences, your focus should be on the sentence that comes after them. Your job is to determine if the evidence is relevant to the initial instruction and the preceding context, and provides useful information to complete the task described in the instruction. If the evidence meets this requirement, respond with [Relevant]; otherwise, generate [Irrelevant].\n\nInstruction Given four \n\nClaims:\n- The RAG approach to the FEVER task differs from Self-RAG in its reliance on supervision signals.\n- The RAG approach to the FEVER task differs from Self-RAG in the granularity of relevance assessment.\n- The RAG approach for FEVER does not use supervision on retrieved evidence.\n- The RAG approach for FEVER relies on the model retrieving its own evidence without training signals.\n- The RAG approach for FEVER argues that the lack of retrieval supervision allows applicability to a wider range of real-world tasks.\n- The Self-RAG framework incorporates critique tokens to evaluate the relevance of retrieved passages.\n- Self-RAG uses a label named `Is_Rel` to evaluate passage relevance.\n- Self-RAG determines whether retrieval is necessary based on predicted utility.\n- Self-RAG suggests a mechanism for adaptive selection of evidence.\n- The RAG approach for FEVER maps class labels to single output tokens.\n- The RAG approach for FEVER is trained with claim-class pairs.\n- The RAG approach for FEVER marginalizes across documents to obtain class probabilities.\n- The RAG approach for FEVER uses the representation of the final hidden state for classification.\n- Self-RAG processes multiple passages in parallel.\n- Self-RAG uses reflection tokens to enforce constraints over the generated output.\n- Self-RAG checks if the evidence is relevant.\n- Self-RAG checks if the output is supported by the passage.\n- The RAG excerpt for FEVER does not explicitly detail a mechanism for rejecting irrelevant evidence during the classification step.\n- Self-RAG includes a step where the model predicts if evidence is `Irrelevant`.\n- Self-RAG uses the `Irrelevant` prediction to indicate that following answers may not be factually grounded.\n- Self-RAG distinguishes between useful and non-useful retrieved information.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The RAG approach to the FEVER task differs from Self-RAG in its reliance on supervision signals.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach to the FEVER task differs from Self-RAG in the granularity of relevance assessment.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER does not use supervision on retrieved evidence.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER relies on the model retrieving its own evidence without training signals.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER argues that the lack of retrieval supervision allows applicability to a wider range of real-world tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Self-RAG framework incorporates critique tokens to evaluate the relevance of retrieved passages.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG uses a label named `Is_Rel` to evaluate passage relevance.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Self-RAG determines whether retrieval is necessary based on predicted utility.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG suggests a mechanism for adaptive selection of evidence.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER maps class labels to single output tokens.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER is trained with claim-class pairs.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER marginalizes across documents to obtain class probabilities.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER uses the representation of the final hidden state for classification.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG processes multiple passages in parallel.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Self-RAG uses reflection tokens to enforce constraints over the generated output.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Self-RAG checks if the evidence is relevant.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG checks if the output is supported by the passage.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG excerpt for FEVER does not explicitly detail a mechanism for rejecting irrelevant evidence during the classification step.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG includes a step where the model predicts if evidence is `Irrelevant`.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Self-RAG uses the `Irrelevant` prediction to indicate that following answers may not be factually grounded.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Self-RAG distinguishes between useful and non-useful retrieved information.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 735,
+    "prompt_eval_count": 1451,
+    "total_duration": 5717435951
+  }
+}

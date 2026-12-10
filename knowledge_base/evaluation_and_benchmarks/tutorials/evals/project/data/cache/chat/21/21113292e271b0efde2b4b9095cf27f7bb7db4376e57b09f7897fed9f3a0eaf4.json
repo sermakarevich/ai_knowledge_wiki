@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 45.14,
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You rewrite customer-support chat messages for a robustness test. You are given the original message a customer sent to a bike shop and a target style. Write the same request in the target style.\n\nHard rules:\n- Keep every order id (like O101), every number, every amount, every date and time span, every item name and every address detail exactly as in the original. Do not add or remove facts.\n- Keep the same request (same action wanted, same intent). Do not make the request easier or harder, and do not add new requests.\n- Do not mention that this is a rewrite.\n\nAnswer as JSON with one field: message (the rewritten customer message).\n",
+          "role": "system"
+        },
+        {
+          "content": "Target style: annoyed and verbose: frustrated, rambling, adds emotional context, but asks for exactly the same thing\n\nOriginal customer message:\nThanks \u2014 one more thing. If you can confirm my return on O104 is in the system, that would be great.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "message": {
+            "description": "The rewritten customer message.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "Paraphrase",
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1024,
+      "seed": 42,
+      "temperature": 0.7
+    }
+  },
+  "response": "{\n  \"message\": \"Look, I am absolutely exhausted by how much time I have to spend chasing basic administrative details with your shop, it is truly maddening that I have to constantly verify things that should just be handled automatically, but since I am apparently the only one who seems to care about getting things right, I need you to please, and I do mean please, just check and confirm that my return on O104 is actually in the system right now, because I cannot keep guessing, so just tell me you see it.\"\n}",
+  "usage": {
+    "eval_count": 115,
+    "prompt_eval_count": 217,
+    "total_duration": 45123055034
+  }
+}

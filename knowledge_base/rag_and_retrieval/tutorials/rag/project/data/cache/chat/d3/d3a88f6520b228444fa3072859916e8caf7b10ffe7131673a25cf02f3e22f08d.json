@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Summarize the excerpts below into one concise paragraph that preserves the key facts, numbers and named entities. Reply with the summary only.",
+          "role": "system"
+        },
+        {
+          "content": "[excerpt 1]\n of picture text -->\nPubHealth<br>PQA Med AS 70.5 1.00 1.0<br>(acc) (acc) (em) 0.99<br>0.5<br>SELF-RAG (50k) 45.5 73.5 32.1 70.0 0.99<br>Training 0.98 0.0<br>No Retriever  R 43.6 67.8 31.0 1 2 0.0 0.2 0.4 0.6<br>PopQA<br>No Critic  C 42.6 72.0 18.1 1.0 1.00<br>95<br>Test 0.\n\n[excerpt 2]\n32.1 70.0 0.99<br>Training 0.98 0.0<br>No Retriever  R 43.6 67.8 31.0 1 2 0.0 0.2 0.4 0.6<br>PopQA<br>No Critic  C 42.6 72.0 18.1 1.0 1.00<br>95<br>Test 0.8 0.75<br>No retrieval 24.7 73.0 \u2013 90 0.50<br>Hard constraints 28.3 72.6 \u2013 0.6<br>Retrieve top1Remove I S S UP 41.844.1 73.273\n\n[excerpt 3]\n by the evidence. On the \n\n9 \n\n\n\n<!-- page 10 -->\nPreprint. \n\n\n\n<!-- Start of picture text -->\n55<br>50 73 Pop Bio.<br>60<br>45<br>72 S & P 92.5 70.0<br>40<br>I S R EL 95.0 90.0<br>35 71 40 I S S UP 90.0 85.0<br>0 50 100 150 0 100 0 100<br>Num of training (k) Num of training (k) Num of training (k)<br>(d) Human evaluation on PopQA<br>(a) PopQA (b) PubHealth (c) ASQA (prec) and Bio generation.<br>Per\n\n[excerpt 4]\n) Human evaluation on PopQA<br>(a) PopQA (b) PubHealth (c) ASQA (prec) and Bio generation.<br>Perfomance<br><!-- End of picture text -->\n\nFigure 4: **Training scale and Human analysis:** (a) (b) (c) **Training scale analysis** shows the effect of the training data scale on PopQA, PubHealth and ASQA (citation precision), respectively. (d) **Human analysis** on SELF-RAG outputs as well as reflection tokens. \n\ncontrary, a larger weight results in lower MAUVE scores: when generation gets longer and more fluent, there are often more claims that are not fully supported by citations, consistent with findings by Liu et al. (2023a). Our framework lets",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 512,
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "response": "Figure 4 presents training scale and human analysis results for SELF-RAG, showing performance metrics across PopQA, PubHealth, and ASQA (citation precision) as a function of training data scale (ranging from 0 to 150k), with specific scores such as 92.5 and 95.0 observed in ASQA and PopQA respectively. The analysis includes comparisons of variants like \"No Retriever\" (43.6), \"No Critic\" (42.6), and \"No retrieval\" (24.7) on PopQA, alongside human evaluation of SELF-RAG outputs and reflection tokens. The text notes that larger weights lead to lower MAUVE scores, as longer, more fluent generations often contain claims not fully supported by citations, consistent with findings by Liu et al. (2023a).",
+  "usage": {
+    "eval_count": 179,
+    "prompt_eval_count": 786,
+    "total_duration": 2479978091
+  }
+}

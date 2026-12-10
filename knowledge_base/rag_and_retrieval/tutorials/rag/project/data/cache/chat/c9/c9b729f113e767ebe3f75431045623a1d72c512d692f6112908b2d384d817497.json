@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [hyde] Documents snippets are shown. HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models. \n\nto human intent to follow instructions. \n\nWith these ingredients, we propose to pivot through Hypothetical <u>Document Embeddings</u> (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document **is not** real, can contain factual errors but is like a relevant document.\n\n[1] [hyde] It can outperform non-Contriever models fine-tuned on and transferred from MS-MARCO. On the other hand, we do observe some margins between HyDE and fine-tuned mContriever<sup>FT</sup> . Since HyDE and mContriever<sup>FT</sup> use similar contrastive encoders, we hypothesize this is because the non-English languages we considered are under-trained in both pre-training and instruction learning stages. \n\n## **5 Analysis** \n\nThe generative LLM and contrastive encoder make up the backbone of HyDE. In this section, we study the effect of changing their realizations. In particular, we consider smaller language models (LM) and fine-tuned encoders. We conduct our studies on TREC DL19/20.\n\n[2] [dpr] ## **3 Dense Passage Retriever (DPR)** \n\nWe focus our research in this work on improving the _retrieval_ component in open-domain QA. Given a collection of _M_ text passages, the goal of our dense passage retriever (DPR) is to index all the passages in a low-dimensional and continuous space, such that it can retrieve efficiently the top _k_ passages relevant to the input question for the reader at run-time. Note that _M_ can be very large (e.g., 21 million passages in our experiments, described in Section 4.1) and _k_ is usually small, such as 20\u2013100. \n\n### **3.1 Overview** \n\nOur dense passage retriever (DPR) uses a dense encoder _EP_ ( _\u00b7_ ) which maps any text passage to a _d_ - dimensional real-valued vectors and builds an index for all the _M_ passages that we will use for retrieval. \n\n> 3The ideal size and boundary of a text passage are functions of both the retriever and reader. We also experimented with natural paragraphs in our preliminary trials and found that using fixed-length passages performs better in both retrieval and final QA accuracy, as observed by Wang et al. (2019).\n\n[3] [hyde] Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks. \n\nHyDE appears unsupervised. **No** model is trained in HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals were only involved in instruction learning of our backbone LLM. \n\nIn our experiments, we show HyDE using InstructGPT (Ouyang et al., 2022) and Contriever (Izacard et al., 2021) as backbone models significantly outperforms the previous state-of-the-art Contrieveronly zero-shot no-relevance system on 11 queries \n\nsets, covering tasks like Web Search, Question Answering, Fact Verification and languages like Swahili, Korean, Japanese. \n\n## **2 Related Works** \n\n**Dense Retrieval** (Lee et al., 2019; Karpukhin et al., 2020) has been extensively studied after the emergence of pre-trained Transformer language models (Devlin et al., 2019).\n\n[4] [dpr] # Dense Passage Retrieval for Open-Domain Question Answering\n\n<!-- page 1 -->\n# **Dense Passage Retrieval for Open-Domain Question Answering** \n\n## **Vladimir Karpukhin**<sup>_\u2217_</sup> **, Barlas O\u02d8guz**<sup>_\u2217_</sup> **, Sewon Min**<sup>_\u2020_</sup> **, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen**<sup>_\u2021_</sup> **, Wen-tau Yih** \n\nFacebook AI \n\n> _\u2020_ University of Washington _\u2021_ Princeton University \n\n_{_ vladk, barlaso, plewis, ledell, edunov, scottyih _}_ @fb.com sewon@cs.washington.edu danqic@cs.princeton.edu \n\n## **Abstract** \n\nOpen-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using _dense_ representations alone, where embeddings are learned from a small number of questions and passages by a simple dualencoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong LuceneBM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup> \n\n## **1 Introduction** \n\nOpen-domain question answering (QA) (Voorhees, 1999) is a task that answers factoid questions using a large collection of documents. While early QA systems are often complicated and consist of multiple components (Ferrucci (2012); Moldovan et al.\n\nClaims:\n- The HyDE paper describes the contrastive encoder as performing a document-document similarity task.\n- The contrastive encoder is part of the backbone of HyDE.\n- In HyDE, the retrieval task is decomposed into a generative task and a similarity task.\n- The generative task in HyDE is performed by an instruction-following language model.\n- The similarity task in HyDE is performed by the contrastive encoder.\n- HyDE uses Contriever as the contrastive encoder.\n- HyDE uses mContriever as the contrastive encoder.\n- The provided excerpts from the Dense Passage Retrieval (DPR) paper do not contain a reference list.\n- The provided excerpts from the Dense Passage Retrieval (DPR) paper do not contain a specific citation to a 2020 paper by Gautier Izacard and Edouard Grave.\n- The excerpts state that Dense Retrieval has been extensively studied after the emergence of pre-trained Transformer language models.\n- The excerpts cite Lee et al., 2019 regarding the study of Dense Retrieval.\n- The excerpts cite Karpukhin et al., 2020 regarding the study of Dense Retrieval.\n- The provided documents do not identify which specific 2020 paper by Izacard and Grave is cited in the DPR references.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The HyDE paper describes the contrastive encoder as performing a document-document similarity task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The contrastive encoder is part of the backbone of HyDE.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"In HyDE, the retrieval task is decomposed into a generative task and a similarity task.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The generative task in HyDE is performed by an instruction-following language model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The similarity task in HyDE is performed by the contrastive encoder.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HyDE uses Contriever as the contrastive encoder.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"HyDE uses mContriever as the contrastive encoder.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the Dense Passage Retrieval (DPR) paper do not contain a reference list.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts from the Dense Passage Retrieval (DPR) paper do not contain a specific citation to a 2020 paper by Gautier Izacard and Edouard Grave.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts state that Dense Retrieval has been extensively studied after the emergence of pre-trained Transformer language models.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts cite Lee et al., 2019 regarding the study of Dense Retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts cite Karpukhin et al., 2020 regarding the study of Dense Retrieval.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided documents do not identify which specific 2020 paper by Izacard and Grave is cited in the DPR references.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 505,
+    "prompt_eval_count": 1621,
+    "total_duration": 4463886832
+  }
+}

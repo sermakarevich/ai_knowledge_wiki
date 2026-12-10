@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2309.15217] Answer Relevancy measures the degree to which a response directly addresses and is appropriate for a given question. It penalizes the present of redundant information or incomplete answers given a question.\n\n[1] [2404.16130] Our use of directness as a validity test confirmed that vector RAG produces the most direct responses across all comparisons.\n\nClaims:\n- Answer Relevancy is defined in document [2309.15217].\n- Answer Relevancy focuses on the degree to which a response directly addresses a specific question.\n- Answer Relevancy focuses on the appropriateness of a response for a specific question.\n- Answer Relevancy penalizes responses that contain redundant information.\n- Answer Relevancy penalizes responses that are incomplete.\n- Directness is defined in document [2404.16130].\n- Directness is used as a validity test.\n- Directness measures how direct responses are.\n- The study in document [2404.16130] evaluated vector RAG using the Directness metric.\n- The study in document [2404.16130] found that vector RAG produces the most direct responses across all comparisons.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"Answer Relevancy is defined in document [2309.15217].\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevancy focuses on the degree to which a response directly addresses a specific question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevancy focuses on the appropriateness of a response for a specific question.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevancy penalizes responses that contain redundant information.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Answer Relevancy penalizes responses that are incomplete.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Directness is defined in document [2404.16130].\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"Directness is used as a validity test.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"Directness measures how direct responses are.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The study in document [2404.16130] evaluated vector RAG using the Directness metric.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The study in document [2404.16130] found that vector RAG produces the most direct responses across all comparisons.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 360,
+    "prompt_eval_count": 317,
+    "total_duration": 2822567409
+  }
+}

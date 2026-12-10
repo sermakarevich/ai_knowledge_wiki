@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nBased on the provided excerpts, the papers differ in their external knowledge sources as follows:\n\n*   **[crag]** utilizes a combination of an internal knowledge corpus and complementary external web searches (large-scale web) [crag].\n*   **[rag_survey]** notes that while text is the mainstream source, retrieval sources have expanded to include semi-structured data (PDF) and structured data such as Knowledge Graphs (KG) [rag_survey].\n*   **[graphrag]** employs a graph-based approach, using an LLM to build a graph index that includes an entity knowledge graph derived from source documents and pre-generated community summaries for groups of related entities [graphrag].\n*   **[rag]** and **[self_rag]** generally describe retrieving relevant documents or text chunks from external knowledge bases or corpora [rag] [self_rag].\n*   **[raptor]** focuses on retrieving from large-scale text corpora, specifically noting limitations in representing large-scale discourse structure compared to methods that retrieve short contiguous chunks [raptor].",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The papers differ in their external knowledge sources.\",\n    \"crag utilizes an internal knowledge corpus.\",\n    \"crag utilizes complementary external web searches.\",\n    \"crag's external web searches are large-scale.\",\n    \"rag_survey notes that text is the mainstream retrieval source.\",\n    \"rag_survey notes that retrieval sources have expanded to include semi-structured data.\",\n    \"rag_survey identifies PDFs as a type of semi-structured data source.\",\n    \"rag_survey notes that retrieval sources have expanded to include structured data.\",\n    \"rag_survey identifies Knowledge Graphs as a type of structured data source.\",\n    \"graphrag employs a graph-based approach.\",\n    \"graphrag uses an LLM to build a graph index.\",\n    \"graphrag's graph index includes an entity knowledge graph.\",\n    \"graphrag's entity knowledge graph is derived from source documents.\",\n    \"graphrag's graph index includes pre-generated community summaries.\",\n    \"graphrag's community summaries are for groups of related entities.\",\n    \"rag describes retrieving relevant documents from external knowledge bases.\",\n    \"rag describes retrieving relevant text chunks from external corpora.\",\n    \"self_rag describes retrieving relevant documents from external knowledge bases.\",\n    \"self_rag describes retrieving relevant text chunks from external corpora.\",\n    \"raptor focuses on retrieving from large-scale text corpora.\",\n    \"raptor notes limitations in representing large-scale discourse structure.\",\n    \"raptor compares its method to methods that retrieve short contiguous chunks.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 330,
+    "prompt_eval_count": 247,
+    "total_duration": 8949375526
+  }
+}

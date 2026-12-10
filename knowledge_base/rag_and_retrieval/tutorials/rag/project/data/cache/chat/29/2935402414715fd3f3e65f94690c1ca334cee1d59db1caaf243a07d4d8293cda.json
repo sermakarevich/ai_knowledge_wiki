@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as \u201cWhat are the main themes in the dataset?\u201d, since this is inherently a queryfocused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose _GraphRAG_ , a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of g\n\nSection: **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **3 Methods** > **Algorithm 1: Prompting Procedure for Question Generation**\n\nChunk:\nFrom Local to Global: A Graph RAG Approach to Query-Focused Summarization \u2014 **From Local to Global: A GraphRAG Approach to Query-Focused Summarization** > **3 Methods** > **Algorithm 1: Prompting Procedure for Question Generation**\n\n- 1: **Input:** Description of a corpus, number of users _K_ , number of tasks per user _N_ , number of questions per (user, task) combination _M_ . \n\n- 2: **Output:** A set of _K \u2217 N \u2217 M_ high-level questions requiring global understanding of the corpus. \n\n- 3: **procedure** GENERATEQUESTIONS \n\n- 4: Based on the corpus description, prompt the LLM to: \n\n   1. Describe personas of _K_ potential users of the dataset. \n\n   2. For each user, identify _N_ tasks relevant to the user. \n\n   3. Specific to each user & task pair, generate _M_ high-level questions that: \n\n      - Require understanding of the entire corpus. \n\n      - Do not require retrieval of specific low-level facts. \n\n- 5: Collect the generated questions to produce _K \u2217 N \u2217 M_ test questions for the dataset. 6: **end procedure** \n\nFor our evaluation, we set _K_ = _M_ = _N_ = 5 for a total of 125 test questions per dataset. Table 1 shows example questions for each of the two evaluation datasets. \n\n\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The GraphRAG paper proposes a graph-based method to answer global questions over private text corpora, addressing the limitations of standard RAG systems that fail on query-focused summarization tasks. This chunk details the specific algorithm used to generate a benchmark of high-level test questions by prompting an LLM to create diverse user personas and tasks, which are then used to evaluate the system's performance.",
+  "usage": {
+    "eval_count": 78,
+    "prompt_eval_count": 680,
+    "total_duration": 2798417837
+  }
+}

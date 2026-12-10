@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nRegarding the comparison with RAPTOR, the provided sources do not contain any discussion of RAPTOR or a direct computational overhead comparison between CRAG's self-correction mechanism and RAPTOR's retrieval strategies. The sources focus on CRAG's comparison with standard RAG and Self-RAG, but no information about RAPTOR is available to draw such a comparison.\n\nAs for the specific limitation CRAG acknowledges regarding its external evaluator, the paper explicitly states that **fine-tuning an external retrieval evaluator is inevitable** for CRAG to function. The authors identify this as a key constraint: while CRAG can be seamlessly coupled with various RAG-based approaches, it requires a lightweight retrieval evaluator that must be fine-tuned to estimate and trigger the three knowledge retrieval actions (Correct, Incorrect, and Ambiguous) discriminately. The authors frame eliminating this external evaluator and instead equipping LLMs with better built-in retrieval evaluation capabilities as a direction for future work.\n\nThis limitation is further contextualized by the discussion of the Ambiguous action, which was specifically designed to mitigate the system's dependence on the accuracy of the retrieval evaluator. Preliminary experiments showed that using only the Correct and Incorrect actions made CRAG's efficacy easily affected by the evaluator's accuracy, because the distinct knowledge switch was applied to all input cases regardless of the evaluator's confidence level. The Ambiguous action, which combines both internal and external knowledge when the evaluator is uncertain, significantly helps reduce this dependence\u2014but it does not eliminate the need for the external evaluator altogether.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"The provided sources do not contain any discussion of RAPTOR.\",\n    \"The provided sources do not contain a direct computational overhead comparison between CRAG's self-correction mechanism and RAPTOR's retrieval strategies.\",\n    \"The sources focus on CRAG's comparison with standard RAG.\",\n    \"The sources focus on CRAG's comparison with Self-RAG.\",\n    \"No information about RAPTOR is available in the sources to draw a comparison.\",\n    \"The paper states that fine-tuning an external retrieval evaluator is inevitable for CRAG to function.\",\n    \"The authors identify the need for a fine-tuned external retrieval evaluator as a key constraint of CRAG.\",\n    \"CRAG can be seamlessly coupled with various RAG-based approaches.\",\n    \"CRAG requires a lightweight retrieval evaluator.\",\n    \"The retrieval evaluator must be fine-tuned to estimate and trigger three knowledge retrieval actions.\",\n    \"The three knowledge retrieval actions are Correct, Incorrect, and Ambiguous.\",\n    \"The authors frame eliminating the external evaluator as a direction for future work.\",\n    \"The authors suggest equipping LLMs with better built-in retrieval evaluation capabilities as a direction for future work.\",\n    \"The Ambiguous action was designed to mitigate the system's dependence on the accuracy of the retrieval evaluator.\",\n    \"Preliminary experiments showed that using only the Correct and Incorrect actions made CRAG's efficacy easily affected by the evaluator's accuracy.\",\n    \"Using only Correct and Incorrect actions applied the distinct knowledge switch to all input cases regardless of the evaluator's confidence level.\",\n    \"The Ambiguous action combines both internal and external knowledge when the evaluator is uncertain.\",\n    \"The Ambiguous action significantly helps reduce dependence on the retrieval evaluator's accuracy.\",\n    \"The Ambiguous action does not eliminate the need for the external evaluator altogether.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 392,
+    "prompt_eval_count": 342,
+    "total_duration": 8874292827
+  }
+}

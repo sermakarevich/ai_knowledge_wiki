@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2005.11401] We find that the top retrieved document is from a gold article in 71% of cases\n\nClaims:\n- The top retrieved document is from a gold article in 71% of cases.\n- This statistic is cited from reference 2005.11401.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The top retrieved document is from a gold article in 71% of cases.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This statistic is cited from reference 2005.11401.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 84,
+    "prompt_eval_count": 116,
+    "total_duration": 989668404
+  }
+}

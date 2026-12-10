@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: How does the CRAG paper's approach to generating web search queries differ from the 'Reverse HyDE' method described in the RAG survey regarding the type of text generated from the input question?\nReference answer: CRAG generates specific keywords (at most three) to be used as web search queries, whereas Reverse HyDE generates hypothetical questions that can be answered by the document to bridge the semantic gap.\nModel's answer: Based on the provided excerpts, the CRAG paper generates **keywords** (specifically \"at most three keywords separated by comma\") from the input question to mimic daily search engine usage [crag \u00a74.5 Web Search] [crag \u00a7A Task Prompts]. In contrast, the 'Reverse HyDE' method described in the RAG survey uses an LLM to generate **hypothetical questions** that can be answered by the document, rather than keywords or hypothetical documents [rag_survey \u00a7B. Indexing Optimization].\n\n(Note: The RAG survey also mentions standard HyDE, which generates hypothetical *documents*, but specifically defines Reverse HyDE as generating *hypothetical questions* [rag_survey \u00a7B. Indexing Optimization].)\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 1,\n  \"reason\": \"The model correctly identifies that CRAG generates specific keywords (up to three) while Reverse HyDE generates hypothetical questions, fully matching the reference answer.\"\n}",
+  "usage": {
+    "eval_count": 47,
+    "prompt_eval_count": 325,
+    "total_duration": 1331767747
+  }
+}

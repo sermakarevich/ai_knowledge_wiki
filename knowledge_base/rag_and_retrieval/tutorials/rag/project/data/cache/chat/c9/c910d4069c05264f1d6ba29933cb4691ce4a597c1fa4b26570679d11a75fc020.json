@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\n## Difference in Primary Focus\n\n**Answer Relevance (Ragas):** Defined as measuring \"the degree to which a response directly addresses and is appropriate for a given question,\" with explicit penalties for \"redundant information or incomplete answers given a question\" [ragas \u00a75 Experiments]. It is framed as a quality dimension that evaluates whether the generated answer is pertinent to the posed question and addresses the core inquiry [rag_survey \u00a7B. Evaluation Target].\n\n**Directness (GraphRAG):** Used as a \"validity test\" within a broader set of four evaluation criteria (Comprehensiveness, Diversity, Empowerment, Directness) designed for global sensemaking questions [graphrag \u00a75.1 Experiment 1]. The excerpts do not provide a full formal definition, but its role as a validity check and the finding that \"vector RAG produces the most direct responses across all comparisons\" suggest it focuses on the conciseness and unadorned directness of the response rather than a broader appropriateness/relevance judgment [graphrag \u00a75.1 Experiment 1].\n\nIn short, Answer Relevance is a general quality score penalizing both redundancy *and* incompleteness, while Directness in GraphRAG functions as a narrower validity check on how directly (i.e., without unnecessary elaboration) the response addresses the query.\n\n## GraphRAG Finding on Vector RAG and Directness\n\nThe GraphRAG study found that **vector RAG (SS) produced the most direct responses across all comparisons**, using Directness as a validity test [graphrag \u00a75.1 Experiment 1]. This is consistent with the Directness scores in the results table for podcast transcripts, where SS scored 50 (the highest) compared to TS (44), C0 (35), C1 (40), C2 (40), and C3 (40) [graphrag \u00a75.1 Experiment 1]. The authors note this is expected, as vector RAG retrieves and returns focused passages rather than generating synthesized global summaries, making its outputs inherently more direct.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Answer Relevance is defined as measuring the degree to which a response directly addresses and is appropriate for a given question.\",\n    \"Answer Relevance includes explicit penalties for redundant information.\",\n    \"Answer Relevance includes explicit penalties for incomplete answers.\",\n    \"Answer Relevance is framed as a quality dimension evaluating whether a generated answer is pertinent to the posed question.\",\n    \"Answer Relevance evaluates whether a generated answer addresses the core inquiry.\",\n    \"Directness is used as a validity test in GraphRAG.\",\n    \"Directness is one of four evaluation criteria in GraphRAG.\",\n    \"The four evaluation criteria in GraphRAG are Comprehensiveness, Diversity, Empowerment, and Directness.\",\n    \"The GraphRAG evaluation criteria are designed for global sensemaking questions.\",\n    \"The provided excerpts do not provide a full formal definition of Directness.\",\n    \"Directness focuses on the conciseness and unadorned directness of the response.\",\n    \"Directness does not focus on broader appropriateness or relevance judgments.\",\n    \"Answer Relevance is a general quality score.\",\n    \"Answer Relevance penalizes both redundancy and incompleteness.\",\n    \"Directness in GraphRAG functions as a narrower validity check.\",\n    \"Directness in GraphRAG checks how directly the response addresses the query.\",\n    \"Directness in GraphRAG checks for the absence of unnecessary elaboration.\",\n    \"The GraphRAG study found that vector RAG (SS) produced the most direct responses across all comparisons.\",\n    \"The GraphRAG study used Directness as a validity test.\",\n    \"In the results table for podcast transcripts, SS scored 50 on Directness.\",\n    \"In the results table for podcast transcripts, SS had the highest Directness score.\",\n    \"In the results table for podcast transcripts, TS scored 44 on Directness.\",\n    \"In the results table for podcast transcripts, C0 scored 35 on Directness.\",\n    \"In the results table for podcast transcripts, C1 scored 40 on Directness.\",\n    \"In the results table for podcast transcripts, C2 scored 40 on Directness.\",\n    \"In the results table for podcast transcripts, C3 scored 40 on Directness.\",\n    \"The authors note that vector RAG producing direct responses is expected.\",\n    \"Vector RAG retrieves and returns focused passages.\",\n    \"Vector RAG does not generate synthesized global summaries.\",\n    \"Vector RAG outputs are inherently more direct.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 553,
+    "prompt_eval_count": 468,
+    "total_duration": 4555930640
+  }
+}

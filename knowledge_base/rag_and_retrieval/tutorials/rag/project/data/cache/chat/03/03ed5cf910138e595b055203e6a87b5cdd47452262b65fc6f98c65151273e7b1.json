@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose structural or iterative alternatives to standard flat top-k chunk retrieval, such as using hierarchical trees, knowledge graphs, or self-reflective loops?\nReference answer: The papers proposing alternatives to flat top-k chunk retrieval are RAPTOR (2401.18059), which uses recursive abstractive processing to build a tree-organized retrieval structure; From Local to Global (2404.16130), which employs a Graph RAG approach for query-focused summarization; and Self-RAG (2310.11511), which introduces an iterative, self-reflective process for retrieving and critiquing information rather than a single fixed retrieval step.\nModel's answer: Several papers in the corpus propose structural or iterative alternatives to standard flat top-*k* chunk retrieval:\n\n## Hierarchical Tree Structures\n\n**RAPTOR (2401.18059)** is the most direct example. It organizes retrieved content into a tree of recursively generated abstracts and proposes a **collapsed tree** retrieval strategy: rather than traversing the tree level-by-level (which would keep a fixed ratio of high-level thematic information to granular details regardless of the question), it performs cosine-similarity search across *all* nodes simultaneously. This lets the system surface information at whatever level of granularity the specific question demands. The paper notes this requires searching every node, but that cost can be mitigated with fast *k*-NN libraries such as FAISS.\n\n**The RAG survey (2312.10997)** describes a **hierarchical index structure** in which files are arranged in parent\u2013child relationships, chunks are linked to those nodes, and data summaries are stored at each node to aid swift traversal and to help the system decide which chunks to extract. This is presented as a way to mitigate the \"illusion\" caused by block-extraction issues in flat retrieval.\n\n## Knowledge-Graph-Based Retrieval\n\nThe same survey (2312.10997) highlights several KG-centric alternatives:\n\n- **KGP [91]** builds a multi-document index as a knowledge graph whose nodes represent paragraphs, pages, tables, or other structural units and whose edges encode semantic/lexical similarity or structural relationships, targeting retrieval and reasoning across multiple documents.\n- **G-Retriever [84]** integrates Graph Neural Networks with LLMs and RAG, using soft prompting of the LLM and formulating targeted graph retrieval as a **Prize-Collecting Steiner Tree (PCST)** optimization problem.\n- **KnowledGPT [15]** generates knowledge-base search queries and stores results in a personalized knowledge base, enriching the RAG model's knowledge beyond flat chunk retrieval.\n\nThe survey also notes that on a KG the retrieval granularity can be an **entity, a triplet, or a sub-graph**, offering finer structural control than a flat chunk.\n\n## Self-Reflective / Iterative Loops\n\nAgain from the survey (2312.10997):\n\n- **Selfmem [17]** iteratively builds an unbounded memory pool with a retrieval-enhanced generator. A memory selector picks outputs that serve as \"dual problems\" to the original question, creating a self-enhancing loop rather than a single flat retrieval pass.\n- **GenRead [13]** replaces the external retriever entirely with an LLM generator, finding that LLM-generated contexts often contain more accurate answers because they align better with causal-language-modeling pre-training objectives.\n- **SKR [58]** classifies incoming questions as *known* or *unknown* and applies retrieval enhancement selectively, adding a reflective decision step before any retrieval occurs.\n\n## Chunking and Embedding Structure\n\n**The RAG engineering failure-points paper (2401.05856)** emphasizes that the *quality and method* of chunking\u2014whether heuristic (punctuation, paragraph boundaries) or **semantic** (using the text's own meaning to determine chunk boundaries)\u2014directly shapes embedding quality and downstream similarity matching. It calls for systematic evaluation of these trade-offs and for extending embeddings to multimedia/multimodal chunks (tables, figures, formulas), which is a structural alternative to treating every chunk as a uniform text block.\n\n---\n\nIn summary, the corpus spans a spectrum from **tree-organized retrieval** (RAPTOR, hierarchical index in the survey), through **graph-structured retrieval** (KGP, G-Retriever, KnowledGPT), to **iterative/self-reflective generation loops** (Selfmem, GenRead, SKR), and finally to **semantic chunking strategies** (2401.05856)\u2014all of which move beyond a single flat top-*k* chunk lookup.\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0.5,\n  \"reason\": \"The model correctly identifies RAPTOR and provides a detailed discussion of structural alternatives, but it fails to explicitly identify 'From Local to Global' (2404.16130) and 'Self-RAG' (2310.11511) as the specific papers proposing these alternatives, instead citing a survey and other papers not mentioned in the reference.\"\n}",
+  "usage": {
+    "eval_count": 98,
+    "prompt_eval_count": 1088,
+    "total_duration": 1831300738
+  }
+}

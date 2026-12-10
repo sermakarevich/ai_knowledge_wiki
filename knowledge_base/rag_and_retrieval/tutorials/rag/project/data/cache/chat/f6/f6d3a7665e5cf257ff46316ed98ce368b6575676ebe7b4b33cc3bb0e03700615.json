@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag]  from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unverifiable from Wikipedia alone. FEVER is a retrieval problem coupled with an challenging entailment reasoning task. It also provides an appropriate testbed for exploring the RAG models\u2019 ability to handle classification rather than generation. We map FEVER class labels (supports, refutes, or not enough info) to single output tokens and directly train with claim-class pairs. Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren\u2019t available, and models that do not require such supervision will be applicable to a wider range of tasks. We explore two variants: the standard 3-way classification task (\n\n[1] [rag] , and models that do not require such supervision will be applicable to a wider range of tasks. We explore two variants: the standard 3-way classification task (supports/refutes/not enough info) and the 2-way (supports/refutes) task studied in Thorne and Vlachos [57]. In both cases we report label accuracy. \n\n### **4 Results** \n\n#### **4.1 Open-domain Question Answering** \n\nTable 1 shows results for RAG along with state-of-the-art models. On all four open-domain QA tasks, RAG sets a new state of the art (only on the T5-comparable split for TQA). RAG combines the generation flexibility of the \u201cclosed-book\u201d (parametric only) approaches and the performance of \"open-book\n\n[2] [rag] >Book|Model<br>T5-11B [52]<br>T5-11B+SSM[52]|NQ<br>34.5<br>36.6|TQA<br>- /50.1<br>- /60.5|WQ<br>37.4<br>44.7|CT<br>-<br>-|Model|Jeop<br>B-1|ardy<br> QB-1|MSM<br>R-L|ARCO <br>B-1|FVR3 <br>Label|FVR2<br>Acc.|\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|Open|REALM [20]|40.4|- / -\n\n[3] [rag] answerable without the gold passages, and (iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers from our models. Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART. Later, we also show that RAG generations are more diverse than BART generations (see \u00a74.5). \n\n#### **4.3 Jeopardy Question Generation** \n\nTable 2 shows that RAG-Token performs better than RAG-Sequence on Jeopardy question generation, with both models outperforming BART on Q-BLEU-1. 4 shows human evaluation results, over 452 pairs of generations from BART and RAG-Token. Evaluators indicated that BART was more\n\n[4] [rag_survey]  affect RAG\u2019s output quality. This situation is figuratively referred to as \u201cMisinformation can be worse than no information at all\u201d. Improving RAG\u2019s resistance to such adversarial or counterfactual inputs is gaining research momentum and has become a key performance metric [48], [50], [82]. Cuconasu et al. [54] analyze which type of documents should be retrieved, evaluate the relevance of the documents to the prompt, their position, and the number included in the context. The research findings reveal that including irrelevant documents can unexpectedly increase accuracy by over 30%, contradicting the initial assumption of reduced quality. These results underscore the importance of developing specialized strategies to integrate retrieval with language generation models, highlighting the need for further research and exploration into the robustness of RAG.\n\nClaims:\n- The RAG approach to the FEVER task differs from context selection strategies discussed in the survey.\n- The RAG approach for FEVER does not use supervision on retrieved evidence.\n- The RAG approach for FEVER argues that retrieval supervision signals are often unavailable in real-world applications.\n- The RAG approach for FEVER argues that models not requiring retrieval supervision are applicable to a wider range of tasks.\n- The survey discusses context selection strategies that analyze the relevance of documents to the prompt.\n- The survey finds that including irrelevant documents can unexpectedly increase accuracy by over 30%.\n- The FEVER approach focuses on reasoning over retrieved evidence to classify claims.\n- The FEVER approach does not rely on supervision signals for the retrieval process.\n- The FEVER RAG approach avoids using supervision on the retrieved evidence.\n- The survey highlights that context selection strategies must account for the potential positive impact of irrelevant documents on accuracy.\n- The survey indicates a focus on robustness against misinformation or counterfactual inputs.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The RAG approach to the FEVER task differs from context selection strategies discussed in the survey.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER does not use supervision on retrieved evidence.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER argues that retrieval supervision signals are often unavailable in real-world applications.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAG approach for FEVER argues that models not requiring retrieval supervision are applicable to a wider range of tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey discusses context selection strategies that analyze the relevance of documents to the prompt.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey finds that including irrelevant documents can unexpectedly increase accuracy by over 30%.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The FEVER approach focuses on reasoning over retrieved evidence to classify claims.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The FEVER approach does not rely on supervision signals for the retrieval process.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The FEVER RAG approach avoids using supervision on the retrieved evidence.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The survey highlights that context selection strategies must account for the potential positive impact of irrelevant documents on accuracy.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The survey indicates a focus on robustness against misinformation or counterfactual inputs.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 401,
+    "prompt_eval_count": 1109,
+    "total_duration": 3446360316
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [ragas]  the agreement between the metrics proposed in Section 3 and the human assessments from the proposed WikiEval dataset. Each WikiEval instance requires the model to compare two answers or two context fragments. We count how often the answer/context preferred by the model (i.e. with highest estimated faithfulness, answer relevance, or context relevance) coincides with the answer/context preferred by the human annotators. We report the results in terms of accuracy (i.e. the fraction of instances on which the model agrees with the annotators). \n\nTo put the results in context, we compare our proposed metrics (shown as _Ragas_ in Table 1) with two baseline methods. For the first method, shown as _GPT Score_ , we ask ChatGPT to assign a score between 0 and\n\n[1] [ragas] ) with two baseline methods. For the first method, shown as _GPT Score_ , we ask ChatGPT to assign a score between 0 and 10 for the three quality dimensions. To this end, we use a prompt that describes the meaning of the quality metric and then asks to score the given answer/context in line with that definition. For instance, for evaluating faithfulness, we used the following prompt: \n\n_Faithfulness measures the information consistency of the answer against the given context. Any claims that are made in the answer that cannot be deduced from context should be penalized. Given an answer and context, assign a score for faithfulness in the range 0-10. context_ : [context] _answer_ : [answer] \n\nTies, where\n\n[2] [rag]  embedding. In _Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics_ , pages 3044\u20133049, Florence, Italy, July 2019. Association for Computational Linguistics. doi: 10.18653/v1/P19-1291. URL `https://www.aclweb.org/anthology/P19-1291` . \n\n- [36] Peter J. Liu*, Mohammad Saleh*, Etienne Pot, Ben Goodrich, Ryan Sepassi, Lukasz Kaiser, and Noam Shazeer. Generating wikipedia by summarizing long sequences. In _International Conference on Learning Representations_ , 2018. URL `https://openreview.net/forum? id=Hyg0vbWC-` . \n\n- [\n\n[3] [rag]  and Mitesh M. Khapra. Towards exploiting background knowledge for building conversation systems. In _Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing_ , pages 2322\u20132332, Brussels, Belgium, October-November 2018. Association for Computational Linguistics. doi: 10.18653/v1/D18-1255. URL `https://www.aclweb.org/anthology/D18-1255` . \n\n- [42] Preksha Nema and Mitesh M. Khapra. Towards a better metric for evaluating question generation systems. In _Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing_ , pages 3950\u20133959, Brussels, Belgium,\n\n[4] [rag]  In _Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing_ , pages 3950\u20133959, Brussels, Belgium, October-November 2018. Association for Computational Linguistics. doi: 10.18653/v1/D18-1429. URL `https://www.aclweb.org/ anthology/D18-1429` . \n\n- [43] Tri Nguyen, Mir Rosenberg, Xia Song, Jianfeng Gao, Saurabh Tiwary, Rangan Majumder, and Li Deng. MS MARCO: A human generated machine reading comprehension dataset. In Tarek Richard Besold, Antoine Bordes, Artur S. d\u2019Avila Garcez, and Greg Wayne, editors, _Proceedings\n\nClaims:\n- The provided documents do not contain an answer to the question.\n- The provided excerpts are from the Ragas paper.\n- The Ragas paper mentions using ChatGPT to assign scores.\n- The score range mentioned in the Ragas paper is 0 to 10.\n- The score range is not 0 to 100.\n- The scores are assigned for quality dimensions like faithfulness.\n- This information is found in Section 5 (Experiments) of the Ragas paper.\n- The excerpts do not state any specific limitation associated with the method.\n- The excerpts describe the method as a baseline for comparison.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain an answer to the question.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The provided excerpts are from the Ragas paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The Ragas paper mentions using ChatGPT to assign scores.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The score range mentioned in the Ragas paper is 0 to 10.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The score range is not 0 to 100.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The scores are assigned for quality dimensions like faithfulness.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"This information is found in Section 5 (Experiments) of the Ragas paper.\",\n      \"supported\": false\n    },\n    {\n      \"claim\": \"The excerpts do not state any specific limitation associated with the method.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts describe the method as a baseline for comparison.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 293,
+    "prompt_eval_count": 1084,
+    "total_duration": 2755375255
+  }
+}

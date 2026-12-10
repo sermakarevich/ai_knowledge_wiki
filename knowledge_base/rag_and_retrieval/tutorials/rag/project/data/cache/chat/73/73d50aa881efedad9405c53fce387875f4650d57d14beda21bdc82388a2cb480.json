@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [rag] : Open-Domain QA Test Scores. For TQA, left column uses the standard test set for OpenDomain QA, right column uses the TQA-Wiki test set. See Appendix D for further details. \n\nTable 2: Generation and classification Test Scores. MS-MARCO SotA is [4], FEVER-3 is [68] and FEVER-2 is [57] *Uses gold context/evidence. Best model without gold access underlined. \n\n|Closed<br>Book|Model<br>T5-11B [52]<br>T5-11B+SSM[52]|NQ<br>34.5<br>36.6|TQA<br>- /50.1<br>- /60.5|WQ<br>37.4<br>44.7|CT<br>-<br>-|Model|Jeop<br>B-1|ardy<br> QB-1|MSM<br>R-L|ARCO <br>B-1|FVR3 <br>Label|FVR2<br>Acc.|\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|Open|REALM [20]|40.4|- / -|40.7|46.8|SotA|-|-|**49.8* **|**49.9***|**76.8**|**92.2***|\n|Book|DPR [26]|41.5|**57.9**/ -|41.1|50.6|BART|15.1|19.7|38.2|41.6|64.0|81.1|\n||RAG-Token|44.1|55.2/66.1|**45.5**|50.0|RAG-Tok.|**17.3**|**22.2**|40.1|41.5|725|895|\n||RAG-Seq.|**44.5**|56.8/**68.0**|45.2|**52.2**|RAG-Seq.|14.7|21.4|40.8|44.2|.|.|\n\n\n\nto more effective marginalization over documents. Furthermore, RAG can generate correct answers even when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such cases for NQ, where an extractive model\n\n[1] [rag]  performing \"closed-book\" (parametric only) open-domain QA model is T5-11B with 11 Billion trainable parameters. The T5 model with the closest number of parameters to our models is T5-large (770M parameters), which achieves a score of 28.9 EM on Natural Questions [52], substantially below the 44.5 that RAG-Sequence achieves, indicating that hybrid parametric/nonparametric models require far fewer trainable parameters for strong open-domain QA performance. The non-parametric memory index does not consist of trainable parameters, but does consists of 21M 728 dimensional vectors, consisting of 15.3B values. These can be easily be stored at 8-bit floating point precision to manage memory and disk footprints. \n\n### **H Retrieval Collapse** \n\nIn preliminary experiments, we observed that for some tasks such as story generation [11], the retrieval component would \u201ccollapse\u201d and learn to retrieve the same documents regardless of the input. In these cases, once retrieval had collapsed, the generator would learn to ignore the documents, and the RAG model would perform equivalently to BART. The collapse could be due to a less-explicit requirement for factual knowledge in some tasks, or the longer target sequences, which could result in less informative gradients for the retriever. Perez et al. [46] also found spurious retrieval results when optimizing a retrieval component in order to improve performance on downstream tasks. \n\n### **I Number of instances per dataset** \n\nThe number of training, development and test datapoints in each of our datasets is shown in Table 7. \n\n19 \n\n\n\n\n[2] [rag]  RAG model with each index. RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and 2018 leaders). This shows we can update RAG\u2019s world knowledge by simply replacing its non-parametric memory. \n\n**Effect of Retrieving more documents** Models are trained with either 5 or 10 retrieved latent documents, and we do not observe significant differences in performance between them. We have the flexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Open-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved documents. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. \n\n\n\n<!-- Start of picture text -->\n44 80<br>56<br>43<br>70 54 RAG-Tok R-L<br>42 RAG-Tok B-1<br>41 60 RAG-Tok 52 RAG-Seq R-L<br>40 RAG-Tok 50 RAG-SeqFixed DPR 50 RAG-Seq B-1<br>39 RAG-Seq 40 BM25 48<br>10 20 30 40 50 10 20 30 40 50 10 20 30 40 50<br>K Retrieved Docs K Retrieved Docs K Retrieved Docs<br>NQ Exact Match<br>NQ Answer Recall @ K Bleu-1 / Rouge-L score<br><!-- End of picture text -->\n\nFigure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall performance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved. \n\n### **5 Related Work** \n\n**Single-Task Retrieval** Prior work has shown that retrieval improves performance across a variety of NLP tasks when considered in isolation. Such tasks include open-domain question answering [5, 29], fact checking [56], fact completion [48], long-form question answering [12], Wikipedia article generation [36],\n\n[3] [lost_in_the_middle] 2019. Latent retrieval for weakly supervised open domain question answering. In _Proc. of ACL_ . \n\n- Mina Lee, Percy Liang, and Qian Yang. 2022. CoAuthor: Designing a human-AI collaborative writing dataset for exploring language model capabilities. In _Proc. of CHI_ . \n\n- Dacheng Li, Rulin Shao, Anze Xie, Ying Sheng, Lianmin Zheng, Joseph E. Gonzalez, Ion Stoica, Xuezhe Ma, , and Hao Zhang. 2023. How long can open-source LLMs truly promise on context length? \n\n- Alex Mallen, Akari Asai, Victor Zhong, Rajarshi Das, Daniel Khashabi, and Hannaneh Hajishirzi. 2023. When not to trust language models: Investigating effectiveness of parametric and nonparametric memories. In _Proc. of ACL_ . \n\n- Sewon Min, Julian Michael, Hannaneh Hajishirzi, and Luke Zettlemoyer. 2020. AmbigQA: Answering ambiguous open-domain questions. In _Proc. of EMNLP_ . \n\n- Bennet B. Murdock Jr. 1962. The serial position effect of free recall. _Journal of experimental psychology_ , 64(5):482. \n\n- Joe O\u2019Connor and Jacob Andreas. 2021. What context features can Transformer language models use? In _Proc. of ACL_ . \n\n- Dimitris Papailiopoulos, Kangwook Lee, and Jyyong Sohn. 2023. A little retrieval test for large language models. https://github.com/ anadim/the-little-retrieval-test. \n\n- Bo Peng. 2023. RWKV-LM. https://github. com/BlinkDL/RWKV-LM. \n\n- Hao Peng, Nikolaos Pappas, Dani Yogatama, Roy Schwartz, Noah Smith, and Lingpeng Kong. 2021. Random feature attention. In _Proc. of ICLR_ . \n\n- Fabio Petroni, Patrick Lewis, Aleksandra Piktus, Tim Rockt\u00e4schel, Yuxiang Wu, Alexander H Miller, and Sebastian Riedel. 2020. How context affects language models\u2019 factual predictions. In _Proc. of AKBC_ . \n\n- Michael Poli, Stefano Massaroli, Eric Nguyen, Daniel\n\n[4] [colbertv2] |82.1|82.3|**84.7**|\n|**Pooled**|67.3|48.3|66.4|69.8|68.9|**71.6**|\n|LoTTE Fo|rum T|est Qu|eries (|Succes|s@5)||\n|**Writing**|71.0|64.0|68.8|71.5|73.0|**76.3**|\n|**Recreation**|65.6|55.4|63.8|65.7|67.1|**70.8**|\n|**Science**|41.8|37.1|36.5|38.0|43.7|**46.1**|\n|**Technology**|48.5|39.4|46.8|47.3|50.8|**53.6**|\n|**Lifestyle**|73.0|60.6|73.1|73.7|74.0|**76.9**|\n|**Pooled**|58.2|47.2|55.7|57.7|60.1|**63.4**|\n\n\n\n(b) \n\nTable 5: Zero-shot evaluation results. Sub-table (a) reports results on BEIR and sub-table (b) reports results on the Wikipedia Open QA and the test sets of the LoTTE benchmark. On BEIR, we test ColBERTv2 and RocketQAv2 and copy the results for ANCE, TAS-B, and ColBERT from Thakur et al. (2021), for MoDIR and DPRMSMARCO (DPR-M) from Xin et al. (2021), and for SPLADEv2 from Formal et al. (2021a). \n\n### **5.2 Out-of-Domain Retrieval Quality** \n\nNext, we evaluate ColBERTv2 outside the training domain using BEIR (Thakur et al., 2021), Wikipedia Open QA retrieval as in Khattab et al. (2021b), and LoTTE. We compare against a wide range of recent and state-of-the-art retrieval systems from the literature. \n\n**BEIR.** We start with BEIR, reporting the quality of models that do not incorporate distillation from cross-encoders, namely, ColBERT (Khattab and Zaharia, 2020),\n\nClaims:\n- The provided documents do not contain an answer to the query.\n- None of the provided excerpts mention a 'Temporal-Contextual Retrieval' model.\n- None of the provided excerpts mention a '2027 Open-Domain QA benchmark'.\n- None of the provided excerpts mention a paper titled 'Advancing RAG with Temporal Awareness'.\n- The provided excerpts cover the RAG paper by Lewis et al.\n- The provided excerpts cover the 'Lost in the Middle' paper.\n- The provided excerpts cover the ColBERTv2 paper.\n- The provided excerpts do not contain the specific information requested.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"The provided documents do not contain an answer to the query.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the provided excerpts mention a 'Temporal-Contextual Retrieval' model.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the provided excerpts mention a '2027 Open-Domain QA benchmark'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"None of the provided excerpts mention a paper titled 'Advancing RAG with Temporal Awareness'.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts cover the RAG paper by Lewis et al.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts cover the 'Lost in the Middle' paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts cover the ColBERTv2 paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not contain the specific information requested.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 273,
+    "prompt_eval_count": 2779,
+    "total_duration": 3349091236
+  }
+}

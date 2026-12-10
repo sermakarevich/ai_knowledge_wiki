@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: We introduce **Ragas** ( **R** etrieval **A** ugmented **G** eneration **As** sessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions _without having to rely on ground truth human annotations_ . We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.\n\nSection: **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **3 Evaluation Strategies**\n\nChunk:\nRagas: Automated Evaluation of Retrieval Augmented Generation \u2014 **Ragas: Automated Evaluation of Retrieval Augmented Generation** > **3 Evaluation Strategies**\nas_ ( _q_ )). The aim of this step is to decompose longer sentences into shorter and more focused assertions. We use the following prompt for this step<sup>3</sup> : \n\n_Given a question and answer, create one or more statements from each sentence in the given answer. question:_ [question] _answer:_ [answer] \n\nwhere [question] and [answer] refer to the given question and answer. For each statement _si_ \n\n2https://platform.openai.com \n\n> 3To help clarify the task, we include a demonstration as part of the prompt. This demonstration is not explicitly shown in the listing of the prompts throughout this paper. \n\nin _S_ , the LLM determines if _si_ can be inferred from _c_ ( _q_ ) using a verification function _v_ ( _si, c_ ( _q_ )). This verification step is carried out using the following prompt: \n\n_Consider the given context and following statements, then determine whether they are supported by the information present in the context. Provide a brief explanation for each statement before arriving at the verdict (Yes/No). Provide a final verdict for each statement in order at the end in the given format. Do not deviate from the specified format. statement:_ [statement 1] \n\n_statement:_ [statement _n_ ] \n\nThe final faithfulness score, _F_ , is then computed as _F_ =<sup>_<u>|V|</u>_</sup> _|S|_<sup>, where</sup><sup>_|V |_is the number of statements</sup> that were supported according to the LLM and _|S|_ is the total number of statements. \n\n**Answer relevance** We say that the answer _as_ ( _q_ ) is relevant if it directly addresses the question in an appropriate way. In particular, our assessment of answer relevance does not take into account factuality, but penalises cases where the answer is incomplete or where it contains redundant information. To estimate answer relevance, for the given answer _as_ ( _q_ ), we prompt the LLM to generate _n_ potential questions _qi_ based on _as_ ( _q_ ), as follows: \n\n_Generate a question for the given answer. answer_ : [answer] \n\nWe then obtain embeddings for all questions using the text-embedding-ada-002 model, available from the OpenAI API. For each _qi_\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "The document introduces Ragas, a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines that assesses dimensions like retrieval quality and generation faithfulness without ground truth annotations. This section details the specific evaluation strategies, including the computation of a faithfulness score by decomposing answers into statements and verifying them against context, as well as the method for estimating answer relevance by generating potential questions from the answer.",
+  "usage": {
+    "eval_count": 85,
+    "prompt_eval_count": 874,
+    "total_duration": 1789539111
+  }
+}

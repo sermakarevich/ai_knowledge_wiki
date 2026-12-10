@@ -1,0 +1,56 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "For each claim, decide if it is directly supported by the contexts. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Contexts:\n[0] [2401.18059] This qualitative analysis indicates that RAPTOR outperforms prior retrieval mechanisms because the information that it retrieves is more relevant and exhaustive, allowing for better performance on downstream tasks.\n\n[1] [2112.01488] On this test set, ColBERTv2 obtains 40.8% MRR@10, considerably outperforming the baselines, including RocketQAv2 which makes use of document titles in addition to the passage text unlike the other systems.\n\nClaims:\n- RAPTOR [2401.18059] describes a qualitative analysis of its retrieval performance.\n- The RAPTOR paper indicates that RAPTOR outperforms prior mechanisms.\n- The RAPTOR paper states that the retrieved information is more relevant and exhaustive.\n- The RAPTOR paper claims that the quality of retrieved information leads to better performance on downstream tasks.\n- ColBERTv2 [2112.01488] reports a specific quantitative metric for retrieval performance.\n- The ColBERTv2 paper reports a 40.8% MRR@10 score on a test set.\n- The ColBERTv2 paper notes that its result considerably outperforms the baselines.\n- RocketQAv2 is listed as a baseline in the ColBERTv2 paper.\n- The provided excerpts do not explicitly state that both papers used the BEIR benchmark.\n- The provided excerpts do not provide a direct comparison between RAPTOR and ColBERTv2 on the same benchmark.\n- The excerpts only describe the respective evaluation methods and results reported in each paper.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "results": {
+            "items": {
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claim",
+                "supported"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 2048,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"results\": [\n    {\n      \"claim\": \"RAPTOR [2401.18059] describes a qualitative analysis of its retrieval performance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR paper indicates that RAPTOR outperforms prior mechanisms.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR paper states that the retrieved information is more relevant and exhaustive.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The RAPTOR paper claims that the quality of retrieved information leads to better performance on downstream tasks.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"ColBERTv2 [2112.01488] reports a specific quantitative metric for retrieval performance.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper reports a 40.8% MRR@10 score on a test set.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The ColBERTv2 paper notes that its result considerably outperforms the baselines.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"RocketQAv2 is listed as a baseline in the ColBERTv2 paper.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not explicitly state that both papers used the BEIR benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The provided excerpts do not provide a direct comparison between RAPTOR and ColBERTv2 on the same benchmark.\",\n      \"supported\": true\n    },\n    {\n      \"claim\": \"The excerpts only describe the respective evaluation methods and results reported in each paper.\",\n      \"supported\": true\n    }\n  ]\n}",
+  "usage": {
+    "eval_count": 420,
+    "prompt_eval_count": 390,
+    "total_duration": 3298582128
+  }
+}

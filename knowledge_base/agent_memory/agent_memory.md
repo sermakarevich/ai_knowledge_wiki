@@ -4,20 +4,20 @@ Research on **persistent memory systems for agents** — short-term context mana
 
 ## Papers
 
-- [[02-self-improvement-memory/summary]] — Self-Improvement Memory records why harness edits worked and carries them across benchmarks and models, fixing continual recursive self-improvement's carry-over gap.
-- [[10-somem/summary]] — Agent organizes its own memory as linked Markdown documents with evidence links to immutable sources; beats fixed schemas on LoCoMo, BEAM-100K and LongMemEval.
+- [[SelfImprovementMemory/summary]] — Self-Improvement Memory records why harness edits worked and carries them across benchmarks and models, fixing continual recursive self-improvement's carry-over gap.
+- [[SomemSelfOrganizingMemory/summary]] — Agent organizes its own memory as linked Markdown documents with evidence links to immutable sources; beats fixed schemas on LoCoMo, BEAM-100K and LongMemEval.
 - [[AIMeetsBrain/summary]] — Unified survey bridging cognitive neuroscience and AI agent memory; proposes episodic/semantic × inside-trail/cross-trail taxonomy, maps biological to artificial storage lifecycles, and covers memory security threats.
 - [[ArtifactsAsMemoryBeyondAgentBoundary/summary]] — Formalizes environmental artifacts as external agent memory in RL; proves the Artifact Reduction Theorem showing observable traces lower required internal capacity, validated with Q-learning and DQN in maze tasks.
 - [[CodexMemories/summary]] — OpenAI Codex opt-in local memory persists preferences and project conventions in `~/.codex/memories/`.
-- [[GaamaGraphAugmentedAssociativeMemoryForAgents]] — Hierarchical KG with concept-mediated nodes + hybrid PageRank+semantic retrieval; 78.9% LoCoMo-10.
+- [[GaamaGraphAugmentedAssociativeMemoryForAgents/summary]] — Hierarchical KG with concept-mediated nodes + hybrid PageRank+semantic retrieval; 78.9% LoCoMo-10.
 - [[IsComplexAgenticMemoryAlwaysNeeded/summary]] — Plain search over past messages beats complex memory systems on most long-conversation tests — before buying a memory layer, try retrieval over raw history.
-- [[MemCollab]] — Contrastive trajectory distillation between heterogeneous agents; Qwen-7B 57.1%→71.6%.
+- [[MemCollab/summary]] — Contrastive trajectory distillation between heterogeneous agents; Qwen-7B 57.1%→71.6%.
 - [[MemFactory/summary]] — Unified training + inference framework for memory-augmented agents with modular Extractors/Updaters/Retrievers; GRPO-based RL training yields 7–15% gains on long-context tasks, single-GPU.
 - [[MemoryMattersButRetrievalIsNotEnough/summary]] — Three memory tools raise step completion on multi-step shopping tasks, yet almost no run gets all six steps; more stored notes alone do not help.
 - [[MemRSI/summary]] — Memory keeper improves its own write policy via recursive policy-harness evolution; answers on weeks-old user details rise without new instructions.
 - [[MemSearchO1/summary]] — Replaces cumulative context with seed-anchored memory fragments + path retracing; +21.9% F1.
 - [[MementoTeachingLlmsToManageTheirOwnContext/summary]] — Trains LLMs to compress reasoning blocks into dense summaries; 2-3x KV cache reduction.
-- [[MemoryIntelligenceAgent]] — Manager-Planner-Executor architecture with bidirectional memory (parametric + non-parametric); +5.5-7.5 points on 11 benchmarks.
+- [[MemoryIntelligenceAgent/summary]] — Manager-Planner-Executor architecture with bidirectional memory (parametric + non-parametric); +5.5-7.5 points on 11 benchmarks.
 - [[MemoryInTheAgeOfAIAgentsSurvey/summary]] — Comprehensive survey proposing the Forms–Functions–Dynamics (FFD) taxonomy to unify fragmented agent memory research; classifies memory by storage form, functional role, and lifecycle process across 200+ systems.
 - [[MemoryTransferLearning/summary]] — Cross-domain memory transfer works at high abstraction (Insights) not raw traces; abstract meta-knowledge travels.
 - [[RethinkingAgentMemory/summary]] — Comprehensive survey proposing a three-dimensional taxonomy (substrate × cognitive mechanism × subject) for foundation agent memory; synthesizes 218 papers and outlines six open directions for real-world deployment.
@@ -60,7 +60,7 @@ Research on **persistent memory systems for agents** — short-term context mana
 
 ## Research
 
-- [[research/AgentBrain/index|AgentBrain]] — Which of 20 agent second-brain projects are worth using for capture, linking, recall, and agentic action, and how they compare.
+- [[AgentBrain/index|AgentBrain]] — Which of 20 agent second-brain projects are worth using for capture, linking, recall, and agentic action, and how they compare.
 
 ## Articles
 

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Write a plausible, concrete answer to the question as if you already knew it. Two to four sentences, no citations, no hedging.",
+          "role": "system"
+        },
+        {
+          "content": "You are preparing a synthetic answer for a dense search engine. Using ONLY the information implied by the question, write the two-to-four-sentence passage a real answer would look like, in plain prose. Do not cite, do not hedge, do not say 'I cannot answer'.\n\nQuestion: How does the evaluation of retrieval performance on the BEIR benchmark differ between the RAPTOR and ColBERTv2 papers?\n\nSynthetic answer:",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 200,
+      "seed": 42,
+      "temperature": 0.5
+    }
+  },
+  "response": "The ColBERTv2 paper evaluates retrieval performance on the BEIR benchmark primarily to demonstrate the effectiveness of its late-interaction architecture and token-level matching, often comparing against earlier ColBERT versions and other neural retrievers. In contrast, the RAPTOR paper uses the BEIR benchmark to highlight the benefits of its recursive tree-structured retrieval approach, specifically showing how hierarchical summarization and tree traversal improve performance on complex, multi-hop queries compared to flat retrieval methods.",
+  "usage": {
+    "eval_count": 92,
+    "prompt_eval_count": 133,
+    "total_duration": 22684084469
+  }
+}

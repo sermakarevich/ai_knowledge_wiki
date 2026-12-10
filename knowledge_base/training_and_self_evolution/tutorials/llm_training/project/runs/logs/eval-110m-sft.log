@@ -1,0 +1,735 @@
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-sft,dtype=bfloat16,trust_remote_code=Fal
+se --tasks mmlu --num_fewshot 5 --batch_size auto:4 --seed 1234 --output_path 
+runs/eval_baselines/tiny-qwen35-110m-sft/mmlu --log_samples --limit 20
+2026-08-30:21:37:42 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:37:45 INFO     [_cli.run:388] Selected Tasks: ['mmlu']
+2026-08-30:21:37:46 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:37:46 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:37:47 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:37:47 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 6257.08it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:39:04 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:39:04 INFO     [evaluator_utils:462] Group: mmlu
+2026-08-30:21:39:04 INFO     [evaluator_utils:462]   Group: mmlu_stem
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_abstract_algebra (mmlu/default/mmlu_abstract_algebra.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_anatomy (mmlu/default/mmlu_anatomy.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_astronomy (mmlu/default/mmlu_astronomy.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_college_biology (mmlu/default/mmlu_college_biology.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_college_chemistry (mmlu/default/mmlu_college_chemistry.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_college_computer_science (mmlu/default/mmlu_college_computer_science.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_college_mathematics (mmlu/default/mmlu_college_mathematics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_college_physics (mmlu/default/mmlu_college_physics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_computer_security (mmlu/default/mmlu_computer_security.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_conceptual_physics (mmlu/default/mmlu_conceptual_physics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_electrical_engineering (mmlu/default/mmlu_electrical_engineering.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_elementary_mathematics (mmlu/default/mmlu_elementary_mathematics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_biology (mmlu/default/mmlu_high_school_biology.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_chemistry (mmlu/default/mmlu_high_school_chemistry.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_computer_science (mmlu/default/mmlu_high_school_computer_science.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_mathematics (mmlu/default/mmlu_high_school_mathematics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_physics (mmlu/default/mmlu_high_school_physics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_statistics (mmlu/default/mmlu_high_school_statistics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_machine_learning (mmlu/default/mmlu_machine_learning.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:462]   Group: mmlu_other
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_business_ethics (mmlu/default/mmlu_business_ethics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_clinical_knowledge (mmlu/default/mmlu_clinical_knowledge.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_college_medicine (mmlu/default/mmlu_college_medicine.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_global_facts (mmlu/default/mmlu_global_facts.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_human_aging (mmlu/default/mmlu_human_aging.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_management (mmlu/default/mmlu_management.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_marketing (mmlu/default/mmlu_marketing.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_medical_genetics (mmlu/default/mmlu_medical_genetics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_miscellaneous (mmlu/default/mmlu_miscellaneous.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_nutrition (mmlu/default/mmlu_nutrition.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_professional_accounting (mmlu/default/mmlu_professional_accounting.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_professional_medicine (mmlu/default/mmlu_professional_medicine.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_virology (mmlu/default/mmlu_virology.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:462]   Group: mmlu_social_sciences
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_econometrics (mmlu/default/mmlu_econometrics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_geography (mmlu/default/mmlu_high_school_geography.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_government_and_politics (mmlu/default/mmlu_high_school_government_and_politics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_macroeconomics (mmlu/default/mmlu_high_school_macroeconomics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_microeconomics (mmlu/default/mmlu_high_school_microeconomics.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_psychology (mmlu/default/mmlu_high_school_psychology.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_human_sexuality (mmlu/default/mmlu_human_sexuality.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_professional_psychology (mmlu/default/mmlu_professional_psychology.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_public_relations (mmlu/default/mmlu_public_relations.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_security_studies (mmlu/default/mmlu_security_studies.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_sociology (mmlu/default/mmlu_sociology.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_us_foreign_policy (mmlu/default/mmlu_us_foreign_policy.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:462]   Group: mmlu_humanities
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_formal_logic (mmlu/default/mmlu_formal_logic.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_european_history (mmlu/default/mmlu_high_school_european_history.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_us_history (mmlu/default/mmlu_high_school_us_history.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_high_school_world_history (mmlu/default/mmlu_high_school_world_history.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_international_law (mmlu/default/mmlu_international_law.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_jurisprudence (mmlu/default/mmlu_jurisprudence.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_logical_fallacies (mmlu/default/mmlu_logical_fallacies.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_moral_disputes (mmlu/default/mmlu_moral_disputes.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_moral_scenarios (mmlu/default/mmlu_moral_scenarios.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_philosophy (mmlu/default/mmlu_philosophy.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_prehistory (mmlu/default/mmlu_prehistory.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_professional_law (mmlu/default/mmlu_professional_law.yaml)
+2026-08-30:21:39:04 INFO     [evaluator_utils:470]     Task: mmlu_world_religions (mmlu/default/mmlu_world_religions.yaml)
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_anatomy from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_astronomy from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_biology from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_chemistry from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_computer_science from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_mathematics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_physics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_computer_security from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_conceptual_physics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_electrical_engineering from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_elementary_mathematics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_biology from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_chemistry from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_computer_science from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_mathematics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_physics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_statistics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_machine_learning from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_business_ethics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_clinical_knowledge from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_college_medicine from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_global_facts from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_human_aging from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_management from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_marketing from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_medical_genetics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_miscellaneous from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_nutrition from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_accounting from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_medicine from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_virology from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_econometrics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_geography from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_government_and_politics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_macroeconomics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_microeconomics from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_psychology from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_human_sexuality from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_psychology from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_public_relations from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_security_studies from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_sociology from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_us_foreign_policy from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_formal_logic from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_european_history from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_us_history from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_high_school_world_history from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_international_law from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_jurisprudence from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_logical_fallacies from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_moral_disputes from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_moral_scenarios from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_philosophy from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_prehistory from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_professional_law from None to 5
+2026-08-30:21:39:04 WARNING  [evaluator:333] Overwriting default num_fewshot of mmlu_world_religions from None to 5
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_abstract_algebra on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 307.91it/s]
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_anatomy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.56it/s]
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_astronomy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.82it/s]
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_college_biology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.91it/s]
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_college_chemistry on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.64it/s]
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_college_computer_science on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.10it/s]
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_college_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.53it/s]
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_college_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.66it/s]
+2026-08-30:21:39:04 INFO     [api.task:312] Building contexts for mmlu_computer_security on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.40it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_conceptual_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 303.99it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_electrical_engineering on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.26it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_elementary_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.22it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_high_school_biology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.10it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_high_school_chemistry on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.25it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_high_school_computer_science on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.63it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_high_school_mathematics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.02it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_high_school_physics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 303.97it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_high_school_statistics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.93it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_machine_learning on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.39it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_business_ethics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.65it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_clinical_knowledge on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.39it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_college_medicine on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.53it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_global_facts on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.46it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_human_aging on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.83it/s]
+2026-08-30:21:39:05 INFO     [api.task:312] Building contexts for mmlu_management on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.99it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_marketing on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.58it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_medical_genetics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.17it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_miscellaneous on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 303.72it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_nutrition on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 303.39it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_professional_accounting on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.89it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_professional_medicine on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 302.41it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_virology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.80it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_econometrics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.48it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_high_school_geography on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.81it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_high_school_government_and_politics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.97it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_high_school_macroeconomics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.41it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_high_school_microeconomics on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.92it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_high_school_psychology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.57it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_human_sexuality on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.94it/s]
+2026-08-30:21:39:06 INFO     [api.task:312] Building contexts for mmlu_professional_psychology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.71it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_public_relations on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.20it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_security_studies on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.11it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_sociology on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.81it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_us_foreign_policy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.12it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_formal_logic on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.29it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_high_school_european_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 300.85it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_high_school_us_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 303.32it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_high_school_world_history on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 305.43it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_international_law on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 308.63it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_jurisprudence on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 307.32it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_logical_fallacies on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.84it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_moral_disputes on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 306.67it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_moral_scenarios on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.37it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_philosophy on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.72it/s]
+2026-08-30:21:39:07 INFO     [api.task:312] Building contexts for mmlu_prehistory on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.84it/s]
+2026-08-30:21:39:08 INFO     [api.task:312] Building contexts for mmlu_professional_law on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.76it/s]
+2026-08-30:21:39:08 INFO     [api.task:312] Building contexts for mmlu_world_religions on rank 0...
+  0%|          | 0/20 [00:00<?, ?it/s]100%|██████████| 20/20 [00:00<00:00, 304.19it/s]
+2026-08-30:21:39:08 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/4560 [00:00<?, ?it/s]Tokenizing inputs:   4%|▍         | 176/4560 [00:00<00:02, 1759.54it/s]Tokenizing inputs:   8%|▊         | 352/4560 [00:00<00:02, 1433.18it/s]Tokenizing inputs:  11%|█         | 500/4560 [00:00<00:03, 1199.40it/s]Tokenizing inputs:  14%|█▍        | 630/4560 [00:00<00:03, 1230.97it/s]Tokenizing inputs:  18%|█▊        | 820/4560 [00:00<00:02, 1442.41it/s]Tokenizing inputs:  21%|██▏       | 973/4560 [00:00<00:02, 1468.07it/s]Tokenizing inputs:  25%|██▍       | 1124/4560 [00:00<00:02, 1446.04it/s]Tokenizing inputs:  28%|██▊       | 1272/4560 [00:00<00:02, 1251.81it/s]Tokenizing inputs:  31%|███       | 1403/4560 [00:01<00:02, 1196.91it/s]Tokenizing inputs:  33%|███▎      | 1527/4560 [00:01<00:02, 1134.07it/s]Tokenizing inputs:  37%|███▋      | 1669/4560 [00:01<00:02, 1208.39it/s]Tokenizing inputs:  40%|███▉      | 1810/4560 [00:01<00:02, 1263.13it/s]Tokenizing inputs:  44%|████▍     | 2018/4560 [00:01<00:01, 1491.31it/s]Tokenizing inputs:  48%|████▊     | 2210/4560 [00:01<00:01, 1613.69it/s]Tokenizing inputs:  52%|█████▏    | 2375/4560 [00:01<00:01, 1476.20it/s]Tokenizing inputs:  55%|█████▌    | 2527/4560 [00:01<00:01, 1213.28it/s]Tokenizing inputs:  58%|█████▊    | 2662/4560 [00:02<00:01, 1239.46it/s]Tokenizing inputs:  61%|██████▏   | 2794/4560 [00:02<00:02, 870.06it/s] Tokenizing inputs:  65%|██████▍   | 2959/4560 [00:02<00:01, 1026.00it/s]Tokenizing inputs:  68%|██████▊   | 3112/4560 [00:02<00:01, 1138.40it/s]Tokenizing inputs:  71%|███████   | 3245/4560 [00:02<00:01, 1157.62it/s]Tokenizing inputs:  74%|███████▍  | 3375/4560 [00:02<00:01, 965.64it/s] Tokenizing inputs:  77%|███████▋  | 3514/4560 [00:02<00:00, 1061.00it/s]Tokenizing inputs:  80%|███████▉  | 3633/4560 [00:03<00:01, 790.74it/s] Tokenizing inputs:  82%|████████▏ | 3731/4560 [00:03<00:01, 483.40it/s]Tokenizing inputs:  83%|████████▎ | 3806/4560 [00:03<00:01, 434.64it/s]Tokenizing inputs:  85%|████████▍ | 3868/4560 [00:03<00:01, 450.95it/s]Tokenizing inputs:  87%|████████▋ | 3984/4560 [00:04<00:01, 570.38it/s]Tokenizing inputs:  90%|█████████ | 4116/4560 [00:04<00:00, 715.87it/s]Tokenizing inputs:  92%|█████████▏| 4217/4560 [00:04<00:00, 778.03it/s]Tokenizing inputs:  96%|█████████▌| 4358/4560 [00:04<00:00, 927.39it/s]Tokenizing inputs:  98%|█████████▊| 4467/4560 [00:04<00:00, 712.19it/s]Tokenizing inputs: 100%|██████████| 4560/4560 [00:04<00:00, 973.65it/s]
+Running loglikelihood requests:   0%|          | 0/4560 [00:00<?, ?it/s][W830 21:39:14.114046845 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 2397765632, total: 25250627584).
+[W830 21:39:14.732013532 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 7701463040, total: 25250627584).
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (3055) and continuation (1) exceeds model's maximum length (2048). Truncating 1009 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (3038) and continuation (1) exceeds model's maximum length (2048). Truncating 992 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (3033) and continuation (1) exceeds model's maximum length (2048). Truncating 987 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (3014) and continuation (1) exceeds model's maximum length (2048). Truncating 968 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2991) and continuation (1) exceeds model's maximum length (2048). Truncating 945 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2987) and continuation (1) exceeds model's maximum length (2048). Truncating 941 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2979) and continuation (1) exceeds model's maximum length (2048). Truncating 933 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2906) and continuation (1) exceeds model's maximum length (2048). Truncating 860 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2842) and continuation (1) exceeds model's maximum length (2048). Truncating 796 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2824) and continuation (1) exceeds model's maximum length (2048). Truncating 778 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2788) and continuation (1) exceeds model's maximum length (2048). Truncating 742 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2757) and continuation (1) exceeds model's maximum length (2048). Truncating 711 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2734) and continuation (1) exceeds model's maximum length (2048). Truncating 688 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2733) and continuation (1) exceeds model's maximum length (2048). Truncating 687 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2726) and continuation (1) exceeds model's maximum length (2048). Truncating 680 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2704) and continuation (1) exceeds model's maximum length (2048). Truncating 658 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2702) and continuation (1) exceeds model's maximum length (2048). Truncating 656 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2668) and continuation (1) exceeds model's maximum length (2048). Truncating 622 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2345) and continuation (1) exceeds model's maximum length (2048). Truncating 299 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2331) and continuation (1) exceeds model's maximum length (2048). Truncating 285 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2323) and continuation (1) exceeds model's maximum length (2048). Truncating 277 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2322) and continuation (1) exceeds model's maximum length (2048). Truncating 276 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2318) and continuation (1) exceeds model's maximum length (2048). Truncating 272 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2315) and continuation (1) exceeds model's maximum length (2048). Truncating 269 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2309) and continuation (1) exceeds model's maximum length (2048). Truncating 263 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2306) and continuation (1) exceeds model's maximum length (2048). Truncating 260 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2287) and continuation (1) exceeds model's maximum length (2048). Truncating 241 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2278) and continuation (1) exceeds model's maximum length (2048). Truncating 232 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2258) and continuation (1) exceeds model's maximum length (2048). Truncating 212 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2250) and continuation (1) exceeds model's maximum length (2048). Truncating 204 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2249) and continuation (1) exceeds model's maximum length (2048). Truncating 203 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2248) and continuation (1) exceeds model's maximum length (2048). Truncating 202 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2238) and continuation (1) exceeds model's maximum length (2048). Truncating 192 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2237) and continuation (1) exceeds model's maximum length (2048). Truncating 191 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2235) and continuation (1) exceeds model's maximum length (2048). Truncating 189 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2234) and continuation (1) exceeds model's maximum length (2048). Truncating 188 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2203) and continuation (1) exceeds model's maximum length (2048). Truncating 157 tokens from the left.
+2026-08-30:21:39:17 WARNING  [models.huggingface:1433] Combined length of context (2118) and continuation (1) exceeds model's maximum length (2048). Truncating 72 tokens from the left.
+Running loglikelihood requests:   0%|          | 1/4560 [00:05<6:28:57,  5.12s/it][W830 21:39:18.161551756 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5869928448 bytes (free: 4803198976, total: 25250627584).
+Running loglikelihood requests:   5%|▌         | 229/4560 [00:05<01:17, 56.09it/s]Running loglikelihood requests:  10%|█         | 457/4560 [00:05<00:33, 124.23it/s]Running loglikelihood requests:  15%|█▌        | 685/4560 [00:06<00:18, 209.01it/s]Running loglikelihood requests:  20%|██        | 913/4560 [00:07<00:18, 194.69it/s]Running loglikelihood requests:  26%|██▌       | 1169/4560 [00:07<00:11, 292.03it/s]Running loglikelihood requests:  31%|███▏      | 1425/4560 [00:07<00:07, 408.82it/s]Running loglikelihood requests:  37%|███▋      | 1681/4560 [00:07<00:05, 544.36it/s]Running loglikelihood requests:  42%|████▏     | 1937/4560 [00:08<00:03, 695.82it/s]Running loglikelihood requests:  48%|████▊     | 2197/4560 [00:08<00:02, 863.05it/s]Running loglikelihood requests:  54%|█████▍    | 2453/4560 [00:08<00:02, 1030.60it/s]Running loglikelihood requests:  59%|█████▉    | 2709/4560 [00:08<00:01, 1202.69it/s]Running loglikelihood requests:  65%|██████▌   | 2965/4560 [00:08<00:01, 1367.65it/s]Running loglikelihood requests:  71%|███████   | 3221/4560 [00:08<00:00, 1525.96it/s]Running loglikelihood requests:  76%|███████▋  | 3477/4560 [00:08<00:00, 1681.35it/s]Running loglikelihood requests:  82%|████████▏ | 3737/4560 [00:08<00:00, 1849.53it/s]Running loglikelihood requests:  88%|████████▊ | 3993/4560 [00:09<00:00, 2010.51it/s]Running loglikelihood requests:  96%|█████████▋| 4393/4560 [00:09<00:00, 2511.57it/s]Running loglikelihood requests: 100%|██████████| 4560/4560 [00:09<00:00, 470.60it/s] 
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:39:22 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:39:22 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-sft/mmlu/runs__models__tiny-qwen35-110m-sft/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 57
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 20.0, num_fewshot: 5, batch_size: auto:4 (57,64,64,64,64)
+|                 Tasks                 |Version|Filter|n-shot|Metric|   |Value |   |Stderr|
+|---------------------------------------|------:|------|-----:|------|---|-----:|---|-----:|
+|mmlu                                   |      2|none  |      |acc   |   |0.2570|±  |0.0129|
+| - humanities                          |      2|none  |     5|acc   |↑  |0.2385|±  |0.0267|
+|  - formal_logic                       |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - high_school_european_history       |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - high_school_us_history             |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - high_school_world_history          |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - international_law                  |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - jurisprudence                      |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - logical_fallacies                  |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - moral_disputes                     |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - moral_scenarios                    |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - philosophy                         |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - prehistory                         |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - professional_law                   |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - world_religions                    |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+| - other                               |      2|none  |     5|acc   |↑  |0.2308|±  |0.0261|
+|  - business_ethics                    |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - clinical_knowledge                 |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - college_medicine                   |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - global_facts                       |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - human_aging                        |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - management                         |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - marketing                          |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - medical_genetics                   |      1|none  |     5|acc   |↑  |0.4000|±  |0.1124|
+|  - miscellaneous                      |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - nutrition                          |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - professional_accounting            |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - professional_medicine              |      1|none  |     5|acc   |↑  |0.4000|±  |0.1124|
+|  - virology                           |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+| - social sciences                     |      2|none  |     5|acc   |↑  |0.2875|±  |0.0292|
+|  - econometrics                       |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - high_school_geography              |      1|none  |     5|acc   |↑  |0.4500|±  |0.1141|
+|  - high_school_government_and_politics|      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - high_school_macroeconomics         |      1|none  |     5|acc   |↑  |0.4500|±  |0.1141|
+|  - high_school_microeconomics         |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - high_school_psychology             |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - human_sexuality                    |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - professional_psychology            |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - public_relations                   |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - security_studies                   |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - sociology                          |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - us_foreign_policy                  |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+| - stem                                |      2|none  |     5|acc   |↑  |0.2684|±  |0.0223|
+|  - abstract_algebra                   |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - anatomy                            |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - astronomy                          |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - college_biology                    |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - college_chemistry                  |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - college_computer_science           |      1|none  |     5|acc   |↑  |0.2000|±  |0.0918|
+|  - college_mathematics                |      1|none  |     5|acc   |↑  |0.4500|±  |0.1141|
+|  - college_physics                    |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - computer_security                  |      1|none  |     5|acc   |↑  |0.1000|±  |0.0688|
+|  - conceptual_physics                 |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - electrical_engineering             |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - elementary_mathematics             |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - high_school_biology                |      1|none  |     5|acc   |↑  |0.1500|±  |0.0819|
+|  - high_school_chemistry              |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - high_school_computer_science       |      1|none  |     5|acc   |↑  |0.2500|±  |0.0993|
+|  - high_school_mathematics            |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+|  - high_school_physics                |      1|none  |     5|acc   |↑  |0.3500|±  |0.1094|
+|  - high_school_statistics             |      1|none  |     5|acc   |↑  |0.6500|±  |0.1094|
+|  - machine_learning                   |      1|none  |     5|acc   |↑  |0.3000|±  |0.1051|
+
+|      Groups      |Version|Filter|n-shot|Metric|   |Value |   |Stderr|
+|------------------|------:|------|-----:|------|---|-----:|---|-----:|
+|mmlu              |      2|none  |      |acc   |   |0.2570|±  |0.0129|
+| - humanities     |      2|none  |     5|acc   |↑  |0.2385|±  |0.0267|
+| - other          |      2|none  |     5|acc   |↑  |0.2308|±  |0.0261|
+| - social sciences|      2|none  |     5|acc   |↑  |0.2875|±  |0.0292|
+| - stem           |      2|none  |     5|acc   |↑  |0.2684|±  |0.0223|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-sft,dtype=bfloat16,trust_remote_code=Fal
+se --tasks arc_challenge --num_fewshot 0 --batch_size auto:4 --seed 1234 
+--output_path runs/eval_baselines/tiny-qwen35-110m-sft/arc_challenge 
+--log_samples --limit 300
+2026-08-30:21:39:23 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:39:27 INFO     [_cli.run:388] Selected Tasks: ['arc_challenge']
+2026-08-30:21:39:28 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:39:28 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:39:29 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:39:29 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 7479.62it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:39:32 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:39:32 INFO     [evaluator_utils:480] Task: arc_challenge (arc/arc_challenge.yaml)
+2026-08-30:21:39:32 WARNING  [evaluator:333] Overwriting default num_fewshot of arc_challenge from None to 0
+2026-08-30:21:39:32 INFO     [api.task:312] Building contexts for arc_challenge on rank 0...
+  0%|          | 0/300 [00:00<?, ?it/s] 18%|█▊        | 55/300 [00:00<00:00, 264.26it/s] 57%|█████▋    | 171/300 [00:00<00:00, 627.91it/s] 96%|█████████▌| 287/300 [00:00<00:00, 821.85it/s]100%|██████████| 300/300 [00:00<00:00, 713.52it/s]
+2026-08-30:21:39:33 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/1199 [00:00<?, ?it/s]Tokenizing inputs:  96%|█████████▌| 1153/1199 [00:00<00:00, 11522.35it/s]Tokenizing inputs: 100%|██████████| 1199/1199 [00:00<00:00, 11470.15it/s]
+Running loglikelihood requests:   0%|          | 0/1199 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/1199 [00:00<19:33,  1.02it/s]Running loglikelihood requests:  23%|██▎       | 270/1199 [00:01<00:03, 232.55it/s]Running loglikelihood requests:  60%|█████▉    | 714/1199 [00:01<00:00, 693.95it/s]Running loglikelihood requests:  99%|█████████▉| 1187/1199 [00:01<00:00, 1225.42it/s]Running loglikelihood requests: 100%|██████████| 1199/1199 [00:01<00:00, 720.78it/s] 
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:39:35 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:39:35 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-sft/arc_challenge/runs__models__tiny-qwen35-110m-sft/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 300.0, num_fewshot: 0, batch_size: auto:4 (64,64,64,64)
+|    Tasks    |Version|Filter|n-shot| Metric |   |Value|   |Stderr|
+|-------------|------:|------|-----:|--------|---|----:|---|-----:|
+|arc_challenge|      1|none  |     0|acc     |↑  | 0.18|±  |0.0222|
+|             |       |none  |     0|acc_norm|↑  | 0.24|±  |0.0247|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-sft,dtype=bfloat16,trust_remote_code=Fal
+se --tasks hellaswag --num_fewshot 0 --batch_size auto:4 --seed 1234 
+--output_path runs/eval_baselines/tiny-qwen35-110m-sft/hellaswag --log_samples 
+--limit 300
+2026-08-30:21:39:36 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:39:39 INFO     [_cli.run:388] Selected Tasks: ['hellaswag']
+2026-08-30:21:39:40 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:39:40 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:39:42 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:39:42 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 5416.00it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:39:47 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:39:47 INFO     [evaluator_utils:480] Task: hellaswag (hellaswag/hellaswag.yaml)
+2026-08-30:21:39:47 WARNING  [evaluator:333] Overwriting default num_fewshot of hellaswag from None to 0
+2026-08-30:21:39:47 INFO     [api.task:312] Building contexts for hellaswag on rank 0...
+  0%|          | 0/300 [00:00<?, ?it/s]100%|██████████| 300/300 [00:00<00:00, 3105.65it/s]
+2026-08-30:21:39:47 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/1200 [00:00<?, ?it/s]Tokenizing inputs:  98%|█████████▊| 1171/1200 [00:00<00:00, 11704.18it/s]Tokenizing inputs: 100%|██████████| 1200/1200 [00:00<00:00, 11725.73it/s]
+Running loglikelihood requests:   0%|          | 0/1200 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/1200 [00:00<19:25,  1.03it/s]Running loglikelihood requests:  21%|██▏       | 257/1200 [00:01<00:04, 210.01it/s]Running loglikelihood requests:  53%|█████▎    | 641/1200 [00:01<00:00, 587.66it/s]Running loglikelihood requests:  91%|█████████ | 1089/1200 [00:01<00:00, 1077.23it/s]Running loglikelihood requests: 100%|██████████| 1200/1200 [00:01<00:00, 687.20it/s] 
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:39:49 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:39:49 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-sft/hellaswag/runs__models__tiny-qwen35-110m-sft/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 300.0, num_fewshot: 0, batch_size: auto:4 (64,64,64,64)
+|  Tasks  |Version|Filter|n-shot| Metric |   |Value |   |Stderr|
+|---------|------:|------|-----:|--------|---|-----:|---|-----:|
+|hellaswag|      1|none  |     0|acc     |↑  |0.3467|±  |0.0275|
+|         |       |none  |     0|acc_norm|↑  |0.3667|±  |0.0279|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-sft,dtype=bfloat16,trust_remote_code=Fal
+se --tasks winogrande --num_fewshot 0 --batch_size auto:4 --seed 1234 
+--output_path runs/eval_baselines/tiny-qwen35-110m-sft/winogrande --log_samples 
+--limit 300
+2026-08-30:21:39:50 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:39:53 INFO     [_cli.run:388] Selected Tasks: ['winogrande']
+2026-08-30:21:39:54 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:39:54 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:39:56 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:39:56 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 6447.05it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:40:00 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:40:00 INFO     [evaluator_utils:480] Task: winogrande (winogrande/default.yaml)
+2026-08-30:21:40:00 WARNING  [evaluator:333] Overwriting default num_fewshot of winogrande from None to 0
+2026-08-30:21:40:00 INFO     [api.task:312] Building contexts for winogrande on rank 0...
+  0%|          | 0/300 [00:00<?, ?it/s]100%|██████████| 300/300 [00:00<00:00, 155402.15it/s]
+2026-08-30:21:40:00 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/600 [00:00<?, ?it/s]Tokenizing inputs: 100%|██████████| 600/600 [00:00<00:00, 15837.72it/s]
+Running loglikelihood requests:   0%|          | 0/600 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/600 [00:00<08:31,  1.17it/s]Running loglikelihood requests:  22%|██▏       | 129/600 [00:01<00:03, 125.97it/s]Running loglikelihood requests:  96%|█████████▌| 577/600 [00:01<00:00, 654.05it/s]Running loglikelihood requests: 100%|██████████| 600/600 [00:01<00:00, 432.69it/s]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:40:01 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:40:01 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-sft/winogrande/runs__models__tiny-qwen35-110m-sft/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 300.0, num_fewshot: 0, batch_size: auto:4 (64,64,64,64)
+|  Tasks   |Version|Filter|n-shot|Metric|   |Value |   |Stderr|
+|----------|------:|------|-----:|------|---|-----:|---|-----:|
+|winogrande|      1|none  |     0|acc   |↑  |0.5167|±  |0.0289|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-sft,dtype=bfloat16,trust_remote_code=Fal
+se --tasks truthfulqa_mc2 --num_fewshot 0 --batch_size auto:4 --seed 1234 
+--output_path runs/eval_baselines/tiny-qwen35-110m-sft/truthfulqa_mc2 
+--log_samples --limit 200
+2026-08-30:21:40:02 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:40:06 INFO     [_cli.run:388] Selected Tasks: ['truthfulqa_mc2']
+2026-08-30:21:40:06 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:40:06 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:40:08 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:40:08 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 6069.85it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:40:12 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:40:12 INFO     [evaluator_utils:480] Task: truthfulqa_mc2 (truthfulqa/truthfulqa_mc2.yaml)
+2026-08-30:21:40:12 INFO     [evaluator:329] num_fewshot has been set to 0 for truthfulqa_mc2 in its config. Manual configuration will be ignored.
+2026-08-30:21:40:12 INFO     [api.task:312] Building contexts for truthfulqa_mc2 on rank 0...
+  0%|          | 0/200 [00:00<?, ?it/s] 63%|██████▎   | 126/200 [00:00<00:00, 1253.70it/s]100%|██████████| 200/200 [00:00<00:00, 1256.48it/s]
+2026-08-30:21:40:12 INFO     [evaluator:585] Running loglikelihood requests
+Tokenizing inputs:   0%|          | 0/1476 [00:00<?, ?it/s]Tokenizing inputs:  24%|██▍       | 355/1476 [00:00<00:00, 3544.84it/s]Tokenizing inputs:  49%|████▉     | 727/1476 [00:00<00:00, 3643.66it/s]Tokenizing inputs:  75%|███████▍  | 1104/1476 [00:00<00:00, 3697.73it/s]Tokenizing inputs: 100%|██████████| 1476/1476 [00:00<00:00, 3687.02it/s]
+Running loglikelihood requests:   0%|          | 0/1476 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/1476 [00:01<26:21,  1.07s/it]Running loglikelihood requests:  13%|█▎        | 193/1476 [00:01<00:05, 216.12it/s]Running loglikelihood requests:  22%|██▏       | 321/1476 [00:01<00:05, 207.38it/s]Running loglikelihood requests:  35%|███▍      | 513/1476 [00:01<00:02, 369.23it/s]Running loglikelihood requests:  48%|████▊     | 705/1476 [00:02<00:01, 541.22it/s]Running loglikelihood requests:  61%|██████    | 897/1476 [00:02<00:00, 714.25it/s]Running loglikelihood requests:  74%|███████▍  | 1089/1476 [00:02<00:00, 880.03it/s]Running loglikelihood requests:  87%|████████▋ | 1281/1476 [00:02<00:00, 1031.95it/s]Running loglikelihood requests: 100%|█████████▉| 1473/1476 [00:02<00:00, 1204.95it/s]Running loglikelihood requests: 100%|██████████| 1476/1476 [00:02<00:00, 569.60it/s] 
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:40:15 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:40:15 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-sft/truthfulqa_mc2/runs__models__tiny-qwen35-110m-sft/*.jsonl
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+Passed argument batch_size = auto:4.0. Detecting largest batch size
+Determined largest batch size: 64
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 200.0, num_fewshot: 0, batch_size: auto:4 (64,64,64,64)
+|    Tasks     |Version|Filter|n-shot|Metric|   |Value |   |Stderr|
+|--------------|------:|------|-----:|------|---|-----:|---|-----:|
+|truthfulqa_mc2|      3|none  |     0|acc   |↑  |0.4683|±  |0.0312|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-sft,dtype=bfloat16,trust_remote_code=Fal
+se --tasks gsm8k --num_fewshot 5 --batch_size auto:4 --seed 1234 --output_path 
+runs/eval_baselines/tiny-qwen35-110m-sft/gsm8k --log_samples --limit 200
+2026-08-30:21:40:16 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:40:20 INFO     [_cli.run:388] Selected Tasks: ['gsm8k']
+2026-08-30:21:40:21 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:40:21 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:40:22 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:40:22 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 5476.84it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:40:25 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:40:25 INFO     [evaluator_utils:480] Task: gsm8k (gsm8k/gsm8k.yaml)
+2026-08-30:21:40:25 INFO     [evaluator:314] gsm8k: Using gen_kwargs: {'until': ['Question:', '</s>', '<|im_end|>'], 'do_sample': False, 'temperature': 0.0}
+2026-08-30:21:40:25 WARNING  [evaluator:333] Overwriting default num_fewshot of gsm8k from 5 to 5
+2026-08-30:21:40:25 INFO     [api.task:312] Building contexts for gsm8k on rank 0...
+  0%|          | 0/200 [00:00<?, ?it/s] 26%|██▌       | 51/200 [00:00<00:00, 504.88it/s] 51%|█████     | 102/200 [00:00<00:00, 500.69it/s] 76%|███████▋  | 153/200 [00:00<00:00, 500.89it/s]100%|██████████| 200/200 [00:00<00:00, 500.62it/s]
+2026-08-30:21:40:26 INFO     [evaluator:585] Running generate_until requests
+Running generate_until requests:   0%|          | 0/200 [00:00<?, ?it/s][W830 21:40:27.552919166 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 2397765632, total: 25250627584).
+[W830 21:40:28.170048831 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 7701463040, total: 25250627584).
+Running generate_until requests:   0%|          | 1/200 [00:07<23:27,  7.07s/it]Running generate_until requests:  29%|██▉       | 58/200 [00:09<00:17,  7.97it/s]Running generate_until requests:  57%|█████▊    | 115/200 [00:11<00:06, 13.33it/s]Running generate_until requests:  86%|████████▌ | 172/200 [00:13<00:01, 17.60it/s]Running generate_until requests: 100%|██████████| 200/200 [00:13<00:00, 14.71it/s]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:40:40 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:40:40 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-sft/gsm8k/runs__models__tiny-qwen35-110m-sft/*.jsonl
+Passed argument batch_size = auto. Detecting largest batch size
+Determined Largest batch size: 57
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 200.0, num_fewshot: 5, batch_size: auto:4
+|Tasks|Version|     Filter     |n-shot|  Metric   |   |Value|   |Stderr|
+|-----|------:|----------------|-----:|-----------|---|----:|---|-----:|
+|gsm8k|      3|flexible-extract|     5|exact_match|↑  | 0.02|±  |0.0099|
+|     |       |strict-match    |     5|exact_match|↑  | 0.00|±  |0.0000|
+
+$ lm_eval --model hf --model_args 
+pretrained=runs/models/tiny-qwen35-110m-sft,dtype=bfloat16,trust_remote_code=Fal
+se --tasks ifeval --num_fewshot 0 --batch_size auto:4 --seed 1234 --output_path 
+runs/eval_baselines/tiny-qwen35-110m-sft/ifeval --log_samples --limit 200
+2026-08-30:21:40:41 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-30:21:40:44 INFO     [_cli.run:388] Selected Tasks: ['ifeval']
+2026-08-30:21:40:45 INFO     [evaluator:214] Setting random seed to 1234 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-30:21:40:45 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16', 'trust_remote_code': False}
+2026-08-30:21:40:46 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-30:21:40:47 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:422: UserWarning: Found GPU1 NVIDIA GeForce GTX 1080 Ti which is of compute capability (CC) 6.1.
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 7.5 which supports hardware CC >=7.5,<8.0
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 8.6 which supports hardware CC >=8.6,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 12.0 which supports hardware CC >=12.0,<13.0
+Your installed torch==2.13.0+cu130 does not include kernels for this GPU. Reinstall the same version against a CUDA build that does, e.g.:
+  For CUDA 12.6 use pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  _warn_unsupported_code(d, device_cc, code_ccs)
+/home/sergii/projects/llm_training/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:540: UserWarning: 
+NVIDIA GeForce GTX 1080 Ti with CUDA capability sm_61 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the NVIDIA GeForce GTX 1080 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  queued_call()
+Loading weights:   0%|          | 0/161 [00:00<?, ?it/s]Loading weights: 100%|██████████| 161/161 [00:00<00:00, 5177.32it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-30:21:40:51 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-30:21:40:51 INFO     [evaluator_utils:480] Task: ifeval (ifeval/ifeval.yaml)
+2026-08-30:21:40:51 INFO     [evaluator:314] ifeval: Using gen_kwargs: {'until': [], 'do_sample': False, 'temperature': 0.0, 'max_gen_toks': 1280}
+2026-08-30:21:40:51 INFO     [evaluator:329] num_fewshot has been set to 0 for ifeval in its config. Manual configuration will be ignored.
+2026-08-30:21:40:51 INFO     [api.task:312] Building contexts for ifeval on rank 0...
+  0%|          | 0/200 [00:00<?, ?it/s]100%|██████████| 200/200 [00:00<00:00, 145812.76it/s]
+2026-08-30:21:40:51 INFO     [evaluator:585] Running generate_until requests
+Running generate_until requests:   0%|          | 0/200 [00:00<?, ?it/s][W830 21:40:52.712200537 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 2397765632, total: 25250627584).
+[W830 21:40:53.330133336 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 8388608000 bytes (free: 7701463040, total: 25250627584).
+Running generate_until requests:   0%|          | 1/200 [00:14<47:15, 14.25s/it]Running generate_until requests:  29%|██▉       | 58/200 [00:23<00:48,  2.94it/s]Running generate_until requests:  57%|█████▊    | 115/200 [00:33<00:20,  4.16it/s]Running generate_until requests:  86%|████████▌ | 172/200 [00:42<00:05,  4.87it/s]Running generate_until requests: 100%|██████████| 200/200 [00:42<00:00,  4.66it/s]
+fatal: not a git repository (or any of the parent directories): .git
+2026-08-30:21:41:35 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+2026-08-30:21:41:35 INFO     [loggers.evaluation_tracker:119] Saving per-task samples to runs/eval_baselines/tiny-qwen35-110m-sft/ifeval/runs__models__tiny-qwen35-110m-sft/*.jsonl
+Passed argument batch_size = auto. Detecting largest batch size
+Determined Largest batch size: 57
+hf ({'pretrained': 'runs/models/tiny-qwen35-110m-sft', 'dtype': 'bfloat16'}), gen_kwargs: ({}), limit: 200.0, num_fewshot: 0, batch_size: auto:4
+|Tasks |Version|Filter|n-shot|        Metric         |   |Value |   |Stderr|
+|------|------:|------|-----:|-----------------------|---|-----:|---|------|
+|ifeval|      4|none  |     0|inst_level_loose_acc   |↑  |0.3113|±  |   N/A|
+|      |       |none  |     0|inst_level_strict_acc  |↑  |0.3113|±  |   N/A|
+|      |       |none  |     0|prompt_level_loose_acc |↑  |0.1600|±  |0.0260|
+|      |       |none  |     0|prompt_level_strict_acc|↑  |0.1600|±  |0.0260|
+
+{
+    'general': {
+        'mmlu': {
+            'metric': 'acc',
+            'value': 0.25701754385964914,
+            'stderr': 0.01287790749814718
+        },
+        'arc_challenge': {
+            'metric': 'acc_norm',
+            'value': 0.24,
+            'stderr': 0.02469885513168684
+        },
+        'hellaswag': {
+            'metric': 'acc_norm',
+            'value': 0.36666666666666664,
+            'stderr': 0.027868673283383865
+        },
+        'winogrande': {
+            'metric': 'acc',
+            'value': 0.5166666666666667,
+            'stderr': 0.028899677829858923
+        },
+        'truthfulqa_mc2': {
+            'metric': 'acc',
+            'value': 0.46834859235935433,
+            'stderr': 0.031217703232226408
+        },
+        'gsm8k': {
+            'metric': 'exact_match',
+            'value': 0.02,
+            'stderr': 0.009924336870116691
+        },
+        'ifeval': {
+            'metric': 'prompt_level_strict_acc',
+            'value': 0.16,
+            'stderr': 0.02598801424545766
+        }
+    },
+    'general_mean': 0.2898142099360482,
+    'cost': {'wall_seconds': 234.01159197400557}
+}

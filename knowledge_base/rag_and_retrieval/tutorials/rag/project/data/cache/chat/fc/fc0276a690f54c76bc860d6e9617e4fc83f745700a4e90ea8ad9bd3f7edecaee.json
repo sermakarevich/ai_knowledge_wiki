@@ -1,0 +1,44 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Split the answer into a list of short, atomic factual claims. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Answer:\nThe papers differ in their external knowledge sources as follows:\n\n*   **Standard RAG and Surveyed Methods:** Primarily rely on **static, unstructured text corpora**. The context highlights **Wikipedia** (specifically Wikipedia Dumps) as the primary source for open-domain question answering tasks (e.g., HotpotQA, DPR). Other sources mentioned include domain-specific text (medical, legal), cross-lingual text, and semi-structured data like PDFs.\n*   **GraphRAG:** Utilizes **private text corpora** but structures them differently. Instead of retrieving raw text chunks, it builds an **entity knowledge graph** and pregenerates **community summaries** from the source documents to handle global, query-focused summarization tasks.\n*   **CRAG:** Integrates **large-scale web searches** as a dynamic external knowledge source. While it starts with retrieval from static/limited corpora, it explicitly uses web search to correct or supplement results when the initial retrieval is judged to be incorrect or ambiguous, leveraging the expansive and dynamic nature of the web.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "claims"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 3072,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"claims\": [\n    \"Standard RAG and surveyed methods primarily rely on static, unstructured text corpora.\",\n    \"Wikipedia Dumps are highlighted as a primary source for open-domain question answering tasks.\",\n    \"HotpotQA is an example of an open-domain question answering task using Wikipedia Dumps.\",\n    \"DPR is an example of an open-domain question answering task using Wikipedia Dumps.\",\n    \"Domain-specific text such as medical and legal text is mentioned as a source for Standard RAG and surveyed methods.\",\n    \"Cross-lingual text is mentioned as a source for Standard RAG and surveyed methods.\",\n    \"Semi-structured data like PDFs is mentioned as a source for Standard RAG and surveyed methods.\",\n    \"GraphRAG utilizes private text corpora.\",\n    \"GraphRAG structures private text corpora differently than Standard RAG.\",\n    \"GraphRAG does not retrieve raw text chunks.\",\n    \"GraphRAG builds an entity knowledge graph.\",\n    \"GraphRAG pregenerates community summaries from source documents.\",\n    \"GraphRAG uses community summaries to handle global, query-focused summarization tasks.\",\n    \"CRAG integrates large-scale web searches as a dynamic external knowledge source.\",\n    \"CRAG starts with retrieval from static or limited corpora.\",\n    \"CRAG explicitly uses web search to correct or supplement results.\",\n    \"CRAG uses web search when initial retrieval is judged to be incorrect or ambiguous.\",\n    \"CRAG leverages the expansive and dynamic nature of the web.\"\n  ]\n}",
+  "usage": {
+    "eval_count": 334,
+    "prompt_eval_count": 259,
+    "total_duration": 3292193809
+  }
+}

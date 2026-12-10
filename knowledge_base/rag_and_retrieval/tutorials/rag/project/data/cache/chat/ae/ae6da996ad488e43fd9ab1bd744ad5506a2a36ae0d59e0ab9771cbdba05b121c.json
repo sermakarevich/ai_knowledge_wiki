@@ -1,0 +1,31 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "Reply with only the 2-3 sentence context, no preamble, no quotation marks.",
+          "role": "system"
+        },
+        {
+          "content": "Document abstract: Neural information retrieval (IR) has greatly advanced search and other knowledgeintensive language tasks. While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6\u201310 _\u00d7_ .\n\nSection: **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **A Analysis of ColBERT\u2019s Semantic Space**\n\nChunk:\nColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction \u2014 **ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction** > **A Analysis of ColBERT\u2019s Semantic Space**\n\nColBERT (Khattab and Zaharia, 2020) decomposes representations and similarity computation at the token level. Because of this compositional architecture, we hypothesize that ColBERT exhibits a \u201clightweight\u201d semantic space: without any special re-training, vectors corresponding to each sense of a word would cluster very closely, with only minor variation due to context. \n\nIf this hypothesis is true, we would expect the embeddings corresponding to each token in the vocabulary to localize in only a small number of regions in the embedding space, corresponding to the contextual \u201csenses\u201d of the token. To validate this hypothesis, we analyze the ColBERT embeddings corresponding to the tokens in the MS MARCO Passage Ranking (Nguyen et al., 2016) collection: we perform _k_ -means clustering on the nearly 600M embeddings\u2014corresponding to 27,000 unique tokens\u2014into _k_ = 2<sup>18</sup> clusters. As a baseline, we repeat this clustering with random embeddings but keep the true distribution of tokens. Figure 2 presents empirical cumulative distribution function (eCDF) plots representing the number of distinct non-stopword tokens appearing in each cluster (2a) and the number of distinct clusters in which each token appears (2b).<sup>6</sup> Most tokens appear in a very small fraction of the number of centroids: in particular, we see that roughly 90% of clusters have _\u2264_ 16 distinct tokens with \n\n> 6We rank tokens by number of clusters they appear in and designate the top-1% (under 300) as stopwords. \n\nthe ColBERT embeddings, whereas less than 50% of clusters have _\u2264_ 16 distinct tokens with the random embeddings. This suggests that the centroids effectively map the ColBERT semantic space. \n\nTable 6 presents examples to highlight the semantic space captured by the centroids. The most frequently appearing tokens in cluster #917 relate to photography; these include, for example, \u2018photos\u2019 and \u2018photographs\u2019. If we then examine the additional clusters in which these tokens appear, we find that there is substantial semantic overlap between these new clusters (e.g., Photos-Photo, Photo-Image-Picture) and cluster #917. We observe a similar effect with tokens appearing in cluster #216932, comprising tornado-related terms. \n\nThis analysis indicates that cluster centroids can summarize the ColBERT representations with high precision. In \u00a73.3, we propose a residual compression mechanism that uses these\n\nWrite a short 2-3 sentence context that situates this chunk within the overall document, so that the context plus the chunk together are unambiguous out of place. Answer only with the context, nothing else.",
+          "role": "user"
+        }
+      ],
+      "schema": null,
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 150,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "This appendix section analyzes the semantic structure of ColBERT's token-level embeddings to justify the residual compression mechanism introduced in the main paper. By demonstrating that ColBERT's vectors form a \"lightweight\" semantic space where tokens cluster tightly around a small number of centroids, the authors provide empirical evidence that aggressive compression can be applied without significant loss of information.",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 860,
+    "total_duration": 1603298270
+  }
+}

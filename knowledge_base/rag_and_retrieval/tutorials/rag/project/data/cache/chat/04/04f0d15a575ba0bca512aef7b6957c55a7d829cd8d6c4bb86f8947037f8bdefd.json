@@ -1,0 +1,50 @@
+{
+  "request": {
+    "input": {
+      "messages": [
+        {
+          "content": "You are a strict grader for a RAG benchmark. Reply with JSON only.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Which papers in the corpus propose specific methods to improve the retrieval step itself, rather than focusing on the generation or evaluation of the final answer?\nReference answer: The papers proposing improvements to the retrieval step are: Dense Passage Retrieval for Open-Domain Question Answering (2004.04906), which introduces dense vector embeddings for retrieval; ColBERTv2 (2112.01488), which uses lightweight late interaction for efficient retrieval; HyDE (2212.10496), which uses hypothetical document embeddings for zero-shot retrieval; RAPTOR (2401.18059), which recursively clusters and summarizes text for tree-organized retrieval; and From Local to Global (2404.16130), which uses a graph-based approach for query-focused summarization and retrieval.\nModel's answer: Based on the provided excerpts, the following papers propose specific methods to improve the retrieval step (including adaptive timing, iterative processes, and query initiation):\n\n*   **Flare [24]**: Automates the timing of retrieval by monitoring the confidence of the generation process (specifically the probability of generated terms) and activating the retrieval system when this probability falls below a certain threshold [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **Self-RAG [25]**: Introduces \u201creflection tokens\u201d (specifically \u201cretrieve\u201d and \u201ccritic\u201d tokens) that allow the model to autonomously decide when to activate retrieval and conducts a fragment-level beam search across multiple paragraphs to derive the most coherent sequence [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **Graph-Toolformer [109]**: Divides the retrieval process into distinct steps where LLMs proactively use retrievers, apply Self-Ask techniques, and employ few-shot prompts to initiate search queries [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **WebGPT [110]**: Integrates a reinforcement learning framework to train the GPT-3 model in autonomously using a search engine, utilizing special tokens to facilitate actions such as search engine queries and browsing results [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > REFERENCES].\n*   **ITERRETGEN [14]**: Employs a synergistic approach leveraging \u201cretrieval-enhanced generation\u201d alongside \u201cgeneration-enhanced retrieval,\u201d using the content required to address the input task as a contextual basis for retrieving pertinent knowledge in subsequent iterations [rag_survey \u00a7Retrieval-Augmented Generation for Large Language Models: A Survey > _\n\nScore the model's answer against the reference on this scale: 1 = correct and complete, 0.5 = partially correct or missing some of the reference, 0 = wrong or does not answer the question. Give a one-sentence reason.",
+          "role": "user"
+        }
+      ],
+      "schema": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              0,
+              0.5,
+              1
+            ],
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "think": false
+    },
+    "model": "qwen3.8:27b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "response": "{\n  \"score\": 0,\n  \"reason\": \"The model lists papers (Flare, Self-RAG, etc.) that are not present in the reference answer, which specifically identifies Dense Passage Retrieval, ColBERTv2, HyDE, RAPTOR, and From Local to Global as the correct papers.\"\n}",
+  "usage": {
+    "eval_count": 70,
+    "prompt_eval_count": 656,
+    "total_duration": 1393287634
+  }
+}
