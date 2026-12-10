@@ -18,17 +18,17 @@ excluded. Ordered strongest to weakest.
 
 ## Plain Markdown files are the human-readable store; the graph or index is a derived companion layer
 
-Backed by: [[research_topics/agent_memory/ClaudeObsidian/summary|ClaudeObsidian]]
-[[research_topics/agent_memory/Swarmvault/summary|Swarmvault]]
-[[research_topics/agent_memory/SageWiki/summary|SageWiki]]
-[[research_topics/agent_memory/VaultCurate/summary|VaultCurate]]
-[[research_topics/agent_memory/AgentSecondBrain/summary|AgentSecondBrain]]
-[[research_topics/agent_memory/Chubbyskills/summary|Chubbyskills]]
-[[research_topics/agent_memory/OpenViking/summary|OpenViking]]
-[[research_topics/agent_memory/MemU/summary|MemU]]
-[[research_topics/agent_memory/OpenSecondBrain/summary|OpenSecondBrain]]
-[[research_topics/agent_memory/CogSecondBrain/summary|CogSecondBrain]]
-[[research_topics/agent_memory/DocMason/summary|DocMason]]
+Backed by: [[research_topics/agent_memory/second_brain_pkm_systems/ClaudeObsidian/summary|ClaudeObsidian]]
+[[research_topics/agent_memory/second_brain_pkm_systems/Swarmvault/summary|Swarmvault]]
+[[research_topics/agent_memory/second_brain_pkm_systems/SageWiki/summary|SageWiki]]
+[[research_topics/agent_memory/second_brain_pkm_systems/VaultCurate/summary|VaultCurate]]
+[[research_topics/agent_memory/second_brain_pkm_systems/AgentSecondBrain/summary|AgentSecondBrain]]
+[[research_topics/agent_memory/second_brain_pkm_systems/Chubbyskills/summary|Chubbyskills]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenViking/summary|OpenViking]]
+[[research_topics/agent_memory/memory_products_and_platforms/MemU/summary|MemU]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenSecondBrain/summary|OpenSecondBrain]]
+[[research_topics/agent_memory/second_brain_pkm_systems/CogSecondBrain/summary|CogSecondBrain]]
+[[research_topics/agent_memory/second_brain_pkm_systems/DocMason/summary|DocMason]]
 
 All four linking sources keep the vault as ordinary interlinked
 (Obsidian-compatible) Markdown with the graph as a companion machine layer
@@ -51,18 +51,18 @@ which keep Markdown only at the edges.
 
 ## Local-first by default; network and model calls sit at explicit opt-in edges
 
-Backed by: [[research_topics/agent_memory/Chubbyskills/summary|Chubbyskills]]
-[[research_topics/agent_memory/DocsAgent/summary|DocsAgent]]
-[[research_topics/agent_memory/DocMason/summary|DocMason]]
-[[research_topics/agent_memory/ClaudeObsidian/summary|ClaudeObsidian]]
-[[research_topics/agent_memory/Swarmvault/summary|Swarmvault]]
-[[research_topics/agent_memory/SageWiki/summary|SageWiki]]
-[[research_topics/agent_memory/VaultCurate/summary|VaultCurate]]
-[[research_topics/agent_memory/Agentmemory/summary|Agentmemory]]
-[[research_topics/agent_memory/MemU/summary|MemU]]
-[[research_topics/agent_memory/OpenSecondBrain/summary|OpenSecondBrain]]
-[[research_topics/agent_memory/RowBot/summary|RowBot]]
-[[research_topics/agent_memory/OpenWiki/summary|OpenWiki]]
+Backed by: [[research_topics/agent_memory/second_brain_pkm_systems/Chubbyskills/summary|Chubbyskills]]
+[[research_topics/agent_memory/second_brain_pkm_systems/DocsAgent/summary|DocsAgent]]
+[[research_topics/agent_memory/second_brain_pkm_systems/DocMason/summary|DocMason]]
+[[research_topics/agent_memory/second_brain_pkm_systems/ClaudeObsidian/summary|ClaudeObsidian]]
+[[research_topics/agent_memory/second_brain_pkm_systems/Swarmvault/summary|Swarmvault]]
+[[research_topics/agent_memory/second_brain_pkm_systems/SageWiki/summary|SageWiki]]
+[[research_topics/agent_memory/second_brain_pkm_systems/VaultCurate/summary|VaultCurate]]
+[[research_topics/agent_memory/memory_products_and_platforms/Agentmemory/summary|Agentmemory]]
+[[research_topics/agent_memory/memory_products_and_platforms/MemU/summary|MemU]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenSecondBrain/summary|OpenSecondBrain]]
+[[research_topics/agent_memory/second_brain_pkm_systems/RowBot/summary|RowBot]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenWiki/summary|OpenWiki]]
 
 Chubbyskills runs its core path on stdlib with no keys or models;
 DocsAgent retrieves lexically with zero exfiltration; DocMason sends no
@@ -85,14 +85,14 @@ operated infrastructure by design.
 
 ## Provenance is captured at ingest time and kept visible, not reconstructed later
 
-Backed by: [[research_topics/agent_memory/Chubbyskills/summary|Chubbyskills]]
-[[research_topics/agent_memory/OpenWiki/summary|OpenWiki]]
-[[research_topics/agent_memory/DocsAgent/summary|DocsAgent]]
-[[research_topics/agent_memory/DocMason/summary|DocMason]]
-[[research_topics/agent_memory/ClaudeObsidian/summary|ClaudeObsidian]]
-[[research_topics/agent_memory/Swarmvault/summary|Swarmvault]]
-[[research_topics/agent_memory/SageWiki/summary|SageWiki]]
-[[research_topics/agent_memory/OpenSecondBrain/summary|OpenSecondBrain]]
+Backed by: [[research_topics/agent_memory/second_brain_pkm_systems/Chubbyskills/summary|Chubbyskills]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenWiki/summary|OpenWiki]]
+[[research_topics/agent_memory/second_brain_pkm_systems/DocsAgent/summary|DocsAgent]]
+[[research_topics/agent_memory/second_brain_pkm_systems/DocMason/summary|DocMason]]
+[[research_topics/agent_memory/second_brain_pkm_systems/ClaudeObsidian/summary|ClaudeObsidian]]
+[[research_topics/agent_memory/second_brain_pkm_systems/Swarmvault/summary|Swarmvault]]
+[[research_topics/agent_memory/second_brain_pkm_systems/SageWiki/summary|SageWiki]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenSecondBrain/summary|OpenSecondBrain]]
 
 Capture lanes preserve source identity up front: schema-v1 task IDs with
 SHA-256 digests (Chubbyskills), source-app attribution (OpenWiki), global
@@ -112,14 +112,14 @@ only session text.
 
 ## Recall fuses lexical, vector, and graph/structure signals instead of relying on one method
 
-Backed by: [[research_topics/agent_memory/TencentDBAgentMemory/summary|TencentDBAgentMemory]]
-[[research_topics/agent_memory/Hindsight/summary|Hindsight]]
-[[research_topics/agent_memory/Agentmemory/summary|Agentmemory]]
-[[research_topics/agent_memory/ClaudeObsidian/summary|ClaudeObsidian]]
-[[research_topics/agent_memory/Swarmvault/summary|Swarmvault]]
-[[research_topics/agent_memory/SageWiki/summary|SageWiki]]
-[[research_topics/agent_memory/VaultCurate/summary|VaultCurate]]
-[[research_topics/agent_memory/SecondBrainCloudflare/summary|SecondBrainCloudflare]]
+Backed by: [[research_topics/agent_memory/memory_products_and_platforms/TencentDBAgentMemory/summary|TencentDBAgentMemory]]
+[[research_topics/agent_memory/memory_products_and_platforms/Hindsight/summary|Hindsight]]
+[[research_topics/agent_memory/memory_products_and_platforms/Agentmemory/summary|Agentmemory]]
+[[research_topics/agent_memory/second_brain_pkm_systems/ClaudeObsidian/summary|ClaudeObsidian]]
+[[research_topics/agent_memory/second_brain_pkm_systems/Swarmvault/summary|Swarmvault]]
+[[research_topics/agent_memory/second_brain_pkm_systems/SageWiki/summary|SageWiki]]
+[[research_topics/agent_memory/second_brain_pkm_systems/VaultCurate/summary|VaultCurate]]
+[[research_topics/agent_memory/second_brain_pkm_systems/SecondBrainCloudflare/summary|SecondBrainCloudflare]]
 
 BM25 + vector + RRF (TencentDB), four-strategy fan-out with fusion and
 cross-encoder reranking (Hindsight), BM25/vector/graph fusion weights
@@ -139,12 +139,12 @@ this is a design convergence, not a measured superiority claim.
 
 ## Flat chat history and single-method vector retrieval are insufficient on their own
 
-Backed by: [[research_topics/agent_memory/TencentDBAgentMemory/summary|TencentDBAgentMemory]]
-[[research_topics/agent_memory/OpenViking/summary|OpenViking]]
-[[research_topics/agent_memory/Agentmemory/summary|Agentmemory]]
-[[research_topics/agent_memory/Hindsight/summary|Hindsight]]
-[[research_topics/agent_memory/MemU/summary|MemU]]
-[[research_topics/agent_memory/OpenSecondBrain/summary|OpenSecondBrain]]
+Backed by: [[research_topics/agent_memory/memory_products_and_platforms/TencentDBAgentMemory/summary|TencentDBAgentMemory]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenViking/summary|OpenViking]]
+[[research_topics/agent_memory/memory_products_and_platforms/Agentmemory/summary|Agentmemory]]
+[[research_topics/agent_memory/memory_products_and_platforms/Hindsight/summary|Hindsight]]
+[[research_topics/agent_memory/memory_products_and_platforms/MemU/summary|MemU]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenSecondBrain/summary|OpenSecondBrain]]
 
 All six memory-substrate sources add structure on top of raw history or
 embeddings: layered distillation (TencentDB L0→L3, OpenViking L0/L1/L2),
@@ -162,11 +162,11 @@ data.
 
 ## Memories must be inspectable and editable by humans, not opaque embeddings
 
-Backed by: [[research_topics/agent_memory/OpenViking/summary|OpenViking]]
-[[research_topics/agent_memory/MemU/summary|MemU]]
-[[research_topics/agent_memory/OpenSecondBrain/summary|OpenSecondBrain]]
-[[research_topics/agent_memory/ClaudeObsidian/summary|ClaudeObsidian]]
-[[research_topics/agent_memory/TencentDBAgentMemory/summary|TencentDBAgentMemory]]
+Backed by: [[research_topics/agent_memory/second_brain_pkm_systems/OpenViking/summary|OpenViking]]
+[[research_topics/agent_memory/memory_products_and_platforms/MemU/summary|MemU]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenSecondBrain/summary|OpenSecondBrain]]
+[[research_topics/agent_memory/second_brain_pkm_systems/ClaudeObsidian/summary|ClaudeObsidian]]
+[[research_topics/agent_memory/memory_products_and_platforms/TencentDBAgentMemory/summary|TencentDBAgentMemory]]
 
 Session commits extract editable Markdown memories (OpenViking), the
 agent-maintained skill wiki is the whole readable store (MemU), `Brain/*.md`
@@ -183,12 +183,12 @@ human curates; less applicable to fully automatic server-side pipelines.
 
 ## Graph and link writes are gated — staging, approval, or verdict stands between proposal and canon
 
-Backed by: [[research_topics/agent_memory/ClaudeObsidian/summary|ClaudeObsidian]]
-[[research_topics/agent_memory/Swarmvault/summary|Swarmvault]]
-[[research_topics/agent_memory/SageWiki/summary|SageWiki]]
-[[research_topics/agent_memory/VaultCurate/summary|VaultCurate]]
-[[research_topics/agent_memory/DocsAgent/summary|DocsAgent]]
-[[research_topics/agent_memory/DocMason/summary|DocMason]]
+Backed by: [[research_topics/agent_memory/second_brain_pkm_systems/ClaudeObsidian/summary|ClaudeObsidian]]
+[[research_topics/agent_memory/second_brain_pkm_systems/Swarmvault/summary|Swarmvault]]
+[[research_topics/agent_memory/second_brain_pkm_systems/SageWiki/summary|SageWiki]]
+[[research_topics/agent_memory/second_brain_pkm_systems/VaultCurate/summary|VaultCurate]]
+[[research_topics/agent_memory/second_brain_pkm_systems/DocsAgent/summary|DocsAgent]]
+[[research_topics/agent_memory/second_brain_pkm_systems/DocMason/summary|DocMason]]
 
 One inspected transaction bundle applied by a single orchestrator
 (ClaudeObsidian), `compile --approve` with `candidates/` staging and
@@ -207,10 +207,10 @@ indexes may skip gating.
 
 ## Recall is scoped and budgeted rather than loading everything
 
-Backed by: [[research_topics/agent_memory/OpenViking/summary|OpenViking]]
-[[research_topics/agent_memory/Hindsight/summary|Hindsight]]
-[[research_topics/agent_memory/TencentDBAgentMemory/summary|TencentDBAgentMemory]]
-[[research_topics/agent_memory/Agentmemory/summary|Agentmemory]]
+Backed by: [[research_topics/agent_memory/second_brain_pkm_systems/OpenViking/summary|OpenViking]]
+[[research_topics/agent_memory/memory_products_and_platforms/Hindsight/summary|Hindsight]]
+[[research_topics/agent_memory/memory_products_and_platforms/TencentDBAgentMemory/summary|TencentDBAgentMemory]]
+[[research_topics/agent_memory/memory_products_and_platforms/Agentmemory/summary|Agentmemory]]
 
 Subtree-scoped `find`/`search`/`grep` with L0-first scan-before-read tiers
 (OpenViking), `bank_id` tenancy over every call (Hindsight),
@@ -227,11 +227,11 @@ these sources often skip it.
 
 ## Capture and recall are separate seams: one path records experience, a later path injects it
 
-Backed by: [[research_topics/agent_memory/MemU/summary|MemU]]
-[[research_topics/agent_memory/Hindsight/summary|Hindsight]]
-[[research_topics/agent_memory/OpenViking/summary|OpenViking]]
-[[research_topics/agent_memory/Agentmemory/summary|Agentmemory]]
-[[research_topics/agent_memory/AgentSecondBrain/summary|AgentSecondBrain]]
+Backed by: [[research_topics/agent_memory/memory_products_and_platforms/MemU/summary|MemU]]
+[[research_topics/agent_memory/memory_products_and_platforms/Hindsight/summary|Hindsight]]
+[[research_topics/agent_memory/second_brain_pkm_systems/OpenViking/summary|OpenViking]]
+[[research_topics/agent_memory/memory_products_and_platforms/Agentmemory/summary|Agentmemory]]
+[[research_topics/agent_memory/second_brain_pkm_systems/AgentSecondBrain/summary|AgentSecondBrain]]
 
 Record/inject split with a scheduled bridging task (MemU), retain vs
 recall/reflect operations (Hindsight), session commit vs find/search/grep
@@ -247,11 +247,11 @@ reuse; single-turn Q&A over static files does not need the split.
 
 ## Memory feeds action in one loop: skills-as-markdown act on the store under bounded tools, durable state, and human gates
 
-Backed by: [[research_topics/agent_memory/CogSecondBrain/summary|CogSecondBrain]]
-[[research_topics/agent_memory/Makerskills/summary|Makerskills]]
-[[research_topics/agent_memory/Mateclaw/summary|Mateclaw]]
-[[research_topics/agent_memory/RowBot/summary|RowBot]]
-[[research_topics/agent_memory/SecondBrainCloudflare/summary|SecondBrainCloudflare]]
+Backed by: [[research_topics/agent_memory/second_brain_pkm_systems/CogSecondBrain/summary|CogSecondBrain]]
+[[research_topics/agent_memory/second_brain_pkm_systems/Makerskills/summary|Makerskills]]
+[[research_topics/agent_memory/second_brain_pkm_systems/Mateclaw/summary|Mateclaw]]
+[[research_topics/agent_memory/second_brain_pkm_systems/RowBot/summary|RowBot]]
+[[research_topics/agent_memory/second_brain_pkm_systems/SecondBrainCloudflare/summary|SecondBrainCloudflare]]
 
 Every action harness couples a recallable store (vault, wiki, graph, Worker
 layer) with skills/workflows that act on it rather than treating memory as

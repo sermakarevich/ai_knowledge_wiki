@@ -17,7 +17,7 @@ tags:
 
 # Article virality case, October 2026
 
-[[../../x_audience_growth|x_audience_growth]] · writing skill: `skills/writing/article.md`
+[[..|x_audience_growth]] · writing skill: `skills/writing/article.md`
 
 Two long-form X Articles, same author, same writing skill, posted two days apart. One traveled, one did not. This note keeps the numbers and the reasoning so the writing skill's rules rest on a positive and a negative case, not on one hit.
 
